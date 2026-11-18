@@ -9,3 +9,8 @@ time	label	instance_id	kind	round	primary	secondary
 2026-11-18T15:42:08+0700	E1-A-python-docx-c01	python-docx/features/tbl-cell-access.feature:30	quota	1	null	null
 2026-11-18T15:42:08+0700	E1-A-python-docx-c01	*	wait_until 2026-11-18 16:14	1		
 2026-11-18T16:08:04+0700	E1-A-python-docx-c01	*	throttle primary 100.0% -> wait_until 2026-11-18 20:04	0		
+2026-11-18T20:27:22+0700	E1-A-python-docx-c04	*	throttle primary 97.0% -> wait_until 2026-11-19 01:07	0		
+2026-11-18T21:04:08+0700	E1	*	manual_full_reset (ChatGPT "Use reset")	0		
+2026-11-18T21:28:06+0700	E1-B-python-docx-c06	python-docx/features/cmt-mutations.feature:50	quota	1	{"used_percent": 99.0, "window_minutes": 300, "resets_at": 1795028660}	{"used_percent": 15.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-18T21:28:06+0700	E1-B-python-docx-c06	python-docx/features/hdr-header-footer.feature:7	quota	1	{"used_percent": 99.0, "window_minutes": 300, "resets_at": 1795028660}	{"used_percent": 15.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-18T21:28:06+0700	E1-B-python-docx-c06	*	wait_until 2026-11-19 02:06	1		

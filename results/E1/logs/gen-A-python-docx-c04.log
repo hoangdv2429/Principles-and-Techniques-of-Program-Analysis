@@ -1,0 +1,4 @@
+# 2026-11-18T20:27:22+07:00 $ python3 /home/linux_system/work/tools/overnight/gen.py --branch A --tasks /home/linux_system/work/results/E1/inputs/chunks/python-docx-c04.A.tasks.jsonl --out /home/linux_system/r2t-work/E1/gen/A/python-docx-c04 --workers 4 --label E1-A-python-docx-c04 --logdir /home/linux_system/work/results/E1 --max-resets 3
+throttle: primary 97.0%, chờ đến Thu Nov 19 01:07:04 2026
+# 2026-11-18T21:04:10+07:00 $ python3 /home/linux_system/work/tools/overnight/gen.py --branch A --tasks /home/linux_system/work/results/E1/inputs/chunks/python-docx-c04.A.tasks.jsonl --out /home/linux_system/r2t-work/E1/gen/A/python-docx-c04 --workers 4 --label E1-A-python-docx-c04 --logdir /home/linux_system/work/results/E1 --max-resets 3
+{"label": "E1-A-python-docx-c04", "branch": "A", "model": "gpt-6.1-sol", "effort": "high", "n": 21, "predicted": 21, "missing": [], "rounds": 1, "resets_waited": 0, "nonquota_retries": 0, "stopped_reason": null}

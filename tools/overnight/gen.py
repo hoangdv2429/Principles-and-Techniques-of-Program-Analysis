@@ -119,7 +119,12 @@ def latest_rl():
     """rate_limits mới nhất trong mọi phiên Codex (theo mtime)."""
     fs = sorted(glob.glob(str(CODEX_HOME / "sessions/**/*.jsonl"), recursive=True),
                 key=os.path.getmtime)
+    # Sau khi anh dùng "Full reset" trên chatgpt.com: touch RESET_MARKER -> bỏ qua số liệu cũ hơn mốc đó
+    mk = Path(os.environ.get("QUOTA_RESET_MARKER", Path.home() / "work/results/QUOTA_RESET_USED"))
+    since = os.path.getmtime(mk) if mk.exists() else 0
     for f in reversed(fs[-20:]):
+        if os.path.getmtime(f) < since:
+            return None
         rl = session_info(f)["rl"]
         if rl:
             return rl

@@ -1,0 +1,26 @@
+# 2026-11-18T22:26:51+07:00 $ evalrun algorand-sdk /home/linux_system/r2t-work/E1/gen/B/algorand-sdk-c03/predictions.jsonl /home/linux_system/r2t-work/E1/eval-B-algorand-sdk-c03.ids E1-B-algorand-sdk-c03 3
+== algorand-sdk/th: 10 instance(s), 10 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment e33d9f14e in /home/linux_system/.req2test/envs/algorand-sdk/e33d9f14e (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment e33d9f14e is up and qualified (3 workers)
+execute: 10 instances, 0 already done, 10 to run on 3 worker(s)
+[1/4] algorand-sdk/features/unit/abijson.feature:5 -> passed (21.0s/item)
+[1/3] algorand-sdk/features/unit/feetest.feature:7 -> passed (21.9s/item)
+[1/3] algorand-sdk/features/unit/atomic_transaction_composer.feature:40 -> passed (22.3s/item)
+[2/4] algorand-sdk/features/unit/offline.feature:4 -> passed (20.6s/item)
+[2/3] algorand-sdk/features/unit/tealsign.feature:15 -> passed (21.0s/item)
+[3/4] algorand-sdk/features/unit/v2algodclient_paths.feature:50 -> passed (18.9s/item)
+[3/3] algorand-sdk/features/unit/v2algodclient_responses.feature:35 -> passed (19.8s/item)
+[2/3] algorand-sdk/features/unit/transactions.feature:7 -> passed (31.2s/item)
+[4/4] algorand-sdk/features/unit/v2indexerclient_responses.feature:25 -> passed (18.2s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:100 -> passed (25.2s/item)
+execute: worker 0: 4 instance(s), outcomes {'passed': 4}
+execute: worker 1: 3 instance(s), outcomes {'passed': 3}
+execute: worker 2: 3 instance(s), outcomes {'passed': 3}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 10 passing instance(s)
+mutate: 10 passing instance(s), 1402 G pairs, 0 already done, 1402 to run

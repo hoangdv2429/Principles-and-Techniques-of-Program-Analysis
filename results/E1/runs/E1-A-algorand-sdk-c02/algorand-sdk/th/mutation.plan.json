@@ -1,0 +1,44 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "done": 0,
+ "g_sizes": {
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:175": 76,
+  "algorand-sdk/features/unit/feetest.feature:26": 155,
+  "algorand-sdk/features/unit/offline.feature:69": 146,
+  "algorand-sdk/features/unit/program_sanity_check.feature:3": 26,
+  "algorand-sdk/features/unit/rekey.feature:16": 205,
+  "algorand-sdk/features/unit/tealsign.feature:37": 37,
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:153": 16,
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:25": 28,
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:79": 15,
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:35": 25
+ },
+ "host_shard": null,
+ "identities": [
+  {
+   "applier_sha256": "1b9dce7bbc6a2a3d3a97b76ecfab7999d60a430e839632daec7d86e23bee8824",
+   "asset_index_sha256": "3f29225819477eebe8ee93c0d1efbfebfa9c87d14c29b4c878efb645b63a91a5",
+   "asset_project": "algorand-sdk",
+   "candidate_run_sha256": "1998ec2b816e0612ed5cfe38a0d2ca532fa6d2c68d9b6789b14623450e844e7d",
+   "container_image_digest": "sha256:ed3153915e378a1edca7bc9c232d561711265b099b6b1fae44b2e1c7b13c30bf",
+   "database_dump_digest": "no_database",
+   "engine": "r2t-mutate-java",
+   "engine_version": "1.0",
+   "generation_provenance_class": "development_unstamped",
+   "harness_version": 27,
+   "manifest_digest": "03b9f816320674247e319cf4e13d76f7833ee434fec7841c2db0a071686a4c52",
+   "manifest_sha256": "36c280207bd420fff780c1edc8731b2511593c56d6316cabb11fa82fd481c4b5",
+   "map_sha256": "048d5a891ad8f2ca10f58995d87a120119ae45fad26a8c0f0d1d2226c752cfb1",
+   "mutation_validation_class": "native",
+   "mutation_validation_sha256": "048d5a891ad8f2ca10f58995d87a120119ae45fad26a8c0f0d1d2226c752cfb1",
+   "parser": "javac 11.0.23 [Eclipse Adoptium; runtime=11.0.23+9]",
+   "release_sha256": "8b36f134d55b87ad84318b5fc1d1126461c7a7a676ff5c8758ee9df79792f9ac",
+   "side": "candidate",
+   "worker_resources_sha256": "b2f3d233e1f4b9ab75439759e75fd1b93548355a12a3dea57b2532e87687e235",
+   "workspace_seed_digest": "2fb3b2747ef2b975e724f04ed877ec4ec057c1ade99eaa8917125c0704a6a24e"
+  }
+ ],
+ "pairs": 729,
+ "passing": 10
+}
