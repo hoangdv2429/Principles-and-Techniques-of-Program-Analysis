@@ -1,0 +1,61 @@
+# 2026-11-18T00:46:40+07:00 $ python3 /home/linux_system/work/tools/overnight/checkb.py /home/linux_system/work/results/overnight/inputs/B-python-docx-5.ids.txt /home/linux_system/r2t-work/overnight/checkB /home/linux_system/work/results/overnight/checkB.json
+{"instance_id": "python-docx/features/doc-styles.feature:7", "view": "TH", "exit": 1, "passed_line": ["0 scenarios passed, 0 failed, 2 error, 0 skipped"], "seconds": 0.8}
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+{"instance_id": "python-docx/features/doc-styles.feature:7", "view": "B", "restored_files": ["src/docx/oxml/styles.py", "src/docx/styles/__init__.py", "src/docx/styles/style.py", "src/docx/styles/styles.py"], "overlay_files_not_in_base": [], "exit": 0, "passed_line": ["2 scenarios passed, 0 failed, 0 skipped"], "seconds": 0.8}
+{"instance_id": "python-docx/features/doc-styles.feature:7", "view": "BASE", "exit": 0, "passed_line": ["2 scenarios passed, 0 failed, 0 skipped"], "seconds": 0.7}
+{"instance_id": "python-docx/features/sty-latent-add-del.feature:14", "view": "TH", "exit": 1, "passed_line": ["0 scenarios passed, 0 failed, 1 error, 1 skipped"], "seconds": 1.0}
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+{"instance_id": "python-docx/features/sty-latent-add-del.feature:14", "view": "B", "restored_files": ["src/docx/oxml/styles.py", "src/docx/styles/latent.py"], "overlay_files_not_in_base": [], "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 1 skipped"], "seconds": 0.9}
+{"instance_id": "python-docx/features/sty-latent-add-del.feature:14", "view": "BASE", "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 1 skipped"], "seconds": 0.6}
+{"instance_id": "python-docx/features/doc-access-sections.feature:7", "view": "TH", "exit": 1, "passed_line": ["0 scenarios passed, 0 failed, 1 error, 0 skipped"], "seconds": 0.7}
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+{"instance_id": "python-docx/features/doc-access-sections.feature:7", "view": "B", "restored_files": ["src/docx/oxml/document.py", "src/docx/section.py"], "overlay_files_not_in_base": [], "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 0 skipped"], "seconds": 0.8}
+{"instance_id": "python-docx/features/doc-access-sections.feature:7", "view": "BASE", "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 0 skipped"], "seconds": 0.7}
+{"instance_id": "python-docx/features/tbl-cell-text.feature:6", "view": "TH", "exit": 1, "passed_line": ["0 scenarios passed, 0 failed, 1 error, 0 skipped"], "seconds": 0.7}
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+{"instance_id": "python-docx/features/tbl-cell-text.feature:6", "view": "B", "restored_files": ["src/docx/oxml/table.py", "src/docx/oxml/text/run.py", "src/docx/table.py"], "overlay_files_not_in_base": [], "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 0 skipped"], "seconds": 0.8}
+{"instance_id": "python-docx/features/tbl-cell-text.feature:6", "view": "BASE", "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 0 skipped"], "seconds": 0.7}
+{"instance_id": "python-docx/features/tbl-item-access.feature:16", "view": "TH", "exit": 1, "passed_line": ["0 scenarios passed, 0 failed, 1 error, 3 skipped"], "seconds": 0.7}
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+{"instance_id": "python-docx/features/tbl-item-access.feature:16", "view": "B", "restored_files": ["src/docx/table.py"], "overlay_files_not_in_base": [], "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 3 skipped"], "seconds": 0.8}
+{"instance_id": "python-docx/features/tbl-item-access.feature:16", "view": "BASE", "exit": 0, "passed_line": ["1 scenario passed, 0 failed, 3 skipped"], "seconds": 0.7}
+{
+ "all_ok": true,
+ "summary": [
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-add-del.feature:14",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/doc-access-sections.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/tbl-cell-text.feature:6",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/tbl-item-access.feature:16",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  }
+ ]
+}

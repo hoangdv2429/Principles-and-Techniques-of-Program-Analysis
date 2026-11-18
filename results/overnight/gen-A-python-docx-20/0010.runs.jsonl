@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; p = Path('features/steps/run_add_picture.py'); ast.parse(p.read_text(), filename=str(p)); print('Syntax OK')"],"cwd":"/home/linux_system/r2t-work/overnight/A-python-docx-20/workspaces/0010/repo","start":1794937300,"seconds":0.098,"exit":0}

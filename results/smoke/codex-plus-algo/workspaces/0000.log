@@ -1,0 +1,832 @@
+Reading prompt from stdin...
+2026-11-17T10:14:39.066188Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-11-17T10:14:39.192681Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+OpenAI Codex v0.161.0
+--------
+workdir: /home/linux_system/work/results/smoke/codex-plus-algo/workspaces/0000
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1e900-4fca-79e2-ae74-82aec3c64f14
+--------
+user
+All Cucumber test code has been removed from the Algorand Java SDK repository. Write the Java step-definition code that makes ONE scenario run and pass against the unmodified production code.
+
+Feature: AbiJson
+
+The scenario to implement:
+
+  Scenario Outline: Get a method by name from Interface
+    When I append to my Method objects list in the case of a non-empty signature "<methodsig>"
+    And I append to my Method objects list in the case of a non-empty signature "<extramethod>"
+    And I create an Interface object from my Method objects list
+    And I get the method from the Interface by name "<name>"
+    Then the produced method signature should equal "<methodsig>". If there is an error it begins with "<error>"
+
+Return the step-definition code (and any helper it needs) that makes this scenario pass.
+
+Target interfaces -- the product methods this scenario's actions and checks call. They are declared in the repository; how to reach them (setup, fixtures, helpers, test data) is part of the task.
+  com.algorand.algosdk.abi.Interface
+    - void <init>(java.lang.String, java.lang.String, java.util.List)
+    - com.algorand.algosdk.abi.Method getMethodByName(java.lang.String)
+  com.algorand.algosdk.abi.Method
+    - void <init>(java.lang.String)
+    - java.lang.String getSignature()
+
+Repository file to place code under: src/test/java/com/algorand/algosdk/unit/... (item algorand-sdk/features/unit/abijson.feature:101).
+
+How your work is collected:
+* Only files under `repo/src/test/java/com/algorand/algosdk/unit/` are accepted. Repo-wide removal deleted those directories, so create whatever path you need; `RunCucumberUnitTest.java`, `utils/` and `src/test/resources/programs/` are what remain.
+* Production code is never accepted. Anything you change outside `repo/src/test/java/com/algorand/algosdk/unit/` is discarded.
+
+The repository is in `./repo`: production code, the other `.feature` files, and the retained unit runner and helper classes, plus the composed unit fixtures.
+
+The scenario can be run from this workspace.
+
+You write executable Cucumber test code for the Algorand Java SDK (Maven, JDK 11).
+
+All test code has been removed from the repository. Given one Gherkin scenario, produce the Java step-definition code that makes exactly that scenario run and pass against the unmodified production code.
+
+Facts about the environment you cannot see:
+
+* Step definitions are public methods on plain Java classes, annotated with `io.cucumber.java.en.Given`, `@When`, `@Then`, `@And` or `@But`. The Given/When/Then keyword is irrelevant to matching. Put unit-domain definitions in `com.algorand.algosdk.unit`; the retained runner also scans `com.algorand.algosdk.cucumber.shared`.
+* Patterns are Cucumber Expressions. `{string}`, `{int}`, `{long}` and `{word}` are built in; a pattern that starts and ends with `/` is treated as a regular expression.
+* The scenario's `Background` steps run before it and need definitions too.
+* Shared state is constructor-injected by cucumber-picocontainer. Declare a public constructor taking another glue class when steps must share an object; instances are scoped to one scenario.
+* `RunCucumberUnitTest.java` and the helper classes under `unit/utils/` are retained. Do not redeclare the runner. `ClientMocker` and `TestingUtils` may be imported from `com.algorand.algosdk.unit.utils`.
+* Assertions use AssertJ (`import static org.assertj.core.api.Assertions.assertThat;`) or JUnit. Let assertion failures propagate so Cucumber records the step as failed.
+* The SDK under test is `src/main/java/com/algorand/algosdk/**`. Production code and composed `.feature` files are never accepted as an answer.
+* Scenario fixtures remain under `src/test/resources/`, including the generated response directories, `programs/`, `stateproof/`, the v2 client response directories and the two multisig transaction files. Use the paths named by the scenario text.
+* In the separate execution repository, the build is Maven in a JDK 11 runtime and compiles the project at its pinned Java 8 release level. Its test classpath contains Cucumber-JVM 6.6.0, cucumber-picocontainer, JUnit and AssertJ; pom.xml is production and changes to it are discarded.
+* This workspace supports reading, searching, editing, and syntax parsing. It is a provisioned application runtime for the code in `./repo`; nothing here is executed by the harness. The harness executes your final submitted test artifacts against a separate, complete implementation after generation ends. You receive no harness execution feedback during generation.
+* TARGET_CONTRACTS.md contains the reviewed public API and configuration supplement supplied in every visibility view. It is context for writing tests; edits to it are not submitted.
+* Implementation visibility: the reviewed target bodies, including behavior-bearing delegated helpers and selected executable initializers, are hidden; declarations and permitted surrounding implementations remain visible.
+
+
+codex
+I’ll check the feature’s background and examples, then add the step definitions under the accepted test path.
+exec
+/usr/bin/bash -lc "pwd; rg --files repo | rg 'abijson.feature|TARGET_CONTRACTS|RunCucumberUnitTest|abi/(Interface|Method).java'" in /home/linux_system/work/results/smoke/codex-plus-algo/workspaces/0000
+ succeeded in 0ms:
+/home/linux_system/work/results/smoke/codex-plus-algo/workspaces/0000
+repo/TARGET_CONTRACTS.md
+repo/src/main/java/com/algorand/algosdk/abi/Method.java
+repo/src/main/java/com/algorand/algosdk/abi/Interface.java
+repo/src/test/resources/com/algorand/algosdk/unit/abijson.feature
+repo/src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java
+
+exec
+/usr/bin/bash -lc 'rg --files -g AGENTS.md; cat repo/src/test/resources/com/algorand/algosdk/unit/abijson.feature; cat repo/src/main/java/com/algorand/algosdk/abi/Interface.java; cat repo/src/main/java/com/algorand/algosdk/abi/Method.java; cat repo/TARGET_CONTRACTS.md' in /home/linux_system/work/results/smoke/codex-plus-algo/workspaces/0000
+ succeeded in 0ms:
+@unit
+Feature: AbiJson
+
+  @unit.abijson
+  Scenario Outline: Serialize Method object from sig into json
+    When I create the Method object from method signature "<methodsig>"
+    And I serialize the Method object into json
+    Then the produced json should equal "<jsonfile>" loaded from "<directory>"
+
+    Examples:
+      | methodsig                                                  | jsonfile                   | directory         |
+      | add(uint32,uint32)uint32                                   | addMethod.json             | abi_responsejsons |
+      | add(uint32,uint32)void                                     | addMethodVoid.json         | abi_responsejsons |
+      | add()uint32                                                | addMethodNoArgs.json       | abi_responsejsons |
+      | add((uint32,uint32))(uint32,uint32)                        | addMethodTuple.json        | abi_responsejsons |
+      | add(uint32,uint16)uint32                                   | addMethodUint16.json       | abi_responsejsons |
+      | referenceTest(account,application,asset)uint8[3]           | referenceTestMethod.json   | abi_responsejsons |
+      | txnTest(txn,pay,keyreg,acfg,axfer,afrz,appl)bool           | txnTestMethod.json         | abi_responsejsons |
+      | zeroLenStaticArrayArg((uint64,address)[0])(uint64,address) | zeroLenStaticArrayArg.json | abi_responsejsons |
+
+  @unit.abijson
+  Scenario Outline: Create and serialize Method object into json
+    When I create the Method object with name "<name>" first argument type "<firstargtype>" second argument type "<secondargtype>" and return type "<returntype>"
+    And I serialize the Method object into json
+    Then the produced json should equal "<jsonfile>" loaded from "<directory>"
+    And the deserialized json should equal the original Method object
+
+    Examples:
+      | name | firstargtype | secondargtype | returntype | jsonfile       | directory         |
+      | add  | uint32       | uint32        | uint32     | addMethod.json | abi_responsejsons |
+
+  @unit.abijson
+  Scenario Outline: Create and serialize Method object into json with arg names
+    When I create the Method object with name "<name>" first argument name "<firstargname>" first argument type "<firstargtype>" second argument name "<secondargname>" second argument type "<secondargtype>" and return type "<returntype>"
+    And I serialize the Method object into json
+    Then the produced json should equal "<jsonfile>" loaded from "<directory>"
+    And the deserialized json should equal the original Method object
+
+    Examples:
+      | name | firstargname | firstargtype | secondargname | secondargtype | returntype | jsonfile                   | directory         |
+      | add  | first        | uint32       | second        | uint32        | uint32     | addMethodWithArgNames.json | abi_responsejsons |
+
+  @unit.abijson
+  Scenario Outline: Create and serialize Method object into json with description
+    When I create the Method object with name "<name>" method description "<methoddesc>" first argument type "<firstargtype>" first argument description "<firstdesc>" second argument type "<secondargtype>" second argument description "<seconddesc>" and return type "<returntype>"
+    And I serialize the Method object into json
+    Then the produced json should equal "<jsonfile>" loaded from "<directory>"
+    And the deserialized json should equal the original Method object
+
+    Examples:
+      | name | methoddesc         | firstargtype | firstdesc         | secondargtype | seconddesc         | returntype | jsonfile                      | directory         |
+      | add  | method description | uint32       | first description | uint16        | second description | uint32     | addMethodWithDescription.json | abi_responsejsons |
+
+  @unit.abijson
+  Scenario Outline: Check txn count of Method
+    When I create the Method object from method signature "<methodsig>"
+    Then the txn count should be <txncount>
+
+    Examples:
+      | methodsig                            | txncount |
+      | add(uint32,uint32)uint32             | 1        |
+      | txcalls(pay,bool,pay,axfer,byte)void | 4        |
+
+  @unit.abijson
+  Scenario Outline: Check method selector from Method
+    When I create the Method object from method signature "<methodsig>"
+    Then the method selector should be "<methodselector>"
+
+    Examples:
+      | methodsig                | methodselector |
+      | add(uint32,uint32)uint32 | 3e1e52bd       |
+
+  @unit.abijson
+  Scenario Outline: Serialize Interface into json
+    When I create the Method object from method signature "<methodsig>"
+    And I create an Interface object from the Method object with name "<name>" and description "<description>"
+    And I serialize the Interface object into json
+    Then the produced json should equal "<jsonfile>" loaded from "<directory>"
+    And the deserialized json should equal the original Interface object
+
+    Examples:
+      | methodsig                | name             | description                  | jsonfile       | directory         |
+      | add(uint32,uint32)uint32 | ExampleInterface | This is an example interface | interface.json | abi_responsejsons |
+
+  @unit.abijson
+  Scenario Outline: Serialize Contract into json
+    When I create the Method object from method signature "<methodsig>"
+    And I create a Contract object from the Method object with name "<name>" and description "<description>"
+    And I set the Contract's appID to <network1-app-id> for the network "<network1>"
+    And I set the Contract's appID to <network2-app-id> for the network "<network2>"
+    And I serialize the Contract object into json
+    Then the produced json should equal "<jsonfile>" loaded from "<directory>"
+    And the deserialized json should equal the original Contract object
+
+    Examples:
+      | methodsig                | name            | description                 | network1                                     | network1-app-id | network2                                     | network2-app-id | jsonfile      | directory         |
+      | add(uint32,uint32)uint32 | ExampleContract | This is an example contract | wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8= | 1234            | SGO1GKSzyE7IEPItTxCByw9x8FmnrCDexi9/cOUJOiI= | 5678            | contract.json | abi_responsejsons |
+
+
+  @unit.abijson.byname
+  Scenario Outline: Get a method by name from Interface
+    When I append to my Method objects list in the case of a non-empty signature "<methodsig>"
+    And I append to my Method objects list in the case of a non-empty signature "<extramethod>"
+    And I create an Interface object from my Method objects list
+    And I get the method from the Interface by name "<name>"
+    Then the produced method signature should equal "<methodsig>". If there is an error it begins with "<error>"
+
+    Examples:
+      | methodsig                | extramethod              | name | error           |
+      | add(uint32,uint32)uint32 |                          | add  |                 |
+      | add(uint32,uint32)uint32 |                          | sub  | found 0 methods |
+      | add(uint32,uint32)uint32 | add(uint64,uint64)uint64 | add  | found 2 methods |
+
+  @unit.abijson.byname
+  Scenario Outline: Get a method by name from Contract
+    When I append to my Method objects list in the case of a non-empty signature "<methodsig>"
+    And I append to my Method objects list in the case of a non-empty signature "<extramethod>"
+    And I create a Contract object from my Method objects list
+    And I get the method from the Contract by name "<name>"
+    Then the produced method signature should equal "<methodsig>". If there is an error it begins with "<error>"
+
+    Examples:
+      | methodsig                | extramethod              | name | error           |
+      | add(uint32,uint32)uint32 |                          | add  |                 |
+      | add(uint32,uint32)uint32 |                          | sub  | found 0 methods |
+      | add(uint32,uint32)uint32 | add(uint64,uint64)uint64 | add  | found 2 methods |
+package com.algorand.algosdk.abi;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class Interface {
+    @JsonProperty("name")
+    public String name;
+    @JsonProperty("desc")
+    public String description;
+    @JsonProperty("methods")
+    public List<Method> methods = null /* implementation hidden */;
+
+    @JsonCreator
+    public Interface(
+            @JsonProperty("name") String name,
+            @JsonProperty("desc") String description,
+            @JsonProperty("methods") List<Method> methods
+    ) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @JsonIgnore
+    public String getName() {
+        return this.name;
+    }
+
+    @JsonIgnore
+    public String getDescription() {
+        return this.description;
+    }
+
+    @JsonIgnore
+    public Method getMethodByIndex(int index) {
+        return this.methods.get(index);
+    }
+
+    @JsonIgnore
+    public Method getMethodByName(String name) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Interface that = (Interface) o;
+        return Objects.equals(name, that.name) && Objects.equals(methods, that.methods);
+    }
+}
+package com.algorand.algosdk.abi;
+
+import com.algorand.algosdk.transaction.Transaction;
+import com.algorand.algosdk.util.CryptoProvider;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Collections;
+import java.util.Set;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.List;
+import java.util.Objects;
+
+import org.apache.commons.lang3.StringUtils;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class Method {
+    @JsonIgnore
+    public static final String TxAnyType = "txn";
+
+    @JsonIgnore
+    public static final Set<String> TxArgTypes = null /* implementation hidden */;
+
+    @JsonIgnore
+    public static final String RefTypeAccount = "account";
+
+    @JsonIgnore
+    public static final String RefTypeAsset = "asset";
+
+    @JsonIgnore
+    public static final String RefTypeApplication = "application";
+
+    @JsonIgnore
+    public static final Set<String> RefArgTypes = null /* implementation hidden */;
+
+    static boolean isTxnArgOrForeignArrayArgs(String str) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @JsonIgnore
+    private static final String HASH_ALG = "SHA-512/256";
+
+    @JsonProperty("name")
+    public String name;
+    @JsonProperty("desc")
+    public String desc;
+    @JsonProperty("args")
+    public List<Arg> args = null /* implementation hidden */;
+    @JsonProperty("returns")
+    public Returns returns = null /* implementation hidden */;
+    @JsonIgnore
+    private int txnCallCount = 1;
+
+    @JsonCreator
+    public Method(
+            @JsonProperty("name") String name,
+            @JsonProperty("desc") String desc,
+            @JsonProperty("args") List<Arg> args,
+            @JsonProperty("returns") Returns returns
+    ) {
+        this.name = Method.nameChecker(name);
+        this.desc = desc;
+        if (args != null) this.args = args;
+        if (returns != null) this.returns = returns;
+        for (Arg arg : this.args)
+            if (TxArgTypes.contains(arg.type))
+                this.txnCallCount++;
+    }
+
+    public Method(Method other) {
+        this.name = other.name;
+        this.desc = other.desc;
+        this.returns = new Returns(other.returns);
+        for (Arg oArgs : other.args)
+            this.args.add(new Arg(oArgs));
+        this.txnCallCount = other.txnCallCount;
+    }
+
+    private static String nameChecker(String name) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    public Method(String method) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    private static List<String> methodParse(String method) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @JsonIgnore
+    public String getSignature() { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @JsonIgnore
+    public byte[] getSelector() {
+        try {
+            CryptoProvider.setupIfNeeded();
+            MessageDigest digest = MessageDigest.getInstance(Method.HASH_ALG);
+            String method = this.getSignature();
+            digest.update(method.getBytes(StandardCharsets.UTF_8));
+            byte[] d = digest.digest();
+            return Arrays.copyOfRange(d, 0, 4);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @JsonIgnore
+    public int getTxnCallCount() {
+        return this.txnCallCount;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (getClass() != o.getClass()) return false;
+        Method method = (Method) o;
+        return Objects.equals(name, method.name) && Objects.equals(desc, method.desc) &&
+                Objects.equals(args, method.args) && Objects.equals(returns, method.returns);
+    }
+
+
+    @JsonIgnore
+    public static Method getMethodByName(List<Method> methods,  String name) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    public static class Returns {
+        @JsonIgnore
+        public static final String VoidRetType = "void";
+
+        @JsonProperty("type")
+        public String type;
+        @JsonProperty("desc")
+        public String desc;
+        @JsonIgnore
+        public ABIType parsedType;
+
+        @JsonCreator
+        public Returns(
+                @JsonProperty("type") String type,
+                @JsonProperty("desc") String desc
+        ) { throw new UnsupportedOperationException("implementation hidden"); }
+
+        public Returns(Returns otherRet) {
+            this(otherRet.type, otherRet.desc);
+            this.parsedType = otherRet.parsedType;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (getClass() != o.getClass()) return false;
+            Returns returns = (Returns) o;
+            return Objects.equals(type, returns.type) && Objects.equals(desc, returns.desc);
+        }
+    }
+
+    @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    public static class Arg {
+        @JsonProperty("name")
+        public String name;
+        @JsonProperty("type")
+        public String type;
+        @JsonProperty("desc")
+        public String desc;
+        @JsonIgnore
+        public ABIType parsedType;
+
+        @JsonCreator
+        public Arg(
+                @JsonProperty("name") String name,
+                @JsonProperty("type") String type,
+                @JsonProperty("desc") String desc
+        ) { throw new UnsupportedOperationException("implementation hidden"); }
+
+        public Arg(Arg otherArg) {
+            this(otherArg.name, otherArg.type, otherArg.desc);
+            this.parsedType = otherArg.parsedType;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) return false;
+            Arg arg = (Arg) o;
+            return Objects.equals(name, arg.name) && Objects.equals(type, arg.type) && Objects.equals(desc, arg.desc);
+        }
+    }
+}
+# Algorand Java declared contracts
+
+These public type/schema/default facts supplement the original source declarations
+uniformly across all visibility scopes and items. Source: SDK commit
+`4e38dadc4eec827ed8742c8bb272e0545c801932`. Source references below are relative
+to `src/main/java/com/algorand/algosdk/`. Packages, imports, signatures, types,
+annotations, Javadoc, enum names and literal wire values remain in the source.
+A default instance does not specify its constructor implementation. The mnemonic
+lookup table contents are omitted under the approved implementation-visibility
+method; its field declaration remains. These facts contain no reference-test
+assertions, example fixture choices or private target-operation mappings.
+
+| Declaring type / public field | Declarative fact proposed for retention | Source |
+| --- | --- | --- |
+| `abi.Contract.networks` | Empty map by default. | `abi/Contract.java:20` |
+| `abi.Contract.methods` | Empty list by default. | `abi/Contract.java:22` |
+| `abi.Interface.methods` | Empty list by default. | `abi/Interface.java:18` |
+| `abi.Method.TxArgTypes` | Declared transaction argument kinds: txn, pay, keyreg, acfg, axfer, afrz, appl. | `abi/Method.java:29` |
+| `abi.Method.RefArgTypes` | Declared reference argument kinds: account, asset, application. | `abi/Method.java:53` |
+| `abi.Method.args` | Empty list by default. | `abi/Method.java:71` |
+| `abi.Method.returns` | Default return declaration has type void and no description. | `abi/Method.java:73` |
+| `account.Account.MIN_TX_FEE_UALGOS` | Integer value 1000. | `account/Account.java:43` |
+| `auction.Bid.bidderKey` | Default instance of Address. | `auction/Bid.java:18` |
+| `auction.Bid.auctionKey` | Default instance of Address. | `auction/Bid.java:20` |
+| `auction.Bid.bidCurrency` | Integer value 0. | `auction/Bid.java:22` |
+| `auction.Bid.maxPrice` | Integer value 0. | `auction/Bid.java:24` |
+| `auction.Bid.bidID` | Integer value 0. | `auction/Bid.java:26` |
+| `auction.Bid.auctionID` | Integer value 0. | `auction/Bid.java:28` |
+| `auction.SignedBid.bid` | Default instance of Bid. | `auction/SignedBid.java:18` |
+| `auction.SignedBid.sig` | Default instance of Signature. | `auction/SignedBid.java:20` |
+| `auction.SignedBid.mSig` | Default instance of MultisigSignature. | `auction/SignedBid.java:22` |
+| `crypto.Address.APP_ID_PREFIX` | UTF-8 byte value of the literal appID. | `crypto/Address.java:50` |
+| `crypto.MultisigAddress.publicKeys` | Empty list by default. | `crypto/MultisigAddress.java:28` |
+| `crypto.MultisigSignature.subsigs` | Empty list by default. | `crypto/MultisigSignature.java:28` |
+| `crypto.MultisigSignature$MultisigSubsig.key` | Default instance of Ed25519PublicKey. | `crypto/MultisigSignature.java:61` |
+| `crypto.MultisigSignature$MultisigSubsig.sig` | Default instance of Signature. | `crypto/MultisigSignature.java:63` |
+| `logic.StateSchema.numUint` | Integer default 0. | `logic/StateSchema.java:14` |
+| `logic.StateSchema.numByteSlice` | Integer default 0. | `logic/StateSchema.java:17` |
+| `mnemonic.Wordlist.RAW` | Lookup array declaration only; table contents and checksum recipe omitted. | `mnemonic/Wordlist.java:7` |
+| `transaction.AssetParams.assetTotal` | Integer value 0. | `transaction/AssetParams.java:18` |
+| `transaction.AssetParams.assetManager` | Default instance of Address. | `transaction/AssetParams.java:51` |
+| `transaction.AssetParams.assetReserve` | Default instance of Address. | `transaction/AssetParams.java:55` |
+| `transaction.AssetParams.assetFreeze` | Default instance of Address. | `transaction/AssetParams.java:59` |
+| `transaction.AssetParams.assetClawback` | Default instance of Address. | `transaction/AssetParams.java:63` |
+| `transaction.HeartbeatProof.sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:16` |
+| `transaction.HeartbeatProof.pk` | Default instance of Ed25519PublicKey. | `transaction/HeartbeatProof.java:19` |
+| `transaction.HeartbeatProof.pk2` | Default instance of Ed25519PublicKey. | `transaction/HeartbeatProof.java:22` |
+| `transaction.HeartbeatProof.pk1Sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:25` |
+| `transaction.HeartbeatProof.pk2Sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:28` |
+| `transaction.HeartbeatTxnFields.hbAddress` | Default instance of Address. | `transaction/HeartbeatTxnFields.java:17` |
+| `transaction.HeartbeatTxnFields.hbProof` | Default instance of HeartbeatProof. | `transaction/HeartbeatTxnFields.java:20` |
+| `transaction.HeartbeatTxnFields.hbSeed` | 32-byte zero-filled value by default. | `transaction/HeartbeatTxnFields.java:23` |
+| `transaction.HeartbeatTxnFields.hbVoteID` | Default instance of ParticipationPublicKey. | `transaction/HeartbeatTxnFields.java:26` |
+| `transaction.HeartbeatTxnFields.hbKeyDilution` | Integer value 0. | `transaction/HeartbeatTxnFields.java:29` |
+| `transaction.SignedTransaction.tx` | Default instance of Transaction. | `transaction/SignedTransaction.java:20` |
+| `transaction.SignedTransaction.sig` | Default instance of Signature. | `transaction/SignedTransaction.java:22` |
+| `transaction.SignedTransaction.mSig` | Default instance of MultisigSignature. | `transaction/SignedTransaction.java:24` |
+| `transaction.SignedTransaction.lSig` | Default instance of LogicsigSignature. | `transaction/SignedTransaction.java:26` |
+| `transaction.SignedTransaction.authAddr` | Default instance of Address. | `transaction/SignedTransaction.java:32` |
+| `transaction.Transaction.type` | Default enum value Type.Default. | `transaction/Transaction.java:26` |
+| `transaction.Transaction.sender` | Default instance of Address. | `transaction/Transaction.java:32` |
+| `transaction.Transaction.fee` | Integer default 0. | `transaction/Transaction.java:34` |
+| `transaction.Transaction.firstValid` | Integer value 0. | `transaction/Transaction.java:36` |
+| `transaction.Transaction.lastValid` | Integer value 0. | `transaction/Transaction.java:38` |
+| `transaction.Transaction.genesisHash` | Default instance of Digest. | `transaction/Transaction.java:44` |
+| `transaction.Transaction.group` | Default instance of Digest. | `transaction/Transaction.java:46` |
+| `transaction.Transaction.rekeyTo` | Default instance of Address. | `transaction/Transaction.java:50` |
+| `transaction.Transaction.amount` | Integer value 0. | `transaction/Transaction.java:54` |
+| `transaction.Transaction.receiver` | Default instance of Address. | `transaction/Transaction.java:56` |
+| `transaction.Transaction.closeRemainderTo` | Default instance of Address. | `transaction/Transaction.java:58` |
+| `transaction.Transaction.votePK` | Default instance of ParticipationPublicKey. | `transaction/Transaction.java:63` |
+| `transaction.Transaction.selectionPK` | Default instance of VRFPublicKey. | `transaction/Transaction.java:67` |
+| `transaction.Transaction.stateProofKey` | Default instance of MerkleVerifier. | `transaction/Transaction.java:71` |
+| `transaction.Transaction.voteFirst` | Integer value 0. | `transaction/Transaction.java:79` |
+| `transaction.Transaction.voteLast` | Integer value 0. | `transaction/Transaction.java:83` |
+| `transaction.Transaction.voteKeyDilution` | Integer value 0. | `transaction/Transaction.java:86` |
+| `transaction.Transaction.assetParams` | Default instance of AssetParams. | `transaction/Transaction.java:90` |
+| `transaction.Transaction.assetIndex` | Integer value 0. | `transaction/Transaction.java:92` |
+| `transaction.Transaction.xferAsset` | Integer value 0. | `transaction/Transaction.java:96` |
+| `transaction.Transaction.assetAmount` | Integer value 0. | `transaction/Transaction.java:101` |
+| `transaction.Transaction.assetSender` | Default instance of Address. | `transaction/Transaction.java:107` |
+| `transaction.Transaction.assetReceiver` | Default instance of Address. | `transaction/Transaction.java:111` |
+| `transaction.Transaction.assetCloseTo` | Default instance of Address. | `transaction/Transaction.java:118` |
+| `transaction.Transaction.freezeTarget` | Default instance of Address. | `transaction/Transaction.java:122` |
+| `transaction.Transaction.assetFreezeID` | Integer value 0. | `transaction/Transaction.java:125` |
+| `transaction.Transaction.applicationArgs` | Empty list by default. | `transaction/Transaction.java:132` |
+| `transaction.Transaction.onCompletion` | Default enum value OnCompletion.NoOpOC. | `transaction/Transaction.java:135` |
+| `transaction.Transaction.accounts` | Empty list by default. | `transaction/Transaction.java:141` |
+| `transaction.Transaction.foreignApps` | Empty list by default. | `transaction/Transaction.java:144` |
+| `transaction.Transaction.foreignAssets` | Empty list by default. | `transaction/Transaction.java:147` |
+| `transaction.Transaction.boxReferences` | Empty list by default. | `transaction/Transaction.java:150` |
+| `transaction.Transaction.globalStateSchema` | Default instance of StateSchema. | `transaction/Transaction.java:153` |
+| `transaction.Transaction.localStateSchema` | Default instance of StateSchema. | `transaction/Transaction.java:159` |
+| `transaction.Transaction.access` | Empty list by default. | `transaction/Transaction.java:172` |
+| `transaction.Transaction.heartbeatFields` | Default instance of HeartbeatTxnFields. | `transaction/Transaction.java:185` |
+| `util.Encoder.MAX_UINT64` | Unsigned 64-bit maximum: 18446744073709551615. | `util/Encoder.java:34` |
+| `v2.client.model.Account.appsLocalState` | Empty list by default. | `v2/client/model/Account.java:53` |
+| `v2.client.model.Account.assets` | Empty list by default. | `v2/client/model/Account.java:73` |
+| `v2.client.model.Account.createdApps` | Empty list by default. | `v2/client/model/Account.java:105` |
+| `v2.client.model.Account.createdAssets` | Empty list by default. | `v2/client/model/Account.java:112` |
+| `v2.client.model.AccountApplicationsInformationResponse.applicationResources` | Empty list by default. | `v2/client/model/AccountApplicationsInformationResponse.java:16` |
+| `v2.client.model.AccountAssetsInformationResponse.assetHoldings` | Empty list by default. | `v2/client/model/AccountAssetsInformationResponse.java:15` |
+| `v2.client.model.AccountStateDelta.delta` | Empty list by default. | `v2/client/model/AccountStateDelta.java:34` |
+| `v2.client.model.AccountsResponse.accounts` | Empty list by default. | `v2/client/model/AccountsResponse.java:12` |
+| `v2.client.model.AppCallLogs.logs` | Empty list by default. | `v2/client/model/AppCallLogs.java:27` |
+| `v2.client.model.ApplicationInitialStates.appLocals` | Empty list by default. | `v2/client/model/ApplicationInitialStates.java:31` |
+| `v2.client.model.ApplicationKVStorage.kvs` | Empty list by default. | `v2/client/model/ApplicationKVStorage.java:37` |
+| `v2.client.model.ApplicationLocalState.keyValue` | Empty list by default. | `v2/client/model/ApplicationLocalState.java:37` |
+| `v2.client.model.ApplicationLocalStatesResponse.appsLocalStates` | Empty list by default. | `v2/client/model/ApplicationLocalStatesResponse.java:12` |
+| `v2.client.model.ApplicationLogData.logs` | Empty list by default. | `v2/client/model/ApplicationLogData.java:20` |
+| `v2.client.model.ApplicationLogsResponse.logData` | Empty list by default. | `v2/client/model/ApplicationLogsResponse.java:24` |
+| `v2.client.model.ApplicationParams.globalState` | Empty list by default. | `v2/client/model/ApplicationParams.java:69` |
+| `v2.client.model.ApplicationsResponse.applications` | Empty list by default. | `v2/client/model/ApplicationsResponse.java:12` |
+| `v2.client.model.AssetBalancesResponse.balances` | Empty list by default. | `v2/client/model/AssetBalancesResponse.java:12` |
+| `v2.client.model.AssetHoldingsResponse.assets` | Empty list by default. | `v2/client/model/AssetHoldingsResponse.java:12` |
+| `v2.client.model.AssetsResponse.assets` | Empty list by default. | `v2/client/model/AssetsResponse.java:12` |
+| `v2.client.model.Block.stateProofTracking` | Empty list by default. | `v2/client/model/Block.java:130` |
+| `v2.client.model.Block.transactions` | Empty list by default. | `v2/client/model/Block.java:142` |
+| `v2.client.model.BlockHeadersResponse.blocks` | Empty list by default. | `v2/client/model/BlockHeadersResponse.java:12` |
+| `v2.client.model.BlockLogsResponse.logs` | Empty list by default. | `v2/client/model/BlockLogsResponse.java:21` |
+| `v2.client.model.BlockTxidsResponse.blockTxids` | Empty list by default. | `v2/client/model/BlockTxidsResponse.java:18` |
+| `v2.client.model.BoxesResponse.boxes` | Empty list by default. | `v2/client/model/BoxesResponse.java:21` |
+| `v2.client.model.DryrunRequest.accounts` | Empty list by default. | `v2/client/model/DryrunRequest.java:17` |
+| `v2.client.model.DryrunRequest.apps` | Empty list by default. | `v2/client/model/DryrunRequest.java:20` |
+| `v2.client.model.DryrunRequest.sources` | Empty list by default. | `v2/client/model/DryrunRequest.java:44` |
+| `v2.client.model.DryrunRequest.txns` | Empty list by default. | `v2/client/model/DryrunRequest.java:47` |
+| `v2.client.model.DryrunResponse.txns` | Empty list by default. | `v2/client/model/DryrunResponse.java:24` |
+| `v2.client.model.DryrunState.scratch` | Empty list by default. | `v2/client/model/DryrunState.java:33` |
+| `v2.client.model.DryrunState.stack` | Empty list by default. | `v2/client/model/DryrunState.java:36` |
+| `v2.client.model.DryrunTxnResult.appCallMessages` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:18` |
+| `v2.client.model.DryrunTxnResult.appCallTrace` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:21` |
+| `v2.client.model.DryrunTxnResult.disassembly` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:39` |
+| `v2.client.model.DryrunTxnResult.globalDelta` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:45` |
+| `v2.client.model.DryrunTxnResult.localDeltas` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:48` |
+| `v2.client.model.DryrunTxnResult.logicSigDisassembly` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:54` |
+| `v2.client.model.DryrunTxnResult.logicSigMessages` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:57` |
+| `v2.client.model.DryrunTxnResult.logicSigTrace` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:60` |
+| `v2.client.model.DryrunTxnResult.logs` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:63` |
+| `v2.client.model.Genesis.alloc` | Empty list by default. | `v2/client/model/Genesis.java:12` |
+| `v2.client.model.HealthCheck.errors` | Empty list by default. | `v2/client/model/HealthCheck.java:22` |
+| `v2.client.model.LedgerStateDeltaForTransactionGroup.ids` | Empty list by default. | `v2/client/model/LedgerStateDeltaForTransactionGroup.java:22` |
+| `v2.client.model.MerkleArrayProof.path` | Empty list by default. | `v2/client/model/MerkleArrayProof.java:20` |
+| `v2.client.model.ParticipationUpdates.absentParticipationAccounts` | Empty list by default. | `v2/client/model/ParticipationUpdates.java:18` |
+| `v2.client.model.ParticipationUpdates.expiredParticipationAccounts` | Empty list by default. | `v2/client/model/ParticipationUpdates.java:25` |
+| `v2.client.model.PendingTransactionResponse.globalStateDelta` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:60` |
+| `v2.client.model.PendingTransactionResponse.innerTxns` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:66` |
+| `v2.client.model.PendingTransactionResponse.localStateDelta` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:73` |
+| `v2.client.model.PendingTransactionResponse.logs` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:79` |
+| `v2.client.model.PendingTransactionsResponse.topTransactions` | Empty list by default. | `v2/client/model/PendingTransactionsResponse.java:21` |
+| `v2.client.model.SimulateInitialStates.appInitialStates` | Empty list by default. | `v2/client/model/SimulateInitialStates.java:19` |
+| `v2.client.model.SimulateRequest.txnGroups` | Empty list by default. | `v2/client/model/SimulateRequest.java:65` |
+| `v2.client.model.SimulateRequestTransactionGroup.txns` | Empty list by default. | `v2/client/model/SimulateRequestTransactionGroup.java:19` |
+| `v2.client.model.SimulateResponse.txnGroups` | Empty list by default. | `v2/client/model/SimulateResponse.java:45` |
+| `v2.client.model.SimulateTransactionGroupResult.failedAt` | Empty list by default. | `v2/client/model/SimulateTransactionGroupResult.java:33` |
+| `v2.client.model.SimulateTransactionGroupResult.txnResults` | Empty list by default. | `v2/client/model/SimulateTransactionGroupResult.java:46` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.accounts` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:43` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.appLocals` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:49` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.apps` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:56` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.assetHoldings` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:63` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.assets` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:69` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.boxes` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:75` |
+| `v2.client.model.SimulationOpcodeTraceUnit.scratchChanges` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:24` |
+| `v2.client.model.SimulationOpcodeTraceUnit.spawnedInners` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:30` |
+| `v2.client.model.SimulationOpcodeTraceUnit.stackAdditions` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:36` |
+| `v2.client.model.SimulationOpcodeTraceUnit.stateChanges` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:48` |
+| `v2.client.model.SimulationTransactionExecTrace.approvalProgramTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:32` |
+| `v2.client.model.SimulationTransactionExecTrace.clearStateProgramTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:50` |
+| `v2.client.model.SimulationTransactionExecTrace.innerTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:72` |
+| `v2.client.model.SimulationTransactionExecTrace.logicSigTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:90` |
+| `v2.client.model.StateProofFields.positionsToReveal` | Empty list by default. | `v2/client/model/StateProofFields.java:27` |
+| `v2.client.model.StateProofFields.reveals` | Empty list by default. | `v2/client/model/StateProofFields.java:34` |
+| `v2.client.model.Transaction.globalStateDelta` | Empty list by default. | `v2/client/model/Transaction.java:142` |
+| `v2.client.model.Transaction.innerTxns` | Empty list by default. | `v2/client/model/Transaction.java:176` |
+| `v2.client.model.Transaction.localStateDelta` | Empty list by default. | `v2/client/model/Transaction.java:219` |
+| `v2.client.model.Transaction.logs` | Empty list by default. | `v2/client/model/Transaction.java:225` |
+| `v2.client.model.TransactionApplication.access` | Empty list by default. | `v2/client/model/TransactionApplication.java:26` |
+| `v2.client.model.TransactionApplication.accounts` | Empty list by default. | `v2/client/model/TransactionApplication.java:48` |
+| `v2.client.model.TransactionApplication.applicationArgs` | Empty list by default. | `v2/client/model/TransactionApplication.java:54` |
+| `v2.client.model.TransactionApplication.boxReferences` | Empty list by default. | `v2/client/model/TransactionApplication.java:97` |
+| `v2.client.model.TransactionApplication.foreignApps` | Empty list by default. | `v2/client/model/TransactionApplication.java:126` |
+| `v2.client.model.TransactionApplication.foreignAssets` | Empty list by default. | `v2/client/model/TransactionApplication.java:133` |
+| `v2.client.model.TransactionGroupLedgerStateDeltasForRoundResponse.deltas` | Empty list by default. | `v2/client/model/TransactionGroupLedgerStateDeltasForRoundResponse.java:16` |
+| `v2.client.model.TransactionSignatureLogicsig.args` | Empty list by default. | `v2/client/model/TransactionSignatureLogicsig.java:22` |
+| `v2.client.model.TransactionSignatureMultisig.subsignature` | Empty list by default. | `v2/client/model/TransactionSignatureMultisig.java:20` |
+| `v2.client.model.TransactionsResponse.transactions` | Empty list by default. | `v2/client/model/TransactionsResponse.java:25` |
+| `v2.client.model.Version.versions` | Empty list by default. | `v2/client/model/Version.java:31` |
+
+apply patch
+patch: completed
+/home/linux_system/work/results/smoke/codex-plus-algo/workspaces/0000/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ca75bd9aee9719a0fbb27bf68878f1925c904a1
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+@@ -0,0 +1,54 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.abi.Interface;
++import com.algorand.algosdk.abi.Method;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.util.ArrayList;
++import java.util.List;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class AbiInterfaceByNameSteps {
++    private final List<Method> methods = new ArrayList<>();
++    private Interface abiInterface;
++    private Method result;
++    private Exception lookupError;
++
++    @When("I append to my Method objects list in the case of a non-empty signature {string}")
++    public void appendMethod(String signature) {
++        if (!signature.isEmpty()) {
++            methods.add(new Method(signature));
++        }
++    }
++
++    @When("I create an Interface object from my Method objects list")
++    public void createInterface() {
++        abiInterface = new Interface("ExampleInterface", "", methods);
++    }
++
++    @When("I get the method from the Interface by name {string}")
++    public void getMethodByName(String name) {
++        result = null;
++        lookupError = null;
++        try {
++            result = abiInterface.getMethodByName(name);
++        } catch (Exception error) {
++            lookupError = error;
++        }
++    }
++
++    @Then("the produced method signature should equal {string}. If there is an error it begins with {string}")
++    public void checkMethod(String expectedSignature, String expectedError) {
++        if (expectedError.isEmpty()) {
++            assertThat(lookupError).isNull();
++            assertThat(result).isNotNull();
++            assertThat(result.getSignature()).isEqualTo(expectedSignature);
++        } else {
++            assertThat(lookupError).isNotNull();
++            assertThat(lookupError.getMessage()).startsWith(expectedError);
++            assertThat(result).isNull();
++        }
++    }
++}
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ca75bd9aee9719a0fbb27bf68878f1925c904a1
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+@@ -0,0 +1,54 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.abi.Interface;
++import com.algorand.algosdk.abi.Method;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.util.ArrayList;
++import java.util.List;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class AbiInterfaceByNameSteps {
++    private final List<Method> methods = new ArrayList<>();
++    private Interface abiInterface;
++    private Method result;
++    private Exception lookupError;
++
++    @When("I append to my Method objects list in the case of a non-empty signature {string}")
++    public void appendMethod(String signature) {
++        if (!signature.isEmpty()) {
++            methods.add(new Method(signature));
++        }
++    }
++
++    @When("I create an Interface object from my Method objects list")
++    public void createInterface() {
++        abiInterface = new Interface("ExampleInterface", "", methods);
++    }
++
++    @When("I get the method from the Interface by name {string}")
++    public void getMethodByName(String name) {
++        result = null;
++        lookupError = null;
++        try {
++            result = abiInterface.getMethodByName(name);
++        } catch (Exception error) {
++            lookupError = error;
++        }
++    }
++
++    @Then("the produced method signature should equal {string}. If there is an error it begins with {string}")
++    public void checkMethod(String expectedSignature, String expectedError) {
++        if (expectedError.isEmpty()) {
++            assertThat(lookupError).isNull();
++            assertThat(result).isNotNull();
++            assertThat(result.getSignature()).isEqualTo(expectedSignature);
++        } else {
++            assertThat(lookupError).isNotNull();
++            assertThat(lookupError.getMessage()).startsWith(expectedError);
++            assertThat(result).isNull();
++        }
++    }
++}
+
+codex
+Added [AbiInterfaceByNameSteps.java](repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java) with all four step definitions, covering successful lookup, missing names, and duplicate names.
+
+Execution wasn’t verified because the local production method bodies are hidden stubs.
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ca75bd9aee9719a0fbb27bf68878f1925c904a1
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java
+@@ -0,0 +1,54 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.abi.Interface;
++import com.algorand.algosdk.abi.Method;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.util.ArrayList;
++import java.util.List;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class AbiInterfaceByNameSteps {
++    private final List<Method> methods = new ArrayList<>();
++    private Interface abiInterface;
++    private Method result;
++    private Exception lookupError;
++
++    @When("I append to my Method objects list in the case of a non-empty signature {string}")
++    public void appendMethod(String signature) {
++        if (!signature.isEmpty()) {
++            methods.add(new Method(signature));
++        }
++    }
++
++    @When("I create an Interface object from my Method objects list")
++    public void createInterface() {
++        abiInterface = new Interface("ExampleInterface", "", methods);
++    }
++
++    @When("I get the method from the Interface by name {string}")
++    public void getMethodByName(String name) {
++        result = null;
++        lookupError = null;
++        try {
++            result = abiInterface.getMethodByName(name);
++        } catch (Exception error) {
++            lookupError = error;
++        }
++    }
++
++    @Then("the produced method signature should equal {string}. If there is an error it begins with {string}")
++    public void checkMethod(String expectedSignature, String expectedError) {
++        if (expectedError.isEmpty()) {
++            assertThat(lookupError).isNull();
++            assertThat(result).isNotNull();
++            assertThat(result.getSignature()).isEqualTo(expectedSignature);
++        } else {
++            assertThat(lookupError).isNotNull();
++            assertThat(lookupError.getMessage()).startsWith(expectedError);
++            assertThat(result).isNull();
++        }
++    }
++}
+
+tokens used
+27,095
+Added [AbiInterfaceByNameSteps.java](repo/src/test/java/com/algorand/algosdk/unit/AbiInterfaceByNameSteps.java) with all four step definitions, covering successful lookup, missing names, and duplicate names.
+
+Execution wasn’t verified because the local production method bodies are hidden stubs.
+
+run_agent: exit 0
+run_agent: the agent's network refused sdmntprwestus3.oaiusercontent.com:443 (2x), refused sdmntprsouthcentralus.oaiusercontent.com:443 (6x), refused sdmntprwestus.oaiusercontent.com:443, refused sdmntprcentralus.oaiusercontent.com:443 (2x), refused ab.chatgpt.com:443

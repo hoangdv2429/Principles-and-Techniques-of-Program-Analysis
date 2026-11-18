@@ -1,0 +1,9 @@
+# 2026-11-17T17:08:47+07:00 $ /home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-python-docx-3.jsonl /home/linux_system/work/results/smoke/codex-plus-1
+1 instance(s) already have a prediction in /home/linux_system/work/results/smoke/codex-plus-1/predictions.jsonl; skipping them
+[1] python-docx/features/api-open-document.feature:7
+[1] network: refused sdmntprwestus3.oaiusercontent.com:443 (2x), refused sdmntprsouthcentralus.oaiusercontent.com:443 (6x), refused sdmntprwestus.oaiusercontent.com:443, refused sdmntprcentralus.oaiusercontent.com:443 (2x), refused ab.chatgpt.com:443
+[1] exit 0, 1 file(s); log /home/linux_system/work/results/smoke/codex-plus-1/workspaces/0001.log
+[2] python-docx/features/blk-add-paragraph.feature:6
+[2] network: refused sdmntprwestus3.oaiusercontent.com:443 (2x), refused sdmntprsouthcentralus.oaiusercontent.com:443 (6x), refused sdmntprwestus.oaiusercontent.com:443, refused sdmntprcentralus.oaiusercontent.com:443 (2x), refused ab.chatgpt.com:443
+[2] exit 0, 1 file(s); log /home/linux_system/work/results/smoke/codex-plus-1/workspaces/0002.log
+# 2026-11-17T17:10:30+07:00 rc=0

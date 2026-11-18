@@ -1,0 +1,20 @@
+# Bí mật — token đăng nhập ChatGPT/Codex
+codex-home/
+**/auth.json
+.env
+# Môi trường và binary cài cục bộ (dựng lại theo results/2026-11-17_env-check.md)
+.venv/
+tools/codex/
+tools/docker
+tools/docker-29.9.3/
+tools/bwrap/
+tools/src/
+# Repo bên ngoài: ghi commit trong EXTERNAL.md thay vì commit lại
+Req2Test-Bench/
+DevEval/
+master-ba/
+r2t-ws/
+__pycache__/
+*.pyc
+# Dấu chạy tạm của pipeline
+results/**/*.done

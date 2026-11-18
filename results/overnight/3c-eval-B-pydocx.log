@@ -1,0 +1,30 @@
+# 2026-11-18T00:54:51+07:00 $ evalrun python-docx /home/linux_system/r2t-work/overnight/B-python-docx-5/predictions.jsonl /home/linux_system/work/results/overnight/inputs/eval-B-pydocx.ids.txt overnight-B-pydocx-5 4
+== python-docx/th: 5 instance(s), 5 prediction(s)
+env: bringing up 4 worker(s) for python-docx
+== env python-docx: environment e0810b00b in /home/linux_system/.req2test/envs/python-docx/e0810b00b (K=4)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 4 workers
+== env python-docx: environment e0810b00b is up and qualified (4 workers)
+execute: 5 instances, 0 already done, 5 to run on 4 worker(s)
+[1/2] python-docx/features/doc-access-sections.feature:7 -> passed (0.7s/item)
+[1/1] python-docx/features/sty-latent-add-del.feature:14 -> passed (0.7s/item)
+[1/1] python-docx/features/tbl-cell-text.feature:6 -> passed (0.8s/item)
+[1/1] python-docx/features/doc-styles.feature:7 -> passed (0.8s/item)
+[2/2] python-docx/features/tbl-item-access.feature:16 -> failed (0.7s/item)
+execute: worker 0: 2 instance(s), outcomes {'passed': 1, 'failed': 1}
+execute: worker 1: 1 instance(s), outcomes {'passed': 1}
+execute: worker 2: 1 instance(s), outcomes {'passed': 1}
+execute: worker 3: 1 instance(s), outcomes {'passed': 1}
+mutate: baseline of 4 passing instance(s)
+mutate: 4 passing instance(s), 466 G pairs, 0 already done, 466 to run
+mutate: worker 0: 117 pair(s), killed=116 survived=1 dropped=0, 73.0 s
+mutate: worker 1: 117 pair(s), killed=117 survived=0 dropped=0, 73.1 s
+mutate: worker 2: 116 pair(s), killed=114 survived=2 dropped=0, 72.4 s
+mutate: worker 3: 116 pair(s), killed=116 survived=0 dropped=0, 72.6 s
+python-docx/th: stages done in 88 s
+python-docx/th: pass 4/5, kill_complete 2/5, API F1 (passing) 0.8617216117216117, coverage J (passing) 0.9349979809809016
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/overnight-B-pydocx-5/summary.json and /home/linux_system/.req2test/runs/overnight-B-pydocx-5/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 80.0  KillComplete@1 40.0  API F1 68.9  Coverage J 74.8  Mutation R 79.5
+wrote /home/linux_system/.req2test/runs/overnight-B-pydocx-5/summary.json and /home/linux_system/.req2test/runs/overnight-B-pydocx-5/report.md

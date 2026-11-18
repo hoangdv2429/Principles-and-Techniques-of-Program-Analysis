@@ -1,0 +1,2610 @@
+OpenAI Codex v0.161.0
+--------
+workdir: /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1ea9b-0ea1-79c0-9737-15d3f2fc6538
+--------
+user
+All Cucumber test code has been removed from the Algorand Java SDK repository. Write the Java step-definition code that makes ONE scenario run and pass against the unmodified production code.
+
+Feature: Rekey
+
+The scenario to implement:
+
+  Scenario Outline: Create and sign a rekeying transaction
+    Given payment transaction parameters <fee> <fv> <lv> "<gh>" "<to>" "<close>" <amt> "<gen>" "<note>"
+    And mnemonic for private key "<mn>"
+    When I create the flat fee payment transaction
+    And I add a rekeyTo field with address "<rekeyTo>"
+    And I sign the transaction with the private key
+    Then the signed transaction should equal the golden "<golden>"
+
+Return the step-definition code (and any helper it needs) that makes this scenario pass.
+
+Target interfaces -- the product methods this scenario's actions and checks call. They are declared in the repository; how to reach them (setup, fixtures, helpers, test data) is part of the task.
+  com.algorand.algosdk.account.Account
+    - com.algorand.algosdk.crypto.Address getAddress()
+    - com.algorand.algosdk.transaction.SignedTransaction signTransaction(com.algorand.algosdk.transaction.Transaction)
+  com.algorand.algosdk.builder.transaction.TransactionBuilder
+    - com.algorand.algosdk.transaction.Transaction build()
+  com.algorand.algosdk.builder.transaction.TransactionParametersBuilder
+    - com.algorand.algosdk.builder.transaction.TransactionParametersBuilder rekey(java.lang.String)
+    - com.algorand.algosdk.builder.transaction.TransactionParametersBuilder sender(com.algorand.algosdk.crypto.Address)
+  com.algorand.algosdk.util.Encoder
+    - java.lang.String encodeToBase64(byte[])
+    - byte[] encodeToMsgPack(java.lang.Object)
+
+Repository file to place code under: src/test/java/com/algorand/algosdk/unit/... (item algorand-sdk/features/unit/rekey.feature:4).
+
+How your work is collected:
+* Only files under `repo/src/test/java/com/algorand/algosdk/unit/` are accepted. Repo-wide removal deleted those directories, so create whatever path you need; `RunCucumberUnitTest.java`, `utils/` and `src/test/resources/programs/` are what remain.
+* Production code is never accepted. Anything you change outside `repo/src/test/java/com/algorand/algosdk/unit/` is discarded.
+
+The repository is in `./repo`: production code, the other `.feature` files, and the retained unit runner and helper classes, plus the composed unit fixtures.
+
+The scenario can be run from this workspace.
+
+You write executable Cucumber test code for the Algorand Java SDK (Maven, JDK 11).
+
+All test code has been removed from the repository. Given one Gherkin scenario, produce the Java step-definition code that makes exactly that scenario run and pass against the unmodified production code.
+
+Facts about the environment you cannot see:
+
+* Step definitions are public methods on plain Java classes, annotated with `io.cucumber.java.en.Given`, `@When`, `@Then`, `@And` or `@But`. The Given/When/Then keyword is irrelevant to matching. Put unit-domain definitions in `com.algorand.algosdk.unit`; the retained runner also scans `com.algorand.algosdk.cucumber.shared`.
+* Patterns are Cucumber Expressions. `{string}`, `{int}`, `{long}` and `{word}` are built in; a pattern that starts and ends with `/` is treated as a regular expression.
+* The scenario's `Background` steps run before it and need definitions too.
+* Shared state is constructor-injected by cucumber-picocontainer. Declare a public constructor taking another glue class when steps must share an object; instances are scoped to one scenario.
+* `RunCucumberUnitTest.java` and the helper classes under `unit/utils/` are retained. Do not redeclare the runner. `ClientMocker` and `TestingUtils` may be imported from `com.algorand.algosdk.unit.utils`.
+* Assertions use AssertJ (`import static org.assertj.core.api.Assertions.assertThat;`) or JUnit. Let assertion failures propagate so Cucumber records the step as failed.
+* The SDK under test is `src/main/java/com/algorand/algosdk/**`. Production code and composed `.feature` files are never accepted as an answer.
+* Scenario fixtures remain under `src/test/resources/`, including the generated response directories, `programs/`, `stateproof/`, the v2 client response directories and the two multisig transaction files. Use the paths named by the scenario text.
+* In the separate execution repository, the build is Maven in a JDK 11 runtime and compiles the project at its pinned Java 8 release level. Its test classpath contains Cucumber-JVM 6.6.0, cucumber-picocontainer, JUnit and AssertJ; pom.xml is production and changes to it are discarded.
+* This workspace supports reading, searching, editing, and syntax parsing. It is a provisioned application runtime for the code in `./repo`; nothing here is executed by the harness. The harness executes your final submitted test artifacts against a separate, complete implementation after generation ends. You receive no harness execution feedback during generation.
+* TARGET_CONTRACTS.md contains the reviewed public API and configuration supplement supplied in every visibility view. It is context for writing tests; edits to it are not submitted.
+* Implementation visibility: the reviewed target bodies, including behavior-bearing delegated helpers and selected executable initializers, are hidden; declarations and permitted surrounding implementations remain visible.
+
+
+2026-11-17T17:43:13.810450Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.consensus.app/mcp)")))
+2026-11-17T17:43:14.063046Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.consensus.app/mcp)")))
+2026-11-17T17:43:15.066052Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.consensus.app/mcp)")))
+codex
+I’ll check the rekey feature, retained helpers, and builder APIs, then add the step definitions under the accepted test path.
+exec
+/usr/bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g 'TARGET_CONTRACTS.md' -g '*rekey*' -g '*RunCucumberUnitTest*' -g 'pom.xml' -g '*TestingUtils*' -g '*ClientMocker*'" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001
+ succeeded in 0ms:
+/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001
+repo/pom.xml
+repo/TARGET_CONTRACTS.md
+repo/src/test/resources/com/algorand/algosdk/unit/rekey.feature
+repo/src/test/resources/com/algorand/algosdk/integration/rekey.feature
+repo/src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java
+repo/src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java
+repo/src/test/java/com/algorand/algosdk/unit/utils/ClientMocker.java
+
+exec
+/usr/bin/bash -lc "rg -n 'payment\\(|flatFee|firstValid|lastValid|genesis|note\\(|amount\\(|receiver\\(|closeRemainder|rekey\\(|sender\\(|Account\\(' src/main/java/com/algorand/algosdk/{builder/transaction,account/Account.java} && cat src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java && cat pom.xml" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+ succeeded in 0ms:
+src/main/java/com/algorand/algosdk/account/Account.java:48:    public Account() throws NoSuchAlgorithmException {
+src/main/java/com/algorand/algosdk/account/Account.java:57:    public Account(byte[] seed) throws NoSuchAlgorithmException { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/account/Account.java:59:    public Account(String mnemonic) throws GeneralSecurityException { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/account/Account.java:62:    private Account(SecureRandom randomSrc) throws NoSuchAlgorithmException { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/account/Account.java:65:    public Account(KeyPair pkPair) {
+src/main/java/com/algorand/algosdk/account/Account.java:76:    public Account(PrivateKey pk) throws NoSuchAlgorithmException {
+src/main/java/com/algorand/algosdk/account/Account.java:227:                            new Account().rawSignBytes(
+src/main/java/com/algorand/algosdk/builder/transaction/AssetDestroyTransactionBuilder.java:13: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetDestroyTransactionBuilder.java:16: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetDestroyTransactionBuilder.java:18: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/AssetFreezeTransactionBuilder.java:17: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetFreezeTransactionBuilder.java:20: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetFreezeTransactionBuilder.java:22: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/AssetTransferTransactionBuilder.java:19: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetTransferTransactionBuilder.java:25: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetTransferTransactionBuilder.java:27: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:16: *     firstValid
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:17: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:20: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:22: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:58:    public T acceptingAccount(Address acceptingAccount) {
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:68:    public T acceptingAccount(String acceptingAccount) {
+src/main/java/com/algorand/algosdk/builder/transaction/AssetAcceptTransactionBuilder.java:82:    public T acceptingAccount(byte[] acceptingAccount) {
+src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java:16: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java:28: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java:30: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java:65:        Objects.requireNonNull(firstValid, "firstValid is required");
+src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java:66:        Objects.requireNonNull(lastValid, "lastValid is required");
+src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java:67:        Objects.requireNonNull(genesisHash, "genesisHash is required");
+src/main/java/com/algorand/algosdk/builder/transaction/AssetConfigureTransactionBuilder.java:14: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetConfigureTransactionBuilder.java:23: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetConfigureTransactionBuilder.java:25: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java:178:        return new MethodCallParamsFactory(appID, method, methodArgs, sender, onCompletion, note, lease, genesisID, genesisHash,
+src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java:179:                firstValid, lastValid, fee, flatFee, rekeyTo, signer, foreignAccounts, foreignAssets, foreignApps,
+src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java:192:                                Transaction.OnCompletion onCompletion, byte[] note, byte[] lease, String genesisID, Digest genesisHash,
+src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java:193:                                BigInteger firstValid, BigInteger lastValid, BigInteger fee, BigInteger flatFee,
+src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java:199:                    onCompletion, note, lease, genesisID, genesisHash,
+src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java:200:                    firstValid, lastValid, fee, flatFee,
+src/main/java/com/algorand/algosdk/builder/transaction/AssetCreateTransactionBuilder.java:20: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetCreateTransactionBuilder.java:33: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetCreateTransactionBuilder.java:35: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/AssetCreateTransactionBuilder.java:72:            Objects.requireNonNull(firstValid, "firstValid is required.");
+src/main/java/com/algorand/algosdk/builder/transaction/AssetCreateTransactionBuilder.java:73:            Objects.requireNonNull(lastValid, "lastValid is required.");
+src/main/java/com/algorand/algosdk/builder/transaction/AssetCreateTransactionBuilder.java:74:            Objects.requireNonNull(genesisHash, "genesisHash is required.");
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:17: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:20: *     closeRemainderTo
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:23: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:25: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:33:    protected Address closeRemainderTo = null;
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:50:    public T amount(BigInteger amount) {
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:60:    public T amount(Integer amount) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:67:    public T amount(Long amount) {
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:78:    public T receiver(Address receiver) {
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:88:    public T receiver(String receiver) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:95:    public T receiver(byte[] receiver) {
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:101:     * Set the closeRemainderTo account. This account will receive any remaining balance in the sender account after the amount has been removed.
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:102:     * @param closeRemainderTo The closeRemainderTo account.
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:105:    public T closeRemainderTo(Address closeRemainderTo) {
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:106:        this.closeRemainderTo = closeRemainderTo;
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:111:     * Set the closeRemainderTo account in the human-readable address format. This account will receive any remaining balance in the sender account after the amount has been removed.
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:112:     * @param closeRemainderTo The closeRemainderTo account.
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:115:    public T closeRemainderTo(String closeRemainderTo) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:118:     * Set the closeRemainderTo account in the raw 32 byte format. This account will receive any remaining balance in the sender account after the amount has been removed.
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:119:     * @param closeRemainderTo The closeRemainderTo account.
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:122:    public T closeRemainderTo(byte[] closeRemainderTo) {
+src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java:123:        this.closeRemainderTo = new Address(closeRemainderTo);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:19:    protected BigInteger flatFee = null;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:20:    protected BigInteger firstValid = null;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:21:    protected BigInteger lastValid = null;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:25:    protected String genesisID = null;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:26:    protected Digest genesisHash = null;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:30:     * Initialize fee, genesisID, genesisHash, firstValid, lastValid using {@link TransactionParametersResponse} if not already set.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:41:     * Initialize fee, genesisID, genesisHash, firstValid and lastValid using {@link TransactionParametersResponse}.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:47:        genesisID(params.genesisId);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:48:        genesisHash(params.genesisHash);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:49:        firstValid(params.lastRound);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:50:        lastValid(params.lastRound + 1000);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:59:    public T sender(Address sender) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:66:    public T sender(String sender) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:80:    public T sender(byte[] sender) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:87:     * This field cannot be combined with flatFee.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:98:     * This field cannot be combined with flatFee.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:110:     * This field cannot be combined with flatFee.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:121:     * Set the flatFee. This value will be used for the transaction fee.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:125:     * @param flatFee The flatFee to use for the transaction.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:128:    public T flatFee(BigInteger flatFee) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:129:        this.flatFee = flatFee;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:134:     * Set the flatFee. This value will be used for the transaction fee.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:138:     * @param flatFee The flatFee to use for the transaction.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:141:    public T flatFee(Integer flatFee) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:144:     * Set the flatFee. This value will be used for the transaction fee.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:148:     * @param flatFee The flatFee to use for the transaction.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:151:    public T flatFee(Long flatFee) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:152:        if (flatFee < 0) throw new IllegalArgumentException("flatFee cannot be a negative value");
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:153:        this.flatFee = BigInteger.valueOf(flatFee);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:158:     * Set the firstValid value, which is the first round that this transaction is valid for.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:159:     * @param firstValid The firstValid round.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:162:    public T firstValid(BigInteger firstValid) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:163:        this.firstValid = firstValid;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:168:     * Set the firstValid value, which is the first round that this transaction is valid for.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:169:     * @param firstValid The firstValid round.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:172:    public T firstValid(Integer firstValid) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:175:     * Set the firstValid value, which is the first round that this transaction is valid for.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:176:     * @param firstValid The firstValid round.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:179:    public T firstValid(Long firstValid) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:180:        if (firstValid < 0) throw new IllegalArgumentException("firstValid cannot be a negative value");
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:181:        this.firstValid = BigInteger.valueOf(firstValid);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:186:     * Set the lastValid value, which is the last round that this transaction is valid for.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:187:     * @param lastValid The lastValid round.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:190:    public T lastValid(BigInteger lastValid) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:191:        this.lastValid = lastValid;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:196:     * Set the lastValid value, which is the last round that this transaction is valid for.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:197:     * @param lastValid The lastValid round.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:200:    public T lastValid(Integer lastValid) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:203:     * Set the lastValid value, which is the last round that this transaction is valid for.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:204:     * @param lastValid The lastValid round.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:207:    public T lastValid(Long lastValid) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:208:        if (lastValid < 0) throw new IllegalArgumentException("lastValid cannot be a negative value");
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:209:        this.lastValid = BigInteger.valueOf(lastValid);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:218:    public T note(byte[] note) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:295:    public T rekey(Address rekeyTo) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:304:    public T rekey(String rekeyTo) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:310:    public T rekey(byte[] rekeyTo) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:316:     * Set the optional genesisID. If set it is used to verify that the transaction is being submitted to the correct blockchain.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:317:     * @param genesisID The genesisID.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:320:    public T genesisID(String genesisID) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:323:     * Set the genesisHash field. It must match the hash of the genesis block and is used to verify that that the
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:325:     * @param genesisHash The genesisHash.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:328:    public T genesisHash(Digest genesisHash) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:329:        this.genesisHash = genesisHash;
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:334:     * Set the genesisHash field in its raw byte array format. It must match the hash of the genesis block and is used
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:336:     * @param genesisHash The genesisHash.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:339:    public T genesisHash(byte[] genesisHash) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:340:        this.genesisHash = new Digest(genesisHash);
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:344:     * Set the genesisHash field in a UTF8 encoded format. It must match the hash of the genesis block and is used to
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:346:     * @param genesisHash The genesisHash.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:349:    public T genesisHashUTF8(String genesisHash) {
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:350:        this.genesisHash = new Digest(genesisHash.getBytes(StandardCharsets.UTF_8));
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:355:     * Set the genesisHash field in a base64 encoded format. It must match the hash of the genesis block and is used to
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:357:     * @param genesisHash The genesisHash.
+src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java:360:    public T genesisHashB64(String genesisHash) { throw new UnsupportedOperationException("implementation hidden"); }
+src/main/java/com/algorand/algosdk/builder/transaction/AssetClawbackTransactionBuilder.java:20: *     genesisHash
+src/main/java/com/algorand/algosdk/builder/transaction/AssetClawbackTransactionBuilder.java:26: *     fee/flatFee
+src/main/java/com/algorand/algosdk/builder/transaction/AssetClawbackTransactionBuilder.java:28: *     genesisID
+src/main/java/com/algorand/algosdk/builder/transaction/AssetClawbackTransactionBuilder.java:57:        Objects.requireNonNull(firstValid, "firstValid is required.");
+src/main/java/com/algorand/algosdk/builder/transaction/AssetClawbackTransactionBuilder.java:58:        Objects.requireNonNull(lastValid, "lastValid is required.");
+src/main/java/com/algorand/algosdk/builder/transaction/AssetClawbackTransactionBuilder.java:59:        Objects.requireNonNull(genesisHash, "genesisHash is required.");
+package com.algorand.algosdk.unit.utils;
+
+import com.algorand.algosdk.util.Encoder;
+import com.algorand.algosdk.v2.client.common.Response;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.MapperFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeType;
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
+import org.apache.commons.lang3.reflect.FieldUtils;
+import org.assertj.core.api.Assertions;
+import org.msgpack.jackson.dataformat.MessagePackFactory;
+
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.util.*;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class TestingUtils {
+    static ObjectMapper mapper = new ObjectMapper();
+    static ObjectMapper msgpMapper;
+
+    static {
+        // MessagePack
+        msgpMapper = new ObjectMapper(new MessagePackFactory());
+        msgpMapper.configure(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY, true);
+        msgpMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
+        // There's some odd bug in Jackson < 2.8.? where null values are not excluded. See:
+        // https://github.com/FasterXML/jackson-databind/issues/1351. So we will
+        // also annotate all fields manually
+        msgpMapper.setSerializationInclusion(JsonInclude.Include.NON_DEFAULT);
+    }
+
+    public static <T extends Enum<?>> T searchEnum(Class<T> enumeration, String search) {
+        for (T each : enumeration.getEnumConstants()) {
+            if (each.name().compareToIgnoreCase(search) == 0) {
+                return each;
+            }
+        }
+
+        Assertions.fail("Unable to find (" + search + ") in enum " + enumeration.getName());
+        return null;
+    }
+
+    /**
+     * Used by response tests to compare a response to the input file.
+     */
+    public static void verifyResponse(Response r, File body) throws IOException {
+        String expected = new String(Files.readAllBytes(body.toPath()));
+
+        assertThat(r).isNotNull();
+        if (!r.isSuccessful()) {
+            assertThat(r.message()).isEqualTo(expected);
+        } else {
+            if (r.getContentType().contains("application/json")) {
+                verifyJsonResponse(r, expected);
+            }
+            else if (r.getContentType().contains("application/msgpack")) {
+                    verifyMsgpResponse(r, expected);
+            }
+            else {
+                Assertions.fail("Unknown content type, cannot verify: " + r.getContentType());
+            }
+        }
+    }
+
+    private static void verifyJsonResponse(Response r, String expected) throws IOException {
+        String expectedString = expected;
+        String actualString = r.toString();
+
+        JsonNode expectedNode = mapper.readTree(expectedString);
+        JsonNode actualNode = mapper.readTree(actualString);
+
+        compareNodes("root", expectedNode, actualNode);
+    }
+
+
+    private static void verifyMsgpResponse(Response r, String expected) throws IOException {
+        String actualString = r.toString();
+        byte[] expectedBytes = Encoder.decodeFromBase64(expected);
+
+        JsonNode actualNode = mapper.readTree(actualString);
+        JsonNode expectedNode = msgpMapper.readTree(expectedBytes);
+
+        compareNodes("root", expectedNode, actualNode);
+    }
+
+    /**
+     * This sort isn't perfect because:
+     * 1. it's possible to have optional keys, like 'auth-addr' which are alphabetically first.
+     * 2. it's technically possible (not in practice currently) for there to be non-unique fields,
+     *    these would require a secondary sort.
+     * TODO: If this ever becomes required one solution would be to check the current key and select
+     *       a known unique key. i.e. global-state -> sort by 'k', accounts -> sort by address, etc.
+     *       Alternatively the sort function could accept both lists and have a secondary sort.
+     */
+    private static List<JsonNode> sort(JsonNode array, String field) {
+        if (!array.isArray()){
+            Assertions.fail("bad input.");
+        }
+
+        List<JsonNode> list = new ArrayList<>();
+        Iterator<JsonNode> elements = array.elements();
+        while (elements.hasNext()) {
+            list.add(elements.next());
+        }
+        try {
+            //list.sort(Comparator.comparing(o -> o.get(field).asText()));
+            list.sort((o1, o2) -> {
+                if (field == null) {
+                    return o1.asText().compareTo(o2.asText());
+                }
+                if (o1.has(field) && o2.has(field)) {
+                    return o1.get(field).asText().compareTo(o2.get(field).asText());
+                }
+                return 0;
+            });
+        } catch (Exception e) {
+            System.out.println("Exception?!");
+        }
+
+        return list;
+    }
+
+    private static void compareNodes(String field, JsonNode expected, JsonNode actual) {
+        JsonNodeType type = null;
+
+        // If one of the objects is null, get the type from the other one.
+        if (expected == null || actual == null) {
+            if (expected != null) type = expected.getNodeType();
+            if (actual != null) type = actual.getNodeType();
+
+            // If they were both null, just return.
+            if (type == null) return;
+        }
+        // If neither is null, the types should be the same.
+        else {
+            // Allow a BINARY/STRING mismatch
+            if (expected.getNodeType() != actual.getNodeType()) {
+                if ((expected.getNodeType() == JsonNodeType.BINARY || expected.getNodeType() == JsonNodeType.STRING) &&
+                    (actual.getNodeType() == JsonNodeType.BINARY || actual.getNodeType() == JsonNodeType.STRING)) {
+                    // allow this mismatch
+                } else {
+                    assertThat(expected.getNodeType())
+                            .as("Failed to match node types: %s", field)
+                            .isEqualTo(actual.getNodeType());
+                }
+            }
+
+            type = expected.getNodeType();
+        }
+
+        // Compare primitive types or recurse complex types.
+        switch (type) {
+            // Compare each index of the array. Sort them then zip through.
+            case ARRAY:
+                {
+                   int expectedSize = (expected == null) ? 0 : expected.size();
+                   int actualSize = (actual == null) ? 0 : actual.size();
+                   assertThat(expectedSize)
+                           .as("Failed to match array sizes: %s", field)
+                           .isEqualTo(actualSize);
+
+                   if (expectedSize > 0) {
+                       String firstField = null;
+                       JsonNode n = expected.elements().next();
+
+                       // If it is an array of objects, sort by the first field.
+                       // It's possible the array is not an object. By leaving firstField as null the nodes are
+                       // converted to text and compared as strings.
+                       if (n.isObject()) {
+                           firstField = n.fieldNames().next();
+                       }
+
+                       List<JsonNode> expectedList = sort(expected, firstField);
+                       List<JsonNode> actualList = sort(actual, firstField);
+
+                       Iterator<JsonNode> expectedElements = expectedList.iterator();
+                       Iterator<JsonNode> actualElements = actualList.iterator();
+
+                       int index = 0;
+                       while (expectedElements.hasNext() && actualElements.hasNext()) {
+                           compareNodes(field + "[" + index + "]", expectedElements.next(), actualElements.next());
+                           index++;
+                       }
+                   }
+                }
+                break;
+            // Compare the objects.
+            // Allow for missing fields, pass null recursively and let the specific type decide if that is ok.
+            case OBJECT:
+                {
+                    if (expected == null || actual == null) {
+                        Assertions.fail("One of the objects it null and the other isn't empty.");
+                    }
+
+                    // Recursively compare objects field by field (allowing for nulls)
+                    Set<String> allFields = new HashSet<>();
+                    expected.fieldNames().forEachRemaining(allFields::add);
+                    actual.fieldNames().forEachRemaining(allFields::add);
+
+                    for (String nextField : allFields) {
+                        // This will be null if the nextField doesn't exist. That may be OK
+                        JsonNode expectedField = expected.get(nextField);
+                        JsonNode actualField = actual.get(nextField);
+                        compareNodes(field + "." + nextField, expectedField, actualField);
+                    }
+                }
+                break;
+            case NUMBER:
+                {
+                    int expectedValue = (expected == null) ? 0 : expected.asInt();
+                    int actualValue = (actual == null) ? 0 : actual.asInt();
+                    assertThat(actualValue)
+                            .as("Failed to match field: %s", field)
+                            .isEqualTo(expectedValue);
+                }
+                break;
+            case BOOLEAN:
+                {
+                    boolean expectedValue = (expected == null) ? false : expected.asBoolean();
+                    boolean actualValue = (actual == null) ? false : actual.asBoolean();
+                    assertThat(actualValue)
+                            .as("Failed to match field: %s", field)
+                            .isEqualTo(expectedValue);
+                }
+                break;
+            // Allow comparing binary/string together, depending on the encoding it may be required.
+            case STRING:
+            case BINARY:
+                {
+                    String expectedValue = (expected == null) ? "" : expected.asText();
+                    String actualValue = (actual == null) ? "" : actual.asText();
+
+                    if (!expectedValue.equals(actualValue)) {
+                        String decodedActual = new String(Encoder.decodeFromBase64(actualValue));
+                        String decodedExpected = new String(Encoder.decodeFromBase64(expectedValue));
+                        if (decodedExpected.equals(actualValue)) {
+                            // good, continue
+                        } else if (decodedActual.equals(expectedValue)) {
+                            // good, continue
+                        } else {
+                            Assertions.fail("Unable to find a match between ['%s'] and ['%s']", expectedValue, actualValue);
+                        }
+                    }
+                }
+                break;
+            case NULL:
+                // This is fine.
+                break;
+            case MISSING:
+            case POJO:
+                Assertions.fail("Unhandled type: " + type);
+                break;
+        }
+    }
+
+    private static URL verifyAndGetURL(String url) {
+        try {
+            return new URL(url);
+        } catch (MalformedURLException e) {
+            Assertions.fail("Malformed URL: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Used by path tests to verify that two urls are the same.
+     */
+    public static void verifyPathUrls(String url1, String url2) {
+        URL parsedURL1 = verifyAndGetURL(url1);
+        String url1NoProtocol = parsedURL1.getPath();
+        if (parsedURL1.getQuery() != null) {
+            url1NoProtocol += '?' + parsedURL1.getQuery();
+        }
+
+        String[] segments1 = url1NoProtocol.split("[&?]");
+        String[] segments2 = url2.split("[&?]");
+
+        Arrays.sort(segments1, Comparator.naturalOrder());
+        Arrays.sort(segments2, Comparator.naturalOrder());
+
+        if (segments1.length != segments2.length) {
+            Assertions.fail("Different number of parameters, "
+                    + url1NoProtocol
+                    + " != "
+                    + url2);
+        }
+
+        int s2 = 0;
+        for (String seg1 : segments1) {
+            assertThat(seg1).isEqualTo(segments2[s2]).describedAs("Parameter mismatch, "
+                    + url1NoProtocol
+                    + " != "
+                    + url2);
+            s2++;
+        }
+    }
+
+    public static boolean notEmpty(String str) {
+        return !str.isEmpty() && !str.equals("none");        
+    }
+
+    public static boolean notEmpty(Long val) {
+        return val != 0;
+    }
+}
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.algorand</groupId>
+    <artifactId>algosdk</artifactId>
+    <version>2.10.1</version>
+    <packaging>jar</packaging>
+
+    <name>${project.groupId}:${project.artifactId}</name>
+    <description>Client library for Algorand</description>
+    <url>https://github.com/algorand/java-algorand-sdk</url>
+
+    <scm>
+        <connection>scm:git:git@github.com:algorand/java-algorand-sdk.git</connection>
+        <developerConnection>scm:git:git@github.com:algorand/java-algorand-sdk.git</developerConnection>
+        <url>https://github.com/algorand/java-algorand-sdk</url>
+    </scm>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://github.com/algorand/java-algorand-sdk/blob/master/LICENSE</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <name>Benjamin Chan</name>
+            <email>ben.chan@algorand.com</email>
+        </developer>
+    </developers>
+
+    <properties>
+        <junit5.version>5.6.2</junit5.version>
+        <assertj.version>3.27.7</assertj.version>
+        <cucumber.version>6.6.0</cucumber.version>
+        <mockito.version>3.5.7</mockito.version>
+        <jackson.version>2.18.6</jackson.version>
+        <jacksonmsgp.version>0.9.9</jacksonmsgp.version>
+        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+        <maven.javadoc.plugin.version>3.2.0</maven.javadoc.plugin.version>
+        <maven.surefire.version>3.0.0-M5</maven.surefire.version>
+        <maven.site.plugin.version>3.7.1</maven.site.plugin.version>
+        <maven.project.info.reports.plugin.version>3.0.0</maven.project.info.reports.plugin.version>
+
+
+        <!-- Test sources at 1.8 to allow using JUnit5 -->
+        <java.version>1.8</java.version>
+        <java.release.version>8</java.release.version>
+        <java.test.release.version>8</java.test.release.version>
+
+        <!-- github server corresponds to entry in ~/.m2/settings.xml -->
+        <github.global.server>github</github.global.server>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    
+        <argLine></argLine>
+        <r2t.agent.argline></r2t.agent.argline>
+    </properties>
+
+    <dependencies>
+        <dependency>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-annotations</artifactId>
+          <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-core</artifactId>
+          <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.fasterxml.jackson.core</groupId>
+          <artifactId>jackson-databind</artifactId>
+          <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.google.code.gson</groupId>
+          <artifactId>gson</artifactId>
+          <version>2.8.9</version>
+        </dependency>
+        <dependency>
+          <groupId>com.squareup.okhttp</groupId>
+          <artifactId>logging-interceptor</artifactId>
+          <version>2.7.5</version>
+        </dependency>
+        <dependency>
+          <groupId>com.squareup.okhttp</groupId>
+          <artifactId>okhttp</artifactId>
+          <version>2.7.5</version>
+        </dependency>
+        <dependency>
+          <groupId>com.squareup.okio</groupId>
+          <artifactId>okio</artifactId>
+          <version>1.17.6</version>
+        </dependency>
+        <dependency>
+          <groupId>commons-codec</groupId>
+          <artifactId>commons-codec</artifactId>
+          <version>1.19.0</version>
+        </dependency>
+        <dependency>
+          <groupId>io.gsonfire</groupId>
+          <artifactId>gson-fire</artifactId>
+          <version>1.8.0</version>
+        </dependency>
+        <dependency>
+          <groupId>io.swagger</groupId>
+          <artifactId>swagger-annotations</artifactId>
+          <version>1.5.18</version>
+        </dependency>
+        <dependency>
+          <groupId>org.apache.commons</groupId>
+          <artifactId>commons-lang3</artifactId>
+          <!-- this is the last version with java 1.7 support -->
+          <version>3.18.0</version>
+        </dependency>
+        <dependency>
+          <groupId>org.bouncycastle</groupId>
+          <artifactId>bcprov-jdk15to18</artifactId>
+          <version>1.78</version>
+        </dependency>
+        <dependency>
+          <groupId>org.msgpack</groupId>
+          <artifactId>jackson-dataformat-msgpack</artifactId>
+          <version>${jacksonmsgp.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.threeten</groupId>
+          <artifactId>threetenbp</artifactId>
+          <version>1.3.5</version>
+        </dependency>
+        <dependency>
+          <groupId>com.google.guava</groupId>
+          <artifactId>guava</artifactId>
+          <version>32.0.1-android</version>
+        </dependency>
+
+        <!-- test dependencies -->
+
+        <!-- assertions library -->
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- junit 5 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- cucumber -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-junit</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- cucumber dependency injection -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- end test dependencies -->
+    </dependencies>
+
+    <build>
+      <plugins>
+        <!-- Newer version of surefire plugin for running JUnit5 tests. -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>${maven.surefire.version}</version>
+            <configuration>
+                    <argLine>@{argLine} ${r2t.agent.argline}</argLine>
+              <skipTests>true</skipTests>
+            </configuration>
+            <executions>
+              <execution>
+                <id>unit-tests</id>
+                <phase>test</phase>
+                <goals>
+                  <goal>test</goal>
+                </goals>
+                <configuration>
+                  <skipTests>false</skipTests>
+                  <includes>
+                    <include>**/*.*</include>
+                  </includes>
+                </configuration>
+              </execution>
+            </executions>
+        </plugin>
+      
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.11</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>default</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <version>${maven.compiler.plugin.version}</version>
+                        <configuration>
+                            <release>${java.release.version}</release>
+                            <testRelease>${java.test.release.version}</testRelease>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- IDE Profile: https://youtrack.jetbrains.com/issue/IDEA-85478#focus=streamItem-27-1994481.0-0 -->
+        <!-- Note: IntelliJ doesn't support different targets: https://youtrack.jetbrains.com/issue/IDEA-85478 -->
+        <!-- Automatically activated when IDEA sets a property, putting this second overrides source/target. -->
+        <profile>
+            <id>ide</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+                <property>
+                    <name>idea.maven.embedder.version</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <version>${maven.compiler.plugin.version}</version>
+                        <configuration>
+                            <release>${java.test.release.version}</release>
+                            <testRelease>${java.test.release.version}</testRelease>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <!--
+                Maven release profile.
+                'mvn clean deploy -P release'
+
+                Update settings.xml with the following server configuration:
+                  <settings>
+                   <servers>
+                     <server>
+                       <id>ossrh</id>
+                       <username>your-jira-id</username>
+                       <password>your-jira-pwd</password>
+                     </server>
+                   </servers>
+                 </settings>
+            -->
+            <id>release</id>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.7.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>true</autoPublish>
+                        </configuration>
+                    </plugin>
+
+                    <!-- generate sources jar -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>2.2.1</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <!-- generate javadoc jar -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>${maven.javadoc.plugin.version}</version>
+                        <configuration>
+                          <source>${java.version}</source>
+                          <doclint>none</doclint>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <!-- gpg signing -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>1.6</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                        <configuration>
+                            <!-- This is necessary for gpg to not try to use the pinentry programs -->
+                            <gpgArguments>
+                                <arg>--pinentry-mode</arg>
+                                <arg>loopback</arg>
+                            </gpgArguments>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>github</id>
+            <distributionManagement>
+                <repository>
+                    <id>local-mvn-repo</id> <!-- Distinct ID to avoid conflict with global 'github' ID -->
+                    <name>Temporary Staging Repository for mvn-repo branch</name>
+                    <url>file://${project.build.directory}/mvn-repo</url>
+                </repository>
+            </distributionManagement>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-deploy-plugin</artifactId>
+                        <version>2.8.1</version>
+                        <configuration>
+                            <!-- Deploy to the local file system as defined in this profile's distributionManagement -->
+                            <altDeploymentRepository>local-mvn-repo::default::file://${project.build.directory}/mvn-repo</altDeploymentRepository>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>deploy-to-local-repo</id>
+                                <phase>deploy</phase>
+                                <goals>
+                                    <goal>deploy</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>${maven.javadoc.plugin.version}</version>
+                        <configuration>
+                            <source>${java.version}</source>
+                            <doclint>none</doclint>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs-to-site</id>
+                                <goals>
+                                    <goal>javadoc</goal>
+                                </goals>
+                                <phase>site</phase> <!-- Bind to the site phase to generate Javadocs as part of mvn site -->
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-site-plugin</artifactId>
+                        <version>${maven.site.plugin.version}</version>
+                        <executions>
+                            <execution>
+                                <id>default-site</id>
+                                <phase>site</phase>
+                                <goals>
+                                    <goal>site</goal>
+                                </goals>
+                                <configuration>
+                                    <outputDirectory>${project.build.directory}/site</outputDirectory>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-project-info-reports-plugin</artifactId>
+                        <version>${maven.project.info.reports.plugin.version}</version>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>
+
+exec
+/usr/bin/bash -lc 'cat TARGET_CONTRACTS.md && cat src/test/resources/com/algorand/algosdk/unit/rekey.feature && cat src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+ succeeded in 0ms:
+# Algorand Java declared contracts
+
+These public type/schema/default facts supplement the original source declarations
+uniformly across all visibility scopes and items. Source: SDK commit
+`4e38dadc4eec827ed8742c8bb272e0545c801932`. Source references below are relative
+to `src/main/java/com/algorand/algosdk/`. Packages, imports, signatures, types,
+annotations, Javadoc, enum names and literal wire values remain in the source.
+A default instance does not specify its constructor implementation. The mnemonic
+lookup table contents are omitted under the approved implementation-visibility
+method; its field declaration remains. These facts contain no reference-test
+assertions, example fixture choices or private target-operation mappings.
+
+| Declaring type / public field | Declarative fact proposed for retention | Source |
+| --- | --- | --- |
+| `abi.Contract.networks` | Empty map by default. | `abi/Contract.java:20` |
+| `abi.Contract.methods` | Empty list by default. | `abi/Contract.java:22` |
+| `abi.Interface.methods` | Empty list by default. | `abi/Interface.java:18` |
+| `abi.Method.TxArgTypes` | Declared transaction argument kinds: txn, pay, keyreg, acfg, axfer, afrz, appl. | `abi/Method.java:29` |
+| `abi.Method.RefArgTypes` | Declared reference argument kinds: account, asset, application. | `abi/Method.java:53` |
+| `abi.Method.args` | Empty list by default. | `abi/Method.java:71` |
+| `abi.Method.returns` | Default return declaration has type void and no description. | `abi/Method.java:73` |
+| `account.Account.MIN_TX_FEE_UALGOS` | Integer value 1000. | `account/Account.java:43` |
+| `auction.Bid.bidderKey` | Default instance of Address. | `auction/Bid.java:18` |
+| `auction.Bid.auctionKey` | Default instance of Address. | `auction/Bid.java:20` |
+| `auction.Bid.bidCurrency` | Integer value 0. | `auction/Bid.java:22` |
+| `auction.Bid.maxPrice` | Integer value 0. | `auction/Bid.java:24` |
+| `auction.Bid.bidID` | Integer value 0. | `auction/Bid.java:26` |
+| `auction.Bid.auctionID` | Integer value 0. | `auction/Bid.java:28` |
+| `auction.SignedBid.bid` | Default instance of Bid. | `auction/SignedBid.java:18` |
+| `auction.SignedBid.sig` | Default instance of Signature. | `auction/SignedBid.java:20` |
+| `auction.SignedBid.mSig` | Default instance of MultisigSignature. | `auction/SignedBid.java:22` |
+| `crypto.Address.APP_ID_PREFIX` | UTF-8 byte value of the literal appID. | `crypto/Address.java:50` |
+| `crypto.MultisigAddress.publicKeys` | Empty list by default. | `crypto/MultisigAddress.java:28` |
+| `crypto.MultisigSignature.subsigs` | Empty list by default. | `crypto/MultisigSignature.java:28` |
+| `crypto.MultisigSignature$MultisigSubsig.key` | Default instance of Ed25519PublicKey. | `crypto/MultisigSignature.java:61` |
+| `crypto.MultisigSignature$MultisigSubsig.sig` | Default instance of Signature. | `crypto/MultisigSignature.java:63` |
+| `logic.StateSchema.numUint` | Integer default 0. | `logic/StateSchema.java:14` |
+| `logic.StateSchema.numByteSlice` | Integer default 0. | `logic/StateSchema.java:17` |
+| `mnemonic.Wordlist.RAW` | Lookup array declaration only; table contents and checksum recipe omitted. | `mnemonic/Wordlist.java:7` |
+| `transaction.AssetParams.assetTotal` | Integer value 0. | `transaction/AssetParams.java:18` |
+| `transaction.AssetParams.assetManager` | Default instance of Address. | `transaction/AssetParams.java:51` |
+| `transaction.AssetParams.assetReserve` | Default instance of Address. | `transaction/AssetParams.java:55` |
+| `transaction.AssetParams.assetFreeze` | Default instance of Address. | `transaction/AssetParams.java:59` |
+| `transaction.AssetParams.assetClawback` | Default instance of Address. | `transaction/AssetParams.java:63` |
+| `transaction.HeartbeatProof.sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:16` |
+| `transaction.HeartbeatProof.pk` | Default instance of Ed25519PublicKey. | `transaction/HeartbeatProof.java:19` |
+| `transaction.HeartbeatProof.pk2` | Default instance of Ed25519PublicKey. | `transaction/HeartbeatProof.java:22` |
+| `transaction.HeartbeatProof.pk1Sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:25` |
+| `transaction.HeartbeatProof.pk2Sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:28` |
+| `transaction.HeartbeatTxnFields.hbAddress` | Default instance of Address. | `transaction/HeartbeatTxnFields.java:17` |
+| `transaction.HeartbeatTxnFields.hbProof` | Default instance of HeartbeatProof. | `transaction/HeartbeatTxnFields.java:20` |
+| `transaction.HeartbeatTxnFields.hbSeed` | 32-byte zero-filled value by default. | `transaction/HeartbeatTxnFields.java:23` |
+| `transaction.HeartbeatTxnFields.hbVoteID` | Default instance of ParticipationPublicKey. | `transaction/HeartbeatTxnFields.java:26` |
+| `transaction.HeartbeatTxnFields.hbKeyDilution` | Integer value 0. | `transaction/HeartbeatTxnFields.java:29` |
+| `transaction.SignedTransaction.tx` | Default instance of Transaction. | `transaction/SignedTransaction.java:20` |
+| `transaction.SignedTransaction.sig` | Default instance of Signature. | `transaction/SignedTransaction.java:22` |
+| `transaction.SignedTransaction.mSig` | Default instance of MultisigSignature. | `transaction/SignedTransaction.java:24` |
+| `transaction.SignedTransaction.lSig` | Default instance of LogicsigSignature. | `transaction/SignedTransaction.java:26` |
+| `transaction.SignedTransaction.authAddr` | Default instance of Address. | `transaction/SignedTransaction.java:32` |
+| `transaction.Transaction.type` | Default enum value Type.Default. | `transaction/Transaction.java:26` |
+| `transaction.Transaction.sender` | Default instance of Address. | `transaction/Transaction.java:32` |
+| `transaction.Transaction.fee` | Integer default 0. | `transaction/Transaction.java:34` |
+| `transaction.Transaction.firstValid` | Integer value 0. | `transaction/Transaction.java:36` |
+| `transaction.Transaction.lastValid` | Integer value 0. | `transaction/Transaction.java:38` |
+| `transaction.Transaction.genesisHash` | Default instance of Digest. | `transaction/Transaction.java:44` |
+| `transaction.Transaction.group` | Default instance of Digest. | `transaction/Transaction.java:46` |
+| `transaction.Transaction.rekeyTo` | Default instance of Address. | `transaction/Transaction.java:50` |
+| `transaction.Transaction.amount` | Integer value 0. | `transaction/Transaction.java:54` |
+| `transaction.Transaction.receiver` | Default instance of Address. | `transaction/Transaction.java:56` |
+| `transaction.Transaction.closeRemainderTo` | Default instance of Address. | `transaction/Transaction.java:58` |
+| `transaction.Transaction.votePK` | Default instance of ParticipationPublicKey. | `transaction/Transaction.java:63` |
+| `transaction.Transaction.selectionPK` | Default instance of VRFPublicKey. | `transaction/Transaction.java:67` |
+| `transaction.Transaction.stateProofKey` | Default instance of MerkleVerifier. | `transaction/Transaction.java:71` |
+| `transaction.Transaction.voteFirst` | Integer value 0. | `transaction/Transaction.java:79` |
+| `transaction.Transaction.voteLast` | Integer value 0. | `transaction/Transaction.java:83` |
+| `transaction.Transaction.voteKeyDilution` | Integer value 0. | `transaction/Transaction.java:86` |
+| `transaction.Transaction.assetParams` | Default instance of AssetParams. | `transaction/Transaction.java:90` |
+| `transaction.Transaction.assetIndex` | Integer value 0. | `transaction/Transaction.java:92` |
+| `transaction.Transaction.xferAsset` | Integer value 0. | `transaction/Transaction.java:96` |
+| `transaction.Transaction.assetAmount` | Integer value 0. | `transaction/Transaction.java:101` |
+| `transaction.Transaction.assetSender` | Default instance of Address. | `transaction/Transaction.java:107` |
+| `transaction.Transaction.assetReceiver` | Default instance of Address. | `transaction/Transaction.java:111` |
+| `transaction.Transaction.assetCloseTo` | Default instance of Address. | `transaction/Transaction.java:118` |
+| `transaction.Transaction.freezeTarget` | Default instance of Address. | `transaction/Transaction.java:122` |
+| `transaction.Transaction.assetFreezeID` | Integer value 0. | `transaction/Transaction.java:125` |
+| `transaction.Transaction.applicationArgs` | Empty list by default. | `transaction/Transaction.java:132` |
+| `transaction.Transaction.onCompletion` | Default enum value OnCompletion.NoOpOC. | `transaction/Transaction.java:135` |
+| `transaction.Transaction.accounts` | Empty list by default. | `transaction/Transaction.java:141` |
+| `transaction.Transaction.foreignApps` | Empty list by default. | `transaction/Transaction.java:144` |
+| `transaction.Transaction.foreignAssets` | Empty list by default. | `transaction/Transaction.java:147` |
+| `transaction.Transaction.boxReferences` | Empty list by default. | `transaction/Transaction.java:150` |
+| `transaction.Transaction.globalStateSchema` | Default instance of StateSchema. | `transaction/Transaction.java:153` |
+| `transaction.Transaction.localStateSchema` | Default instance of StateSchema. | `transaction/Transaction.java:159` |
+| `transaction.Transaction.access` | Empty list by default. | `transaction/Transaction.java:172` |
+| `transaction.Transaction.heartbeatFields` | Default instance of HeartbeatTxnFields. | `transaction/Transaction.java:185` |
+| `util.Encoder.MAX_UINT64` | Unsigned 64-bit maximum: 18446744073709551615. | `util/Encoder.java:34` |
+| `v2.client.model.Account.appsLocalState` | Empty list by default. | `v2/client/model/Account.java:53` |
+| `v2.client.model.Account.assets` | Empty list by default. | `v2/client/model/Account.java:73` |
+| `v2.client.model.Account.createdApps` | Empty list by default. | `v2/client/model/Account.java:105` |
+| `v2.client.model.Account.createdAssets` | Empty list by default. | `v2/client/model/Account.java:112` |
+| `v2.client.model.AccountApplicationsInformationResponse.applicationResources` | Empty list by default. | `v2/client/model/AccountApplicationsInformationResponse.java:16` |
+| `v2.client.model.AccountAssetsInformationResponse.assetHoldings` | Empty list by default. | `v2/client/model/AccountAssetsInformationResponse.java:15` |
+| `v2.client.model.AccountStateDelta.delta` | Empty list by default. | `v2/client/model/AccountStateDelta.java:34` |
+| `v2.client.model.AccountsResponse.accounts` | Empty list by default. | `v2/client/model/AccountsResponse.java:12` |
+| `v2.client.model.AppCallLogs.logs` | Empty list by default. | `v2/client/model/AppCallLogs.java:27` |
+| `v2.client.model.ApplicationInitialStates.appLocals` | Empty list by default. | `v2/client/model/ApplicationInitialStates.java:31` |
+| `v2.client.model.ApplicationKVStorage.kvs` | Empty list by default. | `v2/client/model/ApplicationKVStorage.java:37` |
+| `v2.client.model.ApplicationLocalState.keyValue` | Empty list by default. | `v2/client/model/ApplicationLocalState.java:37` |
+| `v2.client.model.ApplicationLocalStatesResponse.appsLocalStates` | Empty list by default. | `v2/client/model/ApplicationLocalStatesResponse.java:12` |
+| `v2.client.model.ApplicationLogData.logs` | Empty list by default. | `v2/client/model/ApplicationLogData.java:20` |
+| `v2.client.model.ApplicationLogsResponse.logData` | Empty list by default. | `v2/client/model/ApplicationLogsResponse.java:24` |
+| `v2.client.model.ApplicationParams.globalState` | Empty list by default. | `v2/client/model/ApplicationParams.java:69` |
+| `v2.client.model.ApplicationsResponse.applications` | Empty list by default. | `v2/client/model/ApplicationsResponse.java:12` |
+| `v2.client.model.AssetBalancesResponse.balances` | Empty list by default. | `v2/client/model/AssetBalancesResponse.java:12` |
+| `v2.client.model.AssetHoldingsResponse.assets` | Empty list by default. | `v2/client/model/AssetHoldingsResponse.java:12` |
+| `v2.client.model.AssetsResponse.assets` | Empty list by default. | `v2/client/model/AssetsResponse.java:12` |
+| `v2.client.model.Block.stateProofTracking` | Empty list by default. | `v2/client/model/Block.java:130` |
+| `v2.client.model.Block.transactions` | Empty list by default. | `v2/client/model/Block.java:142` |
+| `v2.client.model.BlockHeadersResponse.blocks` | Empty list by default. | `v2/client/model/BlockHeadersResponse.java:12` |
+| `v2.client.model.BlockLogsResponse.logs` | Empty list by default. | `v2/client/model/BlockLogsResponse.java:21` |
+| `v2.client.model.BlockTxidsResponse.blockTxids` | Empty list by default. | `v2/client/model/BlockTxidsResponse.java:18` |
+| `v2.client.model.BoxesResponse.boxes` | Empty list by default. | `v2/client/model/BoxesResponse.java:21` |
+| `v2.client.model.DryrunRequest.accounts` | Empty list by default. | `v2/client/model/DryrunRequest.java:17` |
+| `v2.client.model.DryrunRequest.apps` | Empty list by default. | `v2/client/model/DryrunRequest.java:20` |
+| `v2.client.model.DryrunRequest.sources` | Empty list by default. | `v2/client/model/DryrunRequest.java:44` |
+| `v2.client.model.DryrunRequest.txns` | Empty list by default. | `v2/client/model/DryrunRequest.java:47` |
+| `v2.client.model.DryrunResponse.txns` | Empty list by default. | `v2/client/model/DryrunResponse.java:24` |
+| `v2.client.model.DryrunState.scratch` | Empty list by default. | `v2/client/model/DryrunState.java:33` |
+| `v2.client.model.DryrunState.stack` | Empty list by default. | `v2/client/model/DryrunState.java:36` |
+| `v2.client.model.DryrunTxnResult.appCallMessages` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:18` |
+| `v2.client.model.DryrunTxnResult.appCallTrace` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:21` |
+| `v2.client.model.DryrunTxnResult.disassembly` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:39` |
+| `v2.client.model.DryrunTxnResult.globalDelta` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:45` |
+| `v2.client.model.DryrunTxnResult.localDeltas` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:48` |
+| `v2.client.model.DryrunTxnResult.logicSigDisassembly` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:54` |
+| `v2.client.model.DryrunTxnResult.logicSigMessages` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:57` |
+| `v2.client.model.DryrunTxnResult.logicSigTrace` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:60` |
+| `v2.client.model.DryrunTxnResult.logs` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:63` |
+| `v2.client.model.Genesis.alloc` | Empty list by default. | `v2/client/model/Genesis.java:12` |
+| `v2.client.model.HealthCheck.errors` | Empty list by default. | `v2/client/model/HealthCheck.java:22` |
+| `v2.client.model.LedgerStateDeltaForTransactionGroup.ids` | Empty list by default. | `v2/client/model/LedgerStateDeltaForTransactionGroup.java:22` |
+| `v2.client.model.MerkleArrayProof.path` | Empty list by default. | `v2/client/model/MerkleArrayProof.java:20` |
+| `v2.client.model.ParticipationUpdates.absentParticipationAccounts` | Empty list by default. | `v2/client/model/ParticipationUpdates.java:18` |
+| `v2.client.model.ParticipationUpdates.expiredParticipationAccounts` | Empty list by default. | `v2/client/model/ParticipationUpdates.java:25` |
+| `v2.client.model.PendingTransactionResponse.globalStateDelta` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:60` |
+| `v2.client.model.PendingTransactionResponse.innerTxns` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:66` |
+| `v2.client.model.PendingTransactionResponse.localStateDelta` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:73` |
+| `v2.client.model.PendingTransactionResponse.logs` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:79` |
+| `v2.client.model.PendingTransactionsResponse.topTransactions` | Empty list by default. | `v2/client/model/PendingTransactionsResponse.java:21` |
+| `v2.client.model.SimulateInitialStates.appInitialStates` | Empty list by default. | `v2/client/model/SimulateInitialStates.java:19` |
+| `v2.client.model.SimulateRequest.txnGroups` | Empty list by default. | `v2/client/model/SimulateRequest.java:65` |
+| `v2.client.model.SimulateRequestTransactionGroup.txns` | Empty list by default. | `v2/client/model/SimulateRequestTransactionGroup.java:19` |
+| `v2.client.model.SimulateResponse.txnGroups` | Empty list by default. | `v2/client/model/SimulateResponse.java:45` |
+| `v2.client.model.SimulateTransactionGroupResult.failedAt` | Empty list by default. | `v2/client/model/SimulateTransactionGroupResult.java:33` |
+| `v2.client.model.SimulateTransactionGroupResult.txnResults` | Empty list by default. | `v2/client/model/SimulateTransactionGroupResult.java:46` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.accounts` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:43` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.appLocals` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:49` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.apps` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:56` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.assetHoldings` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:63` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.assets` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:69` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.boxes` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:75` |
+| `v2.client.model.SimulationOpcodeTraceUnit.scratchChanges` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:24` |
+| `v2.client.model.SimulationOpcodeTraceUnit.spawnedInners` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:30` |
+| `v2.client.model.SimulationOpcodeTraceUnit.stackAdditions` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:36` |
+| `v2.client.model.SimulationOpcodeTraceUnit.stateChanges` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:48` |
+| `v2.client.model.SimulationTransactionExecTrace.approvalProgramTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:32` |
+| `v2.client.model.SimulationTransactionExecTrace.clearStateProgramTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:50` |
+| `v2.client.model.SimulationTransactionExecTrace.innerTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:72` |
+| `v2.client.model.SimulationTransactionExecTrace.logicSigTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:90` |
+| `v2.client.model.StateProofFields.positionsToReveal` | Empty list by default. | `v2/client/model/StateProofFields.java:27` |
+| `v2.client.model.StateProofFields.reveals` | Empty list by default. | `v2/client/model/StateProofFields.java:34` |
+| `v2.client.model.Transaction.globalStateDelta` | Empty list by default. | `v2/client/model/Transaction.java:142` |
+| `v2.client.model.Transaction.innerTxns` | Empty list by default. | `v2/client/model/Transaction.java:176` |
+| `v2.client.model.Transaction.localStateDelta` | Empty list by default. | `v2/client/model/Transaction.java:219` |
+| `v2.client.model.Transaction.logs` | Empty list by default. | `v2/client/model/Transaction.java:225` |
+| `v2.client.model.TransactionApplication.access` | Empty list by default. | `v2/client/model/TransactionApplication.java:26` |
+| `v2.client.model.TransactionApplication.accounts` | Empty list by default. | `v2/client/model/TransactionApplication.java:48` |
+| `v2.client.model.TransactionApplication.applicationArgs` | Empty list by default. | `v2/client/model/TransactionApplication.java:54` |
+| `v2.client.model.TransactionApplication.boxReferences` | Empty list by default. | `v2/client/model/TransactionApplication.java:97` |
+| `v2.client.model.TransactionApplication.foreignApps` | Empty list by default. | `v2/client/model/TransactionApplication.java:126` |
+| `v2.client.model.TransactionApplication.foreignAssets` | Empty list by default. | `v2/client/model/TransactionApplication.java:133` |
+| `v2.client.model.TransactionGroupLedgerStateDeltasForRoundResponse.deltas` | Empty list by default. | `v2/client/model/TransactionGroupLedgerStateDeltasForRoundResponse.java:16` |
+| `v2.client.model.TransactionSignatureLogicsig.args` | Empty list by default. | `v2/client/model/TransactionSignatureLogicsig.java:22` |
+| `v2.client.model.TransactionSignatureMultisig.subsignature` | Empty list by default. | `v2/client/model/TransactionSignatureMultisig.java:20` |
+| `v2.client.model.TransactionsResponse.transactions` | Empty list by default. | `v2/client/model/TransactionsResponse.java:25` |
+| `v2.client.model.Version.versions` | Empty list by default. | `v2/client/model/Version.java:31` |
+@unit.rekey
+@unit
+Feature: Rekey
+  Scenario Outline: Create and sign a rekeying transaction
+    Given payment transaction parameters <fee> <fv> <lv> "<gh>" "<to>" "<close>" <amt> "<gen>" "<note>"
+    And mnemonic for private key "<mn>"
+    When I create the flat fee payment transaction
+    And I add a rekeyTo field with address "<rekeyTo>"
+    And I sign the transaction with the private key
+    Then the signed transaction should equal the golden "<golden>"
+
+    Examples:
+      | fee  | fv      | lv      | gh                                           | to                                                         | close                                                      | amt  | gen          | note         | mn                                                                                                                                                               | golden                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | rekeyTo                                                    |
+      | 1000 | 6513047 | 6514047 | wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8= | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | 1000 | mainnet-v1.0 | ChlGdKMXTs4= | cute elevator romance type flight broccoli hub engage hundred brick add cage crouch turtle cake service heart cube like hidden dizzy lonely include abandon oven | gqNzaWfEQNiXcIWUgBqo7owprXZ8DQzga5ws8ZOWaClqTNqixtIiHjqahZg0qiHcFdcqxFXzbH/Org1yLWihtR5fWrmEgAijdHhujKNhbXTNA+ilY2xvc2XEIHmkpHGR5QK7UJQyNsAuSjiZuuSHr8f0OxHo0H2ZU7R5o2ZlZc0D6KJmds4AY2GXo2dlbqxtYWlubmV0LXYxLjCiZ2jEIMBhxNj8Hb3e0tdgS+RWjj9tBBmHrDe95LYgtas5JIrfomx2zgBjZX+kbm90ZcQIChlGdKMXTs6jcmN2xCB5pKRxkeUCu1CUMjbALko4mbrkh6/H9DsR6NB9mVO0eaVyZWtlecQgAAh70b1fGJ9jrtxQg8p+Dk6dRMxB4KgrStW0KRxADXajc25kxCAACHvRvV8Yn2Ou3FCDyn4OTp1EzEHgqCtK1bQpHEANdqR0eXBlo3BheQ== | AAEHXUN5L4MJ6Y5O3RIIHST6BZHJ2RGMIHQKQK2K2W2CSHCABV3MFUFBGA |
+
+  Scenario Outline: Create and sign transaction using a rekey-ed account
+    Given payment transaction parameters <fee> <fv> <lv> "<gh>" "<to>" "<close>" <amt> "<gen>" "<note>"
+    And mnemonic for private key "<mn>"
+    When I create the flat fee payment transaction
+    And I set the from address to "<fromAddress>"
+    And I sign the transaction with the private key
+    Then the signed transaction should equal the golden "<golden>"
+
+    Examples:
+      | fee  | fv      | lv      | gh                                           | to                                                         | close                                                      | amt  | gen          | note         | mn                                                                                                                                                               | golden                                                                                                                                                                                                                                                                                                                                                                                                                                                               | fromAddress                                                |
+      | 1000 | 6523851 | 6524851 | wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8= | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | 1000 | mainnet-v1.0 | Pr/BIa6bbgo= | cute elevator romance type flight broccoli hub engage hundred brick add cage crouch turtle cake service heart cube like hidden dizzy lonely include abandon oven | g6RzZ25yxCAACHvRvV8Yn2Ou3FCDyn4OTp1EzEHgqCtK1bQpHEANdqNzaWfEQHOKZiZw33wKbcEYVC2q2p1rNQygF5iv98zCJDIvblbhaP+4C+b31/5yYi9hlCA9ZAr6csol+3y3/Yn7qMX+8QKjdHhui6NhbXTNA+ilY2xvc2XEIHmkpHGR5QK7UJQyNsAuSjiZuuSHr8f0OxHo0H2ZU7R5o2ZlZc0D6KJmds4AY4vLo2dlbqxtYWlubmV0LXYxLjCiZ2jEIMBhxNj8Hb3e0tdgS+RWjj9tBBmHrDe95LYgtas5JIrfomx2zgBjj7Okbm90ZcQIPr/BIa6bbgqjcmN2xCB5pKRxkeUCu1CUMjbALko4mbrkh6/H9DsR6NB9mVO0eaNzbmTEICzNBpDQeH70lV5lkLAuexyXDUji1uQ/x22ZvmHPLTxipHR5cGWjcGF5 | FTGQNEGQPB7PJFK6MWILALT3DSLQ2SHC23SD7R3NTG7GDTZNHRRDXVGL3Y |
+
+
+package com.algorand.algosdk.unit;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import org.junit.runner.RunWith;
+
+@RunWith(Cucumber.class)
+@CucumberOptions(publish = true, plugin = {"progress"}, tags = "@disabled.by.default", extraGlue = "com.algorand.algosdk.cucumber.shared")
+public class RunCucumberUnitTest {
+}
+
+exec
+/usr/bin/bash -lc 'cat src/test/resources/com/algorand/algosdk/unit/rekey.feature && cat src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java && cat src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java && cat src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java && cat src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+ succeeded in 0ms:
+@unit.rekey
+@unit
+Feature: Rekey
+  Scenario Outline: Create and sign a rekeying transaction
+    Given payment transaction parameters <fee> <fv> <lv> "<gh>" "<to>" "<close>" <amt> "<gen>" "<note>"
+    And mnemonic for private key "<mn>"
+    When I create the flat fee payment transaction
+    And I add a rekeyTo field with address "<rekeyTo>"
+    And I sign the transaction with the private key
+    Then the signed transaction should equal the golden "<golden>"
+
+    Examples:
+      | fee  | fv      | lv      | gh                                           | to                                                         | close                                                      | amt  | gen          | note         | mn                                                                                                                                                               | golden                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | rekeyTo                                                    |
+      | 1000 | 6513047 | 6514047 | wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8= | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | 1000 | mainnet-v1.0 | ChlGdKMXTs4= | cute elevator romance type flight broccoli hub engage hundred brick add cage crouch turtle cake service heart cube like hidden dizzy lonely include abandon oven | gqNzaWfEQNiXcIWUgBqo7owprXZ8DQzga5ws8ZOWaClqTNqixtIiHjqahZg0qiHcFdcqxFXzbH/Org1yLWihtR5fWrmEgAijdHhujKNhbXTNA+ilY2xvc2XEIHmkpHGR5QK7UJQyNsAuSjiZuuSHr8f0OxHo0H2ZU7R5o2ZlZc0D6KJmds4AY2GXo2dlbqxtYWlubmV0LXYxLjCiZ2jEIMBhxNj8Hb3e0tdgS+RWjj9tBBmHrDe95LYgtas5JIrfomx2zgBjZX+kbm90ZcQIChlGdKMXTs6jcmN2xCB5pKRxkeUCu1CUMjbALko4mbrkh6/H9DsR6NB9mVO0eaVyZWtlecQgAAh70b1fGJ9jrtxQg8p+Dk6dRMxB4KgrStW0KRxADXajc25kxCAACHvRvV8Yn2Ou3FCDyn4OTp1EzEHgqCtK1bQpHEANdqR0eXBlo3BheQ== | AAEHXUN5L4MJ6Y5O3RIIHST6BZHJ2RGMIHQKQK2K2W2CSHCABV3MFUFBGA |
+
+  Scenario Outline: Create and sign transaction using a rekey-ed account
+    Given payment transaction parameters <fee> <fv> <lv> "<gh>" "<to>" "<close>" <amt> "<gen>" "<note>"
+    And mnemonic for private key "<mn>"
+    When I create the flat fee payment transaction
+    And I set the from address to "<fromAddress>"
+    And I sign the transaction with the private key
+    Then the signed transaction should equal the golden "<golden>"
+
+    Examples:
+      | fee  | fv      | lv      | gh                                           | to                                                         | close                                                      | amt  | gen          | note         | mn                                                                                                                                                               | golden                                                                                                                                                                                                                                                                                                                                                                                                                                                               | fromAddress                                                |
+      | 1000 | 6523851 | 6524851 | wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8= | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | PGSKI4MR4UBLWUEUGI3MALSKHCM3VZEHV7D7IOYR5DIH3GKTWR46CGLACA | 1000 | mainnet-v1.0 | Pr/BIa6bbgo= | cute elevator romance type flight broccoli hub engage hundred brick add cage crouch turtle cake service heart cube like hidden dizzy lonely include abandon oven | g6RzZ25yxCAACHvRvV8Yn2Ou3FCDyn4OTp1EzEHgqCtK1bQpHEANdqNzaWfEQHOKZiZw33wKbcEYVC2q2p1rNQygF5iv98zCJDIvblbhaP+4C+b31/5yYi9hlCA9ZAr6csol+3y3/Yn7qMX+8QKjdHhui6NhbXTNA+ilY2xvc2XEIHmkpHGR5QK7UJQyNsAuSjiZuuSHr8f0OxHo0H2ZU7R5o2ZlZc0D6KJmds4AY4vLo2dlbqxtYWlubmV0LXYxLjCiZ2jEIMBhxNj8Hb3e0tdgS+RWjj9tBBmHrDe95LYgtas5JIrfomx2zgBjj7Okbm90ZcQIPr/BIa6bbgqjcmN2xCB5pKRxkeUCu1CUMjbALko4mbrkh6/H9DsR6NB9mVO0eaNzbmTEICzNBpDQeH70lV5lkLAuexyXDUji1uQ/x22ZvmHPLTxipHR5cGWjcGF5 | FTGQNEGQPB7PJFK6MWILALT3DSLQ2SHC23SD7R3NTG7GDTZNHRRDXVGL3Y |
+
+
+package com.algorand.algosdk.unit;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import org.junit.runner.RunWith;
+
+@RunWith(Cucumber.class)
+@CucumberOptions(publish = true, plugin = {"progress"}, tags = "@disabled.by.default", extraGlue = "com.algorand.algosdk.cucumber.shared")
+public class RunCucumberUnitTest {
+}
+package com.algorand.algosdk.builder.transaction;
+
+import com.algorand.algosdk.crypto.Address;
+import com.algorand.algosdk.transaction.Transaction;
+
+import java.math.BigInteger;
+import java.security.NoSuchAlgorithmException;
+import java.util.Objects;
+
+/**
+ * Build a payment transaction.
+ *
+ * Required parameters:
+ *     sender
+ *     receiver
+ *     amount
+ *     genesisHash
+ *
+ * Optional parameters:
+ *     closeRemainderTo
+ *
+ * Optional global parameters:
+ *     fee/flatFee
+ *     note
+ *     genesisID
+ *     group
+ *     lease
+ */
+@SuppressWarnings("unchecked")
+public class PaymentTransactionBuilder<T extends PaymentTransactionBuilder<T>> extends TransactionBuilder<T> {
+    protected BigInteger amount = null;
+    protected Address receiver = null;
+    protected Address closeRemainderTo = null;
+
+    /**
+     * Initialize a {@link PaymentTransactionBuilder}.
+     */
+    public static PaymentTransactionBuilder<?> Builder() { throw new UnsupportedOperationException("implementation hidden"); }
+
+    protected PaymentTransactionBuilder() { super(null); throw new UnsupportedOperationException("implementation hidden"); }
+
+    @Override
+    protected void applyTo(Transaction txn) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the number of microalgos to transfer from sender to receiver.
+     * @param amount The number of microalgos to transfer.
+     * @return This builder.
+     */
+    public T amount(BigInteger amount) {
+        this.amount = amount;
+        return (T) this;
+    }
+
+    /**
+     * Set the number of microalgos to transfer from sender to receiver.
+     * @param amount The number of microalgos to transfer.
+     * @return This builder.
+     */
+    public T amount(Integer amount) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the number of microalgos to transfer from sender to receiver.
+     * @param amount The number of microalgos to transfer.
+     * @return This builder.
+     */
+    public T amount(Long amount) {
+        if (amount < 0) throw new IllegalArgumentException("amount cannot be a negative value");
+        this.amount = BigInteger.valueOf(amount);
+        return (T) this;
+    }
+
+    /**
+     * Set the receiver of the payment.
+     * @param receiver The receiver.
+     * @return This builder.
+     */
+    public T receiver(Address receiver) {
+        this.receiver = receiver;
+        return (T) this;
+    }
+
+    /**
+     * Set the receiver of the payment in the human-readable address format.
+     * @param receiver The receiver.
+     * @return This builder.
+     */
+    public T receiver(String receiver) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the receiver of the payment in the raw 32 byte format.
+     * @param receiver The receiver.
+     * @return This builder.
+     */
+    public T receiver(byte[] receiver) {
+        this.receiver = new Address(receiver);
+        return (T) this;
+    }
+
+    /**
+     * Set the closeRemainderTo account. This account will receive any remaining balance in the sender account after the amount has been removed.
+     * @param closeRemainderTo The closeRemainderTo account.
+     * @return This builder.
+     */
+    public T closeRemainderTo(Address closeRemainderTo) {
+        this.closeRemainderTo = closeRemainderTo;
+        return (T) this;
+    }
+
+    /**
+     * Set the closeRemainderTo account in the human-readable address format. This account will receive any remaining balance in the sender account after the amount has been removed.
+     * @param closeRemainderTo The closeRemainderTo account.
+     * @return This builder.
+     */
+    public T closeRemainderTo(String closeRemainderTo) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the closeRemainderTo account in the raw 32 byte format. This account will receive any remaining balance in the sender account after the amount has been removed.
+     * @param closeRemainderTo The closeRemainderTo account.
+     * @return This builder.
+     */
+    public T closeRemainderTo(byte[] closeRemainderTo) {
+        this.closeRemainderTo = new Address(closeRemainderTo);
+        return (T) this;
+    }
+}
+package com.algorand.algosdk.builder.transaction;
+
+import com.algorand.algosdk.crypto.Address;
+import com.algorand.algosdk.crypto.Digest;
+import com.algorand.algosdk.transaction.Lease;
+import com.algorand.algosdk.util.Encoder;
+import com.algorand.algosdk.v2.client.common.Response;
+import com.algorand.algosdk.v2.client.model.TransactionParametersResponse;
+
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.NoSuchAlgorithmException;
+
+@SuppressWarnings("unchecked")
+public abstract class TransactionParametersBuilder<T extends TransactionParametersBuilder<T>> {
+
+    protected Address sender = null;
+    protected BigInteger fee = null;
+    protected BigInteger flatFee = null;
+    protected BigInteger firstValid = null;
+    protected BigInteger lastValid = null;
+    protected byte[] note = null;
+    protected byte[] lease = null;
+    protected Address rekeyTo = null;
+    protected String genesisID = null;
+    protected Digest genesisHash = null;
+
+    /**
+     * Query the V2 REST API with {@link com.algorand.algosdk.v2.client.common.AlgodClient} for Transaction Parameters:
+     * Initialize fee, genesisID, genesisHash, firstValid, lastValid using {@link TransactionParametersResponse} if not already set.
+     * @param client The backend client connection.
+     * @return This builder.
+     * @throws Exception When the client fails to retrieve {@link TransactionParametersResponse} from the backend.
+     */
+    public T lookupParams(com.algorand.algosdk.v2.client.common.AlgodClient client) throws Exception {
+        Response<TransactionParametersResponse> params = client.TransactionParams().execute();
+        return suggestedParams(params.body());
+    }
+
+    /**
+     * Initialize fee, genesisID, genesisHash, firstValid and lastValid using {@link TransactionParametersResponse}.
+     * @param params The suggested transaction parameters.
+     * @return This builder.
+     */
+    public T suggestedParams(TransactionParametersResponse params) {
+        fee(params.fee);
+        genesisID(params.genesisId);
+        genesisHash(params.genesisHash);
+        firstValid(params.lastRound);
+        lastValid(params.lastRound + 1000);
+        return (T) this;
+    }
+
+    /**
+     * Set the transaction sender account.
+     * @param sender The sender account.
+     * @return This builder.
+     */
+    public T sender(Address sender) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the transaction sender account in the human-readable address format.
+     * @param sender The sender account.
+     * @return This builder.
+     */
+    public T sender(String sender) {
+        try {
+            this.sender = new Address(sender);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalArgumentException(e);
+        }
+        return (T) this;
+    }
+
+    /**
+     * Set the transaction sender account in the raw 32 byte format.
+     * @param sender The sender account.
+     * @return This builder.
+     */
+    public T sender(byte[] sender) {
+        this.sender = new Address(sender);
+        return (T) this;
+    }
+
+    /**
+     * Set the fee per bytes value. This value is multiplied by the estimated size of the transaction to reach a final transaction fee, or 1000, whichever is higher.
+     * This field cannot be combined with flatFee.
+     * @param fee The fee per byte.
+     * @return This builder.
+     */
+    public T fee(BigInteger fee) {
+        this.fee = fee;
+        return (T) this;
+    }
+
+    /**
+     * Set the fee per bytes value. This value is multiplied by the estimated size of the transaction to reach a final transaction fee, or 1000, whichever is higher.
+     * This field cannot be combined with flatFee.
+     * @param fee The fee per byte.
+     * @return This builder.
+     */
+    public T fee(Integer fee) {
+        if (fee < 0) throw new IllegalArgumentException("fee cannot be a negative value");
+        this.fee = BigInteger.valueOf(fee);
+        return (T) this;
+    }
+
+    /**
+     * Set the fee per bytes value. This value is multiplied by the estimated size of the transaction to reach a final transaction fee, or 1000, whichever is higher.
+     * This field cannot be combined with flatFee.
+     * @param fee The fee per byte.
+     * @return This builder.
+     */
+    public T fee(Long fee) {
+        if (fee < 0) throw new IllegalArgumentException("fee cannot be a negative value");
+        this.fee = BigInteger.valueOf(fee);
+        return (T) this;
+    }
+
+    /**
+     * Set the flatFee. This value will be used for the transaction fee.
+     * This fee may fall to zero but a group of N atomic transactions must
+     * still have a fee of at least N*MinTxnFee.
+     * This field cannot be combined with fee.
+     * @param flatFee The flatFee to use for the transaction.
+     * @return This builder.
+     */
+    public T flatFee(BigInteger flatFee) {
+        this.flatFee = flatFee;
+        return (T) this;
+    }
+
+    /**
+     * Set the flatFee. This value will be used for the transaction fee.
+     * This fee may fall to zero but a group of N atomic transactions must
+     * still have a fee of at least N*MinTxnFee.
+     * This field cannot be combined with fee.
+     * @param flatFee The flatFee to use for the transaction.
+     * @return This builder.
+     */
+    public T flatFee(Integer flatFee) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the flatFee. This value will be used for the transaction fee.
+     * This fee may fall to zero but a group of N atomic transactions must
+     * still have a fee of at least N*MinTxnFee.
+     * This field cannot be combined with fee.
+     * @param flatFee The flatFee to use for the transaction.
+     * @return This builder.
+     */
+    public T flatFee(Long flatFee) {
+        if (flatFee < 0) throw new IllegalArgumentException("flatFee cannot be a negative value");
+        this.flatFee = BigInteger.valueOf(flatFee);
+        return (T) this;
+    }
+
+    /**
+     * Set the firstValid value, which is the first round that this transaction is valid for.
+     * @param firstValid The firstValid round.
+     * @return This builder.
+     */
+    public T firstValid(BigInteger firstValid) {
+        this.firstValid = firstValid;
+        return (T) this;
+    }
+
+    /**
+     * Set the firstValid value, which is the first round that this transaction is valid for.
+     * @param firstValid The firstValid round.
+     * @return This builder.
+     */
+    public T firstValid(Integer firstValid) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the firstValid value, which is the first round that this transaction is valid for.
+     * @param firstValid The firstValid round.
+     * @return This builder.
+     */
+    public T firstValid(Long firstValid) {
+        if (firstValid < 0) throw new IllegalArgumentException("firstValid cannot be a negative value");
+        this.firstValid = BigInteger.valueOf(firstValid);
+        return (T) this;
+    }
+
+    /**
+     * Set the lastValid value, which is the last round that this transaction is valid for.
+     * @param lastValid The lastValid round.
+     * @return This builder.
+     */
+    public T lastValid(BigInteger lastValid) {
+        this.lastValid = lastValid;
+        return (T) this;
+    }
+
+    /**
+     * Set the lastValid value, which is the last round that this transaction is valid for.
+     * @param lastValid The lastValid round.
+     * @return This builder.
+     */
+    public T lastValid(Integer lastValid) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the lastValid value, which is the last round that this transaction is valid for.
+     * @param lastValid The lastValid round.
+     * @return This builder.
+     */
+    public T lastValid(Long lastValid) {
+        if (lastValid < 0) throw new IllegalArgumentException("lastValid cannot be a negative value");
+        this.lastValid = BigInteger.valueOf(lastValid);
+        return (T) this;
+    }
+
+    /**
+     * Set the note field. It may containe 1024 bytes of free form data.
+     * @param note The note field.
+     * @return This builder.
+     */
+    public T note(byte[] note) {
+        this.note = note;
+        return (T) this;
+    }
+    /**
+     * Set the note field using a UTF-8 encoded string. It may containe 1024 bytes of free form data.
+     * @param note The note field.
+     * @return This builder.
+     */
+    public T noteUTF8(String note) {
+        this.note = note.getBytes(StandardCharsets.UTF_8);
+        return (T) this;
+    }
+
+    /**
+     * Set the note field using a Base64 encoded string. It may containe 1024 bytes of free form data.
+     * @param note The note field.
+     * @return This builder.
+     */
+    public T noteB64(String note) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the optional lease field.  Lease enforces mutual exclusion of transactions.  If this field is nonzero, then once the
+     * transaction is confirmed, it acquires the lease identified by the (Sender, Lease) pair of the transaction until
+     * the LastValid round passes.  While this transaction possesses the lease, no other transaction specifying this
+     * lease can be confirmed.
+     * @param lease The lease.
+     * @return This builder.
+     */
+    public T lease(Lease lease) {
+        this.lease = lease.getBytes();
+        return (T) this;
+    }
+
+    /**
+     * Set the optional lease field in its raw 32 byte form.  Lease enforces mutual exclusion of transactions.  If this field is nonzero, then once the
+     * transaction is confirmed, it acquires the lease identified by the (Sender, Lease) pair of the transaction until
+     * the LastValid round passes.  While this transaction possesses the lease, no other transaction specifying this
+     * lease can be confirmed.
+     * @param lease The lease.
+     * @return This builder.
+     */
+    public T lease(byte[] lease) {
+        this.lease = lease;
+        return (T) this;
+    }
+
+    /**
+     * Set the optional lease field using a UTF-8 encoded string.  Lease enforces mutual exclusion of transactions.  If this field is nonzero, then once the
+     * transaction is confirmed, it acquires the lease identified by the (Sender, Lease) pair of the transaction until
+     * the LastValid round passes.  While this transaction possesses the lease, no other transaction specifying this
+     * lease can be confirmed.
+     * @param lease The lease.
+     * @return This builder.
+     */
+    public T leaseUTF8(String lease) {
+        this.lease = lease.getBytes(StandardCharsets.UTF_8);
+        return (T) this;
+    }
+
+    /**
+     * Set the optional lease field using a base 64 encoded string.  Lease enforces mutual exclusion of transactions.  If this field is nonzero, then once the
+     * transaction is confirmed, it acquires the lease identified by the (Sender, Lease) pair of the transaction until
+     * the LastValid round passes.  While this transaction possesses the lease, no other transaction specifying this
+     * lease can be confirmed.
+     * @param lease The lease.
+     * @return This builder.
+     */
+    public T leaseB64(String lease) {
+        this.lease = Encoder.decodeFromBase64(lease);
+        return (T) this;
+    }
+
+    /**
+     * Rekey to the sender account.
+     * @return This builder.
+     */
+    public T rekey(Address rekeyTo) {
+        this.rekeyTo = rekeyTo;
+        return (T) this;
+    }
+
+    /**
+     * Rekey to the account in the human-readable address format.
+     * @return This builder.
+     */
+    public T rekey(String rekeyTo) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Rekey to the account in the raw 32 byte format.
+     * @return This builder.
+     */
+    public T rekey(byte[] rekeyTo) {
+        this.rekeyTo = new Address(rekeyTo);
+        return (T) this;
+    }
+
+    /**
+     * Set the optional genesisID. If set it is used to verify that the transaction is being submitted to the correct blockchain.
+     * @param genesisID The genesisID.
+     * @return This builder.
+     */
+    public T genesisID(String genesisID) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the genesisHash field. It must match the hash of the genesis block and is used to verify that that the
+     * transaction is being submitted to the correct blockchain.
+     * @param genesisHash The genesisHash.
+     * @return This builder.
+     */
+    public T genesisHash(Digest genesisHash) {
+        this.genesisHash = genesisHash;
+        return (T) this;
+    }
+
+    /**
+     * Set the genesisHash field in its raw byte array format. It must match the hash of the genesis block and is used
+     * to verify that that the transaction is being submitted to the correct blockchain.
+     * @param genesisHash The genesisHash.
+     * @return This builder.
+     */
+    public T genesisHash(byte[] genesisHash) {
+        this.genesisHash = new Digest(genesisHash);
+        return (T) this;
+    }
+    /**
+     * Set the genesisHash field in a UTF8 encoded format. It must match the hash of the genesis block and is used to
+     * verify that that the transaction is being submitted to the correct blockchain.
+     * @param genesisHash The genesisHash.
+     * @return This builder.
+     */
+    public T genesisHashUTF8(String genesisHash) {
+        this.genesisHash = new Digest(genesisHash.getBytes(StandardCharsets.UTF_8));
+        return (T) this;
+    }
+
+    /**
+     * Set the genesisHash field in a base64 encoded format. It must match the hash of the genesis block and is used to
+     * verify that that the transaction is being submitted to the correct blockchain.
+     * @param genesisHash The genesisHash.
+     * @return This builder.
+     */
+    public T genesisHashB64(String genesisHash) { throw new UnsupportedOperationException("implementation hidden"); }
+}
+package com.algorand.algosdk.builder.transaction;
+
+import com.algorand.algosdk.account.Account;
+import com.algorand.algosdk.crypto.Digest;
+import com.algorand.algosdk.transaction.Lease;
+import com.algorand.algosdk.transaction.Transaction;
+import com.algorand.algosdk.util.Encoder;
+
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.NoSuchAlgorithmException;
+
+/**
+ * TransactionBuilder has parameters common to all transactions types.
+ */
+@SuppressWarnings("unchecked")
+public abstract class TransactionBuilder<T extends TransactionBuilder<T>> extends TransactionParametersBuilder<T> {
+    protected final Transaction.Type type;
+
+    protected Digest group = null;
+
+    protected TransactionBuilder(Transaction.Type type) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    protected abstract void applyTo(Transaction txn);
+    
+    /**
+     * Build the Transaction object. An exception is thrown if a valid transaction cannot be created with the provided
+     * fields.
+     * @return A transaction.
+     */
+    final public Transaction build() { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /**
+     * Set the group field. When present indicates that this transaction is part of a transaction group and the value is
+     * the sha512/256 hash of the transactions in that group.
+     * @param group The group.
+     * @return This builder.
+     */
+    public T group(Digest group) {
+        this.group = group;
+        return (T) this;
+    }
+
+    /**
+     * Set the group field as a raw byte array representation. When present indicates that this transaction is part of a
+     * transaction group and the value is the sha512/256 hash of the transactions in that group.
+     * @param group The group.
+     * @return This builder.
+     */
+    public T group(byte[] group) {
+        this.group = new Digest(group);
+        return (T) this;
+    }
+    /**
+     * Set the group field as a UTF-8 encoded string. When present indicates that this transaction is part of a
+     * transaction group and the value is the sha512/256 hash of the transactions in that group.
+     * @param group The group.
+     * @return This builder.
+     */
+    public T groupUTF8(String group) {
+        this.group = new Digest(group.getBytes(StandardCharsets.UTF_8));
+        return (T) this;
+    }
+
+    /**
+     * Set the group field as a base64 encoded string. When present indicates that this transaction is part of a
+     * transaction group and the value is the sha512/256 hash of the transactions in that group.
+     * @param group The group.
+     * @return This builder.
+     */
+    public T groupB64(String group) {
+        this.group = new Digest(Encoder.decodeFromBase64(group));
+        return (T) this;
+    }
+}
+
+exec
+/usr/bin/bash -lc "rg -n 'public Account\\(|getAddress\\(|signTransaction\\(' src/main/java/com/algorand/algosdk/account/Account.java && rg -n 'encodeToMsgPack|encodeToBase64' src/main/java/com/algorand/algosdk/util/Encoder.java && rg --files src/test/java && git status --short && command -v mvn && java -version" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+ exited 128 in 0ms:
+48:    public Account() throws NoSuchAlgorithmException {
+57:    public Account(byte[] seed) throws NoSuchAlgorithmException { throw new UnsupportedOperationException("implementation hidden"); }
+59:    public Account(String mnemonic) throws GeneralSecurityException { throw new UnsupportedOperationException("implementation hidden"); }
+65:    public Account(KeyPair pkPair) {
+76:    public Account(PrivateKey pk) throws NoSuchAlgorithmException {
+109:    public Address getAddress() { throw new UnsupportedOperationException("implementation hidden"); }
+135:    public SignedTransaction signTransaction(Transaction tx) throws NoSuchAlgorithmException { throw new UnsupportedOperationException("implementation hidden"); }
+146:            return this.signTransaction(tx);
+161:        return this.signTransaction(tx);
+274:        SignedTransaction txSig = this.signTransaction(tx);
+617:                    sTxn[i] = self.signTransaction(txnGroup[indicesToSign[i]]);
+42:    public static byte[] encodeToMsgPack(Object o) throws JsonProcessingException { throw new UnsupportedOperationException("implementation hidden"); }
+91:     * @param bytes input to encodeToMsgPack as hex string
+130:    public static String encodeToBase64(byte[] bytes) { throw new UnsupportedOperationException("implementation hidden"); }
+src/test/java/com/algorand/algosdk/transaction/TestUseAccess.java
+src/test/java/com/algorand/algosdk/transaction/TestAppBoxReference.java
+src/test/java/com/algorand/algosdk/transaction/TestBoxReference.java
+src/test/java/com/algorand/algosdk/transaction/TestResourceRef.java
+src/test/java/com/algorand/algosdk/transaction/TestTransaction.java
+src/test/java/com/algorand/algosdk/account/TestAccount.java
+src/test/java/com/algorand/algosdk/account/TestLogicSigAccount.java
+src/test/java/com/algorand/algosdk/integration/RunCucumberIntegrationTest.java
+src/test/java/com/algorand/algosdk/unit/R2TStepTagListener.java
+src/test/java/com/algorand/algosdk/integration/R2TStepTagListener.java
+src/test/java/com/algorand/algosdk/integration/R2TBenchCucumberTest.java
+src/test/java/com/algorand/algosdk/unit/R2TBenchCucumberTest.java
+src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java
+src/test/java/com/algorand/algosdk/abi/TestInterface.java
+src/test/java/com/algorand/algosdk/unit/utils/ClientMocker.java
+src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java
+src/test/java/com/algorand/algosdk/abi/TestMethod.java
+src/test/java/com/algorand/algosdk/abi/TestDecode.java
+src/test/java/com/algorand/algosdk/abi/TestEncode.java
+src/test/java/com/algorand/algosdk/abi/TestContract.java
+src/test/java/com/algorand/algosdk/abi/TestRandomValues.java
+src/test/java/com/algorand/algosdk/abi/TestTypes.java
+src/test/java/com/algorand/algosdk/abi/TestDecodeInvalid.java
+src/test/java/com/algorand/algosdk/client/TestClient.java
+src/test/java/com/algorand/algosdk/crypto/TestMultisigAddress.java
+src/test/java/com/algorand/algosdk/crypto/TestAddress.java
+src/test/java/com/algorand/algosdk/crypto/TestLogicsigSignature.java
+src/test/java/com/algorand/algosdk/util/TestUtil.java
+src/test/java/com/algorand/algosdk/util/SplitAndProcessMethodArgs.java
+src/test/java/com/algorand/algosdk/util/TestEncoder.java
+src/test/java/com/algorand/algosdk/util/ConversionUtils.java
+src/test/java/com/algorand/algosdk/mnemonic/TestMnemonic.java
+src/test/java/com/algorand/algosdk/util/ResourceUtils.java
+src/test/java/com/algorand/algosdk/util/TestPendingTxnResponse.java
+src/test/java/com/algorand/algosdk/util/TestBoxQueryEncoding.java
+src/test/java/com/algorand/algosdk/util/ComparableBytes.java
+fatal: not a git repository (or any parent up to mount point /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+exec
+/usr/bin/bash -lc "rg --files /home/linux_system/r2t-work/overnight -g AGENTS.md -g '*javaparser*' -g 'mvnw' && ls -d /usr/lib/jvm/*" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001
+ exited 1 in 0ms:
+codex
+The scenario has no Background steps. The genesis hash and note are base64 values. I’ll build the payment, add rekeyTo through the builder, sign it with the mnemonic account, and compare the signed MessagePack’s base64 encoding with the golden value.
+apply patch
+patch: completed
+/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+exec
+/usr/bin/bash -lc 'command -v mvn; command -v javac; ls /usr/lib/jvm' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+ succeeded in 0ms:
+/r2t-rt/bin/mvn
+/r2t-rt/bin/javac
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+exec
+/usr/bin/bash -lc 'mvn -q -DskipTests test-compile' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+ succeeded in 5047ms:
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+exec
+/usr/bin/bash -lc "mvn -q -Dtest=RunCucumberUnitTest -Dcucumber.filter.tags=@unit.rekey '-Dcucumber.filter.name="'^Create and sign a rekeying transaction$'"' test" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+ exited 1 in 13163ms:
+F-----
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.282 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest
+[ERROR] Rekey.Create and sign a rekeying transaction  Time elapsed: 0.203 s  <<< ERROR!
+java.lang.UnsupportedOperationException: implementation hidden
+
+[ERROR] Errors: 
+[ERROR]   implementation hidden
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+codex
+Added all six step definitions in [RekeySteps.java](/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java), including the signed MessagePack/base64 golden comparison.
+
+Maven test compilation passed. The targeted scenario matched, but execution stopped at the workspace’s `implementation hidden` production stub, so passing behavior could not be verified locally.
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..e339311e522558138bdcc9fd715ce76f85895210
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java
+@@ -0,0 +1,73 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.account.Account;
++import com.algorand.algosdk.builder.transaction.PaymentTransactionBuilder;
++import com.algorand.algosdk.transaction.SignedTransaction;
++import com.algorand.algosdk.transaction.Transaction;
++import com.algorand.algosdk.util.Encoder;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.security.GeneralSecurityException;
++
++import static com.algorand.algosdk.unit.utils.TestingUtils.notEmpty;
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class RekeySteps {
++    private PaymentTransactionBuilder<?> paymentBuilder;
++    private long flatFee;
++    private Account account;
++    private Transaction transaction;
++    private SignedTransaction signedTransaction;
++
++    @Given("payment transaction parameters {long} {long} {long} {string} {string} {string} {long} {string} {string}")
++    public void paymentTransactionParameters(long fee, long firstValid, long lastValid,
++                                             String genesisHash, String receiver, String close,
++                                             long amount, String genesisId, String note) {
++        flatFee = fee;
++        paymentBuilder = PaymentTransactionBuilder.Builder()
++                .firstValid(firstValid)
++                .lastValid(lastValid)
++                .receiver(receiver)
++                .amount(amount);
++        if (notEmpty(genesisHash)) {
++            paymentBuilder.genesisHashB64(genesisHash);
++        }
++        if (notEmpty(close)) {
++            paymentBuilder.closeRemainderTo(close);
++        }
++        if (notEmpty(genesisId)) {
++            paymentBuilder.genesisID(genesisId);
++        }
++        if (notEmpty(note)) {
++            paymentBuilder.noteB64(note);
++        }
++    }
++
++    @Given("mnemonic for private key {string}")
++    public void mnemonicForPrivateKey(String mnemonic) throws GeneralSecurityException {
++        account = new Account(mnemonic);
++    }
++
++    @When("I create the flat fee payment transaction")
++    public void createFlatFeePaymentTransaction() {
++        transaction = paymentBuilder.sender(account.getAddress()).flatFee(flatFee).build();
++    }
++
++    @When("I add a rekeyTo field with address {string}")
++    public void addRekeyTo(String address) {
++        transaction = paymentBuilder.rekey(address).build();
++    }
++
++    @When("I sign the transaction with the private key")
++    public void signTransaction() throws GeneralSecurityException {
++        signedTransaction = account.signTransaction(transaction);
++    }
++
++    @Then("the signed transaction should equal the golden {string}")
++    public void signedTransactionShouldEqualGolden(String golden) throws Exception {
++        assertThat(Encoder.encodeToBase64(Encoder.encodeToMsgPack(signedTransaction)))
++                .isEqualTo(golden);
++    }
++}
+
+tokens used
+38,990
+Added all six step definitions in [RekeySteps.java](/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo/src/test/java/com/algorand/algosdk/unit/RekeySteps.java), including the signed MessagePack/base64 golden comparison.
+
+Maven test compilation passed. The targeted scenario matched, but execution stopped at the workspace’s `implementation hidden` production stub, so passing behavior could not be verified locally.
+
+run_agent: exit 0
+run_agent: the agent's network refused sdmntprsouthcentralus.oaiusercontent.com:443 (3x), refused sdmntprwestus3.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443 (2x)

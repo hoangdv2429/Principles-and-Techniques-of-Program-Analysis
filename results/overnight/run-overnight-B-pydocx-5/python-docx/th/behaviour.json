@@ -1,0 +1,45 @@
+{
+ "python-docx/features/doc-access-sections.feature:7": {
+  "api_f1": 0.8333333333333333,
+  "api_precision": 0.7142857142857143,
+  "api_recall": 1.0,
+  "coverage_j": 0.9962264150943396,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-styles.feature:7": {
+  "api_f1": 0.8333333333333333,
+  "api_precision": 0.7142857142857143,
+  "api_recall": 1.0,
+  "coverage_j": 0.9594202898550724,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/sty-latent-add-del.feature:14": {
+  "api_f1": 0.923076923076923,
+  "api_precision": 1.0,
+  "api_recall": 0.8571428571428571,
+  "coverage_j": 0.9964664310954063,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/tbl-cell-text.feature:6": {
+  "api_f1": 0.8571428571428571,
+  "api_precision": 0.8571428571428571,
+  "api_recall": 0.8571428571428571,
+  "coverage_j": 0.7878787878787878,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/tbl-item-access.feature:16": {
+  "api_f1": null,
+  "coverage_j": null,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": false
+ }
+}

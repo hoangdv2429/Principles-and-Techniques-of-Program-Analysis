@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; ast.parse(Path('repo/features/steps/open_document.py').read_text()); print('Syntax check passed')"],"cwd":"/home/linux_system/work/results/smoke/codex-plus-1/workspaces/0000","start":1794910089,"seconds":0.342,"exit":0}

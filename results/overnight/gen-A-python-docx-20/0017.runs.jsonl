@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; path = Path('features/steps/add_table.py'); ast.parse(path.read_text()); print(f'{path}: syntax OK')"],"cwd":"/home/linux_system/r2t-work/overnight/A-python-docx-20/workspaces/0017/repo","start":1794937342,"seconds":0.109,"exit":0}

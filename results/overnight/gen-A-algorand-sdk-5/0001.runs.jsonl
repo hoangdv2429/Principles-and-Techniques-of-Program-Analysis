@@ -1,0 +1,2 @@
+{"tool":"mvn","argv":["-q","-DskipTests","test-compile"],"cwd":"/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo","start":1794937451,"seconds":5.151,"exit":0}
+{"tool":"mvn","argv":["-q","-Dtest=RunCucumberUnitTest","-Dcucumber.filter.tags=@unit.rekey","-Dcucumber.filter.name=^Create and sign a rekeying transaction$","test"],"cwd":"/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0001/repo","start":1794937464,"seconds":13.206,"exit":1}

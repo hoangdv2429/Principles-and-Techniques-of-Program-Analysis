@@ -1,0 +1,2 @@
+# 2026-11-18T00:38:56+07:00 $ python3 /home/linux_system/work/tools/overnight/gen.py --branch A --tasks /home/linux_system/work/results/overnight/inputs/A-python-docx-20.tasks.jsonl --out /home/linux_system/r2t-work/overnight/A-python-docx-20 --workers 4 --label A-python-docx-20 --logdir /home/linux_system/work/results/overnight
+{"label": "A-python-docx-20", "branch": "A", "model": "gpt-6.1-sol", "effort": "high", "n": 20, "predicted": 20, "missing": [], "rounds": 1, "resets_waited": 0, "nonquota_retries": 0, "stopped_reason": null}

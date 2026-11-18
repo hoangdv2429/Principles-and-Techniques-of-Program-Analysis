@@ -1,0 +1,89 @@
+# 2026-11-17T15:57:16+07:00 $ req2test validate --project python-docx --sample 20 --workers 6
+== python-docx/th: 20 instance(s), 20 prediction(s)
+env: bringing up 6 worker(s) for python-docx
+== env starting rootless Docker daemon req2test-docker-082779c6 (data root /home/linux_system/.req2test/docker/data)
+== env captured Docker authority /home/linux_system/.req2test/docker/authority/c8c1851c-20261117T155720-2290.json
+== env python-docx: loading python-docx-worker.docker.tar.zst
+orker.docker.tar.zst : 0 MB...     orker.docker.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/kits/python-docx/1.1/exec/images/python-docx-worker.docker.tar.zst: 53454336 bytes 
+== env python-docx: staging kit 1.1 inputs in /home/linux_system/.req2test/engine/inputs/python-docx/1.1-96f42bada332
+== env python-docx: environment ec72ebe25 in /home/linux_system/.req2test/envs/python-docx/ec72ebe25 (K=6)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 6 workers
+== env python-docx: environment ec72ebe25 is up and qualified (6 workers)
+execute: 20 instances, 0 already done, 20 to run on 6 worker(s)
+[1/3] python-docx/features/doc-add-paragraph.feature:13 -> passed (1.0s/item)
+[1/4] python-docx/features/blk-add-table.feature:6 -> passed (1.0s/item)
+[1/3] python-docx/features/hdr-header-footer.feature:37 -> passed (1.0s/item)
+[1/3] python-docx/features/hdr-header-footer.feature:7 -> passed (1.0s/item)
+[1/4] python-docx/features/cmt-props.feature:22 -> passed (1.0s/item)
+[1/3] python-docx/features/cmt-props.feature:33 -> passed (1.0s/item)
+[2/3] python-docx/features/sct-section.feature:30 -> passed (1.0s/item)
+[2/4] python-docx/features/hlk-props.feature:38 -> passed (1.0s/item)
+[2/3] python-docx/features/pbk-split-para.feature:17 -> passed (1.0s/item)
+[2/4] python-docx/features/par-clear-paragraph.feature:7 -> passed (1.0s/item)
+[2/3] python-docx/features/pbk-split-para.feature:12 -> passed (1.0s/item)
+[2/3] python-docx/features/run-char-style.feature:18 -> passed (1.1s/item)
+[3/4] python-docx/features/shp-inline-shape-size.feature:10 -> passed (5.6s/item)
+[3/4] python-docx/features/sty-style-props.feature:73 -> passed (5.6s/item)
+[3/3] python-docx/features/tbl-cell-props.feature:42 -> passed (1.0s/item)
+[3/3] python-docx/features/tab-access-tabs.feature:7 -> passed (1.0s/item)
+[3/3] python-docx/features/tbl-row-props.feature:64 -> passed (1.0s/item)
+[3/3] python-docx/features/tbl-cell-props.feature:7 -> passed (1.1s/item)
+[4/4] python-docx/features/txt-parfmt-props.feature:47 -> passed (4.4s/item)
+[4/4] python-docx/features/txt-font-props.feature:91 -> passed (4.5s/item)
+execute: worker 0: 4 instance(s), outcomes {'passed': 4}
+execute: worker 1: 4 instance(s), outcomes {'passed': 4}
+execute: worker 2: 3 instance(s), outcomes {'passed': 3}
+execute: worker 3: 3 instance(s), outcomes {'passed': 3}
+execute: worker 4: 3 instance(s), outcomes {'passed': 3}
+execute: worker 5: 3 instance(s), outcomes {'passed': 3}
+mutate: baseline of 20 passing instance(s)
+mutate: 20 passing instance(s), 2649 G pairs, 0 already done, 2649 to run
+mutate: worker 0: 442 pair(s), killed=442 survived=0 dropped=0, 331.7 s
+mutate: worker 1: 442 pair(s), killed=442 survived=0 dropped=0, 318.7 s
+mutate: worker 2: 442 pair(s), killed=442 survived=0 dropped=0, 319.0 s
+mutate: worker 3: 441 pair(s), killed=441 survived=0 dropped=0, 317.6 s
+mutate: worker 4: 441 pair(s), killed=441 survived=0 dropped=0, 318.0 s
+mutate: worker 5: 441 pair(s), killed=441 survived=0 dropped=0, 331.7 s
+python-docx/th: stages done in 357 s
+{
+ "project": "python-docx",
+ "run_id": "validate-python-docx-20",
+ "n": 20,
+ "sample_seed": "20261004:python-docx",
+ "pass": 20,
+ "kill_complete": 20,
+ "api_f1_scored": 20,
+ "api_f1_mean": 1.0,
+ "api_f1_min": 1.0,
+ "coverage_j_scored": 20,
+ "coverage_j_mean": 1.0,
+ "coverage_j_min": 1.0,
+ "flips_counted": 0,
+ "flip_tolerance": 0.001,
+ "flips_allowed": 2,
+ "pairs": {
+  "g_pairs": 2649,
+  "g_pairs_with_rows": 2649,
+  "killed": 2649,
+  "survived": 0,
+  "dropped": 0,
+  "flip_rate": 0.0,
+  "flips_not_known_host_dependent": 0,
+  "survived_by_mutant": {},
+  "dropped_by_mutant": {}
+ },
+ "checks": {
+  "ground_truth_passes": true,
+  "api_f1_mean_is_1": true,
+  "coverage_j_mean_at_least_0.99": true,
+  "flips_within_tolerance": true
+ },
+ "deviations": [],
+ "ok": true
+}
+validate python-docx: pass 20/20, kill_complete 20/20, API F1 1.0 (min 1.0, 20 scored), coverage J 1.0 (min 1.0) -> OK, within single-observation noise
+G pairs of the passes: 2649 run, 2649 killed, 0 survived, 0 dropped; flips not known host-dependent: 0 (0.000%), at most 2 allowed (max(1, floor(0.001 x 2649)))
+checks: every ground-truth test passes yes; mean API F1 is 1 yes; mean coverage J >= 0.99 yes; flips within tolerance yes
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+# 2026-11-17T16:03:13+07:00 rc=0

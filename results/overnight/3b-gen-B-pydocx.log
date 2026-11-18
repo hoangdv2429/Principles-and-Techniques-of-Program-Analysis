@@ -1,0 +1,2 @@
+# 2026-11-18T00:46:52+07:00 $ python3 /home/linux_system/work/tools/overnight/gen.py --branch B --tasks /home/linux_system/work/results/overnight/inputs/B-python-docx-5.tasks.jsonl --out /home/linux_system/r2t-work/overnight/B-python-docx-5 --workers 4 --label B-python-docx-5 --logdir /home/linux_system/work/results/overnight
+{"label": "B-python-docx-5", "branch": "B", "model": "gpt-6.1-sol", "effort": "high", "n": 5, "predicted": 5, "missing": [], "rounds": 1, "resets_waited": 0, "nonquota_retries": 0, "stopped_reason": null}

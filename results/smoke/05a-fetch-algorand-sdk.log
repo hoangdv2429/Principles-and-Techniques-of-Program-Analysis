@@ -1,0 +1,15 @@
+# 2026-11-17T17:00:13+07:00 $ req2test fetch --split eval --project algorand-sdk
+req2test fetch: downloading dataset-v1.1: gt_tests.tar.zst
+req2test fetch: dataset-v1.1: installed 1 file(s) at /home/linux_system/.req2test/data/dataset-v1.1, each checked against SHA256SUMS
+req2test fetch: downloading 1 release(s), 6 file(s)
+req2test fetch: kit-algorand-sdk-v1.1: 6 file(s) match SHA256SUMS
+req2test fetch: kit-algorand-sdk-v1.1: installed 257 files at /home/linux_system/.req2test/kits/algorand-sdk/1.1, each checked against kit.json and SHA256SUMS
+req2test fetch: downloading 1 views release(s), 4 file(s)
+req2test fetch: views-algorand-sdk-v2.0: installed 4 files at /home/linux_system/.req2test/views/algorand-sdk, each checked against SHA256SUMS and views.json
+req2test fetch: downloading 1 runtime pack release(s), 2 file(s)
+req2test fetch: runtime-algorand-sdk-v1.1: installed 11611 entries at /home/linux_system/.req2test/runtime-packs/algorand-sdk, manifest ec7afa2a5da1 as pinned
+dataset: /home/linux_system/.req2test/data/dataset-v1.1
+kit algorand-sdk 1.1: /home/linux_system/.req2test/kits/algorand-sdk/1.1
+views algorand-sdk: /home/linux_system/.req2test/views/algorand-sdk
+runtime pack algorand-sdk: /home/linux_system/.req2test/runtime-packs/algorand-sdk
+# 2026-11-17T17:02:07+07:00 rc=0

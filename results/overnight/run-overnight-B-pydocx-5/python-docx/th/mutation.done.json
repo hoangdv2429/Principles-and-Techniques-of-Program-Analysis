@@ -1,0 +1,16 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/doc-access-sections.feature:7": "passed",
+  "python-docx/features/doc-styles.feature:7": "passed",
+  "python-docx/features/sty-latent-add-del.feature:14": "passed",
+  "python-docx/features/tbl-cell-text.feature:6": "passed"
+ },
+ "exec_sha256": "e6d10959f3b4fbeab6e4fb0184090b4de4aafea2510b4549acb06ce0fa27fcfe",
+ "finished_at": "2026-11-18T00:56:18+0700",
+ "pairs": 466,
+ "passing": 4,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

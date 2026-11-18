@@ -1,0 +1,38 @@
+# 2026-11-17T16:11:48+07:00 $ req2test runtime preflight --project python-docx --workspace-root /home/linux_system/work/r2t-ws
+{
+ "cause": null,
+ "docker": null,
+ "exit": 0,
+ "instance_id": "python-docx/features/api-open-document.feature:13",
+ "ok": true,
+ "probe": [
+  "python3",
+  "--version"
+ ],
+ "project": "python-docx",
+ "runs": [
+  {
+   "argv": [
+    "--version"
+   ],
+   "cwd": "/home/linux_system/work/r2t-ws/r2t-preflight-sbmh1tld/repo",
+   "exit": 0,
+   "seconds": 0.053,
+   "start": 1794906708,
+   "tool": "python3"
+  }
+ ],
+ "runtime_pack": {
+  "instance_file": false,
+  "manifest_sha256": "5560c4074f14b65528fb439e8448da46107e32f8c84ee51139d5f028860cf73c",
+  "pack_json_sha256": "9557d2d508efc33bdb256e601354c07ce37cf72a1ceb578ba7861370228b6fb8",
+  "project": "python-docx",
+  "repaired": []
+ },
+ "seconds": 0.098,
+ "state": "/home/linux_system/work/r2t-ws/r2t-preflight-sbmh1tld.rt",
+ "stderr_tail": "",
+ "stdout_tail": "Python 3.12.13\n",
+ "workspace": "/home/linux_system/work/r2t-ws/r2t-preflight-sbmh1tld"
+}
+# 2026-11-17T16:11:48+07:00 rc=0

@@ -1,0 +1,28 @@
+# 2026-11-17T22:57:56+07:00 $ req2test evaluate --predictions /home/linux_system/work/results/smoke/codex-plus-algo/predictions.jsonl --project algorand-sdk --instances /home/linux_system/work/results/smoke/ids-algorand-sdk-3.txt --run-id smoke-codexplus-algo-3 --workers 3 --metrics all
+== algorand-sdk/th: 3 instance(s), 3 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment e39ddb5ca in /home/linux_system/.req2test/envs/algorand-sdk/e39ddb5ca (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment e39ddb5ca is up and qualified (3 workers)
+execute: 3 instances, 0 already done, 3 to run on 3 worker(s)
+[1/1] algorand-sdk/features/unit/abijson.feature:115 -> passed (33.0s/item)
+[1/1] algorand-sdk/features/unit/abijson.feature:101 -> passed (20.2s/item)
+[1/1] algorand-sdk/features/unit/abijson.feature:22 -> passed (20.5s/item)
+execute: worker 0: 1 instance(s), outcomes {'passed': 1}
+execute: worker 1: 1 instance(s), outcomes {'passed': 1}
+execute: worker 2: 1 instance(s), outcomes {'passed': 1}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 3 passing instance(s)
+mutate: 3 passing instance(s), 125 G pairs, 0 already done, 125 to run
+mutate: worker 0: 42 pair(s), killed=42 survived=0 dropped=0, 834.1 s
+mutate: worker 1: 42 pair(s), killed=42 survived=0 dropped=0, 834.9 s
+mutate: worker 2: 41 pair(s), killed=41 survived=0 dropped=0, 821.8 s
+algorand-sdk/th: stages done in 907 s
+algorand-sdk/th: pass 3/3, kill_complete 3/3, API F1 (passing) 0.9166666666666666, coverage J (passing) 0.9507575757575758
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/smoke-codexplus-algo-3/summary.json and /home/linux_system/.req2test/runs/smoke-codexplus-algo-3/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+# 2026-11-17T23:13:03+07:00 rc=0

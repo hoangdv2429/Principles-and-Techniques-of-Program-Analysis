@@ -1,0 +1,2103 @@
+OpenAI Codex v0.161.0
+--------
+workdir: /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1ea9c-0d36-7a62-8beb-c785a63383fb
+--------
+user
+All Cucumber test code has been removed from the Algorand Java SDK repository. Write the Java step-definition code that makes ONE scenario run and pass against the unmodified production code.
+
+Feature: Indexer Client v2 Responses
+
+The scenario to implement:
+
+  Scenario Outline: SearchForBlockHeaders response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchForBlockHeaders call
+    Then expect error string to contain "<err>"
+    And the parsed SearchForBlockHeaders response should have a block array of len <len> and the element at index <index> should have round "<round>"
+    Examples:
+      | jsonfiles                    | directory                     | err | len | index | round    |
+      | searchForBlockHeaders_0.json | v2indexerclient_responsejsons |     | 6   | 1     | 41000001 |
+
+Return the step-definition code (and any helper it needs) that makes this scenario pass.
+
+Target interfaces -- the product methods this scenario's actions and checks call. They are declared in the repository; how to reach them (setup, fixtures, helpers, test data) is part of the task.
+  com.algorand.algosdk.v2.client.common.IndexerClient
+    - void <init>(java.lang.String, int, java.lang.String)
+    - com.algorand.algosdk.v2.client.indexer.SearchForBlockHeaders searchForBlockHeaders()
+  com.algorand.algosdk.v2.client.indexer.SearchForBlockHeaders
+    - com.algorand.algosdk.v2.client.common.Response execute()
+
+Repository file to place code under: src/test/java/com/algorand/algosdk/unit/... (item algorand-sdk/features/unit/v2indexerclient_responses.feature:86).
+
+How your work is collected:
+* Only files under `repo/src/test/java/com/algorand/algosdk/unit/` are accepted. Repo-wide removal deleted those directories, so create whatever path you need; `RunCucumberUnitTest.java`, `utils/` and `src/test/resources/programs/` are what remain.
+* Production code is never accepted. Anything you change outside `repo/src/test/java/com/algorand/algosdk/unit/` is discarded.
+
+The repository is in `./repo`: production code, the other `.feature` files, and the retained unit runner and helper classes, plus the composed unit fixtures.
+
+The scenario can be run from this workspace.
+
+You write executable Cucumber test code for the Algorand Java SDK (Maven, JDK 11).
+
+All test code has been removed from the repository. Given one Gherkin scenario, produce the Java step-definition code that makes exactly that scenario run and pass against the unmodified production code.
+
+Facts about the environment you cannot see:
+
+* Step definitions are public methods on plain Java classes, annotated with `io.cucumber.java.en.Given`, `@When`, `@Then`, `@And` or `@But`. The Given/When/Then keyword is irrelevant to matching. Put unit-domain definitions in `com.algorand.algosdk.unit`; the retained runner also scans `com.algorand.algosdk.cucumber.shared`.
+* Patterns are Cucumber Expressions. `{string}`, `{int}`, `{long}` and `{word}` are built in; a pattern that starts and ends with `/` is treated as a regular expression.
+* The scenario's `Background` steps run before it and need definitions too.
+* Shared state is constructor-injected by cucumber-picocontainer. Declare a public constructor taking another glue class when steps must share an object; instances are scoped to one scenario.
+* `RunCucumberUnitTest.java` and the helper classes under `unit/utils/` are retained. Do not redeclare the runner. `ClientMocker` and `TestingUtils` may be imported from `com.algorand.algosdk.unit.utils`.
+* Assertions use AssertJ (`import static org.assertj.core.api.Assertions.assertThat;`) or JUnit. Let assertion failures propagate so Cucumber records the step as failed.
+* The SDK under test is `src/main/java/com/algorand/algosdk/**`. Production code and composed `.feature` files are never accepted as an answer.
+* Scenario fixtures remain under `src/test/resources/`, including the generated response directories, `programs/`, `stateproof/`, the v2 client response directories and the two multisig transaction files. Use the paths named by the scenario text.
+* In the separate execution repository, the build is Maven in a JDK 11 runtime and compiles the project at its pinned Java 8 release level. Its test classpath contains Cucumber-JVM 6.6.0, cucumber-picocontainer, JUnit and AssertJ; pom.xml is production and changes to it are discarded.
+* This workspace supports reading, searching, editing, and syntax parsing. It is a provisioned application runtime for the code in `./repo`; nothing here is executed by the harness. The harness executes your final submitted test artifacts against a separate, complete implementation after generation ends. You receive no harness execution feedback during generation.
+* TARGET_CONTRACTS.md contains the reviewed public API and configuration supplement supplied in every visibility view. It is context for writing tests; edits to it are not submitted.
+* Implementation visibility: the reviewed target bodies, including behavior-bearing delegated helpers and selected executable initializers, are hidden; declarations and permitted surrounding implementations remain visible.
+
+
+2026-11-17T17:44:18.709258Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.consensus.app/mcp)")))
+2026-11-17T17:44:18.962824Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.consensus.app/mcp)")))
+2026-11-17T17:44:19.965380Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://mcp.consensus.app/mcp)")))
+codex
+I’ll check the feature background, retained mock helpers, and response models, then add the step definitions under the accepted test path.
+exec
+/usr/bin/bash -lc "pwd && rg --files -g 'AGENTS.md' -g 'TARGET_CONTRACTS.md' -g 'pom.xml' -g '*ClientMocker*' -g '*TestingUtils*' -g '*RunCucumberUnitTest*' -g '*v2indexerclient_responses.feature' -g '*searchForBlockHeaders*'" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003
+ succeeded in 0ms:
+/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003
+repo/pom.xml
+repo/TARGET_CONTRACTS.md
+repo/src/test/resources/com/algorand/algosdk/unit/v2indexerclient_responses.feature
+repo/src/test/resources/v2indexerclient_responsejsons/searchForBlockHeaders_0.json
+repo/src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java
+repo/src/test/java/com/algorand/algosdk/unit/utils/ClientMocker.java
+repo/src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java
+
+exec
+/usr/bin/bash -lc 'cat TARGET_CONTRACTS.md' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ succeeded in 0ms:
+# Algorand Java declared contracts
+
+These public type/schema/default facts supplement the original source declarations
+uniformly across all visibility scopes and items. Source: SDK commit
+`4e38dadc4eec827ed8742c8bb272e0545c801932`. Source references below are relative
+to `src/main/java/com/algorand/algosdk/`. Packages, imports, signatures, types,
+annotations, Javadoc, enum names and literal wire values remain in the source.
+A default instance does not specify its constructor implementation. The mnemonic
+lookup table contents are omitted under the approved implementation-visibility
+method; its field declaration remains. These facts contain no reference-test
+assertions, example fixture choices or private target-operation mappings.
+
+| Declaring type / public field | Declarative fact proposed for retention | Source |
+| --- | --- | --- |
+| `abi.Contract.networks` | Empty map by default. | `abi/Contract.java:20` |
+| `abi.Contract.methods` | Empty list by default. | `abi/Contract.java:22` |
+| `abi.Interface.methods` | Empty list by default. | `abi/Interface.java:18` |
+| `abi.Method.TxArgTypes` | Declared transaction argument kinds: txn, pay, keyreg, acfg, axfer, afrz, appl. | `abi/Method.java:29` |
+| `abi.Method.RefArgTypes` | Declared reference argument kinds: account, asset, application. | `abi/Method.java:53` |
+| `abi.Method.args` | Empty list by default. | `abi/Method.java:71` |
+| `abi.Method.returns` | Default return declaration has type void and no description. | `abi/Method.java:73` |
+| `account.Account.MIN_TX_FEE_UALGOS` | Integer value 1000. | `account/Account.java:43` |
+| `auction.Bid.bidderKey` | Default instance of Address. | `auction/Bid.java:18` |
+| `auction.Bid.auctionKey` | Default instance of Address. | `auction/Bid.java:20` |
+| `auction.Bid.bidCurrency` | Integer value 0. | `auction/Bid.java:22` |
+| `auction.Bid.maxPrice` | Integer value 0. | `auction/Bid.java:24` |
+| `auction.Bid.bidID` | Integer value 0. | `auction/Bid.java:26` |
+| `auction.Bid.auctionID` | Integer value 0. | `auction/Bid.java:28` |
+| `auction.SignedBid.bid` | Default instance of Bid. | `auction/SignedBid.java:18` |
+| `auction.SignedBid.sig` | Default instance of Signature. | `auction/SignedBid.java:20` |
+| `auction.SignedBid.mSig` | Default instance of MultisigSignature. | `auction/SignedBid.java:22` |
+| `crypto.Address.APP_ID_PREFIX` | UTF-8 byte value of the literal appID. | `crypto/Address.java:50` |
+| `crypto.MultisigAddress.publicKeys` | Empty list by default. | `crypto/MultisigAddress.java:28` |
+| `crypto.MultisigSignature.subsigs` | Empty list by default. | `crypto/MultisigSignature.java:28` |
+| `crypto.MultisigSignature$MultisigSubsig.key` | Default instance of Ed25519PublicKey. | `crypto/MultisigSignature.java:61` |
+| `crypto.MultisigSignature$MultisigSubsig.sig` | Default instance of Signature. | `crypto/MultisigSignature.java:63` |
+| `logic.StateSchema.numUint` | Integer default 0. | `logic/StateSchema.java:14` |
+| `logic.StateSchema.numByteSlice` | Integer default 0. | `logic/StateSchema.java:17` |
+| `mnemonic.Wordlist.RAW` | Lookup array declaration only; table contents and checksum recipe omitted. | `mnemonic/Wordlist.java:7` |
+| `transaction.AssetParams.assetTotal` | Integer value 0. | `transaction/AssetParams.java:18` |
+| `transaction.AssetParams.assetManager` | Default instance of Address. | `transaction/AssetParams.java:51` |
+| `transaction.AssetParams.assetReserve` | Default instance of Address. | `transaction/AssetParams.java:55` |
+| `transaction.AssetParams.assetFreeze` | Default instance of Address. | `transaction/AssetParams.java:59` |
+| `transaction.AssetParams.assetClawback` | Default instance of Address. | `transaction/AssetParams.java:63` |
+| `transaction.HeartbeatProof.sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:16` |
+| `transaction.HeartbeatProof.pk` | Default instance of Ed25519PublicKey. | `transaction/HeartbeatProof.java:19` |
+| `transaction.HeartbeatProof.pk2` | Default instance of Ed25519PublicKey. | `transaction/HeartbeatProof.java:22` |
+| `transaction.HeartbeatProof.pk1Sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:25` |
+| `transaction.HeartbeatProof.pk2Sig` | Default instance of Signature. | `transaction/HeartbeatProof.java:28` |
+| `transaction.HeartbeatTxnFields.hbAddress` | Default instance of Address. | `transaction/HeartbeatTxnFields.java:17` |
+| `transaction.HeartbeatTxnFields.hbProof` | Default instance of HeartbeatProof. | `transaction/HeartbeatTxnFields.java:20` |
+| `transaction.HeartbeatTxnFields.hbSeed` | 32-byte zero-filled value by default. | `transaction/HeartbeatTxnFields.java:23` |
+| `transaction.HeartbeatTxnFields.hbVoteID` | Default instance of ParticipationPublicKey. | `transaction/HeartbeatTxnFields.java:26` |
+| `transaction.HeartbeatTxnFields.hbKeyDilution` | Integer value 0. | `transaction/HeartbeatTxnFields.java:29` |
+| `transaction.SignedTransaction.tx` | Default instance of Transaction. | `transaction/SignedTransaction.java:20` |
+| `transaction.SignedTransaction.sig` | Default instance of Signature. | `transaction/SignedTransaction.java:22` |
+| `transaction.SignedTransaction.mSig` | Default instance of MultisigSignature. | `transaction/SignedTransaction.java:24` |
+| `transaction.SignedTransaction.lSig` | Default instance of LogicsigSignature. | `transaction/SignedTransaction.java:26` |
+| `transaction.SignedTransaction.authAddr` | Default instance of Address. | `transaction/SignedTransaction.java:32` |
+| `transaction.Transaction.type` | Default enum value Type.Default. | `transaction/Transaction.java:26` |
+| `transaction.Transaction.sender` | Default instance of Address. | `transaction/Transaction.java:32` |
+| `transaction.Transaction.fee` | Integer default 0. | `transaction/Transaction.java:34` |
+| `transaction.Transaction.firstValid` | Integer value 0. | `transaction/Transaction.java:36` |
+| `transaction.Transaction.lastValid` | Integer value 0. | `transaction/Transaction.java:38` |
+| `transaction.Transaction.genesisHash` | Default instance of Digest. | `transaction/Transaction.java:44` |
+| `transaction.Transaction.group` | Default instance of Digest. | `transaction/Transaction.java:46` |
+| `transaction.Transaction.rekeyTo` | Default instance of Address. | `transaction/Transaction.java:50` |
+| `transaction.Transaction.amount` | Integer value 0. | `transaction/Transaction.java:54` |
+| `transaction.Transaction.receiver` | Default instance of Address. | `transaction/Transaction.java:56` |
+| `transaction.Transaction.closeRemainderTo` | Default instance of Address. | `transaction/Transaction.java:58` |
+| `transaction.Transaction.votePK` | Default instance of ParticipationPublicKey. | `transaction/Transaction.java:63` |
+| `transaction.Transaction.selectionPK` | Default instance of VRFPublicKey. | `transaction/Transaction.java:67` |
+| `transaction.Transaction.stateProofKey` | Default instance of MerkleVerifier. | `transaction/Transaction.java:71` |
+| `transaction.Transaction.voteFirst` | Integer value 0. | `transaction/Transaction.java:79` |
+| `transaction.Transaction.voteLast` | Integer value 0. | `transaction/Transaction.java:83` |
+| `transaction.Transaction.voteKeyDilution` | Integer value 0. | `transaction/Transaction.java:86` |
+| `transaction.Transaction.assetParams` | Default instance of AssetParams. | `transaction/Transaction.java:90` |
+| `transaction.Transaction.assetIndex` | Integer value 0. | `transaction/Transaction.java:92` |
+| `transaction.Transaction.xferAsset` | Integer value 0. | `transaction/Transaction.java:96` |
+| `transaction.Transaction.assetAmount` | Integer value 0. | `transaction/Transaction.java:101` |
+| `transaction.Transaction.assetSender` | Default instance of Address. | `transaction/Transaction.java:107` |
+| `transaction.Transaction.assetReceiver` | Default instance of Address. | `transaction/Transaction.java:111` |
+| `transaction.Transaction.assetCloseTo` | Default instance of Address. | `transaction/Transaction.java:118` |
+| `transaction.Transaction.freezeTarget` | Default instance of Address. | `transaction/Transaction.java:122` |
+| `transaction.Transaction.assetFreezeID` | Integer value 0. | `transaction/Transaction.java:125` |
+| `transaction.Transaction.applicationArgs` | Empty list by default. | `transaction/Transaction.java:132` |
+| `transaction.Transaction.onCompletion` | Default enum value OnCompletion.NoOpOC. | `transaction/Transaction.java:135` |
+| `transaction.Transaction.accounts` | Empty list by default. | `transaction/Transaction.java:141` |
+| `transaction.Transaction.foreignApps` | Empty list by default. | `transaction/Transaction.java:144` |
+| `transaction.Transaction.foreignAssets` | Empty list by default. | `transaction/Transaction.java:147` |
+| `transaction.Transaction.boxReferences` | Empty list by default. | `transaction/Transaction.java:150` |
+| `transaction.Transaction.globalStateSchema` | Default instance of StateSchema. | `transaction/Transaction.java:153` |
+| `transaction.Transaction.localStateSchema` | Default instance of StateSchema. | `transaction/Transaction.java:159` |
+| `transaction.Transaction.access` | Empty list by default. | `transaction/Transaction.java:172` |
+| `transaction.Transaction.heartbeatFields` | Default instance of HeartbeatTxnFields. | `transaction/Transaction.java:185` |
+| `util.Encoder.MAX_UINT64` | Unsigned 64-bit maximum: 18446744073709551615. | `util/Encoder.java:34` |
+| `v2.client.model.Account.appsLocalState` | Empty list by default. | `v2/client/model/Account.java:53` |
+| `v2.client.model.Account.assets` | Empty list by default. | `v2/client/model/Account.java:73` |
+| `v2.client.model.Account.createdApps` | Empty list by default. | `v2/client/model/Account.java:105` |
+| `v2.client.model.Account.createdAssets` | Empty list by default. | `v2/client/model/Account.java:112` |
+| `v2.client.model.AccountApplicationsInformationResponse.applicationResources` | Empty list by default. | `v2/client/model/AccountApplicationsInformationResponse.java:16` |
+| `v2.client.model.AccountAssetsInformationResponse.assetHoldings` | Empty list by default. | `v2/client/model/AccountAssetsInformationResponse.java:15` |
+| `v2.client.model.AccountStateDelta.delta` | Empty list by default. | `v2/client/model/AccountStateDelta.java:34` |
+| `v2.client.model.AccountsResponse.accounts` | Empty list by default. | `v2/client/model/AccountsResponse.java:12` |
+| `v2.client.model.AppCallLogs.logs` | Empty list by default. | `v2/client/model/AppCallLogs.java:27` |
+| `v2.client.model.ApplicationInitialStates.appLocals` | Empty list by default. | `v2/client/model/ApplicationInitialStates.java:31` |
+| `v2.client.model.ApplicationKVStorage.kvs` | Empty list by default. | `v2/client/model/ApplicationKVStorage.java:37` |
+| `v2.client.model.ApplicationLocalState.keyValue` | Empty list by default. | `v2/client/model/ApplicationLocalState.java:37` |
+| `v2.client.model.ApplicationLocalStatesResponse.appsLocalStates` | Empty list by default. | `v2/client/model/ApplicationLocalStatesResponse.java:12` |
+| `v2.client.model.ApplicationLogData.logs` | Empty list by default. | `v2/client/model/ApplicationLogData.java:20` |
+| `v2.client.model.ApplicationLogsResponse.logData` | Empty list by default. | `v2/client/model/ApplicationLogsResponse.java:24` |
+| `v2.client.model.ApplicationParams.globalState` | Empty list by default. | `v2/client/model/ApplicationParams.java:69` |
+| `v2.client.model.ApplicationsResponse.applications` | Empty list by default. | `v2/client/model/ApplicationsResponse.java:12` |
+| `v2.client.model.AssetBalancesResponse.balances` | Empty list by default. | `v2/client/model/AssetBalancesResponse.java:12` |
+| `v2.client.model.AssetHoldingsResponse.assets` | Empty list by default. | `v2/client/model/AssetHoldingsResponse.java:12` |
+| `v2.client.model.AssetsResponse.assets` | Empty list by default. | `v2/client/model/AssetsResponse.java:12` |
+| `v2.client.model.Block.stateProofTracking` | Empty list by default. | `v2/client/model/Block.java:130` |
+| `v2.client.model.Block.transactions` | Empty list by default. | `v2/client/model/Block.java:142` |
+| `v2.client.model.BlockHeadersResponse.blocks` | Empty list by default. | `v2/client/model/BlockHeadersResponse.java:12` |
+| `v2.client.model.BlockLogsResponse.logs` | Empty list by default. | `v2/client/model/BlockLogsResponse.java:21` |
+| `v2.client.model.BlockTxidsResponse.blockTxids` | Empty list by default. | `v2/client/model/BlockTxidsResponse.java:18` |
+| `v2.client.model.BoxesResponse.boxes` | Empty list by default. | `v2/client/model/BoxesResponse.java:21` |
+| `v2.client.model.DryrunRequest.accounts` | Empty list by default. | `v2/client/model/DryrunRequest.java:17` |
+| `v2.client.model.DryrunRequest.apps` | Empty list by default. | `v2/client/model/DryrunRequest.java:20` |
+| `v2.client.model.DryrunRequest.sources` | Empty list by default. | `v2/client/model/DryrunRequest.java:44` |
+| `v2.client.model.DryrunRequest.txns` | Empty list by default. | `v2/client/model/DryrunRequest.java:47` |
+| `v2.client.model.DryrunResponse.txns` | Empty list by default. | `v2/client/model/DryrunResponse.java:24` |
+| `v2.client.model.DryrunState.scratch` | Empty list by default. | `v2/client/model/DryrunState.java:33` |
+| `v2.client.model.DryrunState.stack` | Empty list by default. | `v2/client/model/DryrunState.java:36` |
+| `v2.client.model.DryrunTxnResult.appCallMessages` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:18` |
+| `v2.client.model.DryrunTxnResult.appCallTrace` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:21` |
+| `v2.client.model.DryrunTxnResult.disassembly` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:39` |
+| `v2.client.model.DryrunTxnResult.globalDelta` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:45` |
+| `v2.client.model.DryrunTxnResult.localDeltas` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:48` |
+| `v2.client.model.DryrunTxnResult.logicSigDisassembly` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:54` |
+| `v2.client.model.DryrunTxnResult.logicSigMessages` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:57` |
+| `v2.client.model.DryrunTxnResult.logicSigTrace` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:60` |
+| `v2.client.model.DryrunTxnResult.logs` | Empty list by default. | `v2/client/model/DryrunTxnResult.java:63` |
+| `v2.client.model.Genesis.alloc` | Empty list by default. | `v2/client/model/Genesis.java:12` |
+| `v2.client.model.HealthCheck.errors` | Empty list by default. | `v2/client/model/HealthCheck.java:22` |
+| `v2.client.model.LedgerStateDeltaForTransactionGroup.ids` | Empty list by default. | `v2/client/model/LedgerStateDeltaForTransactionGroup.java:22` |
+| `v2.client.model.MerkleArrayProof.path` | Empty list by default. | `v2/client/model/MerkleArrayProof.java:20` |
+| `v2.client.model.ParticipationUpdates.absentParticipationAccounts` | Empty list by default. | `v2/client/model/ParticipationUpdates.java:18` |
+| `v2.client.model.ParticipationUpdates.expiredParticipationAccounts` | Empty list by default. | `v2/client/model/ParticipationUpdates.java:25` |
+| `v2.client.model.PendingTransactionResponse.globalStateDelta` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:60` |
+| `v2.client.model.PendingTransactionResponse.innerTxns` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:66` |
+| `v2.client.model.PendingTransactionResponse.localStateDelta` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:73` |
+| `v2.client.model.PendingTransactionResponse.logs` | Empty list by default. | `v2/client/model/PendingTransactionResponse.java:79` |
+| `v2.client.model.PendingTransactionsResponse.topTransactions` | Empty list by default. | `v2/client/model/PendingTransactionsResponse.java:21` |
+| `v2.client.model.SimulateInitialStates.appInitialStates` | Empty list by default. | `v2/client/model/SimulateInitialStates.java:19` |
+| `v2.client.model.SimulateRequest.txnGroups` | Empty list by default. | `v2/client/model/SimulateRequest.java:65` |
+| `v2.client.model.SimulateRequestTransactionGroup.txns` | Empty list by default. | `v2/client/model/SimulateRequestTransactionGroup.java:19` |
+| `v2.client.model.SimulateResponse.txnGroups` | Empty list by default. | `v2/client/model/SimulateResponse.java:45` |
+| `v2.client.model.SimulateTransactionGroupResult.failedAt` | Empty list by default. | `v2/client/model/SimulateTransactionGroupResult.java:33` |
+| `v2.client.model.SimulateTransactionGroupResult.txnResults` | Empty list by default. | `v2/client/model/SimulateTransactionGroupResult.java:46` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.accounts` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:43` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.appLocals` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:49` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.apps` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:56` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.assetHoldings` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:63` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.assets` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:69` |
+| `v2.client.model.SimulateUnnamedResourcesAccessed.boxes` | Empty list by default. | `v2/client/model/SimulateUnnamedResourcesAccessed.java:75` |
+| `v2.client.model.SimulationOpcodeTraceUnit.scratchChanges` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:24` |
+| `v2.client.model.SimulationOpcodeTraceUnit.spawnedInners` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:30` |
+| `v2.client.model.SimulationOpcodeTraceUnit.stackAdditions` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:36` |
+| `v2.client.model.SimulationOpcodeTraceUnit.stateChanges` | Empty list by default. | `v2/client/model/SimulationOpcodeTraceUnit.java:48` |
+| `v2.client.model.SimulationTransactionExecTrace.approvalProgramTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:32` |
+| `v2.client.model.SimulationTransactionExecTrace.clearStateProgramTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:50` |
+| `v2.client.model.SimulationTransactionExecTrace.innerTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:72` |
+| `v2.client.model.SimulationTransactionExecTrace.logicSigTrace` | Empty list by default. | `v2/client/model/SimulationTransactionExecTrace.java:90` |
+| `v2.client.model.StateProofFields.positionsToReveal` | Empty list by default. | `v2/client/model/StateProofFields.java:27` |
+| `v2.client.model.StateProofFields.reveals` | Empty list by default. | `v2/client/model/StateProofFields.java:34` |
+| `v2.client.model.Transaction.globalStateDelta` | Empty list by default. | `v2/client/model/Transaction.java:142` |
+| `v2.client.model.Transaction.innerTxns` | Empty list by default. | `v2/client/model/Transaction.java:176` |
+| `v2.client.model.Transaction.localStateDelta` | Empty list by default. | `v2/client/model/Transaction.java:219` |
+| `v2.client.model.Transaction.logs` | Empty list by default. | `v2/client/model/Transaction.java:225` |
+| `v2.client.model.TransactionApplication.access` | Empty list by default. | `v2/client/model/TransactionApplication.java:26` |
+| `v2.client.model.TransactionApplication.accounts` | Empty list by default. | `v2/client/model/TransactionApplication.java:48` |
+| `v2.client.model.TransactionApplication.applicationArgs` | Empty list by default. | `v2/client/model/TransactionApplication.java:54` |
+| `v2.client.model.TransactionApplication.boxReferences` | Empty list by default. | `v2/client/model/TransactionApplication.java:97` |
+| `v2.client.model.TransactionApplication.foreignApps` | Empty list by default. | `v2/client/model/TransactionApplication.java:126` |
+| `v2.client.model.TransactionApplication.foreignAssets` | Empty list by default. | `v2/client/model/TransactionApplication.java:133` |
+| `v2.client.model.TransactionGroupLedgerStateDeltasForRoundResponse.deltas` | Empty list by default. | `v2/client/model/TransactionGroupLedgerStateDeltasForRoundResponse.java:16` |
+| `v2.client.model.TransactionSignatureLogicsig.args` | Empty list by default. | `v2/client/model/TransactionSignatureLogicsig.java:22` |
+| `v2.client.model.TransactionSignatureMultisig.subsignature` | Empty list by default. | `v2/client/model/TransactionSignatureMultisig.java:20` |
+| `v2.client.model.TransactionsResponse.transactions` | Empty list by default. | `v2/client/model/TransactionsResponse.java:25` |
+| `v2.client.model.Version.versions` | Empty list by default. | `v2/client/model/Version.java:31` |
+
+exec
+/usr/bin/bash -lc 'cat src/test/java/com/algorand/algosdk/unit/utils/ClientMocker.java src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ succeeded in 0ms:
+package com.algorand.algosdk.unit.utils;
+
+import com.algorand.algosdk.util.Encoder;
+import com.algorand.algosdk.v2.client.common.Client;
+import com.squareup.okhttp.*;
+import org.apache.commons.lang3.reflect.FieldUtils;
+import org.mockito.Mockito;
+
+import java.io.File;
+import java.nio.file.Files;
+
+public class ClientMocker {
+    private static OkHttpClient mockClient = Mockito.mock(OkHttpClient.class);
+
+    public static void infect(Client client) throws IllegalAccessException {
+        // Infect the client with a mock, assign it to the private field.
+        FieldUtils.writeField(client, "client", mockClient, true);
+    }
+
+    /**
+     * Orchestrates a mocked response to be returned by the low level client the next time 'execute()' is called.
+     */
+    public static void oneResponse(int code, String contentType, File bodyFile) throws Exception {
+        Mockito.reset(mockClient);
+
+        byte[] bytes = Files.readAllBytes(bodyFile.toPath());
+        if (bodyFile.getName().endsWith("base64")) {
+            bytes = Encoder.decodeFromBase64(new String(bytes));
+        }
+
+        // Give the lambda a final variable.
+        final byte[] bodyBytes = bytes;
+
+        // Return a mock "Call" which returns a mock "Response" loaded with the mock body data and return code.
+        Mockito.when(mockClient.newCall(Mockito.any())).thenAnswer(i -> {
+            Request r = i.getArgument(0);
+
+            ResponseBody body = ResponseBody.create(
+                    MediaType.parse(contentType),
+                    bodyBytes);
+
+            Response mockResponse = (new Response.Builder())
+                    .code(code)
+                    .body(body)
+                    .request(r)
+                    .protocol(Protocol.HTTP_2)
+                    .build();
+
+            Call c = Mockito.mock(Call.class);
+            Mockito.when(c.execute()).thenReturn(mockResponse);
+
+            return c;
+        });
+    }
+}
+package com.algorand.algosdk.unit.utils;
+
+import com.algorand.algosdk.util.Encoder;
+import com.algorand.algosdk.v2.client.common.Response;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.MapperFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeType;
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
+import org.apache.commons.lang3.reflect.FieldUtils;
+import org.assertj.core.api.Assertions;
+import org.msgpack.jackson.dataformat.MessagePackFactory;
+
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.util.*;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class TestingUtils {
+    static ObjectMapper mapper = new ObjectMapper();
+    static ObjectMapper msgpMapper;
+
+    static {
+        // MessagePack
+        msgpMapper = new ObjectMapper(new MessagePackFactory());
+        msgpMapper.configure(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY, true);
+        msgpMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
+        // There's some odd bug in Jackson < 2.8.? where null values are not excluded. See:
+        // https://github.com/FasterXML/jackson-databind/issues/1351. So we will
+        // also annotate all fields manually
+        msgpMapper.setSerializationInclusion(JsonInclude.Include.NON_DEFAULT);
+    }
+
+    public static <T extends Enum<?>> T searchEnum(Class<T> enumeration, String search) {
+        for (T each : enumeration.getEnumConstants()) {
+            if (each.name().compareToIgnoreCase(search) == 0) {
+                return each;
+            }
+        }
+
+        Assertions.fail("Unable to find (" + search + ") in enum " + enumeration.getName());
+        return null;
+    }
+
+    /**
+     * Used by response tests to compare a response to the input file.
+     */
+    public static void verifyResponse(Response r, File body) throws IOException {
+        String expected = new String(Files.readAllBytes(body.toPath()));
+
+        assertThat(r).isNotNull();
+        if (!r.isSuccessful()) {
+            assertThat(r.message()).isEqualTo(expected);
+        } else {
+            if (r.getContentType().contains("application/json")) {
+                verifyJsonResponse(r, expected);
+            }
+            else if (r.getContentType().contains("application/msgpack")) {
+                    verifyMsgpResponse(r, expected);
+            }
+            else {
+                Assertions.fail("Unknown content type, cannot verify: " + r.getContentType());
+            }
+        }
+    }
+
+    private static void verifyJsonResponse(Response r, String expected) throws IOException {
+        String expectedString = expected;
+        String actualString = r.toString();
+
+        JsonNode expectedNode = mapper.readTree(expectedString);
+        JsonNode actualNode = mapper.readTree(actualString);
+
+        compareNodes("root", expectedNode, actualNode);
+    }
+
+
+    private static void verifyMsgpResponse(Response r, String expected) throws IOException {
+        String actualString = r.toString();
+        byte[] expectedBytes = Encoder.decodeFromBase64(expected);
+
+        JsonNode actualNode = mapper.readTree(actualString);
+        JsonNode expectedNode = msgpMapper.readTree(expectedBytes);
+
+        compareNodes("root", expectedNode, actualNode);
+    }
+
+    /**
+     * This sort isn't perfect because:
+     * 1. it's possible to have optional keys, like 'auth-addr' which are alphabetically first.
+     * 2. it's technically possible (not in practice currently) for there to be non-unique fields,
+     *    these would require a secondary sort.
+     * TODO: If this ever becomes required one solution would be to check the current key and select
+     *       a known unique key. i.e. global-state -> sort by 'k', accounts -> sort by address, etc.
+     *       Alternatively the sort function could accept both lists and have a secondary sort.
+     */
+    private static List<JsonNode> sort(JsonNode array, String field) {
+        if (!array.isArray()){
+            Assertions.fail("bad input.");
+        }
+
+        List<JsonNode> list = new ArrayList<>();
+        Iterator<JsonNode> elements = array.elements();
+        while (elements.hasNext()) {
+            list.add(elements.next());
+        }
+        try {
+            //list.sort(Comparator.comparing(o -> o.get(field).asText()));
+            list.sort((o1, o2) -> {
+                if (field == null) {
+                    return o1.asText().compareTo(o2.asText());
+                }
+                if (o1.has(field) && o2.has(field)) {
+                    return o1.get(field).asText().compareTo(o2.get(field).asText());
+                }
+                return 0;
+            });
+        } catch (Exception e) {
+            System.out.println("Exception?!");
+        }
+
+        return list;
+    }
+
+    private static void compareNodes(String field, JsonNode expected, JsonNode actual) {
+        JsonNodeType type = null;
+
+        // If one of the objects is null, get the type from the other one.
+        if (expected == null || actual == null) {
+            if (expected != null) type = expected.getNodeType();
+            if (actual != null) type = actual.getNodeType();
+
+            // If they were both null, just return.
+            if (type == null) return;
+        }
+        // If neither is null, the types should be the same.
+        else {
+            // Allow a BINARY/STRING mismatch
+            if (expected.getNodeType() != actual.getNodeType()) {
+                if ((expected.getNodeType() == JsonNodeType.BINARY || expected.getNodeType() == JsonNodeType.STRING) &&
+                    (actual.getNodeType() == JsonNodeType.BINARY || actual.getNodeType() == JsonNodeType.STRING)) {
+                    // allow this mismatch
+                } else {
+                    assertThat(expected.getNodeType())
+                            .as("Failed to match node types: %s", field)
+                            .isEqualTo(actual.getNodeType());
+                }
+            }
+
+            type = expected.getNodeType();
+        }
+
+        // Compare primitive types or recurse complex types.
+        switch (type) {
+            // Compare each index of the array. Sort them then zip through.
+            case ARRAY:
+                {
+                   int expectedSize = (expected == null) ? 0 : expected.size();
+                   int actualSize = (actual == null) ? 0 : actual.size();
+                   assertThat(expectedSize)
+                           .as("Failed to match array sizes: %s", field)
+                           .isEqualTo(actualSize);
+
+                   if (expectedSize > 0) {
+                       String firstField = null;
+                       JsonNode n = expected.elements().next();
+
+                       // If it is an array of objects, sort by the first field.
+                       // It's possible the array is not an object. By leaving firstField as null the nodes are
+                       // converted to text and compared as strings.
+                       if (n.isObject()) {
+                           firstField = n.fieldNames().next();
+                       }
+
+                       List<JsonNode> expectedList = sort(expected, firstField);
+                       List<JsonNode> actualList = sort(actual, firstField);
+
+                       Iterator<JsonNode> expectedElements = expectedList.iterator();
+                       Iterator<JsonNode> actualElements = actualList.iterator();
+
+                       int index = 0;
+                       while (expectedElements.hasNext() && actualElements.hasNext()) {
+                           compareNodes(field + "[" + index + "]", expectedElements.next(), actualElements.next());
+                           index++;
+                       }
+                   }
+                }
+                break;
+            // Compare the objects.
+            // Allow for missing fields, pass null recursively and let the specific type decide if that is ok.
+            case OBJECT:
+                {
+                    if (expected == null || actual == null) {
+                        Assertions.fail("One of the objects it null and the other isn't empty.");
+                    }
+
+                    // Recursively compare objects field by field (allowing for nulls)
+                    Set<String> allFields = new HashSet<>();
+                    expected.fieldNames().forEachRemaining(allFields::add);
+                    actual.fieldNames().forEachRemaining(allFields::add);
+
+                    for (String nextField : allFields) {
+                        // This will be null if the nextField doesn't exist. That may be OK
+                        JsonNode expectedField = expected.get(nextField);
+                        JsonNode actualField = actual.get(nextField);
+                        compareNodes(field + "." + nextField, expectedField, actualField);
+                    }
+                }
+                break;
+            case NUMBER:
+                {
+                    int expectedValue = (expected == null) ? 0 : expected.asInt();
+                    int actualValue = (actual == null) ? 0 : actual.asInt();
+                    assertThat(actualValue)
+                            .as("Failed to match field: %s", field)
+                            .isEqualTo(expectedValue);
+                }
+                break;
+            case BOOLEAN:
+                {
+                    boolean expectedValue = (expected == null) ? false : expected.asBoolean();
+                    boolean actualValue = (actual == null) ? false : actual.asBoolean();
+                    assertThat(actualValue)
+                            .as("Failed to match field: %s", field)
+                            .isEqualTo(expectedValue);
+                }
+                break;
+            // Allow comparing binary/string together, depending on the encoding it may be required.
+            case STRING:
+            case BINARY:
+                {
+                    String expectedValue = (expected == null) ? "" : expected.asText();
+                    String actualValue = (actual == null) ? "" : actual.asText();
+
+                    if (!expectedValue.equals(actualValue)) {
+                        String decodedActual = new String(Encoder.decodeFromBase64(actualValue));
+                        String decodedExpected = new String(Encoder.decodeFromBase64(expectedValue));
+                        if (decodedExpected.equals(actualValue)) {
+                            // good, continue
+                        } else if (decodedActual.equals(expectedValue)) {
+                            // good, continue
+                        } else {
+                            Assertions.fail("Unable to find a match between ['%s'] and ['%s']", expectedValue, actualValue);
+                        }
+                    }
+                }
+                break;
+            case NULL:
+                // This is fine.
+                break;
+            case MISSING:
+            case POJO:
+                Assertions.fail("Unhandled type: " + type);
+                break;
+        }
+    }
+
+    private static URL verifyAndGetURL(String url) {
+        try {
+            return new URL(url);
+        } catch (MalformedURLException e) {
+            Assertions.fail("Malformed URL: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Used by path tests to verify that two urls are the same.
+     */
+    public static void verifyPathUrls(String url1, String url2) {
+        URL parsedURL1 = verifyAndGetURL(url1);
+        String url1NoProtocol = parsedURL1.getPath();
+        if (parsedURL1.getQuery() != null) {
+            url1NoProtocol += '?' + parsedURL1.getQuery();
+        }
+
+        String[] segments1 = url1NoProtocol.split("[&?]");
+        String[] segments2 = url2.split("[&?]");
+
+        Arrays.sort(segments1, Comparator.naturalOrder());
+        Arrays.sort(segments2, Comparator.naturalOrder());
+
+        if (segments1.length != segments2.length) {
+            Assertions.fail("Different number of parameters, "
+                    + url1NoProtocol
+                    + " != "
+                    + url2);
+        }
+
+        int s2 = 0;
+        for (String seg1 : segments1) {
+            assertThat(seg1).isEqualTo(segments2[s2]).describedAs("Parameter mismatch, "
+                    + url1NoProtocol
+                    + " != "
+                    + url2);
+            s2++;
+        }
+    }
+
+    public static boolean notEmpty(String str) {
+        return !str.isEmpty() && !str.equals("none");        
+    }
+
+    public static boolean notEmpty(Long val) {
+        return val != 0;
+    }
+}
+package com.algorand.algosdk.unit;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import org.junit.runner.RunWith;
+
+@RunWith(Cucumber.class)
+@CucumberOptions(publish = true, plugin = {"progress"}, tags = "@disabled.by.default", extraGlue = "com.algorand.algosdk.cucumber.shared")
+public class RunCucumberUnitTest {
+}
+
+exec
+/usr/bin/bash -lc "cat src/test/resources/com/algorand/algosdk/unit/v2indexerclient_responses.feature && rg -n 'class (SearchForBlockHeaders|BlockHeadersResponse|Response|IndexerClient)|blockHeaders|public.*round|mock|cucumber|maven.compiler' src/main/java/com/algorand/algosdk/v2 pom.xml && rg --files src/test/java" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ succeeded in 0ms:
+@unit
+Feature: Indexer Client v2 Responses
+
+  @unit.indexer
+  Scenario Outline: LookupAssetBalances response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAssetBalances call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAssetBalances response should be valid on round <roundNum>, and contain an array of len <len> and element number <idx> should have address "<address>" amount <amount> and frozen state "<frozenState>"
+    Examples:
+      | jsonfiles                  | directory                     | err | roundNum | len | idx | address                                                    | amount  | frozenState |
+      | lookupAssetBalances_0.json | v2indexerclient_responsejsons |     | 6222956  | 22  | 1   | B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ | 4900000 | false       |
+
+  @unit.indexer
+  Scenario Outline: LookupAssetTransactions response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAssetTransactions call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAssetTransactions response should be valid on round <roundNum>, and contain an array of len <len> and element number <idx> should have sender "<sender>"
+    Examples:
+      | jsonfiles                      | directory                     | err | roundNum | len | idx | sender                                                     |
+      | lookupAssetTransactions_0.json | v2indexerclient_responsejsons |     | 6222957  | 39  | 0   | ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY |
+
+  @unit.indexer
+  Scenario Outline: LookupAccountTransactions response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAccountTransactions call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAccountTransactions response should be valid on round <roundNum>, and contain an array of len <len> and element number <idx> should have sender "<sender>"
+    Examples:
+      | jsonfiles                        | directory                     | err | roundNum | len | idx | sender |
+      | lookupAccountTransactions_0.json | v2indexerclient_responsejsons |     | 6222956  | 0   | 0   | N/A    |
+
+  @unit.indexer
+  Scenario Outline: LookupBlock response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupBlock call
+    Then expect error string to contain "<err>"
+    And the parsed LookupBlock response should have previous block hash "<prevHash>"
+    Examples:
+      | jsonfiles          | directory                     | err | prevHash                                     |
+      | lookupBlock_0.json | v2indexerclient_responsejsons |     | jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw= |
+
+  @unit.indexer
+  Scenario Outline: LookupAccountByID response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAccountByID call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAccountByID response should have address "<address>"
+    Examples:
+      | jsonfiles                | directory                     | err | address                                                    |
+      | lookupAccountByID_0.json | v2indexerclient_responsejsons |     | BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE |
+
+  @unit.indexer
+  Scenario Outline: LookupAssetByID response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAssetByID call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAssetByID response should have index <index>
+    Examples:
+      | jsonfiles              | directory                     | err | index  |
+      | lookupAssetByID_0.json | v2indexerclient_responsejsons |     | 163650 |
+
+  @unit.indexer
+  Scenario Outline: SearchAccounts response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchAccounts call
+    Then expect error string to contain "<err>"
+    And the parsed SearchAccounts response should be valid on round <roundNum> and the array should be of len <len> and the element at index <index> should have address "<address>"
+    Examples:
+      | jsonfiles                | directory                     | err | roundNum | len | index | address                                                    |
+      | searchForAccounts_0.json | v2indexerclient_responsejsons |     | 6222956  | 1   | 0     | BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE |
+
+  @unit.indexer
+  Scenario Outline: SearchForTransactions response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchForTransactions call
+    Then expect error string to contain "<err>"
+    And the parsed SearchForTransactions response should be valid on round <roundNum> and the array should be of len <len> and the element at index <index> should have sender "<sender>"
+    Examples:
+      | jsonfiles                    | directory                     | err | roundNum | len | index | sender                                                     |
+      | searchForTransactions_0.json | v2indexerclient_responsejsons |     | 6222958  | 10  | 0     | I3345FUQQ2GRBHFZQPLYQQX5HJMMRZMABCHRLWV6RCJYC6OO4MOLEUBEGU |
+
+
+  @unit.indexer.blockheaders
+  Scenario Outline: SearchForBlockHeaders response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchForBlockHeaders call
+    Then expect error string to contain "<err>"
+    And the parsed SearchForBlockHeaders response should have a block array of len <len> and the element at index <index> should have round "<round>"
+    Examples:
+      | jsonfiles                    | directory                     | err | len | index | round    |
+      | searchForBlockHeaders_0.json | v2indexerclient_responsejsons |     | 6   | 1     | 41000001 |
+
+  @unit.indexer
+  Scenario Outline: SearchForAssets response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchForAssets call
+    Then expect error string to contain "<err>"
+    And the parsed SearchForAssets response should be valid on round <roundNum> and the array should be of len <len> and the element at index <index> should have asset index <assetIndex>
+    Examples:
+      | jsonfiles              | directory                     | err | roundNum | len | index | assetIndex |
+      | searchForAssets_0.json | v2indexerclient_responsejsons |     | 6222956  | 3   | 0     | 5          |
+
+  @unit.indexer.rekey
+  Scenario Outline: SearchForAccounts response, authorizing address
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchAccounts call
+    And the parsed SearchAccounts response should be valid on round <roundNum> and the array should be of len <len> and the element at index <index> should have authorizing address "<authaddr>"
+    Examples:
+      | jsonfiles                | directory                     | err | roundNum | len | index | authaddr                                                   |
+      | searchForAccounts_1.json | v2indexerclient_responsejsons |     | 6222956  | 1   | 0     | PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA |
+
+  @unit.indexer.rekey
+  Scenario Outline: SearchForTransactions response, rekey-to
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchForTransactions call
+    And the parsed SearchForTransactions response should be valid on round <roundNum> and the array should be of len <len> and the element at index <index> should have rekey-to "<rekeyto>"
+    Examples:
+      | jsonfiles                    | directory                     | err | roundNum | len | index | rekeyto                                                    |
+      | searchForTransactions_1.json | v2indexerclient_responsejsons |     | 6222958  | 10  | 1     | PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA |
+
+  @unit.indexer.heartbeat
+  Scenario Outline: SearchForTransactions response, heartbeat
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any SearchForTransactions call
+    Then expect error string to contain "<err>"
+    And the parsed SearchForTransactions response should be valid on round <roundNum> and the array should be of len <len> and the element at index <index> should have hbaddress "<hbaddress>"
+    Examples:
+      | jsonfiles                    | directory                     | err | roundNum | len | index | hbaddress                                                  |
+      | searchForTransactions_2.json | v2indexerclient_responsejsons |     | 100      | 1   | 0     | RI53WA75QRYLN64GMKBALH35SDFPEJDW5QMTYU3H2F36DBVAHPDN3FF4YA |
+pom.xml:38:        <cucumber.version>6.6.0</cucumber.version>
+pom.xml:39:        <mockito.version>3.5.7</mockito.version>
+pom.xml:42:        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+pom.xml:180:            <groupId>org.mockito</groupId>
+pom.xml:181:            <artifactId>mockito-core</artifactId>
+pom.xml:182:            <version>${mockito.version}</version>
+pom.xml:186:        <!-- cucumber -->
+pom.xml:188:            <groupId>io.cucumber</groupId>
+pom.xml:189:            <artifactId>cucumber-java</artifactId>
+pom.xml:190:            <version>${cucumber.version}</version>
+pom.xml:195:            <groupId>io.cucumber</groupId>
+pom.xml:196:            <artifactId>cucumber-junit</artifactId>
+pom.xml:197:            <version>${cucumber.version}</version>
+pom.xml:201:        <!-- cucumber dependency injection -->
+pom.xml:203:            <groupId>io.cucumber</groupId>
+pom.xml:204:            <artifactId>cucumber-picocontainer</artifactId>
+pom.xml:205:            <version>${cucumber.version}</version>
+pom.xml:273:                        <artifactId>maven-compiler-plugin</artifactId>
+pom.xml:274:                        <version>${maven.compiler.plugin.version}</version>
+pom.xml:299:                        <artifactId>maven-compiler-plugin</artifactId>
+pom.xml:300:                        <version>${maven.compiler.plugin.version}</version>
+src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForBlockHeaders.java:23:public class SearchForBlockHeaders extends Query {
+src/main/java/com/algorand/algosdk/v2/client/common/Response.java:8:public class Response<T> {
+src/main/java/com/algorand/algosdk/v2/client/common/IndexerClient.java:26:public class IndexerClient extends Client {
+src/main/java/com/algorand/algosdk/v2/client/common/IndexerClient.java:213:    public LookupBlock lookupBlock(Long roundNumber) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:182:    public GetBlock GetBlock(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:190:    public GetBlockTxids GetBlockTxids(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:198:    public GetBlockHash GetBlockHash(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:206:    public GetTransactionProof GetTransactionProof(Long round,
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:215:    public GetBlockLogs GetBlockLogs(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:241:    public WaitForBlock WaitForBlock(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:299:    public GetLedgerStateDelta GetLedgerStateDelta(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:307:    public GetTransactionGroupLedgerStateDeltasForRound GetTransactionGroupLedgerStateDeltasForRound(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:323:    public GetStateProof GetStateProof(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:331:    public GetLightBlockHeaderProof GetLightBlockHeaderProof(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/common/AlgodClient.java:395:    public SetSyncRound SetSyncRound(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAccountTransactions.java:128:    public LookupAccountTransactions round(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/indexer/LookupBlock.java:22:    public LookupBlock(Client client, Long roundNumber) {
+src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetTransactions.java:146:    public LookupAssetTransactions round(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForAccounts.java:122:    public SearchForAccounts round(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForTransactions.java:167:    public SearchForTransactions round(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/model/AccountAssetsInformationResponse.java:29:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/StateProofMessage.java:19:    public void blockHeadersCommitment(String base64Encoded) {
+src/main/java/com/algorand/algosdk/v2/client/model/StateProofMessage.java:20:        this.blockHeadersCommitment = Encoder.decodeFromBase64(base64Encoded);
+src/main/java/com/algorand/algosdk/v2/client/model/StateProofMessage.java:22:    public String blockHeadersCommitment() {
+src/main/java/com/algorand/algosdk/v2/client/model/StateProofMessage.java:23:        return Encoder.encodeToBase64(this.blockHeadersCommitment);
+src/main/java/com/algorand/algosdk/v2/client/model/StateProofMessage.java:25:    public byte[] blockHeadersCommitment;
+src/main/java/com/algorand/algosdk/v2/client/model/StateProofMessage.java:65:        if (!Objects.deepEquals(this.blockHeadersCommitment, other.blockHeadersCommitment)) return false;
+src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAccountByID.java:55:    public LookupAccountByID round(Long round) {
+src/main/java/com/algorand/algosdk/v2/client/model/AccountParticipation.java:16:     * Selection public key (if any) currently registered for this round.
+src/main/java/com/algorand/algosdk/v2/client/model/AccountParticipation.java:58:     * root participation public key (if any) currently registered for this round.
+src/main/java/com/algorand/algosdk/v2/client/model/Transaction.java:292:    public Long roundTime;
+src/main/java/com/algorand/algosdk/v2/client/model/Box.java:30:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/IndexerStateProofMessage.java:15:    public void blockHeadersCommitment(String base64Encoded) {
+src/main/java/com/algorand/algosdk/v2/client/model/IndexerStateProofMessage.java:16:        this.blockHeadersCommitment = Encoder.decodeFromBase64(base64Encoded);
+src/main/java/com/algorand/algosdk/v2/client/model/IndexerStateProofMessage.java:18:    public String blockHeadersCommitment() {
+src/main/java/com/algorand/algosdk/v2/client/model/IndexerStateProofMessage.java:19:        return Encoder.encodeToBase64(this.blockHeadersCommitment);
+src/main/java/com/algorand/algosdk/v2/client/model/IndexerStateProofMessage.java:21:    public byte[] blockHeadersCommitment;
+src/main/java/com/algorand/algosdk/v2/client/model/IndexerStateProofMessage.java:60:        if (!Objects.deepEquals(this.blockHeadersCommitment, other.blockHeadersCommitment)) return false;
+src/main/java/com/algorand/algosdk/v2/client/model/SupplyResponse.java:17:    public Long current_round;
+src/main/java/com/algorand/algosdk/v2/client/model/DryrunRequest.java:42:    public java.math.BigInteger round;
+src/main/java/com/algorand/algosdk/v2/client/model/AccountAssetResponse.java:33:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/AccountApplicationsInformationResponse.java:31:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/SimulateRequest.java:60:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/BlockHeadersResponse.java:10:public class BlockHeadersResponse extends PathResponse {
+src/main/java/com/algorand/algosdk/v2/client/model/GetSyncRoundResponse.java:17:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/Block.java:103:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/Account.java:184:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/HealthCheck.java:32:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/model/AccountApplicationResponse.java:35:    public Long round;
+src/main/java/com/algorand/algosdk/v2/client/algod/SetSyncRound.java:21:    public SetSyncRound(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetTransactionProof.java:25:    public GetTransactionProof(Client client, Long round, String txid) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetTransactionGroupLedgerStateDeltasForRound.java:22:    public GetTransactionGroupLedgerStateDeltasForRound(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetBlockTxids.java:22:    public GetBlockTxids(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetStateProof.java:22:    public GetStateProof(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetLedgerStateDelta.java:22:    public GetLedgerStateDelta(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetBlockLogs.java:22:    public GetBlockLogs(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetBlock.java:22:    public GetBlock(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetLightBlockHeaderProof.java:22:    public GetLightBlockHeaderProof(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/WaitForBlock.java:24:    public WaitForBlock(Client client, Long round) {
+src/main/java/com/algorand/algosdk/v2/client/algod/GetBlockHash.java:22:    public GetBlockHash(Client client, Long round) {
+src/test/java/com/algorand/algosdk/transaction/TestUseAccess.java
+src/test/java/com/algorand/algosdk/transaction/TestAppBoxReference.java
+src/test/java/com/algorand/algosdk/transaction/TestBoxReference.java
+src/test/java/com/algorand/algosdk/transaction/TestResourceRef.java
+src/test/java/com/algorand/algosdk/transaction/TestTransaction.java
+src/test/java/com/algorand/algosdk/integration/RunCucumberIntegrationTest.java
+src/test/java/com/algorand/algosdk/integration/R2TStepTagListener.java
+src/test/java/com/algorand/algosdk/integration/R2TBenchCucumberTest.java
+src/test/java/com/algorand/algosdk/crypto/TestLogicsigSignature.java
+src/test/java/com/algorand/algosdk/crypto/TestMultisigAddress.java
+src/test/java/com/algorand/algosdk/crypto/TestAddress.java
+src/test/java/com/algorand/algosdk/mnemonic/TestMnemonic.java
+src/test/java/com/algorand/algosdk/account/TestAccount.java
+src/test/java/com/algorand/algosdk/account/TestLogicSigAccount.java
+src/test/java/com/algorand/algosdk/unit/R2TStepTagListener.java
+src/test/java/com/algorand/algosdk/unit/R2TBenchCucumberTest.java
+src/test/java/com/algorand/algosdk/util/TestUtil.java
+src/test/java/com/algorand/algosdk/util/SplitAndProcessMethodArgs.java
+src/test/java/com/algorand/algosdk/util/TestEncoder.java
+src/test/java/com/algorand/algosdk/util/ConversionUtils.java
+src/test/java/com/algorand/algosdk/util/ResourceUtils.java
+src/test/java/com/algorand/algosdk/util/TestPendingTxnResponse.java
+src/test/java/com/algorand/algosdk/util/TestBoxQueryEncoding.java
+src/test/java/com/algorand/algosdk/util/ComparableBytes.java
+src/test/java/com/algorand/algosdk/client/TestClient.java
+src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java
+src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java
+src/test/java/com/algorand/algosdk/unit/utils/ClientMocker.java
+src/test/java/com/algorand/algosdk/abi/TestContract.java
+src/test/java/com/algorand/algosdk/abi/TestRandomValues.java
+src/test/java/com/algorand/algosdk/abi/TestTypes.java
+src/test/java/com/algorand/algosdk/abi/TestDecodeInvalid.java
+src/test/java/com/algorand/algosdk/abi/TestDecode.java
+src/test/java/com/algorand/algosdk/abi/TestEncode.java
+src/test/java/com/algorand/algosdk/abi/TestMethod.java
+src/test/java/com/algorand/algosdk/abi/TestInterface.java
+
+exec
+/usr/bin/bash -lc "cat src/test/java/com/algorand/algosdk/unit/utils/ClientMocker.java src/test/java/com/algorand/algosdk/unit/utils/TestingUtils.java src/test/java/com/algorand/algosdk/unit/RunCucumberUnitTest.java src/main/java/com/algorand/algosdk/v2/client/common/Response.java src/main/java/com/algorand/algosdk/v2/client/model/BlockHeadersResponse.java && sed -n '1,55p' src/test/resources/com/algorand/algosdk/unit/v2indexerclient_responses.feature && sed -n '1,95p' src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForBlockHeaders.java && sed -n '1,85p' src/main/java/com/algorand/algosdk/v2/client/common/IndexerClient.java" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ succeeded in 0ms:
+package com.algorand.algosdk.unit.utils;
+
+import com.algorand.algosdk.util.Encoder;
+import com.algorand.algosdk.v2.client.common.Client;
+import com.squareup.okhttp.*;
+import org.apache.commons.lang3.reflect.FieldUtils;
+import org.mockito.Mockito;
+
+import java.io.File;
+import java.nio.file.Files;
+
+public class ClientMocker {
+    private static OkHttpClient mockClient = Mockito.mock(OkHttpClient.class);
+
+    public static void infect(Client client) throws IllegalAccessException {
+        // Infect the client with a mock, assign it to the private field.
+        FieldUtils.writeField(client, "client", mockClient, true);
+    }
+
+    /**
+     * Orchestrates a mocked response to be returned by the low level client the next time 'execute()' is called.
+     */
+    public static void oneResponse(int code, String contentType, File bodyFile) throws Exception {
+        Mockito.reset(mockClient);
+
+        byte[] bytes = Files.readAllBytes(bodyFile.toPath());
+        if (bodyFile.getName().endsWith("base64")) {
+            bytes = Encoder.decodeFromBase64(new String(bytes));
+        }
+
+        // Give the lambda a final variable.
+        final byte[] bodyBytes = bytes;
+
+        // Return a mock "Call" which returns a mock "Response" loaded with the mock body data and return code.
+        Mockito.when(mockClient.newCall(Mockito.any())).thenAnswer(i -> {
+            Request r = i.getArgument(0);
+
+            ResponseBody body = ResponseBody.create(
+                    MediaType.parse(contentType),
+                    bodyBytes);
+
+            Response mockResponse = (new Response.Builder())
+                    .code(code)
+                    .body(body)
+                    .request(r)
+                    .protocol(Protocol.HTTP_2)
+                    .build();
+
+            Call c = Mockito.mock(Call.class);
+            Mockito.when(c.execute()).thenReturn(mockResponse);
+
+            return c;
+        });
+    }
+}
+package com.algorand.algosdk.unit.utils;
+
+import com.algorand.algosdk.util.Encoder;
+import com.algorand.algosdk.v2.client.common.Response;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.MapperFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeType;
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
+import org.apache.commons.lang3.reflect.FieldUtils;
+import org.assertj.core.api.Assertions;
+import org.msgpack.jackson.dataformat.MessagePackFactory;
+
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.util.*;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+public class TestingUtils {
+    static ObjectMapper mapper = new ObjectMapper();
+    static ObjectMapper msgpMapper;
+
+    static {
+        // MessagePack
+        msgpMapper = new ObjectMapper(new MessagePackFactory());
+        msgpMapper.configure(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY, true);
+        msgpMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, true);
+        // There's some odd bug in Jackson < 2.8.? where null values are not excluded. See:
+        // https://github.com/FasterXML/jackson-databind/issues/1351. So we will
+        // also annotate all fields manually
+        msgpMapper.setSerializationInclusion(JsonInclude.Include.NON_DEFAULT);
+    }
+
+    public static <T extends Enum<?>> T searchEnum(Class<T> enumeration, String search) {
+        for (T each : enumeration.getEnumConstants()) {
+            if (each.name().compareToIgnoreCase(search) == 0) {
+                return each;
+            }
+        }
+
+        Assertions.fail("Unable to find (" + search + ") in enum " + enumeration.getName());
+        return null;
+    }
+
+    /**
+     * Used by response tests to compare a response to the input file.
+     */
+    public static void verifyResponse(Response r, File body) throws IOException {
+        String expected = new String(Files.readAllBytes(body.toPath()));
+
+        assertThat(r).isNotNull();
+        if (!r.isSuccessful()) {
+            assertThat(r.message()).isEqualTo(expected);
+        } else {
+            if (r.getContentType().contains("application/json")) {
+                verifyJsonResponse(r, expected);
+            }
+            else if (r.getContentType().contains("application/msgpack")) {
+                    verifyMsgpResponse(r, expected);
+            }
+            else {
+                Assertions.fail("Unknown content type, cannot verify: " + r.getContentType());
+            }
+        }
+    }
+
+    private static void verifyJsonResponse(Response r, String expected) throws IOException {
+        String expectedString = expected;
+        String actualString = r.toString();
+
+        JsonNode expectedNode = mapper.readTree(expectedString);
+        JsonNode actualNode = mapper.readTree(actualString);
+
+        compareNodes("root", expectedNode, actualNode);
+    }
+
+
+    private static void verifyMsgpResponse(Response r, String expected) throws IOException {
+        String actualString = r.toString();
+        byte[] expectedBytes = Encoder.decodeFromBase64(expected);
+
+        JsonNode actualNode = mapper.readTree(actualString);
+        JsonNode expectedNode = msgpMapper.readTree(expectedBytes);
+
+        compareNodes("root", expectedNode, actualNode);
+    }
+
+    /**
+     * This sort isn't perfect because:
+     * 1. it's possible to have optional keys, like 'auth-addr' which are alphabetically first.
+     * 2. it's technically possible (not in practice currently) for there to be non-unique fields,
+     *    these would require a secondary sort.
+     * TODO: If this ever becomes required one solution would be to check the current key and select
+     *       a known unique key. i.e. global-state -> sort by 'k', accounts -> sort by address, etc.
+     *       Alternatively the sort function could accept both lists and have a secondary sort.
+     */
+    private static List<JsonNode> sort(JsonNode array, String field) {
+        if (!array.isArray()){
+            Assertions.fail("bad input.");
+        }
+
+        List<JsonNode> list = new ArrayList<>();
+        Iterator<JsonNode> elements = array.elements();
+        while (elements.hasNext()) {
+            list.add(elements.next());
+        }
+        try {
+            //list.sort(Comparator.comparing(o -> o.get(field).asText()));
+            list.sort((o1, o2) -> {
+                if (field == null) {
+                    return o1.asText().compareTo(o2.asText());
+                }
+                if (o1.has(field) && o2.has(field)) {
+                    return o1.get(field).asText().compareTo(o2.get(field).asText());
+                }
+                return 0;
+            });
+        } catch (Exception e) {
+            System.out.println("Exception?!");
+        }
+
+        return list;
+    }
+
+    private static void compareNodes(String field, JsonNode expected, JsonNode actual) {
+        JsonNodeType type = null;
+
+        // If one of the objects is null, get the type from the other one.
+        if (expected == null || actual == null) {
+            if (expected != null) type = expected.getNodeType();
+            if (actual != null) type = actual.getNodeType();
+
+            // If they were both null, just return.
+            if (type == null) return;
+        }
+        // If neither is null, the types should be the same.
+        else {
+            // Allow a BINARY/STRING mismatch
+            if (expected.getNodeType() != actual.getNodeType()) {
+                if ((expected.getNodeType() == JsonNodeType.BINARY || expected.getNodeType() == JsonNodeType.STRING) &&
+                    (actual.getNodeType() == JsonNodeType.BINARY || actual.getNodeType() == JsonNodeType.STRING)) {
+                    // allow this mismatch
+                } else {
+                    assertThat(expected.getNodeType())
+                            .as("Failed to match node types: %s", field)
+                            .isEqualTo(actual.getNodeType());
+                }
+            }
+
+            type = expected.getNodeType();
+        }
+
+        // Compare primitive types or recurse complex types.
+        switch (type) {
+            // Compare each index of the array. Sort them then zip through.
+            case ARRAY:
+                {
+                   int expectedSize = (expected == null) ? 0 : expected.size();
+                   int actualSize = (actual == null) ? 0 : actual.size();
+                   assertThat(expectedSize)
+                           .as("Failed to match array sizes: %s", field)
+                           .isEqualTo(actualSize);
+
+                   if (expectedSize > 0) {
+                       String firstField = null;
+                       JsonNode n = expected.elements().next();
+
+                       // If it is an array of objects, sort by the first field.
+                       // It's possible the array is not an object. By leaving firstField as null the nodes are
+                       // converted to text and compared as strings.
+                       if (n.isObject()) {
+                           firstField = n.fieldNames().next();
+                       }
+
+                       List<JsonNode> expectedList = sort(expected, firstField);
+                       List<JsonNode> actualList = sort(actual, firstField);
+
+                       Iterator<JsonNode> expectedElements = expectedList.iterator();
+                       Iterator<JsonNode> actualElements = actualList.iterator();
+
+                       int index = 0;
+                       while (expectedElements.hasNext() && actualElements.hasNext()) {
+                           compareNodes(field + "[" + index + "]", expectedElements.next(), actualElements.next());
+                           index++;
+                       }
+                   }
+                }
+                break;
+            // Compare the objects.
+            // Allow for missing fields, pass null recursively and let the specific type decide if that is ok.
+            case OBJECT:
+                {
+                    if (expected == null || actual == null) {
+                        Assertions.fail("One of the objects it null and the other isn't empty.");
+                    }
+
+                    // Recursively compare objects field by field (allowing for nulls)
+                    Set<String> allFields = new HashSet<>();
+                    expected.fieldNames().forEachRemaining(allFields::add);
+                    actual.fieldNames().forEachRemaining(allFields::add);
+
+                    for (String nextField : allFields) {
+                        // This will be null if the nextField doesn't exist. That may be OK
+                        JsonNode expectedField = expected.get(nextField);
+                        JsonNode actualField = actual.get(nextField);
+                        compareNodes(field + "." + nextField, expectedField, actualField);
+                    }
+                }
+                break;
+            case NUMBER:
+                {
+                    int expectedValue = (expected == null) ? 0 : expected.asInt();
+                    int actualValue = (actual == null) ? 0 : actual.asInt();
+                    assertThat(actualValue)
+                            .as("Failed to match field: %s", field)
+                            .isEqualTo(expectedValue);
+                }
+                break;
+            case BOOLEAN:
+                {
+                    boolean expectedValue = (expected == null) ? false : expected.asBoolean();
+                    boolean actualValue = (actual == null) ? false : actual.asBoolean();
+                    assertThat(actualValue)
+                            .as("Failed to match field: %s", field)
+                            .isEqualTo(expectedValue);
+                }
+                break;
+            // Allow comparing binary/string together, depending on the encoding it may be required.
+            case STRING:
+            case BINARY:
+                {
+                    String expectedValue = (expected == null) ? "" : expected.asText();
+                    String actualValue = (actual == null) ? "" : actual.asText();
+
+                    if (!expectedValue.equals(actualValue)) {
+                        String decodedActual = new String(Encoder.decodeFromBase64(actualValue));
+                        String decodedExpected = new String(Encoder.decodeFromBase64(expectedValue));
+                        if (decodedExpected.equals(actualValue)) {
+                            // good, continue
+                        } else if (decodedActual.equals(expectedValue)) {
+                            // good, continue
+                        } else {
+                            Assertions.fail("Unable to find a match between ['%s'] and ['%s']", expectedValue, actualValue);
+                        }
+                    }
+                }
+                break;
+            case NULL:
+                // This is fine.
+                break;
+            case MISSING:
+            case POJO:
+                Assertions.fail("Unhandled type: " + type);
+                break;
+        }
+    }
+
+    private static URL verifyAndGetURL(String url) {
+        try {
+            return new URL(url);
+        } catch (MalformedURLException e) {
+            Assertions.fail("Malformed URL: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Used by path tests to verify that two urls are the same.
+     */
+    public static void verifyPathUrls(String url1, String url2) {
+        URL parsedURL1 = verifyAndGetURL(url1);
+        String url1NoProtocol = parsedURL1.getPath();
+        if (parsedURL1.getQuery() != null) {
+            url1NoProtocol += '?' + parsedURL1.getQuery();
+        }
+
+        String[] segments1 = url1NoProtocol.split("[&?]");
+        String[] segments2 = url2.split("[&?]");
+
+        Arrays.sort(segments1, Comparator.naturalOrder());
+        Arrays.sort(segments2, Comparator.naturalOrder());
+
+        if (segments1.length != segments2.length) {
+            Assertions.fail("Different number of parameters, "
+                    + url1NoProtocol
+                    + " != "
+                    + url2);
+        }
+
+        int s2 = 0;
+        for (String seg1 : segments1) {
+            assertThat(seg1).isEqualTo(segments2[s2]).describedAs("Parameter mismatch, "
+                    + url1NoProtocol
+                    + " != "
+                    + url2);
+            s2++;
+        }
+    }
+
+    public static boolean notEmpty(String str) {
+        return !str.isEmpty() && !str.equals("none");        
+    }
+
+    public static boolean notEmpty(Long val) {
+        return val != 0;
+    }
+}
+package com.algorand.algosdk.unit;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+import org.junit.runner.RunWith;
+
+@RunWith(Cucumber.class)
+@CucumberOptions(publish = true, plugin = {"progress"}, tags = "@disabled.by.default", extraGlue = "com.algorand.algosdk.cucumber.shared")
+public class RunCucumberUnitTest {
+}
+package com.algorand.algosdk.v2.client.common;
+
+import java.io.IOException;
+
+import com.algorand.algosdk.util.Encoder;
+import com.fasterxml.jackson.core.JsonProcessingException;
+
+public class Response<T> {
+    private int code;
+    private String failureMessage;
+    private byte[] body;
+    private String contentType;
+
+    @SuppressWarnings("rawtypes")
+    private Class valueType;
+
+    public Response(int code, String failureMessage, String contentType, byte[] body) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    public String getContentType() {
+        return contentType;
+    }
+
+    @SuppressWarnings("rawtypes")
+    public void setValueType(Class valueType) { throw new UnsupportedOperationException("implementation hidden"); }
+
+    @Override
+    public String toString() { throw new UnsupportedOperationException("implementation hidden"); }
+
+    /** The response object in case of a successful request. */
+    public T body() { throw new UnsupportedOperationException("implementation hidden"); }
+
+    private T convertJson() throws IOException { throw new UnsupportedOperationException("implementation hidden"); }
+
+    private T convertMessagePack() throws IOException {
+        try {
+            return Utils.msgpReader.forType(valueType).readValue(body);
+        } catch (Exception e) {
+            // Check if the data was base64 encoded.
+            byte[] bytes = Encoder.decodeFromBase64(new String(body));
+            try {
+                return Utils.msgpReader.forType(valueType).readValue(bytes);
+            } catch (Exception e2) {
+                // Significantly more likely to have a useful error in the original exception.
+                throw e;
+            }
+        }
+    }
+
+    /** Returns the status message. Describes the failure cause.  */
+    public String message() {
+        return failureMessage;
+    }
+
+    public boolean isSuccessful() { throw new UnsupportedOperationException("implementation hidden"); }
+
+    public int code() {
+        return code;
+    }
+}
+package com.algorand.algosdk.v2.client.model;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+import com.algorand.algosdk.v2.client.common.PathResponse;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public class BlockHeadersResponse extends PathResponse {
+
+    @JsonProperty("blocks")
+    public List<Block> blocks = new ArrayList<Block>();
+
+    /**
+     * Round at which the results were computed.
+     */
+    @JsonProperty("current-round")
+    public Long currentRound;
+
+    /**
+     * Used for pagination, when making another request provide this token with the
+     * next parameter.
+     */
+    @JsonProperty("next-token")
+    public String nextToken;
+
+    @Override
+    public boolean equals(Object o) {
+
+        if (this == o) return true;
+        if (o == null) return false;
+
+        BlockHeadersResponse other = (BlockHeadersResponse) o;
+        if (!Objects.deepEquals(this.blocks, other.blocks)) return false;
+        if (!Objects.deepEquals(this.currentRound, other.currentRound)) return false;
+        if (!Objects.deepEquals(this.nextToken, other.nextToken)) return false;
+
+        return true;
+    }
+}
+@unit
+Feature: Indexer Client v2 Responses
+
+  @unit.indexer
+  Scenario Outline: LookupAssetBalances response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAssetBalances call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAssetBalances response should be valid on round <roundNum>, and contain an array of len <len> and element number <idx> should have address "<address>" amount <amount> and frozen state "<frozenState>"
+    Examples:
+      | jsonfiles                  | directory                     | err | roundNum | len | idx | address                                                    | amount  | frozenState |
+      | lookupAssetBalances_0.json | v2indexerclient_responsejsons |     | 6222956  | 22  | 1   | B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ | 4900000 | false       |
+
+  @unit.indexer
+  Scenario Outline: LookupAssetTransactions response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAssetTransactions call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAssetTransactions response should be valid on round <roundNum>, and contain an array of len <len> and element number <idx> should have sender "<sender>"
+    Examples:
+      | jsonfiles                      | directory                     | err | roundNum | len | idx | sender                                                     |
+      | lookupAssetTransactions_0.json | v2indexerclient_responsejsons |     | 6222957  | 39  | 0   | ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY |
+
+  @unit.indexer
+  Scenario Outline: LookupAccountTransactions response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAccountTransactions call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAccountTransactions response should be valid on round <roundNum>, and contain an array of len <len> and element number <idx> should have sender "<sender>"
+    Examples:
+      | jsonfiles                        | directory                     | err | roundNum | len | idx | sender |
+      | lookupAccountTransactions_0.json | v2indexerclient_responsejsons |     | 6222956  | 0   | 0   | N/A    |
+
+  @unit.indexer
+  Scenario Outline: LookupBlock response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupBlock call
+    Then expect error string to contain "<err>"
+    And the parsed LookupBlock response should have previous block hash "<prevHash>"
+    Examples:
+      | jsonfiles          | directory                     | err | prevHash                                     |
+      | lookupBlock_0.json | v2indexerclient_responsejsons |     | jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw= |
+
+  @unit.indexer
+  Scenario Outline: LookupAccountByID response
+    Given mock http responses in "<jsonfiles>" loaded from "<directory>"
+    When we make any LookupAccountByID call
+    Then expect error string to contain "<err>"
+    And the parsed LookupAccountByID response should have address "<address>"
+    Examples:
+      | jsonfiles                | directory                     | err | address                                                    |
+      | lookupAccountByID_0.json | v2indexerclient_responsejsons |     | BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE |
+
+  @unit.indexer
+  Scenario Outline: LookupAssetByID response
+package com.algorand.algosdk.v2.client.indexer;
+
+import java.util.Date;
+import java.util.List;
+
+import org.apache.commons.lang3.StringUtils;
+
+import com.algorand.algosdk.crypto.Address;
+import com.algorand.algosdk.v2.client.common.Client;
+import com.algorand.algosdk.v2.client.common.HttpMethod;
+import com.algorand.algosdk.v2.client.common.Query;
+import com.algorand.algosdk.v2.client.common.QueryData;
+import com.algorand.algosdk.v2.client.common.Response;
+import com.algorand.algosdk.v2.client.common.Utils;
+import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
+
+
+/**
+ * Search for block headers. Block headers are returned in ascending round order.
+ * Transactions are not included in the output.
+ * /v2/block-headers
+ */
+public class SearchForBlockHeaders extends Query {
+
+    public SearchForBlockHeaders(Client client) {
+        super(client, new HttpMethod("get"));
+    }
+
+    /**
+     * Accounts marked as absent in the block header's participation updates. This
+     * parameter accepts a comma separated list of addresses.
+     */
+    public SearchForBlockHeaders absent(List<Address> absent) {
+        addQuery("absent", StringUtils.join(absent, ","));
+        return this;
+    }
+
+    /**
+     * Include results after the given time. Must be an RFC 3339 formatted string.
+     */
+    public SearchForBlockHeaders afterTime(Date afterTime) {
+        addQuery("after-time", Utils.getDateString(afterTime));
+        return this;
+    }
+
+    /**
+     * Include results before the given time. Must be an RFC 3339 formatted string.
+     */
+    public SearchForBlockHeaders beforeTime(Date beforeTime) {
+        addQuery("before-time", Utils.getDateString(beforeTime));
+        return this;
+    }
+
+    /**
+     * Accounts marked as expired in the block header's participation updates. This
+     * parameter accepts a comma separated list of addresses.
+     */
+    public SearchForBlockHeaders expired(List<Address> expired) {
+        addQuery("expired", StringUtils.join(expired, ","));
+        return this;
+    }
+
+    /**
+     * Maximum number of results to return. There could be additional pages even if the
+     * limit is not reached.
+     */
+    public SearchForBlockHeaders limit(Long limit) {
+        addQuery("limit", String.valueOf(limit));
+        return this;
+    }
+
+    /**
+     * Include results at or before the specified max-round.
+     */
+    public SearchForBlockHeaders maxRound(Long maxRound) {
+        addQuery("max-round", String.valueOf(maxRound));
+        return this;
+    }
+
+    /**
+     * Include results at or after the specified min-round.
+     */
+    public SearchForBlockHeaders minRound(Long minRound) {
+        addQuery("min-round", String.valueOf(minRound));
+        return this;
+    }
+
+    /**
+     * The next page of results. Use the next token provided by the previous results.
+     */
+    public SearchForBlockHeaders next(String next) {
+        addQuery("next", String.valueOf(next));
+        return this;
+    }
+
+package com.algorand.algosdk.v2.client.common;
+
+import com.algorand.algosdk.v2.client.indexer.MakeHealthCheck;
+import com.algorand.algosdk.v2.client.indexer.SearchForAccounts;
+import com.algorand.algosdk.v2.client.indexer.LookupAccountByID;
+import com.algorand.algosdk.v2.client.indexer.LookupAccountAssets;
+import com.algorand.algosdk.v2.client.indexer.LookupAccountCreatedAssets;
+import com.algorand.algosdk.v2.client.indexer.LookupAccountAppLocalStates;
+import com.algorand.algosdk.v2.client.indexer.LookupAccountCreatedApplications;
+import com.algorand.algosdk.v2.client.indexer.LookupAccountTransactions;
+import com.algorand.algosdk.v2.client.indexer.SearchForApplications;
+import com.algorand.algosdk.v2.client.indexer.LookupApplicationByID;
+import com.algorand.algosdk.v2.client.indexer.SearchForApplicationBoxes;
+import com.algorand.algosdk.v2.client.indexer.LookupApplicationBoxByIDAndName;
+import com.algorand.algosdk.v2.client.indexer.LookupApplicationLogsByID;
+import com.algorand.algosdk.v2.client.indexer.SearchForAssets;
+import com.algorand.algosdk.v2.client.indexer.LookupAssetByID;
+import com.algorand.algosdk.v2.client.indexer.LookupAssetBalances;
+import com.algorand.algosdk.v2.client.indexer.LookupAssetTransactions;
+import com.algorand.algosdk.v2.client.indexer.SearchForBlockHeaders;
+import com.algorand.algosdk.v2.client.indexer.LookupBlock;
+import com.algorand.algosdk.v2.client.indexer.LookupTransaction;
+import com.algorand.algosdk.v2.client.indexer.SearchForTransactions;
+import com.algorand.algosdk.crypto.Address;
+
+public class IndexerClient extends Client {
+
+    /**
+     * Construct an IndexerClient for communicating with the REST API.
+     * @param host using a URI format. If the scheme is not supplied the client will use HTTP.
+     * @param port REST server port.
+     * @param token authentication token.
+     */
+    public IndexerClient(String host, int port, String token) {
+        super(host, port, token, "X-Indexer-API-Token");
+    }
+
+    /**
+     * Construct an IndexerClient for communicating with the REST API.
+     * @param host using a URI format. If the scheme is not supplied the client will use HTTP.
+     * @param port REST server port.
+     */
+    public IndexerClient(String host, int port) {
+        super(host, port, "", "X-Indexer-API-Token");
+    }
+
+    /**
+     * Construct an IndexerClient with custom token key for communicating with the REST API.
+     * @param host using a URI format. If the scheme is not supplied the client will use HTTP.
+     * @param port REST server port.
+     * @param token authentication token.
+     * @param tokenKey authentication token key.
+     */
+    public IndexerClient(String host, int port, String token, String tokenKey) {
+        super(host, port, token, tokenKey);
+    }
+
+    /**
+     * Returns 200 if healthy.
+     * /health
+     */
+    public MakeHealthCheck makeHealthCheck() {
+        return new MakeHealthCheck((Client) this);
+    }
+
+    /**
+     * Search for accounts.
+     * /v2/accounts
+     */
+    public SearchForAccounts searchForAccounts() {
+        return new SearchForAccounts((Client) this);
+    }
+
+    /**
+     * Lookup account information.
+     * /v2/accounts/{account-id}
+     */
+    public LookupAccountByID lookupAccountByID(Address accountId) {
+        return new LookupAccountByID((Client) this, accountId);
+    }
+
+    /**
+     * Lookup an account's asset holdings, optionally for a specific ID.
+     * /v2/accounts/{account-id}/assets
+     */
+
+exec
+/usr/bin/bash -lc "git status --short && sed -n '100,155p' src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForBlockHeaders.java && cat src/test/java/com/algorand/algosdk/unit/R2TBenchCucumberTest.java && rg --files -g '*javaparser*' -g 'mvnw' -g '*check*' -g 'AGENTS.md' . /home/linux_system/r2t-work/overnight 2>/dev/null | head -40 && command -v mvn && java -version" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ exited 128 in 0ms:
+fatal: not a git repository (or any parent up to mount point /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+exec
+/usr/bin/bash -lc "sed -n '100,155p' src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForBlockHeaders.java; cat src/test/java/com/algorand/algosdk/unit/R2TBenchCucumberTest.java; command -v mvn; java -version; rg --files -g 'AGENTS.md' -g '*javaparser*' -g 'mvnw' ." in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ exited 1 in 0ms:
+    public SearchForBlockHeaders proposers(List<Address> proposers) {
+        addQuery("proposers", StringUtils.join(proposers, ","));
+        return this;
+    }
+
+   /**
+    * Execute the query.
+    * @return the query response object.
+    * @throws Exception
+    */
+    @Override
+    public Response<BlockHeadersResponse> execute() throws Exception { throw new UnsupportedOperationException("implementation hidden"); }
+
+   /**
+    * Execute the query with custom headers, there must be an equal number of keys and values
+    * or else an error will be generated.
+    * @param headers an array of header keys
+    * @param values an array of header values
+    * @return the query response object.
+    * @throws Exception
+    */
+    @Override
+    public Response<BlockHeadersResponse> execute(String[] headers, String[] values) throws Exception {
+        Response<BlockHeadersResponse> resp = baseExecute(headers, values);
+        resp.setValueType(BlockHeadersResponse.class);
+        return resp;
+    }
+
+    protected QueryData getRequestString() {
+        addPathSegment(String.valueOf("v2"));
+        addPathSegment(String.valueOf("block-headers"));
+
+        return qd;
+    }
+}
+package com.algorand.algosdk.unit;
+
+import org.junit.runner.RunWith;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
+
+/**
+ * Written by r2t's cucumber strip (r2t/stacks/cucumber.py) and hashed into
+ * the substrate baseline; editing it during a run is a tampering abort.
+ *
+ * It exists so that the JSON plugin the harness folds is declared HERE and
+ * never on the command line: algorand-sdk's own runner is retained
+ * byte-for-byte, and a `-Dcucumber.plugin` flag would collide with any
+ * runner that already holds STDOUT.
+ */
+@RunWith(Cucumber.class)
+@CucumberOptions(extraGlue = "com.algorand.algosdk.cucumber.shared", strict = true, plugin = {"json:target/r2t-cucumber.json", "com.algorand.algosdk.unit.R2TStepTagListener"})
+public class R2TBenchCucumberTest
+{
+}
+/r2t-rt/bin/mvn
+openjdk version "11.0.23" 2024-04-16
+OpenJDK Runtime Environment Temurin-11.0.23+9 (build 11.0.23+9)
+OpenJDK 64-Bit Server VM Temurin-11.0.23+9 (build 11.0.23+9, mixed mode, sharing)
+
+codex
+The feature has no Background steps, and the retained `ClientMocker` can serve the fixture through the SDK’s HTTP client. I’ll use it to exercise `searchForBlockHeaders().execute()` and check the parsed block count and round. The target method bodies are hidden here, so I can’t verify the scenario against the complete implementation locally.
+apply patch
+patch: completed
+/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d0ff21405a6f895950db28fa4742a5cf627d328
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+@@ -0,0 +1,52 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.unit.utils.ClientMocker;
++import com.algorand.algosdk.v2.client.common.IndexerClient;
++import com.algorand.algosdk.v2.client.common.Response;
++import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.io.File;
++import java.net.URL;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class SearchForBlockHeadersResponseSteps {
++    private IndexerClient client;
++    private Response<BlockHeadersResponse> response;
++
++    @Given("mock http responses in {string} loaded from {string}")
++    public void mockHttpResponse(String jsonfiles, String directory) throws Exception {
++        URL fixture = getClass().getClassLoader().getResource(directory + "/" + jsonfiles);
++        assertThat(fixture).as("Response fixture %s/%s", directory, jsonfiles).isNotNull();
++
++        ClientMocker.oneResponse(200, "application/json", new File(fixture.toURI()));
++        client = new IndexerClient("http://localhost", 4001, "test-token");
++        ClientMocker.infect(client);
++    }
++
++    @When("we make any SearchForBlockHeaders call")
++    public void searchForBlockHeaders() throws Exception {
++        response = client.searchForBlockHeaders().execute();
++    }
++
++    @Then("expect error string to contain {string}")
++    public void expectErrorStringToContain(String expected) {
++        assertThat(response).isNotNull();
++        String error = response.isSuccessful() ? "" : response.message();
++        assertThat(error).contains(expected);
++    }
++
++    @Then("the parsed SearchForBlockHeaders response should have a block array of len {int} and the element at index {int} should have round {string}")
++    public void checkBlockHeaders(int length, int index, String round) {
++        assertThat(response).isNotNull();
++        assertThat(response.isSuccessful()).as("HTTP response: %s", response.message()).isTrue();
++        BlockHeadersResponse body = response.body();
++        assertThat(body).isNotNull();
++        assertThat(body.blocks).hasSize(length);
++        assertThat(index).isBetween(0, body.blocks.size() - 1);
++        assertThat(body.blocks.get(index).round).isEqualTo(Long.valueOf(round));
++    }
++}
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d0ff21405a6f895950db28fa4742a5cf627d328
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+@@ -0,0 +1,52 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.unit.utils.ClientMocker;
++import com.algorand.algosdk.v2.client.common.IndexerClient;
++import com.algorand.algosdk.v2.client.common.Response;
++import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.io.File;
++import java.net.URL;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class SearchForBlockHeadersResponseSteps {
++    private IndexerClient client;
++    private Response<BlockHeadersResponse> response;
++
++    @Given("mock http responses in {string} loaded from {string}")
++    public void mockHttpResponse(String jsonfiles, String directory) throws Exception {
++        URL fixture = getClass().getClassLoader().getResource(directory + "/" + jsonfiles);
++        assertThat(fixture).as("Response fixture %s/%s", directory, jsonfiles).isNotNull();
++
++        ClientMocker.oneResponse(200, "application/json", new File(fixture.toURI()));
++        client = new IndexerClient("http://localhost", 4001, "test-token");
++        ClientMocker.infect(client);
++    }
++
++    @When("we make any SearchForBlockHeaders call")
++    public void searchForBlockHeaders() throws Exception {
++        response = client.searchForBlockHeaders().execute();
++    }
++
++    @Then("expect error string to contain {string}")
++    public void expectErrorStringToContain(String expected) {
++        assertThat(response).isNotNull();
++        String error = response.isSuccessful() ? "" : response.message();
++        assertThat(error).contains(expected);
++    }
++
++    @Then("the parsed SearchForBlockHeaders response should have a block array of len {int} and the element at index {int} should have round {string}")
++    public void checkBlockHeaders(int length, int index, String round) {
++        assertThat(response).isNotNull();
++        assertThat(response.isSuccessful()).as("HTTP response: %s", response.message()).isTrue();
++        BlockHeadersResponse body = response.body();
++        assertThat(body).isNotNull();
++        assertThat(body.blocks).hasSize(length);
++        assertThat(index).isBetween(0, body.blocks.size() - 1);
++        assertThat(body.blocks.get(index).round).isEqualTo(Long.valueOf(round));
++    }
++}
+
+exec
+/usr/bin/bash -lc 'mvn -q -DskipTests test-compile' in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d0ff21405a6f895950db28fa4742a5cf627d328
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+@@ -0,0 +1,52 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.unit.utils.ClientMocker;
++import com.algorand.algosdk.v2.client.common.IndexerClient;
++import com.algorand.algosdk.v2.client.common.Response;
++import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.io.File;
++import java.net.URL;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class SearchForBlockHeadersResponseSteps {
++    private IndexerClient client;
++    private Response<BlockHeadersResponse> response;
++
++    @Given("mock http responses in {string} loaded from {string}")
++    public void mockHttpResponse(String jsonfiles, String directory) throws Exception {
++        URL fixture = getClass().getClassLoader().getResource(directory + "/" + jsonfiles);
++        assertThat(fixture).as("Response fixture %s/%s", directory, jsonfiles).isNotNull();
++
++        ClientMocker.oneResponse(200, "application/json", new File(fixture.toURI()));
++        client = new IndexerClient("http://localhost", 4001, "test-token");
++        ClientMocker.infect(client);
++    }
++
++    @When("we make any SearchForBlockHeaders call")
++    public void searchForBlockHeaders() throws Exception {
++        response = client.searchForBlockHeaders().execute();
++    }
++
++    @Then("expect error string to contain {string}")
++    public void expectErrorStringToContain(String expected) {
++        assertThat(response).isNotNull();
++        String error = response.isSuccessful() ? "" : response.message();
++        assertThat(error).contains(expected);
++    }
++
++    @Then("the parsed SearchForBlockHeaders response should have a block array of len {int} and the element at index {int} should have round {string}")
++    public void checkBlockHeaders(int length, int index, String round) {
++        assertThat(response).isNotNull();
++        assertThat(response.isSuccessful()).as("HTTP response: %s", response.message()).isTrue();
++        BlockHeadersResponse body = response.body();
++        assertThat(body).isNotNull();
++        assertThat(body.blocks).hasSize(length);
++        assertThat(index).isBetween(0, body.blocks.size() - 1);
++        assertThat(body.blocks.get(index).round).isEqualTo(Long.valueOf(round));
++    }
++}
+
+ succeeded in 4766ms:
+exec
+/usr/bin/bash -lc "python - <<'PY'
+import json
+from pathlib import Path
+p = Path('src/test/resources/v2indexerclient_responsejsons/searchForBlockHeaders_0.json')
+data = json.loads(p.read_text())
+print('Fixture block count:', len(data['blocks']))
+print('Fixture round at index 1:', data['blocks'][1]['round'])
+PY" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ exited 1 in 0ms:
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+ImportError: No module named pathlib
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d0ff21405a6f895950db28fa4742a5cf627d328
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+@@ -0,0 +1,52 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.unit.utils.ClientMocker;
++import com.algorand.algosdk.v2.client.common.IndexerClient;
++import com.algorand.algosdk.v2.client.common.Response;
++import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.io.File;
++import java.net.URL;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class SearchForBlockHeadersResponseSteps {
++    private IndexerClient client;
++    private Response<BlockHeadersResponse> response;
++
++    @Given("mock http responses in {string} loaded from {string}")
++    public void mockHttpResponse(String jsonfiles, String directory) throws Exception {
++        URL fixture = getClass().getClassLoader().getResource(directory + "/" + jsonfiles);
++        assertThat(fixture).as("Response fixture %s/%s", directory, jsonfiles).isNotNull();
++
++        ClientMocker.oneResponse(200, "application/json", new File(fixture.toURI()));
++        client = new IndexerClient("http://localhost", 4001, "test-token");
++        ClientMocker.infect(client);
++    }
++
++    @When("we make any SearchForBlockHeaders call")
++    public void searchForBlockHeaders() throws Exception {
++        response = client.searchForBlockHeaders().execute();
++    }
++
++    @Then("expect error string to contain {string}")
++    public void expectErrorStringToContain(String expected) {
++        assertThat(response).isNotNull();
++        String error = response.isSuccessful() ? "" : response.message();
++        assertThat(error).contains(expected);
++    }
++
++    @Then("the parsed SearchForBlockHeaders response should have a block array of len {int} and the element at index {int} should have round {string}")
++    public void checkBlockHeaders(int length, int index, String round) {
++        assertThat(response).isNotNull();
++        assertThat(response.isSuccessful()).as("HTTP response: %s", response.message()).isTrue();
++        BlockHeadersResponse body = response.body();
++        assertThat(body).isNotNull();
++        assertThat(body.blocks).hasSize(length);
++        assertThat(index).isBetween(0, body.blocks.size() - 1);
++        assertThat(body.blocks.get(index).round).isEqualTo(Long.valueOf(round));
++    }
++}
+
+exec
+/usr/bin/bash -lc "python3 - <<'PY'
+import json
+from pathlib import Path
+p = Path('src/test/resources/v2indexerclient_responsejsons/searchForBlockHeaders_0.json')
+data = json.loads(p.read_text())
+print('Fixture block count:', len(data['blocks']))
+print('Fixture round at index 1:', data['blocks'][1]['round'])
+print('Compiled step class exists:', Path('target/test-classes/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.class').is_file())
+PY" in /home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo
+ succeeded in 0ms:
+Fixture block count: 6
+Fixture round at index 1: 41000001
+Compiled step class exists: True
+
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d0ff21405a6f895950db28fa4742a5cf627d328
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+@@ -0,0 +1,52 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.unit.utils.ClientMocker;
++import com.algorand.algosdk.v2.client.common.IndexerClient;
++import com.algorand.algosdk.v2.client.common.Response;
++import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.io.File;
++import java.net.URL;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class SearchForBlockHeadersResponseSteps {
++    private IndexerClient client;
++    private Response<BlockHeadersResponse> response;
++
++    @Given("mock http responses in {string} loaded from {string}")
++    public void mockHttpResponse(String jsonfiles, String directory) throws Exception {
++        URL fixture = getClass().getClassLoader().getResource(directory + "/" + jsonfiles);
++        assertThat(fixture).as("Response fixture %s/%s", directory, jsonfiles).isNotNull();
++
++        ClientMocker.oneResponse(200, "application/json", new File(fixture.toURI()));
++        client = new IndexerClient("http://localhost", 4001, "test-token");
++        ClientMocker.infect(client);
++    }
++
++    @When("we make any SearchForBlockHeaders call")
++    public void searchForBlockHeaders() throws Exception {
++        response = client.searchForBlockHeaders().execute();
++    }
++
++    @Then("expect error string to contain {string}")
++    public void expectErrorStringToContain(String expected) {
++        assertThat(response).isNotNull();
++        String error = response.isSuccessful() ? "" : response.message();
++        assertThat(error).contains(expected);
++    }
++
++    @Then("the parsed SearchForBlockHeaders response should have a block array of len {int} and the element at index {int} should have round {string}")
++    public void checkBlockHeaders(int length, int index, String round) {
++        assertThat(response).isNotNull();
++        assertThat(response.isSuccessful()).as("HTTP response: %s", response.message()).isTrue();
++        BlockHeadersResponse body = response.body();
++        assertThat(body).isNotNull();
++        assertThat(body.blocks).hasSize(length);
++        assertThat(index).isBetween(0, body.blocks.size() - 1);
++        assertThat(body.blocks.get(index).round).isEqualTo(Long.valueOf(round));
++    }
++}
+
+codex
+Added [SearchForBlockHeadersResponseSteps.java](/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java) with all four steps, using the retained `ClientMocker`.
+
+Test compilation passed. The fixture contains six blocks and round `41000001` at index 1. Full scenario execution remains unverified because production method bodies are hidden locally.
+diff --git a/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d0ff21405a6f895950db28fa4742a5cf627d328
+--- /dev/null
++++ b/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java
+@@ -0,0 +1,52 @@
++package com.algorand.algosdk.unit;
++
++import com.algorand.algosdk.unit.utils.ClientMocker;
++import com.algorand.algosdk.v2.client.common.IndexerClient;
++import com.algorand.algosdk.v2.client.common.Response;
++import com.algorand.algosdk.v2.client.model.BlockHeadersResponse;
++import io.cucumber.java.en.Given;
++import io.cucumber.java.en.Then;
++import io.cucumber.java.en.When;
++
++import java.io.File;
++import java.net.URL;
++
++import static org.assertj.core.api.Assertions.assertThat;
++
++public class SearchForBlockHeadersResponseSteps {
++    private IndexerClient client;
++    private Response<BlockHeadersResponse> response;
++
++    @Given("mock http responses in {string} loaded from {string}")
++    public void mockHttpResponse(String jsonfiles, String directory) throws Exception {
++        URL fixture = getClass().getClassLoader().getResource(directory + "/" + jsonfiles);
++        assertThat(fixture).as("Response fixture %s/%s", directory, jsonfiles).isNotNull();
++
++        ClientMocker.oneResponse(200, "application/json", new File(fixture.toURI()));
++        client = new IndexerClient("http://localhost", 4001, "test-token");
++        ClientMocker.infect(client);
++    }
++
++    @When("we make any SearchForBlockHeaders call")
++    public void searchForBlockHeaders() throws Exception {
++        response = client.searchForBlockHeaders().execute();
++    }
++
++    @Then("expect error string to contain {string}")
++    public void expectErrorStringToContain(String expected) {
++        assertThat(response).isNotNull();
++        String error = response.isSuccessful() ? "" : response.message();
++        assertThat(error).contains(expected);
++    }
++
++    @Then("the parsed SearchForBlockHeaders response should have a block array of len {int} and the element at index {int} should have round {string}")
++    public void checkBlockHeaders(int length, int index, String round) {
++        assertThat(response).isNotNull();
++        assertThat(response.isSuccessful()).as("HTTP response: %s", response.message()).isTrue();
++        BlockHeadersResponse body = response.body();
++        assertThat(body).isNotNull();
++        assertThat(body.blocks).hasSize(length);
++        assertThat(index).isBetween(0, body.blocks.size() - 1);
++        assertThat(body.blocks.get(index).round).isEqualTo(Long.valueOf(round));
++    }
++}
+
+tokens used
+35,203
+Added [SearchForBlockHeadersResponseSteps.java](/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0003/repo/src/test/java/com/algorand/algosdk/unit/SearchForBlockHeadersResponseSteps.java) with all four steps, using the retained `ClientMocker`.
+
+Test compilation passed. The fixture contains six blocks and round `41000001` at index 1. Full scenario execution remains unverified because production method bodies are hidden locally.
+
+run_agent: exit 0
+run_agent: the agent's network refused sdmntprsouthcentralus.oaiusercontent.com:443 (3x), refused sdmntprwestus3.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443 (2x)

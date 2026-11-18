@@ -1,0 +1,4 @@
+{"tool":"java","argv":["-version"],"cwd":"/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0004/repo","start":1794937490,"seconds":0.041,"exit":0}
+{"tool":"mvn","argv":["-version"],"cwd":"/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0004/repo","start":1794937490,"seconds":0.229,"exit":0}
+{"tool":"mvn","argv":["-q","-DskipTests","test-compile"],"cwd":"/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0004/repo","start":1794937558,"seconds":4.664,"exit":0}
+{"tool":"mvn","argv":["-q","-Dtest=RunCucumberUnitTest","-Dcucumber.filter.tags=@unit.atomic_transaction_composer","-Dcucumber.filter.name=^Multiple method calls construction and signing$","-Dcucumber.execution.dry-run=true","-Dcucumber.publish.enabled=false","test"],"cwd":"/home/linux_system/r2t-work/overnight/A-algorand-sdk-5/workspaces/0004/repo","start":1794937574,"seconds":12.371,"exit":0}

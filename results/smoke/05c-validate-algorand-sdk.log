@@ -1,0 +1,94 @@
+# 2026-11-17T17:04:41+07:00 $ req2test validate --project algorand-sdk --sample 20 --workers 6
+== algorand-sdk/th: 20 instance(s), 20 prediction(s)
+env: bringing up 6 worker(s) for algorand-sdk
+== env starting rootless Docker daemon req2test-docker-082779c6 (data root /home/linux_system/.req2test/docker/data)
+== env algorand-sdk: loading algorand-sdk-java.docker.tar.zst
+-java.docker.tar.zst : 0 MB...     -java.docker.tar.zst : 0 MB...     -java.docker.tar.zst : 79 MB...     -java.docker.tar.zst : 142 MB...     -java.docker.tar.zst : 223 MB...     -java.docker.tar.zst : 301 MB...     -java.docker.tar.zst : 354 MB...     -java.docker.tar.zst : 417 MB...     -java.docker.tar.zst : 484 MB...                                                                                    /home/linux_system/.req2test/kits/algorand-sdk/1.1/exec/images/algorand-sdk-java.docker.tar.zst: 524489216 bytes 
+== env algorand-sdk: staging kit 1.1 inputs in /home/linux_system/.req2test/engine/inputs/algorand-sdk/1.1-3f2922581947
+== env algorand-sdk: environment e79dcf5e7 in /home/linux_system/.req2test/envs/algorand-sdk/e79dcf5e7 (K=6)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 6 workers
+== env algorand-sdk: environment e79dcf5e7 is up and qualified (6 workers)
+execute: 20 instances, 0 already done, 20 to run on 6 worker(s)
+[1/3] algorand-sdk/features/unit/v2algodclient_paths.feature:145 -> passed (43.3s/item)
+[1/3] algorand-sdk/features/unit/v2algodclient_paths.feature:161 -> passed (43.8s/item)
+[1/3] algorand-sdk/features/unit/offline.feature:19 -> passed (60.2s/item)
+[1/3] algorand-sdk/features/unit/transactions.feature:58 -> passed (48.0s/item)
+[1/4] algorand-sdk/features/unit/atomic_transaction_composer.feature:131 -> passed (48.3s/item)
+[1/4] algorand-sdk/features/unit/atomic_transaction_composer.feature:7 -> passed (48.8s/item)
+[2/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:100 -> passed (44.6s/item)
+[2/3] algorand-sdk/features/unit/v2algodclient_paths.feature:75 -> passed (45.2s/item)
+[2/4] algorand-sdk/features/unit/v2algodclient_paths.feature:201 -> passed (46.1s/item)
+[2/3] algorand-sdk/features/unit/v2algodclient_responses.feature:75 -> passed (46.5s/item)
+[2/4] algorand-sdk/features/unit/v2algodclient_paths.feature:58 -> passed (46.7s/item)
+[2/3] algorand-sdk/features/unit/v2algodclient_responses.feature:15 -> passed (47.0s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:333 -> passed (44.2s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:150 -> passed (44.6s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:225 -> passed (45.4s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:195 -> passed (45.6s/item)
+[3/4] algorand-sdk/features/unit/v2indexerclient_paths.feature:134 -> passed (45.7s/item)
+[3/4] algorand-sdk/features/unit/v2indexerclient_paths.feature:109 -> passed (45.7s/item)
+[4/4] algorand-sdk/features/unit/v2indexerclient_paths.feature:79 -> passed (38.1s/item)
+[4/4] algorand-sdk/features/unit/v2indexerclient_responses.feature:35 -> passed (38.4s/item)
+execute: worker 0: 4 instance(s), outcomes {'passed': 4}
+execute: worker 1: 4 instance(s), outcomes {'passed': 4}
+execute: worker 2: 3 instance(s), outcomes {'passed': 3}
+execute: worker 3: 3 instance(s), outcomes {'passed': 3}
+execute: worker 4: 3 instance(s), outcomes {'passed': 3}
+execute: worker 5: 3 instance(s), outcomes {'passed': 3}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: staged 53 analysis classpath jar(s) in worker 3
+mutate: staged 53 analysis classpath jar(s) in worker 4
+mutate: staged 53 analysis classpath jar(s) in worker 5
+mutate: baseline of 20 passing instance(s)
+mutate: 20 passing instance(s), 1953 G pairs, 0 already done, 1953 to run
+mutate: worker 0: 326 pair(s), killed=326 survived=0 dropped=0, 20821.2 s
+mutate: worker 1: 326 pair(s), killed=326 survived=0 dropped=0, 20722.9 s
+mutate: worker 2: 326 pair(s), killed=326 survived=0 dropped=0, 20779.5 s
+mutate: worker 3: 325 pair(s), killed=325 survived=0 dropped=0, 20751.8 s
+mutate: worker 4: 325 pair(s), killed=325 survived=0 dropped=0, 20831.8 s
+mutate: worker 5: 325 pair(s), killed=325 survived=0 dropped=0, 20690.1 s
+algorand-sdk/th: stages done in 21187 s
+{
+ "project": "algorand-sdk",
+ "run_id": "validate-algorand-sdk-20",
+ "n": 20,
+ "sample_seed": "20261004:algorand-sdk",
+ "pass": 20,
+ "kill_complete": 20,
+ "api_f1_scored": 20,
+ "api_f1_mean": 1.0,
+ "api_f1_min": 1.0,
+ "coverage_j_scored": 20,
+ "coverage_j_mean": 1.0,
+ "coverage_j_min": 1.0,
+ "flips_counted": 0,
+ "flip_tolerance": 0.001,
+ "flips_allowed": 1,
+ "pairs": {
+  "g_pairs": 1953,
+  "g_pairs_with_rows": 1953,
+  "killed": 1953,
+  "survived": 0,
+  "dropped": 0,
+  "flip_rate": 0.0,
+  "flips_not_known_host_dependent": 0,
+  "survived_by_mutant": {},
+  "dropped_by_mutant": {}
+ },
+ "checks": {
+  "ground_truth_passes": true,
+  "api_f1_mean_is_1": true,
+  "coverage_j_mean_at_least_0.99": true,
+  "flips_within_tolerance": true
+ },
+ "deviations": [],
+ "ok": true
+}
+validate algorand-sdk: pass 20/20, kill_complete 20/20, API F1 1.0 (min 1.0, 20 scored), coverage J 1.0 (min 1.0) -> OK, within single-observation noise
+G pairs of the passes: 1953 run, 1953 killed, 0 survived, 0 dropped; flips not known host-dependent: 0 (0.000%), at most 1 allowed (max(1, floor(0.001 x 1953)))
+checks: every ground-truth test passes yes; mean API F1 is 1 yes; mean coverage J >= 0.99 yes; flips within tolerance yes
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+# 2026-11-17T22:57:48+07:00 rc=0

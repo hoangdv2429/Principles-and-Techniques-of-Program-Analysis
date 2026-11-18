@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; p = Path(\"features/steps/sty_access_font.py\"); ast.parse(p.read_text()); print(\"Syntax valid:\", p)"],"cwd":"/home/linux_system/r2t-work/overnight/A-python-docx-20/workspaces/0007/repo","start":1794937229,"seconds":0.105,"exit":0}

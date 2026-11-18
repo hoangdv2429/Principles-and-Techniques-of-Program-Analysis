@@ -1,0 +1,29 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/doc-access-sections.feature:7": "passed",
+  "python-docx/features/doc-add-paragraph.feature:13": "passed",
+  "python-docx/features/doc-comments.feature:33": "passed",
+  "python-docx/features/doc-coreprops.feature:19": "passed",
+  "python-docx/features/doc-styles.feature:7": "passed",
+  "python-docx/features/par-add-run.feature:13": "passed",
+  "python-docx/features/par-insert-paragraph.feature:7": "passed",
+  "python-docx/features/par-set-text.feature:7": "passed",
+  "python-docx/features/par-style-prop.feature:19": "passed",
+  "python-docx/features/run-add-picture.feature:7": "passed",
+  "python-docx/features/run-clear-run.feature:7": "passed",
+  "python-docx/features/shp-inline-shape-access.feature:14": "passed",
+  "python-docx/features/sty-access-font.feature:7": "passed",
+  "python-docx/features/sty-delete-style.feature:7": "passed",
+  "python-docx/features/sty-latent-add-del.feature:14": "passed",
+  "python-docx/features/tbl-cell-text.feature:6": "passed",
+  "python-docx/features/txt-parfmt-props.feature:12": "passed"
+ },
+ "exec_sha256": "4e3d46b116b78c16f84f0b93b6f6043abd4be087d654be35c820ece293828706",
+ "finished_at": "2026-11-18T00:54:50+0700",
+ "pairs": 2409,
+ "passing": 17,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

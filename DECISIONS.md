@@ -1,0 +1,2 @@
+- 2026-11-18: Kết quả chính sinh test bằng ChatGPT Plus (Codex 0.161.0, gpt-6.1-sol, reasoning high, CODEX_HOME=~/work/codex-home), không dùng API trả tiền, miễn Plus còn đủ hạn mức (~600 lượt/tuần, ~85 lượt/khung 5h theo pilot). Nếu hạn mức tuần không đủ thì quay lại hỏi anh. Ghi rõ trong paper: không có relay chặn lượt gọi thứ 201 (pilot: tối đa 13 lượt).
+- 2026-11-18: Giữ nguyên toàn bộ mutant cho algorand-sdk (đúng giao thức benchmark), chấp nhận ~3 ngày máy cho đánh giá.

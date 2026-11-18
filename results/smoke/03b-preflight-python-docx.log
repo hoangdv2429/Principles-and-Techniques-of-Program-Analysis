@@ -1,0 +1,39 @@
+# 2026-11-17T16:06:32+07:00 $ req2test runtime preflight --project python-docx --workspace-root /home/linux_system/work/r2t-ws
+req2test runtime preflight: FAILED: the probe exited 1
+{
+ "cause": "the probe exited 1",
+ "docker": null,
+ "exit": 1,
+ "instance_id": "python-docx/features/api-open-document.feature:13",
+ "ok": false,
+ "probe": [
+  "python3",
+  "--version"
+ ],
+ "project": "python-docx",
+ "runs": [
+  {
+   "argv": [
+    "--version"
+   ],
+   "cwd": "/home/linux_system/work/r2t-ws/r2t-preflight-31g7hndl/repo",
+   "exit": 1,
+   "seconds": 0.034,
+   "start": 1794906392,
+   "tool": "python3"
+  }
+ ],
+ "runtime_pack": {
+  "instance_file": false,
+  "manifest_sha256": "5560c4074f14b65528fb439e8448da46107e32f8c84ee51139d5f028860cf73c",
+  "pack_json_sha256": "9557d2d508efc33bdb256e601354c07ce37cf72a1ceb578ba7861370228b6fb8",
+  "project": "python-docx",
+  "repaired": []
+ },
+ "seconds": 0.092,
+ "state": "/home/linux_system/work/r2t-ws/r2t-preflight-31g7hndl.rt",
+ "stderr_tail": "bwrap: Unknown option --clearenv\n",
+ "stdout_tail": "",
+ "workspace": "/home/linux_system/work/r2t-ws/r2t-preflight-31g7hndl"
+}
+# 2026-11-17T16:06:32+07:00 rc=1

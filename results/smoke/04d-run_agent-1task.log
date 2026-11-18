@@ -1,0 +1,6 @@
+# 2026-11-17T17:00:06+07:00 $ /home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-python-docx-1.jsonl /home/linux_system/work/results/smoke/codex-plus-1
+[0] python-docx/features/api-open-document.feature:13
+[0] network: refused github.com:443, refused api.github.com:443, refused files.openai.com:443, refused ab.chatgpt.com:443
+[0] exit 1, no prediction; see /home/linux_system/work/results/smoke/codex-plus-1/workspaces/0000.log
+1 instance(s) got no prediction; rerun to retry them
+# 2026-11-17T17:01:13+07:00 rc=1

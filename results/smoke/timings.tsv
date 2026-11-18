@@ -1,0 +1,16 @@
+01-fetch-python-docx	0:09.12	rc=0	req2test fetch --split eval --project python-docx
+02-validate-python-docx	5:57.44	rc=0	req2test validate --project python-docx --sample 20 --workers 6
+03-preflight-python-docx	0:00.13	rc=1	req2test runtime preflight --project python-docx --workspace-root /home/linux_system/work/r2t-ws
+03b-preflight-python-docx	0:00.20	rc=1	req2test runtime preflight --project python-docx --workspace-root /home/linux_system/work/r2t-ws
+03c-preflight-python-docx	0:00.39	rc=0	req2test runtime preflight --project python-docx --workspace-root /home/linux_system/work/r2t-ws
+04a-tasks-python-docx	0:00.20	rc=0	req2test tasks --project python-docx --out /home/linux_system/work/results/smoke/tasks-python-docx.jsonl
+04b-run_agent-1task	0:01.16	rc=1	/home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-python-docx-1.jsonl /home/linux_system/work/results/smoke/codex-plus-1
+04d-run_agent-1task	1:06.70	rc=1	/home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-python-docx-1.jsonl /home/linux_system/work/results/smoke/codex-plus-1
+05a-fetch-algorand-sdk	1:53.94	rc=0	req2test fetch --split eval --project algorand-sdk
+05b-preflight-algorand-sdk	0:00.18	rc=0	req2test runtime preflight --project algorand-sdk --workspace-root /home/linux_system/work/r2t-ws
+04e-run_agent-1task	0:55.54	rc=0	/home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-python-docx-1.jsonl /home/linux_system/work/results/smoke/codex-plus-1
+04f-run_agent-3task	1:43.20	rc=0	/home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-python-docx-3.jsonl /home/linux_system/work/results/smoke/codex-plus-1
+04g-evaluate-python-docx-3	3:24.60	rc=0	req2test evaluate --predictions /home/linux_system/work/results/smoke/codex-plus-1/predictions.jsonl --project python-docx --instances /home/linux_system/work/results/smoke/ids-python-docx-3.txt --run-id smoke-codexplus-pydocx-3 --workers 3 --metrics all
+05d-run_agent-algorand-3	3:07.44	rc=0	/home/linux_system/work/results/smoke/run_codex_plus.sh /home/linux_system/work/results/smoke/tasks-algorand-sdk-3.jsonl /home/linux_system/work/results/smoke/codex-plus-algo
+05c-validate-algorand-sdk	5:53:07	rc=0	req2test validate --project algorand-sdk --sample 20 --workers 6
+05e-evaluate-algorand-3	15:06.95	rc=0	req2test evaluate --predictions /home/linux_system/work/results/smoke/codex-plus-algo/predictions.jsonl --project algorand-sdk --instances /home/linux_system/work/results/smoke/ids-algorand-sdk-3.txt --run-id smoke-codexplus-algo-3 --workers 3 --metrics all

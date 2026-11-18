@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; p = Path(\"repo/features/steps/doc_add_paragraph.py\"); ast.parse(p.read_text()); print(\"Syntax OK\")"],"cwd":"/home/linux_system/r2t-work/overnight/A-python-docx-20/workspaces/0019","start":1794937379,"seconds":0.111,"exit":0}

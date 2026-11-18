@@ -1,0 +1,15 @@
+# 2026-11-17T15:56:51+07:00 $ req2test fetch --split eval --project python-docx
+req2test fetch: downloading dataset-v1.1: SCHEMA.md, eval.jsonl.zst, gt_tests.tar.zst
+req2test fetch: dataset-v1.1: installed 3 file(s) at /home/linux_system/.req2test/data/dataset-v1.1, each checked against SHA256SUMS
+req2test fetch: downloading 1 release(s), 6 file(s)
+req2test fetch: kit-python-docx-v1.1: 6 file(s) match SHA256SUMS
+req2test fetch: kit-python-docx-v1.1: installed 506 files at /home/linux_system/.req2test/kits/python-docx/1.1, each checked against kit.json and SHA256SUMS
+req2test fetch: downloading 1 views release(s), 4 file(s)
+req2test fetch: views-python-docx-v2.0: installed 4 files at /home/linux_system/.req2test/views/python-docx, each checked against SHA256SUMS and views.json
+req2test fetch: downloading 1 runtime pack release(s), 2 file(s)
+req2test fetch: runtime-python-docx-v1.1: installed 6747 entries at /home/linux_system/.req2test/runtime-packs/python-docx, manifest 5560c4074f14 as pinned
+dataset: /home/linux_system/.req2test/data/dataset-v1.1
+kit python-docx 1.1: /home/linux_system/.req2test/kits/python-docx/1.1
+views python-docx: /home/linux_system/.req2test/views/python-docx
+runtime pack python-docx: /home/linux_system/.req2test/runtime-packs/python-docx
+# 2026-11-17T15:57:00+07:00 rc=0

@@ -1,0 +1,219 @@
+{
+ "all_ok": true,
+ "summary": [
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-add-del.feature:14",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/doc-access-sections.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/tbl-cell-text.feature:6",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  },
+  {
+   "instance_id": "python-docx/features/tbl-item-access.feature:16",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  }
+ ],
+ "results": [
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": "ount_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0000/repo/src/docx/styles/styles.py\", line 43, in __len__\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n  Scenario Outline: Access style in style collection -- @1.2 having styles or not\n    Given a document having no styles part ... passed in 0.001s\n    Then len(styles) is 4 ... error in 0.000s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n    match.run(runner.context)\n  File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n    self.func(context, *args, **kwargs)\n  File \"features/steps/styles.py\", line 376, in then_len_styles_is_style_count\n    assert len(context.document.styles) == int(style_count_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0000/repo/src/docx/styles/styles.py\", line 43, in __len__\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n\nErrored scenarios:\n  features/doc-styles.feature:16  Access style in style collection -- @1.1 having styles or not\n  features/doc-styles.feature:17  Access style in style collection -- @1.2 having styles or not\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 2 error, 0 skipped\n2 steps passed, 0 failed, 2 error, 6 skipped\nTook 0min 0.005s\n",
+   "passed_line": [
+    "0 scenarios passed, 0 failed, 2 error, 0 skipped"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/docx/oxml/styles.py",
+    "src/docx/styles/__init__.py",
+    "src/docx/styles/style.py",
+    "src/docx/styles/styles.py"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access a document style\n\n  Scenario Outline: Access style in style collection -- @1.1 having styles or not\n    Given a document having a styles part ... passed in 0.003s\n    Then len(styles) is 6 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n  Scenario Outline: Access style in style collection -- @1.2 having styles or not\n    Given a document having no styles part ... passed in 0.001s\n    Then len(styles) is 4 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n2 scenarios passed, 0 failed, 0 skipped\n10 steps passed, 0 failed, 0 skipped\nTook 0min 0.005s\nfeatures/steps/styles.py:315: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.\n  style = styles[\"DefaultParagraphFont\"]\n",
+   "passed_line": [
+    "2 scenarios passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access a document style\n\n  Scenario Outline: Access style in style collection -- @1.1 having styles or not\n    Given a document having a styles part ... passed in 0.003s\n    Then len(styles) is 6 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n  Scenario Outline: Access style in style collection -- @1.2 having styles or not\n    Given a document having no styles part ... passed in 0.001s\n    Then len(styles) is 4 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n2 scenarios passed, 0 failed, 0 skipped\n10 steps passed, 0 failed, 0 skipped\nTook 0min 0.006s\nfeatures/steps/styles.py:315: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.\n  style = styles[\"DefaultParagraphFont\"]\n",
+   "passed_line": [
+    "2 scenarios passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-add-del.feature:14",
+   "view": "TH",
+   "exit": 1,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Add or delete a latent style\n\n  Scenario: Add a latent style\n\n  Scenario: Delete a latent style\n    Given a document having known styles ... passed in 0.003s\n    When I delete a latent style ... error in 0.001s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n    match.run(runner.context)\n  File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n    self.func(context, *args, **kwargs)\n  File \"features/steps/styles.py\", line 287, in when_I_delete_a_latent_style\n    latent_styles[\"Normal\"].delete()\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0001/repo/src/docx/styles/latent.py\", line 127, in delete\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n\nErrored scenarios:\n  features/sty-latent-add-del.feature:14  Delete a latent style\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 1 error, 1 skipped\n1 step passed, 0 failed, 1 error, 6 skipped\nTook 0min 0.004s\n",
+   "passed_line": [
+    "0 scenarios passed, 0 failed, 1 error, 1 skipped"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-add-del.feature:14",
+   "view": "B",
+   "restored_files": [
+    "src/docx/oxml/styles.py",
+    "src/docx/styles/latent.py"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Add or delete a latent style\n\n  Scenario: Add a latent style\n\n  Scenario: Delete a latent style\n    Given a document having known styles ... passed in 0.003s\n    When I delete a latent style ... passed in 0.000s\n    Then the document has one fewer latent styles ... passed in 0.000s\n    And the deleted latent style is not in the latent styles collection ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 1 skipped\n4 steps passed, 0 failed, 4 skipped\nTook 0min 0.004s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 1 skipped"
+   ],
+   "seconds": 0.9
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-add-del.feature:14",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Add or delete a latent style\n\n  Scenario: Add a latent style\n\n  Scenario: Delete a latent style\n    Given a document having known styles ... passed in 0.003s\n    When I delete a latent style ... passed in 0.000s\n    Then the document has one fewer latent styles ... passed in 0.000s\n    And the deleted latent style is not in the latent styles collection ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 1 skipped\n4 steps passed, 0 failed, 4 skipped\nTook 0min 0.004s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 1 skipped"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "instance_id": "python-docx/features/doc-access-sections.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access document sections\n\n  Scenario: Access section in section collection\n    Given a section collection containing 3 sections ... passed in 0.003s\n    Then len(sections) is 3 ... error in 0.000s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n    match.run(runner.context)\n  File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n    self.func(context, *args, **kwargs)\n  File \"features/steps/section.py\", line 152, in then_len_sections_is_3\n    assert len(sections) == 3, \"expected len(sections) of 3, got %s\" % len(sections)\n           ^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0002/repo/src/docx/section.py\", line 280, in __len__\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n\nErrored scenarios:\n  features/doc-access-sections.feature:7  Access section in section collection\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 1 error, 0 skipped\n1 step passed, 0 failed, 1 error, 2 skipped\nTook 0min 0.003s\n",
+   "passed_line": [
+    "0 scenarios passed, 0 failed, 1 error, 0 skipped"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "instance_id": "python-docx/features/doc-access-sections.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/docx/oxml/document.py",
+    "src/docx/section.py"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access document sections\n\n  Scenario: Access section in section collection\n    Given a section collection containing 3 sections ... passed in 0.003s\n    Then len(sections) is 3 ... passed in 0.000s\n    And I can iterate over the sections ... passed in 0.000s\n    And I can access a section by index ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n4 steps passed, 0 failed, 0 skipped\nTook 0min 0.003s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "instance_id": "python-docx/features/doc-access-sections.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access document sections\n\n  Scenario: Access section in section collection\n    Given a section collection containing 3 sections ... passed in 0.003s\n    Then len(sections) is 3 ... passed in 0.000s\n    And I can iterate over the sections ... passed in 0.000s\n    And I can access a section by index ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n4 steps passed, 0 failed, 0 skipped\nTook 0min 0.004s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "instance_id": "python-docx/features/tbl-cell-text.feature:6",
+   "view": "TH",
+   "exit": 1,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Set table cell text\n\n  Scenario: Set table cell text\n    Given a table cell ... passed in 0.003s\n    When I assign a string to the cell text attribute ... error in 0.000s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n    match.run(runner.context)\n  File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n    self.func(context, *args, **kwargs)\n  File \"features/steps/table.py\", line 217, in when_assign_string_to_cell_text_attribute\n    cell.text = text\n    ^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0003/repo/src/docx/table.py\", line 280, in text\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n\nErrored scenarios:\n  features/tbl-cell-text.feature:6  Set table cell text\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 1 error, 0 skipped\n1 step passed, 0 failed, 1 error, 1 skipped\nTook 0min 0.003s\n",
+   "passed_line": [
+    "0 scenarios passed, 0 failed, 1 error, 0 skipped"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "instance_id": "python-docx/features/tbl-cell-text.feature:6",
+   "view": "B",
+   "restored_files": [
+    "src/docx/oxml/table.py",
+    "src/docx/oxml/text/run.py",
+    "src/docx/table.py"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Set table cell text\n\n  Scenario: Set table cell text\n    Given a table cell ... passed in 0.003s\n    When I assign a string to the cell text attribute ... passed in 0.000s\n    Then the cell contains the string I assigned ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n3 steps passed, 0 failed, 0 skipped\nTook 0min 0.003s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "instance_id": "python-docx/features/tbl-cell-text.feature:6",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Set table cell text\n\n  Scenario: Set table cell text\n    Given a table cell ... passed in 0.003s\n    When I assign a string to the cell text attribute ... passed in 0.000s\n    Then the cell contains the string I assigned ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n3 steps passed, 0 failed, 0 skipped\nTook 0min 0.004s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "instance_id": "python-docx/features/tbl-item-access.feature:16",
+   "view": "TH",
+   "exit": 1,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access table rows and columns\n\n  Scenario: Access table row collection\n\n  Scenario: Access row in row collection\n\n  Scenario: Access table column collection\n    Given a table having two columns ... passed in 0.003s\n    Then I can access the column collection of the table ... error in 0.001s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n    match.run(runner.context)\n  File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n    self.func(context, *args, **kwargs)\n  File \"features/steps/table.py\", line 347, in then_can_access_column_collection_of_table\n    columns = table.columns\n              ^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0004/repo/src/docx/shared.py\", line 240, in __get__\n    value = self._fget(obj)\n            ^^^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkB/TH/0004/repo/src/docx/table.py\", line 102, in columns\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n  Scenario: Access column in column collection\n\n\nErrored scenarios:\n  features/tbl-item-access.feature:16  Access table column collection\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 1 error, 3 skipped\n1 step passed, 0 failed, 1 error, 10 skipped\nTook 0min 0.004s\n",
+   "passed_line": [
+    "0 scenarios passed, 0 failed, 1 error, 3 skipped"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "instance_id": "python-docx/features/tbl-item-access.feature:16",
+   "view": "B",
+   "restored_files": [
+    "src/docx/table.py"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access table rows and columns\n\n  Scenario: Access table row collection\n\n  Scenario: Access row in row collection\n\n  Scenario: Access table column collection\n    Given a table having two columns ... passed in 0.003s\n    Then I can access the column collection of the table ... passed in 0.000s\n    And the length of the column collection is 2 ... passed in 0.000s\n\n  Scenario: Access column in column collection\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 3 skipped\n3 steps passed, 0 failed, 9 skipped\nTook 0min 0.003s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 3 skipped"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "instance_id": "python-docx/features/tbl-item-access.feature:16",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access table rows and columns\n\n  Scenario: Access table row collection\n\n  Scenario: Access row in row collection\n\n  Scenario: Access table column collection\n    Given a table having two columns ... passed in 0.003s\n    Then I can access the column collection of the table ... passed in 0.000s\n    And the length of the column collection is 2 ... passed in 0.000s\n\n  Scenario: Access column in column collection\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 3 skipped\n3 steps passed, 0 failed, 9 skipped\nTook 0min 0.003s\n",
+   "passed_line": [
+    "1 scenario passed, 0 failed, 3 skipped"
+   ],
+   "seconds": 0.7
+  }
+ ]
+}

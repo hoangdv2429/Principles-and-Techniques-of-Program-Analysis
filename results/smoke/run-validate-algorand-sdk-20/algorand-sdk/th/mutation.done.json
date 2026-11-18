@@ -1,0 +1,32 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:131": "passed",
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:7": "passed",
+  "algorand-sdk/features/unit/offline.feature:19": "passed",
+  "algorand-sdk/features/unit/transactions.feature:58": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:145": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:161": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:201": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:58": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:75": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:15": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:75": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:100": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:109": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:134": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:150": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:195": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:225": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:333": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:79": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:35": "passed"
+ },
+ "exec_sha256": "db12c93a996bcab0230d84b6aebe7ee472f277e0551744a60d044e24ec505dfa",
+ "finished_at": "2026-11-17T22:57:46+0700",
+ "pairs": 1953,
+ "passing": 20,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

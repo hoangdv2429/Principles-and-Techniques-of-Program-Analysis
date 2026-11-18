@@ -1,0 +1,51 @@
+{
+ "all_ok": true,
+ "summary": [
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "B_ok": true
+  }
+ ],
+ "results": [
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkb-try1/TH/0000/repo/src/docx/styles/styles.py\", line 43, in __len__\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n  Scenario Outline: Access style in style collection -- @1.2 having styles or not\n    Given a document having no styles part ... passed in 0.001s\n    Then len(styles) is 4 ... error in 0.000s\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n    match.run(runner.context)\n  File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n    self.func(context, *args, **kwargs)\n  File \"features/steps/styles.py\", line 376, in then_len_styles_is_style_count\n    assert len(context.document.styles) == int(style_count_str)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/linux_system/r2t-work/overnight/checkb-try1/TH/0000/repo/src/docx/styles/styles.py\", line 43, in __len__\n    raise NotImplementedError(\"implementation hidden\")\nNotImplementedError: implementation hidden\n\n\n\nErrored scenarios:\n  features/doc-styles.feature:16  Access style in style collection -- @1.1 having styles or not\n  features/doc-styles.feature:17  Access style in style collection -- @1.2 having styles or not\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 2 error, 0 skipped\n2 steps passed, 0 failed, 2 error, 6 skipped\nTook 0min 0.009s\n",
+   "passed_line": [
+    "0 scenarios passed, 0 failed, 2 error, 0 skipped"
+   ],
+   "seconds": 1.2
+  },
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/docx/oxml/styles.py",
+    "src/docx/styles/__init__.py",
+    "src/docx/styles/style.py",
+    "src/docx/styles/styles.py"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access a document style\n\n  Scenario Outline: Access style in style collection -- @1.1 having styles or not\n    Given a document having a styles part ... passed in 0.004s\n    Then len(styles) is 6 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n  Scenario Outline: Access style in style collection -- @1.2 having styles or not\n    Given a document having no styles part ... passed in 0.002s\n    Then len(styles) is 4 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n2 scenarios passed, 0 failed, 0 skipped\n10 steps passed, 0 failed, 0 skipped\nTook 0min 0.008s\nfeatures/steps/styles.py:315: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.\n  style = styles[\"DefaultParagraphFont\"]\n",
+   "passed_line": [
+    "2 scenarios passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "instance_id": "python-docx/features/doc-styles.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "USING RUNNER: behave.runner:Runner\nFeature: Access a document style\n\n  Scenario Outline: Access style in style collection -- @1.1 having styles or not\n    Given a document having a styles part ... passed in 0.003s\n    Then len(styles) is 6 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n  Scenario Outline: Access style in style collection -- @1.2 having styles or not\n    Given a document having no styles part ... passed in 0.001s\n    Then len(styles) is 4 ... passed in 0.000s\n    And I can iterate over its styles ... passed in 0.000s\n    And I can access a style by style id ... passed in 0.000s\n    And I can access a style by its UI name ... passed in 0.000s\n\n1 feature passed, 0 failed, 0 skipped\n2 scenarios passed, 0 failed, 0 skipped\n10 steps passed, 0 failed, 0 skipped\nTook 0min 0.005s\nfeatures/steps/styles.py:315: UserWarning: style lookup by style_id is deprecated. Use style name as key instead.\n  style = styles[\"DefaultParagraphFont\"]\n",
+   "passed_line": [
+    "2 scenarios passed, 0 failed, 0 skipped"
+   ],
+   "seconds": 0.9
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/blk-add-table.feature:6": "passed",
+  "python-docx/features/cmt-props.feature:22": "passed",
+  "python-docx/features/cmt-props.feature:33": "passed",
+  "python-docx/features/doc-add-paragraph.feature:13": "passed",
+  "python-docx/features/hdr-header-footer.feature:37": "passed",
+  "python-docx/features/hdr-header-footer.feature:7": "passed",
+  "python-docx/features/hlk-props.feature:38": "passed",
+  "python-docx/features/par-clear-paragraph.feature:7": "passed",
+  "python-docx/features/pbk-split-para.feature:12": "passed",
+  "python-docx/features/pbk-split-para.feature:17": "passed",
+  "python-docx/features/run-char-style.feature:18": "passed",
+  "python-docx/features/sct-section.feature:30": "passed",
+  "python-docx/features/shp-inline-shape-size.feature:10": "passed",
+  "python-docx/features/sty-style-props.feature:73": "passed",
+  "python-docx/features/tab-access-tabs.feature:7": "passed",
+  "python-docx/features/tbl-cell-props.feature:42": "passed",
+  "python-docx/features/tbl-cell-props.feature:7": "passed",
+  "python-docx/features/tbl-row-props.feature:64": "passed",
+  "python-docx/features/txt-font-props.feature:91": "passed",
+  "python-docx/features/txt-parfmt-props.feature:47": "passed"
+ },
+ "exec_sha256": "b57eaf80030505f18321f53ece48459bf8702258e3ae05017b9faafd0cf107dd",
+ "finished_at": "2026-11-17T16:03:11+0700",
+ "pairs": 2649,
+ "passing": 20,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}
