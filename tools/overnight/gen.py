@@ -83,8 +83,10 @@ def session_info(f):
             info["effort"] = p.get("effort") or p.get("reasoning_effort") or info["effort"]
         if p.get("type") == "token_count":
             info["calls"] += 1
-            if p.get("rate_limits"):
-                info["rl"] = p["rate_limits"]
+            rl = p.get("rate_limits")
+            # phiên bị chặn hạn mức trả rate_limits rỗng (primary/secondary = null): bỏ qua
+            if rl and (rl.get("primary") or rl.get("secondary")):
+                info["rl"] = rl
             ti = (p.get("info") or {}).get("total_token_usage") or {}
             if ti.get("total_tokens"):
                 info["tokens"] = ti["total_tokens"]
