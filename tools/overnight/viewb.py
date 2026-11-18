@@ -23,6 +23,11 @@ def overlay_files(project, instance_id):
 def restore_from_base(project, instance_id, out_dir):
     """Ghi đè các file overlay bằng bản base. Trả về danh sách file đã khôi phục."""
     paths, _ = overlay_files(project, instance_id)
+    return extract_from_base(project, paths, out_dir)
+
+
+def extract_from_base(project, paths, out_dir):
+    """Chép các đường dẫn `paths` từ base.tar.zst vào out_dir. Trả về (có trong base, không có)."""
     base = views._project_dir(project, None) / "base.tar.zst"
     tmp = Path(tempfile.mkdtemp(prefix="r2tb-"))
     try:

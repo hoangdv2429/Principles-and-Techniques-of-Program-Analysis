@@ -1,0 +1,2990 @@
+{
+ "all_ok": true,
+ "summary": [
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:4",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:4",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:59",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:86",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:131",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:18",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    16,
+    16,
+    16
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:58",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    2,
+    2,
+    2
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:58",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    4,
+    4,
+    4
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:101",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    3,
+    3,
+    3
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/algodclient_paths.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/program_sanity_check.feature:3",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    5,
+    5,
+    5
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:26",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:25",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:37",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:16",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:69",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:35",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:175",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:79",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:153",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    27,
+    27,
+    27
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:5",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    8,
+    8,
+    8
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    7,
+    7,
+    7
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:35",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:15",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:4",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:25",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:40",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    4,
+    4,
+    4
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:100",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    2,
+    2,
+    2
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:50",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:45",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    2,
+    2,
+    2
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:74",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:85",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:26",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:47",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:106",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:170",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:262",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    6,
+    6,
+    6
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:34",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:86",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:5",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:28",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:5",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:7",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    8,
+    8,
+    8
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:238",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    2,
+    2,
+    2
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    2,
+    2,
+    2
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:115",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    3,
+    3,
+    3
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:15",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:19",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:96",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:276",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    6,
+    6,
+    6
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:83",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    4,
+    4,
+    4
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:44",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:65",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:10",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:55",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:62",
+   "TH_exit": 1,
+   "B_exit": 0,
+   "BASE_exit": 0,
+   "tests_run": [
+    1,
+    1,
+    1
+   ],
+   "B_ok": true
+  }
+ ],
+ "results": [
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:4",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.275 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Tealsign.Tealsign data using contract address and mnemonic  Time elapsed: 1.178 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0000/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:4",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:4",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:4",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F-----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.615 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Rekey.Create and sign a rekeying transaction  Time elapsed: 0.508 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0001/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:4",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:4",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:59",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F---\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.255 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Append multisig  Time elapsed: 1.118 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0002/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:59",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigAddress.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:59",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:86",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.204 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.SearchForBlockHeaders response  Time elapsed: 2.093 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0003/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:86",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/util/Encoder.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForBlockHeaders.java",
+    "src/main/java/com/algorand/algosdk/v2/client/model/Block.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:86",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:131",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F---------------------------\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.324 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Atomic Transaction Composer.Multiple method calls construction and signing  Time elapsed: 1.212 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0004/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:131",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeBool.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeByte.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeString.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeTuple.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationBaseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/MethodCallParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/TransactionWithSigner.java",
+    "src/main/java/com/algorand/algosdk/transaction/TxGroup.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java",
+    "src/main/java/com/algorand/algosdk/util/GenericObjToArray.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "............................\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:131",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "............................\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:18",
+   "view": "TH",
+   "exit": 1,
+   "tail": "tions path #16  Time elapsed: 0.025 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 16, Failures: 0, Errors: 16, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0005/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 16,
+   "seconds": 16.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:18",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetTransactions.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "................................................\n",
+   "passed_line": [],
+   "tests_run": 16,
+   "seconds": 18.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:18",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "................................................\n",
+   "passed_line": [],
+   "tests_run": 16,
+   "seconds": 19.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:58",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-.F-\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.73 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Paths.Get Block, header-only #1  Time elapsed: 0.586 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Algod REST API v2 Paths.Get Block, header-only #2  Time elapsed: 0.048 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0006/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 15.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:58",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetBlock.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 17.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:58",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 16.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:58",
+   "view": "TH",
+   "exit": 1,
+   "tail": "ception: implementation hidden\n\n[ERROR] Transaction encoding.Keyreg Transaction Tests #2  Time elapsed: 0.038 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Transaction encoding.Keyreg Transaction Tests #3  Time elapsed: 0.034 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Transaction encoding.Keyreg Transaction Tests #4  Time elapsed: 0.031 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0007/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 17.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:58",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/KeyRegistrationTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "........................\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 17.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:58",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "........................\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:101",
+   "view": "TH",
+   "exit": 1,
+   "tail": "0.693 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] AbiJson.Get a method by name from Interface #1  Time elapsed: 0.544 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] AbiJson.Get a method by name from Interface #2  Time elapsed: 0.02 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] AbiJson.Get a method by name from Interface #3  Time elapsed: 0.02 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 3, Failures: 0, Errors: 3, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0008/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 3,
+   "seconds": 15.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:101",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Interface.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...............\n",
+   "passed_line": [],
+   "tests_run": 3,
+   "seconds": 16.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:101",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...............\n",
+   "passed_line": [],
+   "tests_run": 3,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/algodclient_paths.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.642 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API version agnostic paths.Ready path  Time elapsed: 0.526 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0009/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 14.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/algodclient_paths.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetReady.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/HttpMethod.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/algodclient_paths.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/program_sanity_check.feature:3",
+   "view": "TH",
+   "exit": 1,
+   "tail": "UnsupportedOperationException: implementation hidden\n\n[ERROR] HeursticSanityCheck.Read a slice of bytes and heuristically decide if it look like program bytes #4  Time elapsed: 0.007 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] HeursticSanityCheck.Read a slice of bytes and heuristically decide if it look like program bytes #5  Time elapsed: 0.012 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0010/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 5,
+   "seconds": 16.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/program_sanity_check.feature:3",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...............\n",
+   "passed_line": [],
+   "tests_run": 5,
+   "seconds": 17.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/program_sanity_check.feature:3",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...............\n",
+   "passed_line": [],
+   "tests_run": 5,
+   "seconds": 18.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:26",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F------------\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.749 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Transaction fee test.Payment Txn Fee Test  Time elapsed: 0.594 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0011/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 14.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:26",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigAddress.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".............\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:26",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".............\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:25",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.342 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Responses.Send Raw Transaction response  Time elapsed: 2.228 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0012/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:25",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/RawTransaction.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 20.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:25",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:37",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.104 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Tealsign.Tealsign data using contract address and private key bytes  Time elapsed: 1.01 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0013/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:37",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:37",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:16",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F-----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.653 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Rekey.Create and sign transaction using a rekey-ed account  Time elapsed: 0.541 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0014/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 14.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:16",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/rekey.feature:16",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:69",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.221 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Merge multisig  Time elapsed: 1.091 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0015/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:69",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigAddress.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:69",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:35",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.074 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.LookupBlock response  Time elapsed: 1.991 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0016/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:35",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/util/Encoder.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupBlock.java",
+    "src/main/java/com/algorand/algosdk/v2/client/model/Block.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:35",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:175",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.351 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Atomic Transaction Composer.Build with 0 transactions fails  Time elapsed: 1.238 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0017/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:175",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:175",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:79",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.67 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Paths.LookupAssetByID path  Time elapsed: 0.563 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0018/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 14.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:79",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetByID.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:79",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:153",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.596 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Paths.LookupBlockHash path  Time elapsed: 0.504 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0019/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:153",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetBlockHash.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:153",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": "en\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 27, Failures: 0, Errors: 27, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0020/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 27,
+   "seconds": 30.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationBaseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationClearTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCloseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCreateTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationDeleteTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationOptInTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationUpdateTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/TEALProgram.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AppBoxReference.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".......................................................................................................................................\n",
+   "passed_line": [],
+   "tests_run": 27,
+   "seconds": 34.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".......................................................................................................................................\n",
+   "passed_line": [],
+   "tests_run": 27,
+   "seconds": 34.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:5",
+   "view": "TH",
+   "exit": 1,
+   "tail": "pportedOperationException: implementation hidden\n\n[ERROR] AbiJson.Serialize Method object from sig into json #7  Time elapsed: 0.016 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] AbiJson.Serialize Method object from sig into json #8  Time elapsed: 0.026 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 8, Failures: 0, Errors: 8, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0021/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 8,
+   "seconds": 14.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:5",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeAddress.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeArrayStatic.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeBool.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeTuple.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "........................\n",
+   "passed_line": [],
+   "tests_run": 8,
+   "seconds": 18.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:5",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "........................\n",
+   "passed_line": [],
+   "tests_run": 8,
+   "seconds": 16.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": "d: 0.021 s  <<< ERROR!\njava.lang.NullPointerException\n\n[ERROR] Transaction fee test.App Call Fee Test #4  Time elapsed: 0.019 s  <<< ERROR!\njava.lang.NullPointerException\n\n[ERROR] Transaction fee test.App Call Fee Test #5  Time elapsed: 0.016 s  <<< ERROR!\njava.lang.NullPointerException\n\n[ERROR] Transaction fee test.App Call Fee Test #6  Time elapsed: 0.019 s  <<< ERROR!\njava.lang.NullPointerException\n\n[ERROR] Transaction fee test.App Call Fee Test #7  Time elapsed: 0.016 s  <<< ERROR!\njava.lang.NullPointerException\n\n[ERROR] Errors: \n[ERROR]   null\n[ERROR]   null\n[ERROR]   null\n[ERROR]   null\n[ERROR]   null\n[ERROR]   null\n[ERROR]   null\n[ERROR] Tests run: 7, Failures: 0, Errors: 7, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0022/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 7,
+   "seconds": 16.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationBaseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationClearTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCloseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCreateTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationDeleteTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationOptInTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationUpdateTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/TEALProgram.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".................................................\n",
+   "passed_line": [],
+   "tests_run": 7,
+   "seconds": 18.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/feetest.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".................................................\n",
+   "passed_line": [],
+   "tests_run": 7,
+   "seconds": 17.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:35",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.007 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Responses.Pending Transactions By Address response  Time elapsed: 2.906 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0023/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:35",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetPendingTransactionsByAddress.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:35",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 20.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:15",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.044 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Tealsign.Tealsign data using program bytes and mnemonic  Time elapsed: 0.959 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0024/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:15",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:15",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:4",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F---\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.135 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Encode and decode addresses  Time elapsed: 1.144 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0025/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:4",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:4",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:25",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.261 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.LookupAccountTransactions response  Time elapsed: 2.164 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0026/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:25",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAccountTransactions.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:25",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:40",
+   "view": "TH",
+   "exit": 1,
+   "tail": "tion construction and signing #2  Time elapsed: 0.064 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Atomic Transaction Composer.Method call creation construction and signing #3  Time elapsed: 0.042 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Atomic Transaction Composer.Method call creation construction and signing #4  Time elapsed: 0.034 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0027/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 15.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:40",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationBaseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/TEALProgram.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/MethodCallParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/TransactionWithSigner.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "........................................................\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 19.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:40",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "........................................................\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 18.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:100",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-..F\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.772 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Paths.SearchAccounts path with OnlineOnly #1  Time elapsed: 0.588 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Indexer Client v2 Paths.SearchAccounts path with OnlineOnly #2  Time elapsed: 0.068 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0028/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 14.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:100",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForAccounts.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 17.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:100",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 16.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:50",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.713 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Paths.Get Block  Time elapsed: 0.584 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0029/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:50",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetBlock.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:50",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:45",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F-----F-----\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 1.515 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Transaction encoding.Payment Transaction Tests #1  Time elapsed: 1.372 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Transaction encoding.Payment Transaction Tests #2  Time elapsed: 0.028 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0030/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 15.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:45",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "............\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 19.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/transactions.feature:45",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "............\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 17.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:74",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.67 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] AbiJson.Serialize Interface into json  Time elapsed: 0.562 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0031/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:74",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Interface.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:74",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:85",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.772 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Responses.Get Block response  Time elapsed: 2.665 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0032/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:85",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetBlock.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:85",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:26",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.114 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Tealsign.Tealsign data using program bytes and private key bytes  Time elapsed: 1.005 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0033/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:26",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/tealsign.feature:26",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:47",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F-----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.092 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Sign multisig  Time elapsed: 0.986 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0034/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:47",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigAddress.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:47",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:106",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.389 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.SearchForAccounts response, authorizing address  Time elapsed: 2.283 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0035/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:106",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/util/CryptoProvider.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForAccounts.java",
+    "src/main/java/com/algorand/algosdk/v2/client/model/Account.java",
+    "src/main/java/com/algorand/algosdk/v2/client/model/AssetParams.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:106",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 20.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:170",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.586 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Atomic Transaction Composer.Initial status  Time elapsed: 1.467 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0036/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:170",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:170",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:262",
+   "view": "TH",
+   "exit": 1,
+   "tail": "h #4  Time elapsed: 0.025 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Indexer Client v2 Paths.LookupAccountCreatedAssets path #5  Time elapsed: 0.022 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Indexer Client v2 Paths.LookupAccountCreatedAssets path #6  Time elapsed: 0.022 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0037/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 6,
+   "seconds": 15.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:262",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAccountCreatedAssets.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "..................\n",
+   "passed_line": [],
+   "tests_run": 6,
+   "seconds": 19.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:262",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "..................\n",
+   "passed_line": [],
+   "tests_run": 6,
+   "seconds": 17.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:34",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.729 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Paths.Status After Block  Time elapsed: 0.611 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0038/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:34",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/WaitForBlock.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:34",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:86",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F------\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.636 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] AbiJson.Serialize Contract into json  Time elapsed: 0.525 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0039/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 13.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:86",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Contract.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:86",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".......\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:5",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.019 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Responses.Pending Transaction Information response  Time elapsed: 2.903 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0040/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:5",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/v2/client/algod/PendingTransactionInformation.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:5",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:28",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F----\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.317 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Sign transaction with flat fee  Time elapsed: 1.212 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0041/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:28",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/PaymentTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:28",
+   "view": "BASE",
+   "exit": 0,
+   "tail": ".....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:5",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.461 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.LookupAssetBalances response  Time elapsed: 2.373 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0042/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:5",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/util/CryptoProvider.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetBalances.java",
+    "src/main/java/com/algorand/algosdk/v2/client/model/MiniAssetHolding.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 20.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:5",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:7",
+   "view": "TH",
+   "exit": 1,
+   "tail": "mplementation hidden\n\n[ERROR] Atomic Transaction Composer.Method call construction and signing #7  Time elapsed: 0.025 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Atomic Transaction Composer.Method call construction and signing #8  Time elapsed: 0.023 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 8, Failures: 0, Errors: 8, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0043/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 8,
+   "seconds": 16.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:7",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeAddress.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeArrayDynamic.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeBool.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeByte.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeString.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeTuple.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationBaseTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/MethodCallTransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionBuilder.java",
+    "src/main/java/com/algorand/algosdk/builder/transaction/TransactionParametersBuilder.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/MethodCallParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/TransactionWithSigner.java",
+    "src/main/java/com/algorand/algosdk/util/Digester.java",
+    "src/main/java/com/algorand/algosdk/util/Encoder.java",
+    "src/main/java/com/algorand/algosdk/util/GenericObjToArray.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "................................................................................................................\n",
+   "passed_line": [],
+   "tests_run": 8,
+   "seconds": 19.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/atomic_transaction_composer.feature:7",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "................................................................................................................\n",
+   "passed_line": [],
+   "tests_run": 8,
+   "seconds": 18.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:238",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-.F-\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.755 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Paths.LookupApplicationLogsByID path #1  Time elapsed: 0.604 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Indexer Client v2 Paths.LookupApplicationLogsByID path #2  Time elapsed: 0.047 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0044/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 15.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:238",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupApplicationLogsByID.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 17.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:238",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-.F-\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.692 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Paths.GetApplicationBoxes #1  Time elapsed: 0.552 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Algod REST API v2 Paths.GetApplicationBoxes #2  Time elapsed: 0.03 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 2, Failures: 0, Errors: 2, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0045/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 14.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetApplicationBoxes.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 18.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "......\n",
+   "passed_line": [],
+   "tests_run": 2,
+   "seconds": 16.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:115",
+   "view": "TH",
+   "exit": 1,
+   "tail": " 0.749 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] AbiJson.Get a method by name from Contract #1  Time elapsed: 0.583 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] AbiJson.Get a method by name from Contract #2  Time elapsed: 0.022 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] AbiJson.Get a method by name from Contract #3  Time elapsed: 0.018 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 3, Failures: 0, Errors: 3, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0046/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 3,
+   "seconds": 15.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:115",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Contract.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...............\n",
+   "passed_line": [],
+   "tests_run": 3,
+   "seconds": 16.7
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:115",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...............\n",
+   "passed_line": [],
+   "tests_run": 3,
+   "seconds": 17.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:15",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.854 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Responses.Pending Transactions Information response  Time elapsed: 2.75 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0047/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:15",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/crypto/Digest.java",
+    "src/main/java/com/algorand/algosdk/crypto/Ed25519PublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/MerkleVerifier.java",
+    "src/main/java/com/algorand/algosdk/crypto/MultisigSignature.java",
+    "src/main/java/com/algorand/algosdk/crypto/ParticipationPublicKey.java",
+    "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+    "src/main/java/com/algorand/algosdk/crypto/VRFPublicKey.java",
+    "src/main/java/com/algorand/algosdk/logic/StateSchema.java",
+    "src/main/java/com/algorand/algosdk/transaction/AssetParams.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatProof.java",
+    "src/main/java/com/algorand/algosdk/transaction/HeartbeatTxnFields.java",
+    "src/main/java/com/algorand/algosdk/transaction/SignedTransaction.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetPendingTransactions.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:15",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:19",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.362 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Mnemonic to and from master derivation key  Time elapsed: 1.247 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0048/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:19",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:19",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.4
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:96",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.405 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.SearchForAssets response  Time elapsed: 2.305 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0049/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:96",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/SearchForAssets.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:96",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:276",
+   "view": "TH",
+   "exit": 1,
+   "tail": "#4  Time elapsed: 0.028 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Indexer Client v2 Paths.LookupAccountAppLocalStates path #5  Time elapsed: 0.018 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Indexer Client v2 Paths.LookupAccountAppLocalStates path #6  Time elapsed: 0.019 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0050/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 6,
+   "seconds": 16.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:276",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAccountAppLocalStates.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "..................\n",
+   "passed_line": [],
+   "tests_run": 6,
+   "seconds": 17.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:276",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "..................\n",
+   "passed_line": [],
+   "tests_run": 6,
+   "seconds": 18.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:83",
+   "view": "TH",
+   "exit": 1,
+   "tail": "n: implementation hidden\n\n[ERROR] Algod REST API v2 Paths.GetApplicationBoxByName #2  Time elapsed: 0.041 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Algod REST API v2 Paths.GetApplicationBoxByName #3  Time elapsed: 0.023 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Algod REST API v2 Paths.GetApplicationBoxByName #4  Time elapsed: 0.019 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR]   implementation hidden\n[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0051/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 14.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:83",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/GetApplicationBoxByName.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "............\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 18.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:83",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "............\n",
+   "passed_line": [],
+   "tests_run": 4,
+   "seconds": 16.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:44",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F---\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.646 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] AbiJson.Create and serialize Method object into json with description  Time elapsed: 0.509 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0052/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:44",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/abi/ABIType.java",
+    "src/main/java/com/algorand/algosdk/abi/Method.java",
+    "src/main/java/com/algorand/algosdk/abi/TypeUint.java",
+    "src/main/java/com/algorand/algosdk/transaction/Transaction.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/abijson.feature:44",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:65",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.444 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Algod REST API v2 Responses.Status After Block response  Time elapsed: 2.331 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0053/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:65",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/algod/WaitForBlock.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.0
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:65",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:10",
+   "view": "TH",
+   "exit": 1,
+   "tail": "F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.347 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Offline.Mnemonic to and from private key  Time elapsed: 1.226 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0054/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 14.5
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:10",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/account/Account.java",
+    "src/main/java/com/algorand/algosdk/crypto/Address.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Mnemonic.java",
+    "src/main/java/com/algorand/algosdk/mnemonic/Wordlist.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 19.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/offline.feature:10",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.1
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:55",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F--\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.152 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Responses.LookupAssetByID response  Time elapsed: 2.061 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0055/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.8
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:55",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Utils.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetByID.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 18.3
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:55",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "....\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.2
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:62",
+   "view": "TH",
+   "exit": 1,
+   "tail": ".F-\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.75 s <<< FAILURE! - in com.algorand.algosdk.unit.RunCucumberUnitTest\n[ERROR] Indexer Client v2 Paths.LookupBlock path  Time elapsed: 0.624 s  <<< ERROR!\njava.lang.UnsupportedOperationException: implementation hidden\n\n[ERROR] Errors: \n[ERROR]   implementation hidden\n[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.0.0-M5:test (unit-tests) on project algosdk: There are test failures.\n[ERROR] \n[ERROR] Please refer to /home/linux_system/r2t-work/E1/checkB/algorand-sdk/TH/0056/repo/target/surefire-reports for the individual test results.\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 15.9
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:62",
+   "view": "B",
+   "restored_files": [
+    "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+    "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+    "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupBlock.java"
+   ],
+   "overlay_files_not_in_base": [],
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 16.6
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:62",
+   "view": "BASE",
+   "exit": 0,
+   "tail": "...\n",
+   "passed_line": [],
+   "tests_run": 1,
+   "seconds": 17.2
+  }
+ ]
+}

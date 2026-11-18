@@ -113,6 +113,32 @@ def record_quota(sessions, label, out, mapping, quota_tsv):
     return latest
 
 
+def latest_rl():
+    """rate_limits mới nhất trong mọi phiên Codex (theo mtime)."""
+    fs = sorted(glob.glob(str(CODEX_HOME / "sessions/**/*.jsonl"), recursive=True),
+                key=os.path.getmtime)
+    for f in reversed(fs[-20:]):
+        rl = session_info(f)["rl"]
+        if rl:
+            return rl
+    return None
+
+
+def throttle(label, qev, pause5, pauseweek):
+    """Chủ động chờ reset nếu khung 5h/tuần sắp cạn, để không chạm hạn mức giữa lượt."""
+    rl = latest_rl() or {}
+    for key, lim in (("primary", pause5), ("secondary", pauseweek)):
+        w = rl.get(key) or {}
+        until = (w.get("resets_at") or 0) + 120
+        if (w.get("used_percent") or 0) >= lim and until > time.time():
+            tsv(qev, [now(), label, "*", f"throttle {key} {w.get('used_percent')}% -> wait_until "
+                      f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(until))}", 0, "", ""],
+                ["time", "label", "instance_id", "kind", "round", "primary", "secondary"])
+            print(f"throttle: {key} {w.get('used_percent')}%, chờ đến {time.ctime(until)}", flush=True)
+            while time.time() < until:
+                time.sleep(60)
+
+
 def reset_wait_until(rl):
     t = time.time()
     if not rl:
@@ -129,6 +155,9 @@ def main():
     for a in ("--branch", "--tasks", "--out", "--label", "--logdir"):
         ap.add_argument(a, required=True)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--max-resets", type=int, default=MAX_RESETS)
+    ap.add_argument("--pause-5h", type=float, default=90)
+    ap.add_argument("--pause-week", type=float, default=97)
     a = ap.parse_args()
     logdir = Path(a.logdir); logdir.mkdir(parents=True, exist_ok=True)
     ids = load_ids(a.tasks)
@@ -142,6 +171,7 @@ def main():
         missing0 = [i for i in ids if i not in predicted(a.out)]
         if not missing0:
             break
+        throttle(a.label, qev, a.pause_5h, a.pause_week)
         t0 = time.time()
         with open(runlog, "a") as lf:
             lf.write(f"# {now()} round {rnd} branch {a.branch} model {MODEL} effort {EFFORT}; "
@@ -181,7 +211,7 @@ def main():
         if not missing:
             break
         if set(missing) & set(quota_ids):
-            if resets >= MAX_RESETS:
+            if resets >= a.max_resets:
                 reason = f"hạn mức Plus: đã chờ {resets} lần reset, vẫn thiếu {len(missing)} instance"
                 break
             until = reset_wait_until(latest)
