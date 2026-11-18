@@ -1,0 +1,8 @@
+# 2026-11-18T16:46:02+07:00 $ evalrun algorand-sdk /home/linux_system/r2t-work/E1/gen/A/algorand-sdk-c02/predictions.jsonl /home/linux_system/r2t-work/E1/eval-A-algorand-sdk-c02.ids E1-A-algorand-sdk-c02 3
+== algorand-sdk/th: 10 instance(s), 10 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment ed1f14005 in /home/linux_system/.req2test/envs/algorand-sdk/ed1f14005 (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment ed1f14005 is up and qualified (3 workers)
+execute: 10 instances, 0 already done, 10 to run on 3 worker(s)

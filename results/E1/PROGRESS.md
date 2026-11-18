@@ -21,6 +21,26 @@
 
 Còn 10 chunk algorand-sdk, mỗi chunk khoảng 3,5 giờ. Số liệu mới có từ một chunk của một nhánh, **chưa so sánh A và B được**.
 
+## So sánh A và B theo cặp (cập nhật tự động)
+
+**Tổng trên 10 cặp:** Pass@1 A 9/10 – B 10/10; KillComplete@1 A 5/10 – B 5/10; cặp lệch KC: chỉ B đạt 1, chỉ A đạt 1. _Số sơ bộ, chưa đủ mẫu để kiểm định (McNemar cần toàn bộ E1)._
+
+### algorand-sdk-c01 (n=10)
+
+| Instance | A: kết quả / KC / recall | B: kết quả / KC / recall |
+|---|---|---|
+| abijson.feature:101 | pass / ✓ / 1.0 | pass / ✓ / 1.0 |
+| algodclient_paths.feature:7 | pass / ✓ / 1.0 | pass / ✗ / 0.929 |
+| atomic_transaction_composer.feature:131 | pass / ✗ / 0.988 | pass / ✗ / 0.988 |
+| offline.feature:59 | pass / ✓ / 1.0 | pass / ✓ / 1.0 |
+| rekey.feature:4 | pass / ✗ / 0.946 | pass / ✗ / 0.951 |
+| tealsign.feature:4 | pass / ✓ / 1.0 | pass / ✓ / 1.0 |
+| transactions.feature:58 | pass / ✗ / 0.955 | pass / ✗ / 0.949 |
+| v2algodclient_paths.feature:58 | assertion_failure / ✗ / – | pass / ✓ / 1.0 |
+| v2indexerclient_paths.feature:18 | pass / ✓ / 1.0 | pass / ✓ / 1.0 |
+| v2indexerclient_responses.feature:86 | pass / ✗ / 0.833 | pass / ✗ / 0.833 |
+
+
 ## Hạn mức ChatGPT Plus
 - **15:42: lần đầu chạm hạn mức 5 giờ thật** (chunk python-docx c01 bắt đầu khi khung đã dùng 89%, dưới ngưỡng tự dừng 90%).
   - Cơ chế xử lý chạy đúng: 7 instance bị chặn được ghi vào `quota_events.tsv`, không tính là lỗi sinh test (generation failure), và sẽ được sinh lại.
