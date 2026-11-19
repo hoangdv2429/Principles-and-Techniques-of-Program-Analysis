@@ -61,4 +61,4 @@ Mỗi ô ghi P/F (pass/fail), K (KillComplete) và mutant recall. A r2 mới có
 
 ## Trạng thái
 - 19/11 19:20: pilot xong (master-ba, sinh test, đánh giá mutation).
-- Chưa mở rộng A+ ra toàn bộ 180 instance. Việc đó cần khoảng 80 lượt chạy master-ba (khoảng 1.300 lượt gọi) cộng 180 lượt sinh test, nên cần anh quyết.
+- Anh chọn (19/11): chạy xong E1 lượt lặp 2 trước, rồi từ 25/11 chạy A+ trên khoảng 15 feature (khoảng 40 instance).
