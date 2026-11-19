@@ -1,0 +1,33 @@
+# 2026-11-19T09:35:37+07:00 $ evalrun algorand-sdk /home/linux_system/r2t-work/E1/gen/B/algorand-sdk-c06/predictions.jsonl /home/linux_system/r2t-work/E1/eval-B-algorand-sdk-c06.ids E1-B-algorand-sdk-c06 3
+== algorand-sdk/th: 7 instance(s), 7 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment e057f249e in /home/linux_system/.req2test/envs/algorand-sdk/e057f249e (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment e057f249e is up and qualified (3 workers)
+execute: 7 instances, 0 already done, 7 to run on 3 worker(s)
+[1/3] algorand-sdk/features/unit/abijson.feature:44 -> passed (21.2s/item)
+[1/2] algorand-sdk/features/unit/v2algodclient_paths.feature:83 -> passed (21.5s/item)
+[1/2] algorand-sdk/features/unit/offline.feature:10 -> passed (21.5s/item)
+[2/2] algorand-sdk/features/unit/v2indexerclient_paths.feature:62 -> passed (20.9s/item)
+[2/3] algorand-sdk/features/unit/v2algodclient_responses.feature:65 -> passed (21.3s/item)
+[2/2] algorand-sdk/features/unit/v2indexerclient_paths.feature:276 -> passed (21.3s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_responses.feature:55 -> passed (18.0s/item)
+execute: worker 0: 3 instance(s), outcomes {'passed': 3}
+execute: worker 1: 2 instance(s), outcomes {'passed': 2}
+execute: worker 2: 2 instance(s), outcomes {'passed': 2}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 7 passing instance(s)
+mutate: 7 passing instance(s), 242 G pairs, 0 already done, 242 to run
+mutate: worker 0: 81 pair(s), killed=81 survived=0 dropped=0, 1533.1 s
+mutate: worker 1: 81 pair(s), killed=77 survived=4 dropped=0, 1536.0 s
+mutate: worker 2: 80 pair(s), killed=80 survived=0 dropped=0, 1527.6 s
+algorand-sdk/th: stages done in 1662 s
+algorand-sdk/th: pass 7/7, kill_complete 5/7, API F1 (passing) 0.7945887445887445, coverage J (passing) 0.9258198296696692
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/E1-B-algorand-sdk-c06/summary.json and /home/linux_system/.req2test/runs/E1-B-algorand-sdk-c06/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 100.0  KillComplete@1 71.4  API F1 79.5  Coverage J 92.6  Mutation R 97.5
+wrote /home/linux_system/.req2test/runs/E1-B-algorand-sdk-c06/summary.json and /home/linux_system/.req2test/runs/E1-B-algorand-sdk-c06/report.md

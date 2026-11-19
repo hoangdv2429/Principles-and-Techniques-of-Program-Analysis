@@ -1,0 +1,31 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/blk-add-table.feature:6": "passed",
+  "python-docx/features/cmt-mutations.feature:33": "passed",
+  "python-docx/features/cmt-props.feature:12": "passed",
+  "python-docx/features/doc-add-heading.feature:14": "passed",
+  "python-docx/features/doc-add-paragraph.feature:19": "passed",
+  "python-docx/features/doc-add-picture.feature:21": "passed",
+  "python-docx/features/doc-comments.feature:8": "passed",
+  "python-docx/features/doc-coreprops.feature:7": "passed",
+  "python-docx/features/hdr-header-footer.feature:79": "passed",
+  "python-docx/features/par-add-run.feature:7": "passed",
+  "python-docx/features/par-alignment-prop.feature:7": "passed",
+  "python-docx/features/par-style-prop.feature:7": "passed",
+  "python-docx/features/run-add-picture.feature:14": "passed",
+  "python-docx/features/shp-inline-shape-access.feature:7": "passed",
+  "python-docx/features/sty-access-latent-styles.feature:13": "passed",
+  "python-docx/features/sty-latent-add-del.feature:7": "passed",
+  "python-docx/features/tab-tabstop-props.feature:17": "passed",
+  "python-docx/features/txt-add-break.feature:12": "passed",
+  "python-docx/features/txt-parfmt-props.feature:136": "passed"
+ },
+ "exec_sha256": "c92f164bf234131e51f1a7641d10289b78627830f8b93d0d2fd2ca99bea734b9",
+ "finished_at": "2026-11-19T10:49:33+0700",
+ "pairs": 2697,
+ "passing": 19,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

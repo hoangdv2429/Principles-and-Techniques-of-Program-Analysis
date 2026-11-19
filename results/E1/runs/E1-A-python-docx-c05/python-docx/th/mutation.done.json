@@ -1,0 +1,29 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/api-open-document.feature:13": "passed",
+  "python-docx/features/blk-iter-inner-content.feature:22": "passed",
+  "python-docx/features/doc-access-collections.feature:12": "passed",
+  "python-docx/features/doc-settings.feature:28": "passed",
+  "python-docx/features/par-access-inner-content.feature:30": "passed",
+  "python-docx/features/run-access-inner-content.feature:23": "passed",
+  "python-docx/features/run-add-content.feature:6": "passed",
+  "python-docx/features/run-char-style.feature:18": "passed",
+  "python-docx/features/run-enum-props.feature:19": "passed",
+  "python-docx/features/sct-section.feature:30": "passed",
+  "python-docx/features/shp-inline-shape-size.feature:10": "passed",
+  "python-docx/features/sty-style-props.feature:84": "passed",
+  "python-docx/features/tab-access-tabs.feature:17": "passed",
+  "python-docx/features/tbl-cell-props.feature:29": "passed",
+  "python-docx/features/tbl-col-props.feature:7": "passed",
+  "python-docx/features/tbl-row-props.feature:7": "passed",
+  "python-docx/features/txt-font-color.feature:19": "passed"
+ },
+ "exec_sha256": "4d2d90cfa4a8d4071c9f620fc0ed6054c78e0760bbf548c474349561b8714f01",
+ "finished_at": "2026-11-19T11:01:34+0700",
+ "pairs": 1852,
+ "passing": 17,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

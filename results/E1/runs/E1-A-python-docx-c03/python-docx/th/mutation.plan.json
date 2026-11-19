@@ -1,0 +1,52 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "done": 0,
+ "g_sizes": {
+  "python-docx/features/api-open-document.feature:7": 87,
+  "python-docx/features/blk-add-paragraph.feature:6": 175,
+  "python-docx/features/blk-iter-inner-content.feature:17": 114,
+  "python-docx/features/doc-add-page-break.feature:7": 129,
+  "python-docx/features/doc-add-section.feature:16": 113,
+  "python-docx/features/doc-settings.feature:18": 102,
+  "python-docx/features/hlk-props.feature:43": 111,
+  "python-docx/features/num-access-numbering-part.feature:7": 98,
+  "python-docx/features/par-access-inner-content.feature:7": 99,
+  "python-docx/features/par-access-parfmt.feature:7": 106,
+  "python-docx/features/par-clear-paragraph.feature:7": 143,
+  "python-docx/features/pbk-split-para.feature:12": 167,
+  "python-docx/features/run-add-content.feature:11": 135,
+  "python-docx/features/sty-access-parfmt.feature:7": 112,
+  "python-docx/features/sty-add-style.feature:7": 145,
+  "python-docx/features/sty-latent-props.feature:7": 107,
+  "python-docx/features/tab-access-tabs.feature:7": 107,
+  "python-docx/features/txt-font-props.feature:7": 96
+ },
+ "host_shard": null,
+ "identities": [
+  {
+   "applier_sha256": "87ee207f49917442fec94da7ff9fcb19154ffaaa70fb9b2f162cb2d3a2b8b69f",
+   "asset_index_sha256": "96f42bada332051aff3e138f439276b1b4fe2ecd4a71a87adc6f1d0cb180b022",
+   "asset_project": "python-docx",
+   "candidate_run_sha256": "13a9bbf6f1deef3682a0eb423988a73b57dea85c07b2a0e4970872d5b7ac05e6",
+   "container_image_digest": "sha256:02ba9bf39659225caf1a62f5b456f9810902fc68da4988b1415e4a02e499aae5",
+   "database_dump_digest": "no_database",
+   "engine": "r2t-mutate-py",
+   "engine_version": "1.0",
+   "generation_provenance_class": "development_unstamped",
+   "harness_version": 27,
+   "manifest_digest": "0fb0ae453e006b5302be6b338707a00ff6712cb273438d873a6de22467a8f18c",
+   "manifest_sha256": "ef73d75a582ae8e02a2d994b58c45f3b312b7fda1ec77b157600f1d4fbf12ea7",
+   "map_sha256": "a67fc235fa8af4254a2a78a093618b672c3e8e6e4dcacb4a8801298e2a21799d",
+   "mutation_validation_class": "native",
+   "mutation_validation_sha256": "a67fc235fa8af4254a2a78a093618b672c3e8e6e4dcacb4a8801298e2a21799d",
+   "parser": "cpython 3.12.13",
+   "release_sha256": "f3bcd0fd852745fa126755bccc93206d65c44e5a53ef7fe4b76f3591b40bcf08",
+   "side": "candidate",
+   "worker_resources_sha256": "8aad28bdfd0fea0660c798a3c0d3f3be9c9be0a470692f9f886b11982846174a",
+   "workspace_seed_digest": "ce15261393e4f524c42d208db010097a8a7f532e6b0b700b1803712529424619"
+  }
+ ],
+ "pairs": 2146,
+ "passing": 18
+}

@@ -1,0 +1,36 @@
+# 2026-11-19T04:30:30+07:00 $ evalrun algorand-sdk /home/linux_system/r2t-work/E1/gen/A/algorand-sdk-c05/predictions.jsonl /home/linux_system/r2t-work/E1/eval-A-algorand-sdk-c05.ids E1-A-algorand-sdk-c05 3
+== algorand-sdk/th: 10 instance(s), 10 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment e3d3d8564 in /home/linux_system/.req2test/envs/algorand-sdk/e3d3d8564 (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment e3d3d8564 is up and qualified (3 workers)
+execute: 10 instances, 0 already done, 10 to run on 3 worker(s)
+[1/4] algorand-sdk/features/unit/abijson.feature:115 -> passed (20.7s/item)
+[1/3] algorand-sdk/features/unit/offline.feature:19 -> passed (21.2s/item)
+[1/3] algorand-sdk/features/unit/atomic_transaction_composer.feature:7 -> passed (22.7s/item)
+[2/4] algorand-sdk/features/unit/offline.feature:28 -> passed (21.1s/item)
+[2/3] algorand-sdk/features/unit/v2algodclient_paths.feature:94 -> passed (21.7s/item)
+[2/3] algorand-sdk/features/unit/v2algodclient_responses.feature:15 -> passed (21.9s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:238 -> failed (21.2s/item)
+[3/4] algorand-sdk/features/unit/v2algodclient_responses.feature:5 -> passed (21.6s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_responses.feature:5 -> passed (22.0s/item)
+[4/4] algorand-sdk/features/unit/v2indexerclient_responses.feature:96 -> passed (19.0s/item)
+execute: worker 0: 4 instance(s), outcomes {'passed': 4}
+execute: worker 1: 3 instance(s), outcomes {'passed': 2, 'failed': 1}
+execute: worker 2: 3 instance(s), outcomes {'passed': 3}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 9 passing instance(s)
+mutate: 9 passing instance(s), 1238 G pairs, 0 already done, 1238 to run
+mutate: worker 0: 413 pair(s), killed=364 survived=49 dropped=0, 8109.5 s
+mutate: worker 1: 413 pair(s), killed=367 survived=46 dropped=0, 8128.2 s
+mutate: worker 2: 412 pair(s), killed=359 survived=53 dropped=0, 8199.2 s
+algorand-sdk/th: stages done in 8356 s
+algorand-sdk/th: pass 9/10, kill_complete 3/10, API F1 (passing) 0.7454026789071718, coverage J (passing) 0.919201765579939
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/E1-A-algorand-sdk-c05/summary.json and /home/linux_system/.req2test/runs/E1-A-algorand-sdk-c05/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 90.0  KillComplete@1 30.0  API F1 67.1  Coverage J 82.7  Mutation R 76.1
+wrote /home/linux_system/.req2test/runs/E1-A-algorand-sdk-c05/summary.json and /home/linux_system/.req2test/runs/E1-A-algorand-sdk-c05/report.md

@@ -73,3 +73,14 @@
 [16] exit 1, no prediction; see /home/linux_system/r2t-work/E1/gen/B/python-docx-c06/workspaces/0016.log
 2 instance(s) got no prediction; rerun to retry them
 # 2026-11-18T21:28:05+0700 round 1 rc=1 elapsed=211s
+# 2026-11-19T02:07:06+0700 round 2 branch B model gpt-6.1-sol effort high; 2 instance(s) to generate
+16 instance(s) already have a prediction in /home/linux_system/r2t-work/E1/gen/B/python-docx-c06/predictions.jsonl; skipping them
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+on-docx/base.tar.zst : 0 MB...                                                                                    /home/linux_system/.req2test/views/python-docx/base.tar.zst: 5888000 bytes 
+[17] python-docx/features/hdr-header-footer.feature:7
+[16] python-docx/features/cmt-mutations.feature:50
+[16] network: refused sdmntprwestus.oaiusercontent.com:443 (2x), refused sdmntprsouthcentralus.oaiusercontent.com:443 (3x), refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[16] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1/gen/B/python-docx-c06/workspaces/0016.log
+[17] network: refused sdmntprwestus.oaiusercontent.com:443 (2x), refused sdmntprsouthcentralus.oaiusercontent.com:443 (3x), refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[17] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1/gen/B/python-docx-c06/workspaces/0017.log
+# 2026-11-19T02:07:48+0700 round 2 rc=0 elapsed=42s

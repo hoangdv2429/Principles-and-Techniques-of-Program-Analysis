@@ -1,0 +1,90 @@
+{
+ "algorand-sdk/features/unit/abijson.feature:115": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 1.0,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/atomic_transaction_composer.feature:7": {
+  "api_f1": 0.8421052631578947,
+  "api_precision": 0.7741935483870968,
+  "api_recall": 0.9230769230769231,
+  "coverage_j": 0.9898523985239852,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/offline.feature:19": {
+  "api_f1": 0.8,
+  "api_precision": 1.0,
+  "api_recall": 0.6666666666666666,
+  "coverage_j": 0.9425287356321839,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/offline.feature:28": {
+  "api_f1": 0.975609756097561,
+  "api_precision": 1.0,
+  "api_recall": 0.9523809523809523,
+  "coverage_j": 0.9895615866388309,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/v2algodclient_paths.feature:94": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 0.9538461538461539,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/v2algodclient_responses.feature:15": {
+  "api_f1": 0.5,
+  "api_precision": 0.42857142857142855,
+  "api_recall": 0.6,
+  "coverage_j": 0.7828810020876826,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/v2algodclient_responses.feature:5": {
+  "api_f1": 0.5,
+  "api_precision": 0.42857142857142855,
+  "api_recall": 0.6,
+  "coverage_j": 0.7855670103092783,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/v2indexerclient_paths.feature:238": {
+  "api_f1": null,
+  "coverage_j": null,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": false
+ },
+ "algorand-sdk/features/unit/v2indexerclient_responses.feature:5": {
+  "api_f1": 0.5454545454545454,
+  "api_precision": 0.5,
+  "api_recall": 0.6,
+  "coverage_j": 0.9329268292682927,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "algorand-sdk/features/unit/v2indexerclient_responses.feature:96": {
+  "api_f1": 0.5454545454545454,
+  "api_precision": 0.5,
+  "api_recall": 0.6,
+  "coverage_j": 0.8956521739130435,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ }
+}
