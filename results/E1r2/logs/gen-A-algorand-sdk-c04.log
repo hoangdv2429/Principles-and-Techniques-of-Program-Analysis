@@ -1,0 +1,2 @@
+# 2026-11-19T18:44:22+07:00 $ python3 /home/linux_system/work/tools/overnight/gen.py --branch A --tasks /home/linux_system/work/results/E1/inputs/chunks/algorand-sdk-c04.A.tasks.jsonl --out /home/linux_system/r2t-work/E1r2/gen/A/algorand-sdk-c04 --workers 3 --label E1r2-A-algorand-sdk-c04 --logdir /home/linux_system/work/results/E1r2 --max-resets 3 --pause-week 75
+{"label": "E1r2-A-algorand-sdk-c04", "branch": "A", "model": "gpt-6.1-sol", "effort": "high", "n": 10, "predicted": 10, "missing": [], "rounds": 1, "resets_waited": 0, "nonquota_retries": 0, "stopped_reason": null}

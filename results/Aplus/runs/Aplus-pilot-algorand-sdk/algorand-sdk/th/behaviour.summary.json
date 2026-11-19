@@ -1,0 +1,30 @@
+{
+ "api": {
+  "n_passed": 4,
+  "n_scored": 4,
+  "reason": null,
+  "scored": true,
+  "values": {
+   "f1": 0.9895833333333334,
+   "precision": 0.98,
+   "recall": 1.0
+  }
+ },
+ "api_profile": "/home/linux_system/.req2test/kits/algorand-sdk/1.1/behaviour/api_profile.yml",
+ "api_scoring": "method_index",
+ "coverage": {
+  "n_passed": 4,
+  "n_scored": 4,
+  "reason": null,
+  "scored": true,
+  "values": {
+   "excess": 0.05379898249084475,
+   "jaccard": 0.9356316340717731,
+   "macro_jaccard_within_item": 0.9484978162862778,
+   "recall": 0.9882613355093485
+  }
+ },
+ "gold_run": "/home/linux_system/.req2test/kits/algorand-sdk/1.1/behaviour/gold_run.jsonl.zst",
+ "prod_index": "/home/linux_system/.req2test/kits/algorand-sdk/1.1/behaviour/prod_index.json",
+ "schema": "req2test.behaviour-summary/1"
+}

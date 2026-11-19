@@ -1,0 +1,32 @@
+== algorand-sdk/th: 7 instance(s), 7 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment ec771823d in /home/linux_system/.req2test/envs/algorand-sdk/ec771823d (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment ec771823d is up and qualified (3 workers)
+execute: 7 instances, 0 already done, 7 to run on 3 worker(s)
+[1/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:100 -> failed (56.4s/item)
+[1/2] algorand-sdk/features/unit/v2indexerclient_paths.feature:18 -> passed (60.0s/item)
+[1/2] algorand-sdk/features/unit/v2indexerclient_paths.feature:238 -> passed (60.8s/item)
+[2/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:262 -> failed (48.9s/item)
+[2/2] algorand-sdk/features/unit/v2indexerclient_paths.feature:62 -> failed (49.4s/item)
+[2/2] algorand-sdk/features/unit/v2indexerclient_paths.feature:276 -> passed (51.4s/item)
+[3/3] algorand-sdk/features/unit/v2indexerclient_paths.feature:79 -> passed (47.8s/item)
+execute: worker 0: 3 instance(s), outcomes {'failed': 2, 'passed': 1}
+execute: worker 1: 2 instance(s), outcomes {'passed': 2}
+execute: worker 2: 2 instance(s), outcomes {'passed': 1, 'failed': 1}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 4 passing instance(s)
+mutate: 4 passing instance(s), 154 G pairs, 0 already done, 154 to run
+mutate: worker 0: 52 pair(s), killed=52 survived=0 dropped=0, 2212.6 s
+mutate: worker 1: 51 pair(s), killed=50 survived=1 dropped=0, 2186.2 s
+mutate: worker 2: 51 pair(s), killed=50 survived=1 dropped=0, 2179.7 s
+algorand-sdk/th: stages done in 2482 s
+algorand-sdk/th: pass 4/7, kill_complete 3/7, API F1 (passing) 0.9895833333333334, coverage J (passing) 0.9356316340717731
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/Aplus-pilot-algorand-sdk/summary.json and /home/linux_system/.req2test/runs/Aplus-pilot-algorand-sdk/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 57.1  KillComplete@1 42.9  API F1 56.5  Coverage J 53.5  Mutation R 56.7
+wrote /home/linux_system/.req2test/runs/Aplus-pilot-algorand-sdk/summary.json and /home/linux_system/.req2test/runs/Aplus-pilot-algorand-sdk/report.md
