@@ -24,5 +24,5 @@ if n:
     b01 = sum(1 for x, y in zip(allA, allB) if not x.get("kill_complete") and y.get("kill_complete"))
     b10 = sum(1 for x, y in zip(allA, allB) if x.get("kill_complete") and not y.get("kill_complete"))
     print(f"**Tổng trên {n} cặp:** Pass@1 A {pa}/{n} – B {pb}/{n}; KillComplete@1 A {ka}/{n} – B {kb}/{n}; "
-          f"cặp lệch KC: chỉ B đạt {b01}, chỉ A đạt {b10}. _Số sơ bộ, chưa đủ mẫu để kiểm định (McNemar cần toàn bộ E1)._")
+          f"cặp lệch KC: chỉ B đạt {b01}, chỉ A đạt {b10}. Kiểm định McNemar và CI: xem `RESULTS.md`.")
 print("\n".join(out))

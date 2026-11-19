@@ -12,7 +12,7 @@
 
 ## So sánh A và B theo cặp (cập nhật tự động)
 
-**Tổng trên 180 cặp:** Pass@1 A 158/180 – B 173/180; KillComplete@1 A 86/180 – B 94/180; cặp lệch KC: chỉ B đạt 13, chỉ A đạt 5. _Số sơ bộ, chưa đủ mẫu để kiểm định (McNemar cần toàn bộ E1)._
+**Tổng trên 180 cặp:** Pass@1 A 158/180 – B 173/180; KillComplete@1 A 86/180 – B 94/180; cặp lệch KC: chỉ B đạt 13, chỉ A đạt 5. Kiểm định McNemar và CI: xem `RESULTS.md`.
 
 ### algorand-sdk-c01 (n=10)
 
