@@ -9,7 +9,7 @@ if branch == "B":
     import viewb
     views.materialize = viewb.materialize_b
     run_agent.views.materialize = viewb.materialize_b
-elif branch != "A":
-    sys.exit("branch must be A or B")
+elif branch not in ("A", "Aplus"):  # Aplus: view TH như A; đặc tả UT đã nằm trong task (aplus_tasks.py)
+    sys.exit("branch must be A, Aplus or B")
 sys.argv[0] = "run_agent"
 sys.exit(run_agent.main())

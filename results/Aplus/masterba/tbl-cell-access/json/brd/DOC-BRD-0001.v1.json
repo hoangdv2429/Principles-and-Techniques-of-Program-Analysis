@@ -1,0 +1,136 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "For a 3×3 table containing only uniform cells, accessing the row cell sequences must report the text sequence '1 2 3 4 5 6 7 8 9'.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L10-L16",
+        "status": "active",
+        "title": "Row cell access for uniform cells"
+      },
+      {
+        "description": "For a 3×3 table containing a horizontal span, accessing the row cell sequences must report the text sequence '1 2 3 4 4 6 7 8 9'.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L10-L17",
+        "status": "active",
+        "title": "Row cell access with a horizontal span"
+      },
+      {
+        "description": "For a 3×3 table containing a vertical span, accessing the row cell sequences must report the text sequence '1 2 3 4 5 6 7 5 9'.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L10-L18",
+        "status": "active",
+        "title": "Row cell access with a vertical span"
+      },
+      {
+        "description": "For a 3×3 table containing a combined span, accessing the row cell sequences must report the text sequence '1 2 3 4 4 6 4 4 9'.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L10-L19",
+        "status": "active",
+        "title": "Row cell access with a combined span"
+      },
+      {
+        "description": "For a 3×3 table containing only uniform cells, accessing the column cell sequences must report the text sequence '1 4 7 2 5 8 3 6 9'.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L22-L28",
+        "status": "active",
+        "title": "Column cell access for uniform cells"
+      },
+      {
+        "description": "For a 3×3 table containing a horizontal span, accessing the column cell sequences must report the text sequence '1 4 7 2 4 8 3 6 9'.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L22-L29",
+        "status": "active",
+        "title": "Column cell access with a horizontal span"
+      },
+      {
+        "description": "For a 3×3 table containing a vertical span, accessing the column cell sequences must report the text sequence '1 4 7 2 5 5 3 6 9'.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L22-L30",
+        "status": "active",
+        "title": "Column cell access with a vertical span"
+      },
+      {
+        "description": "For a 3×3 table containing a combined span, accessing the column cell sequences must report the text sequence '1 4 4 2 4 4 3 6 9'.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L22-L31",
+        "status": "active",
+        "title": "Column cell access with a combined span"
+      },
+      {
+        "description": "For a 3×3 table containing only uniform cells, accessing the cell at row index 1 and column index 1 must return the text '5'.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L35-L40",
+        "status": "active",
+        "title": "Indexed cell access for uniform cells"
+      },
+      {
+        "description": "For a 3×3 table containing a horizontal span, accessing the cell at row index 1 and column index 1 must return the text '4'.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L35-L41",
+        "status": "active",
+        "title": "Indexed cell access with a horizontal span"
+      },
+      {
+        "description": "For a 3×3 table containing a vertical span, accessing the cell at row index 2 and column index 1 must return the text '5'.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L35-L42",
+        "status": "active",
+        "title": "Indexed cell access with a vertical span"
+      },
+      {
+        "description": "For a 3×3 table containing a combined span, accessing the cell at row index 2 and column index 1 must return the text '4'.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-access.md#L35-L43",
+        "status": "active",
+        "title": "Indexed cell access with a combined span"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

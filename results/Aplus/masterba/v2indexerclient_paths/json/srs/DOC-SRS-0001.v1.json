@@ -1,0 +1,376 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved balances correspond to the specified asset.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The system shall allow users to retrieve balances for a specified asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved transactions are associated with the specified asset.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The system shall allow users to retrieve transactions associated with a specified asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved transactions are associated with the specified account.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The system shall allow users to retrieve transactions associated with a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that the retrieved block corresponds to the specified blockchain round.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The system shall allow users to retrieve a block for a specified blockchain round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved account information corresponds to the specified account.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The system shall allow users to retrieve information about a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that requested account information reflects the specified blockchain round.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "The system shall allow users to request account information for a specified blockchain round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved asset information corresponds to the specified asset.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "The system shall allow users to retrieve information about a specified asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that users can search for known blockchain accounts and retrieve matching accounts.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The system shall allow users to search blockchain accounts.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that an account search restricted to online accounts returns only online accounts.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The system shall allow users to restrict account searches to online accounts.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that users can search for known blockchain transactions and retrieve matching transactions.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "The system shall allow users to search blockchain transactions.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that a transaction search restricted to a specified transaction group returns only transactions in that group.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall allow users to restrict transaction searches to a specified transaction group.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that users can search for known blockchain block headers and retrieve matching block headers.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "The system shall allow users to search blockchain block headers.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that users can search for known blockchain assets and retrieve matching assets.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "The system shall allow users to search blockchain assets.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that the restricted asset transaction inquiry returns only transactions associated with the specified asset that involve account rekeying.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "The system shall allow users to restrict an asset's transaction inquiry to transactions involving account rekeying.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that the restricted account transaction inquiry returns only transactions associated with the specified account that involve account rekeying.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "The system shall allow users to restrict an account's transaction inquiry to transactions involving account rekeying.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that accounts returned by a search using an authenticating address have that authenticating address.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "The system shall allow users to search accounts by their authenticating address.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that a transaction search restricted to account rekeying returns only transactions involving account rekeying.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The system shall allow users to restrict transaction searches to transactions involving account rekeying.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that applications returned by a search using an application identifier match that identifier.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The system shall allow users to search applications by application identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved application information corresponds to the specified application.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "The system shall allow users to retrieve information about a specified application.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that the retrieved box has the specified name and belongs to the specified application.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "The system shall allow users to retrieve a specified application's box by its name.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that the box listing matches the boxes belonging to the specified application.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "The system shall allow users to list boxes belonging to a specified application.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved logs belong to the specified application.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "The system shall allow users to retrieve logs for a specified application.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved asset holdings match the holdings of the specified account.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "The system shall allow users to retrieve asset holdings for a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved assets were created by the specified account.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "The system shall allow users to retrieve assets created by a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved application local states correspond to the specified account.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "The system shall allow users to retrieve application local states for a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that retrieved applications were created by the specified account.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "The system shall allow users to retrieve applications created by a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that account search results omit the selected information for each supported exclusion and for combinations of exclusions.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "The system shall allow users to exclude selected account information from account search results, choosing among asset holdings, created assets, application local states and created applications.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that an account inquiry omits the selected information for each supported exclusion and for combinations of exclusions.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "The system shall allow users to exclude selected account information from an account inquiry, choosing among asset holdings, created assets, application local states and created applications.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that applications returned by a search using a creator were created by that creator.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "The system shall allow users to search applications by their creator.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that a header-only request returns the specified block's header without the rest of the block.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "The system shall allow users to request only the header of a specified block.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

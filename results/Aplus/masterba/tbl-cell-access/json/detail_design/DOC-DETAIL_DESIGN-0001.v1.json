@@ -1,0 +1,82 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Row cell sequence access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: report the row cell sequence for each specified 3×3 table configuration. Public operation: Row cell sequence access. Input: the specified 3×3 table. Output: exactly nine space-separated values in row sequence order. For only uniform cells, return '1 2 3 4 5 6 7 8 9'; for a horizontal span, return '1 2 3 4 4 6 7 8 9'; for a vertical span, return '1 2 3 4 5 6 7 5 9'; for a combined span, return '1 2 3 4 4 6 4 4 9'. Preserve repeated text at positions covered by a span. Collaborator: the Row cell sequence access processing step. Behaviour for other table sizes or configurations, validation rules, errors and error outcomes, and response time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Row cell sequence access processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Accept access to the row cell sequences of the specified 3×3 table. Validation rules and invalid-input handling remain open. 2. Apply the corresponding specified configuration branch: only uniform cells produces '1 2 3 4 5 6 7 8 9'; a horizontal span produces '1 2 3 4 4 6 7 8 9'; a vertical span produces '1 2 3 4 5 6 7 5 9'; a combined span produces '1 2 3 4 4 6 4 4 9'. The branch for other table sizes or configurations remains open. 3. Report the selected exact text sequence as nine space-separated values in row sequence order, retaining repeated text for positions covered by a span. Duplicate checks, registration or update, and notification are not specified by the Basic Design. Error branches, error exits and response time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Column cell sequence access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: report the column cell sequence for each specified 3×3 table configuration. Public operation: Column cell sequence access. Input: the specified 3×3 table. Output: exactly nine space-separated values in column sequence order. For only uniform cells, return '1 4 7 2 5 8 3 6 9'; for a horizontal span, return '1 4 7 2 4 8 3 6 9'; for a vertical span, return '1 4 7 2 5 5 3 6 9'; for a combined span, return '1 4 4 2 4 4 3 6 9'. Preserve repeated text at positions covered by a span. Collaborator: the Column cell sequence access processing step. Behaviour for other table sizes or configurations, validation rules, errors and error outcomes, and response time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Column cell sequence access processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Accept access to the column cell sequences of the specified 3×3 table. Validation rules and invalid-input handling remain open. 2. Apply the corresponding specified configuration branch: only uniform cells produces '1 4 7 2 5 8 3 6 9'; a horizontal span produces '1 4 7 2 4 8 3 6 9'; a vertical span produces '1 4 7 2 5 5 3 6 9'; a combined span produces '1 4 4 2 4 4 3 6 9'. The branch for other table sizes or configurations remains open. 3. Report the selected exact text sequence as nine space-separated values in column sequence order, retaining repeated text for positions covered by a span. Duplicate checks, registration or update, and notification are not specified by the Basic Design. Error branches, error exits and response time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Indexed cell access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: return the cell text for the specified 3×3 table and required index combinations. Public operation: Indexed cell access. Inputs: the specified 3×3 table, a row index and a column index. Output: cell text. For only uniform cells at row index 1 and column index 1, return '5'; for a horizontal span at row index 1 and column index 1, return '4'; for a vertical span at row index 2 and column index 1, return '5'; for a combined span at row index 2 and column index 1, return '4'. At these specified positions covered by a span, return the text of that span. Collaborator: the Indexed cell access processing step. Behaviour for other index combinations, other table sizes or configurations, invalid inputs, errors and error outcomes, and response time limits remain open. Input representation and validation limits beyond the specified cases remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Indexed cell access processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Accept the specified 3×3 table, row index and column index. Validation rules and invalid-input handling remain open. 2. Apply the matching required-case branch: only uniform cells with row index 1 and column index 1 selects '5'; a horizontal span with row index 1 and column index 1 selects '4'; a vertical span with row index 2 and column index 1 selects '5'; a combined span with row index 2 and column index 1 selects '4'. Behaviour for every other index combination, table size or configuration remains open. 3. Return the selected cell text. For the specified positions covered by a span, this is the text of that span. Duplicate checks, registration or update, and notification are not specified by the Basic Design. Error branches, error exits and response time limits remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

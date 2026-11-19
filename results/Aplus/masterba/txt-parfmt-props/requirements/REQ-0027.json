@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0027",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L160-L169",
+  "status": "active",
+  "text": "Assigning True to inherited keep_together, False to On, or None to Off must cause paragraph_format.keep_together to return the assigned value."
+}

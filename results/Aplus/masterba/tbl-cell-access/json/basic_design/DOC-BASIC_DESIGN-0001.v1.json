@@ -1,0 +1,58 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept access to the row cell sequences of the specified 3×3 table and report these exact text sequences: for only uniform cells, '1 2 3 4 5 6 7 8 9'; for a horizontal span, '1 2 3 4 4 6 7 8 9'; for a vertical span, '1 2 3 4 5 6 7 5 9'; and for a combined span, '1 2 3 4 4 6 4 4 9'. Each output contains nine space-separated values in row sequence order, including repeated text for positions covered by a span. Behaviour for other table sizes or configurations, error handling and response time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Row cell sequence access",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept access to the column cell sequences of the specified 3×3 table and report these exact text sequences: for only uniform cells, '1 4 7 2 5 8 3 6 9'; for a horizontal span, '1 4 7 2 4 8 3 6 9'; for a vertical span, '1 4 7 2 5 5 3 6 9'; and for a combined span, '1 4 4 2 4 4 3 6 9'. Each output contains nine space-separated values in column sequence order, including repeated text for positions covered by a span. Behaviour for other table sizes or configurations, error handling and response time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Column cell sequence access",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept the specified 3×3 table, a row index and a column index, and return the cell text for the required cases: for only uniform cells at row index 1 and column index 1, return '5'; for a horizontal span at row index 1 and column index 1, return '4'; for a vertical span at row index 2 and column index 1, return '5'; and for a combined span at row index 2 and column index 1, return '4'. Access at the specified positions covered by a span returns the text of that span. Behaviour for other index combinations, other table sizes or configurations, invalid inputs, error handling and response time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Indexed cell access",
+        "realizes": [
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

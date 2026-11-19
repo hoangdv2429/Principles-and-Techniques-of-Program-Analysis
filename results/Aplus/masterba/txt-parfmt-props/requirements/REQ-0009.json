@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0009",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L67-L75",
+  "status": "active",
+  "text": "The paragraph_format.line_spacing_rule property must return None for inherited spacing, WD_LINE_SPACING.EXACTLY for 14 pt spacing, and WD_LINE_SPACING.DOUBLE for double spacing."
+}

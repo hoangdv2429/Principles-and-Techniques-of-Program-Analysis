@@ -1,0 +1,462 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-SRS-0001#item.12",
+        "reason": "Neither the SRS nor the revised design specifies a supported block-header search criterion, input format or matching rule. A concrete search for a known header with a determinable matching set cannot yet be defined."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.13",
+        "reason": "Neither the SRS nor the revised design specifies a supported asset search criterion, input format or matching rule. A concrete search for a known asset with a determinable matching set cannot yet be defined."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The returned balances match the known balances for X and correspond to X.",
+        "input": "Asset X.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Asset X has independently known balances; another asset has different balances.",
+        "status": "active",
+        "steps": [
+          "Request balances for asset X."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The known transactions for X are returned and every returned transaction is associated with X.",
+        "input": "Asset X.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known transactions exist for asset X and for another asset.",
+        "status": "active",
+        "steps": [
+          "Request transactions associated with asset X."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The known transactions associated with A are returned and every returned transaction is associated with A.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known transactions exist for account A and for another account.",
+        "status": "active",
+        "steps": [
+          "Request transactions associated with account A."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned block matches the known block at R1.",
+        "input": "Round R1.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Blocks at rounds R1 and R2 exist and have distinguishable contents.",
+        "status": "active",
+        "steps": [
+          "Request the block for round R1."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A and matches its independently known information.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Accounts A and B exist with distinguishable information.",
+        "status": "active",
+        "steps": [
+          "Request information for account A."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Each response matches A's known information at the requested round, including the known difference between R1 and R2.",
+        "input": "Account A; rounds R1 and R2.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has independently known, different information at available rounds R1 and R2.",
+        "status": "active",
+        "steps": [
+          "Request information for account A at round R1.",
+          "Request information for account A at round R2."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to X and matches its independently known information.",
+        "input": "Asset X.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Assets X and Y exist with distinguishable information.",
+        "status": "active",
+        "steps": [
+          "Request information for asset X."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The results include known matching accounts A and B; every returned account has authenticating address H, and C is excluded.",
+        "input": "Authenticating address H.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Accounts A and B have authenticating address H; account C has a different authenticating address.",
+        "status": "active",
+        "steps": [
+          "Search accounts using authenticating address H."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "A is returned, B is excluded, and every returned account is classified as online.",
+        "input": "Authenticating address H; online-only selection.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The fixture identifies A as online and B as offline using the agreed online classification; both have authenticating address H.",
+        "status": "active",
+        "steps": [
+          "Search accounts using H with the online-only restriction."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "T1 and T2 are returned, T3 is excluded, and every returned transaction belongs to G.",
+        "input": "Transaction group G.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known transactions T1 and T2 belong to group G; transaction T3 belongs to another group.",
+        "status": "active",
+        "steps": [
+          "Search transactions restricted to group G."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "T1 is returned; T2 and T3 are excluded; every returned transaction is associated with X and involves account rekeying.",
+        "input": "Asset X; rekeying-only selection.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Fixtures include rekeying transaction T1 associated with asset X, non-rekeying transaction T2 associated with X, and rekeying transaction T3 unrelated to X.",
+        "status": "active",
+        "steps": [
+          "Request transactions for X with the rekeying restriction."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "T1 is returned; T2 and T3 are excluded; every returned transaction is associated with A and involves account rekeying.",
+        "input": "Account A; rekeying-only selection.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Fixtures include rekeying transaction T1 associated with account A, non-rekeying transaction T2 associated with A, and rekeying transaction T3 unrelated to A.",
+        "status": "active",
+        "steps": [
+          "Request transactions for A with the rekeying restriction."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "Known rekeying transactions are returned and every returned transaction involves account rekeying; non-rekeying transactions are excluded.",
+        "input": "Rekeying-only transaction search.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known rekeying and non-rekeying transactions exist.",
+        "status": "active",
+        "steps": [
+          "Search transactions with the rekeying restriction."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "T1 is returned; T2 and T3 are excluded; every returned transaction belongs to G and involves account rekeying.",
+        "input": "Group G; rekeying-only selection.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Group G contains rekeying transaction T1 and non-rekeying transaction T2. Rekeying transaction T3 belongs to another group.",
+        "status": "active",
+        "steps": [
+          "Search transactions with both group G and the rekeying restriction."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "P is returned and every returned application matches identifier P.",
+        "input": "Application identifier P.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Applications P and Q exist with different identifiers.",
+        "status": "active",
+        "steps": [
+          "Search applications using identifier P."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to P and matches its independently known information.",
+        "input": "Application P.",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Applications P and Q have distinguishable information.",
+        "status": "active",
+        "steps": [
+          "Request information for application P."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The returned box has name N, belongs to P, and matches P's known box.",
+        "input": "Application P; box name N.",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Application P has a known box named N; another application has a different box with the same name.",
+        "status": "active",
+        "steps": [
+          "Request box N belonging to application P."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The listing matches the known boxes belonging to P and contains no boxes belonging only to Q.",
+        "input": "Application P.",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Application P has an independently known set of boxes; application Q has separate boxes.",
+        "status": "active",
+        "steps": [
+          "Request the box listing for application P."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "Known logs belonging to P are returned and every returned log belongs to P.",
+        "input": "Application P.",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Applications P and Q each have known logs.",
+        "status": "active",
+        "steps": [
+          "Request logs for application P."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The returned holdings match A's known asset holdings.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has independently known asset holdings that differ from account B's holdings.",
+        "status": "active",
+        "steps": [
+          "Request asset holdings for account A."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.23"
+        ]
+      },
+      {
+        "expected": "Known assets created by A are returned and every returned asset was created by A.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has created known assets; account B has created other assets.",
+        "status": "active",
+        "steps": [
+          "Request assets created by account A."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.24"
+        ]
+      },
+      {
+        "expected": "The returned application local states correspond to A and match its known local states.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_ST-0001#item.22",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has independently known application local states distinguishable from those of account B.",
+        "status": "active",
+        "steps": [
+          "Request application local states for account A."
+        ],
+        "test_id": "TC-ST-0022",
+        "verifies": [
+          "DOC-SRS-0001#item.25"
+        ]
+      },
+      {
+        "expected": "Known applications created by A are returned and every returned application was created by A.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_ST-0001#item.23",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has created known applications; account B has created other applications.",
+        "status": "active",
+        "steps": [
+          "Request applications created by account A."
+        ],
+        "test_id": "TC-ST-0023",
+        "verifies": [
+          "DOC-SRS-0001#item.26"
+        ]
+      },
+      {
+        "expected": "Every response includes the known matching accounts and omits every selected category from every returned account, covering each individual exclusion and every combination.",
+        "input": "Authenticating address H; each of the 15 nonempty subsets of the four supported exclusions.",
+        "item_id": "DOC-TEST_ST-0001#item.24",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Accounts A and B have authenticating address H and populated asset holdings, created assets, application local states and created applications.",
+        "status": "active",
+        "steps": [
+          "Search accounts using H with each exclusion subset in a separate request."
+        ],
+        "test_id": "TC-ST-0024",
+        "verifies": [
+          "DOC-SRS-0001#item.27"
+        ]
+      },
+      {
+        "expected": "Every response corresponds to A and omits every selected category, covering each individual exclusion and every combination.",
+        "input": "Account A; each of the 15 nonempty subsets of the four supported exclusions.",
+        "item_id": "DOC-TEST_ST-0001#item.25",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has populated asset holdings, created assets, application local states and created applications.",
+        "status": "active",
+        "steps": [
+          "Request account A's information with each exclusion subset in a separate request."
+        ],
+        "test_id": "TC-ST-0025",
+        "verifies": [
+          "DOC-SRS-0001#item.28"
+        ]
+      },
+      {
+        "expected": "P and Q are returned, Z is excluded, and every returned application was created by A.",
+        "input": "Creator A.",
+        "item_id": "DOC-TEST_ST-0001#item.26",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Creator A has created applications P and Q; another creator has created application Z.",
+        "status": "active",
+        "steps": [
+          "Search applications using creator A."
+        ],
+        "test_id": "TC-ST-0026",
+        "verifies": [
+          "DOC-SRS-0001#item.29"
+        ]
+      },
+      {
+        "expected": "The response matches the known header of the block at R and contains none of the rest of that block.",
+        "input": "Round R; header-only selection.",
+        "item_id": "DOC-TEST_ST-0001#item.27",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Round R has a known block containing a header and non-header content.",
+        "status": "active",
+        "steps": [
+          "Request only the header of the block at round R."
+        ],
+        "test_id": "TC-ST-0027",
+        "verifies": [
+          "DOC-SRS-0001#item.30"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

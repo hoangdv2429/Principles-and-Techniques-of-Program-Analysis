@@ -1,0 +1,425 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned text is exactly '1 2 3 4 5 6 7 8 9', containing nine space-separated values in row sequence order.",
+        "input": "The specified 3×3 table containing only uniform cells.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Row cell sequence access with the input table.",
+          "Compare the returned text with '1 2 3 4 5 6 7 8 9'."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 2 3 4 4 6 7 8 9', containing nine space-separated values and retaining the repeated span text.",
+        "input": "The specified 3×3 table containing a horizontal span.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Row cell sequence access with the input table.",
+          "Compare the returned text with '1 2 3 4 4 6 7 8 9'."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 2 3 4 5 6 7 5 9', containing nine space-separated values and retaining the repeated span text.",
+        "input": "The specified 3×3 table containing a vertical span.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Row cell sequence access with the input table.",
+          "Compare the returned text with '1 2 3 4 5 6 7 5 9'."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 2 3 4 4 6 4 4 9', containing nine space-separated values and retaining the repeated span text.",
+        "input": "The specified 3×3 table containing a combined span.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Row cell sequence access with the input table.",
+          "Compare the returned text with '1 2 3 4 4 6 4 4 9'."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The uniform-cell branch reports exactly '1 2 3 4 5 6 7 8 9' as nine space-separated values in row sequence order.",
+        "input": "The specified 3×3 table containing only uniform cells.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Row cell sequence access processing with the input table.",
+          "Compare the reported text with '1 2 3 4 5 6 7 8 9'."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The horizontal-span branch reports exactly '1 2 3 4 4 6 7 8 9' as nine space-separated values in row sequence order, retaining repeated span text.",
+        "input": "The specified 3×3 table containing a horizontal span.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Row cell sequence access processing with the input table.",
+          "Compare the reported text with '1 2 3 4 4 6 7 8 9'."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The vertical-span branch reports exactly '1 2 3 4 5 6 7 5 9' as nine space-separated values in row sequence order, retaining repeated span text.",
+        "input": "The specified 3×3 table containing a vertical span.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Row cell sequence access processing with the input table.",
+          "Compare the reported text with '1 2 3 4 5 6 7 5 9'."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The combined-span branch reports exactly '1 2 3 4 4 6 4 4 9' as nine space-separated values in row sequence order, retaining repeated span text.",
+        "input": "The specified 3×3 table containing a combined span.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Row cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Row cell sequence access processing with the input table.",
+          "Compare the reported text with '1 2 3 4 4 6 4 4 9'."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 4 7 2 5 8 3 6 9', containing nine space-separated values in column sequence order.",
+        "input": "The specified 3×3 table containing only uniform cells.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Column cell sequence access with the input table.",
+          "Compare the returned text with '1 4 7 2 5 8 3 6 9'."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 4 7 2 4 8 3 6 9', containing nine space-separated values and retaining the repeated span text.",
+        "input": "The specified 3×3 table containing a horizontal span.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Column cell sequence access with the input table.",
+          "Compare the returned text with '1 4 7 2 4 8 3 6 9'."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 4 7 2 5 5 3 6 9', containing nine space-separated values and retaining the repeated span text.",
+        "input": "The specified 3×3 table containing a vertical span.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Column cell sequence access with the input table.",
+          "Compare the returned text with '1 4 7 2 5 5 3 6 9'."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly '1 4 4 2 4 4 3 6 9', containing nine space-separated values and retaining the repeated span text.",
+        "input": "The specified 3×3 table containing a combined span.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Column cell sequence access with the input table.",
+          "Compare the returned text with '1 4 4 2 4 4 3 6 9'."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The uniform-cell branch reports exactly '1 4 7 2 5 8 3 6 9' as nine space-separated values in column sequence order.",
+        "input": "The specified 3×3 table containing only uniform cells.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Column cell sequence access processing with the input table.",
+          "Compare the reported text with '1 4 7 2 5 8 3 6 9'."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The horizontal-span branch reports exactly '1 4 7 2 4 8 3 6 9' as nine space-separated values in column sequence order, retaining repeated span text.",
+        "input": "The specified 3×3 table containing a horizontal span.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Column cell sequence access processing with the input table.",
+          "Compare the reported text with '1 4 7 2 4 8 3 6 9'."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The vertical-span branch reports exactly '1 4 7 2 5 5 3 6 9' as nine space-separated values in column sequence order, retaining repeated span text.",
+        "input": "The specified 3×3 table containing a vertical span.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Column cell sequence access processing with the input table.",
+          "Compare the reported text with '1 4 7 2 5 5 3 6 9'."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The combined-span branch reports exactly '1 4 4 2 4 4 3 6 9' as nine space-separated values in column sequence order, retaining repeated span text.",
+        "input": "The specified 3×3 table containing a combined span.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Column cell sequence access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Column cell sequence access processing with the input table.",
+          "Compare the reported text with '1 4 4 2 4 4 3 6 9'."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned cell text is exactly '5'.",
+        "input": "The specified 3×3 table containing only uniform cells; row index 1; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Indexed cell access with the input table and indices.",
+          "Compare the returned cell text with '5'."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned cell text is exactly '4', the text of the span covering the specified position.",
+        "input": "The specified 3×3 table containing a horizontal span; row index 1; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Indexed cell access with the input table and indices.",
+          "Compare the returned cell text with '4'."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned cell text is exactly '5', the text of the span covering the specified position.",
+        "input": "The specified 3×3 table containing a vertical span; row index 2; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Indexed cell access with the input table and indices.",
+          "Compare the returned cell text with '5'."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned cell text is exactly '4', the text of the span covering the specified position.",
+        "input": "The specified 3×3 table containing a combined span; row index 2; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access module is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Indexed cell access with the input table and indices.",
+          "Compare the returned cell text with '4'."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The matching uniform-cell branch returns exactly '5'.",
+        "input": "The specified 3×3 table containing only uniform cells; row index 1; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Indexed cell access processing with the input table and indices.",
+          "Compare the returned cell text with '5'."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The matching horizontal-span branch returns exactly '4', the text of the span covering the specified position.",
+        "input": "The specified 3×3 table containing a horizontal span; row index 1; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Indexed cell access processing with the input table and indices.",
+          "Compare the returned cell text with '4'."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The matching vertical-span branch returns exactly '5', the text of the span covering the specified position.",
+        "input": "The specified 3×3 table containing a vertical span; row index 2; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Indexed cell access processing with the input table and indices.",
+          "Compare the returned cell text with '5'."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The matching combined-span branch returns exactly '4', the text of the span covering the specified position.",
+        "input": "The specified 3×3 table containing a combined span; row index 2; column index 1.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Indexed cell access processing step is available for direct execution in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute Indexed cell access processing with the input table and indices.",
+          "Compare the returned cell text with '4'."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

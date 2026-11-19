@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0013",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L78-L102",
+  "status": "active",
+  "text": "Assigning 1.0 to inherited line_spacing or WD_LINE_SPACING.SINGLE to line_spacing_rule when the paragraph has double spacing must produce a line_spacing value of 1.0 and a line_spacing_rule of WD_LINE_SPACING.SINGLE."
+}

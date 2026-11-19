@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0011",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L78-L101",
+  "status": "active",
+  "text": "For a paragraph with 14 pt line spacing, assigning 2 to line_spacing or WD_LINE_SPACING.DOUBLE to line_spacing_rule must produce a line_spacing value of 2.0 and a line_spacing_rule of WD_LINE_SPACING.DOUBLE."
+}

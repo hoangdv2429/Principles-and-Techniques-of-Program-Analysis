@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0030",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L160-L178",
+  "status": "active",
+  "text": "Assigning False to inherited widow_control, True to Off, or None to On must cause paragraph_format.widow_control to return the assigned value."
+}

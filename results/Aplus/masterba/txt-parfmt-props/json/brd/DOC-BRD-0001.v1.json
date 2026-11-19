@@ -1,0 +1,316 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The paragraph_format.tab_stops property must return a TabStops object.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L11-L13",
+        "status": "active",
+        "title": "Read paragraph tab stops"
+      },
+      {
+        "description": "The paragraph_format.alignment property must return None for inherited alignment, WD_ALIGN_PARAGRAPH.CENTER for centered alignment, and WD_ALIGN_PARAGRAPH.RIGHT for right alignment.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L16-L24",
+        "status": "active",
+        "title": "Read paragraph alignment"
+      },
+      {
+        "description": "Assigning WD_ALIGN_PARAGRAPH.CENTER to inherited alignment, WD_ALIGN_PARAGRAPH.RIGHT to centered alignment, or None to right alignment must cause paragraph_format.alignment to return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L27-L36",
+        "status": "active",
+        "title": "Change paragraph alignment"
+      },
+      {
+        "description": "The paragraph_format.space_before property must return None for inherited spacing and 304800 for spacing of 24 pt.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L39-L46",
+        "status": "active",
+        "title": "Read spacing before paragraphs"
+      },
+      {
+        "description": "The paragraph_format.space_after property must return None for inherited spacing and 533400 for spacing of 42 pt.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L39-L48",
+        "status": "active",
+        "title": "Read spacing after paragraphs"
+      },
+      {
+        "description": "Assigning Pt(12) to inherited space_before must produce 152400. Replacing 24 pt spacing with Pt(18) or None must produce 228600 or None, respectively.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L51-L60",
+        "status": "active",
+        "title": "Change spacing before paragraphs"
+      },
+      {
+        "description": "Assigning Pt(12) to inherited space_after must produce 152400. Replacing 42 pt spacing with Pt(18) or None must produce 228600 or None, respectively.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L51-L63",
+        "status": "active",
+        "title": "Change spacing after paragraphs"
+      },
+      {
+        "description": "The paragraph_format.line_spacing property must return None for inherited spacing, 177800 for 14 pt spacing, and 2.0 for double spacing.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L66-L75",
+        "status": "active",
+        "title": "Read paragraph line spacing"
+      },
+      {
+        "description": "The paragraph_format.line_spacing_rule property must return None for inherited spacing, WD_LINE_SPACING.EXACTLY for 14 pt spacing, and WD_LINE_SPACING.DOUBLE for double spacing.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L67-L75",
+        "status": "active",
+        "title": "Read the line spacing rule"
+      },
+      {
+        "description": "Assigning Pt(14) to inherited paragraph_format.line_spacing must produce a line_spacing value of 177800 and a line_spacing_rule of WD_LINE_SPACING.EXACTLY.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L78-L86",
+        "status": "active",
+        "title": "Specify exact line spacing"
+      },
+      {
+        "description": "For a paragraph with 14 pt line spacing, assigning 2 to line_spacing or WD_LINE_SPACING.DOUBLE to line_spacing_rule must produce a line_spacing value of 2.0 and a line_spacing_rule of WD_LINE_SPACING.DOUBLE.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L78-L101",
+        "status": "active",
+        "title": "Apply double line spacing"
+      },
+      {
+        "description": "Assigning 1.75 to paragraph_format.line_spacing when the paragraph has double spacing must produce a line_spacing value of 1.75 and a line_spacing_rule of WD_LINE_SPACING.MULTIPLE.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L78-L88",
+        "status": "active",
+        "title": "Specify multiple line spacing"
+      },
+      {
+        "description": "Assigning 1.0 to inherited line_spacing or WD_LINE_SPACING.SINGLE to line_spacing_rule when the paragraph has double spacing must produce a line_spacing value of 1.0 and a line_spacing_rule of WD_LINE_SPACING.SINGLE.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L78-L102",
+        "status": "active",
+        "title": "Apply single line spacing"
+      },
+      {
+        "description": "Assigning 1.5 to paragraph_format.line_spacing when the paragraph has 14 pt spacing must produce a line_spacing value of 1.5 and a line_spacing_rule of WD_LINE_SPACING.ONE_POINT_FIVE.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L78-L90",
+        "status": "active",
+        "title": "Apply one-and-a-half line spacing"
+      },
+      {
+        "description": "Assigning WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule when the paragraph has 14 pt spacing must retain a line_spacing value of 177800 and return WD_LINE_SPACING.AT_LEAST as the rule.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L93-L103",
+        "status": "active",
+        "title": "Apply minimum line spacing"
+      },
+      {
+        "description": "Assigning None to paragraph_format.line_spacing_rule when the paragraph has 14 pt spacing must produce a line_spacing value of 1.1666 and a line_spacing_rule of WD_LINE_SPACING.MULTIPLE.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L93-L104",
+        "status": "active",
+        "title": "Clear an explicit line spacing rule"
+      },
+      {
+        "description": "The paragraph_format.first_line_indent property must return None for inherited indentation, 228600 for 18 pt indentation, and -219710 for -17.3 pt indentation.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L107-L115",
+        "status": "active",
+        "title": "Read first-line indentation"
+      },
+      {
+        "description": "The paragraph_format.left_indent property must return None for inherited indentation and 585470 for 46.1 pt indentation.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L107-L117",
+        "status": "active",
+        "title": "Read left indentation"
+      },
+      {
+        "description": "The paragraph_format.right_indent property must return None for inherited indentation and 219710 for 17.3 pt indentation.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L107-L119",
+        "status": "active",
+        "title": "Read right indentation"
+      },
+      {
+        "description": "Assigning 18 pt to inherited first_line_indent must produce 228600, and replacing 18 pt with -18 pt must produce -228600. Assigning None to first_line_indent of -17.3 pt must produce None.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L122-L131",
+        "status": "active",
+        "title": "Change first-line indentation"
+      },
+      {
+        "description": "Assigning 36 pt to inherited left_indent must produce 457200. Replacing left_indent of 46.1 pt with -12 pt or None must produce -152400 or None, respectively.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L122-L134",
+        "status": "active",
+        "title": "Change left indentation"
+      },
+      {
+        "description": "Assigning 24 pt to inherited right_indent must produce 304800. Replacing right_indent of 17.3 pt with -6 pt or None must produce -76200 or None, respectively.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L122-L137",
+        "status": "active",
+        "title": "Change right indentation"
+      },
+      {
+        "description": "The paragraph_format.keep_together property must return None for inherited formatting, True for On, and False for Off.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L140-L148",
+        "status": "active",
+        "title": "Read paragraph keep-together formatting"
+      },
+      {
+        "description": "The paragraph_format.keep_with_next property must return None for inherited formatting, True for On, and False for Off.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L140-L151",
+        "status": "active",
+        "title": "Read keep-with-next formatting"
+      },
+      {
+        "description": "The paragraph_format.page_break_before property must return None for inherited formatting, True for On, and False for Off.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L140-L154",
+        "status": "active",
+        "title": "Read page-break-before formatting"
+      },
+      {
+        "description": "The paragraph_format.widow_control property must return None for inherited formatting, True for On, and False for Off.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L140-L157",
+        "status": "active",
+        "title": "Read widow control"
+      },
+      {
+        "description": "Assigning True to inherited keep_together, False to On, or None to Off must cause paragraph_format.keep_together to return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L160-L169",
+        "status": "active",
+        "title": "Change paragraph keep-together formatting"
+      },
+      {
+        "description": "Assigning False to inherited keep_with_next, True to Off, or None to On must cause paragraph_format.keep_with_next to return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L160-L172",
+        "status": "active",
+        "title": "Change keep-with-next formatting"
+      },
+      {
+        "description": "Assigning True to inherited page_break_before, False to On, or None to Off must cause paragraph_format.page_break_before to return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L160-L175",
+        "status": "active",
+        "title": "Change page-break-before formatting"
+      },
+      {
+        "description": "Assigning False to inherited widow_control, True to Off, or None to On must cause paragraph_format.widow_control to return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/txt-parfmt-props.md#L160-L178",
+        "status": "active",
+        "title": "Change widow control"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

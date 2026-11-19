@@ -1,0 +1,396 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.9",
+        "reason": "The designer confirmed that supported block-header search criteria, input formats and matching rules remain unspecified because the SRS does not identify them. A concrete search input and determinable matching set cannot yet be defined."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.10",
+        "reason": "The designer confirmed that supported asset search criteria, input formats and matching rules remain unspecified because the SRS does not identify them. A concrete search input and determinable matching set cannot yet be defined."
+      }
+    ],
+    "items": [
+      {
+        "expected": "Item.17 returns asset X created by A; item.6 returns information corresponding to X; item.1 returns balances corresponding to X.",
+        "input": "Account A.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has created asset X, whose information and balances are independently known.",
+        "status": "active",
+        "steps": [
+          "Submit account A to item.17.",
+          "Pass asset X from item.17's returned created assets to item.6.",
+          "Pass asset X from item.6's returned asset information to item.1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.17",
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Item.2 returns the known transactions associated with X; every returned transaction is associated with X.",
+        "input": "Account A; no rekeying restriction.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has created asset X. Known transactions include transactions for X and transactions for another asset.",
+        "status": "active",
+        "steps": [
+          "Submit account A to item.17.",
+          "Pass asset X from item.17's results to item.2."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.17",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Item.2 returns the known rekeying transaction associated with X and excludes both the transaction without rekeying and the unrelated rekeying transaction. Every returned transaction is associated with X and involves rekeying.",
+        "input": "Account A; asset transaction rekeying restriction enabled.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has created asset X. Fixtures include a rekeying transaction for X, a transaction for X without rekeying, and a rekeying transaction unrelated to X.",
+        "status": "active",
+        "steps": [
+          "Submit account A to item.17.",
+          "Pass asset X from item.17's results to item.2 with the rekeying restriction enabled."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.17",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Item.7 returns A with authenticating address H; item.3 returns the known transactions associated with A and excludes transactions unrelated to A.",
+        "input": "Authenticating address H; no rekeying restriction.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has authenticating address H. Known transactions include transactions associated with A and transactions unrelated to A.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H to item.7.",
+          "Pass account A from item.7's results to item.3."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Item.3 returns the known rekeying transaction associated with A and excludes both the transaction without rekeying and the unrelated rekeying transaction. Every returned transaction is associated with A and involves rekeying.",
+        "input": "Authenticating address H; account transaction rekeying restriction enabled.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has authenticating address H. Fixtures include a rekeying transaction associated with A, a transaction associated with A without rekeying, and a rekeying transaction unrelated to A.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H to item.7.",
+          "Pass account A from item.7's results to item.3 with the rekeying restriction enabled."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Item.5 returns information corresponding to account A identified by item.7.",
+        "input": "Authenticating address H.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has authenticating address H and independently known account information.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H to item.7.",
+          "Pass account A from item.7's results to item.5."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Item.4 returns the block corresponding to each requested round; item.5 returns A's information matching the independently known state at each supplied round.",
+        "input": "Account A; rounds R1 and R2.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has known information at available rounds R1 and R2, and that information differs between the rounds.",
+        "status": "active",
+        "steps": [
+          "Submit round R1 to item.4.",
+          "Pass the returned block's round R1 from item.4 to item.5 with account A.",
+          "Submit round R2 to item.4.",
+          "Pass the returned block's round R2 from item.4 to item.5 with account A."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Item.4 returns the header for R without the rest of the block; item.5 returns A's information reflecting R.",
+        "input": "Round R with header-only selection; account A.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has known information at available round R. The block at R contains a header and non-header content.",
+        "status": "active",
+        "steps": [
+          "Submit round R to item.4 with header-only selection.",
+          "Pass the returned header's round R from item.4 to item.5 with account A."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Every item.5 response corresponds to A and omits every category selected in that request, covering all four individual exclusions and all combinations.",
+        "input": "Authenticating address H; each of the 15 nonempty subsets of the four supported account-information exclusions.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has authenticating address H and populated asset holdings, created assets, application local states and created applications.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H to item.7.",
+          "Pass account A from item.7's results to item.5 with each exclusion subset in a separate request."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Each item.7 response includes the known matching accounts and omits every selected category from every returned account; item.5 returns information corresponding to the account passed from that response.",
+        "input": "Authenticating address H; each of the 15 nonempty subsets of the four supported exclusions.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Accounts A and B share authenticating address H. Both have populated asset holdings, created assets, application local states and created applications.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H and each exclusion subset to item.7 in separate requests.",
+          "Pass account A from each item.7 response to item.5."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Item.7 includes A and returns only accounts classified as online with authenticating address H, excluding B and C; item.5 returns information corresponding to A.",
+        "input": "Authenticating address H with the online restriction enabled.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The fixture identifies account A as online and B as offline using the agreed online classification. A and B share authenticating address H; account C has a different authenticating address.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H and the online restriction to item.7.",
+          "Pass account A from item.7's results to item.5."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Item.16 returns holdings matching A's known holdings; item.18 returns application local states corresponding to A.",
+        "input": "Authenticating address H.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has authenticating address H and independently known holdings and application local states.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H to item.7.",
+          "Pass account A from item.7's results to item.16.",
+          "Pass account A from item.7's results to item.18."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.16",
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "Item.19 returns application P created by A; item.12 returns information corresponding to P.",
+        "input": "Authenticating address H.",
+        "item_id": "DOC-TEST_IT-0001#item.13",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has authenticating address H and has created application P. Application P has independently known information.",
+        "status": "active",
+        "steps": [
+          "Submit authenticating address H to item.7.",
+          "Pass account A from item.7's results to item.19.",
+          "Pass application P from item.19's results to item.12."
+        ],
+        "test_id": "TC-IT-0013",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.19",
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Item.8 returns known transactions in G and every returned transaction belongs to G; item.5 returns information corresponding to A.",
+        "input": "Transaction group G.",
+        "item_id": "DOC-TEST_IT-0001#item.14",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Group G contains known transactions, including a transaction associated with account A. Fixtures also contain transactions outside G. Account A's information is known.",
+        "status": "active",
+        "steps": [
+          "Submit transaction group G to item.8.",
+          "Pass account A identified in a transaction returned by item.8 to item.5."
+        ],
+        "test_id": "TC-IT-0014",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Item.8 returns known rekeying transactions and excludes non-rekeying transactions; item.3 returns transactions associated with A that involve rekeying, including the selected transaction.",
+        "input": "Transaction search rekeying restriction enabled.",
+        "item_id": "DOC-TEST_IT-0001#item.15",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Fixtures include rekeying and non-rekeying transactions. A known rekeying transaction is associated with account A.",
+        "status": "active",
+        "steps": [
+          "Submit the rekeying restriction to item.8.",
+          "Pass account A identified in a rekeying transaction returned by item.8 to item.3 with its rekeying restriction enabled."
+        ],
+        "test_id": "TC-IT-0015",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Item.8 returns the known transaction satisfying both restrictions and excludes transactions failing either restriction; item.5 returns information corresponding to A.",
+        "input": "Transaction group G with the rekeying restriction enabled.",
+        "item_id": "DOC-TEST_IT-0001#item.16",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Fixtures include a rekeying transaction in group G associated with A, a non-rekeying transaction in G, and a rekeying transaction outside G.",
+        "status": "active",
+        "steps": [
+          "Submit group G and the rekeying restriction to item.8.",
+          "Pass account A identified in the matching transaction returned by item.8 to item.5."
+        ],
+        "test_id": "TC-IT-0016",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Item.11 returns P and only applications matching identifier P; item.12 returns information corresponding to P.",
+        "input": "Application identifier P.",
+        "item_id": "DOC-TEST_IT-0001#item.17",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Application P exists with independently known information; another application Q also exists.",
+        "status": "active",
+        "steps": [
+          "Submit application identifier P to item.11.",
+          "Pass application P from item.11's results to item.12."
+        ],
+        "test_id": "TC-IT-0017",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11",
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Item.11 returns P and only applications created by A, excluding Q; item.12 returns information corresponding to P.",
+        "input": "Creator A.",
+        "item_id": "DOC-TEST_IT-0001#item.18",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Creator A has created application P. Another creator has created application Q.",
+        "status": "active",
+        "steps": [
+          "Submit creator A to item.11.",
+          "Pass application P from item.11's results to item.12."
+        ],
+        "test_id": "TC-IT-0018",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11",
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Item.14's listing matches the boxes belonging to P; item.13 returns the known box named N belonging to P, rather than the box belonging to the other application.",
+        "input": "Application identifier P; box name N.",
+        "item_id": "DOC-TEST_IT-0001#item.19",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Application P has a known set of boxes including box N. Another application has a different box also named N.",
+        "status": "active",
+        "steps": [
+          "Submit application identifier P to item.11.",
+          "Pass application P from item.11's results to item.14.",
+          "Pass box name N from item.14's listing with application P to item.13."
+        ],
+        "test_id": "TC-IT-0019",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11",
+          "DOC-BASIC_DESIGN-0001#item.14",
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "Item.15 returns known logs belonging to P; every returned log belongs to P and no log belonging only to Q is returned.",
+        "input": "Application identifier P.",
+        "item_id": "DOC-TEST_IT-0001#item.20",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Application P has known logs. Another application Q also has logs.",
+        "status": "active",
+        "steps": [
+          "Submit application identifier P to item.11.",
+          "Pass application P from item.11's results to item.15."
+        ],
+        "test_id": "TC-IT-0020",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11",
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

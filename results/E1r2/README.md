@@ -1,0 +1,1 @@
+Lượt lặp 2 của E1: cùng 180 instance, cùng inputs (results/E1/inputs), cùng model; view B đã kiểm ở E1 (checkB.ok chép sang). PAUSE_WEEK=75 để chừa hạn mức tuần cho pilot A+; gen tự chờ đến lần reset tuần 25/11 21:04 khi chạm 75%.

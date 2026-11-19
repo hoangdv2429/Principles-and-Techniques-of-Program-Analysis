@@ -1,0 +1,988 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.tab_stops and confirm that the result is a TabStops object.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The paragraph_format.tab_stops property shall return a TabStops object.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.alignment for inherited alignment and confirm None.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The paragraph_format.alignment property shall return None for inherited alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.alignment for centered alignment and confirm WD_ALIGN_PARAGRAPH.CENTER.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The paragraph_format.alignment property shall return WD_ALIGN_PARAGRAPH.CENTER for centered alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.alignment for right alignment and confirm WD_ALIGN_PARAGRAPH.RIGHT.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The paragraph_format.alignment property shall return WD_ALIGN_PARAGRAPH.RIGHT for right alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_ALIGN_PARAGRAPH.CENTER to inherited alignment and confirm that paragraph_format.alignment returns WD_ALIGN_PARAGRAPH.CENTER.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "Assigning WD_ALIGN_PARAGRAPH.CENTER to paragraph_format.alignment with inherited alignment shall cause the property to return WD_ALIGN_PARAGRAPH.CENTER.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_ALIGN_PARAGRAPH.RIGHT to centered alignment and confirm that paragraph_format.alignment returns WD_ALIGN_PARAGRAPH.RIGHT.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "Assigning WD_ALIGN_PARAGRAPH.RIGHT to paragraph_format.alignment with centered alignment shall cause the property to return WD_ALIGN_PARAGRAPH.RIGHT.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to right alignment and confirm that paragraph_format.alignment returns None.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "Assigning None to paragraph_format.alignment with right alignment shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.space_before for inherited spacing and confirm None.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The paragraph_format.space_before property shall return None for inherited spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.space_before for spacing of 24 pt and confirm 304800.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The paragraph_format.space_before property shall return 304800 for spacing of 24 pt.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.space_after for inherited spacing and confirm None.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The paragraph_format.space_after property shall return None for inherited spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.space_after for spacing of 42 pt and confirm 533400.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The paragraph_format.space_after property shall return 533400 for spacing of 42 pt.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign Pt(12) to inherited paragraph_format.space_before and confirm 152400.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Assigning Pt(12) to inherited paragraph_format.space_before shall cause the property to return 152400.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace space_before of 24 pt with Pt(18) and confirm that the property returns 228600.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Assigning Pt(18) to paragraph_format.space_before with spacing of 24 pt shall cause the property to return 228600.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace space_before of 24 pt with None and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Assigning None to paragraph_format.space_before with spacing of 24 pt shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign Pt(12) to inherited paragraph_format.space_after and confirm 152400.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "Assigning Pt(12) to inherited paragraph_format.space_after shall cause the property to return 152400.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace space_after of 42 pt with Pt(18) and confirm that the property returns 228600.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "Assigning Pt(18) to paragraph_format.space_after with spacing of 42 pt shall cause the property to return 228600.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace space_after of 42 pt with None and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "Assigning None to paragraph_format.space_after with spacing of 42 pt shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.line_spacing for inherited spacing and confirm None.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The paragraph_format.line_spacing property shall return None for inherited spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.line_spacing for 14 pt spacing and confirm 177800.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The paragraph_format.line_spacing property shall return 177800 for 14 pt spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.line_spacing for double spacing and confirm 2.0.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The paragraph_format.line_spacing property shall return 2.0 for double spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.line_spacing_rule for inherited spacing and confirm None.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The paragraph_format.line_spacing_rule property shall return None for inherited spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.line_spacing_rule for 14 pt spacing and confirm WD_LINE_SPACING.EXACTLY.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The paragraph_format.line_spacing_rule property shall return WD_LINE_SPACING.EXACTLY for 14 pt spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.line_spacing_rule for double spacing and confirm WD_LINE_SPACING.DOUBLE.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The paragraph_format.line_spacing_rule property shall return WD_LINE_SPACING.DOUBLE for double spacing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign Pt(14) to inherited paragraph_format.line_spacing and confirm that line_spacing returns 177800.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "Assigning Pt(14) to inherited paragraph_format.line_spacing shall cause line_spacing to return 177800.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign Pt(14) to inherited paragraph_format.line_spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.EXACTLY.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "Assigning Pt(14) to inherited paragraph_format.line_spacing shall cause line_spacing_rule to return WD_LINE_SPACING.EXACTLY.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 2 to line_spacing for a paragraph with 14 pt line spacing and confirm that line_spacing returns 2.0.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Assigning 2 to paragraph_format.line_spacing for a paragraph with 14 pt line spacing shall cause line_spacing to return 2.0.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 2 to line_spacing for a paragraph with 14 pt line spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Assigning 2 to paragraph_format.line_spacing for a paragraph with 14 pt line spacing shall cause line_spacing_rule to return WD_LINE_SPACING.DOUBLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_LINE_SPACING.DOUBLE to line_spacing_rule for a paragraph with 14 pt line spacing and confirm that line_spacing returns 2.0.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Assigning WD_LINE_SPACING.DOUBLE to paragraph_format.line_spacing_rule for a paragraph with 14 pt line spacing shall cause line_spacing to return 2.0.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_LINE_SPACING.DOUBLE to line_spacing_rule for a paragraph with 14 pt line spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Assigning WD_LINE_SPACING.DOUBLE to paragraph_format.line_spacing_rule for a paragraph with 14 pt line spacing shall cause line_spacing_rule to return WD_LINE_SPACING.DOUBLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 1.75 to line_spacing for a paragraph with double spacing and confirm that line_spacing returns 1.75.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "Assigning 1.75 to paragraph_format.line_spacing for a paragraph with double spacing shall cause line_spacing to return 1.75.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 1.75 to line_spacing for a paragraph with double spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.MULTIPLE.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.31",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "Assigning 1.75 to paragraph_format.line_spacing for a paragraph with double spacing shall cause line_spacing_rule to return WD_LINE_SPACING.MULTIPLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 1.0 to inherited line_spacing and confirm that line_spacing returns 1.0.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.32",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "Assigning 1.0 to inherited paragraph_format.line_spacing shall cause line_spacing to return 1.0.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 1.0 to inherited line_spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.SINGLE.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.33",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "Assigning 1.0 to inherited paragraph_format.line_spacing shall cause line_spacing_rule to return WD_LINE_SPACING.SINGLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_LINE_SPACING.SINGLE to line_spacing_rule for a paragraph with double spacing and confirm that line_spacing returns 1.0.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.34",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "Assigning WD_LINE_SPACING.SINGLE to paragraph_format.line_spacing_rule for a paragraph with double spacing shall cause line_spacing to return 1.0.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_LINE_SPACING.SINGLE to line_spacing_rule for a paragraph with double spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.SINGLE.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.35",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "Assigning WD_LINE_SPACING.SINGLE to paragraph_format.line_spacing_rule for a paragraph with double spacing shall cause line_spacing_rule to return WD_LINE_SPACING.SINGLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 1.5 to line_spacing for a paragraph with 14 pt spacing and confirm that line_spacing returns 1.5.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.36",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "Assigning 1.5 to paragraph_format.line_spacing for a paragraph with 14 pt spacing shall cause line_spacing to return 1.5.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 1.5 to line_spacing for a paragraph with 14 pt spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.ONE_POINT_FIVE.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.37",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "Assigning 1.5 to paragraph_format.line_spacing for a paragraph with 14 pt spacing shall cause line_spacing_rule to return WD_LINE_SPACING.ONE_POINT_FIVE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_LINE_SPACING.AT_LEAST to line_spacing_rule for a paragraph with 14 pt spacing and confirm that line_spacing remains 177800.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.38",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "Assigning WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule for a paragraph with 14 pt spacing shall retain a line_spacing value of 177800.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign WD_LINE_SPACING.AT_LEAST to line_spacing_rule for a paragraph with 14 pt spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.AT_LEAST.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.39",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "Assigning WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule for a paragraph with 14 pt spacing shall cause line_spacing_rule to return WD_LINE_SPACING.AT_LEAST.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to line_spacing_rule for a paragraph with 14 pt spacing and confirm that line_spacing returns 1.1666.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.40",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "Assigning None to paragraph_format.line_spacing_rule for a paragraph with 14 pt spacing shall cause line_spacing to return 1.1666.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to line_spacing_rule for a paragraph with 14 pt spacing and confirm that line_spacing_rule returns WD_LINE_SPACING.MULTIPLE.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.41",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "Assigning None to paragraph_format.line_spacing_rule for a paragraph with 14 pt spacing shall cause line_spacing_rule to return WD_LINE_SPACING.MULTIPLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.first_line_indent for inherited indentation and confirm None.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.42",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The paragraph_format.first_line_indent property shall return None for inherited indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.first_line_indent for 18 pt indentation and confirm 228600.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.43",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The paragraph_format.first_line_indent property shall return 228600 for 18 pt indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.first_line_indent for -17.3 pt indentation and confirm -219710.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.44",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The paragraph_format.first_line_indent property shall return -219710 for -17.3 pt indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.left_indent for inherited indentation and confirm None.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.45",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The paragraph_format.left_indent property shall return None for inherited indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.left_indent for 46.1 pt indentation and confirm 585470.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.46",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The paragraph_format.left_indent property shall return 585470 for 46.1 pt indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.right_indent for inherited indentation and confirm None.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.47",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "The paragraph_format.right_indent property shall return None for inherited indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.right_indent for 17.3 pt indentation and confirm 219710.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.48",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "The paragraph_format.right_indent property shall return 219710 for 17.3 pt indentation.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 18 pt to inherited first_line_indent and confirm that the property returns 228600.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.49",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Assigning 18 pt to inherited paragraph_format.first_line_indent shall cause the property to return 228600.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace first_line_indent of 18 pt with -18 pt and confirm that the property returns -228600.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.50",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Replacing paragraph_format.first_line_indent of 18 pt with -18 pt shall cause the property to return -228600.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to first_line_indent of -17.3 pt and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.51",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Assigning None to paragraph_format.first_line_indent of -17.3 pt shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 36 pt to inherited left_indent and confirm that the property returns 457200.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.52",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Assigning 36 pt to inherited paragraph_format.left_indent shall cause the property to return 457200.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace left_indent of 46.1 pt with -12 pt and confirm that the property returns -152400.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.53",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Replacing paragraph_format.left_indent of 46.1 pt with -12 pt shall cause the property to return -152400.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace left_indent of 46.1 pt with None and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.54",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Replacing paragraph_format.left_indent of 46.1 pt with None shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 24 pt to inherited right_indent and confirm that the property returns 304800.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.55",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Assigning 24 pt to inherited paragraph_format.right_indent shall cause the property to return 304800.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace right_indent of 17.3 pt with -6 pt and confirm that the property returns -76200.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.56",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Replacing paragraph_format.right_indent of 17.3 pt with -6 pt shall cause the property to return -76200.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall replace right_indent of 17.3 pt with None and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.57",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Replacing paragraph_format.right_indent of 17.3 pt with None shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.keep_together for inherited formatting and confirm None.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.58",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "The paragraph_format.keep_together property shall return None for inherited formatting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.keep_together for On and confirm True.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.59",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "The paragraph_format.keep_together property shall return True for On.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.keep_together for Off and confirm False.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.60",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "The paragraph_format.keep_together property shall return False for Off.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.keep_with_next for inherited formatting and confirm None.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.61",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "The paragraph_format.keep_with_next property shall return None for inherited formatting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.keep_with_next for On and confirm True.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.62",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "The paragraph_format.keep_with_next property shall return True for On.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.keep_with_next for Off and confirm False.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.63",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "The paragraph_format.keep_with_next property shall return False for Off.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.page_break_before for inherited formatting and confirm None.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.64",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "The paragraph_format.page_break_before property shall return None for inherited formatting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.page_break_before for On and confirm True.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.65",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "The paragraph_format.page_break_before property shall return True for On.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.page_break_before for Off and confirm False.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.66",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "The paragraph_format.page_break_before property shall return False for Off.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.widow_control for inherited formatting and confirm None.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.67",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "The paragraph_format.widow_control property shall return None for inherited formatting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.widow_control for On and confirm True.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.68",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "The paragraph_format.widow_control property shall return True for On.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read paragraph_format.widow_control for Off and confirm False.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.69",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "The paragraph_format.widow_control property shall return False for Off.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to inherited keep_together and confirm that paragraph_format.keep_together returns True.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.70",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "Assigning True to paragraph_format.keep_together with inherited formatting shall cause the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to keep_together set to On and confirm that paragraph_format.keep_together returns False.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.71",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "Assigning False to paragraph_format.keep_together with On formatting shall cause the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to keep_together set to Off and confirm that paragraph_format.keep_together returns None.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.72",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "Assigning None to paragraph_format.keep_together with Off formatting shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to inherited keep_with_next and confirm that paragraph_format.keep_with_next returns False.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.73",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "Assigning False to paragraph_format.keep_with_next with inherited formatting shall cause the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to keep_with_next set to Off and confirm that paragraph_format.keep_with_next returns True.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.74",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "Assigning True to paragraph_format.keep_with_next with Off formatting shall cause the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to keep_with_next set to On and confirm that paragraph_format.keep_with_next returns None.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.75",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "Assigning None to paragraph_format.keep_with_next with On formatting shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to inherited page_break_before and confirm that paragraph_format.page_break_before returns True.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.76",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "Assigning True to paragraph_format.page_break_before with inherited formatting shall cause the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to page_break_before set to On and confirm that paragraph_format.page_break_before returns False.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.77",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "Assigning False to paragraph_format.page_break_before with On formatting shall cause the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to page_break_before set to Off and confirm that paragraph_format.page_break_before returns None.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.78",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "Assigning None to paragraph_format.page_break_before with Off formatting shall cause the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to inherited widow_control and confirm that paragraph_format.widow_control returns False.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.79",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "Assigning False to paragraph_format.widow_control with inherited formatting shall cause the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to widow_control set to Off and confirm that paragraph_format.widow_control returns True.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.80",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "Assigning True to paragraph_format.widow_control with Off formatting shall cause the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to widow_control set to On and confirm that paragraph_format.widow_control returns None.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.81",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "Assigning None to paragraph_format.widow_control with On formatting shall cause the property to return None.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

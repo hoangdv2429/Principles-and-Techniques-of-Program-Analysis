@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0020",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L122-L131",
+  "status": "active",
+  "text": "Assigning 18 pt to inherited first_line_indent must produce 228600, and replacing 18 pt with -18 pt must produce -228600. Assigning None to first_line_indent of -17.3 pt must produce None."
+}

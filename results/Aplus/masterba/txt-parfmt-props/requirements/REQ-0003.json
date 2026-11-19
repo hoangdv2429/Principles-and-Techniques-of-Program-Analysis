@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0003",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L27-L36",
+  "status": "active",
+  "text": "Assigning WD_ALIGN_PARAGRAPH.CENTER to inherited alignment, WD_ALIGN_PARAGRAPH.RIGHT to centered alignment, or None to right alignment must cause paragraph_format.alignment to return the assigned value."
+}

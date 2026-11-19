@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0015",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L93-L103",
+  "status": "active",
+  "text": "Assigning WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule when the paragraph has 14 pt spacing must retain a line_spacing value of 177800 and return WD_LINE_SPACING.AT_LEAST as the rule."
+}

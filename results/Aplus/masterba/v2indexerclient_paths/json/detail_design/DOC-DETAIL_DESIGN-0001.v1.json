@@ -1,0 +1,434 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve asset balances",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: retrieve balances corresponding to a specified asset. Public operation: Retrieve asset balances; input: specified asset; output: balances corresponding to that asset; errors: open. Collaborator: Retrieve asset balances processing. Rule: returned balances must correspond to the specified asset. Asset identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve asset balances processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Accept the specified asset. 2. Identifier format and validation rules remain open. 3. Retrieve balances corresponding to the specified asset. 4. Return those balances; result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve asset transactions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: retrieve transactions associated with a specified asset, optionally restricted to transactions involving account rekeying. Public operation: Retrieve asset transactions; inputs: specified asset and selection of the account rekeying restriction; output: matching transactions; errors: open. Collaborator: Retrieve asset transactions processing. Rules: every returned transaction must be associated with the specified asset; when the restriction is selected, it must also involve account rekeying. Asset identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve asset transactions processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Accept the specified asset and selection of the account rekeying restriction. 2. Asset identifier format and validation rules remain open. 3. Retrieve transactions associated with the specified asset. 4. Account rekeying restriction selected branch: retain only transactions that also involve account rekeying. Restriction unselected branch: apply no account rekeying restriction. 5. Return the matching transactions; result limits and response time remain open. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve account transactions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: retrieve transactions associated with a specified account, optionally restricted to transactions involving account rekeying. Public operation: Retrieve account transactions; inputs: specified account and selection of the account rekeying restriction; output: matching transactions; errors: open. Collaborator: Retrieve account transactions processing. Rules: every returned transaction must be associated with the specified account; when the restriction is selected, it must also involve account rekeying. Account identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account transactions processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Accept the specified account and selection of the account rekeying restriction. 2. Account identifier format and validation rules remain open. 3. Retrieve transactions associated with the specified account. 4. Account rekeying restriction selected branch: retain only transactions that also involve account rekeying. Restriction unselected branch: apply no account rekeying restriction. 5. Return the matching transactions; result limits and response time remain open. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve block",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: retrieve the block corresponding to a specified blockchain round, optionally returning only its header. Public operation: Retrieve block; inputs: specified blockchain round and header-only selection; output: corresponding block or its header alone; errors: open. Collaborator: Retrieve block processing. Rule: a header-only output contains the corresponding block's header without the rest of the block. Blockchain round range, response size limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve block processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Accept the specified blockchain round and header-only selection. 2. Blockchain round range and validation rules remain open. 3. Retrieve the block corresponding to the specified blockchain round. 4. Header-only selected branch: return that block's header without the rest of the block. Header-only unselected branch: return the corresponding block. 5. Response size limits and response time remain open. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve account information",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: retrieve information corresponding to a specified account, supporting a specified blockchain round and category exclusions. Public operation: Retrieve account information; inputs: specified account, blockchain round when specified, and individual or combined exclusion selections for asset holdings, created assets, application local states and created applications; output: corresponding account information with every selected category omitted; errors: open. Collaborator: Retrieve account information processing. Rules: information must reflect the blockchain round when specified; each exclusion operates independently. Account identifier format, blockchain round range, historical information availability, response size limits and response time are open. When no blockchain round is specified, the Basic Design does not determine which round the module should use. Round selection for that case remains open; no default round or round-specific expected result is defined.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account information processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Accept the specified account, blockchain round when specified, and category exclusion selections. 2. Account identifier format, blockchain round range and validation rules remain open. 3. Blockchain round specified branch: retrieve account information reflecting that round, subject to historical information availability remaining open. Blockchain round unspecified branch: retrieve corresponding account information, but the Basic Design does not determine the round-selection rule. That rule and the round reflected in this branch's output remain open; no default round is defined. 4. For each category independently—asset holdings, created assets, application local states and created applications—exclusion selected branch: omit that category from output; exclusion unselected branch: perform no omission for that category. Apply all selected exclusions in combination. 5. Return the account information; response size limits and response time remain open. Error handling, including unavailable historical information, and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve asset information",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: retrieve information corresponding to a specified asset. Public operation: Retrieve asset information; input: specified asset; output: information corresponding to that asset; errors: open. Collaborator: Retrieve asset information processing. Rule: returned information must correspond to the specified asset. Asset identifier format, returned information fields, response size limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve asset information processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Accept the specified asset. 2. Asset identifier format and validation rules remain open. 3. Retrieve information corresponding to the specified asset. 4. Return that information; returned information fields, response size limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Search accounts",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: search blockchain accounts using supplied account search criteria, including online restriction and authenticating address, and apply category exclusions. Public operation: Search accounts; inputs: account search criteria, online restriction selection, authenticating address when supplied, and individual or combined exclusion selections for asset holdings, created assets, application local states and created applications; output: matching blockchain accounts with selected categories omitted from each account; errors: open. Collaborator: Search accounts processing. Rules: each returned account must satisfy all supplied restrictions; every selected category must be omitted from every returned account. Other search criteria, authenticating address format, the definition of online, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Search accounts processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Accept account search criteria, online restriction selection, authenticating address when supplied, and category exclusion selections. 2. Authenticating address format, other search criteria and validation rules remain open. 3. Match accounts against supplied criteria. Online restriction selected branch: require each match to be online; the definition of online remains open. Online restriction unselected branch: apply no online restriction. Authenticating address supplied branch: require each match to satisfy that authenticating address restriction. Authenticating address absent branch: apply no authenticating address restriction. Apply supplied restrictions together. 4. For each category independently—asset holdings, created assets, application local states and created applications—exclusion selected branch: omit that category from each returned account; exclusion unselected branch: perform no omission for that category. Apply all selected exclusions in combination. 5. Return matching accounts; result limits and response time remain open. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Search transactions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "Responsibility: search blockchain transactions using supplied criteria, supporting transaction group and account rekeying restrictions. Public operation: Search transactions; inputs: transaction search criteria, transaction group when specified, and selection of the account rekeying restriction; output: matching blockchain transactions; errors: open. Collaborator: Search transactions processing. Rule: every returned transaction must satisfy all supplied restrictions, including both transaction group and account rekeying when both are supplied. Other search criteria, transaction group format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Search transactions processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Accept transaction search criteria, transaction group when specified, and selection of the account rekeying restriction. 2. Transaction group format, other search criteria and validation rules remain open. 3. Match transactions against supplied criteria. Transaction group specified branch: require each match to belong to the specified transaction group. Transaction group unspecified branch: apply no transaction group restriction. Account rekeying restriction selected branch: require each match to involve account rekeying. Restriction unselected branch: apply no account rekeying restriction. Apply supplied restrictions together. 4. Return matching transactions; result limits and response time remain open. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Search block headers",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: support searching for known blockchain block headers and returning matches. Public operation: Search block headers; input: block header search criteria; output: matching blockchain block headers; errors: open. Collaborator: Search block headers processing. Rule: outputs must match the supplied criteria, but the SRS identifies no supported search criterion, input format or matching rule; none is defined here. Result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Search block headers processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Accept block header search criteria; supported criteria and input formats remain open. 2. Validation remains open because supported criteria and formats are unidentified. 3. Search for matching blockchain block headers; criterion-specific matching rules remain open and are not defined here. 4. Return matching block headers; result limits and response time remain open. No criterion-specific processing branch is defined. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Search assets",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "Responsibility: support searching for known blockchain assets and returning matches. Public operation: Search assets; input: asset search criteria; output: matching blockchain assets; errors: open. Collaborator: Search assets processing. Rule: outputs must match the supplied criteria, but the SRS identifies no supported search criterion, input format or matching rule; none is defined here. Result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Search assets processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Accept asset search criteria; supported criteria and input formats remain open. 2. Validation remains open because supported criteria and formats are unidentified. 3. Search for matching blockchain assets; criterion-specific matching rules remain open and are not defined here. 4. Return matching assets; result limits and response time remain open. No criterion-specific processing branch is defined. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Search applications",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: search applications by application identifier or creator. Public operation: Search applications; inputs: application identifier or creator; output: applications matching the supplied application identifier or created by the supplied creator, respectively; errors: open. Collaborator: Search applications processing. Rules: application identifier searches match that identifier; creator searches return applications created by that creator. Behavior when both criteria are supplied, identifier and creator formats, result limits and response time are open. When neither application identifier nor creator is supplied, the Basic Design does not determine what the module should return or report. Acceptance or rejection of that request, any returned applications and any error outcome remain open; no observable result is defined for that case.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Search applications processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Accept application search inputs. 2. Application identifier and creator formats and validation rules remain open. 3. Application identifier only branch: retrieve applications matching the supplied application identifier. Creator only branch: retrieve applications created by the supplied creator. Both criteria supplied branch: behavior remains open; no combination rule is defined. Neither criterion supplied branch: the Basic Design does not determine processing or an observable result. Whether this branch performs a search or rejects the request, and what applications or error it returns or reports, remain open. 4. For the defined search branches, return matching applications; result limits and response time remain open. No output or error outcome is defined for the neither criterion supplied branch. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.23",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve application information",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "Responsibility: retrieve information corresponding to a specified application. Public operation: Retrieve application information; input: specified application; output: information corresponding to that application; errors: open. Collaborator: Retrieve application information processing. Rule: returned information must correspond to the specified application. Application identifier format, returned information fields, response size limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.24",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve application information processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "1. Accept the specified application. 2. Application identifier format and validation rules remain open. 3. Retrieve information corresponding to the specified application. 4. Return that information; returned information fields, response size limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.25",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve application box",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ],
+        "spec": "Responsibility: retrieve a named box belonging to a specified application. Public operation: Retrieve application box; inputs: specified application and box name; output: the box with that name belonging to that application; errors: open. Collaborator: Retrieve application box processing. Rule: the returned box must satisfy both the application and box name selections. Application identifier format, box name format and length, response size limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.26",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve application box processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ],
+        "spec": "1. Accept the specified application and box name. 2. Application identifier format, box name format and length, and validation rules remain open. 3. Retrieve the box with the specified name belonging to the specified application. 4. Return that box; response size limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.27",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "List application boxes",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ],
+        "spec": "Responsibility: list boxes belonging to a specified application. Public operation: List application boxes; input: specified application; output: listing matching the boxes belonging to that application; errors: open. Collaborator: List application boxes processing. Rule: listed boxes must belong to the specified application. Application identifier format, listing fields, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.28",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "List application boxes processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ],
+        "spec": "1. Accept the specified application. 2. Application identifier format and validation rules remain open. 3. Retrieve a listing matching the boxes belonging to the specified application. 4. Return the listing; listing fields, result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.29",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve application logs",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ],
+        "spec": "Responsibility: retrieve logs belonging to a specified application. Public operation: Retrieve application logs; input: specified application; output: logs belonging to that application; errors: open. Collaborator: Retrieve application logs processing. Rule: every returned log must belong to the specified application. Application identifier format, log selection range, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.30",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve application logs processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ],
+        "spec": "1. Accept the specified application. 2. Application identifier format and validation rules remain open. 3. Retrieve logs belonging to the specified application; log selection range remains open. 4. Return the logs; result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.31",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve account asset holdings",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ],
+        "spec": "Responsibility: retrieve asset holdings of a specified account. Public operation: Retrieve account asset holdings; input: specified account; output: asset holdings matching the holdings of that account; errors: open. Collaborator: Retrieve account asset holdings processing. Rule: returned asset holdings must match the specified account's holdings. Account identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.32",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account asset holdings processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ],
+        "spec": "1. Accept the specified account. 2. Account identifier format and validation rules remain open. 3. Retrieve asset holdings matching the holdings of the specified account. 4. Return those asset holdings; result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.33",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve account created assets",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ],
+        "spec": "Responsibility: retrieve assets created by a specified account. Public operation: Retrieve account created assets; input: specified account; output: assets created by that account; errors: open. Collaborator: Retrieve account created assets processing. Rule: every returned asset must have been created by the specified account. Account identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.34",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account created assets processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ],
+        "spec": "1. Accept the specified account. 2. Account identifier format and validation rules remain open. 3. Retrieve assets created by the specified account. 4. Return those assets; result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.35",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve account application local states",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ],
+        "spec": "Responsibility: retrieve application local states corresponding to a specified account. Public operation: Retrieve account application local states; input: specified account; output: application local states corresponding to that account; errors: open. Collaborator: Retrieve account application local states processing. Rule: every returned application local state must correspond to the specified account. Account identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.36",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account application local states processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ],
+        "spec": "1. Accept the specified account. 2. Account identifier format and validation rules remain open. 3. Retrieve application local states corresponding to the specified account. 4. Return those application local states; result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.37",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Retrieve account created applications",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ],
+        "spec": "Responsibility: retrieve applications created by a specified account. Public operation: Retrieve account created applications; input: specified account; output: applications created by that account; errors: open. Collaborator: Retrieve account created applications processing. Rule: every returned application must have been created by the specified account. Account identifier format, result limits and response time are open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.38",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account created applications processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ],
+        "spec": "1. Accept the specified account. 2. Account identifier format and validation rules remain open. 3. Retrieve applications created by the specified account. 4. Return those applications; result limits and response time remain open. No optional processing branch is specified. Error handling and all error exits remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

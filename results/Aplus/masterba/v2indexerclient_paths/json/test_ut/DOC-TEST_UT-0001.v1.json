@@ -1,0 +1,706 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.17",
+        "reason": "no measurable criterion: no supported block header search criterion, input format or matching rule is identified, so a concrete matching input and independently verifiable expected match cannot be specified."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.18",
+        "reason": "no measurable criterion: supported block header search criteria, input formats and criterion-specific matching rules are unidentified, preventing a concrete processing test with a verifiable match."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.19",
+        "reason": "no measurable criterion: no supported asset search criterion, input format or matching rule is identified, so a concrete matching input and independently verifiable expected match cannot be specified."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.20",
+        "reason": "no measurable criterion: supported asset search criteria, input formats and criterion-specific matching rules are unidentified, preventing a concrete processing test with a verifiable match."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The processing collaborator receives A, and the module returns its balance fixture for A.",
+        "input": "Specified asset A.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Its processing collaborator returns a fixture containing balances for asset A.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve asset balances with A.",
+          "Capture the returned balances."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned balances correspond to A; no balance for B is returned.",
+        "input": "Specified asset A.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated with a retrieval fixture containing distinguishable balances for assets A and B. A is an accepted fixture identifier.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve asset balances processing with A.",
+          "Inspect the returned balances."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Each invocation passes A and the corresponding restriction selection to processing and returns that invocation's fixture. Selected results involve both A and account rekeying; unselected results include the supplied non-rekeying transaction for A.",
+        "input": "Two invocations for asset A: restriction selected; restriction unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Its processing collaborator supplies distinguishable matching results for asset A with and without the rekeying restriction.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve asset transactions with the restriction selected.",
+          "Invoke Retrieve asset transactions with the restriction unselected.",
+          "Inspect each collaborator invocation.",
+          "Compare each returned result with its collaborator fixture."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "With the restriction selected, T1 qualifies and T2 and T3 do not. With it unselected, both T1 and T2 qualify and T3 does not. The unselected branch does not remove T2 because it lacks rekeying.",
+        "input": "Two invocations for asset A: restriction selected; restriction unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has retrieval fixtures containing T1 associated with A and involving rekeying, T2 associated with A without rekeying, and T3 associated with B and involving rekeying.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve asset transactions processing with the restriction selected.",
+          "Execute Retrieve asset transactions processing with the restriction unselected.",
+          "Inspect each returned transaction set."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Each invocation passes A and the corresponding restriction selection to processing and returns that invocation's fixture. Selected results involve both A and account rekeying; unselected results include the supplied non-rekeying transaction for A.",
+        "input": "Two invocations for account A: restriction selected; restriction unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Its processing collaborator supplies distinguishable matching results for account A with and without the rekeying restriction.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account transactions with the restriction selected.",
+          "Invoke Retrieve account transactions with the restriction unselected.",
+          "Inspect each collaborator invocation.",
+          "Compare each returned result with its collaborator fixture."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "With the restriction selected, T1 qualifies and T2 and T3 do not. With it unselected, both T1 and T2 qualify and T3 does not. The unselected branch does not remove T2 because it lacks rekeying.",
+        "input": "Two invocations for account A: restriction selected; restriction unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has retrieval fixtures containing T1 associated with account A and involving rekeying, T2 associated with A without rekeying, and T3 associated with account B and involving rekeying.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account transactions processing with the restriction selected.",
+          "Execute Retrieve account transactions processing with the restriction unselected.",
+          "Inspect each returned transaction set."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Processing receives R and the corresponding selection. The selected invocation returns H without non-header content. The unselected invocation returns B, including its non-header content.",
+        "input": "Two invocations for round R: header-only selected; header-only unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing returns block B for fixture round R on a full-block request and its distinguishable header H on a header-only request. B contains H and non-header content.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve block with header-only selected.",
+          "Invoke Retrieve block with header-only unselected.",
+          "Inspect each collaborator invocation.",
+          "Inspect each returned result."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The selected invocation returns only H from B. The unselected invocation returns B with its non-header content. Neither result comes from the other round's block.",
+        "input": "Two invocations for round R: header-only selected; header-only unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval supplies block B for accepted fixture round R and a different block for another round. B contains distinguishable header H and non-header content.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve block processing with header-only selected.",
+          "Execute Retrieve block processing with header-only unselected.",
+          "Inspect each returned result."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Each invocation passes A, the specified round and the exact exclusion selections to processing. Output corresponds to A at that round. Every selected category is absent, and each unselected category supplied in the fixture remains present.",
+        "input": "Account A; each round R1 and R2; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection, including the empty subset.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing fixtures provide distinguishable information for account A at available fixture rounds R1 and R2, including all four excludable categories.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account information separately for each input combination.",
+          "Inspect each collaborator invocation.",
+          "Compare each output with the corresponding processing fixture."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The module returns the supplied information for A with all four categories retained. No particular blockchain round is asserted.",
+        "input": "Account A; no blockchain round; no exclusions.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies information corresponding to account A when no round is supplied, with all four excludable categories present.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account information without a round.",
+          "Inspect the returned information."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Information corresponds to A at the specified round. Exactly the selected categories are omitted; unselected categories remain present with their fixture contents. Combined selections omit every selected category.",
+        "input": "Account A; each round R1 and R2; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection, including the empty subset.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures provide different information for account A at available fixture rounds R1 and R2, with all four excludable categories populated.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account information processing separately for each input combination.",
+          "Inspect each returned result."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Each result corresponds to A. Every selected category is absent and every unselected fixture category is retained. No particular round selection is asserted.",
+        "input": "Account A; no blockchain round; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval without a supplied round provides information for account A containing all four excludable categories.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account information processing separately for each exclusion subset without a round.",
+          "Inspect each returned result."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Processing receives A, and the module returns its information fixture for A.",
+        "input": "Specified asset A.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing returns a distinguishable information fixture corresponding to asset A.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve asset information with A.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Returned information corresponds to A and does not substitute B's fixture. No particular information field set is asserted.",
+        "input": "Accepted fixture asset A.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures distinguish information corresponding to assets A and B.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve asset information processing with A.",
+          "Inspect the returned information."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Processing receives the supplied restrictions and exact exclusions. The module returns the corresponding fixture. When X is supplied, every returned account satisfies X. Every selected category is absent from every returned account; unselected fixture categories remain present.",
+        "input": "Authenticating address X supplied or absent; online restriction unselected; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing provides fixtures of accounts satisfying authenticating address X, including populated instances of all four excludable categories.",
+        "status": "active",
+        "steps": [
+          "Invoke Search accounts separately for each input combination.",
+          "Inspect each collaborator invocation.",
+          "Compare each output with its processing fixture."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "Both restrictions are passed together to processing, and the module returns the supplied fixture satisfying both restrictions according to the fixture oracle.",
+        "input": "Online restriction selected; authenticating address X; no category exclusions.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a matching account fixture for a request with the online restriction selected and authenticating address X supplied. Online classification is provided by the fixture oracle; this test does not define online.",
+        "status": "active",
+        "steps": [
+          "Invoke Search accounts with the supplied restrictions.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the processing fixture."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "When X is supplied, only candidates satisfying X qualify. When it is absent, no authenticating address restriction is applied. No online restriction is applied. In every returned account, all selected categories are omitted and all unselected fixture categories are retained.",
+        "input": "Authenticating address X supplied or absent; online restriction unselected; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Candidate accounts include accounts satisfying X and accounts satisfying a different authenticating address. Each candidate has all four excludable categories.",
+        "status": "active",
+        "steps": [
+          "Execute Search accounts processing separately for each input combination.",
+          "Inspect each returned account set.",
+          "Inspect category presence in each returned account."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "Only candidates classified online by the oracle qualify. When X is also supplied, each qualifying account satisfies X as well. With X absent, no authenticating address restriction is applied.",
+        "input": "Online restriction selected; authenticating address X supplied or absent; no exclusions.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. A supplied classification oracle marks candidates as online or not online without defining that business classification. Candidates cover all combinations of that classification and satisfaction of authenticating address X.",
+        "status": "active",
+        "steps": [
+          "Execute Search accounts processing separately for each input.",
+          "Inspect each returned account set."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "Each restriction combination is passed unchanged to processing, and the corresponding fixture is returned. Results satisfy every supplied restriction; when both are supplied, each returned transaction belongs to G and involves rekeying.",
+        "input": "All four combinations of transaction group G supplied or absent and account rekeying restriction selected or unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies distinguishable matching transaction fixtures for each combination of group G supplied or absent and rekeying selected or unselected.",
+        "status": "active",
+        "steps": [
+          "Invoke Search transactions separately for each input combination.",
+          "Inspect each collaborator invocation.",
+          "Compare each output with its processing fixture."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "With G supplied, only transactions belonging to G qualify; with G absent, no group restriction is applied. With rekeying selected, only transactions involving rekeying qualify; with it unselected, no rekeying restriction is applied. When both restrictions are supplied, only transactions satisfying both qualify.",
+        "input": "All four combinations of transaction group G supplied or absent and account rekeying restriction selected or unselected.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Candidate transactions cover all four combinations of belonging to group G or another group and involving rekeying or not involving rekeying.",
+        "status": "active",
+        "steps": [
+          "Execute Search transactions processing separately for each input combination.",
+          "Inspect each returned transaction set."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The identifier-only invocation passes P and returns its matching application fixture. The creator-only invocation passes C and returns its fixture of applications created by C.",
+        "input": "Two invocations: application identifier P only; creator C only.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies an application fixture matching application identifier P and a separate fixture of applications created by creator C.",
+        "status": "active",
+        "steps": [
+          "Invoke Search applications with application identifier P only.",
+          "Invoke Search applications with creator C only.",
+          "Inspect each collaborator invocation.",
+          "Compare each output with its processing fixture."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "For identifier P only, applications qualify only if their identifier matches P. For creator C only, applications qualify only if created by C, including the fixture with a different identifier. No rule for both or neither criterion is asserted.",
+        "input": "Two invocations: accepted fixture application identifier P only; accepted fixture creator C only.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Candidate applications include P created by C, another application created by C, and an application created by another creator.",
+        "status": "active",
+        "steps": [
+          "Execute Search applications processing with application identifier P only.",
+          "Execute Search applications processing with creator C only.",
+          "Inspect each returned application set."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "Processing receives P, and the module returns its information fixture corresponding to P.",
+        "input": "Specified application P.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing returns a distinguishable information fixture for application P.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve application information with P.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "Returned information corresponds to P and does not substitute Q's fixture. No particular information field set is asserted.",
+        "input": "Accepted fixture application P.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures distinguish information for applications P and Q.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve application information processing with P.",
+          "Inspect the returned information."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.24"
+        ]
+      },
+      {
+        "expected": "Processing receives both P and N, and the module returns the fixture for box N belonging to P.",
+        "input": "Application P and box name N.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a distinguishable box fixture with name N belonging to application P.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve application box with P and N.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.25"
+        ]
+      },
+      {
+        "expected": "The returned box is N belonging to P. Neither the differently named box in P nor the box named N in Q is substituted.",
+        "input": "Accepted fixture application P and box name N.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures contain box N in application P, a different box in P, and a distinguishable box also named N in application Q.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve application box processing with P and N.",
+          "Inspect the returned box."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.26"
+        ]
+      },
+      {
+        "expected": "Processing receives P, and the module returns its listing fixture of boxes belonging to P.",
+        "input": "Specified application P.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a listing fixture of boxes belonging to application P.",
+        "status": "active",
+        "steps": [
+          "Invoke List application boxes with P.",
+          "Inspect the collaborator invocation.",
+          "Compare the returned listing with the fixture."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.27"
+        ]
+      },
+      {
+        "expected": "Listed boxes belong to P; no box belonging only to Q is listed. No unspecified listing fields or result limit are asserted.",
+        "input": "Accepted fixture application P.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures distinguish boxes belonging to application P from boxes belonging to Q.",
+        "status": "active",
+        "steps": [
+          "Execute List application boxes processing with P.",
+          "Inspect the returned listing."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.28"
+        ]
+      },
+      {
+        "expected": "Processing receives P, and the module returns its supplied log fixture belonging to P.",
+        "input": "Specified application P.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a nonempty fixture of logs belonging to application P.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve application logs with P.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.29"
+        ]
+      },
+      {
+        "expected": "Every returned log belongs to P; no log belonging only to Q is returned. No unspecified log selection range is asserted.",
+        "input": "Accepted fixture application P.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures distinguish logs belonging to applications P and Q.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve application logs processing with P.",
+          "Inspect the returned logs."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.30"
+        ]
+      },
+      {
+        "expected": "Processing receives A, and the module returns its supplied fixture matching A's holdings.",
+        "input": "Specified account A.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a distinguishable fixture of account A's asset holdings.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account asset holdings with A.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.31"
+        ]
+      },
+      {
+        "expected": "Returned holdings match A's supplied holdings, including their fixture values; B's holdings are not substituted.",
+        "input": "Accepted fixture account A.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures distinguish account A's holdings from account B's holdings, including different holdings of the same asset.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account asset holdings processing with A.",
+          "Compare the returned holdings with A's retrieval fixture."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.32"
+        ]
+      },
+      {
+        "expected": "Processing receives A, and the module returns its supplied fixture of assets created by A.",
+        "input": "Specified account A.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies an asset fixture created by account A.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account created assets with A.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.33"
+        ]
+      },
+      {
+        "expected": "Every returned asset was created by A. Assets created by B do not qualify, including the asset held by A but created by B.",
+        "input": "Accepted fixture account A.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures contain assets created by A and assets created by B, including an asset held by A but created by B.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account created assets processing with A.",
+          "Inspect the returned assets."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.34"
+        ]
+      },
+      {
+        "expected": "Processing receives A, and the module returns its supplied application local state fixture corresponding to A.",
+        "input": "Specified account A.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a distinguishable fixture of application local states corresponding to account A.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account application local states with A.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.35"
+        ]
+      },
+      {
+        "expected": "Every returned local state corresponds to A. B's local states are not substituted, including those for an application also used by A.",
+        "input": "Accepted fixture account A.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures distinguish application local states for A and B, including different local states for the same application.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account application local states processing with A.",
+          "Inspect the returned local states."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.36"
+        ]
+      },
+      {
+        "expected": "Processing receives A, and the module returns its supplied fixture of applications created by A.",
+        "input": "Specified account A.",
+        "item_id": "DOC-TEST_UT-0001#item.37",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The module is isolated. Processing supplies a fixture of applications created by account A.",
+        "status": "active",
+        "steps": [
+          "Invoke Retrieve account created applications with A.",
+          "Inspect the collaborator invocation.",
+          "Compare the output with the fixture."
+        ],
+        "test_id": "TC-UT-0037",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.37"
+        ]
+      },
+      {
+        "expected": "Every returned application was created by A. Applications created by B do not qualify, including the application used by A but created by B.",
+        "input": "Accepted fixture account A.",
+        "item_id": "DOC-TEST_UT-0001#item.38",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated. Retrieval fixtures contain applications created by A and applications created by B, including an application used by A but created by B.",
+        "status": "active",
+        "steps": [
+          "Execute Retrieve account created applications processing with A.",
+          "Inspect the returned applications."
+        ],
+        "test_id": "TC-UT-0038",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.38"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

@@ -15,7 +15,7 @@ for c in $(cat $C/ORDER); do
 import json; p=set(json.loads(l)['instance_id'] for l in open('$pred'))
 print('\n'.join(i.strip() for i in open('$C/$c.ids.txt') if i.strip() in p))" > $W/eval-$arm-$c.ids
     [ -s $W/eval-$arm-$c.ids ] || continue
-    step eval-$arm-$c evalrun $p $pred $W/eval-$arm-$c.ids E1-$arm-$c $(workers $c)
+    step eval-$arm-$c evalrun $p $pred $W/eval-$arm-$c.ids $EXP-$arm-$c $(workers $c)
   done
 done
 touch $O/EVAL.finished

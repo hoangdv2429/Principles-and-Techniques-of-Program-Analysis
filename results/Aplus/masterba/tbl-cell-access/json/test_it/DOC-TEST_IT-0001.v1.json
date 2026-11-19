@@ -1,0 +1,97 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Design item 1 reports exactly '1 2 3 4 5 6 7 8 9'. Receiving design item 2 reports exactly '1 4 7 2 5 8 3 6 9'. Receiving design item 3 returns exactly '5', matching the center position in both sequences.",
+        "input": "Uniform-cell table; row index 1; column index 1.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table containing only uniform cells is available to all three access functions.",
+        "status": "active",
+        "steps": [
+          "Supply the table to row cell sequence access, design item 1.",
+          "Through the integration harness, pass the same table used by design item 1 to column cell sequence access, design item 2.",
+          "Through the integration harness, pass the same table used by design item 2 and indices (1, 1) to indexed cell access, design item 3."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Design item 1 reports exactly '1 2 3 4 4 6 7 8 9'. Receiving design item 2 reports exactly '1 4 7 2 4 8 3 6 9'. Both sequences contain nine space-separated values and repeat '4' at positions covered by the horizontal span. Receiving design item 3 returns exactly '4', matching the specified covered position in both sequences.",
+        "input": "Horizontal-span table; row index 1; column index 1.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table containing a horizontal span is available to all three access functions.",
+        "status": "active",
+        "steps": [
+          "Supply the table to row cell sequence access, design item 1.",
+          "Through the integration harness, pass the same table used by design item 1 to column cell sequence access, design item 2.",
+          "Through the integration harness, pass the same table used by design item 2 and indices (1, 1) to indexed cell access, design item 3."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Design item 1 reports exactly '1 2 3 4 5 6 7 5 9'. Receiving design item 2 reports exactly '1 4 7 2 5 5 3 6 9'. Both sequences contain nine space-separated values and repeat '5' at positions covered by the vertical span. Receiving design item 3 returns exactly '5', matching the specified covered position in both sequences.",
+        "input": "Vertical-span table; row index 2; column index 1.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table containing a vertical span is available to all three access functions.",
+        "status": "active",
+        "steps": [
+          "Supply the table to row cell sequence access, design item 1.",
+          "Through the integration harness, pass the same table used by design item 1 to column cell sequence access, design item 2.",
+          "Through the integration harness, pass the same table used by design item 2 and indices (2, 1) to indexed cell access, design item 3."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Design item 1 reports exactly '1 2 3 4 4 6 4 4 9'. Receiving design item 2 reports exactly '1 4 4 2 4 4 3 6 9'. Both sequences contain nine space-separated values and repeat '4' at positions covered by the combined span. Receiving design item 3 returns exactly '4', matching the specified covered position in both sequences.",
+        "input": "Combined-span table; row index 2; column index 1.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table containing a combined span is available to all three access functions.",
+        "status": "active",
+        "steps": [
+          "Supply the table to row cell sequence access, design item 1.",
+          "Through the integration harness, pass the same table used by design item 1 to column cell sequence access, design item 2.",
+          "Through the integration harness, pass the same table used by design item 2 and indices (2, 1) to indexed cell access, design item 3."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

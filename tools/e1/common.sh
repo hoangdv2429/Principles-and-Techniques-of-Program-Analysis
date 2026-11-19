@@ -1,8 +1,9 @@
 # Dùng chung cho E1. source common.sh
 source ~/work/env.sh
 export CODEX_HOME=$HOME/work/codex-home
-O=$HOME/work/results/E1; T=$HOME/work/tools/overnight; W=$HOME/r2t-work/E1
-I=$O/inputs; C=$I/chunks; mkdir -p $O $W; cd $HOME/r2t-work
+EXP=${EXP:-E1}   # tên thí nghiệm: E1, E1r2 (lượt lặp 2), ...
+O=$HOME/work/results/$EXP; T=$HOME/work/tools/overnight; W=$HOME/r2t-work/$EXP
+I=${INPUTS:-$O/inputs}; C=$I/chunks; mkdir -p $O $W; cd $HOME/r2t-work
 step() {  # step NAME CMD... : chạy, ghi log + thời gian; bỏ qua nếu đã xong (chạy lại = tiếp tục)
   local n=$1; shift
   if [ -f $O/$n.done ]; then return 0; fi

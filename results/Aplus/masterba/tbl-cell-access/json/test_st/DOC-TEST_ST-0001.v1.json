@@ -1,0 +1,209 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The system reports exactly '1 2 3 4 5 6 7 8 9'.",
+        "input": "The uniform-cell table and a request for its row cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing only uniform cells is available.",
+        "status": "active",
+        "steps": [
+          "Access the row cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 2 3 4 4 6 7 8 9'.",
+        "input": "The horizontal-span table and a request for its row cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a horizontal span is available.",
+        "status": "active",
+        "steps": [
+          "Access the row cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 2 3 4 5 6 7 5 9'.",
+        "input": "The vertical-span table and a request for its row cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Access the row cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 2 3 4 4 6 4 4 9'.",
+        "input": "The combined-span table and a request for its row cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a combined span is available.",
+        "status": "active",
+        "steps": [
+          "Access the row cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 4 7 2 5 8 3 6 9'.",
+        "input": "The uniform-cell table and a request for its column cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing only uniform cells is available.",
+        "status": "active",
+        "steps": [
+          "Access the column cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 4 7 2 4 8 3 6 9'.",
+        "input": "The horizontal-span table and a request for its column cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a horizontal span is available.",
+        "status": "active",
+        "steps": [
+          "Access the column cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 4 7 2 5 5 3 6 9'.",
+        "input": "The vertical-span table and a request for its column cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Access the column cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The system reports exactly '1 4 4 2 4 4 3 6 9'.",
+        "input": "The combined-span table and a request for its column cell sequences.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a combined span is available.",
+        "status": "active",
+        "steps": [
+          "Access the column cell sequences of the specified table."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The system returns exactly '5'.",
+        "input": "The uniform-cell table; row index 1; column index 1.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing only uniform cells is available.",
+        "status": "active",
+        "steps": [
+          "Access the cell at row index 1 and column index 1."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The system returns exactly '4'.",
+        "input": "The horizontal-span table; row index 1; column index 1.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a horizontal span is available.",
+        "status": "active",
+        "steps": [
+          "Access the cell at row index 1 and column index 1."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The system returns exactly '5'.",
+        "input": "The vertical-span table; row index 2; column index 1.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Access the cell at row index 2 and column index 1."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The system returns exactly '4'.",
+        "input": "The combined-span table; row index 2; column index 1.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The specified 3×3 table containing a combined span is available.",
+        "status": "active",
+        "steps": [
+          "Access the cell at row index 2 and column index 1."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

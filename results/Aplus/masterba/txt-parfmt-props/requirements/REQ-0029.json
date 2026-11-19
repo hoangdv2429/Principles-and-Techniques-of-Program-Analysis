@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0029",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L160-L175",
+  "status": "active",
+  "text": "Assigning True to inherited page_break_before, False to On, or None to Off must cause paragraph_format.page_break_before to return the assigned value."
+}

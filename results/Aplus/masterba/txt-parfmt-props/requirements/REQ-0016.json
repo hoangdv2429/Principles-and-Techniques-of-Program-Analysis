@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0016",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L93-L104",
+  "status": "active",
+  "text": "Assigning None to paragraph_format.line_spacing_rule when the paragraph has 14 pt spacing must produce a line_spacing value of 1.1666 and a line_spacing_rule of WD_LINE_SPACING.MULTIPLE."
+}

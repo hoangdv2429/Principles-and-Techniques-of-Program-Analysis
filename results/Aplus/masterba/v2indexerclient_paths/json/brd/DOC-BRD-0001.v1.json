@@ -1,0 +1,316 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Users must be able to retrieve balances for a specified asset.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L12-L12",
+        "status": "active",
+        "title": "Asset balance inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve transactions associated with a specified asset.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve transactions associated with a specified account.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve a block for a specified blockchain round.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L67-L67",
+        "status": "active",
+        "title": "Block inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve information about a specified account.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L75-L75",
+        "status": "active",
+        "title": "Account inquiry"
+      },
+      {
+        "description": "Users must be able to request account information for a specified blockchain round.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L75-L75",
+        "status": "active",
+        "title": "Historical account inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve information about a specified asset.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L84-L84",
+        "status": "active",
+        "title": "Asset inquiry"
+      },
+      {
+        "description": "Users must be able to search blockchain accounts.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L92-L92",
+        "status": "active",
+        "title": "Account search"
+      },
+      {
+        "description": "Users must be able to restrict account searches to online accounts.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L105-L105",
+        "status": "active",
+        "title": "Online account selection"
+      },
+      {
+        "description": "Users must be able to search blockchain transactions.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search"
+      },
+      {
+        "description": "Users must be able to restrict transaction searches to a specified transaction group.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction group selection"
+      },
+      {
+        "description": "Users must be able to search blockchain block headers.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header search"
+      },
+      {
+        "description": "Users must be able to search blockchain assets.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L155-L155",
+        "status": "active",
+        "title": "Asset search"
+      },
+      {
+        "description": "Users must be able to restrict an asset's transaction inquiry to transactions involving account rekeying.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L167-L172",
+        "status": "active",
+        "title": "Rekeyed asset transaction selection"
+      },
+      {
+        "description": "Users must be able to restrict an account's transaction inquiry to transactions involving account rekeying.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L175-L180",
+        "status": "active",
+        "title": "Rekeyed account transaction selection"
+      },
+      {
+        "description": "Users must be able to search accounts by their authenticating address.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L184-L184",
+        "status": "active",
+        "title": "Authenticating address account selection"
+      },
+      {
+        "description": "Users must be able to restrict transaction searches to transactions involving account rekeying.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L191-L196",
+        "status": "active",
+        "title": "Rekeying transaction search"
+      },
+      {
+        "description": "Users must be able to search applications by application identifier.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L200-L200",
+        "status": "active",
+        "title": "Application search"
+      },
+      {
+        "description": "Users must be able to retrieve information about a specified application.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L209-L209",
+        "status": "active",
+        "title": "Application inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve a specified application's box by its name.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L218-L218",
+        "status": "active",
+        "title": "Application box inquiry"
+      },
+      {
+        "description": "Users must be able to list boxes belonging to a specified application.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L230-L230",
+        "status": "active",
+        "title": "Application box listing"
+      },
+      {
+        "description": "Users must be able to retrieve logs for a specified application.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve asset holdings for a specified account.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account asset holdings inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve assets created by a specified account.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L267-L267",
+        "status": "active",
+        "title": "Account created assets inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve application local states for a specified account.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L281-L281",
+        "status": "active",
+        "title": "Account application local state inquiry"
+      },
+      {
+        "description": "Users must be able to retrieve applications created by a specified account.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L295-L295",
+        "status": "active",
+        "title": "Account created applications inquiry"
+      },
+      {
+        "description": "Users must be able to exclude selected account information from account search results, choosing among asset holdings, created assets, application local states and created applications.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L309-L315",
+        "status": "active",
+        "title": "Account search information exclusions"
+      },
+      {
+        "description": "Users must be able to exclude selected account information from an account inquiry, choosing among asset holdings, created assets, application local states and created applications.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L319-L325",
+        "status": "active",
+        "title": "Account inquiry information exclusions"
+      },
+      {
+        "description": "Users must be able to search applications by their creator.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L329-L329",
+        "status": "active",
+        "title": "Application creator selection"
+      },
+      {
+        "description": "Users must be able to request only the header of a specified block.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/v2indexerclient_paths.md#L343-L343",
+        "status": "active",
+        "title": "Block header inquiry"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

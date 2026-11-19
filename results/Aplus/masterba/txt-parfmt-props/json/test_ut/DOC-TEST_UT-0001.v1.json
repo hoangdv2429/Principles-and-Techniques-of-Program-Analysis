@@ -1,0 +1,447 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned value is a TabStops object.",
+        "input": "Read paragraph_format.tab_stops.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph_format instance is available.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.tab_stops."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The processing step returns the TabStops object supplied for the paragraph.",
+        "input": "Read paragraph_format.tab_stops.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The tab_stops read processing step is isolated; a paragraph_format instance is available, and its collaborator supplies an identifiable TabStops object for the paragraph.",
+        "status": "active",
+        "steps": [
+          "Invoke the tab_stops read processing step for the instance."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT, and None.",
+        "input": "Rows: inherited/read; centered/read; right/read; inherited/assign WD_ALIGN_PARAGRAPH.CENTER; centered/assign WD_ALIGN_PARAGRAPH.RIGHT; right/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated starting alignment.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting alignment.",
+          "For an assignment row, assign its value to paragraph_format.alignment.",
+          "Read paragraph_format.alignment."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT, and None.",
+        "input": "Rows: inherited/read; centered/read; right/read; inherited/assign WD_ALIGN_PARAGRAPH.CENTER; centered/assign WD_ALIGN_PARAGRAPH.RIGHT; right/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The alignment processing step is isolated; each row uses an independent instance in the stated starting state.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting alignment.",
+          "For an assignment row, invoke the alignment assignment processing step with its value.",
+          "Invoke the alignment read processing step."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 304800, 152400, 228600, and None.",
+        "input": "Rows: inherited/read; 24 pt/read; inherited/assign Pt(12); 24 pt/assign Pt(18); 24 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated spacing before the paragraph.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting space_before.",
+          "For an assignment row, assign its value to paragraph_format.space_before.",
+          "Read paragraph_format.space_before."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 304800, 152400, 228600, and None.",
+        "input": "Rows: inherited/read; 24 pt/read; inherited/assign Pt(12); 24 pt/assign Pt(18); 24 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The space_before processing step is isolated; each row uses an independent instance with the stated starting spacing.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting space_before.",
+          "For an assignment row, invoke the space_before assignment processing step with its value.",
+          "Invoke the space_before read processing step."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 533400, 152400, 228600, and None.",
+        "input": "Rows: inherited/read; 42 pt/read; inherited/assign Pt(12); 42 pt/assign Pt(18); 42 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated spacing after the paragraph.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting space_after.",
+          "For an assignment row, assign its value to paragraph_format.space_after.",
+          "Read paragraph_format.space_after."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 533400, 152400, 228600, and None.",
+        "input": "Rows: inherited/read; 42 pt/read; inherited/assign Pt(12); 42 pt/assign Pt(18); 42 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The space_after processing step is isolated; each row uses an independent instance with the stated starting spacing.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting space_after.",
+          "For an assignment row, invoke the space_after assignment processing step with its value.",
+          "Invoke the space_after read processing step."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The read pairs, ordered as line_spacing followed by line_spacing_rule, are respectively: (None, None); (177800, WD_LINE_SPACING.EXACTLY); (2.0, WD_LINE_SPACING.DOUBLE); (177800, WD_LINE_SPACING.EXACTLY); (2.0, WD_LINE_SPACING.DOUBLE); (2.0, WD_LINE_SPACING.DOUBLE); (1.75, WD_LINE_SPACING.MULTIPLE); (1.0, WD_LINE_SPACING.SINGLE); (1.0, WD_LINE_SPACING.SINGLE); (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); (177800, WD_LINE_SPACING.AT_LEAST); (1.1666, WD_LINE_SPACING.MULTIPLE).",
+        "input": "Rows: inherited/read; 14 pt/read; double/read; inherited/assign line_spacing=Pt(14); 14 pt/assign line_spacing=2; 14 pt/assign line_spacing_rule=WD_LINE_SPACING.DOUBLE; double/assign line_spacing=1.75; inherited/assign line_spacing=1.0; double/assign line_spacing_rule=WD_LINE_SPACING.SINGLE; 14 pt/assign line_spacing=1.5; 14 pt/assign line_spacing_rule=WD_LINE_SPACING.AT_LEAST; 14 pt/assign line_spacing_rule=None.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated starting line spacing.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting line spacing.",
+          "For an assignment row, assign its value to its target property.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The read pairs, ordered as line_spacing followed by line_spacing_rule, are respectively: (None, None); (177800, WD_LINE_SPACING.EXACTLY); (2.0, WD_LINE_SPACING.DOUBLE); (177800, WD_LINE_SPACING.EXACTLY); (2.0, WD_LINE_SPACING.DOUBLE); (2.0, WD_LINE_SPACING.DOUBLE); (1.75, WD_LINE_SPACING.MULTIPLE); (1.0, WD_LINE_SPACING.SINGLE); (1.0, WD_LINE_SPACING.SINGLE); (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); (177800, WD_LINE_SPACING.AT_LEAST); (1.1666, WD_LINE_SPACING.MULTIPLE).",
+        "input": "Rows: inherited/read; 14 pt/read; double/read; inherited/assign line_spacing=Pt(14); 14 pt/assign line_spacing=2; 14 pt/assign line_spacing_rule=WD_LINE_SPACING.DOUBLE; double/assign line_spacing=1.75; inherited/assign line_spacing=1.0; double/assign line_spacing_rule=WD_LINE_SPACING.SINGLE; 14 pt/assign line_spacing=1.5; 14 pt/assign line_spacing_rule=WD_LINE_SPACING.AT_LEAST; 14 pt/assign line_spacing_rule=None.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The line spacing processing step is isolated; each row uses an independent instance with the stated starting line spacing.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting line spacing.",
+          "For an assignment row, invoke the assignment processing step with its target property and value.",
+          "Invoke the read processing step targeting line_spacing.",
+          "Invoke the read processing step targeting line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 228600, -219710, and None.",
+        "input": "Rows: inherited/read; 18 pt/read; -17.3 pt/read; -17.3 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated first-line indentation.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting first_line_indent.",
+          "For the assignment row, assign None to paragraph_format.first_line_indent.",
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 228600, -219710, and None.",
+        "input": "Rows: inherited/read; 18 pt/read; -17.3 pt/read; -17.3 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The first_line_indent processing step is isolated; each row uses an independent instance with the stated starting indentation.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting first_line_indent.",
+          "For the assignment row, invoke the first_line_indent assignment processing step with None.",
+          "Invoke the first_line_indent read processing step."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 585470, and None.",
+        "input": "Rows: inherited/read; 46.1 pt/read; 46.1 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated left indentation.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting left_indent.",
+          "For the assignment row, assign None to paragraph_format.left_indent.",
+          "Read paragraph_format.left_indent."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 585470, and None.",
+        "input": "Rows: inherited/read; 46.1 pt/read; 46.1 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The left_indent processing step is isolated; each row uses an independent instance with the stated starting indentation.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting left_indent.",
+          "For the assignment row, invoke the left_indent assignment processing step with None.",
+          "Invoke the left_indent read processing step."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 219710, and None.",
+        "input": "Rows: inherited/read; 17.3 pt/read; 17.3 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated right indentation.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting right_indent.",
+          "For the assignment row, assign None to paragraph_format.right_indent.",
+          "Read paragraph_format.right_indent."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, 219710, and None.",
+        "input": "Rows: inherited/read; 17.3 pt/read; 17.3 pt/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The right_indent processing step is isolated; each row uses an independent instance with the stated starting indentation.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting right_indent.",
+          "For the assignment row, invoke the right_indent assignment processing step with None.",
+          "Invoke the right_indent read processing step."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, True, False, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign True; On/assign False; Off/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated keep_together formatting.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting keep_together formatting.",
+          "For an assignment row, assign its value to paragraph_format.keep_together.",
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, True, False, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign True; On/assign False; Off/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The keep_together processing step is isolated; each row uses an independent instance with the stated starting formatting.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting keep_together formatting.",
+          "For an assignment row, invoke the keep_together assignment processing step with its value.",
+          "Invoke the keep_together read processing step."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, False, True, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign False; Off/assign True; On/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated keep_with_next formatting.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting keep_with_next formatting.",
+          "For an assignment row, assign its value to paragraph_format.keep_with_next.",
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, False, True, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign False; Off/assign True; On/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The keep_with_next processing step is isolated; each row uses an independent instance with the stated starting formatting.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting keep_with_next formatting.",
+          "For an assignment row, invoke the keep_with_next assignment processing step with its value.",
+          "Invoke the keep_with_next read processing step."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, True, False, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign True; On/assign False; Off/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated page_break_before formatting.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting page_break_before formatting.",
+          "For an assignment row, assign its value to paragraph_format.page_break_before.",
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, True, False, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign True; On/assign False; Off/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The page_break_before processing step is isolated; each row uses an independent instance with the stated starting formatting.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting page_break_before formatting.",
+          "For an assignment row, invoke the page_break_before assignment processing step with its value.",
+          "Invoke the page_break_before read processing step."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, False, True, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign False; Off/assign True; On/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Each row uses an independent paragraph_format instance with the stated widow_control formatting.",
+        "status": "active",
+        "steps": [
+          "Select an instance with the row's starting widow_control formatting.",
+          "For an assignment row, assign its value to paragraph_format.widow_control.",
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "In row order, reads return None, True, False, False, True, and None.",
+        "input": "Rows: inherited/read; On/read; Off/read; inherited/assign False; Off/assign True; On/assign None.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The widow_control processing step is isolated; each row uses an independent instance with the stated starting formatting.",
+        "status": "active",
+        "steps": [
+          "Supply the instance with the row's starting widow_control formatting.",
+          "For an assignment row, invoke the widow_control assignment processing step with its value.",
+          "Invoke the widow_control read processing step."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.24"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

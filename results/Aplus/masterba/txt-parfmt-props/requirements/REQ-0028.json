@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0028",
+  "parent_id": null,
+  "source_ref": "intake/txt-parfmt-props.md#L160-L172",
+  "status": "active",
+  "text": "Assigning False to inherited keep_with_next, True to Off, or None to On must cause paragraph_format.keep_with_next to return the assigned value."
+}

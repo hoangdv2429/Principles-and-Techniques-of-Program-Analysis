@@ -1,0 +1,280 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Tab stops reader",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: expose paragraph tab stops. Public operation: read paragraph_format.tab_stops, with the paragraph_format instance as input and a TabStops object as output. Collaborators: paragraph_format and TabStops; their internal representation is open. Rule: reading returns a TabStops object. Tab-stop contents, count limits, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read paragraph_format.tab_stops",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive a read of paragraph_format.tab_stops for a paragraph_format instance. 2. Validation rules remain open. 3. Obtain the paragraph's TabStops object; its contents and count limits remain open. 4. Return that object. No duplicate check, registration, update or notification is specified. Error conditions and error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Paragraph alignment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: read and change paragraph alignment. Public operations: read paragraph_format.alignment using its paragraph_format instance, returning None for inherited alignment, WD_ALIGN_PARAGRAPH.CENTER for centered alignment or WD_ALIGN_PARAGRAPH.RIGHT for right alignment; assign paragraph_format.alignment using that instance and an assigned value. Supported assignments are inherited alignment plus WD_ALIGN_PARAGRAPH.CENTER, centered alignment plus WD_ALIGN_PARAGRAPH.RIGHT, and right alignment plus None. The subsequent read returns the assigned value in each supported transition; the assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Rules: preserve these read mappings and transitions. Other values, transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.alignment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request; an assignment includes its value. 2. Validation rules remain open. 3. Read branch: inherited alignment returns None; centered alignment returns WD_ALIGN_PARAGRAPH.CENTER; right alignment returns WD_ALIGN_PARAGRAPH.RIGHT. 4. Assignment branches: inherited alignment plus WD_ALIGN_PARAGRAPH.CENTER changes alignment to centered; centered alignment plus WD_ALIGN_PARAGRAPH.RIGHT changes alignment to right; right alignment plus None changes alignment to inherited. 5. A subsequent read returns WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT or None, respectively. The assignment operation's own return value is unspecified. 6. Other values, states, transitions and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Spacing before a paragraph",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: read and change spacing before a paragraph. Public operations: read paragraph_format.space_before using its paragraph_format instance, returning None for inherited spacing or 304800 for 24 pt spacing; assign paragraph_format.space_before using that instance and Pt(12), Pt(18) or None in the specified starting states. Rules: inherited spacing assigned Pt(12) subsequently reads 152400; 24 pt spacing assigned Pt(18) subsequently reads 228600; 24 pt spacing assigned None subsequently reads None. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Numeric limits, general conversion or rounding rules beyond the stated cases, other transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.space_before",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. 2. Validation and numeric limits remain open. 3. Read branch: inherited spacing returns None; 24 pt spacing returns 304800. 4. Assignment branches: inherited spacing plus Pt(12) changes spacing so a subsequent read returns 152400; 24 pt spacing plus Pt(18) changes spacing so a subsequent read returns 228600; 24 pt spacing plus None changes spacing to inherited so a subsequent read returns None. 5. The assignment operation's own return value is unspecified. Other values, transitions, conversion and rounding rules beyond the stated cases, and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Spacing after a paragraph",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: read and change spacing after a paragraph. Public operations: read paragraph_format.space_after using its paragraph_format instance, returning None for inherited spacing or 533400 for 42 pt spacing; assign paragraph_format.space_after using that instance and Pt(12), Pt(18) or None in the specified starting states. Rules: inherited spacing assigned Pt(12) subsequently reads 152400; 42 pt spacing assigned Pt(18) subsequently reads 228600; 42 pt spacing assigned None subsequently reads None. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Numeric limits, general conversion or rounding rules beyond the stated cases, other transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.space_after",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. 2. Validation and numeric limits remain open. 3. Read branch: inherited spacing returns None; 42 pt spacing returns 533400. 4. Assignment branches: inherited spacing plus Pt(12) changes spacing so a subsequent read returns 152400; 42 pt spacing plus Pt(18) changes spacing so a subsequent read returns 228600; 42 pt spacing plus None changes spacing to inherited so a subsequent read returns None. 5. The assignment operation's own return value is unspecified. Other values, transitions, conversion and rounding rules beyond the stated cases, and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Paragraph line spacing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: read and change the related paragraph_format.line_spacing and paragraph_format.line_spacing_rule properties. Collaborator: paragraph_format; storage details remain open. Public read operations take the paragraph_format instance and return the requested member of these pairs, ordered as line_spacing followed by line_spacing_rule: inherited spacing gives (None, None); 14 pt spacing gives (177800, WD_LINE_SPACING.EXACTLY); double spacing gives (2.0, WD_LINE_SPACING.DOUBLE). Public assignment operations take the instance, the target property and its value. Required transitions and subsequent read pairs are: inherited line_spacing assigned Pt(14) gives (177800, WD_LINE_SPACING.EXACTLY); 14 pt line_spacing assigned 2 gives (2.0, WD_LINE_SPACING.DOUBLE); 14 pt line_spacing_rule assigned WD_LINE_SPACING.DOUBLE gives (2.0, WD_LINE_SPACING.DOUBLE); double line_spacing assigned 1.75 gives (1.75, WD_LINE_SPACING.MULTIPLE); inherited line_spacing assigned 1.0 gives (1.0, WD_LINE_SPACING.SINGLE); double line_spacing_rule assigned WD_LINE_SPACING.SINGLE gives (1.0, WD_LINE_SPACING.SINGLE); 14 pt line_spacing assigned 1.5 gives (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); 14 pt line_spacing_rule assigned WD_LINE_SPACING.AT_LEAST gives (177800, WD_LINE_SPACING.AT_LEAST); 14 pt line_spacing_rule assigned None gives (1.1666, WD_LINE_SPACING.MULTIPLE). Rule: each specified transition must produce both stated property values. Assignment operations' own return values are unspecified. Numeric limits, general rounding rules beyond these outputs, other transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph line spacing properties",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Receive the paragraph_format instance, the target property line_spacing or line_spacing_rule, and a read or assignment request; assignment includes its value. 2. Validation and numeric limits remain open. 3. Read branches: inherited spacing supplies (None, None); 14 pt spacing supplies (177800, WD_LINE_SPACING.EXACTLY); double spacing supplies (2.0, WD_LINE_SPACING.DOUBLE). Return the requested property from the pair, whose order is line_spacing followed by line_spacing_rule. 4. Assignment branches, each specifying the resulting pair for subsequent reads: (a) inherited spacing, line_spacing assigned Pt(14): (177800, WD_LINE_SPACING.EXACTLY); (b) 14 pt spacing, line_spacing assigned 2: (2.0, WD_LINE_SPACING.DOUBLE); (c) 14 pt spacing, line_spacing_rule assigned WD_LINE_SPACING.DOUBLE: (2.0, WD_LINE_SPACING.DOUBLE); (d) double spacing, line_spacing assigned 1.75: (1.75, WD_LINE_SPACING.MULTIPLE); (e) inherited spacing, line_spacing assigned 1.0: (1.0, WD_LINE_SPACING.SINGLE); (f) double spacing, line_spacing_rule assigned WD_LINE_SPACING.SINGLE: (1.0, WD_LINE_SPACING.SINGLE); (g) 14 pt spacing, line_spacing assigned 1.5: (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); (h) 14 pt spacing, line_spacing_rule assigned WD_LINE_SPACING.AT_LEAST: (177800, WD_LINE_SPACING.AT_LEAST); (i) 14 pt spacing, line_spacing_rule assigned None: (1.1666, WD_LINE_SPACING.MULTIPLE). 5. Assignment operations' own return values are unspecified. Other inputs and transitions, general rounding beyond the stated outputs, and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "First-line indentation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: read and change first-line indentation. Public operations: read paragraph_format.first_line_indent using its paragraph_format instance, returning None for inherited indentation, 228600 for 18 pt indentation or -219710 for -17.3 pt indentation; assign paragraph_format.first_line_indent using that instance and a length of 18 pt, a length of -18 pt or None in the specified starting states. Rules: inherited indentation assigned 18 pt subsequently reads 228600; 18 pt indentation assigned -18 pt subsequently reads -228600; -17.3 pt indentation assigned None subsequently reads None. Tester clarification: the Basic Design specifies the lengths 18 pt and -18 pt but does not specify their concrete input representation. No particular representation, including Pt(18), Pt(-18) or raw numeric values, can be required from the supplied Basic Design; the accepted concrete representation remains open. The numeric read outputs do not establish the assignment input representation. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Numeric limits, general conversion or rounding rules beyond the stated cases, other transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.first_line_indent",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. Tester clarification: the stated length inputs are 18 pt and -18 pt, but the Basic Design does not specify a concrete representation for either. Whether the step receives Pt(18), Pt(-18), raw numeric values or another length representation remains open; none is mandated. Numeric read outputs do not establish the assignment input representation. 2. Validation and numeric limits remain open. 3. Read branches: inherited indentation returns None; 18 pt indentation returns 228600; -17.3 pt indentation returns -219710. 4. Assignment branches: inherited indentation plus 18 pt changes indentation so a subsequent read returns 228600; 18 pt indentation plus -18 pt changes indentation so a subsequent read returns -228600; -17.3 pt indentation plus None changes indentation to inherited so a subsequent read returns None. 5. The assignment operation's own return value is unspecified. Other inputs, transitions, conversion and rounding rules beyond the stated cases, and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Left indentation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: read and change left indentation. Public operations: read paragraph_format.left_indent using its paragraph_format instance, returning None for inherited indentation or 585470 for 46.1 pt indentation; assign paragraph_format.left_indent using that instance and a length of 36 pt, a length of -12 pt or None in the specified starting states. Rules: inherited indentation assigned 36 pt subsequently reads 457200; 46.1 pt indentation assigned -12 pt subsequently reads -152400; 46.1 pt indentation assigned None subsequently reads None. Tester clarification: the Basic Design specifies the lengths 36 pt and -12 pt but does not specify their concrete input representation. No particular representation, including Pt(36), Pt(-12) or raw numeric values, can be required from the supplied Basic Design; the accepted concrete representation remains open. The numeric read outputs do not establish the assignment input representation. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Numeric limits, general conversion or rounding rules beyond the stated cases, other transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.left_indent",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. Tester clarification: the stated length inputs are 36 pt and -12 pt, but the Basic Design does not specify a concrete representation for either. Whether the step receives Pt(36), Pt(-12), raw numeric values or another length representation remains open; none is mandated. Numeric read outputs do not establish the assignment input representation. 2. Validation and numeric limits remain open. 3. Read branches: inherited indentation returns None; 46.1 pt indentation returns 585470. 4. Assignment branches: inherited indentation plus 36 pt changes indentation so a subsequent read returns 457200; 46.1 pt indentation plus -12 pt changes indentation so a subsequent read returns -152400; 46.1 pt indentation plus None changes indentation to inherited so a subsequent read returns None. 5. The assignment operation's own return value is unspecified. Other inputs, transitions, conversion and rounding rules beyond the stated cases, and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Right indentation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "Responsibility: read and change right indentation. Public operations: read paragraph_format.right_indent using its paragraph_format instance, returning None for inherited indentation or 219710 for 17.3 pt indentation; assign paragraph_format.right_indent using that instance and a length of 24 pt, a length of -6 pt or None in the specified starting states. Rules: inherited indentation assigned 24 pt subsequently reads 304800; 17.3 pt indentation assigned -6 pt subsequently reads -76200; 17.3 pt indentation assigned None subsequently reads None. Tester clarification: the Basic Design specifies the lengths 24 pt and -6 pt but does not specify their concrete input representation. No particular representation, including Pt(24), Pt(-6) or raw numeric values, can be required from the supplied Basic Design; the accepted concrete representation remains open. The numeric read outputs do not establish the assignment input representation. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Numeric limits, general conversion or rounding rules beyond the stated cases, other transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.right_indent",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. Tester clarification: the stated length inputs are 24 pt and -6 pt, but the Basic Design does not specify a concrete representation for either. Whether the step receives Pt(24), Pt(-6), raw numeric values or another length representation remains open; none is mandated. Numeric read outputs do not establish the assignment input representation. 2. Validation and numeric limits remain open. 3. Read branches: inherited indentation returns None; 17.3 pt indentation returns 219710. 4. Assignment branches: inherited indentation plus 24 pt changes indentation so a subsequent read returns 304800; 17.3 pt indentation plus -6 pt changes indentation so a subsequent read returns -76200; 17.3 pt indentation plus None changes indentation to inherited so a subsequent read returns None. 5. The assignment operation's own return value is unspecified. Other inputs, transitions, conversion and rounding rules beyond the stated cases, and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Keep together formatting",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: read and change keep_together formatting. Public operations: read paragraph_format.keep_together using its paragraph_format instance, returning None for inherited formatting, True for On or False for Off; assign paragraph_format.keep_together using that instance and True, False or None in the specified starting states. Rules: inherited formatting assigned True subsequently reads True; On formatting assigned False subsequently reads False; Off formatting assigned None subsequently reads None. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Other inputs, transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.keep_together",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. 2. Validation rules remain open. 3. Read branches: inherited formatting returns None; On returns True; Off returns False. 4. Assignment branches: inherited formatting plus True changes formatting to On; On plus False changes formatting to Off; Off plus None changes formatting to inherited. 5. A subsequent read returns True, False or None, respectively. The assignment operation's own return value is unspecified. 6. Other inputs, transitions and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Keep with next formatting",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "Responsibility: read and change keep_with_next formatting. Public operations: read paragraph_format.keep_with_next using its paragraph_format instance, returning None for inherited formatting, True for On or False for Off; assign paragraph_format.keep_with_next using that instance and False, True or None in the specified starting states. Rules: inherited formatting assigned False subsequently reads False; Off formatting assigned True subsequently reads True; On formatting assigned None subsequently reads None. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Other inputs, transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.keep_with_next",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. 2. Validation rules remain open. 3. Read branches: inherited formatting returns None; On returns True; Off returns False. 4. Assignment branches: inherited formatting plus False changes formatting to Off; Off plus True changes formatting to On; On plus None changes formatting to inherited. 5. A subsequent read returns False, True or None, respectively. The assignment operation's own return value is unspecified. 6. Other inputs, transitions and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Page break before formatting",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: read and change page_break_before formatting. Public operations: read paragraph_format.page_break_before using its paragraph_format instance, returning None for inherited formatting, True for On or False for Off; assign paragraph_format.page_break_before using that instance and True, False or None in the specified starting states. Rules: inherited formatting assigned True subsequently reads True; On formatting assigned False subsequently reads False; Off formatting assigned None subsequently reads None. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Other inputs, transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.page_break_before",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. 2. Validation rules remain open. 3. Read branches: inherited formatting returns None; On returns True; Off returns False. 4. Assignment branches: inherited formatting plus True changes formatting to On; On plus False changes formatting to Off; Off plus None changes formatting to inherited. 5. A subsequent read returns True, False or None, respectively. The assignment operation's own return value is unspecified. 6. Other inputs, transitions and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.23",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Widow control formatting",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "Responsibility: read and change widow_control formatting. Public operations: read paragraph_format.widow_control using its paragraph_format instance, returning None for inherited formatting, True for On or False for Off; assign paragraph_format.widow_control using that instance and False, True or None in the specified starting states. Rules: inherited formatting assigned False subsequently reads False; Off formatting assigned True subsequently reads True; On formatting assigned None subsequently reads None. The assignment operation's own return value is unspecified. Collaborator: paragraph_format; storage details remain open. Other inputs, transitions, validation and error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.24",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or assign paragraph_format.widow_control",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "1. Receive the paragraph_format instance and a read or assignment request, including the value for assignment. 2. Validation rules remain open. 3. Read branches: inherited formatting returns None; On returns True; Off returns False. 4. Assignment branches: inherited formatting plus False changes formatting to Off; Off plus True changes formatting to On; On plus None changes formatting to inherited. 5. A subsequent read returns False, True or None, respectively. The assignment operation's own return value is unspecified. 6. Other inputs, transitions and all error exits remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

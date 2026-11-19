@@ -1,0 +1,236 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a specified asset and return balances corresponding to that asset. Asset identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve asset balances",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified asset and return transactions associated with that asset. Allow users to restrict the inquiry to transactions involving account rekeying; when selected, every returned transaction must satisfy both conditions. Asset identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve asset transactions",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return transactions associated with that account. Allow users to restrict the inquiry to transactions involving account rekeying; when selected, every returned transaction must satisfy both conditions. Account identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account transactions",
+        "realizes": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.15"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified blockchain round and return its corresponding block. Allow users to request only the header; a header-only request returns that block's header without the rest of the block. Blockchain round range, response size limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve block",
+        "realizes": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.30"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return information corresponding to that account. Support a specified blockchain round so that requested account information reflects that round. Allow users to exclude asset holdings, created assets, application local states and created applications, individually or in combinations; omit every selected category from the account inquiry output. Account identifier format, blockchain round range, historical information availability, response size limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account information",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.28"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified asset and return information corresponding to that asset. Asset identifier format, returned information fields, response size limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve asset information",
+        "realizes": [
+          "DOC-SRS-0001#item.7"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept account search criteria and return matching blockchain accounts. Support restriction to online accounts and search by authenticating address; returned accounts must satisfy the supplied restrictions. Allow users to exclude asset holdings, created assets, application local states and created applications, individually or in combinations; omit every selected category from each returned account. Other search criteria, authenticating address format, the definition of online, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Search accounts",
+        "realizes": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.27"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept transaction search criteria and return matching blockchain transactions. Support restriction to a specified transaction group and restriction to transactions involving account rekeying. Each returned transaction must satisfy the supplied restrictions. Other search criteria, transaction group format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Search transactions",
+        "realizes": [
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.17"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept block header search criteria and return matching blockchain block headers, allowing users to search for known blockchain block headers and retrieve matches. The SRS does not identify any supported search criterion, its input format or its matching rule; these remain open, so no criterion-specific format or matching rule is defined by this design. Result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Search block headers",
+        "realizes": [
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept asset search criteria and return matching blockchain assets, allowing users to search for known blockchain assets and retrieve matches. The SRS does not identify any supported search criterion, its input format or its matching rule; these remain open, so no criterion-specific format or matching rule is defined by this design. Result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Search assets",
+        "realizes": [
+          "DOC-SRS-0001#item.13"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Support application searches using an application identifier or a creator. Return applications matching the supplied application identifier or created by the supplied creator, respectively. Behavior when both criteria are supplied, identifier and creator formats, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Search applications",
+        "realizes": [
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.29"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and return information corresponding to that application. Application identifier format, returned information fields, response size limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve application information",
+        "realizes": [
+          "DOC-SRS-0001#item.19"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and box name and return the box with that name belonging to that application. Application identifier format, box name format and length, response size limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve application box",
+        "realizes": [
+          "DOC-SRS-0001#item.20"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and return a listing matching the boxes belonging to that application. Application identifier format, listing fields, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "List application boxes",
+        "realizes": [
+          "DOC-SRS-0001#item.21"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and return logs belonging to that application. Application identifier format, log selection range, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve application logs",
+        "realizes": [
+          "DOC-SRS-0001#item.22"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return asset holdings matching the holdings of that account. Account identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account asset holdings",
+        "realizes": [
+          "DOC-SRS-0001#item.23"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return assets created by that account. Account identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account created assets",
+        "realizes": [
+          "DOC-SRS-0001#item.24"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return application local states corresponding to that account. Account identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account application local states",
+        "realizes": [
+          "DOC-SRS-0001#item.25"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return applications created by that account. Account identifier format, result limits, response time and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account created applications",
+        "realizes": [
+          "DOC-SRS-0001#item.26"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

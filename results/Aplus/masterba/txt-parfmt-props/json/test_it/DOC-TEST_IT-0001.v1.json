@@ -1,0 +1,244 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The requesting interface receives a TabStops object.",
+        "input": "Read paragraph_format.tab_stops.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A paragraph exposes paragraph_format.",
+        "status": "active",
+        "steps": [
+          "Pass a tab_stops read request from the paragraph_format interface to the tab_stops property specified in DOC-BASIC_DESIGN-0001#item.1.",
+          "Capture the object returned by that property to the requesting interface."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The interface receives the exact expected value listed for every read and assignment row.",
+        "input": "Read rows: inherited -> None; centered -> WD_ALIGN_PARAGRAPH.CENTER; right -> WD_ALIGN_PARAGRAPH.RIGHT. Assignment rows: inherited + WD_ALIGN_PARAGRAPH.CENTER -> WD_ALIGN_PARAGRAPH.CENTER; centered + WD_ALIGN_PARAGRAPH.RIGHT -> WD_ALIGN_PARAGRAPH.RIGHT; right + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited, centered and right alignment.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass the alignment read request through the paragraph_format interface to the property in DOC-BASIC_DESIGN-0001#item.2.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value through the paragraph_format interface to the alignment setter in DOC-BASIC_DESIGN-0001#item.2 on an independent fixture.",
+          "Pass a subsequent read request to the alignment getter in DOC-BASIC_DESIGN-0001#item.2 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The interface receives None and 304800 for the read rows, and 152400, 228600 and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; 24 pt -> 304800. Assignment rows: inherited + Pt(12) -> 152400; 24 pt + Pt(18) -> 228600; 24 pt + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited space_before or space_before of 24 pt.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a space_before read request through the paragraph_format interface to the property in DOC-BASIC_DESIGN-0001#item.3.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the space_before setter in DOC-BASIC_DESIGN-0001#item.3 on an independent fixture.",
+          "Pass a subsequent read request to the space_before getter in DOC-BASIC_DESIGN-0001#item.3 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The interface receives None and 533400 for the read rows, and 152400, 228600 and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; 42 pt -> 533400. Assignment rows: inherited + Pt(12) -> 152400; 42 pt + Pt(18) -> 228600; 42 pt + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited space_after or space_after of 42 pt.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a space_after read request through the paragraph_format interface to the property in DOC-BASIC_DESIGN-0001#item.4.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the space_after setter in DOC-BASIC_DESIGN-0001#item.4 on an independent fixture.",
+          "Pass a subsequent read request to the space_after getter in DOC-BASIC_DESIGN-0001#item.4 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Both getters return the exact pair specified for every row. Assignments through either property produce the specified result in the related property, including retention of 177800 for AT_LEAST and the exact value 1.1666 when the rule is assigned None.",
+        "input": "Expected pairs are (line_spacing, line_spacing_rule). Read rows: inherited -> (None, None); 14 pt -> (177800, WD_LINE_SPACING.EXACTLY); double -> (2.0, WD_LINE_SPACING.DOUBLE). Assignment rows: inherited, line_spacing=Pt(14) -> (177800, WD_LINE_SPACING.EXACTLY); 14 pt, line_spacing=2 -> (2.0, WD_LINE_SPACING.DOUBLE); 14 pt, line_spacing_rule=WD_LINE_SPACING.DOUBLE -> (2.0, WD_LINE_SPACING.DOUBLE); double, line_spacing=1.75 -> (1.75, WD_LINE_SPACING.MULTIPLE); inherited, line_spacing=1.0 -> (1.0, WD_LINE_SPACING.SINGLE); double, line_spacing_rule=WD_LINE_SPACING.SINGLE -> (1.0, WD_LINE_SPACING.SINGLE); 14 pt, line_spacing=1.5 -> (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); 14 pt, line_spacing_rule=WD_LINE_SPACING.AT_LEAST -> (177800, WD_LINE_SPACING.AT_LEAST); 14 pt, line_spacing_rule=None -> (1.1666, WD_LINE_SPACING.MULTIPLE).",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited, 14 pt or double line spacing.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a line_spacing read request from the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.5.",
+          "For each read row, pass a line_spacing_rule read request from the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.5.",
+          "For each assignment row, pass the specified value to the named property setter in DOC-BASIC_DESIGN-0001#item.5 on an independent fixture.",
+          "For each changed fixture, pass a read request to the line_spacing getter in DOC-BASIC_DESIGN-0001#item.5.",
+          "For each changed fixture, pass a read request to the related line_spacing_rule getter in DOC-BASIC_DESIGN-0001#item.5."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The interface receives None, 228600 and -219710 for the corresponding read rows, and 228600, -228600 and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; 18 pt -> 228600; -17.3 pt -> -219710. Assignment rows: inherited + 18 pt -> 228600; 18 pt + -18 pt -> -228600; -17.3 pt + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited first-line indentation, 18 pt indentation or -17.3 pt indentation.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a first_line_indent read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.6.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the first_line_indent setter in DOC-BASIC_DESIGN-0001#item.6 on an independent fixture.",
+          "Pass a subsequent read request to the first_line_indent getter in DOC-BASIC_DESIGN-0001#item.6 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The interface receives None and 585470 for the read rows, and 457200, -152400 and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; 46.1 pt -> 585470. Assignment rows: inherited + 36 pt -> 457200; 46.1 pt + -12 pt -> -152400; 46.1 pt + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited left indentation or left indentation of 46.1 pt.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a left_indent read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.7.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the left_indent setter in DOC-BASIC_DESIGN-0001#item.7 on an independent fixture.",
+          "Pass a subsequent read request to the left_indent getter in DOC-BASIC_DESIGN-0001#item.7 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The interface receives None and 219710 for the read rows, and 304800, -76200 and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; 17.3 pt -> 219710. Assignment rows: inherited + 24 pt -> 304800; 17.3 pt + -6 pt -> -76200; 17.3 pt + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited right indentation or right indentation of 17.3 pt.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a right_indent read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.8.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the right_indent setter in DOC-BASIC_DESIGN-0001#item.8 on an independent fixture.",
+          "Pass a subsequent read request to the right_indent getter in DOC-BASIC_DESIGN-0001#item.8 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The interface receives None, True and False for the corresponding read rows, and True, False and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; On -> True; Off -> False. Assignment rows: inherited + True -> True; On + False -> False; Off + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited, On or Off keep_together formatting.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a keep_together read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.9.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the keep_together setter in DOC-BASIC_DESIGN-0001#item.9 on an independent fixture.",
+          "Pass a subsequent read request to the keep_together getter in DOC-BASIC_DESIGN-0001#item.9 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The interface receives None, True and False for the corresponding read rows, and False, True and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; On -> True; Off -> False. Assignment rows: inherited + False -> False; Off + True -> True; On + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited, On or Off keep_with_next formatting.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a keep_with_next read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.10.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the keep_with_next setter in DOC-BASIC_DESIGN-0001#item.10 on an independent fixture.",
+          "Pass a subsequent read request to the keep_with_next getter in DOC-BASIC_DESIGN-0001#item.10 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The interface receives None, True and False for the corresponding read rows, and True, False and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; On -> True; Off -> False. Assignment rows: inherited + True -> True; On + False -> False; Off + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited, On or Off page_break_before formatting.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a page_break_before read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.11.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the page_break_before setter in DOC-BASIC_DESIGN-0001#item.11 on an independent fixture.",
+          "Pass a subsequent read request to the page_break_before getter in DOC-BASIC_DESIGN-0001#item.11 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The interface receives None, True and False for the corresponding read rows, and False, True and None for the corresponding assignment rows.",
+        "input": "Read rows: inherited -> None; On -> True; Off -> False. Assignment rows: inherited + False -> False; Off + True -> True; On + None -> None.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Independent paragraph fixtures have inherited, On or Off widow_control formatting.",
+        "status": "active",
+        "steps": [
+          "For each read row, pass a widow_control read request through the paragraph_format interface to DOC-BASIC_DESIGN-0001#item.12.",
+          "Capture the value returned to the requesting interface for each read row.",
+          "For each assignment row, pass the specified value to the widow_control setter in DOC-BASIC_DESIGN-0001#item.12 on an independent fixture.",
+          "Pass a subsequent read request to the widow_control getter in DOC-BASIC_DESIGN-0001#item.12 for each changed fixture."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}
