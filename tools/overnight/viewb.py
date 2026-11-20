@@ -60,3 +60,27 @@ def b_task(row):
     assert len(hits) == 1, f"{row['instance_id']}: {len(hits)} visibility facts"
     facts[hits[0]] = B_FACT
     return row
+
+
+# ---- E2 (B-buggy): view B + đúng một mutant của benchmark, áp theo byte như engine mutate (apply mode)
+E2_MUTANTS = Path.home() / "work/results/E2/inputs/mutants.json"
+
+
+def apply_mutant(root, m):
+    """Thay `original` bằng `mutated` tại (start_line, start_col), 1-based theo byte; kiểm tra byte gốc khớp."""
+    f = Path(root) / m["file"]
+    data = f.read_bytes()
+    starts = [0] + [i + 1 for i, b in enumerate(data) if b == 0x0A]
+    off = starts[m["start_line"] - 1] + m["start_col"] - 1
+    orig = m["original"].encode()
+    if data[off:off + len(orig)] != orig:
+        raise RuntimeError(f"E2: {m['file']}:{m['start_line']}:{m['start_col']} không khớp byte gốc của mutant {m['id']}")
+    f.write_bytes(data[:off] + m["mutated"].encode() + data[off + len(orig):])
+
+
+def materialize_bbuggy(project, view, instance_id, out_dir, **kw):
+    import os
+    out = materialize_b(project, view, instance_id, out_dir, **kw)
+    mutants = json.loads(Path(os.environ.get("E2_MUTANTS", E2_MUTANTS)).read_text())
+    apply_mutant(out_dir, mutants[instance_id])
+    return out

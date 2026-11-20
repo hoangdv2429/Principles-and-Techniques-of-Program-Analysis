@@ -17,6 +17,6 @@ tmux new -s <lô> 'JOB=<lô> MEMBER=<ten> bash ~/work/tools/aplus/gen_only.sh; e
 | Lô (`JOB`) | EXP / nhánh git | Nội dung | Số lượt sinh | Tốn khung tuần (ước tính) | Trạng thái |
 |---|---|---|---|---|---|
 | `aplus2r2` | `Aplus2r2` / `aplus2r2-<ten>` | A+ lượt 2 trên 45 instance của Aplus2 (dùng lại đặc tả UT master-ba lượt 1) | 45 | ~8% | **sẵn sàng** |
-| `e2` | `E2` / `e2-<ten>` | E2: nhánh B nhưng code có cài sẵn một lỗi (mutant của benchmark), ~30 instance | ~30 | ~6% | đang chuẩn bị |
+| `e2` | `E2` / `e2-<ten>` | E2: đề bài nhánh B nhưng code có cài sẵn một lỗi (mutant của benchmark), 30 instance (`results/E2/README.md`) | 30 | ~6% | **sẵn sàng** |
 
 Chạy lần lượt theo bảng, mỗi lúc một lô.

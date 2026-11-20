@@ -1,0 +1,31 @@
+instance_id	project	mutant_id	operator	file	line	original	mutated	n_valid_mutants
+python-docx/features/sty-access-font.feature:7	python-docx	244a6a41b576e15e	ReturnValue	src/docx/styles/style.py	189	"return Font(self._element)"	"return None"	1
+python-docx/features/blk-add-table.feature:6	python-docx	90cba801ac9a1512	ReturnValue	src/docx/document.py	230	"return self._body.tables"	"return None"	2
+python-docx/features/blk-iter-inner-content.feature:17	python-docx	7af77b4181520ae7	ReturnValue	src/docx/oxml/section.py	48	"return self.xpath(\"./w:p | ./w:tbl\")"	"return None"	10
+python-docx/features/par-add-run.feature:13	python-docx	c8225ce29edccccd	NegateConditional	src/docx/styles/styles.py	132	"!="	"=="	19
+python-docx/features/blk-add-paragraph.feature:6	python-docx	12e79725c596276b	ReturnValue	src/docx/blkcntnr.py	101	"return Paragraph(self._element.add_p(), self)"	"return None"	3
+python-docx/features/par-style-prop.feature:19	python-docx	a163a3ba487b64b4	NegateConditional	src/docx/styles/styles.py	93	"is"	"is not"	17
+python-docx/features/sty-latent-add-del.feature:7	python-docx	8892279d88ebaa09	ReturnValue	src/docx/styles/__init__.py	34	"return cls.internal_style_names.get(ui_style_name, ui_style_name)"	"return None"	1
+python-docx/features/txt-add-break.feature:12	python-docx	d017a3391a0f3b77	NegateConditional	src/docx/text/run.py	54	"is not"	"is"	1
+python-docx/features/shp-inline-shape-size.feature:6	python-docx	1700ba04d39aed47	ReturnValue	src/docx/shape.py	98	"return self._inline.extent.cx"	"return None"	2
+python-docx/features/run-char-style.feature:7	python-docx	62f8d8c1f03996a0	ReturnValue	src/docx/oxml/styles.py	300	"return default_styles_for_type[-1]"	"return None"	10
+python-docx/features/run-access-inner-content.feature:23	python-docx	f9eb1bfd512c7879	ReturnValue	src/docx/oxml/text/run.py	188	"return \"\\n\" if self.type == \"textWrapping\" else \"\""	"return None"	9
+python-docx/features/doc-add-picture.feature:21	python-docx	b4ed0e2a34b8e399	ReturnValue	src/docx/oxml/shape.py	103	"return inline"	"return None"	33
+python-docx/features/hlk-props.feature:43	python-docx	40059afc1b13d81c	ReturnValue	src/docx/text/hyperlink.py	80	"return self._hyperlink.anchor or \"\""	"return None"	3
+python-docx/features/hdr-header-footer.feature:85	python-docx	befd35184184c001	ReturnValue	src/docx/oxml/shape.py	155	"return pic"	"return None"	29
+python-docx/features/doc-comments.feature:8	python-docx	a2f0107fefbd08b6	ReturnValue	src/docx/parts/document.py	50	"return self._comments_part.comments"	"return None"	4
+python-docx/features/sty-access-parfmt.feature:7	python-docx	28e96805bf0c0d27	ReturnValue	src/docx/styles/style.py	232	"return ParagraphFormat(self._element)"	"return None"	1
+python-docx/features/doc-add-comment.feature:7	python-docx	df5e6317259964c9	NegateConditional	src/docx/oxml/text/run.py	294	"=="	"!="	20
+python-docx/features/run-clear-run.feature:7	python-docx	194548fe289e28fb	MethodCallRemoval	src/docx/oxml/text/run.py	60	"self.remove(e)"	"pass"	2
+python-docx/features/run-access-font.feature:7	python-docx	f3ccf73a69f06389	ReturnValue	src/docx/text/run.py	137	"return Font(self._element)"	"return None"	1
+python-docx/features/sty-add-style.feature:7	python-docx	a966acd89e0f20aa	NegateConditional	src/docx/oxml/styles.py	198	"is not"	"is"	7
+algorand-sdk/features/unit/tealsign.feature:26	algorand-sdk	756c5903beab4757	MethodCallRemoval	src/main/java/com/algorand/algosdk/crypto/Signature.java	33	"System.arraycopy(rawBytes, 0, this.bytes, 0, ED25519_SIG_SIZE);"	";"	43
+algorand-sdk/features/unit/abijson.feature:86	algorand-sdk	08d2d89175ec3bfa	MethodCallRemoval	src/main/java/com/algorand/algosdk/abi/Method.java	141	"res.add(method.substring(leftParenIndex + 1, i));"	";"	57
+algorand-sdk/features/unit/v2algodclient_responses.feature:15	algorand-sdk	c6bccb5506a0524a	MethodCallRemoval	src/main/java/com/algorand/algosdk/crypto/Address.java	65	"System.arraycopy(bytes, 0, this.bytes, 0, LEN_BYTES);"	";"	33
+algorand-sdk/features/unit/atomic_transaction_composer.feature:175	algorand-sdk	a8d635a3b6d436d0	ReturnValue	src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java	52	"return this.status;"	"return null;"	4
+algorand-sdk/features/unit/feetest.feature:7	algorand-sdk	665b154cdec57319	ConstantReplacement	src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCreateTransactionBuilder.java	71	"0"	"1"	80
+algorand-sdk/features/unit/transactions.feature:45	algorand-sdk	01e2ed391d52afdd	LogicalConnector	src/main/java/com/algorand/algosdk/transaction/Transaction.java	427	"&&"	"||"	180
+algorand-sdk/features/unit/v2indexerclient_responses.feature:5	algorand-sdk	65cd964afd325d5e	MethodCallRemoval	src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetBalances.java	80	"resp.setValueType(AssetBalancesResponse.class);"	";"	29
+algorand-sdk/features/unit/v2algodclient_paths.feature:94	algorand-sdk	caf038f490435818	NegateConditional	src/main/java/com/algorand/algosdk/v2/client/algod/GetApplicationBoxes.java	66	"=="	"!="	13
+algorand-sdk/features/unit/program_sanity_check.feature:3	algorand-sdk	66424666d8e4e958	ReturnValue	src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java	53	"return isBreakLine || isStdPrintable;"	"return false;"	25
+algorand-sdk/features/unit/algodclient_paths.feature:7	algorand-sdk	a94c3cceabd12efb	NegateConditional	src/main/java/com/algorand/algosdk/v2/client/common/Client.java	36	"!="	"=="	10
