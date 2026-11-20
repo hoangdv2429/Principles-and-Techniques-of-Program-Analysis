@@ -1,0 +1,16 @@
+feature	project	n_instances	stratum	name
+python-docx/features/doc-add-table.feature	python-docx	2	fail	doc-add-table
+python-docx/features/blk-add-table.feature	python-docx	2	fail	blk-add-table
+python-docx/features/tbl-merge-cells.feature	python-docx	2	fail	tbl-merge-cells
+python-docx/features/tbl-add-row-or-col.feature	python-docx	2	fail	tbl-add-row-or-col
+python-docx/features/doc-settings.feature	python-docx	2	weak	doc-settings
+python-docx/features/tbl-cell-props.feature	python-docx	2	weak	tbl-cell-props
+python-docx/features/hdr-header-footer.feature	python-docx	3	weak	hdr-header-footer
+python-docx/features/cmt-mutations.feature	python-docx	3	weak	cmt-mutations
+python-docx/features/run-enum-props.feature	python-docx	2	strong	run-enum-props
+python-docx/features/sct-section.feature	python-docx	2	strong	sct-section
+python-docx/features/api-open-document.feature	python-docx	2	strong	api-open-document
+algorand-sdk/features/unit/v2algodclient_paths.feature	algorand-sdk	6	fail	v2algodclient_paths
+algorand-sdk/features/unit/atomic_transaction_composer.feature	algorand-sdk	5	weak	atomic_transaction_composer
+algorand-sdk/features/unit/v2algodclient_responses.feature	algorand-sdk	6	weak	v2algodclient_responses
+algorand-sdk/features/unit/tealsign.feature	algorand-sdk	4	strong	tealsign

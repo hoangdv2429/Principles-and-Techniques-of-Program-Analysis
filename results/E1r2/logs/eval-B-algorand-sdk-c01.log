@@ -24,3 +24,13 @@ mutate: staged 53 analysis classpath jar(s) in worker 1
 mutate: staged 53 analysis classpath jar(s) in worker 2
 mutate: baseline of 10 passing instance(s)
 mutate: 10 passing instance(s), 1543 G pairs, 0 already done, 1543 to run
+mutate: worker 0: 515 pair(s), killed=505 survived=10 dropped=0, 11382.2 s
+mutate: worker 1: 514 pair(s), killed=506 survived=8 dropped=0, 11361.8 s
+mutate: worker 2: 514 pair(s), killed=498 survived=16 dropped=0, 11381.5 s
+algorand-sdk/th: stages done in 11546 s
+algorand-sdk/th: pass 10/10, kill_complete 6/10, API F1 (passing) 0.8682323232323232, coverage J (passing) 0.9696302716532337
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/E1r2-B-algorand-sdk-c01/summary.json and /home/linux_system/.req2test/runs/E1r2-B-algorand-sdk-c01/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 100.0  KillComplete@1 60.0  API F1 86.8  Coverage J 97.0  Mutation R 97.3
+wrote /home/linux_system/.req2test/runs/E1r2-B-algorand-sdk-c01/summary.json and /home/linux_system/.req2test/runs/E1r2-B-algorand-sdk-c01/report.md

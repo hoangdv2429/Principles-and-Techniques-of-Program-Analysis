@@ -1,0 +1,3 @@
+# 2026-11-20T00:00:04+07:00 $ python3 /home/linux_system/work/tools/overnight/gen.py --branch B --tasks /home/linux_system/work/results/E1/inputs/chunks/python-docx-c02.B.tasks.jsonl --out /home/linux_system/r2t-work/E1r2/gen/B/python-docx-c02 --workers 4 --label E1r2-B-python-docx-c02 --logdir /home/linux_system/work/results/E1r2 --max-resets 3 --pause-week 97
+throttle: primary 92.0%, chờ đến Fri Nov 20 04:36:20 2026
+{"label": "E1r2-B-python-docx-c02", "branch": "B", "model": "gpt-6.1-sol", "effort": "high", "n": 21, "predicted": 21, "missing": [], "rounds": 1, "resets_waited": 0, "nonquota_retries": 0, "stopped_reason": null}

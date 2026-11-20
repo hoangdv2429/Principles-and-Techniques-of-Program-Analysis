@@ -1,3 +1,13 @@
 time	label	instance_id	kind	round	primary	secondary
 2026-11-19T13:52:52+0700	E1r2-A-algorand-sdk-c03	*	throttle primary 91.0% -> wait_until 2026-11-19 18:31	0		
 2026-11-19T19:03:10+0700	E1r2-B-algorand-sdk-c05	*	throttle primary 99.0% -> wait_until 2026-11-19 23:33	0		
+2026-11-19T23:40:24+0700	E1r2	*	pause_week 75 -> 97 (quyết định 19/11)			
+2026-11-20T00:00:04+0700	E1r2-B-python-docx-c02	*	throttle primary 92.0% -> wait_until 2026-11-20 04:36	0		
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/api-open-document.feature:13	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/blk-iter-inner-content.feature:22	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/doc-settings.feature:28	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/run-add-content.feature:6	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/tab-access-tabs.feature:17	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/tbl-add-row-or-col.feature:15	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	python-docx/features/tbl-props.feature:19	quota	1	{"used_percent": 100.0, "window_minutes": 300, "resets_at": 1795142234}	{"used_percent": 77.0, "window_minutes": 10080, "resets_at": 1795615460}
+2026-11-20T05:00:53+0700	E1r2-A-python-docx-c05	*	wait_until 2026-11-20 09:39	1		
