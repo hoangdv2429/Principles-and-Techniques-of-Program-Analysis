@@ -1,0 +1,160 @@
+{
+ "python-docx/features/cmt-mutations.feature:50": {
+  "api_f1": 0.8000000000000002,
+  "api_precision": 0.8,
+  "api_recall": 0.8,
+  "coverage_j": 0.779891304347826,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/cmt-props.feature:27": {
+  "api_f1": 0.8000000000000002,
+  "api_precision": 0.8,
+  "api_recall": 0.8,
+  "coverage_j": 0.6021739130434782,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-add-heading.feature:7": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 1.0,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-add-paragraph.feature:7": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 0.993485342019544,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-add-picture.feature:14": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 0.7304347826086957,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-add-section.feature:7": {
+  "api_f1": 0.9565217391304348,
+  "api_precision": 0.9166666666666666,
+  "api_recall": 1.0,
+  "coverage_j": 0.9895287958115183,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-add-table.feature:16": {
+  "api_f1": null,
+  "coverage_j": null,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": false
+ },
+ "python-docx/features/doc-comments.feature:28": {
+  "api_f1": 0.8571428571428571,
+  "api_precision": 0.75,
+  "api_recall": 1.0,
+  "coverage_j": 0.6346604215456675,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/doc-coreprops.feature:13": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 1.0,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/hdr-header-footer.feature:7": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 1.0,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/hlk-props.feature:27": {
+  "api_f1": 0.4,
+  "api_precision": 0.3333333333333333,
+  "api_recall": 0.5,
+  "coverage_j": 0.7716763005780347,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/pbk-split-para.feature:22": {
+  "api_f1": 0.9333333333333333,
+  "api_precision": 0.875,
+  "api_recall": 1.0,
+  "coverage_j": 0.96875,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/sty-access-latent-styles.feature:7": {
+  "api_f1": 1.0,
+  "api_precision": 1.0,
+  "api_recall": 1.0,
+  "coverage_j": 0.992619926199262,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/sty-latent-props.feature:41": {
+  "api_f1": 0.22222222222222224,
+  "api_precision": 0.25,
+  "api_recall": 0.2,
+  "coverage_j": 0.047619047619047616,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/tbl-cell-access.feature:6": {
+  "api_f1": null,
+  "coverage_j": null,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": false
+ },
+ "python-docx/features/tbl-item-access.feature:21": {
+  "api_f1": 0.5714285714285714,
+  "api_precision": 0.4444444444444444,
+  "api_recall": 0.8,
+  "coverage_j": 0.5823045267489712,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/txt-font-props.feature:122": {
+  "api_f1": 0.5333333333333333,
+  "api_precision": 0.5714285714285714,
+  "api_recall": 0.5,
+  "coverage_j": 0.2632978723404255,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ },
+ "python-docx/features/txt-parfmt-props.feature:23": {
+  "api_f1": 0.5454545454545454,
+  "api_precision": 0.6,
+  "api_recall": 0.5,
+  "coverage_j": 0.8490566037735849,
+  "in_I_api": true,
+  "in_I_cov": true,
+  "passed": true
+ }
+}

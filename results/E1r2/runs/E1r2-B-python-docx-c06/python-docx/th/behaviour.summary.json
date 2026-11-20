@@ -1,0 +1,30 @@
+{
+ "api": {
+  "n_passed": 16,
+  "n_scored": 16,
+  "reason": null,
+  "scored": true,
+  "values": {
+   "f1": 0.7887147876278311,
+   "precision": 0.7713045634920634,
+   "recall": 0.81875
+  }
+ },
+ "api_profile": "/home/linux_system/.req2test/kits/python-docx/1.1/behaviour/api_profile.yml",
+ "api_scoring": "method_index",
+ "coverage": {
+  "n_passed": 16,
+  "n_scored": 16,
+  "reason": null,
+  "scored": true,
+  "values": {
+   "excess": 0.14236117987521987,
+   "jaccard": 0.7628436772897534,
+   "macro_jaccard_within_item": 0.7302853179618644,
+   "recall": 0.8682264708394954
+  }
+ },
+ "gold_run": "/home/linux_system/.req2test/kits/python-docx/1.1/behaviour/gold_run.jsonl.zst",
+ "prod_index": "/home/linux_system/.req2test/kits/python-docx/1.1/behaviour/prod_index.json",
+ "schema": "req2test.behaviour-summary/1"
+}

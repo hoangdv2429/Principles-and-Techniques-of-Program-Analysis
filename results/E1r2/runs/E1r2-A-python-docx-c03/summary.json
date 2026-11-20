@@ -1,0 +1,169 @@
+{
+ "schema": "req2test.summary/1",
+ "run_id": "E1r2-A-python-docx-c03",
+ "headline": "leaderboard",
+ "benchmark_version": "1.1",
+ "modes": {
+  "leaderboard": {
+   "mode": "leaderboard",
+   "cells": {
+    "python-docx/th": {
+     "project": "python-docx",
+     "view": "th",
+     "n": 21,
+     "census_n": 237,
+     "complete": false,
+     "excluded": 0,
+     "passes": 18,
+     "kill_complete": 12,
+     "unscored_passes": 0,
+     "pass_at_1": 0.8571428571428571,
+     "kill_complete_at_1": 0.5714285714285714,
+     "api_f1": 0.7477662079324484,
+     "coverage_j": 0.7879946717024686,
+     "mutation_recall": 0.849339107260722,
+     "population_excluded": []
+    }
+   },
+   "mean": {
+    "th": {
+     "pass_at_1": {
+      "value": 0.8571428571428571,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_at_1": {
+      "value": 0.5714285714285714,
+      "projects": 1,
+      "complete": false
+     },
+     "api_f1": {
+      "value": 0.7477662079324484,
+      "projects": 1,
+      "complete": false
+     },
+     "coverage_j": {
+      "value": 0.7879946717024686,
+      "projects": 1,
+      "complete": false
+     },
+     "mutation_recall": {
+      "value": 0.849339107260722,
+      "projects": 1,
+      "complete": false
+     },
+     "complete": false
+    }
+   }
+  },
+  "exact": {
+   "mode": "exact",
+   "cells": {
+    "python-docx/th": {
+     "project": "python-docx",
+     "view": "th",
+     "n": 21,
+     "census_n": 237,
+     "complete": false,
+     "excluded": 0,
+     "passes": 18,
+     "kill_complete": 12,
+     "unscored_passes": 0,
+     "pass_at_1": 0.8571428571428571,
+     "kill_complete_at_1": 0.5714285714285714,
+     "api_f1": 0.7477662079324484,
+     "coverage_j": 0.7879946717024686,
+     "mutation_recall": 0.849339107260722,
+     "kill_complete_strict_at_1": 0.5714285714285714,
+     "kill_complete_95_at_1": 0.8095238095238095,
+     "population_excluded": []
+    }
+   },
+   "mean": {
+    "th": {
+     "pass_at_1": {
+      "value": 0.8571428571428571,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_at_1": {
+      "value": 0.5714285714285714,
+      "projects": 1,
+      "complete": false
+     },
+     "api_f1": {
+      "value": 0.7477662079324484,
+      "projects": 1,
+      "complete": false
+     },
+     "coverage_j": {
+      "value": 0.7879946717024686,
+      "projects": 1,
+      "complete": false
+     },
+     "mutation_recall": {
+      "value": 0.849339107260722,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_strict_at_1": {
+      "value": 0.5714285714285714,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_95_at_1": {
+      "value": 0.8095238095238095,
+      "projects": 1,
+      "complete": false
+     },
+     "complete": false
+    }
+   }
+  }
+ },
+ "disclosures": {
+  "python-docx/th": {
+   "infrastructure_excluded": [],
+   "outside_ladder_excluded": {},
+   "unscored_passes": [],
+   "not_scorable_passes": [],
+   "baseline_failed": [],
+   "baseline_infrastructure": [],
+   "dropped_pairs": 0,
+   "crash_kills": 0,
+   "timeout_kills": 0,
+   "kill_complete_with_dropped_pairs": 0,
+   "rejected_files": {}
+  }
+ },
+ "rules": {
+  "python-docx": {
+   "family": "single_observation",
+   "candidate_timeout": "drop",
+   "crash_kill": false,
+   "known_host_dependent": [],
+   "nondeterministic_excluded": []
+  }
+ },
+ "subset": {
+  "note": "SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard",
+  "instances_file": "/home/linux_system/r2t-work/E1r2/eval-A-python-docx-c03.ids",
+  "projects": {
+   "python-docx": {
+    "n": 21,
+    "of": 237
+   }
+  },
+  "sample": null,
+  "seed": null,
+  "selection": "instances",
+  "split": "eval"
+ },
+ "population": {
+  "benchmark_version": "1.1",
+  "note": "benchmark 1.1 population: these instances were scored, and no measure counts them (benchmark/config/benchmark_2.0_population.yml)",
+  "list": "benchmark/config/benchmark_2.0_population.yml",
+  "excluded_n": 0,
+  "excluded": {}
+ }
+}

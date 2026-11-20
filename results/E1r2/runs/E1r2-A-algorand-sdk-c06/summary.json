@@ -1,0 +1,169 @@
+{
+ "schema": "req2test.summary/1",
+ "run_id": "E1r2-A-algorand-sdk-c06",
+ "headline": "leaderboard",
+ "benchmark_version": "1.1",
+ "modes": {
+  "leaderboard": {
+   "mode": "leaderboard",
+   "cells": {
+    "algorand-sdk/th": {
+     "project": "algorand-sdk",
+     "view": "th",
+     "n": 7,
+     "census_n": 111,
+     "complete": false,
+     "excluded": 0,
+     "passes": 7,
+     "kill_complete": 5,
+     "unscored_passes": 0,
+     "pass_at_1": 1.0,
+     "kill_complete_at_1": 0.7142857142857143,
+     "api_f1": 0.7945887445887445,
+     "coverage_j": 0.9258198296696692,
+     "mutation_recall": 0.9751552795031054,
+     "population_excluded": []
+    }
+   },
+   "mean": {
+    "th": {
+     "pass_at_1": {
+      "value": 1.0,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_at_1": {
+      "value": 0.7142857142857143,
+      "projects": 1,
+      "complete": false
+     },
+     "api_f1": {
+      "value": 0.7945887445887445,
+      "projects": 1,
+      "complete": false
+     },
+     "coverage_j": {
+      "value": 0.9258198296696692,
+      "projects": 1,
+      "complete": false
+     },
+     "mutation_recall": {
+      "value": 0.9751552795031054,
+      "projects": 1,
+      "complete": false
+     },
+     "complete": false
+    }
+   }
+  },
+  "exact": {
+   "mode": "exact",
+   "cells": {
+    "algorand-sdk/th": {
+     "project": "algorand-sdk",
+     "view": "th",
+     "n": 7,
+     "census_n": 111,
+     "complete": false,
+     "excluded": 0,
+     "passes": 7,
+     "kill_complete": 5,
+     "unscored_passes": 0,
+     "pass_at_1": 1.0,
+     "kill_complete_at_1": 0.7142857142857143,
+     "api_f1": 0.7945887445887445,
+     "coverage_j": 0.9258198296696692,
+     "mutation_recall": 0.9751552795031054,
+     "kill_complete_strict_at_1": 0.7142857142857143,
+     "kill_complete_95_at_1": 0.7142857142857143,
+     "population_excluded": []
+    }
+   },
+   "mean": {
+    "th": {
+     "pass_at_1": {
+      "value": 1.0,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_at_1": {
+      "value": 0.7142857142857143,
+      "projects": 1,
+      "complete": false
+     },
+     "api_f1": {
+      "value": 0.7945887445887445,
+      "projects": 1,
+      "complete": false
+     },
+     "coverage_j": {
+      "value": 0.9258198296696692,
+      "projects": 1,
+      "complete": false
+     },
+     "mutation_recall": {
+      "value": 0.9751552795031054,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_strict_at_1": {
+      "value": 0.7142857142857143,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_95_at_1": {
+      "value": 0.7142857142857143,
+      "projects": 1,
+      "complete": false
+     },
+     "complete": false
+    }
+   }
+  }
+ },
+ "disclosures": {
+  "algorand-sdk/th": {
+   "infrastructure_excluded": [],
+   "outside_ladder_excluded": {},
+   "unscored_passes": [],
+   "not_scorable_passes": [],
+   "baseline_failed": [],
+   "baseline_infrastructure": [],
+   "dropped_pairs": 0,
+   "crash_kills": 0,
+   "timeout_kills": 0,
+   "kill_complete_with_dropped_pairs": 0,
+   "rejected_files": {}
+  }
+ },
+ "rules": {
+  "algorand-sdk": {
+   "family": "single_observation",
+   "candidate_timeout": "drop",
+   "crash_kill": false,
+   "known_host_dependent": [],
+   "nondeterministic_excluded": []
+  }
+ },
+ "subset": {
+  "note": "SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard",
+  "instances_file": "/home/linux_system/r2t-work/E1r2/eval-A-algorand-sdk-c06.ids",
+  "projects": {
+   "algorand-sdk": {
+    "n": 7,
+    "of": 111
+   }
+  },
+  "sample": null,
+  "seed": null,
+  "selection": "instances",
+  "split": "eval"
+ },
+ "population": {
+  "benchmark_version": "1.1",
+  "note": "benchmark 1.1 population: these instances were scored, and no measure counts them (benchmark/config/benchmark_2.0_population.yml)",
+  "list": "benchmark/config/benchmark_2.0_population.yml",
+  "excluded_n": 0,
+  "excluded": {}
+ }
+}

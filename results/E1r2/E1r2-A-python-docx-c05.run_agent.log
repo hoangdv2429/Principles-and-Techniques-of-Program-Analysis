@@ -64,3 +64,30 @@
 [15] exit 1, no prediction; see /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0015.log
 8 instance(s) got no prediction; rerun to retry them
 # 2026-11-20T05:00:52+0700 round 1 rc=1 elapsed=191s
+# 2026-11-20T09:39:53+0700 round 2 branch A model gpt-6.1-sol effort high; 8 instance(s) to generate
+13 instance(s) already have a prediction in /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/predictions.jsonl; skipping them
+[16] python-docx/features/par-access-inner-content.feature:30
+[14] python-docx/features/tbl-add-row-or-col.feature:15
+[15] python-docx/features/tab-access-tabs.feature:17
+[13] python-docx/features/doc-settings.feature:28
+[14] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[14] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0014.log
+[17] python-docx/features/blk-iter-inner-content.feature:22
+[15] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[15] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0015.log
+[18] python-docx/features/run-add-content.feature:6
+[16] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[16] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0016.log
+[19] python-docx/features/tbl-props.feature:19
+[13] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[13] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0013.log
+[20] python-docx/features/api-open-document.feature:13
+[18] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[18] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0018.log
+[20] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[20] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0020.log
+[19] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[19] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0019.log
+[17] network: refused sdmntprsouthcentralus.oaiusercontent.com:443, refused mcp.consensus.app:443 (3x), refused ab.chatgpt.com:443
+[17] exit 0, 1 file(s); log /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c05/workspaces/0017.log
+# 2026-11-20T09:41:30+0700 round 2 rc=0 elapsed=98s

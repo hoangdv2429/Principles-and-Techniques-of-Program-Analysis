@@ -1,0 +1,28 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/cmt-mutations.feature:50": "passed",
+  "python-docx/features/cmt-props.feature:27": "passed",
+  "python-docx/features/doc-add-heading.feature:7": "passed",
+  "python-docx/features/doc-add-paragraph.feature:7": "passed",
+  "python-docx/features/doc-add-picture.feature:14": "passed",
+  "python-docx/features/doc-add-section.feature:7": "passed",
+  "python-docx/features/doc-comments.feature:28": "passed",
+  "python-docx/features/doc-coreprops.feature:13": "passed",
+  "python-docx/features/hdr-header-footer.feature:7": "passed",
+  "python-docx/features/hlk-props.feature:27": "passed",
+  "python-docx/features/pbk-split-para.feature:22": "passed",
+  "python-docx/features/sty-access-latent-styles.feature:7": "passed",
+  "python-docx/features/sty-latent-props.feature:41": "passed",
+  "python-docx/features/tbl-item-access.feature:21": "passed",
+  "python-docx/features/txt-font-props.feature:122": "passed",
+  "python-docx/features/txt-parfmt-props.feature:23": "passed"
+ },
+ "exec_sha256": "19e4eb7d186420bdfe246815e779f76b4454b50af1a4dbb68ccbc5840bfc2ddf",
+ "finished_at": "2026-11-20T13:04:32+0700",
+ "pairs": 2060,
+ "passing": 16,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

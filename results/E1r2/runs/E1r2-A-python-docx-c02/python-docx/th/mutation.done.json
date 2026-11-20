@@ -1,0 +1,31 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/cmt-mutations.feature:17": "passed",
+  "python-docx/features/doc-access-collections.feature:27": "passed",
+  "python-docx/features/doc-add-comment.feature:7": "passed",
+  "python-docx/features/doc-add-picture.feature:27": "passed",
+  "python-docx/features/hdr-header-footer.feature:85": "passed",
+  "python-docx/features/run-access-font.feature:7": "passed",
+  "python-docx/features/run-access-inner-content.feature:7": "passed",
+  "python-docx/features/run-char-style.feature:7": "passed",
+  "python-docx/features/run-enum-props.feature:7": "passed",
+  "python-docx/features/sct-section.feature:104": "passed",
+  "python-docx/features/shp-inline-shape-size.feature:6": "passed",
+  "python-docx/features/sty-style-props.feature:62": "passed",
+  "python-docx/features/tab-tabstop-props.feature:29": "passed",
+  "python-docx/features/tbl-cell-add-table.feature:7": "passed",
+  "python-docx/features/tbl-cell-props.feature:52": "passed",
+  "python-docx/features/tbl-col-props.feature:17": "passed",
+  "python-docx/features/tbl-row-props.feature:53": "passed",
+  "python-docx/features/txt-add-break.feature:6": "passed",
+  "python-docx/features/txt-font-color.feature:7": "passed"
+ },
+ "exec_sha256": "afe872dc9fa6965ead1a25657337a3b4247406f781d935c4e2aa08b0beea91e4",
+ "finished_at": "2026-11-20T12:09:05+0700",
+ "pairs": 2499,
+ "passing": 19,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

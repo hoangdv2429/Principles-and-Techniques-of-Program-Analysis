@@ -1,0 +1,22 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "algorand-sdk/features/unit/abijson.feature:115": "passed",
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:7": "passed",
+  "algorand-sdk/features/unit/offline.feature:19": "passed",
+  "algorand-sdk/features/unit/offline.feature:28": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:94": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:15": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:5": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:238": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:5": "passed",
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:96": "passed"
+ },
+ "exec_sha256": "658cc3ce505e4f06cf27e1af24eb91db1cf8f98345d4166803ce74666c88739c",
+ "finished_at": "2026-11-20T10:54:19+0700",
+ "pairs": 1278,
+ "passing": 10,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

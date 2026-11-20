@@ -1,0 +1,46 @@
+# 2026-11-20T12:16:14+07:00 $ evalrun python-docx /home/linux_system/r2t-work/E1r2/gen/A/python-docx-c03/predictions.jsonl /home/linux_system/r2t-work/E1r2/eval-A-python-docx-c03.ids E1r2-A-python-docx-c03 4
+== python-docx/th: 21 instance(s), 21 prediction(s)
+env: bringing up 4 worker(s) for python-docx
+== env python-docx: environment e81f46e1d in /home/linux_system/.req2test/envs/python-docx/e81f46e1d (K=4)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 4 workers
+== env python-docx: environment e81f46e1d is up and qualified (4 workers)
+execute: 21 instances, 0 already done, 21 to run on 4 worker(s)
+[1/5] python-docx/features/doc-add-page-break.feature:7 -> passed (0.7s/item)
+[1/5] python-docx/features/blk-iter-inner-content.feature:17 -> passed (0.7s/item)
+[1/6] python-docx/features/api-open-document.feature:7 -> passed (0.8s/item)
+[1/5] python-docx/features/blk-add-paragraph.feature:6 -> passed (0.8s/item)
+[2/6] python-docx/features/doc-add-section.feature:16 -> passed (0.7s/item)
+[2/5] python-docx/features/doc-add-table.feature:7 -> failed (0.7s/item)
+[2/5] python-docx/features/doc-settings.feature:18 -> passed (0.7s/item)
+[2/5] python-docx/features/hlk-props.feature:43 -> passed (0.8s/item)
+[3/6] python-docx/features/num-access-numbering-part.feature:7 -> passed (0.7s/item)
+[3/5] python-docx/features/par-access-parfmt.feature:7 -> passed (0.7s/item)
+[3/5] python-docx/features/par-access-inner-content.feature:7 -> passed (0.7s/item)
+[3/5] python-docx/features/par-clear-paragraph.feature:7 -> passed (0.8s/item)
+[4/6] python-docx/features/pbk-split-para.feature:12 -> passed (0.7s/item)
+[4/5] python-docx/features/run-add-content.feature:11 -> passed (0.7s/item)
+[4/5] python-docx/features/sty-access-parfmt.feature:7 -> passed (0.8s/item)
+[4/5] python-docx/features/sty-add-style.feature:7 -> passed (0.8s/item)
+[5/6] python-docx/features/sty-latent-props.feature:7 -> passed (0.7s/item)
+[5/5] python-docx/features/tbl-add-row-or-col.feature:7 -> failed (0.8s/item)
+[5/5] python-docx/features/tab-access-tabs.feature:7 -> passed (0.8s/item)
+[5/5] python-docx/features/tbl-props.feature:43 -> failed (0.8s/item)
+[6/6] python-docx/features/txt-font-props.feature:7 -> passed (0.7s/item)
+execute: worker 0: 6 instance(s), outcomes {'passed': 6}
+execute: worker 1: 5 instance(s), outcomes {'passed': 4, 'failed': 1}
+execute: worker 2: 5 instance(s), outcomes {'passed': 4, 'failed': 1}
+execute: worker 3: 5 instance(s), outcomes {'passed': 4, 'failed': 1}
+mutate: baseline of 18 passing instance(s)
+mutate: 18 passing instance(s), 2146 G pairs, 0 already done, 2146 to run
+mutate: worker 0: 537 pair(s), killed=534 survived=3 dropped=0, 322.5 s
+mutate: worker 1: 537 pair(s), killed=535 survived=2 dropped=0, 322.5 s
+mutate: worker 2: 536 pair(s), killed=529 survived=7 dropped=0, 322.1 s
+mutate: worker 3: 536 pair(s), killed=529 survived=7 dropped=0, 321.7 s
+python-docx/th: stages done in 340 s
+python-docx/th: pass 18/21, kill_complete 12/21, API F1 (passing) 0.8723939092545231, coverage J (passing) 0.9193271169862134
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/E1r2-A-python-docx-c03/summary.json and /home/linux_system/.req2test/runs/E1r2-A-python-docx-c03/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 85.7  KillComplete@1 57.1  API F1 74.8  Coverage J 78.8  Mutation R 84.9
+wrote /home/linux_system/.req2test/runs/E1r2-A-python-docx-c03/summary.json and /home/linux_system/.req2test/runs/E1r2-A-python-docx-c03/report.md

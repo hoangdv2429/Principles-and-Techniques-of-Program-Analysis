@@ -2,7 +2,7 @@
 
 Cụm = file feature (các instance cùng file feature không độc lập). Bootstrap lấy lại cụm
 có hoàn lại, phân tầng theo project. In markdown ra stdout và ghi số thô ra JSON.
-Dùng: python3 analyze.py [OUT.json]
+Dùng: [EXP=E1r2] python3 analyze.py [OUT.json]   (EXP = tiền tố run-id, mặc định E1)
 """
 import json, os, sys, random, math, collections
 from math import comb
@@ -10,6 +10,7 @@ from math import comb
 R = os.path.expanduser("~/.req2test/runs")
 ORDER = os.path.expanduser("~/work/results/E1/inputs/chunks/ORDER")
 SEED, NBOOT = 20261118, 10000
+EXP = os.environ.get("EXP", "E1")
 
 
 def load():
@@ -17,7 +18,7 @@ def load():
     for c in [l.strip() for l in open(ORDER) if l.strip()]:
         p = c.rsplit("-c", 1)[0]
         a, b = ({json.loads(l)["instance_id"]: json.loads(l)
-                 for l in open(f"{R}/E1-{arm}-{c}/{p}/th/instances.jsonl")} for arm in "AB")
+                 for l in open(f"{R}/{EXP}-{arm}-{c}/{p}/th/instances.jsonl")} for arm in "AB")
         assert set(a) == set(b), c
         pairs += [(p, i, a[i], b[i]) for i in sorted(a)]
     return pairs
@@ -82,7 +83,7 @@ def auc(pos, neg):
 def main():
     pairs = load()
     out = {"n_pairs": len(pairs), "seed": SEED, "n_boot": NBOOT, "groups": {}}
-    md = [f"# Kết quả E1: A (target-hidden) so với B (không giấu code)\n",
+    md = [f"# Kết quả {EXP}: A (target-hidden) so với B (không giấu code)\n",
           f"{len(pairs)} cặp instance; cụm = file feature; bootstrap {NBOOT} lần, seed {SEED}, "
           "phân tầng theo project. McNemar là kiểm định nhị thức chính xác trên cặp lệch, hai phía.\n"]
     groups = [("Gộp", pairs)] + [(p, [x for x in pairs if x[0] == p])
