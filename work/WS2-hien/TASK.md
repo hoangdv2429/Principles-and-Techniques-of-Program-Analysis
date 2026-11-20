@@ -1,0 +1,66 @@
+# TASK · Nguyễn Thị Thu Hiền · WS2 tài liệu, thống kê, rà soát 1
+
+Thư mục: `work/WS2-hien/` · Nhánh: `ws2-hien`. Đọc `AGENTS.md` trước. Hiền không dựng nhánh chạy, không chạy máy.
+
+## Việc 1 · Dàn ý related work (hạn 22/11)
+
+- Đầu vào: 3 bài gốc nhóm đã đọc (sheet "Ý hiểu về 3 paper research") và 11 bài ScienceDirect đã có danh sách.
+- Tìm thêm bài cho ba nhóm còn trống: đặc tả kiểm thử do AI sinh; truy vết yêu cầu tới test; thực nghiệm trong công nghiệp với test sinh bằng LLM.
+- Đầu ra:
+  - `work/WS2-hien/related_work.md`: dàn ý theo nhóm. Mỗi bài 1–2 câu về đóng góp và liên hệ với đề tài.
+  - `work/WS2-hien/refs.bib`.
+- Mỗi bài phải có DOI hoặc arXiv id, và Hiền đã tự mở xem. AI không được thêm bài Hiền chưa kiểm tra là có thật.
+- Sau 22/11: viết bản nháp mục related work từ dàn ý.
+
+## Việc 2 · Giao thức phân tích E2 (hạn 22/11, chốt trước khi xem kết quả E2)
+
+- Đầu vào: chỉ `results/E2/README.md` (thiết kế: 30 instance nhánh B đạt ở cả 2 lượt E1, mỗi instance cài 1 mutant có sẵn; chi tiết trong README). Không mở kết quả chấm E2.
+- Giao thức phải trả lời:
+  1. Hai chỉ số chính, định nghĩa chính xác:
+     - tỷ lệ test chép lỗi vào oracle (test sinh trên code có lỗi nhưng trượt khi chạy trên code đúng);
+     - tỷ lệ test còn diệt được lỗi đã cài.
+  2. Mốc so sánh (nhánh B gốc trên cùng 30 instance) và kiểm định cho từng chỉ số (ví dụ khoảng tin cậy chính xác cho tỷ lệ, McNemar chính xác cho cặp, bootstrap theo feature như E1: 10.000 lần, seed 20261118).
+  3. Phân tích chính và phân tích thăm dò. Ví dụ: tách theo loại mutant (16/30 là đổi giá trị trả về thành None) là chính hay thăm dò.
+  4. Xử lý lượt sinh lỗi, lượt bị loại, và instance không chấm được.
+  5. Với n = 30, khoảng tin cậy rộng cỡ nào. Kết luận nào sẽ không đưa ra.
+- Đầu ra: `work/WS2-hien/e2-protocol.md`.
+- Chốt nghĩa là PR chứa file này đã được gộp vào `main`. Sau đó mọi thay đổi ghi ở mục "Sửa đổi" cuối file, có ngày và lý do.
+- Phần Hiền tự quyết, không giao cho AI: chọn chỉ số, kiểm định, và cái gì là phân tích chính.
+
+## Việc 3 · Rà soát độc lập phân tích A+ (hạn 23/11, sau khi A+ mẫu vừa chấm xong)
+
+- Đầu vào:
+  - `instances.jsonl` của A+ dưới `results/Aplus2/`;
+  - `instances.jsonl` của nhánh A ở `results/E1/` và `results/E1r2/` trên cùng 45 instance.
+- Tự viết `work/WS2-hien/aplus_recompute.py`, tính: Pass và KillComplete của A và A+, số cặp lệch (instance A đạt mà A+ trượt và ngược lại).
+- Chỉ sau khi có số của mình mới đọc `tools/aplus/compare.py` và kết quả của nó (`AGENTS.md`, quy tắc 6).
+- Đầu ra: `work/WS2-hien/aplus_review.md`, ghi chỗ khớp, chỗ khác, và nguyên nhân nếu khác.
+
+## Việc 4 · Phân loại nguyên nhân lượt trượt (hạn 30/11, Thuỳ Anh rà soát)
+
+- Phạm vi: mọi dòng `passed = false` của E1 (2 lượt, nhánh A và B) và A+ (pilot và mẫu vừa). E1 lượt 1 có 29 lượt trượt (A 22, B 7), đều là `assertion_failure`.
+- Đọc cho mỗi lượt trượt:
+  - test sinh ra: `predictions.norm.jsonl`, trường `produced_files[].code`;
+  - lỗi: `exec.jsonl`, trường `per_step[].error` và `stdout_tail`;
+  - kịch bản: in trong `stdout_tail`; cần bản đầy đủ thì lấy từ Req2Test-Bench commit `c0d7138`.
+- Nhãn: `hieu_sai_yeu_cau`, `sai_gia_tri_ky_vong`, `goi_sai_api`, `khac`. Định nghĩa từng nhãn, ví dụ thật và quy tắc khi một lượt hợp nhiều nhãn ghi trong `work/WS2-hien/fail_causes.md`.
+- Đầu ra: `work/WS2-hien/fail_causes.csv`, các cột:
+  `thi_nghiem,luot,nhanh,instance_id,outcome,nhan,giai_thich,bang_chung,de_xuat_boi,duyet_boi`
+  - `bang_chung`: đoạn assert sai hoặc thông báo lỗi, ngắn.
+  - `de_xuat_boi`: `ai` hoặc `nguoi`.
+  - `duyet_boi`: tên Hiền, bắt buộc ở mọi dòng.
+- Xong khi: mọi dòng có nhãn đã duyệt; mỗi nhãn có ví dụ dẫn chứng; chỗ Thuỳ Anh không đồng ý (`work/WS3-thuyanh/fail_causes_review.csv`) đã thống nhất hoặc ghi rõ là bất đồng.
+
+## Việc 5 · Mã hoá lại 10% ca UT cho Thuỳ Anh
+
+- Đầu vào: danh sách `work/WS3-thuyanh/recode_sample.csv` (không có nhãn) và `work/WS3-thuyanh/codebook.md`.
+- Làm tay, không dùng AI, không mở `ut_codes.csv` của Thuỳ Anh (`AGENTS.md`, quy tắc 8).
+- Đầu ra: `work/WS2-hien/ut_recode.csv`, các cột `thi_nghiem,feature,test_id,nhan`.
+
+## Việc 6 · Slide M2 (hạn 24/11)
+
+- 1–2 slide và lời nói khoảng 2–3 phút: related work, và giao thức E2 hoặc nguyên nhân lượt trượt (phần nào có trước). Đặt ở `work/WS2-hien/m2/`.
+
+## Sản phẩm cuối
+
+`work/WS2-hien/README.md` liệt kê các sản phẩm trên, ngày làm, và phần nào dùng AI.
