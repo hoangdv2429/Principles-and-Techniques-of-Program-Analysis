@@ -11,18 +11,30 @@ Câu hỏi của phần này (RQ1 trên DevBench): ca UT do công cụ BA tạo 
 - 5 repo Java: `DevEval/benchmark_data/java/{idcenter,java_heap,image-similarity,redis-cache,Actor_relationship_game}`. Mỗi repo có `docs/PRD.md` và `repo_config.json`.
 - Cần JDK (Docker của DevEval dùng JDK 14) và Gradle wrapper có sẵn trong repo.
 
-## Việc 1 · Chọn repo (hạn 23/11)
+## Việc 1 · Đọc PRD của 5 repo (hạn 22/11, làm song song khi Lưu build)
 
-- Đầu vào: bảng của Lưu, `work/WS5-luu/build_baseline.csv`.
+- Đầu vào: `docs/PRD.md` của 5 repo; cần thì xem thêm `docs/UML_class.md` và `docs/architecture_design.md`. Việc này không cần build.
+- Với mỗi repo, ghi:
+  - số yêu cầu chức năng tách ra được;
+  - yêu cầu có nêu cụ thể đầu vào, đầu ra và hành vi khi lỗi hay không;
+  - chỗ mơ hồ hoặc mâu thuẫn, kèm trích dẫn ngắn từ PRD;
+  - viết đầu vào cho công cụ BA từ PRD này dễ hay khó, vì sao.
+- Chấm điểm độ rõ theo thang 1–3. Hào tự định nghĩa thang và ghi ở đầu file.
+- Đầu ra: `work/WS4-hao/prd_review.md`, có bảng tổng hợp gồm repo, điểm độ rõ, lý do.
+- Phần Hào tự làm, không giao cho AI: định nghĩa thang và chấm điểm. AI được tóm tắt PRD và gợi ý chỗ mơ hồ, nhưng Hào phải tự đọc lại để xác nhận.
+
+## Việc 2 · Chọn repo (hạn 23/11)
+
+- Đầu vào: bảng của Lưu (`work/WS5-luu/build_baseline.csv`) và `work/WS4-hao/prd_review.md`.
 - Chọn 1–2 repo theo các tiêu chí: build được, test gốc chạy được, PRD đủ rõ để viết yêu cầu, kích thước vừa.
 - Đầu ra: `work/WS4-hao/chon_repo.md`, ghi lý do chọn và lý do loại các repo còn lại.
 
-## Việc 2 · Đầu vào cho công cụ BA (hạn 23/11)
+## Việc 3 · Đầu vào cho công cụ BA (hạn 23/11)
 
 - Viết `work/WS4-hao/intake/<repo>.md` từ `docs/PRD.md` của repo, theo đúng khuôn của `results/Aplus/intake/*.md`.
 - Mở PR, rồi báo Việt chạy. Việt sẽ đặt kết quả ở `results/DevBench/masterba/<repo>/`.
 
-## Việc 3 · Chuyển ca UT thành JUnit (khi có đặc tả UT; Lưu cùng làm phần build và đo)
+## Việc 4 · Chuyển ca UT thành JUnit (khi có đặc tả UT; Lưu cùng làm phần build và đo)
 
 - Đầu vào: `results/DevBench/masterba/<repo>/json/test_ut/DOC-TEST_UT-*.json`. Mỗi ca có `test_id`, `input`, `expected`, `steps`.
 - Mỗi ca UT thành đúng một phương thức JUnit, tên có `test_id`. Mã nguồn đặt ở `work/WS4-hao/junit/<repo>/`.
@@ -35,7 +47,7 @@ Câu hỏi của phần này (RQ1 trên DevBench): ca UT do công cụ BA tạo 
 - Phần Hào tự làm, không giao cho AI: đánh giá `dac_ta_dung_prd`; kiểm tra mỗi JUnit đúng nghĩa ca UT gốc.
 - Xong khi: có tỷ lệ ca UT thành test biên dịch được, chạy được, đạt; `run.sh` chạy lại ra đúng bảng.
 
-## Việc 4 · Slide M2 (hạn 24/11)
+## Việc 5 · Slide M2 (hạn 24/11)
 
 - 1–2 slide và lời nói khoảng 2–3 phút: repo đã chọn, đầu vào cho công cụ BA, kế hoạch đo. Đặt ở `work/WS4-hao/m2/`. Gọi công cụ là "công cụ BA tạo sinh".
 

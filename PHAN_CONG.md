@@ -36,6 +36,7 @@ Cập nhật 20/11/2026. File này ghi ai làm gì, ở đâu, hạn khi nào. V
 | 22/11 | Rà soát thiết kế E2, rồi chạy lô `e2` (chỉ sinh test) | Việt | – |
 | 22/11 | Bộ mã hoá ca UT; mã hoá xong `tbl-cell-access` | Thuỳ Anh | – |
 | 22/11 | Bảng vận hành v1 | Duy | – |
+| 22/11 | Đọc PRD của 5 repo DevBench, chấm độ rõ | Hào | – |
 | 23/11 | Build 5 repo DevBench, bảng dữ liệu nền | Lưu | – |
 | 23/11 | Chọn repo case study, viết đầu vào cho công cụ BA | Hào | Bảng của Lưu |
 | 23/11 | Kiểm chứng độc lập độ ổn định 2 lượt E1 | Duy | – |
