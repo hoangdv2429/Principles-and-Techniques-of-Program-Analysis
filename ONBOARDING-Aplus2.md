@@ -6,6 +6,8 @@ Việc này gồm hai bước:
 1. **master-ba** đọc file feature và viết đặc tả unit test, qua 4 giai đoạn: BRD → SRS → basic design → detail design + UT.
 2. **Codex** viết test cho từng instance. Đề bài giống hệt nhánh A, chỉ thêm các ca UT do master-ba viết.
 
+Các lô chạy tiếp sau Aplus2 (chỉ sinh test): xem `HANDOFF.md`.
+
 Bối cảnh và kết quả pilot: `results/Aplus/README.md`. Các quyết định thiết kế: `DECISIONS.md` (ngày 19/11 và 20/11).
 
 **Thời gian ước tính:**
