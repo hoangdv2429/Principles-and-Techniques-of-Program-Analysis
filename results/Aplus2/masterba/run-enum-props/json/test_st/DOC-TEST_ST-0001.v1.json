@@ -1,0 +1,176 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The property returns None.",
+        "input": "The run with inherited underline.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A run has inherited underline.",
+        "status": "active",
+        "steps": [
+          "Read the run underline property through the public interface."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The property returns the boolean False.",
+        "input": "The run with no underline.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A run has no underline.",
+        "status": "active",
+        "steps": [
+          "Read the run underline property through the public interface."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The property returns the boolean True.",
+        "input": "The run with single underline.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A run has single underline.",
+        "status": "active",
+        "steps": [
+          "Read the run underline property through the public interface."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The property returns WD_UNDERLINE.DOUBLE.",
+        "input": "The run with double underline.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A run has double underline.",
+        "status": "active",
+        "steps": [
+          "Read the run underline property through the public interface."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Both reads return the boolean True.",
+        "input": "True.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Set the inherited run's underline property to True through the public interface.",
+          "Read that run's underline property.",
+          "Set the single-underlined run's underline property to True through the public interface.",
+          "Read that run's underline property."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Both reads return the boolean False.",
+        "input": "False.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Set the inherited run's underline property to False through the public interface.",
+          "Read that run's underline property.",
+          "Set the single-underlined run's underline property to False through the public interface.",
+          "Read that run's underline property."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Both reads return None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Set the inherited run's underline property to None through the public interface.",
+          "Read that run's underline property.",
+          "Set the single-underlined run's underline property to None through the public interface.",
+          "Read that run's underline property."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Both reads return the boolean True.",
+        "input": "WD_UNDERLINE.SINGLE.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Set the inherited run's underline property to WD_UNDERLINE.SINGLE through the public interface.",
+          "Read that run's underline property.",
+          "Set the single-underlined run's underline property to WD_UNDERLINE.SINGLE through the public interface.",
+          "Read that run's underline property."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Both reads return WD_UNDERLINE.DOUBLE.",
+        "input": "WD_UNDERLINE.DOUBLE.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Set the inherited run's underline property to WD_UNDERLINE.DOUBLE through the public interface.",
+          "Read that run's underline property.",
+          "Set the single-underlined run's underline property to WD_UNDERLINE.DOUBLE through the public interface.",
+          "Read that run's underline property."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

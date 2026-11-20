@@ -1,0 +1,216 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "When a developer adds a comment to an empty comment collection, the created comment shall have identifier 0.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L12-L14",
+        "status": "active",
+        "title": "Initial comment identifier"
+      },
+      {
+        "description": "A newly created comment shall contain exactly one paragraph.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L13-L15",
+        "status": "active",
+        "title": "Initial comment paragraph"
+      },
+      {
+        "description": "The initial paragraph of a newly created comment shall use the CommentText style.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L13-L16",
+        "status": "active",
+        "title": "Initial paragraph style"
+      },
+      {
+        "description": "Adding a comment to an empty comment collection shall leave the collection containing exactly one comment.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L12-L17",
+        "status": "active",
+        "title": "Comment collection growth"
+      },
+      {
+        "description": "After adding a comment to an empty comment collection, the developer shall be able to retrieve that same comment using identifier 0.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L12-L18",
+        "status": "active",
+        "title": "Created comment retrieval"
+      },
+      {
+        "description": "A developer shall be able to specify an author when creating a comment, and the created comment shall record the supplied author.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L23-L24",
+        "status": "active",
+        "title": "Author specified at creation"
+      },
+      {
+        "description": "A developer shall be able to specify initials when creating a comment, and the created comment shall record the supplied initials.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L23-L25",
+        "status": "active",
+        "title": "Initials specified at creation"
+      },
+      {
+        "description": "When adding a paragraph with specified text and style to a default comment, the developer shall receive access to the newly added paragraph.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L29-L30",
+        "status": "active",
+        "title": "Access to a paragraph added with text and style"
+      },
+      {
+        "description": "Adding a paragraph with specified text and style to a default comment shall result in the comment containing exactly two paragraphs.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L29-L31",
+        "status": "active",
+        "title": "Paragraph count after adding text and style"
+      },
+      {
+        "description": "A paragraph added to a comment with specified text shall contain that text.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L30-L32",
+        "status": "active",
+        "title": "Specified paragraph text"
+      },
+      {
+        "description": "A paragraph added to a comment with a specified style shall use that style.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L30-L33",
+        "status": "active",
+        "title": "Specified paragraph style"
+      },
+      {
+        "description": "A paragraph added with specified text and style shall be the last paragraph in the comment.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L30-L34",
+        "status": "active",
+        "title": "Placement of a paragraph with text and style"
+      },
+      {
+        "description": "When adding a paragraph without specifying text or style to a default comment, the developer shall receive access to the newly added paragraph.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L37-L39",
+        "status": "active",
+        "title": "Access to a paragraph added with defaults"
+      },
+      {
+        "description": "Adding a paragraph without specifying text or style to a default comment shall result in the comment containing exactly two paragraphs.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L37-L40",
+        "status": "active",
+        "title": "Paragraph count after adding with defaults"
+      },
+      {
+        "description": "A paragraph added to a comment without specifying text or style shall have empty text.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L39-L41",
+        "status": "active",
+        "title": "Default paragraph text"
+      },
+      {
+        "description": "A paragraph added to a comment without specifying text or style shall use the CommentText style.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L39-L42",
+        "status": "active",
+        "title": "Default paragraph style"
+      },
+      {
+        "description": "A paragraph added without specifying text or style shall be the last paragraph in the comment.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L39-L43",
+        "status": "active",
+        "title": "Placement of a paragraph added with defaults"
+      },
+      {
+        "description": "A developer shall be able to add an image within a text run in a newly added paragraph of a default comment. After this addition, the run's content shall consist of a single picture drawing.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L47-L51",
+        "status": "active",
+        "title": "Picture content in a comment"
+      },
+      {
+        "description": "A developer shall be able to change an existing comment's author, and the comment shall report the newly assigned author.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L55-L57",
+        "status": "active",
+        "title": "Comment author modification"
+      },
+      {
+        "description": "A developer shall be able to change an existing comment's initials, and the comment shall report the newly assigned initials.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/cmt-mutations.md#L61-L63",
+        "status": "active",
+        "title": "Comment initials modification"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

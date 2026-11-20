@@ -1,0 +1,136 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "A header with its own definition must be independent of the preceding header.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L12-L17",
+        "status": "active",
+        "title": "Independent header with its own definition"
+      },
+      {
+        "description": "A header without its own definition must be linked to the preceding header.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L12-L18",
+        "status": "active",
+        "title": "Linked header without its own definition"
+      },
+      {
+        "description": "Developers must be able to enable or disable linkage to the preceding header, regardless of whether the header initially has its own definition.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L22-L31",
+        "status": "active",
+        "title": "Header linkage control"
+      },
+      {
+        "description": "When a header with its own definition is followed by a header without its own definition, the following header's first paragraph must contain the same text as the preceding header's first paragraph.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L35-L37",
+        "status": "active",
+        "title": "Header content inheritance"
+      },
+      {
+        "description": "Developers must be able to apply the \"Normal\" style to the first paragraph of a header with its own definition.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L42-L44",
+        "status": "active",
+        "title": "Header paragraph styling"
+      },
+      {
+        "description": "Developers must be able to insert an image into a header without an error.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L48-L50",
+        "status": "active",
+        "title": "Header image insertion"
+      },
+      {
+        "description": "A footer with its own definition must be independent of the preceding footer.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L54-L59",
+        "status": "active",
+        "title": "Independent footer with its own definition"
+      },
+      {
+        "description": "A footer without its own definition must be linked to the preceding footer.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L54-L60",
+        "status": "active",
+        "title": "Linked footer without its own definition"
+      },
+      {
+        "description": "Developers must be able to enable or disable linkage to the preceding footer, regardless of whether the footer initially has its own definition.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L64-L73",
+        "status": "active",
+        "title": "Footer linkage control"
+      },
+      {
+        "description": "When a footer with its own definition is followed by a footer without its own definition, the following footer's first paragraph must contain the same text as the preceding footer's first paragraph.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L77-L79",
+        "status": "active",
+        "title": "Footer content inheritance"
+      },
+      {
+        "description": "Developers must be able to apply the \"Normal\" style to the first paragraph of a footer with its own definition.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L84-L86",
+        "status": "active",
+        "title": "Footer paragraph styling"
+      },
+      {
+        "description": "Developers must be able to insert an image into a footer without an error.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/hdr-header-footer.md#L90-L92",
+        "status": "active",
+        "title": "Footer image insertion"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

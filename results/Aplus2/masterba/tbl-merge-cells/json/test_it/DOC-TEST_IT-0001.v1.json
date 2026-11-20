@@ -1,0 +1,221 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned reported row cell text is exactly `1\\2 1\\2 3 4 5 6 7 8 9`, and cell 1 has a width of 2.0 inches.",
+        "input": "Merge cell 1 with cell 2.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified uniform-cell 3×3 table is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.1.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2\\5 3 4 2\\5 6 7 8 9`.",
+        "input": "Merge cell 2 with cell 5.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified uniform-cell 3×3 table is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.1.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.1."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9`.",
+        "input": "Merge cell 5 with cell 9.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified uniform-cell 3×3 table is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.1.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.1."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Cell 1 has a width of 2.0 inches.",
+        "input": "Merge cell 1 with cell 5.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified uniform-cell 3×3 table is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.1.",
+          "Read cell 1's width from the merge result."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9`.",
+        "input": "Merge cell 4 with cell 8.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a horizontal span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.2.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.2."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2 3 4\\6 4\\6 4\\6 7 8 9`, and cell 4 has a width of 3.0 inches.",
+        "input": "Merge cell 4 with cell 6.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a horizontal span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.2.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.2."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9`.",
+        "input": "Merge cell 2 with cell 4.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a horizontal span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.2.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.2."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9`.",
+        "input": "Merge cell 5 with cell 9.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.3.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.3."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2\\5 3 4 2\\5 6 7 2\\5 9`.",
+        "input": "Merge cell 2 with cell 5.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.3.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.3."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned reported row cell text is exactly `1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9`.",
+        "input": "Merge cell 7 with cell 5.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.3.",
+          "Read the merge result returned by DOC-BASIC_DESIGN-0001#item.3."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Cell 2 has a width of 1.0 inch.",
+        "input": "Merge cell 5 with cell 2.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.3.",
+          "Read cell 2's width from the merge result."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Cell 5 has a width of 2.0 inches.",
+        "input": "Merge cell 5 with cell 7.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The specified 3×3 table having a vertical span is available.",
+        "status": "active",
+        "steps": [
+          "Pass the table and cell identifiers from input acceptance to merge processing in DOC-BASIC_DESIGN-0001#item.3.",
+          "Read cell 5's width from the merge result."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

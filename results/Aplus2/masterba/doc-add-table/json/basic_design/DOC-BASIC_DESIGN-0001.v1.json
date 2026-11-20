@@ -1,0 +1,42 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Allows a developer to add a table to a document by supplying only row and column counts. Adding a table with 2 rows and 2 columns to a blank document results in that document containing a 2 × 2 table with style 'Normal Table', each column 3.0 inches wide, and each cell 3.0 inches wide. Supported count ranges, behavior for other dimensions or document conditions, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Add a table using row and column counts",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Allows a developer to add a table to a document by supplying row and column counts and a specified style. Adding a table with 2 rows and 2 columns and style 'Table Grid' to a document having built-in styles results in that document containing a 2 × 2 table with style 'Table Grid'. Supported count ranges, behavior for other styles or document conditions, column and cell widths for this operation, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Add a table with a specified style",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

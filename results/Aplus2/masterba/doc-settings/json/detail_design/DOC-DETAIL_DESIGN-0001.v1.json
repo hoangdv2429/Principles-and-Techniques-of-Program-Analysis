@@ -1,0 +1,104 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Document-level settings access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: provide developers access to a document's document-level settings. Public operation: access document-level settings; input: a document; output: its existing document-level settings, or an empty document-level settings representation when settings are initially absent. Collaborator: the supplied document. Rules: cover both present and initially absent settings; an empty representation implies neither enabled nor disabled odd and even page headers. Whether access persists initially absent settings in the document remains open. Input validity rules, errors, error outcomes, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Access document-level settings processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive a document. Input validation rules and validation error exits remain open. 2. Determine whether document-level settings are present. 3. Present-settings branch: provide access to the existing document-level settings. Initially-absent-settings branch: expose an empty document-level settings representation; do not interpret that representation as enabled or disabled odd and even page headers. Whether this access persists settings remains open. 4. Return the applicable representation to the caller. No duplicate check or notification is specified. Error handling, error exits, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Odd and even page headers state determination",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: determine whether odd and even page headers are enabled or disabled from a document's settings. Public operation: determine odd and even page headers state; input: a document's settings; output: enabled or disabled, reflecting the state in those settings when the setting is present. Collaborator: the supplied document's settings. Rules: report the state represented by the settings; the state to report when settings or the setting are absent remains open. Input validity rules, errors, error outcomes, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Determine odd and even page headers state processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive a document's settings. Input validation rules and validation error exits remain open. 2. Distinguish settings-absent, setting-absent, and setting-present branches. The state to report for the settings-absent and setting-absent branches remains open. 3. For the setting-present branch, inspect the state: enabled branch returns enabled; disabled branch returns disabled. 4. Return the determined state for the defined branches. No duplicate check, registration, update, or notification is specified. Error handling, error exits, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Odd and even page headers and footers enablement",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: enable the odd and even page headers and footers setting in a document. Public operation: enable odd and even page headers and footers; input: a developer request identifying the target document; outcome: the setting is enabled whether initially enabled or disabled. Request representation: the Basic Design establishes that the request targets a document but does not specify how the request identifies that document; the concrete request representation and its types, fields, formats, and limits remain open. Return value: the Basic Design specifies the resulting enabled setting but does not specify an operation return value; its presence, type, and content remain open. The resulting enabled setting is the defined outcome, not a specified return value. Collaborator: the target document and its setting. Rules: an initially enabled setting remains enabled; an initially disabled setting becomes enabled. Behavior when the setting is absent, input validity rules, errors, error outcomes, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Enable odd and even page headers and footers processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive the developer request to enable the odd and even page headers and footers setting in a document. Input validation rules and validation error exits remain open. 2. Inspect the setting's initial state. 3. Initially-enabled branch: leave the setting enabled. Initially-disabled branch: change the setting to enabled. Setting-absent branch: behavior remains open. 4. For the initially-enabled and initially-disabled branches, complete with the setting enabled. Return value remains open. No separate duplicate check or notification is specified. Error handling, error exits, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Odd and even page headers and footers disablement",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: disable the odd and even page headers and footers setting in a document. Public operation: disable odd and even page headers and footers; input: a developer request identifying the target document; outcome: the setting is disabled whether initially enabled or disabled. Request representation: the Basic Design establishes that the request targets a document but does not specify how the request identifies that document; the concrete request representation and its types, fields, formats, and limits remain open. Return value: the Basic Design specifies the resulting disabled setting but does not specify an operation return value; its presence, type, and content remain open. The resulting disabled setting is the defined outcome, not a specified return value. Collaborator: the target document and its setting. Rules: an initially enabled setting becomes disabled; an initially disabled setting remains disabled. Behavior when the setting is absent, input validity rules, errors, error outcomes, and processing time limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Disable odd and even page headers and footers processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive the developer request to disable the odd and even page headers and footers setting in a document. Input validation rules and validation error exits remain open. 2. Inspect the setting's initial state. 3. Initially-enabled branch: change the setting to disabled. Initially-disabled branch: leave the setting disabled. Setting-absent branch: behavior remains open. 4. For the initially-enabled and initially-disabled branches, complete with the setting disabled. Return value remains open. No separate duplicate check or notification is specified. Error handling, error exits, and processing time limits remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

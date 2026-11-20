@@ -1,0 +1,416 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Users must be able to retrieve pending transaction information for a specified transaction ID.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L13-L13",
+        "status": "active",
+        "title": "Pending transaction lookup"
+      },
+      {
+        "description": "Users must be able to retrieve pending transaction information with a specified maximum number of results.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L21-L21",
+        "status": "active",
+        "title": "Pending transaction listing"
+      },
+      {
+        "description": "Users must be able to retrieve pending transactions for a specified account.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L30-L30",
+        "status": "active",
+        "title": "Pending transactions by account"
+      },
+      {
+        "description": "Users must be able to specify a maximum number of results when retrieving pending transactions for an account.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L30-L30",
+        "status": "active",
+        "title": "Account pending transaction limit"
+      },
+      {
+        "description": "Users must be able to obtain status after a specified block round.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L39-L39",
+        "status": "active",
+        "title": "Status after a block round"
+      },
+      {
+        "description": "Users must be able to retrieve information for a specified account.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L47-L47",
+        "status": "active",
+        "title": "Account information retrieval"
+      },
+      {
+        "description": "Users must be able to retrieve a block by its round number.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L55-L55",
+        "status": "active",
+        "title": "Block retrieval"
+      },
+      {
+        "description": "Users must be able to choose whether to retrieve only the header when requesting a block.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L63-L63",
+        "status": "active",
+        "title": "Block header retrieval"
+      },
+      {
+        "description": "Users must be able to retrieve an asset by its asset ID.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L72-L72",
+        "status": "active",
+        "title": "Asset information retrieval"
+      },
+      {
+        "description": "Users must be able to retrieve an application by its application ID.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L80-L80",
+        "status": "active",
+        "title": "Application information retrieval"
+      },
+      {
+        "description": "Users must be able to retrieve a named box belonging to a specified application.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L88-L88",
+        "status": "active",
+        "title": "Application box lookup"
+      },
+      {
+        "description": "Users must be able to list boxes belonging to a specified application.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L99-L99",
+        "status": "active",
+        "title": "Application box listing"
+      },
+      {
+        "description": "Users must be able to specify a maximum number of results when listing application boxes.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L99-L99",
+        "status": "active",
+        "title": "Application box result limit"
+      },
+      {
+        "description": "Users must be able to request account information with optional exclusions, including the supported all exclusion.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L108-L113",
+        "status": "active",
+        "title": "Account information exclusions"
+      },
+      {
+        "description": "Users must be able to retrieve information for a specified asset associated with a specified account.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L117-L117",
+        "status": "active",
+        "title": "Account asset information"
+      },
+      {
+        "description": "Users must be able to retrieve information for a specified application associated with a specified account.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L125-L125",
+        "status": "active",
+        "title": "Account application information"
+      },
+      {
+        "description": "Users must be able to retrieve a transaction proof for a specified transaction ID and block round.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L133-L133",
+        "status": "active",
+        "title": "Transaction proof retrieval"
+      },
+      {
+        "description": "Users must be able to request a transaction proof with an optional hash type, including sha512_256.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L133-L138",
+        "status": "active",
+        "title": "Transaction proof hash selection"
+      },
+      {
+        "description": "Users must be able to retrieve a light block header proof for a specified round.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L142-L142",
+        "status": "active",
+        "title": "Light block header proof retrieval"
+      },
+      {
+        "description": "Users must be able to retrieve a state proof for a specified round.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L150-L150",
+        "status": "active",
+        "title": "State proof retrieval"
+      },
+      {
+        "description": "Users must be able to look up the block hash for a specified round.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L158-L158",
+        "status": "active",
+        "title": "Block hash lookup"
+      },
+      {
+        "description": "Users must be able to retrieve the ledger state delta for a specified round.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L166-L166",
+        "status": "active",
+        "title": "Ledger state delta retrieval"
+      },
+      {
+        "description": "Users must be able to set the synchronization round to a specified round.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L174-L174",
+        "status": "active",
+        "title": "Synchronization round setting"
+      },
+      {
+        "description": "Users must be able to retrieve the synchronization round.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L182-L182",
+        "status": "active",
+        "title": "Synchronization round retrieval"
+      },
+      {
+        "description": "Users must be able to unset the synchronization round.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L190-L190",
+        "status": "active",
+        "title": "Synchronization round removal"
+      },
+      {
+        "description": "Users must be able to set a specified block timestamp offset.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L198-L198",
+        "status": "active",
+        "title": "Block timestamp offset setting"
+      },
+      {
+        "description": "Users must be able to retrieve the block timestamp offset.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L206-L206",
+        "status": "active",
+        "title": "Block timestamp offset retrieval"
+      },
+      {
+        "description": "Users must be able to retrieve a transaction group ledger state delta using a specified ID.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L214-L214",
+        "status": "active",
+        "title": "Transaction group ledger state delta lookup"
+      },
+      {
+        "description": "Users must be able to retrieve transaction group ledger state deltas for a specified round.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L224-L224",
+        "status": "active",
+        "title": "Transaction group ledger state deltas by round"
+      },
+      {
+        "description": "Users must be able to exclude created application parameters from account information.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L237-L237",
+        "status": "active",
+        "title": "Created application parameter exclusion"
+      },
+      {
+        "description": "Users must be able to exclude created asset parameters from account information.",
+        "item_id": "DOC-BRD-0001#item.31",
+        "kb_citations": [],
+        "requirement_id": "REQ-0031",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L238-L238",
+        "status": "active",
+        "title": "Created asset parameter exclusion"
+      },
+      {
+        "description": "Users must be able to exclude created application parameters and created asset parameters together from account information.",
+        "item_id": "DOC-BRD-0001#item.32",
+        "kb_citations": [],
+        "requirement_id": "REQ-0032",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L239-L239",
+        "status": "active",
+        "title": "Combined account information exclusions"
+      },
+      {
+        "description": "Users must be able to retrieve the assets associated with a specified account.",
+        "item_id": "DOC-BRD-0001#item.33",
+        "kb_citations": [],
+        "requirement_id": "REQ-0033",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Account asset listing"
+      },
+      {
+        "description": "Users must be able to specify a result limit when retrieving account assets.",
+        "item_id": "DOC-BRD-0001#item.34",
+        "kb_citations": [],
+        "requirement_id": "REQ-0034",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Account asset result limit"
+      },
+      {
+        "description": "Users must be able to supply a continuation token when retrieving account assets.",
+        "item_id": "DOC-BRD-0001#item.35",
+        "kb_citations": [],
+        "requirement_id": "REQ-0035",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Account asset pagination"
+      },
+      {
+        "description": "Users must be able to retrieve the applications associated with a specified account.",
+        "item_id": "DOC-BRD-0001#item.36",
+        "kb_citations": [],
+        "requirement_id": "REQ-0036",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account application listing"
+      },
+      {
+        "description": "Users must be able to specify a result limit when retrieving account applications.",
+        "item_id": "DOC-BRD-0001#item.37",
+        "kb_citations": [],
+        "requirement_id": "REQ-0037",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account application result limit"
+      },
+      {
+        "description": "Users must be able to supply a continuation token when retrieving account applications.",
+        "item_id": "DOC-BRD-0001#item.38",
+        "kb_citations": [],
+        "requirement_id": "REQ-0038",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account application pagination"
+      },
+      {
+        "description": "Users must be able to choose to include application parameters when retrieving account applications.",
+        "item_id": "DOC-BRD-0001#item.39",
+        "kb_citations": [],
+        "requirement_id": "REQ-0039",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L256-L258",
+        "status": "active",
+        "title": "Account application parameter inclusion"
+      },
+      {
+        "description": "Users must be able to retrieve transaction IDs for a specified block round.",
+        "item_id": "DOC-BRD-0001#item.40",
+        "kb_citations": [],
+        "requirement_id": "REQ-0040",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_paths.md#L263-L263",
+        "status": "active",
+        "title": "Block transaction ID retrieval"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

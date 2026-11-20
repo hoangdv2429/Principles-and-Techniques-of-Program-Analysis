@@ -1,0 +1,25 @@
+{
+  "stage": "DETAIL_DESIGN",
+  "status": "done",
+  "run_id": "RUN-0004",
+  "rounds": 1,
+  "issues_raised": 0,
+  "issues_resolved": 0,
+  "advisory_issues": [
+    "[UT-05] DOC-TEST_UT-0001#item.3: The module and processing cases duplicate the same preconditions, operations, and observable results: pairs 1/3, 2/4, 5/7, 6/8, 9/11, 10/12, 13/15, and 14/16. Consolidate each pair into one case naming both applicable detail items, or specify a distinct processing assertion supported by the design."
+  ],
+  "escalations": [],
+  "tokens_used": 91061,
+  "document_id": "DOC-DETAIL_DESIGN-0001",
+  "document_ids": [
+    "DOC-DETAIL_DESIGN-0001",
+    "DOC-TEST_UT-0001"
+  ],
+  "exchanges": 1,
+  "requirement_ids": [],
+  "xlsx": "/home/recollector/r2t-work/Aplus2/mb-doc-settings/projects/PRJ-001/xlsx/detail_design/DOC-DETAIL_DESIGN-0001.v1.xlsx",
+  "open_questions": [],
+  "uncovered_lines": [],
+  "question_ids": [],
+  "reasked": 0
+}

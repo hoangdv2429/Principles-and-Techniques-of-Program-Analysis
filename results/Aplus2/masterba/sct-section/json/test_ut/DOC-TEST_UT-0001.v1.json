@@ -1,0 +1,808 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The reported setting is disabled.",
+        "input": "Read the selected section's distinct first-page setting.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has distinct first-page headers and footers disabled.",
+        "status": "active",
+        "steps": [
+          "Invoke read for the selected section."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The reported setting is enabled.",
+        "input": "Read the selected section's distinct first-page setting.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has distinct first-page headers and footers enabled.",
+        "status": "active",
+        "steps": [
+          "Invoke read for the selected section."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports enabled.",
+        "input": "Enable distinct first-page headers and footers for the selected section.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has distinct first-page headers and footers disabled.",
+        "status": "active",
+        "steps": [
+          "Invoke enable for the selected section.",
+          "Read the selected section's setting."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports enabled.",
+        "input": "Enable distinct first-page headers and footers for the selected section.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has distinct first-page headers and footers enabled.",
+        "status": "active",
+        "steps": [
+          "Invoke enable for the selected section.",
+          "Read the selected section's setting."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports disabled.",
+        "input": "Disable distinct first-page headers and footers for the selected section.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has distinct first-page headers and footers enabled.",
+        "status": "active",
+        "steps": [
+          "Invoke disable for the selected section.",
+          "Read the selected section's setting."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports disabled.",
+        "input": "Disable distinct first-page headers and footers for the selected section.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has distinct first-page headers and footers disabled.",
+        "status": "active",
+        "steps": [
+          "Invoke disable for the selected section.",
+          "Read the selected section's setting."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned access targets section B's even-page footer.",
+        "input": "Selected section B; requested even-page footer.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated fixture supplies distinguishable, available headers and footers for sections A and B without depending on a distinct first-page setting.",
+        "status": "active",
+        "steps": [
+          "Invoke access for section B's even-page footer."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned access targets section B's even-page header.",
+        "input": "Selected section B; requested even-page header.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated fixture supplies distinguishable, available headers and footers for sections A and B without depending on a distinct first-page setting.",
+        "status": "active",
+        "steps": [
+          "Invoke access for section B's even-page header."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned access targets section B's first-page footer.",
+        "input": "Selected section B; requested first-page footer.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated fixture supplies distinguishable, available headers and footers for sections A and B without depending on a distinct first-page setting.",
+        "status": "active",
+        "steps": [
+          "Invoke access for section B's first-page footer."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned access targets section B's first-page header.",
+        "input": "Selected section B; requested first-page header.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated fixture supplies distinguishable, available headers and footers for sections A and B without depending on a distinct first-page setting.",
+        "status": "active",
+        "steps": [
+          "Invoke access for section B's first-page header."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned access targets section B's footer.",
+        "input": "Selected section B; requested footer.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated fixture supplies distinguishable, available headers and footers for sections A and B without depending on a distinct first-page setting.",
+        "status": "active",
+        "steps": [
+          "Invoke access for section B's footer."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned access targets section B's header.",
+        "input": "Selected section B; requested header.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated fixture supplies distinguishable, available headers and footers for sections A and B without depending on a distinct first-page setting.",
+        "status": "active",
+        "steps": [
+          "Invoke access for section B's header."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned access provides section B's paragraphs B1 and B2 and excludes section A's paragraph A1; paragraph order is not evaluated.",
+        "input": "Selected section B.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A multi-section fixture contains paragraph A1 in section A and paragraphs B1 and B2 in section B.",
+        "status": "active",
+        "steps": [
+          "Invoke access paragraphs for section B."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned access provides section B's tables B1 and B2 and excludes section A's table A1; table order is not evaluated.",
+        "input": "Selected section B.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A multi-section fixture contains table A1 in section A and tables B1 and B2 in section B.",
+        "status": "active",
+        "steps": [
+          "Invoke access tables for section B."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The reported start behavior is starting continuously.",
+        "input": "Read the selected section's start behavior.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts continuously.",
+        "status": "active",
+        "steps": [
+          "Invoke the start behavior read operation."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The reported start behavior is starting in a new column.",
+        "input": "Read the selected section's start behavior.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts in a new column.",
+        "status": "active",
+        "steps": [
+          "Invoke the start behavior read operation."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The reported start behavior is starting on a new page.",
+        "input": "Read the selected section's start behavior.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts on a new page.",
+        "status": "active",
+        "steps": [
+          "Invoke the start behavior read operation."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The reported start behavior is starting on an even page.",
+        "input": "Read the selected section's start behavior.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts on an even page.",
+        "status": "active",
+        "steps": [
+          "Invoke the start behavior read operation."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The reported start behavior is starting on an odd page.",
+        "input": "Read the selected section's start behavior.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts on an odd page.",
+        "status": "active",
+        "steps": [
+          "Invoke the start behavior read operation."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports starting on a new page.",
+        "input": "Change the selected section to start on a new page.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts continuously.",
+        "status": "active",
+        "steps": [
+          "Invoke change with starting on a new page.",
+          "Read the selected section's start behavior."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports starting on an odd page.",
+        "input": "Change the selected section to start on an odd page.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts on a new page.",
+        "status": "active",
+        "steps": [
+          "Invoke change with starting on an odd page.",
+          "Read the selected section's start behavior."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports starting on a new page.",
+        "input": "Reset the selected section's start behavior.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section starts in a new column.",
+        "status": "active",
+        "steps": [
+          "Invoke the start behavior reset operation.",
+          "Read the selected section's start behavior."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The reported page width is 8.5 inches.",
+        "input": "Read page width.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The acceptance fixture's selected section has known page width 8.5 inches and page height 11 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke the dimension read operation for page width."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The reported page height is 11 inches.",
+        "input": "Read page height.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The acceptance fixture's selected section has known page width 8.5 inches and page height 11 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke the dimension read operation for page height."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The subsequent width read reports 11 inches.",
+        "input": "Set page width to 11 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The acceptance fixture's selected section has page width 8.5 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke set for page width with 11 inches.",
+          "Read the selected section's page width."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The subsequent height read reports 8.5 inches.",
+        "input": "Set page height to 8.5 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The acceptance fixture's selected section has page height 11 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke set for page height with 8.5 inches.",
+          "Read the selected section's page height."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The reported orientation is portrait.",
+        "input": "Read orientation.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has portrait orientation.",
+        "status": "active",
+        "steps": [
+          "Invoke the orientation read operation."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14",
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The reported orientation is landscape.",
+        "input": "Read orientation.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has landscape orientation.",
+        "status": "active",
+        "steps": [
+          "Invoke the orientation read operation."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14",
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports landscape.",
+        "input": "Change orientation to landscape.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has portrait orientation.",
+        "status": "active",
+        "steps": [
+          "Invoke orientation change with landscape.",
+          "Read the selected section's orientation."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14",
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports portrait.",
+        "input": "Change orientation to portrait.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has landscape orientation.",
+        "status": "active",
+        "steps": [
+          "Invoke orientation change with portrait.",
+          "Read the selected section's orientation."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14",
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports portrait.",
+        "input": "Reset orientation.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected section has landscape orientation.",
+        "status": "active",
+        "steps": [
+          "Invoke the orientation reset operation.",
+          "Read the selected section's orientation."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14",
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The reported left margin is 1.0 inches.",
+        "input": "Read left margin.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for left."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The reported right margin is 1.25 inches.",
+        "input": "Read right margin.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for right."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The reported top margin is 1.5 inches.",
+        "input": "Read top margin.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for top."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The reported bottom margin is 1.75 inches.",
+        "input": "Read bottom margin.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for bottom."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The reported gutter margin is 0.25 inches.",
+        "input": "Read gutter margin.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for gutter."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The reported header margin is 0.5 inches.",
+        "input": "Read header margin.",
+        "item_id": "DOC-TEST_UT-0001#item.37",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for header."
+        ],
+        "test_id": "TC-UT-0037",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The reported footer margin is 0.75 inches.",
+        "input": "Read footer margin.",
+        "item_id": "DOC-TEST_UT-0001#item.38",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has known margins before changes: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin read operation for footer."
+        ],
+        "test_id": "TC-UT-0038",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The left margin setting is applied as 1.0 inches, and the subsequent read reports 1.0 inches.",
+        "input": "Set left margin to 1.0 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.39",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A selected section and an isolated margin collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for left with 1.0 inches.",
+          "Read the selected section's left margin."
+        ],
+        "test_id": "TC-UT-0039",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The right margin setting is applied as 1.25 inches, and the subsequent read reports 1.25 inches.",
+        "input": "Set right margin to 1.25 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.40",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A selected section and an isolated margin collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for right with 1.25 inches.",
+          "Read the selected section's right margin."
+        ],
+        "test_id": "TC-UT-0040",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports top margin 0.75 inches.",
+        "input": "Set top margin to 0.75 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.41",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has top margin 1.5 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for top with 0.75 inches.",
+          "Read the selected section's top margin."
+        ],
+        "test_id": "TC-UT-0041",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports bottom margin 1.5 inches.",
+        "input": "Set bottom margin to 1.5 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.42",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has bottom margin 1.75 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for bottom with 1.5 inches.",
+          "Read the selected section's bottom margin."
+        ],
+        "test_id": "TC-UT-0042",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports header margin 0.25 inches.",
+        "input": "Set header margin to 0.25 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.43",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has header margin 0.5 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for header with 0.25 inches.",
+          "Read the selected section's header margin."
+        ],
+        "test_id": "TC-UT-0043",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The subsequent read reports footer margin 0.5 inches.",
+        "input": "Set footer margin to 0.5 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.44",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The selected acceptance section has footer margin 0.75 inches before changes.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for footer with 0.5 inches.",
+          "Read the selected section's footer margin."
+        ],
+        "test_id": "TC-UT-0044",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The gutter margin setting is applied as 0.25 inches, and the subsequent read reports 0.25 inches.",
+        "input": "Set gutter margin to 0.25 inches.",
+        "item_id": "DOC-TEST_UT-0001#item.45",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A selected section and an isolated margin collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the margin set operation for gutter with 0.25 inches.",
+          "Read the selected section's gutter margin."
+        ],
+        "test_id": "TC-UT-0045",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17",
+          "DOC-DETAIL_DESIGN-0001#item.18",
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

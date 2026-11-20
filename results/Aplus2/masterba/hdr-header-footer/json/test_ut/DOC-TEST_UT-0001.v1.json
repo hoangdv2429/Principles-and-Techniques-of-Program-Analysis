@@ -1,0 +1,597 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns independent.",
+        "input": "The input header.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has its own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's determine linkage operation."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns linked.",
+        "input": "The input header.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has no own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's determine linkage operation."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is enabled.",
+        "input": "The input header and a developer request to enable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has its own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the enable request."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is disabled.",
+        "input": "The input header and a developer request to disable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has its own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the disable request."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is enabled.",
+        "input": "The input header and a developer request to enable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has no own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the enable request."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is disabled.",
+        "input": "The input header and a developer request to disable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has no own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the disable request."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The following header's first-paragraph text is exactly equal to the preceding header's first-paragraph text.",
+        "input": "The following header and its preceding header.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A preceding header has its own definition and an existing first paragraph. The immediately following header has no own definition.",
+        "status": "active",
+        "steps": [
+          "Read the preceding header's first-paragraph text directly from the collaborating preceding header.",
+          "Read the following header's first-paragraph text directly from the collaborating following header."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The own-definition-present branch returns independent.",
+        "input": "A linkage determination request for the input header.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has its own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the determination request."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The own-definition-absent branch returns linked.",
+        "input": "A linkage determination request for the input header.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has no own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the determination request."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The enable branch returns the enabled linkage state.",
+        "input": "A developer request to enable linkage for the input header.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has its own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the enable request."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The disable branch returns the disabled linkage state.",
+        "input": "A developer request to disable linkage for the input header.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has its own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the disable request."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The enable branch returns the enabled linkage state.",
+        "input": "A developer request to enable linkage for the input header.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has no own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the enable request."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The disable branch returns the disabled linkage state.",
+        "input": "A developer request to disable linkage for the input header.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input header has no own definition and has a preceding header.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the disable request."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The following header's first-paragraph text is exactly equal to the preceding header's first-paragraph text.",
+        "input": "A linkage determination request for the following header, without a linkage change request.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A preceding header has its own definition and an existing first paragraph. The immediately following header has no own definition.",
+        "status": "active",
+        "steps": [
+          "Execute the header linkage processing step with the determination request.",
+          "Read the following header's first-paragraph text."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The resulting header's first paragraph has the Normal style.",
+        "input": "A developer request identifying the target header for first paragraph style application.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target header has its own definition and a first paragraph whose style is not Normal.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's apply first paragraph style operation."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The own-definition-present and first-paragraph-present branches produce a header whose first paragraph has the Normal style.",
+        "input": "A developer request identifying the target header for Normal style application.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target header has its own definition and a first paragraph whose style is not Normal.",
+        "status": "active",
+        "steps": [
+          "Execute the header first paragraph style processing step."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The resulting header contains the supplied image, and insertion completes without an error.",
+        "input": "The supplied image and a developer request identifying the target header.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A target header and a supplied image are available as fixtures for the specified successful insertion operation.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's insert image operation."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The processing step produces a header containing the supplied image and completes without an error.",
+        "input": "The supplied image and a developer request to insert it into the target header.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A target header and a supplied image are available as fixtures for the specified successful insertion operation.",
+        "status": "active",
+        "steps": [
+          "Execute the header image insertion processing step."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The operation returns independent.",
+        "input": "The input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has its own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's determine linkage operation."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The operation returns linked.",
+        "input": "The input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has no own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's determine linkage operation."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is enabled.",
+        "input": "The input footer and a developer request to enable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has its own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the enable request."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is disabled.",
+        "input": "The input footer and a developer request to disable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has its own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the disable request."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is enabled.",
+        "input": "The input footer and a developer request to enable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has no own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the enable request."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned linkage state is disabled.",
+        "input": "The input footer and a developer request to disable linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has no own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's set linkage operation with the disable request."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The following footer's first-paragraph text is exactly equal to the preceding footer's first-paragraph text.",
+        "input": "The following footer and its preceding footer.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A preceding footer has its own definition and an existing first paragraph. The immediately following footer has no own definition.",
+        "status": "active",
+        "steps": [
+          "Read the preceding footer's first-paragraph text directly from the collaborating preceding footer.",
+          "Read the following footer's first-paragraph text directly from the collaborating following footer."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The own-definition-present branch returns independent.",
+        "input": "A linkage determination request for the input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has its own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the determination request."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The own-definition-absent branch returns linked.",
+        "input": "A linkage determination request for the input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has no own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the determination request."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The enable branch returns the enabled linkage state.",
+        "input": "A developer request to enable linkage for the input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has its own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the enable request."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The disable branch returns the disabled linkage state.",
+        "input": "A developer request to disable linkage for the input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has its own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the disable request."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The enable branch returns the enabled linkage state.",
+        "input": "A developer request to enable linkage for the input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has no own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the enable request."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The disable branch returns the disabled linkage state.",
+        "input": "A developer request to disable linkage for the input footer.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input footer has no own definition and has a preceding footer.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the disable request."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The following footer's first-paragraph text is exactly equal to the preceding footer's first-paragraph text.",
+        "input": "A linkage determination request for the following footer, without a linkage change request.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A preceding footer has its own definition and an existing first paragraph. The immediately following footer has no own definition.",
+        "status": "active",
+        "steps": [
+          "Execute the footer linkage processing step with the determination request.",
+          "Read the following footer's first-paragraph text."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The resulting footer's first paragraph has the Normal style.",
+        "input": "A developer request identifying the target footer for first paragraph style application.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target footer has its own definition and a first paragraph whose style is not Normal.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's apply first paragraph style operation."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The own-definition-present and first-paragraph-present branches produce a footer whose first paragraph has the Normal style.",
+        "input": "A developer request identifying the target footer for Normal style application.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target footer has its own definition and a first paragraph whose style is not Normal.",
+        "status": "active",
+        "steps": [
+          "Execute the footer first paragraph style processing step."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The resulting footer contains the supplied image, and insertion completes without an error.",
+        "input": "The supplied image and a developer request identifying the target footer.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A target footer and a supplied image are available as fixtures for the specified successful insertion operation.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's insert image operation."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The processing step produces a footer containing the supplied image and completes without an error.",
+        "input": "The supplied image and a developer request to insert it into the target footer.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A target footer and a supplied image are available as fixtures for the specified successful insertion operation.",
+        "status": "active",
+        "steps": [
+          "Execute the footer image insertion processing step."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

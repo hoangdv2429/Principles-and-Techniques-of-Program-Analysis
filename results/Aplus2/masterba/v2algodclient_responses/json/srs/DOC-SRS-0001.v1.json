@@ -1,0 +1,244 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "For the supplied example, the exposed sender shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The SDK shall expose the sender from a Pending Transaction Information response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed transaction array shall contain three elements.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The SDK shall expose the transaction array from a Pending Transactions Information response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed sender of element 0 shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The SDK shall expose each pending transaction's sender from a Pending Transactions Information response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed transaction identifier shall equal ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The SDK shall expose the transaction identifier from a Send Raw Transaction response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed transaction array shall contain three elements.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The SDK shall expose the transaction array from a Pending Transactions By Address response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed sender of element 0 shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "The SDK shall expose each pending transaction's sender from a Pending Transactions By Address response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed last round shall equal 6222190.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "The SDK shall expose the last round from a Node Status response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed totalMoney shall equal 3093025985939942.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The SDK shall expose totalMoney from a Ledger Supply response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed onlineMoney shall equal 2189181532333805.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The SDK shall expose onlineMoney from a Ledger Supply response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed round shall equal 6222141.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "The SDK shall expose the round from a Ledger Supply response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed last round shall equal 6222190.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The SDK shall expose the last round from a Status After Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed address shall equal ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "The SDK shall expose the address from an Account Information response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed rewards pool shall equal //////////////////////////////////////////8=.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "The SDK shall expose the rewards pool from a Get Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied JSON example, the exposed heartbeat address shall equal ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "The SDK shall expose the heartbeat address from a JSON Get Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied MessagePack example, the exposed heartbeat address shall equal ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "The SDK shall expose the heartbeat address from a MessagePack Get Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed rewards pool shall equal /v////////////////////////////////////////8=.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "The SDK shall expose the rewards pool from a header-only Get Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "When a header-only Get Block response without a certificate is parsed, the parsed result shall retain the absence of a certificate.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "The SDK shall preserve the absence of a certificate when parsing a header-only Get Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "When a header-only Get Block response without a payset is parsed, the parsed result shall retain the absence of a payset.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The SDK shall preserve the absence of a payset when parsing a header-only Get Block response.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For the supplied example, the exposed first valid round shall equal 6222155.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The SDK shall expose the first valid round from a Suggested Transaction Parameters response.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a table cell and report the number of layout-grid cells it spans. For spans of 1, 2, and 4, report 1, 2, and 4 respectively. The supported range beyond these values and error handling for invalid inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Obtain table cell layout-grid span",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a table cell and identify its vertical alignment as inherited, bottom, or center when the cell has the corresponding alignment. Report inherited as an alignment state without substituting an effective alignment. Support for other alignment states and error handling for invalid inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Identify table cell vertical alignment",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a table cell and a developer request to change inherited vertical alignment to bottom or bottom vertical alignment to center. Update the cell to the requested alignment, which the Identify table cell vertical alignment function subsequently reports. Other transitions and error handling for invalid inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Change table cell vertical alignment",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a table cell and a developer request to clear explicit vertical alignment. For explicit center vertical alignment, clear the explicit setting so that vertical alignment becomes inherited. For a cell whose vertical alignment is already inherited, preserve inherited vertical alignment. The Identify table cell vertical alignment function reports inherited after either operation. Behavior for other starting alignments and error handling for invalid inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Clear table cell explicit vertical alignment",
+        "realizes": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a table cell and report whether an explicit width is set. If no explicit width is set, indicate that absence. If the explicit width is 1 inch, report 1 inch, including after a previously unset width is set to 1 inch or an explicit width is changed from 2 inches to 1 inch by the Set table cell explicit width function. Reporting requirements for other widths, supported width limits, and error handling for invalid inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Obtain table cell explicit width",
+        "realizes": [
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a table cell and a developer request to set its explicit width to 1 inch. Support both a cell with no explicit width setting and a cell with an explicit width of 2 inches. In either case, update the cell's explicit width to 1 inch, which the Obtain table cell explicit width function subsequently reports. Other width changes, supported width limits, and error handling for invalid inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Set table cell explicit width",
+        "realizes": [
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.13"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

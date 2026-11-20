@@ -1,0 +1,172 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a selected section and a request to read, enable or disable distinct first-page headers and footers. A read reports whether the setting is enabled or disabled. Enabling results in enabled status from either initial setting; disabling results in disabled status from either initial setting. Limits on section selection, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Determine and change distinct first-page headers and footers",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section and a request to access its even-page footer, even-page header, first-page footer, first-page header, footer or header. Return access to the requested header or footer belonging to that section. The SRS does not specify how access depends on distinct first-page settings. Behavior for unavailable headers or footers, invalid section selection, access limits and execution time remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access section headers and footers",
+        "realizes": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section in a multi-section document and provide access to the paragraphs belonging to that section. Paragraph ordering, maximum paragraph count, behavior for a section with no paragraphs, invalid section selection, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access section paragraphs",
+        "realizes": [
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section in a multi-section document and provide access to the tables belonging to that section. Table ordering, maximum table count, behavior for a section with no tables, invalid section selection, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access section tables",
+        "realizes": [
+          "DOC-SRS-0001#item.11"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section and a request to read or change its start behavior. Reading reports the section's setting as starting continuously, in a new column, on a new page, on an even page or on an odd page. Support changing a section from starting continuously to starting on a new page, and from starting on a new page to starting on an odd page. After either specified change, reading reports the selected start behavior. Other supported transitions, invalid inputs, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Determine and change section start behavior",
+        "realizes": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a reset request for a selected section starting in a new column. After reset, the section start behavior function reports starting on a new page. Reset behavior for other initial start behaviors, invalid section selection, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Reset section start behavior",
+        "realizes": [
+          "DOC-SRS-0001#item.16"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section and a request to read page width or page height, or to set the corresponding dimension in inches. For the section with known page dimensions in the acceptance scenario, report page width as 8.5 inches and page height as 11 inches. After page width is set to 11 inches, report page width as 11 inches; after page height is set to 8.5 inches, report page height as 8.5 inches. These acceptance values do not establish defaults or an allowed range. Allowed ranges, precision, effects on orientation or the other dimension, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and set section page dimensions",
+        "realizes": [
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section and a request to read or change page orientation. Reading reports landscape or portrait according to the section's setting. Support changing portrait to landscape and landscape to portrait. After each specified change, reading reports the selected orientation. Effects on page dimensions, invalid inputs, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Determine and change section orientation",
+        "realizes": [
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a reset request for a selected landscape section. After reset, the section orientation function reports portrait. Reset behavior for other initial settings, effects on page dimensions, invalid section selection, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Reset section orientation",
+        "realizes": [
+          "DOC-SRS-0001#item.25"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section and a request to read its left, right, top, bottom, gutter, header or footer margin. Report the requested margin in inches. For the section with known page margins in the acceptance scenario, report left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches. After a margin is set through the section margin setting function, report the value required for that setting. Acceptance scenario values do not establish defaults or allowed ranges. Allowed ranges, precision, invalid section selection, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read section margins",
+        "realizes": [
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32",
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a selected section, the margin to set and its value in inches. Support setting left margin to 1.0, right margin to 1.25, top margin to 0.75, bottom margin to 1.5, header margin to 0.25, footer margin to 0.5 and gutter margin to 0.25 inches. After each specified setting, the section margin reading function reports that margin as the specified value. Allowed ranges beyond these values, precision, effects on other margins, invalid inputs, execution time and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Set section margins",
+        "realizes": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

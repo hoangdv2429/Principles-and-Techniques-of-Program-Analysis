@@ -1,0 +1,49 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The specified .docx document is opened for the developer.",
+        "input": "The developer's specified .docx document.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has an existing .docx document available to open.",
+        "status": "active",
+        "steps": [
+          "Request that the system open the specified .docx document."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "A document is opened for the developer in response to the default-document request.",
+        "input": "A request to open the default document.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer can request that the system open the default document.",
+        "status": "active",
+        "steps": [
+          "Request that the system open the default document."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

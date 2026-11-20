@@ -1,0 +1,267 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The header is not linked to the preceding header.",
+        "input": "The header with its own definition.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a header with its own definition and a preceding header. No explicit linkage change has been requested.",
+        "status": "active",
+        "steps": [
+          "Access the header through the developer-facing interface.",
+          "Read its linkage state."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The header is linked to the preceding header.",
+        "input": "The header without its own definition.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a header without its own definition and a preceding header. No explicit linkage change has been requested.",
+        "status": "active",
+        "steps": [
+          "Access the header through the developer-facing interface.",
+          "Read its linkage state."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Both target headers are linked to their respective preceding headers.",
+        "input": "A request to enable linkage for each target header.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent document fixtures have preceding headers. Fixture A's target header initially has its own definition; fixture B's target header initially lacks its own definition.",
+        "status": "active",
+        "steps": [
+          "Request linkage enablement for fixture A's target header through the developer-facing interface.",
+          "Read fixture A's target header linkage state.",
+          "Request linkage enablement for fixture B's target header through the developer-facing interface.",
+          "Read fixture B's target header linkage state."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Neither target header is linked to its preceding header.",
+        "input": "A request to disable linkage for each target header.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent document fixtures have preceding headers. Fixture A's target header initially has its own definition; fixture B's target header initially lacks its own definition.",
+        "status": "active",
+        "steps": [
+          "Request linkage disablement for fixture A's target header through the developer-facing interface.",
+          "Read fixture A's target header linkage state.",
+          "Request linkage disablement for fixture B's target header through the developer-facing interface.",
+          "Read fixture B's target header linkage state."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Both first paragraphs contain the identical text 'Header Alpha'.",
+        "input": "The two consecutive headers.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a header with its own definition and first-paragraph text 'Header Alpha', immediately followed by a header without its own definition. No explicit linkage change has been requested.",
+        "status": "active",
+        "steps": [
+          "Read the preceding header's first-paragraph text through the developer-facing interface.",
+          "Read the following header's first-paragraph text through the developer-facing interface.",
+          "Compare the two text values."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The first paragraph has the 'Normal' style.",
+        "input": "A request to apply the 'Normal' style to that first paragraph.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A header has its own definition and an existing first paragraph whose style is not 'Normal'.",
+        "status": "active",
+        "steps": [
+          "Apply the 'Normal' style through the developer-facing interface.",
+          "Read the first paragraph's resulting style."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The inserted image is present in the header, and insertion completes without an error.",
+        "input": "The image and the target header.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a header. An image is available for insertion.",
+        "status": "active",
+        "steps": [
+          "Insert the image into the header through the developer-facing interface.",
+          "Inspect the insertion operation's outcome.",
+          "Inspect the resulting header's images."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The footer is not linked to the preceding footer.",
+        "input": "The footer with its own definition.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a footer with its own definition and a preceding footer. No explicit linkage change has been requested.",
+        "status": "active",
+        "steps": [
+          "Access the footer through the developer-facing interface.",
+          "Read its linkage state."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The footer is linked to the preceding footer.",
+        "input": "The footer without its own definition.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a footer without its own definition and a preceding footer. No explicit linkage change has been requested.",
+        "status": "active",
+        "steps": [
+          "Access the footer through the developer-facing interface.",
+          "Read its linkage state."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Both target footers are linked to their respective preceding footers.",
+        "input": "A request to enable linkage for each target footer.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent document fixtures have preceding footers. Fixture A's target footer initially has its own definition; fixture B's target footer initially lacks its own definition.",
+        "status": "active",
+        "steps": [
+          "Request linkage enablement for fixture A's target footer through the developer-facing interface.",
+          "Read fixture A's target footer linkage state.",
+          "Request linkage enablement for fixture B's target footer through the developer-facing interface.",
+          "Read fixture B's target footer linkage state."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Neither target footer is linked to its preceding footer.",
+        "input": "A request to disable linkage for each target footer.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent document fixtures have preceding footers. Fixture A's target footer initially has its own definition; fixture B's target footer initially lacks its own definition.",
+        "status": "active",
+        "steps": [
+          "Request linkage disablement for fixture A's target footer through the developer-facing interface.",
+          "Read fixture A's target footer linkage state.",
+          "Request linkage disablement for fixture B's target footer through the developer-facing interface.",
+          "Read fixture B's target footer linkage state."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Both first paragraphs contain the identical text 'Footer Alpha'.",
+        "input": "The two consecutive footers.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a footer with its own definition and first-paragraph text 'Footer Alpha', immediately followed by a footer without its own definition. No explicit linkage change has been requested.",
+        "status": "active",
+        "steps": [
+          "Read the preceding footer's first-paragraph text through the developer-facing interface.",
+          "Read the following footer's first-paragraph text through the developer-facing interface.",
+          "Compare the two text values."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The first paragraph has the 'Normal' style.",
+        "input": "A request to apply the 'Normal' style to that first paragraph.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A footer has its own definition and an existing first paragraph whose style is not 'Normal'.",
+        "status": "active",
+        "steps": [
+          "Apply the 'Normal' style through the developer-facing interface.",
+          "Read the first paragraph's resulting style."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The inserted image is present in the footer, and insertion completes without an error.",
+        "input": "The image and the target footer.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document contains a footer. An image is available for insertion.",
+        "status": "active",
+        "steps": [
+          "Insert the image into the footer through the developer-facing interface.",
+          "Inspect the insertion operation's outcome.",
+          "Inspect the resulting footer's images."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

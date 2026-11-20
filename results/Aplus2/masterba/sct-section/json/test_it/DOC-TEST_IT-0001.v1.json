@@ -1,0 +1,252 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Initial reads match each fixture's setting. The read operation reports enabled after enabling from either initial setting and disabled after disabling from either initial setting.",
+        "input": "Each initial setting; read, enable and disable requests.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Selected sections have distinct first-page headers and footers enabled and disabled respectively.",
+        "status": "active",
+        "steps": [
+          "Pass each selected section and a read request to DOC-BASIC_DESIGN-0001#item.1.",
+          "Pass an enable request for each section to the change operation of DOC-BASIC_DESIGN-0001#item.1.",
+          "Pass each updated section to the read operation of DOC-BASIC_DESIGN-0001#item.1.",
+          "Restore each fixture to its initial setting.",
+          "Pass a disable request for each section to the change operation of DOC-BASIC_DESIGN-0001#item.1.",
+          "Pass each updated section to the read operation of DOC-BASIC_DESIGN-0001#item.1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "For every request, DOC-BASIC_DESIGN-0001#item.2 returns access to the requested header or footer type belonging to the selected section.",
+        "input": "Each selected section and each of the six supported header or footer access requests.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A multi-section document has independently identifiable, available even-page footers, even-page headers, first-page footers, first-page headers, footers and headers in each section.",
+        "status": "active",
+        "steps": [
+          "Pass each selected section and requested header or footer type to the access operation of DOC-BASIC_DESIGN-0001#item.2.",
+          "Inspect the identity and owning section of each returned header or footer."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "DOC-BASIC_DESIGN-0001#item.3 provides access to all paragraphs belonging to the selected section and none belonging exclusively to other sections. DOC-BASIC_DESIGN-0001#item.4 provides access to all tables belonging to the selected section and none belonging exclusively to other sections. Ordering is not assessed.",
+        "input": "Each selected section in the document.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A multi-section document has known, distinguishable nonempty paragraph and table collections in each section.",
+        "status": "active",
+        "steps": [
+          "Pass each selected section to the paragraph access operation of DOC-BASIC_DESIGN-0001#item.3.",
+          "Inspect the returned paragraph membership.",
+          "Pass the same selected section to the table access operation of DOC-BASIC_DESIGN-0001#item.4.",
+          "Inspect the returned table membership."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read operation reports continuous, new column, new page, even page and odd page for the corresponding sections.",
+        "input": "Each section and a start behavior read request.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Five section fixtures have known start settings: continuous, new column, new page, even page and odd page.",
+        "status": "active",
+        "steps": [
+          "Pass each section and its read request to DOC-BASIC_DESIGN-0001#item.5.",
+          "Compare each returned behavior with the corresponding fixture setting."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The read operation reports new page after the first change and odd page after the second change.",
+        "input": "Change to new page, then change to odd page.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The selected section initially starts continuously.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and a change-to-new-page request to the change operation of DOC-BASIC_DESIGN-0001#item.5.",
+          "Pass the updated section to the read operation of DOC-BASIC_DESIGN-0001#item.5.",
+          "Pass the selected section and a change-to-odd-page request to the change operation of DOC-BASIC_DESIGN-0001#item.5.",
+          "Pass the updated section to the read operation of DOC-BASIC_DESIGN-0001#item.5."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "DOC-BASIC_DESIGN-0001#item.5 reports starting on a new page.",
+        "input": "A reset request for the selected section.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The selected section starts in a new column.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and reset request to DOC-BASIC_DESIGN-0001#item.6.",
+          "Pass the section updated by DOC-BASIC_DESIGN-0001#item.6 to the start behavior read operation of DOC-BASIC_DESIGN-0001#item.5."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The dimension reading operation returns width 8.5 inches and height 11 inches.",
+        "input": "Width and height read requests.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has known page width of 8.5 inches and page height of 11 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and a width read request to DOC-BASIC_DESIGN-0001#item.7.",
+          "Pass the selected section and a height read request to DOC-BASIC_DESIGN-0001#item.7."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The reading operation reports width 11 inches immediately after the width setting and height 8.5 inches immediately after the height setting.",
+        "input": "Width 11 inches; height 8.5 inches.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A selected section is available for changing page dimensions.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and width 11 inches to the dimension setting operation of DOC-BASIC_DESIGN-0001#item.7.",
+          "Pass the updated section and a width read request to the dimension reading operation of DOC-BASIC_DESIGN-0001#item.7.",
+          "Pass the selected section and height 8.5 inches to the dimension setting operation of DOC-BASIC_DESIGN-0001#item.7.",
+          "Pass the updated section and a height read request to the dimension reading operation of DOC-BASIC_DESIGN-0001#item.7."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The orientation reading operation reports portrait for the portrait fixture and landscape for the landscape fixture.",
+        "input": "Orientation read requests for both fixtures.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two selected section fixtures have known portrait and landscape orientations respectively.",
+        "status": "active",
+        "steps": [
+          "Pass each selected section and an orientation read request to DOC-BASIC_DESIGN-0001#item.8."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The reading operation reports landscape after the first change and portrait after the second change.",
+        "input": "Change to landscape, then change to portrait.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The selected section has portrait orientation.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and a landscape request to the orientation change operation of DOC-BASIC_DESIGN-0001#item.8.",
+          "Pass the updated section to the orientation read operation of DOC-BASIC_DESIGN-0001#item.8.",
+          "Pass the selected section and a portrait request to the orientation change operation of DOC-BASIC_DESIGN-0001#item.8.",
+          "Pass the updated section to the orientation read operation of DOC-BASIC_DESIGN-0001#item.8."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "DOC-BASIC_DESIGN-0001#item.8 reports portrait orientation.",
+        "input": "An orientation reset request.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The selected section has landscape orientation.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and reset request to DOC-BASIC_DESIGN-0001#item.9.",
+          "Pass the section updated by DOC-BASIC_DESIGN-0001#item.9 to the orientation read operation of DOC-BASIC_DESIGN-0001#item.8."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The margin reading operation reports left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "input": "A read request for each of the seven margins.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has known margins: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the selected section and each margin read request to DOC-BASIC_DESIGN-0001#item.10."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "For every setting, DOC-BASIC_DESIGN-0001#item.10 reports the specified value for the margin just set: left 1.0, right 1.25, top 0.75, bottom 1.5, header 0.25, footer 0.5 and gutter 0.25 inches.",
+        "input": "Margin/value pairs in inches: left/1.0, right/1.25, top/0.75, bottom/1.5, header/0.25, footer/0.5 and gutter/0.25.",
+        "item_id": "DOC-TEST_IT-0001#item.13",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A selected section is available for setting margins.",
+        "status": "active",
+        "steps": [
+          "For each input pair, pass the selected section, margin and value to DOC-BASIC_DESIGN-0001#item.11.",
+          "Immediately after each setting, pass the section updated by DOC-BASIC_DESIGN-0001#item.11 and a read request for that margin to DOC-BASIC_DESIGN-0001#item.10."
+        ],
+        "test_id": "TC-IT-0013",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

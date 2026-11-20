@@ -1,0 +1,117 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Read run underline property returns the boolean True for both updated runs.",
+        "input": "Assigned value: True; initial states: inherited and single underline.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Pass the run with inherited underline and True to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property.",
+          "Pass the run with single underline and True to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Read run underline property returns the boolean False for both updated runs.",
+        "input": "Assigned value: False; initial states: inherited and single underline.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Pass the run with inherited underline and False to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property.",
+          "Pass the run with single underline and False to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Read run underline property returns None for both updated runs.",
+        "input": "Assigned value: None; initial states: inherited and single underline.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Pass the run with inherited underline and None to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property.",
+          "Pass the run with single underline and None to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Read run underline property returns the boolean True for both updated runs.",
+        "input": "Assigned value: WD_UNDERLINE.SINGLE; initial states: inherited and single underline.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Pass the run with inherited underline and WD_UNDERLINE.SINGLE to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property.",
+          "Pass the run with single underline and WD_UNDERLINE.SINGLE to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Read run underline property returns WD_UNDERLINE.DOUBLE for both updated runs.",
+        "input": "Assigned value: WD_UNDERLINE.DOUBLE; initial states: inherited and single underline.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two runs are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Pass the run with inherited underline and WD_UNDERLINE.DOUBLE to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property.",
+          "Pass the run with single underline and WD_UNDERLINE.DOUBLE to Set run underline property.",
+          "Pass the updated run from Set run underline property to Read run underline property."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

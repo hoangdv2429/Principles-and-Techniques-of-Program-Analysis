@@ -1,0 +1,650 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned pending transaction information corresponds to T.",
+        "input": "Transaction ID T.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known transaction T has pending information available.",
+        "status": "active",
+        "steps": [
+          "Request pending transaction information for T.",
+          "Compare the returned information with the known transaction."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Each returned result count is at most M.",
+        "input": "Maximum M for each dataset.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported positive maximum M is known; controlled pending datasets contain M-1, M, and M+1 transactions.",
+        "status": "active",
+        "steps": [
+          "Request pending transactions with maximum M for each dataset.",
+          "Count the transactions returned by each request."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned pending transactions correspond to A.",
+        "input": "Account A with maximum omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A and another account have known pending transactions.",
+        "status": "active",
+        "steps": [
+          "Request pending transactions for A.",
+          "Check the account association of the returned transactions."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Every returned transaction corresponds to A, and each result count is at most M.",
+        "input": "Account A and maximum M for each population.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported positive maximum M is known; account A can have M-1, M, and M+1 pending transactions.",
+        "status": "active",
+        "steps": [
+          "Request pending transactions for A with maximum M for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned status is from a round greater than R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known round R and status from a later round are available.",
+        "status": "active",
+        "steps": [
+          "Request status after R.",
+          "Check the round represented by the returned status."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The request succeeds and returns information corresponding to A.",
+        "input": "Account A with exclusions omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has known account information.",
+        "status": "active",
+        "steps": [
+          "Request account information for A without specifying exclusions.",
+          "Compare the response with the known account."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The request accepts the supported all exclusion and returns information corresponding to A. No particular field scope is asserted because the scope of all remains open.",
+        "input": "Account A and exclusion all.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has retrievable account information.",
+        "status": "active",
+        "steps": [
+          "Request account information for A with all specified as the exclusion.",
+          "Inspect whether the request returns account information."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The response corresponds to A and contains no created application parameters.",
+        "input": "Account A with created application parameters excluded.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has created application parameters.",
+        "status": "active",
+        "steps": [
+          "Request account information for A excluding created application parameters.",
+          "Inspect the returned information for those parameters."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.30"
+        ]
+      },
+      {
+        "expected": "The response corresponds to A and contains no created asset parameters.",
+        "input": "Account A with created asset parameters excluded.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Request account information for A excluding created asset parameters.",
+          "Inspect the returned information for those parameters."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.31"
+        ]
+      },
+      {
+        "expected": "The response corresponds to A and contains neither created application parameters nor created asset parameters.",
+        "input": "Account A with both parameter exclusions.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has both created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Request account information for A with both parameter exclusions together.",
+          "Inspect the returned information for both parameter sets."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "The first response contains only the header for R. The second response contains the block corresponding to R.",
+        "input": "Round R with header-only selected, then unselected.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known block at round R has a known header and non-header content.",
+        "status": "active",
+        "steps": [
+          "Request the block at R with header-only selected.",
+          "Inspect the response.",
+          "Request the block at R with header-only unselected.",
+          "Inspect the response."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned asset corresponds to X.",
+        "input": "Asset ID X.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Asset X is known and retrievable.",
+        "status": "active",
+        "steps": [
+          "Request asset X.",
+          "Compare the returned asset with the known asset."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned application corresponds to P.",
+        "input": "Application ID P.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Application P is known and retrievable.",
+        "status": "active",
+        "steps": [
+          "Request application P.",
+          "Compare the returned application with the known application."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned box matches name B and belongs to P.",
+        "input": "Application P and box name B.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Application P contains a known box named B.",
+        "status": "active",
+        "steps": [
+          "Request box B for application P.",
+          "Compare the returned box with the known box."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The returned boxes belong to P.",
+        "input": "Application P with maximum omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Application P has known boxes.",
+        "status": "active",
+        "steps": [
+          "List boxes for P.",
+          "Check the application association of the returned boxes."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Every returned box belongs to P, and each result count is at most M.",
+        "input": "Application P and maximum M for each population.",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported positive maximum M is known; application P can have M-1, M, and M+1 boxes.",
+        "status": "active",
+        "steps": [
+          "List boxes for P with maximum M for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to both A and X.",
+        "input": "Account A and asset ID X.",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A is associated with asset X, and the corresponding information is known.",
+        "status": "active",
+        "steps": [
+          "Request information for asset X associated with A.",
+          "Compare the response with the known account and asset information."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to both A and P.",
+        "input": "Account A and application ID P.",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A is associated with application P, and the corresponding information is known.",
+        "status": "active",
+        "steps": [
+          "Request information for application P associated with A.",
+          "Compare the response with the known account and application information."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "A transaction proof corresponding to T and R is returned; no particular default hash type is required by this case.",
+        "input": "Transaction T and round R with hash type omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Transaction T is in round R, and its proof is available.",
+        "status": "active",
+        "steps": [
+          "Request the transaction proof for T and R without specifying a hash type.",
+          "Check the returned proof against the known transaction and round."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The returned proof corresponds to T and R and uses sha512_256.",
+        "input": "Transaction T, round R, and hash type sha512_256.",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Transaction T is in round R, and its proof using sha512_256 is available for verification.",
+        "status": "active",
+        "steps": [
+          "Request the transaction proof for T and R with sha512_256 specified.",
+          "Verify the proof using sha512_256 against the known transaction and round."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The returned light block header proof corresponds to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A light block header proof is available for known round R.",
+        "status": "active",
+        "steps": [
+          "Request a light block header proof for R.",
+          "Check the proof against the known round."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The returned state proof corresponds to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.22",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A state proof is available for known round R.",
+        "status": "active",
+        "steps": [
+          "Request a state proof for R.",
+          "Check the proof against the known round."
+        ],
+        "test_id": "TC-ST-0022",
+        "verifies": [
+          "DOC-SRS-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The returned block hash equals H.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.23",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The independently known block hash for round R is H.",
+        "status": "active",
+        "steps": [
+          "Look up the block hash for R.",
+          "Compare the returned hash with H."
+        ],
+        "test_id": "TC-ST-0023",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The returned ledger state delta corresponds to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.24",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The ledger state delta for known round R is available and independently known.",
+        "status": "active",
+        "steps": [
+          "Request the ledger state delta for R.",
+          "Compare the returned delta with the known delta."
+        ],
+        "test_id": "TC-ST-0024",
+        "verifies": [
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The retrieved synchronization round equals R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.25",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported synchronization round R is known.",
+        "status": "active",
+        "steps": [
+          "Set the synchronization round to R.",
+          "Retrieve the synchronization round."
+        ],
+        "test_id": "TC-ST-0025",
+        "verifies": [
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24"
+        ]
+      },
+      {
+        "expected": "The synchronization round is no longer set; no particular response representation is required.",
+        "input": "Unset synchronization round operation.",
+        "item_id": "DOC-TEST_ST-0001#item.26",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The synchronization round is set, and the operator can observe whether it is configured.",
+        "status": "active",
+        "steps": [
+          "Unset the synchronization round.",
+          "Check whether a synchronization round remains configured."
+        ],
+        "test_id": "TC-ST-0026",
+        "verifies": [
+          "DOC-SRS-0001#item.25"
+        ]
+      },
+      {
+        "expected": "The retrieved block timestamp offset equals O.",
+        "input": "Offset O.",
+        "item_id": "DOC-TEST_ST-0001#item.27",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported block timestamp offset O is known.",
+        "status": "active",
+        "steps": [
+          "Set the block timestamp offset to O.",
+          "Retrieve the block timestamp offset."
+        ],
+        "test_id": "TC-ST-0027",
+        "verifies": [
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27"
+        ]
+      },
+      {
+        "expected": "The returned transaction group ledger state delta corresponds to G.",
+        "input": "ID G.",
+        "item_id": "DOC-TEST_ST-0001#item.28",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A transaction group ledger state delta is available for known ID G and is independently known.",
+        "status": "active",
+        "steps": [
+          "Request the transaction group ledger state delta using G.",
+          "Compare the returned delta with the known delta."
+        ],
+        "test_id": "TC-ST-0028",
+        "verifies": [
+          "DOC-SRS-0001#item.28"
+        ]
+      },
+      {
+        "expected": "The returned transaction group ledger state deltas correspond to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.29",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Transaction group ledger state deltas are available for known round R and are independently known.",
+        "status": "active",
+        "steps": [
+          "Request transaction group ledger state deltas for R.",
+          "Check the returned deltas against the known round."
+        ],
+        "test_id": "TC-ST-0029",
+        "verifies": [
+          "DOC-SRS-0001#item.29"
+        ]
+      },
+      {
+        "expected": "The returned assets are associated with A.",
+        "input": "Account A with optional limit and continuation token omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.30",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has known associated assets.",
+        "status": "active",
+        "steps": [
+          "Request assets associated with A.",
+          "Check the account association of the returned assets."
+        ],
+        "test_id": "TC-ST-0030",
+        "verifies": [
+          "DOC-SRS-0001#item.33"
+        ]
+      },
+      {
+        "expected": "Every returned asset is associated with A, and each result count is at most L.",
+        "input": "Account A and limit L for each population.",
+        "item_id": "DOC-TEST_ST-0001#item.31",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported positive limit L is known; account A can have L-1, L, and L+1 associated assets.",
+        "status": "active",
+        "steps": [
+          "Request assets for A with limit L for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-ST-0031",
+        "verifies": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.34"
+        ]
+      },
+      {
+        "expected": "The returned assets are associated with A and continue from the position represented by K.",
+        "input": "Account A and continuation token K.",
+        "item_id": "DOC-TEST_ST-0001#item.32",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A valid continuation token K for account A and its represented position are independently known; assets exist after that position.",
+        "status": "active",
+        "steps": [
+          "Request assets for A using K.",
+          "Compare the returned results with the known continuation position."
+        ],
+        "test_id": "TC-ST-0032",
+        "verifies": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.35"
+        ]
+      },
+      {
+        "expected": "The returned applications are associated with A, and their application parameters are included.",
+        "input": "Account A with application parameter inclusion selected; limit and token omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.33",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account A has known associated applications with known application parameters.",
+        "status": "active",
+        "steps": [
+          "Request applications for A with application parameters selected for inclusion.",
+          "Inspect the returned application information."
+        ],
+        "test_id": "TC-ST-0033",
+        "verifies": [
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.39"
+        ]
+      },
+      {
+        "expected": "Every returned application is associated with A, each result count is at most L, and application parameters are included.",
+        "input": "Account A, limit L, and application parameter inclusion selected for each population.",
+        "item_id": "DOC-TEST_ST-0001#item.34",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported positive limit L is known; account A can have L-1, L, and L+1 associated applications with known parameters.",
+        "status": "active",
+        "steps": [
+          "Request applications for A with limit L and parameter inclusion selected for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-ST-0034",
+        "verifies": [
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.39"
+        ]
+      },
+      {
+        "expected": "The returned applications are associated with A, continue from the position represented by K, and include application parameters.",
+        "input": "Account A, continuation token K, and application parameter inclusion selected.",
+        "item_id": "DOC-TEST_ST-0001#item.35",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A valid continuation token K for account A and its represented position are independently known; applications exist after that position.",
+        "status": "active",
+        "steps": [
+          "Request applications for A using K with application parameters selected for inclusion.",
+          "Compare the returned results with the known continuation position.",
+          "Inspect the returned application parameters."
+        ],
+        "test_id": "TC-ST-0035",
+        "verifies": [
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ]
+      },
+      {
+        "expected": "The returned IDs correspond to transactions in block round R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.36",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known round R contains transactions with independently known IDs.",
+        "status": "active",
+        "steps": [
+          "Request transaction IDs for block round R.",
+          "Compare the returned IDs with transactions in the known block."
+        ],
+        "test_id": "TC-ST-0036",
+        "verifies": [
+          "DOC-SRS-0001#item.40"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns the resulting table supplied by the collaborator, with three rows and two cells in the added row.",
+        "input": "A 2 × 2 table and a logical request to add a row; no concrete request structure or encoding is prescribed.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Add a row module is isolated from its collaborator using a test double that returns a table with three rows and two cells in the added row.",
+        "status": "active",
+        "steps": [
+          "Invoke the public Add a row operation with the logical inputs."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The step returns a resulting table with three rows and two cells in the added row.",
+        "input": "A 2 × 2 table and a logical request to add a row; no concrete request structure or encoding is prescribed.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Add-row processing step is available for isolated invocation.",
+        "status": "active",
+        "steps": [
+          "Invoke the Add-row processing step with the logical inputs."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns the resulting table supplied by the collaborator, with three columns, two cells in the added column, and an added-column width of 1.0 inch.",
+        "input": "A 2 × 2 table and a logical request to add a column with requested width numeric value 1.0 and unit inch; no concrete request structure or encoding of the width or unit is prescribed.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Add a column module is isolated from its collaborator using a test double that returns a table with three columns and two cells in the added column, whose width is 1.0 inch.",
+        "status": "active",
+        "steps": [
+          "Invoke the public Add a column operation with the logical inputs."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The step returns a resulting table with three columns, two cells in the added column, and an added-column width of 1.0 inch.",
+        "input": "A 2 × 2 table and a logical request to add a column with requested width numeric value 1.0 and unit inch; no concrete request structure or encoding of the width or unit is prescribed.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Add-column processing step is available for isolated invocation.",
+        "status": "active",
+        "steps": [
+          "Invoke the Add-column processing step with the logical inputs."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

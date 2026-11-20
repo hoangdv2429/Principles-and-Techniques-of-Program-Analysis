@@ -1,0 +1,106 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The run underline property must return None when the run has inherited underline.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L11-L17",
+        "status": "active",
+        "title": "Read inherited underline"
+      },
+      {
+        "description": "The run underline property must return False when the run has no underline.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L11-L18",
+        "status": "active",
+        "title": "Read disabled underline"
+      },
+      {
+        "description": "The run underline property must return True when the run has single underline.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L11-L19",
+        "status": "active",
+        "title": "Read single underline"
+      },
+      {
+        "description": "The run underline property must return WD_UNDERLINE.DOUBLE when the run has double underline.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L11-L20",
+        "status": "active",
+        "title": "Read double underline"
+      },
+      {
+        "description": "Setting the run underline property to True must make the property return True for runs initially having inherited or single underline.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L23-L36",
+        "status": "active",
+        "title": "Set underline to True"
+      },
+      {
+        "description": "Setting the run underline property to False must make the property return False for runs initially having inherited or single underline.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L23-L37",
+        "status": "active",
+        "title": "Set underline to False"
+      },
+      {
+        "description": "Setting the run underline property to None must make the property return None for runs initially having inherited or single underline.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L23-L35",
+        "status": "active",
+        "title": "Set underline to None"
+      },
+      {
+        "description": "Setting the run underline property to WD_UNDERLINE.SINGLE must make the property return True for runs initially having inherited or single underline.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L23-L38",
+        "status": "active",
+        "title": "Set underline using the single enumeration"
+      },
+      {
+        "description": "Setting the run underline property to WD_UNDERLINE.DOUBLE must make the property return WD_UNDERLINE.DOUBLE for runs initially having inherited or single underline.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/run-enum-props.md#L23-L39",
+        "status": "active",
+        "title": "Set underline using the double enumeration"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

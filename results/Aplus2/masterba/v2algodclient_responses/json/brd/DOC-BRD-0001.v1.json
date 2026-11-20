@@ -1,0 +1,196 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The SDK shall expose the sender from a Pending Transaction Information response. For the supplied example, the sender shall be MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L13-L16",
+        "status": "active",
+        "title": "Pending transaction sender"
+      },
+      {
+        "description": "The SDK shall expose the transaction array from a Pending Transactions Information response. For the supplied example, the array shall contain three elements.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L23-L26",
+        "status": "active",
+        "title": "Pending transactions array length"
+      },
+      {
+        "description": "The SDK shall expose each pending transaction's sender from a Pending Transactions Information response. For the supplied example, element 0 shall have sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L23-L26",
+        "status": "active",
+        "title": "Pending transactions element sender"
+      },
+      {
+        "description": "The SDK shall expose the transaction identifier from a Send Raw Transaction response. For the supplied example, the identifier shall be ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L33-L36",
+        "status": "active",
+        "title": "Submitted transaction identifier"
+      },
+      {
+        "description": "The SDK shall expose the transaction array from a Pending Transactions By Address response. For the supplied example, the array shall contain three elements.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L43-L46",
+        "status": "active",
+        "title": "Pending transactions by address array length"
+      },
+      {
+        "description": "The SDK shall expose each pending transaction's sender from a Pending Transactions By Address response. For the supplied example, element 0 shall have sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L43-L46",
+        "status": "active",
+        "title": "Pending transactions by address element sender"
+      },
+      {
+        "description": "The SDK shall expose the last round from a Node Status response. For the supplied example, the last round shall be 6222190.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L53-L56",
+        "status": "active",
+        "title": "Node status last round"
+      },
+      {
+        "description": "The SDK shall expose totalMoney from a Ledger Supply response. For the supplied example, totalMoney shall be 3093025985939942.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L63-L66",
+        "status": "active",
+        "title": "Ledger total money"
+      },
+      {
+        "description": "The SDK shall expose onlineMoney from a Ledger Supply response. For the supplied example, onlineMoney shall be 2189181532333805.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L63-L66",
+        "status": "active",
+        "title": "Ledger online money"
+      },
+      {
+        "description": "The SDK shall expose the round from a Ledger Supply response. For the supplied example, the round shall be 6222141.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L63-L66",
+        "status": "active",
+        "title": "Ledger supply round"
+      },
+      {
+        "description": "The SDK shall expose the last round from a Status After Block response. For the supplied example, the last round shall be 6222190.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L73-L76",
+        "status": "active",
+        "title": "Status after block last round"
+      },
+      {
+        "description": "The SDK shall expose the address from an Account Information response. For the supplied example, the address shall be ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L83-L86",
+        "status": "active",
+        "title": "Account information address"
+      },
+      {
+        "description": "The SDK shall expose the rewards pool from a Get Block response. For the supplied example, the rewards pool shall be //////////////////////////////////////////8=.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L93-L96",
+        "status": "active",
+        "title": "Block rewards pool"
+      },
+      {
+        "description": "The SDK shall expose the heartbeat address from both JSON and MessagePack Get Block responses. For the supplied examples, the heartbeat address shall be ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L103-L112",
+        "status": "active",
+        "title": "Block heartbeat address"
+      },
+      {
+        "description": "The SDK shall expose the rewards pool from a header-only Get Block response. For the supplied example, the rewards pool shall be /v////////////////////////////////////////8=.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L119-L122",
+        "status": "active",
+        "title": "Block header rewards pool"
+      },
+      {
+        "description": "The SDK shall preserve the absence of a certificate when parsing a header-only Get Block response.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L115-L119",
+        "status": "active",
+        "title": "Block header certificate absence"
+      },
+      {
+        "description": "The SDK shall preserve the absence of a payset when parsing a header-only Get Block response.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L115-L119",
+        "status": "active",
+        "title": "Block header payset absence"
+      },
+      {
+        "description": "The SDK shall expose the first valid round from a Suggested Transaction Parameters response. For the supplied example, the first valid round shall be 6222155.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/v2algodclient_responses.md#L129-L132",
+        "status": "active",
+        "title": "Suggested parameters first valid round"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

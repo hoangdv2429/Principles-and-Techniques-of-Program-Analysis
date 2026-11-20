@@ -1,0 +1,88 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "The tester shall add a row to a 2 × 2 table and verify that the table has three rows.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "Adding a row to a 2 × 2 table shall increase the table's row count to three.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a row to a 2 × 2 table and verify that the added row contains two cells.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "A row added to a 2 × 2 table shall contain two cells.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a row to a 2 × 2 table in the specified scenario and verify that each cell in the added row is 3.0 inches wide.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "When a row is added to a 2 × 2 table in the specified scenario, each cell in the added row shall be 3.0 inches wide.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a 1.0-inch column to a 2 × 2 table and verify that the table has three columns.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "Adding a 1.0-inch column to a 2 × 2 table shall increase the table's column count to three.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a 1.0-inch column to a 2 × 2 table and verify that the added column contains two cells.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "A 1.0-inch column added to a 2 × 2 table shall contain two cells.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a column with a requested width of 1.0 inch and verify that the added column is 1.0 inch wide.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "A column added with a requested width of 1.0 inch shall be 1.0 inch wide.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

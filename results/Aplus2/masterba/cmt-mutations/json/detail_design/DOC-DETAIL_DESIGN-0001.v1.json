@@ -1,0 +1,110 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Comment operations",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: provide the developer operations for creating and retrieving comments, adding paragraphs and an image, and changing comment author and initials. Public operations: (1) Create comment takes a comment collection and optionally supplied author and initials; its result is a newly created comment in that collection. Record each supplied author and initials exactly as supplied. The new comment has exactly one paragraph using the CommentText style. If the collection was empty, assign identifier 0 and leave exactly one comment in the collection. Identifier assignment for nonempty collections, initial paragraph text, omitted author and initials values, input length limits, collection capacity and errors remain open. (2) Retrieve comment by identifier takes the collection and identifier 0 after a comment has been added to an empty collection, and provides access to that same comment. Other identifiers, missing comments, invalid input and errors remain open. (3) Add paragraph with specified text and style takes a comment, specified text and specified style, appends a paragraph containing that text and using that style as the last paragraph, and provides access to the newly added paragraph. A default comment then has exactly two paragraphs. Text length limits, supported styles, maximum paragraph count and errors remain open. (4) Add paragraph without specified text or style takes a comment, appends a paragraph with empty text and the CommentText style as the last paragraph, and provides access to the newly added paragraph. A default comment then has exactly two paragraphs. Maximum paragraph count and errors remain open. (5) Add image within a text run takes a supplied image and a text run in a newly added paragraph of a default comment. After addition, the run's content consists of a single picture drawing. Image formats, dimensions, size limits, behavior for a run with existing content, operation return value and errors remain open. (6) Change comment author takes an existing comment and a newly assigned author; the resulting comment reports the newly assigned author. Author length limits, allowed values, operation return value and errors remain open. (7) Change comment initials takes an existing comment and newly assigned initials; the resulting comment reports the newly assigned initials. Initials length limits, allowed values, operation return value and errors remain open. Collaborators: the comment collection, comment, paragraph, text run and picture drawing involved in these operations. No validation, duplicate-handling, notification or error policy beyond the stated behavior is defined.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Create comment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Accept a comment collection and independently optional author and initials from the developer. Input validation, input length limits, collection capacity, duplicate checks and associated error exits remain open. 2. Determine whether the collection is empty before creation. Empty-collection branch: assign identifier 0 to the newly created comment. Nonempty-collection branch: identifier assignment remains open. 3. For supplied author, record it exactly as supplied; for omitted author, the value remains open. Independently, for supplied initials, record them exactly as supplied; for omitted initials, the value remains open. 4. Create exactly one paragraph in the new comment and set its style to CommentText. Initial paragraph text remains open. 5. Add the comment to the collection. For the empty-collection branch, the resulting collection contains exactly one comment. 6. The result is the newly created comment in the collection; the mechanism for providing access and any notification remain open. 7. Error handling, all error exits and the resulting state after an error remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve comment by identifier",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Accept the comment collection and an identifier from the developer. Input validation and associated error exits remain open. 2. Supported branch: when the identifier is 0 after a comment has been added to an empty collection, locate that same comment. 3. Provide access to that same comment. 4. Other-identifier branch: behavior remains open. Missing-comment branch: behavior remains open. Invalid-input branch: behavior remains open. 5. No registration, update, duplicate check or notification is specified. Error handling and all error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Add paragraph with specified text and style",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Accept a comment, specified text and a specified style from the developer. Text length limits, supported styles, maximum paragraph count, validation, duplicate checks and associated error exits remain open. 2. Create a paragraph containing the supplied text and using the supplied style. 3. Add the newly created paragraph as the last paragraph in the comment. Default-comment branch: the resulting comment contains exactly two paragraphs. Other-comment branch: the same append behavior applies, with maximum paragraph count remaining open. 4. Provide access to the newly added paragraph. Notification behavior remains open. 5. Error handling, all error exits and the resulting state after an error remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Add paragraph without specified text or style",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Accept a comment from the developer without specified text or style. Maximum paragraph count, validation, duplicate checks and associated error exits remain open. 2. Create a paragraph with empty text and the CommentText style. 3. Add the newly created paragraph as the last paragraph in the comment. Default-comment branch: the resulting comment contains exactly two paragraphs. Other-comment branch: the same append behavior applies, with maximum paragraph count remaining open. 4. Provide access to the newly added paragraph. Notification behavior remains open. 5. Error handling, all error exits and the resulting state after an error remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Add image within a text run",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Accept an image supplied by the developer for addition within a text run in a newly added paragraph of a default comment. The mechanism for creating or selecting the paragraph and text run remains open. Image formats, dimensions, size limits, validation, duplicate checks and associated error exits remain open. 2. Run-with-existing-content branch: behavior remains open. Run-without-existing-content branch: add the supplied image within the text run so that, after addition, the run's content consists of a single picture drawing. 3. The resulting run contains the single picture drawing. The operation return value and notification behavior remain open. 4. Error handling, all error exits and the resulting state after an error remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Change comment author",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Accept an existing comment and a newly assigned author from the developer. Author length limits, allowed values, validation, duplicate checks and associated error exits remain open. 2. Change the comment's author to the newly assigned author. No conditional update branches are specified. 3. The comment reports the newly assigned author. The operation return value and notification behavior remain open. 4. Error handling, all error exits and the resulting state after an error remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Change comment initials",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Accept an existing comment and newly assigned initials from the developer. Initials length limits, allowed values, validation, duplicate checks and associated error exits remain open. 2. Change the comment's initials to the newly assigned initials. No conditional update branches are specified. 3. The comment reports the newly assigned initials. The operation return value and notification behavior remain open. 4. Error handling, all error exits and the resulting state after an error remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

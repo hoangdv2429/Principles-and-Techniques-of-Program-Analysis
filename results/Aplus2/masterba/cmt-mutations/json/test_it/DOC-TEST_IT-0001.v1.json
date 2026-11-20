@@ -1,0 +1,162 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Create comment returns a comment with identifier 0 and exactly one paragraph using CommentText, and the collection contains exactly one comment. Retrieve comment by identifier provides access to that same comment.",
+        "input": "Create a comment without supplying author or initials; retrieve identifier 0.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) on the empty collection without author or initials.",
+          "Pass identifier 0 and the resulting collection from Create comment (item.1) to Retrieve comment by identifier (item.2)."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Retrieve comment by identifier returns the created comment, whose recorded author is exactly Alice Smith.",
+        "input": "Author: Alice Smith; initials omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) with author Alice Smith.",
+          "Pass identifier 0 and the resulting collection from Create comment (item.1) to Retrieve comment by identifier (item.2)."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Retrieve comment by identifier returns the created comment, whose recorded initials are exactly AS.",
+        "input": "Initials: AS; author omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) with initials AS.",
+          "Pass identifier 0 and the resulting collection from Create comment (item.1) to Retrieve comment by identifier (item.2)."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The created comment records author Alice Smith and initials AS exactly. Add paragraph with specified text and style returns access to the newly added paragraph. The comment contains exactly two paragraphs; the returned paragraph is last, contains exactly Review this passage., and uses CommentText.",
+        "input": "Author: Alice Smith; initials: AS; paragraph text: Review this passage.; paragraph style: CommentText.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty. CommentText is available as a paragraph style.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) with author Alice Smith and initials AS.",
+          "Pass the comment returned by Create comment (item.1), the supplied text and CommentText to Add paragraph with specified text and style (item.3)."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Add paragraph without specified text or style returns access to the newly added paragraph. The comment contains exactly two paragraphs; the returned paragraph is last, has empty text, and uses CommentText.",
+        "input": "A default comment and a request to add a paragraph without text or style.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) without author or initials.",
+          "Pass the comment returned by Create comment (item.1) to Add paragraph without specified text or style (item.4)."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Add image within a text run accepts the image in the run belonging to the newly added paragraph. After addition, that run's content consists of exactly one picture drawing.",
+        "input": "The image fixture and an empty text run in a newly added paragraph.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A default comment exists. An image fixture accepted by the system is available.",
+        "status": "active",
+        "steps": [
+          "Pass the default comment to Add paragraph without specified text or style (item.4).",
+          "Prepare an empty text run in the paragraph returned by item.4.",
+          "Pass that text run and the image fixture to Add image within a text run (item.5)."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Change comment author updates the supplied existing comment so that it reports Bob Jones as its author.",
+        "input": "Initial author: Alice Smith; replacement author: Bob Jones.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) with author Alice Smith.",
+          "Pass the comment returned by Create comment (item.1) and replacement author Bob Jones to Change comment author (item.6)."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Change comment initials updates the supplied existing comment so that it reports BJ as its initials.",
+        "input": "Initial initials: AS; replacement initials: BJ.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Invoke Create comment (item.1) with initials AS.",
+          "Pass the comment returned by Create comment (item.1) and replacement initials BJ to Change comment initials (item.7)."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

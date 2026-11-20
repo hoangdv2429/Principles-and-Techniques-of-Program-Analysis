@@ -1,0 +1,53 @@
+{
+  "stage": "BRD",
+  "status": "done",
+  "run_id": "RUN-0001",
+  "rounds": 1,
+  "issues_raised": 0,
+  "issues_resolved": 0,
+  "advisory_issues": [],
+  "escalations": [],
+  "tokens_used": 29662,
+  "document_id": "DOC-BRD-0001",
+  "document_ids": [
+    "DOC-BRD-0001"
+  ],
+  "exchanges": 0,
+  "requirement_ids": [
+    "REQ-0001",
+    "REQ-0002",
+    "REQ-0003",
+    "REQ-0004",
+    "REQ-0005",
+    "REQ-0006",
+    "REQ-0007",
+    "REQ-0008",
+    "REQ-0009",
+    "REQ-0010",
+    "REQ-0011",
+    "REQ-0012",
+    "REQ-0013",
+    "REQ-0014"
+  ],
+  "xlsx": "/home/recollector/r2t-work/Aplus2/mb-tbl-merge-cells/projects/PRJ-001/xlsx/brd/DOC-BRD-0001.v1.xlsx",
+  "open_questions": [
+    "L11-L57: What are the initial cell contents, widths, cell-number mapping, and exact pre-existing span locations for the three 3×3 table fixtures?",
+    "L13-L19: What does the backslash separator represent in the expected row cell text, and how is that text collected from the table?"
+  ],
+  "uncovered_lines": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    58
+  ],
+  "question_ids": [
+    "Q-0001",
+    "Q-0002"
+  ],
+  "reasked": 0
+}

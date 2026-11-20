@@ -1,0 +1,38 @@
+{
+  "stage": "BRD",
+  "status": "done",
+  "run_id": "RUN-0001",
+  "rounds": 2,
+  "issues_raised": 2,
+  "issues_resolved": 2,
+  "advisory_issues": [],
+  "escalations": [],
+  "tokens_used": 49400,
+  "document_id": "DOC-BRD-0001",
+  "document_ids": [
+    "DOC-BRD-0001"
+  ],
+  "exchanges": 0,
+  "requirement_ids": [
+    "REQ-0001",
+    "REQ-0002"
+  ],
+  "xlsx": "/home/recollector/r2t-work/Aplus2/mb-api-open-document/projects/PRJ-001/xlsx/brd/DOC-BRD-0001.v1.xlsx",
+  "open_questions": [],
+  "uncovered_lines": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    14,
+    18,
+    19,
+    20,
+    21
+  ],
+  "question_ids": [],
+  "reasked": 0
+}

@@ -1,0 +1,38 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Allows a developer to open a specified .docx document. The input is the developer's specified .docx document; the output is that document opened for the developer. The SRS does not identify another design item that interacts with this function or specify any input or output exchanged between design items; those interactions remain open. Document size limits, opening time limits and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Open specified .docx document",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Allows a developer to open the default document. The input is the developer's request to open the default document; the output is that document opened for the developer. Which document is the default document, or what rule determines it, remains open under Q-0001. The SRS does not identify another design item that interacts with this function or specify any input or output exchanged between design items; those interactions remain open. Document size limits, opening time limits and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Open default document",
+        "realizes": [
+          "DOC-SRS-0001#item.2"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

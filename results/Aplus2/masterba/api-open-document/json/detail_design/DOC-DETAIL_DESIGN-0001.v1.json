@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Specified .docx document opening module",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: allow a developer to open the specified .docx document. Public operation: open specified .docx document. Input: the developer's specified .docx document. Output: that document opened for the developer. Rules: the document opened is the developer's specified .docx document; document size limits and opening time limits remain open. Errors: error conditions, error outputs and error handling remain open. Collaborators: interactions with other design items and any inputs or outputs exchanged between design items remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Open specified .docx document processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Input: receive the developer's specified .docx document. 2. Validation: the specified document is a .docx document; validation mechanisms, document size limits and validation failure handling remain open. 3. Duplicate check: no duplicate-check behavior is specified; whether it applies remains open. 4. Opening: open the specified .docx document; opening time limits remain open. No registration or update behavior is specified. 5. Notification: no notification behavior is specified. 6. Output: on successful opening, the specified .docx document is opened for the developer. 7. Branches and error handling: the supported success branch is successful opening; validation failure branches, opening failure branches, error exits and their outcomes remain open. Interactions and exchanged inputs or outputs with other design items remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Default document opening module",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: allow a developer to open the default document. Public operation: open default document. Input: the developer's request to open the default document. Output: the default document opened for the developer. Rules: which document is the default document, or what rule determines it, remains open under Q-0001; document size limits and opening time limits remain open. Errors: error conditions, error outputs and error handling remain open. Collaborators: interactions with other design items and any inputs or outputs exchanged between design items remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Open default document processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Input: receive the developer's request to open the default document. 2. Validation: request validation rules and validation failure handling remain open. 3. Duplicate check: no duplicate-check behavior is specified; whether it applies remains open. 4. Opening: open the default document. Which document is the default document, or what rule determines it, remains open under Q-0001. Document size limits and opening time limits remain open. No registration or update behavior is specified. 5. Notification: no notification behavior is specified. 6. Output: on successful opening, the default document is opened for the developer. 7. Branches and error handling: the supported success branch is successful opening; validation failure branches, default document determination failure branches, opening failure branches, error exits and their outcomes remain open. Interactions and exchanged inputs or outputs with other design items remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

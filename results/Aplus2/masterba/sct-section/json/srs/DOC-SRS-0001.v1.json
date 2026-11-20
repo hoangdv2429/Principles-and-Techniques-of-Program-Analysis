@@ -1,0 +1,484 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "A tester shall verify that the reported status matches the section's setting for both enabled and disabled cases.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The system shall allow developers to determine whether distinct first-page headers and footers are enabled for a section.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that enabling distinct first-page headers and footers results in an enabled status from either initial setting.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The system shall allow developers to enable distinct first-page headers and footers for a section regardless of its initial setting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that disabling distinct first-page headers and footers results in a disabled status from either initial setting.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The system shall allow developers to disable distinct first-page headers and footers for a section regardless of its initial setting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed footer is the selected section's even-page footer.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The system shall allow developers to access a section's even-page footer.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed header is the selected section's even-page header.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The system shall allow developers to access a section's even-page header.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed footer is the selected section's first-page footer.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The system shall allow developers to access a section's first-page footer.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed header is the selected section's first-page header.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "The system shall allow developers to access a section's first-page header.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed footer belongs to the selected section.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "The system shall allow developers to access a section's footer.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed header belongs to the selected section.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The system shall allow developers to access a section's header.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed paragraphs are those belonging to the selected section in a multi-section document.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The system shall allow developers to access the paragraphs belonging to a section in a multi-section document.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the accessed tables are those belonging to the selected section in a multi-section document.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The system shall allow developers to access the tables belonging to a section in a multi-section document.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the reported start behavior matches the section's setting for each of the five stated behaviors.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "The system shall allow developers to determine whether a section starts continuously, in a new column, on a new page, on an even page, or on an odd page.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that a section initially starting continuously starts on a new page after the change.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall allow developers to change a section from starting continuously to starting on a new page.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that a section initially starting on a new page starts on an odd page after the change.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall allow developers to change a section from starting on a new page to starting on an odd page.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the reported start behavior matches the selected behavior after each change specified in REQ-0011.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall report the selected start behavior after a section's start behavior is changed.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall reset the start behavior of a section starting in a new column and verify that the reported behavior is starting on a new page.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "The system shall report starting on a new page after the start behavior of a section that starts in a new column is reset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the page width of the section in the acceptance scenario and verify that it is 8.5 inches.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "The system shall report a page width of 8.5 inches for the section with known page dimensions in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the page height of the section in the acceptance scenario and verify that it is 11 inches.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "The system shall report a page height of 11 inches for the section with known page dimensions in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's page width to 11 inches and verify that the reported page width is 11 inches.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "The system shall report a section's page width as 11 inches after its page width is set to 11 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's page height to 8.5 inches and verify that the reported page height is 8.5 inches.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "The system shall report a section's page height as 8.5 inches after its page height is set to 8.5 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the reported orientation matches the section's setting for both landscape and portrait.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The system shall allow developers to determine whether a section's page orientation is landscape or portrait.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that a portrait section has landscape orientation after the change.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The system shall allow developers to change a section's orientation from portrait to landscape.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that a landscape section has portrait orientation after the change.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The system shall allow developers to change a section's orientation from landscape to portrait.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall verify that the reported orientation matches the selected orientation after each change specified in REQ-0018.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The system shall report the selected orientation after a section's orientation is changed.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall reset the orientation of a landscape section and verify that its reported orientation is portrait.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "The system shall report portrait orientation after the orientation of a landscape section is reset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's left margin in the acceptance scenario and verify that it is 1.0 inches.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "The system shall report a left margin of 1.0 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's right margin in the acceptance scenario and verify that it is 1.25 inches.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "The system shall report a right margin of 1.25 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's top margin in the acceptance scenario and verify that it is 1.5 inches.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "The system shall report a top margin of 1.5 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's bottom margin in the acceptance scenario and verify that it is 1.75 inches.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "The system shall report a bottom margin of 1.75 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's gutter margin in the acceptance scenario and verify that it is 0.25 inches.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "The system shall report a gutter margin of 0.25 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's header margin in the acceptance scenario and verify that it is 0.5 inches.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.31",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "The system shall report a header margin of 0.5 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall read the section's footer margin in the acceptance scenario and verify that it is 0.75 inches.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.32",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "The system shall report a footer margin of 0.75 inches for the section with known page margins in the acceptance scenario.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's left margin to 1.0 inches and verify that the reported left margin is 1.0 inches.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.33",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "The system shall report a section's left margin as 1.0 inches after its left margin is set to 1.0 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's right margin to 1.25 inches and verify that the reported right margin is 1.25 inches.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.34",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "The system shall report a section's right margin as 1.25 inches after its right margin is set to 1.25 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's top margin to 0.75 inches and verify that the reported top margin is 0.75 inches.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.35",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "The system shall report a section's top margin as 0.75 inches after its top margin is set to 0.75 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's bottom margin to 1.5 inches and verify that the reported bottom margin is 1.5 inches.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.36",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "The system shall report a section's bottom margin as 1.5 inches after its bottom margin is set to 1.5 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's header margin to 0.25 inches and verify that the reported header margin is 0.25 inches.",
+        "derives_from": [
+          "REQ-0031"
+        ],
+        "item_id": "DOC-SRS-0001#item.37",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0031",
+        "statement": "The system shall report a section's header margin as 0.25 inches after its header margin is set to 0.25 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's footer margin to 0.5 inches and verify that the reported footer margin is 0.5 inches.",
+        "derives_from": [
+          "REQ-0032"
+        ],
+        "item_id": "DOC-SRS-0001#item.38",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0032",
+        "statement": "The system shall report a section's footer margin as 0.5 inches after its footer margin is set to 0.5 inches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set a section's gutter margin to 0.25 inches and verify that the reported gutter margin is 0.25 inches.",
+        "derives_from": [
+          "REQ-0033"
+        ],
+        "item_id": "DOC-SRS-0001#item.39",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0033",
+        "statement": "The system shall report a section's gutter margin as 0.25 inches after its gutter margin is set to 0.25 inches.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

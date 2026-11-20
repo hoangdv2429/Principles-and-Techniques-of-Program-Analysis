@@ -1,0 +1,439 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transaction Information response with sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Pending Transaction Information sender exposure module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The exposed sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transaction Information response with its present, valid example sender.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Pending Transaction Information sender processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the sender processing step with the response."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned array contains exactly three elements in the same order as the input. Each element's sender equals its corresponding input sender. Element 0's sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transactions Information response containing three transactions in their original order.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Pending Transactions Information exposure module is isolated with its processing collaborator configured to return the supplied example array.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response.",
+          "Read each returned element's sender in array order."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The exposed array contains exactly three elements in the same order as the input. Each sender remains associated with its corresponding input element. Element 0's sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied three-element Pending Transactions Information response with its present, valid array, elements, and senders.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Pending Transactions Information transaction array and sender processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the transaction array and sender processing step with the response.",
+          "Read each exposed element's sender in array order."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned transaction identifier equals ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "input": "The supplied Send Raw Transaction response containing transaction identifier ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Send Raw Transaction identifier exposure module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The exposed transaction identifier equals ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "input": "The supplied Send Raw Transaction response with its present, valid example transaction identifier.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Send Raw Transaction identifier processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the transaction identifier processing step with the response."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned array contains exactly three elements in the same order as the input. Each element's sender equals its corresponding input sender. Element 0's sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transactions By Address response containing three transactions in their original order.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Pending Transactions By Address exposure module is isolated with its processing collaborator configured to return the supplied example array.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response.",
+          "Read each returned element's sender in array order."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The exposed array contains exactly three elements in the same order as the input. Each sender remains associated with its corresponding input element. Element 0's sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied three-element Pending Transactions By Address response with its present, valid array, elements, and senders.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Pending Transactions By Address transaction array and sender processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the transaction array and sender processing step with the response.",
+          "Read each exposed element's sender in array order."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned last round equals 6222190.",
+        "input": "The supplied Node Status response with last round 6222190.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Node Status last round exposure module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The exposed last round equals 6222190.",
+        "input": "The supplied Node Status response with its present, valid last round of 6222190.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Node Status last round processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the last round processing step with the response."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned totalMoney equals exactly 3093025985939942, onlineMoney equals exactly 2189181532333805, and round equals exactly 6222141, with no rounding or truncation.",
+        "input": "The supplied Ledger Supply response with totalMoney 3093025985939942, onlineMoney 2189181532333805, and round 6222141.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Ledger Supply value exposure module is isolated with its processing collaborator configured to provide the exact supplied example values.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The exposed totalMoney equals exactly 3093025985939942, onlineMoney equals exactly 2189181532333805, and round equals exactly 6222141, with no rounding or truncation.",
+        "input": "The supplied Ledger Supply response with present, valid values: totalMoney 3093025985939942, onlineMoney 2189181532333805, and round 6222141.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Ledger Supply value processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the Ledger Supply value processing step with the response."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned last round equals 6222190.",
+        "input": "The supplied Status After Block response with last round 6222190.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Status After Block last round exposure module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The exposed last round equals 6222190.",
+        "input": "The supplied Status After Block response with its present, valid last round of 6222190.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Status After Block last round processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the last round processing step with the response."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The returned address equals ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "input": "The supplied Account Information response with address ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Account Information address exposure module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The exposed address equals ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "input": "The supplied Account Information response with its present, valid example address.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Account Information address processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the address processing step with the response."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned rewards pool equals //////////////////////////////////////////8=.",
+        "input": "The supplied Get Block rewards pool example response.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Get Block exposure module is isolated with its processing collaborator configured for the supplied rewards pool example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's rewards pool exposure operation with the response."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned heartbeat address equals ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied JSON Get Block heartbeat address example response.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Get Block exposure module is isolated with its processing collaborator configured for the supplied JSON heartbeat example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's heartbeat address exposure operation with the JSON response."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned heartbeat address equals ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied MessagePack Get Block heartbeat address example response.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Get Block exposure module is isolated with its processing collaborator configured for the supplied MessagePack heartbeat example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's heartbeat address exposure operation with the MessagePack response."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The exposed rewards pool equals //////////////////////////////////////////8=.",
+        "input": "The supplied Get Block rewards pool example response with its present, valid rewards pool.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Get Block rewards pool and heartbeat address processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for rewards pool exposure with the response."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The JSON response is parsed and the exposed heartbeat address equals ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied valid JSON Get Block heartbeat address example response.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Get Block rewards pool and heartbeat address processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for heartbeat address exposure with the JSON response."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The MessagePack response is parsed and the exposed heartbeat address equals ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied valid MessagePack Get Block heartbeat address example response.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Get Block rewards pool and heartbeat address processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for heartbeat address exposure with the MessagePack response."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The parsed result exposes rewards pool /v////////////////////////////////////////8=.",
+        "input": "The supplied header-only Get Block example response.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The header-only Get Block parsing module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public parsing operation with the response.",
+          "Read the rewards pool from the returned parsed result."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The parsed result exposes rewards pool /v////////////////////////////////////////8=.",
+        "input": "The supplied valid header-only Get Block example response with its present, valid rewards pool.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The header-only Get Block response processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the header-only response processing step with the response.",
+          "Read the rewards pool from the exposed parsed result."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The returned first valid round equals 6222155.",
+        "input": "The supplied Suggested Transaction Parameters response with first valid round 6222155.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Suggested Transaction Parameters first valid round exposure module is isolated with its processing collaborator configured for the supplied example.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation with the response."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The exposed first valid round equals 6222155.",
+        "input": "The supplied Suggested Transaction Parameters response with its present, valid first valid round of 6222155.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Suggested Transaction Parameters first valid round processing step is isolated.",
+        "status": "active",
+        "steps": [
+          "Execute the first valid round processing step with the response."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.22"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

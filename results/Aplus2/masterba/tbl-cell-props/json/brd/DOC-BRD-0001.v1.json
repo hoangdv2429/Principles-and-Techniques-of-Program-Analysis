@@ -1,0 +1,136 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Developers must be able to obtain the number of layout-grid cells a table cell spans, including spans of 1, 2, and 4.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L11-L19",
+        "status": "active",
+        "title": "Obtain cell grid span"
+      },
+      {
+        "description": "Developers must be able to identify that a table cell's vertical alignment is inherited.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L22-L28",
+        "status": "active",
+        "title": "Identify inherited vertical alignment"
+      },
+      {
+        "description": "Developers must be able to identify bottom vertical alignment in a table cell.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L22-L29",
+        "status": "active",
+        "title": "Identify bottom vertical alignment"
+      },
+      {
+        "description": "Developers must be able to identify center vertical alignment in a table cell.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L22-L30",
+        "status": "active",
+        "title": "Identify center vertical alignment"
+      },
+      {
+        "description": "Developers must be able to change a table cell's inherited vertical alignment to bottom alignment.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L33-L40",
+        "status": "active",
+        "title": "Change inherited alignment to bottom"
+      },
+      {
+        "description": "Developers must be able to change a table cell's bottom vertical alignment to center alignment.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L33-L41",
+        "status": "active",
+        "title": "Change bottom alignment to center"
+      },
+      {
+        "description": "Developers must be able to clear a table cell's explicit center vertical alignment so that its alignment is inherited.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L33-L42",
+        "status": "active",
+        "title": "Clear explicit center alignment"
+      },
+      {
+        "description": "Clearing explicit vertical alignment on a table cell whose alignment is already inherited must preserve inherited alignment.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L33-L43",
+        "status": "active",
+        "title": "Preserve inherited alignment when clearing"
+      },
+      {
+        "description": "Developers must be able to determine that a table cell has no explicit width setting.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L46-L52",
+        "status": "active",
+        "title": "Identify unset cell width"
+      },
+      {
+        "description": "The reported width of a table cell with an explicit width of 1 inch must be 1 inch.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L46-L53",
+        "status": "active",
+        "title": "Read explicit cell width"
+      },
+      {
+        "description": "Developers must be able to set a table cell with no explicit width setting to a width of 1 inch, with the resulting width reported as 1 inch.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L56-L63",
+        "status": "active",
+        "title": "Set previously unset cell width"
+      },
+      {
+        "description": "Developers must be able to change a table cell's width from 2 inches to 1 inch, with the resulting width reported as 1 inch.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/tbl-cell-props.md#L56-L64",
+        "status": "active",
+        "title": "Replace explicit cell width"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

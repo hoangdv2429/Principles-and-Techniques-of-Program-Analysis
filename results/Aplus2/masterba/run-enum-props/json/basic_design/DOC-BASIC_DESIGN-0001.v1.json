@@ -1,0 +1,45 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Reads the underline state of the input run and returns None for inherited underline, False for no underline, True for single underline, and WD_UNDERLINE.DOUBLE for double underline. Behavior for other underline states and error handling remain open. No quantitative limits are specified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read run underline property",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accepts a run initially having inherited or single underline and a value assigned to its underline property. For either initial state, setting True makes a subsequent read return True; setting False makes it return False; setting None makes it return None; setting WD_UNDERLINE.SINGLE makes it return True; and setting WD_UNDERLINE.DOUBLE makes it return WD_UNDERLINE.DOUBLE. Subsequent reads use Read run underline property. Behavior for other initial states, other assigned values, assignment return values, and error handling remain open. No quantitative limits are specified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Set run underline property",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The library shall allow a developer to add a table specifying only its row and column counts. Adding a 2 × 2 table to a blank document shall result in the document containing a 2 × 2 table.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/doc-add-table.md#L12-L14",
+        "status": "active",
+        "title": "Add a table by row and column count"
+      },
+      {
+        "description": "When a 2 × 2 table is added to a blank document specifying only row and column counts, its style shall be 'Normal Table'.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/doc-add-table.md#L12-L15",
+        "status": "active",
+        "title": "Apply the default table style"
+      },
+      {
+        "description": "When a 2 × 2 table is added to a blank document specifying only row and column counts, each column shall be 3.0 inches wide.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/doc-add-table.md#L12-L16",
+        "status": "active",
+        "title": "Set column widths"
+      },
+      {
+        "description": "When a 2 × 2 table is added to a blank document specifying only row and column counts, each cell shall be 3.0 inches wide.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/doc-add-table.md#L12-L17",
+        "status": "active",
+        "title": "Set cell widths"
+      },
+      {
+        "description": "The library shall allow a developer to add a table with a specified style. Adding a 2 × 2 table specifying 'Table Grid' to a document having built-in styles shall result in the document containing a 2 × 2 table.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/doc-add-table.md#L21-L23",
+        "status": "active",
+        "title": "Add a table with a specified style"
+      },
+      {
+        "description": "When a 2 × 2 table is added specifying 'Table Grid' to a document having built-in styles, its style shall be 'Table Grid'.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/doc-add-table.md#L21-L24",
+        "status": "active",
+        "title": "Apply the specified table style"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.4",
+        "reason": "The complete accountArgs, appArgs and assetArgs signatures, ordered encoded arguments and reference values are awaiting the customer. A concrete conforming reference-argument call cannot be constructed from the stated information."
+      }
+    ],
+    "items": [
+      {
+        "expected": "Construct and add method call accepts the returned signer. Group construction succeeds and sets status BUILT. Signature gathering succeeds, produces base64 encoded signed transactions and sets status SIGNED.",
+        "input": "The fixture signing account and an empty()void call with no arguments.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A valid signing account is available as an independent test fixture.",
+        "status": "active",
+        "steps": [
+          "Pass the signing account to Create transaction signer.",
+          "Pass the returned signer to Construct and add method call when adding empty()void.",
+          "Pass the composed call to Initialize and build transaction group.",
+          "Pass the built group and its signer to Gather signatures and produce signed transactions."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.9",
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Argument-count validation permits the two arguments without an exception. The composer contains a call conforming to add(uint64,uint64)uint64, with the first uint64 argument preceding the second and with the specified transaction parameters accepted.",
+        "input": "add(uint64,uint64)uint64; independent encoded uint64 fixtures AAAAAAAAAAE= and AAAAAAAAAAI= in that order; a valid application ID; completion action noop; suggested parameters fee 1234, flat-fee true, first-valid 9000, last-valid 9010, genesis hash Mf0h6zjkEIEZPtNM3zsrg+iHQFS0fZxhgr7w35I464M= and genesis ID cucumbernet.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A composer, a valid fixture signing account and its transaction signer are available.",
+        "status": "active",
+        "steps": [
+          "Pass the signature and ordered encoded arguments from Construct encoded argument examples to Construct and add method call.",
+          "Pass the argument count and signature from Construct and add method call to Validate method argument count.",
+          "Pass the account, application ID, suggested parameters, completion action and signer to Construct and add method call.",
+          "Inspect the method call added to the composer."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Both calls are added without an argument-count exception. The empty()void call has no method arguments. The boolArgs(bool[])void call accepts AAqswA== as its boolean-array argument.",
+        "input": "Separate calls: empty()void with no arguments; boolArgs(bool[])void with encoded argument AAqswA==.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid independent account, signer, application ID and transaction parameter fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass each signature and its arguments from Construct encoded argument examples to Construct and add method call in a separate composer.",
+          "Pass each signature and argument count to Validate method argument count.",
+          "Inspect each resulting composed method call."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "All four completion actions are accepted. Each composer contains create(uint64)uint64 for application ID 0 with AAAAAAAAAAQ=, the fixture approval and clear programs, global schema counts 2 bytes and 3 integers, local schema counts 4 bytes and 5 integers, and extra-pages 1.",
+        "input": "create(uint64)uint64; application ID 0; argument AAAAAAAAAAQ=; fixture approval and clear programs; global byte count 2; global integer count 3; local byte count 4; local integer count 5; extra-pages 1; completion actions noop, optin, delete and update.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid independent signing account, signer, transaction parameters and executable approval and clear program fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass the creation inputs from Construct application creation method call to Construct and add method call in a fresh composer for each completion action.",
+          "Pass the signature and argument count to Validate method argument count.",
+          "Inspect each method call added to its composer."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Build payment transaction returns a payment matching the fixture sender and receiver, amount 100001 and empty close-remainder address. Both method calls accept the transaction-and-signer pair first and the encoded address second; the generic call accepts the payment as its txn argument.",
+        "input": "A payment with amount 100001 and an empty close-remainder address; payment(pay,address)bool and generic(txn,address)bool; an independently encoded address fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid independent sender, receiver, address, signer and transaction parameter fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass the sender, receiver, amount and empty close-remainder address to Build payment transaction.",
+          "Pass the resulting payment and its signer to Construct method calls with transaction arguments.",
+          "Pass the resulting transaction-and-signer pair followed by the encoded address to Construct and add method call for payment(pay,address)bool.",
+          "Pass the same transaction-and-signer pair followed by the encoded address to Construct and add method call for generic(txn,address)bool in a separate composer.",
+          "Inspect both constructed method calls."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The receiving function pairs the returned payment with its signer. The paired transaction retains amount 200000 and the input nonempty close-remainder address.",
+        "input": "A payment with amount 200000 and the fixture nonempty close-remainder address.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid independent sender, receiver, nonempty close-remainder address and transaction parameter fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass the payment inputs to Build payment transaction.",
+          "Pass the returned payment and its signer to Construct method calls with transaction arguments.",
+          "Inspect the transaction in the returned transaction-and-signer pair."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The receiving composer accepts all four calls for application ID 5 in the order optIn, payment, add, closeOut. The payment call accepts its transaction-and-signer pair before its uint64 argument. The optIn and closeOut calls retain completion actions optin and closeout respectively.",
+        "input": "Application ID 5; optIn(string)string with completion action optin; payment(pay,uint64)bool with a payment-and-signer pair followed by a uint64; add(uint64,uint64)uint64 with two uint64 arguments; closeOut()string with completion action closeout.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "One composer and valid independent signing, transaction parameter, encoded string, encoded integer and payment transaction fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass the optIn call from Compose ordered method call sequence to Construct and add method call.",
+          "Pass the payment call from Compose ordered method call sequence to Construct and add method call.",
+          "Pass the add call from Compose ordered method call sequence to Construct and add method call.",
+          "Pass the closeOut call from Compose ordered method call sequence to Construct and add method call.",
+          "Inspect the composer returned to Compose ordered method call sequence."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Initial status is BUILDING. The build operation rejects the empty collection with zero group size error. Composer status remains BUILDING.",
+        "input": "A build request for the empty composer.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A newly initialized composer contains zero transactions.",
+        "status": "active",
+        "steps": [
+          "Read the status produced by Initialize and build transaction group.",
+          "Pass the empty composed transaction collection to the build operation.",
+          "Read the resulting error.",
+          "Read the composer status."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Both missing-argument calls produce an exception with key argument_count_mismatch.",
+        "input": "Separate add(uint64,uint64)uint64 calls with zero arguments and with one valid encoded uint64 argument.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid independent account, signer, application ID and transaction parameter fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass each call to Construct and add method call in a separate composer.",
+          "Pass each supplied argument count and the two-argument signature to Validate method argument count.",
+          "Capture the exception returned to Construct and add method call."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Both excess-argument calls produce an exception with key argument_count_mismatch.",
+        "input": "Separate calls: add(uint64,uint64)uint64 with three valid encoded uint64 arguments; empty()void with one argument.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid independent account, signer, application ID and transaction parameter fixtures are available.",
+        "status": "active",
+        "steps": [
+          "Pass each call to Construct and add method call in a separate composer.",
+          "Pass each supplied argument count and signature to Validate method argument count.",
+          "Capture the exception returned to Construct and add method call."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

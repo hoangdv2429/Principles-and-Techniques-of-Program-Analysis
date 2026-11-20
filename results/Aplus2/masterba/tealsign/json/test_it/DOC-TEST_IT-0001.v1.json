@@ -1,0 +1,85 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The receiving signing function returns signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program hash: 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY; mnemonic: wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The contract-address and mnemonic signing function is available through the Algorand Java SDK interface.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied data, program hash, and mnemonic through the SDK interface to the signing function described in DOC-BASIC_DESIGN-0001#item.1.",
+          "Capture the signature returned by the signing function."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The receiving signing function returns signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program: ASABASI=; mnemonic: wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The program-bytes and mnemonic signing function is available through the Algorand Java SDK interface.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied data, program, and mnemonic through the SDK interface to the signing function described in DOC-BASIC_DESIGN-0001#item.2.",
+          "Capture the signature returned by the signing function."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The receiving signing function returns signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program: ASABASI=; private key: 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The program-bytes and private-key-bytes signing function is available through the Algorand Java SDK interface.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied data, program, and private key through the SDK interface to the signing function described in DOC-BASIC_DESIGN-0001#item.3.",
+          "Capture the signature returned by the signing function."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The receiving signing function returns signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program hash: 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY; private key: 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The contract-address and private-key-bytes signing function is available through the Algorand Java SDK interface.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied data, program hash, and private key through the SDK interface to the signing function described in DOC-BASIC_DESIGN-0001#item.4.",
+          "Capture the signature returned by the signing function."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

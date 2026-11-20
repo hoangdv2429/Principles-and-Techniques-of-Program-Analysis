@@ -1,0 +1,124 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "For a run with inherited underline, a tester shall confirm that reading the run underline property returns None.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The run underline property shall return None when the run has inherited underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a run with no underline, a tester shall confirm that reading the run underline property returns False.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The run underline property shall return False when the run has no underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a run with single underline, a tester shall confirm that reading the run underline property returns True.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The run underline property shall return True when the run has single underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a run with double underline, a tester shall confirm that reading the run underline property returns WD_UNDERLINE.DOUBLE.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The run underline property shall return WD_UNDERLINE.DOUBLE when the run has double underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For each initial underline state of inherited and single, a tester shall set the run underline property to True and confirm that reading it returns True.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "Setting the run underline property to True shall make the property return True for runs initially having inherited or single underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For each initial underline state of inherited and single, a tester shall set the run underline property to False and confirm that reading it returns False.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Setting the run underline property to False shall make the property return False for runs initially having inherited or single underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For each initial underline state of inherited and single, a tester shall set the run underline property to None and confirm that reading it returns None.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "Setting the run underline property to None shall make the property return None for runs initially having inherited or single underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For each initial underline state of inherited and single, a tester shall set the run underline property to WD_UNDERLINE.SINGLE and confirm that reading it returns True.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "Setting the run underline property to WD_UNDERLINE.SINGLE shall make the property return True for runs initially having inherited or single underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For each initial underline state of inherited and single, a tester shall set the run underline property to WD_UNDERLINE.DOUBLE and confirm that reading it returns WD_UNDERLINE.DOUBLE.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Setting the run underline property to WD_UNDERLINE.DOUBLE shall make the property return WD_UNDERLINE.DOUBLE for runs initially having inherited or single underline.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

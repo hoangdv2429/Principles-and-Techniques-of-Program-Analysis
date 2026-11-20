@@ -1,0 +1,36 @@
+{
+  "stage": "SRS",
+  "status": "done",
+  "run_id": "RUN-0002",
+  "rounds": 1,
+  "issues_raised": 0,
+  "issues_resolved": 0,
+  "advisory_issues": [],
+  "escalations": [],
+  "tokens_used": 34110,
+  "document_id": "DOC-SRS-0001",
+  "document_ids": [
+    "DOC-SRS-0001"
+  ],
+  "exchanges": 0,
+  "requirement_ids": [],
+  "xlsx": "/home/recollector/r2t-work/Aplus2/mb-atomic_transaction_composer/projects/PRJ-001/xlsx/srs/DOC-SRS-0001.v1.xlsx",
+  "open_questions": [
+    "REQ-0006, REQ-0010: What are the complete successful construction and signing acceptance scenarios, including their signing account inputs and corresponding base64 encoded signed transaction golden values?",
+    "REQ-0011, REQ-0014, REQ-0015, REQ-0016, REQ-0017, REQ-0018: What are the complete method signatures, ordered encoded argument values and reference values for the supplied add, fifteenArgs, sixteenArgs, accountArgs, appArgs and assetArgs examples?",
+    "REQ-0020, REQ-0021: What approval program and clear program are supplied for the application creation acceptance scenarios?",
+    "REQ-0028, REQ-0031, REQ-0032, REQ-0034: What are the specified sender and receiver values for the payment transaction of amount 100001, the address argument values for payment(pay,address)bool and generic(txn,address)bool, and the nonempty close-remainder address and remaining transaction inputs for the second payment of amount 200000?",
+    "REQ-0033, REQ-0035, REQ-0036, REQ-0037: What are the complete signatures, transaction inputs and ordered argument values for the interleaved payment, generic and payAndGeneric examples and the sequence of optIn, payment, add and closeOut calls for application ID 5?",
+    "REQ-0041, REQ-0042: What are the complete signatures and supplied argument lists for the matching-count examples with 0, 2, 15, 16 and 17 arguments and for each missing-argument and excess-argument example?"
+  ],
+  "uncovered_lines": [],
+  "question_ids": [
+    "Q-0001",
+    "Q-0002",
+    "Q-0003",
+    "Q-0004",
+    "Q-0005",
+    "Q-0006"
+  ],
+  "reasked": 0
+}

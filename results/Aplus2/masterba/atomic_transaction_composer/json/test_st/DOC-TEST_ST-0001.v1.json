@@ -1,0 +1,323 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-SRS-0001#item.10",
+        "reason": "The corresponding successful signing scenarios and base64 golden values are awaiting the customer. Exact equality cannot be checked without the expected golden values."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.14",
+        "reason": "The complete supplied fifteenArgs signature and ordered encoded string values are awaiting the customer. The return type and complete signature needed to construct this specific example are not stated."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.15",
+        "reason": "The complete supplied sixteenArgs signature and ordered encoded uint8 values are awaiting the customer. The return type and complete signature needed to construct this specific example are not stated."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.16",
+        "reason": "The accountArgs signature, ordered encoded arguments and account reference values are awaiting the customer. Their positions and complete call signature are needed to construct and check this example."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.17",
+        "reason": "The appArgs signature, ordered encoded arguments and application reference values are awaiting the customer. Their positions and complete call signature are needed to construct and check this example."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.18",
+        "reason": "The assetArgs signature, ordered encoded arguments and asset reference values are awaiting the customer. Their positions and complete call signature are needed to construct and check this example."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.33",
+        "reason": "The complete interleaved payment, generic and payAndGeneric signatures, transaction inputs and ordered arguments are awaiting the customer. The stated information does not identify the positions of the two transaction arguments relative to the uint64 and uint8 arguments."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The SDK returns a transaction signer for the input signing account.",
+        "input": "The fixture signing account.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The SDK is available and the tester has a valid independent signing account fixture.",
+        "status": "active",
+        "steps": [
+          "Request creation of a transaction signer for the signing account.",
+          "Inspect the returned result."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The call is accepted and conforms to add(uint64,uint64)uint64. Its uint64 arguments preserve the input order, and the specified suggested transaction parameters are accepted.",
+        "input": "add(uint64,uint64)uint64; independent encoded uint64 arguments AAAAAAAAAAE= and AAAAAAAAAAI= in that order; completion action noop; suggested parameters fee 1234, flat-fee true, first-valid 9000, last-valid 9010, genesis hash Mf0h6zjkEIEZPtNM3zsrg+iHQFS0fZxhgr7w35I464M= and genesis ID cucumbernet.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has a composer and valid independent account, signer and application ID fixtures.",
+        "status": "active",
+        "steps": [
+          "Add the method call using the signing account, application ID, suggested parameters, completion action, signer and ordered arguments.",
+          "Inspect the constructed method call through the SDK."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Initial status is BUILDING. Adding the call and building its group succeed without an error. Status after building is BUILT. Signature gathering succeeds and status becomes SIGNED.",
+        "input": "empty()void with no arguments.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has valid independent signing account, signer, application ID and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Create an AtomicTransactionComposer.",
+          "Read its initial status.",
+          "Add empty()void with no arguments.",
+          "Build the transaction group.",
+          "Read the composer status.",
+          "Gather signatures for the group.",
+          "Read the composer status."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.41"
+        ]
+      },
+      {
+        "expected": "The call is constructed successfully and accepts AAqswA== as its boolean-array argument.",
+        "input": "boolArgs(bool[])void with encoded boolean-array argument AAqswA==.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has a composer and valid independent account, signer, application ID and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Add boolArgs(bool[])void using AAqswA== as its argument.",
+          "Inspect the constructed call through the SDK."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "Each of noop, optin, delete and update is accepted. Every call uses application ID 0 and argument AAAAAAAAAAQ=, accepts both fixture programs, and accepts global byte count 2, global integer count 3, local byte count 4, local integer count 5 and extra-pages 1.",
+        "input": "create(uint64)uint64; application ID 0; encoded argument AAAAAAAAAAQ=; fixture approval and clear programs; global byte count 2; global integer count 3; local byte count 4; local integer count 5; extra-pages 1; completion actions noop, optin, delete and update.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has valid independent signing, transaction parameter, executable approval program and executable clear program fixtures.",
+        "status": "active",
+        "steps": [
+          "Create a separate composer for each listed completion action.",
+          "Add the creation method call to each composer using its assigned completion action and all listed creation inputs.",
+          "Inspect each constructed call through the SDK."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27"
+        ]
+      },
+      {
+        "expected": "The transaction is built successfully. Its sender and receiver equal the input fixtures, its amount is 100001 and its close-remainder address is empty.",
+        "input": "The fixture sender and receiver; amount 100001; an empty close-remainder address.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has valid independent sender, receiver and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Build a payment transaction using the input values.",
+          "Inspect the returned transaction through the SDK."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.28"
+        ]
+      },
+      {
+        "expected": "The SDK creates a transaction-and-signer pair usable as a method argument. The method call is constructed successfully with the payment argument before the address argument.",
+        "input": "payment(pay,address)bool with the payment-and-signer pair first and the encoded address second.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has a valid independent payment transaction, its signer, an encoded address and method-call setup fixtures.",
+        "status": "active",
+        "steps": [
+          "Pair the payment transaction with its signer using the SDK.",
+          "Add payment(pay,address)bool using the pair followed by the encoded address.",
+          "Inspect the constructed call through the SDK."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31"
+        ]
+      },
+      {
+        "expected": "The method call is constructed successfully. The payment is accepted as the generic txn argument, followed by the address argument.",
+        "input": "generic(txn,address)bool with the payment-and-signer pair first and the encoded address second.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has a valid independent payment transaction, its signer, an encoded address and method-call setup fixtures.",
+        "status": "active",
+        "steps": [
+          "Pair the payment transaction with its signer using the SDK.",
+          "Add generic(txn,address)bool using the pair followed by the encoded address.",
+          "Inspect the constructed call through the SDK."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "Construction succeeds. The transaction amount is 200000 and its close-remainder address exactly matches the nonempty input address.",
+        "input": "A payment with amount 200000 and the fixture nonempty close-remainder address.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has valid independent sender, receiver, nonempty close-remainder address and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Build the payment transaction using the input values.",
+          "Inspect its amount and close-remainder address through the SDK."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.34"
+        ]
+      },
+      {
+        "expected": "The single composer accepts all calls for application ID 5 in the order optIn, payment, add, closeOut, including the payment transaction argument. The optIn action is optin and the closeOut action is closeout.",
+        "input": "Application ID 5; optIn(string)string with completion action optin; payment(pay,uint64)bool with a payment-and-signer pair followed by a uint64 argument; add(uint64,uint64)uint64 with two uint64 arguments; closeOut()string with completion action closeout.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has one composer and valid independent signing, transaction parameter, encoded string, encoded integer and payment transaction fixtures.",
+        "status": "active",
+        "steps": [
+          "Add optIn(string)string with completion action optin to the composer.",
+          "Add payment(pay,uint64)bool to the same composer.",
+          "Add add(uint64,uint64)uint64 to the same composer.",
+          "Add closeOut()string with completion action closeout to the same composer.",
+          "Inspect the accepted call sequence through the SDK."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37"
+        ]
+      },
+      {
+        "expected": "Initial status is BUILDING. Construction fails with zero group size error. Status remains BUILDING.",
+        "input": "A new composer with zero transactions.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The SDK is available.",
+        "status": "active",
+        "steps": [
+          "Create an AtomicTransactionComposer.",
+          "Read its status.",
+          "Request transaction group construction without adding any transactions.",
+          "Capture the build error.",
+          "Read the composer status."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39",
+          "DOC-SRS-0001#item.40"
+        ]
+      },
+      {
+        "expected": "The matching two-argument call is added without an exception.",
+        "input": "add(uint64,uint64)uint64 with exactly two independent valid encoded uint64 arguments.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has a composer and valid independent account, signer, application ID and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Add the method call with both arguments.",
+          "Check whether adding the call raises an exception."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.41"
+        ]
+      },
+      {
+        "expected": "Both missing-argument calls produce an exception with key argument_count_mismatch.",
+        "input": "Separate add(uint64,uint64)uint64 calls with one argument and with zero arguments.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has valid independent account, signer, application ID and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Attempt to add each call in a fresh composer.",
+          "Capture each exception key."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.42"
+        ]
+      },
+      {
+        "expected": "Both excess-argument calls produce an exception with key argument_count_mismatch.",
+        "input": "Separate calls: add(uint64,uint64)uint64 with three valid encoded uint64 arguments; empty()void with one argument.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The tester has valid independent account, signer, application ID and transaction parameter fixtures.",
+        "status": "active",
+        "steps": [
+          "Attempt to add each call in a fresh composer.",
+          "Capture each exception key."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.43"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

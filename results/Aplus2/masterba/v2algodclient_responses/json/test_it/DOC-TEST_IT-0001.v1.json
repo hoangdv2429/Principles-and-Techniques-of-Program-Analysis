@@ -1,0 +1,298 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Sender exposure returns MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transaction Information response.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Pending Transaction Information example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to sender exposure within DOC-BASIC_DESIGN-0001#item.1.",
+          "Read the exposed sender."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Array exposure returns three elements in source order. Sender exposure returns the source sender for every corresponding element. Element 0 has sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transactions Information response containing three transactions.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Pending Transactions Information example is available, with its source transaction order and sender values accessible for comparison.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to transaction array exposure within DOC-BASIC_DESIGN-0001#item.2.",
+          "Pass each exposed transaction to sender exposure within DOC-BASIC_DESIGN-0001#item.2.",
+          "Compare the exposed array order and each exposed sender with the corresponding source transaction."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Transaction identifier exposure returns ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "input": "The supplied Send Raw Transaction response.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Send Raw Transaction example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to transaction identifier exposure within DOC-BASIC_DESIGN-0001#item.3.",
+          "Read the exposed transaction identifier."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Array exposure returns three elements in source order. Sender exposure returns the source sender for every corresponding element. Element 0 has sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transactions By Address response containing three transactions.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Pending Transactions By Address example is available, with its source transaction order and sender values accessible for comparison.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to transaction array exposure within DOC-BASIC_DESIGN-0001#item.4.",
+          "Pass each exposed transaction to sender exposure within DOC-BASIC_DESIGN-0001#item.4.",
+          "Compare the exposed array order and each exposed sender with the corresponding source transaction."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Last round exposure returns 6222190.",
+        "input": "The supplied Node Status response.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Node Status example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to last round exposure within DOC-BASIC_DESIGN-0001#item.5.",
+          "Read the exposed last round."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Numeric value exposure returns totalMoney exactly 3093025985939942, onlineMoney exactly 2189181532333805, and round exactly 6222141, without rounding or truncation.",
+        "input": "The supplied Ledger Supply response.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Ledger Supply example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to numeric value exposure within DOC-BASIC_DESIGN-0001#item.6.",
+          "Read the exposed totalMoney.",
+          "Read the exposed onlineMoney.",
+          "Read the exposed round.",
+          "Compare each exposed value with its exact source integer."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Last round exposure returns 6222190.",
+        "input": "The supplied Status After Block response.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Status After Block example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to last round exposure within DOC-BASIC_DESIGN-0001#item.7.",
+          "Read the exposed last round."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Address exposure returns ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "input": "The supplied Account Information response.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Account Information example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to address exposure within DOC-BASIC_DESIGN-0001#item.8.",
+          "Read the exposed address."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Rewards pool exposure returns //////////////////////////////////////////8=.",
+        "input": "The supplied Get Block rewards pool response.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Get Block rewards pool example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to rewards pool exposure within DOC-BASIC_DESIGN-0001#item.9.",
+          "Read the exposed rewards pool."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Heartbeat address exposure receives the parsed JSON response and returns ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied JSON Get Block response.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied JSON Get Block heartbeat example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the JSON response to JSON parsing within DOC-BASIC_DESIGN-0001#item.9.",
+          "Pass the parsed response to heartbeat address exposure within DOC-BASIC_DESIGN-0001#item.9.",
+          "Read the exposed heartbeat address."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Heartbeat address exposure receives the parsed MessagePack response and returns ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied MessagePack Get Block response.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied MessagePack Get Block heartbeat example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the MessagePack response to MessagePack parsing within DOC-BASIC_DESIGN-0001#item.9.",
+          "Pass the parsed response to heartbeat address exposure within DOC-BASIC_DESIGN-0001#item.9.",
+          "Read the exposed heartbeat address."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Rewards pool exposure receives the parsed header-only response and returns /v////////////////////////////////////////8=.",
+        "input": "The supplied header-only Get Block response.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied header-only Get Block rewards pool example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the header-only response to parsing within DOC-BASIC_DESIGN-0001#item.10.",
+          "Pass the parsed result to rewards pool exposure within DOC-BASIC_DESIGN-0001#item.10.",
+          "Read the exposed rewards pool."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Header-only parsing returns a result that retains certificate absence when the input payset is present. No certificate value is introduced. The representation of absence and the consumer mechanism for identifying it are not prescribed by this case.",
+        "input": "A header-only Get Block response in which the certificate is absent and the payset is present.",
+        "item_id": "DOC-TEST_IT-0001#item.13",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A valid header-only Get Block response without a certificate and with a payset is available.",
+        "status": "active",
+        "steps": [
+          "Pass the response from response acceptance to header-only parsing within DOC-BASIC_DESIGN-0001#item.10.",
+          "Inspect the parsed result for preservation of certificate absence."
+        ],
+        "test_id": "TC-IT-0013",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Header-only parsing returns a result that retains payset absence when the input certificate is present. No payset value is introduced. The representation of absence and the consumer mechanism for identifying it are not prescribed by this case.",
+        "input": "A header-only Get Block response in which the payset is absent and the certificate is present.",
+        "item_id": "DOC-TEST_IT-0001#item.14",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A valid header-only Get Block response without a payset and with a certificate is available.",
+        "status": "active",
+        "steps": [
+          "Pass the response from response acceptance to header-only parsing within DOC-BASIC_DESIGN-0001#item.10.",
+          "Inspect the parsed result for preservation of payset absence."
+        ],
+        "test_id": "TC-IT-0014",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "First valid round exposure returns 6222155.",
+        "input": "The supplied Suggested Transaction Parameters response.",
+        "item_id": "DOC-TEST_IT-0001#item.15",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The supplied Suggested Transaction Parameters example is available.",
+        "status": "active",
+        "steps": [
+          "Pass the example response from response acceptance to first valid round exposure within DOC-BASIC_DESIGN-0001#item.11.",
+          "Read the exposed first valid round."
+        ],
+        "test_id": "TC-IT-0015",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Header-only parsing returns a result that retains both certificate absence and payset absence. Neither a certificate value nor a payset value is introduced. The representation of absence and the consumer mechanism for identifying it are not prescribed by this case.",
+        "input": "A header-only Get Block response in which both the certificate and the payset are absent.",
+        "item_id": "DOC-TEST_IT-0001#item.16",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A valid header-only Get Block response without both a certificate and a payset is available.",
+        "status": "active",
+        "steps": [
+          "Pass the response from response acceptance to header-only parsing within DOC-BASIC_DESIGN-0001#item.10.",
+          "Inspect the parsed result for preservation of certificate absence.",
+          "Inspect the parsed result for preservation of payset absence."
+        ],
+        "test_id": "TC-IT-0016",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

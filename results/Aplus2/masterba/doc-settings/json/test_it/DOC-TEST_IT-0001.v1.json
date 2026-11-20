@@ -1,0 +1,146 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Design item 1 provides access to the existing document settings, and design item 2 returns enabled.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has existing settings with odd and even page headers enabled.",
+        "status": "active",
+        "steps": [
+          "Pass the document to the settings access function in design item 1.",
+          "Pass the settings provided by design item 1 to the state determination function in design item 2."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Design item 1 provides access to the existing document settings, and design item 2 returns disabled.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has existing settings with odd and even page headers disabled.",
+        "status": "active",
+        "steps": [
+          "Pass the document to the settings access function in design item 1.",
+          "Pass the settings provided by design item 1 to the state determination function in design item 2."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The caller receives an accessible, empty document-level settings representation. The representation does not indicate that odd and even page headers are enabled or disabled.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has no existing document-level settings.",
+        "status": "active",
+        "steps": [
+          "Have the developer-facing caller pass the document to the settings access function in design item 1.",
+          "Have the caller inspect the document-level settings representation returned by design item 1."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Design item 1 exposes the document's odd and even page headers and footers setting as enabled after design item 3 processes the request.",
+        "input": "A request to enable the setting in that document.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has the odd and even page headers and footers setting enabled.",
+        "status": "active",
+        "steps": [
+          "Pass the enable request and document to design item 3.",
+          "Pass the document processed by design item 3 to the settings access function in design item 1.",
+          "Inspect the setting through the access provided by design item 1."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Design item 1 exposes the document's odd and even page headers and footers setting as enabled after design item 3 processes the request.",
+        "input": "A request to enable the setting in that document.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has the odd and even page headers and footers setting disabled.",
+        "status": "active",
+        "steps": [
+          "Pass the enable request and document to design item 3.",
+          "Pass the document processed by design item 3 to the settings access function in design item 1.",
+          "Inspect the setting through the access provided by design item 1."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Design item 1 exposes the document's odd and even page headers and footers setting as disabled after design item 4 processes the request.",
+        "input": "A request to disable the setting in that document.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has the odd and even page headers and footers setting enabled.",
+        "status": "active",
+        "steps": [
+          "Pass the disable request and document to design item 4.",
+          "Pass the document processed by design item 4 to the settings access function in design item 1.",
+          "Inspect the setting through the access provided by design item 1."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Design item 1 exposes the document's odd and even page headers and footers setting as disabled after design item 4 processes the request.",
+        "input": "A request to disable the setting in that document.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has the odd and even page headers and footers setting disabled.",
+        "status": "active",
+        "steps": [
+          "Pass the disable request and document to design item 4.",
+          "Pass the document processed by design item 4 to the settings access function in design item 1.",
+          "Inspect the setting through the access provided by design item 1."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

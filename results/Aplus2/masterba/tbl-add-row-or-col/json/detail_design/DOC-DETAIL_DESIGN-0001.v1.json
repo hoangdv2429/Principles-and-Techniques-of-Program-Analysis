@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Add a row to a 2 × 2 table",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: accept a 2 × 2 table and a request to add a row, and produce a table with three rows and two cells in the added row. Public operation: Add a row. Inputs: a 2 × 2 table and a request to add a row. Request format: the logical inputs are the table and the request to add a row; the Basic Design does not specify their structure, field names, serialization or transport, so the concrete request format remains open. Output: the resulting table. In the specified scenario, each cell in the added row is 3.0 inches wide. The conditions defining that scenario remain open, so this width rule cannot be applied unconditionally. Errors and error outcomes remain open. Collaborator: the Add-row processing step. Rules kept: the resulting table has three rows, and the added row has two cells. Insertion position and other supported table sizes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Add-row processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Input: receive a 2 × 2 table and a request to add a row. The concrete request format remains open. 2. Validation: validation rules and validation error exits remain open; other supported table sizes remain open. 3. Duplicate check: duplicate-request detection and handling remain open. 4. Update: add a row containing two cells, producing a table with three rows; insertion position remains open. Width branches: in the specified scenario, each added cell is 3.0 inches wide; the conditions selecting this branch and the widths outside that scenario remain open. 5. Notification: notification behavior is unspecified. 6. Output: return the resulting table. 7. Error handling: error conditions, error exits and their outcomes remain open. No further branches are defined by the Basic Design.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Add a column with a requested width",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: accept a table and a request to add a column with a width of 1.0 inch, and produce a table whose added column is 1.0 inch wide. Public operation: Add a column. Inputs: a table and a request specifying a width of 1.0 inch. Request format: the logical inputs are the table and the request to add a column with the requested width. The specified width has numeric value 1.0 and unit inch. The Basic Design does not specify the request structure, field names, serialization or transport, nor whether the width and its unit are encoded separately, together or through an implicit unit; those representation details remain open. Output: the resulting table. For a 2 × 2 input table, the output has three columns and two cells in the added column. Errors and error outcomes remain open. Collaborator: the Add-column processing step. Rules kept: the added column is 1.0 inch wide; the stated column and cell counts apply to a 2 × 2 input table. Insertion position, other supported table sizes and other supported requested widths remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Add-column processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Input: receive a table and a request to add a column with a width of 1.0 inch. The concrete request format, including the encoding of the width and its unit, remains open. 2. Validation: validation rules and validation error exits remain open; support for other requested widths and other table sizes remains open. 3. Duplicate check: duplicate-request detection and handling remain open. 4. Update: add a column with a width of 1.0 inch; insertion position remains open. Table-size branches: for a 2 × 2 input table, produce a table with three columns and two cells in the added column; behavior for other table sizes remains open. 5. Notification: notification behavior is unspecified. 6. Output: return the resulting table. 7. Error handling: error conditions, error exits and their outcomes remain open. No further branches are defined by the Basic Design.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

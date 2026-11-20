@@ -1,0 +1,201 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The created comment has identifier 0 and exactly one paragraph using CommentText. The collection contains exactly one comment. Retrieval using identifier 0 provides the same comment that was created.",
+        "input": "A request to create a default comment.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has an empty comment collection.",
+        "status": "active",
+        "steps": [
+          "Create a comment without supplying author or initials.",
+          "Inspect the created comment's identifier.",
+          "Inspect the created comment's paragraphs.",
+          "Inspect the number of comments in the collection.",
+          "Retrieve the comment using identifier 0.",
+          "Compare the retrieved comment with the created comment."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Creation succeeds and the comment reports exactly Alice Smith as its author.",
+        "input": "Author: Alice Smith; initials omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has an empty comment collection.",
+        "status": "active",
+        "steps": [
+          "Create a comment with author Alice Smith.",
+          "Read the created comment's author."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Creation succeeds and the comment reports exactly AS as its initials.",
+        "input": "Initials: AS; author omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has an empty comment collection.",
+        "status": "active",
+        "steps": [
+          "Create a comment with initials AS.",
+          "Read the created comment's initials."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Creation succeeds and the comment records exactly Alice Smith as its author and AS as its initials.",
+        "input": "Author: Alice Smith; initials: AS.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has an empty comment collection.",
+        "status": "active",
+        "steps": [
+          "Create a comment supplying both author Alice Smith and initials AS.",
+          "Read the created comment's author.",
+          "Read the created comment's initials."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The operation provides access to the newly added paragraph. The comment contains exactly two paragraphs. The provided paragraph contains exactly Review this passage., uses CommentText, and is the last paragraph.",
+        "input": "Paragraph text: Review this passage.; paragraph style: CommentText.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a default comment containing its initial paragraph. CommentText is available as a paragraph style.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph supplying text Review this passage. and style CommentText.",
+          "Inspect the paragraph provided by the operation.",
+          "Inspect the comment's paragraph count.",
+          "Compare the provided paragraph with the comment's last paragraph."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The operation provides access to the newly added paragraph. The comment contains exactly two paragraphs. The provided paragraph has empty text, uses CommentText, and is the last paragraph.",
+        "input": "A request to add a paragraph without specifying text or style.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a default comment containing its initial paragraph.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph without specifying text or style.",
+          "Inspect the paragraph provided by the operation.",
+          "Inspect the comment's paragraph count.",
+          "Compare the provided paragraph with the comment's last paragraph."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The image can be added within the text run in the newly added paragraph. The run's content then consists of exactly one picture drawing.",
+        "input": "The image fixture.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a default comment. An image fixture accepted by the system is available.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph to the default comment.",
+          "Prepare an empty text run in the newly added paragraph.",
+          "Add the image within that text run.",
+          "Inspect the run's content through the developer interface."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The assignment succeeds and the existing comment reports Bob Jones as its author.",
+        "input": "Replacement author: Bob Jones.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has an existing comment whose author is Alice Smith.",
+        "status": "active",
+        "steps": [
+          "Assign Bob Jones as the existing comment's author.",
+          "Read the comment's author."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The assignment succeeds and the existing comment reports BJ as its initials.",
+        "input": "Replacement initials: BJ.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has an existing comment whose initials are AS.",
+        "status": "active",
+        "steps": [
+          "Assign BJ as the existing comment's initials.",
+          "Read the comment's initials."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

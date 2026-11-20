@@ -1,0 +1,544 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Pending transaction information retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: retrieve pending transaction information by transaction ID. Public operation: retrieve(transaction ID) returns the pending transaction information corresponding to that ID. Collaborator: the pending transaction information source; its implementation is unspecified. Rule: returned information corresponds to the supplied transaction ID. Transaction ID format, response fields, response time, and errors or other outcomes for invalid or unknown IDs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve pending transaction information",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Accept a transaction ID. 2. Resolve pending transaction information corresponding to that ID. 3. Return that information. Validation rules and error exits for invalid or unknown IDs remain open; no error code or response representation is specified. Response fields and response time remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Pending transactions maximum retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: retrieve pending transaction information subject to a specified maximum. Public operation: retrieve(maximum number of results) returns pending transaction information with a result count no greater than the supplied maximum. Collaborator: the pending transaction information source; its implementation is unspecified. The allowed maximum range, result ordering, response time, and errors or other outcomes for invalid maximum values remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve pending transactions with a maximum",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Accept the specified maximum number of results. 2. Obtain pending transaction information subject to that maximum. 3. Return a result count that does not exceed the supplied maximum. Validation and error exits for invalid maximum values remain open, including any zero or negative value behavior. Result ordering and response time remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account pending transactions retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: retrieve pending transactions for an account. Public operation: retrieve(account, optional maximum number of results) returns pending transactions corresponding to that account. When a maximum is supplied, the result count does not exceed it. Collaborator: the pending transaction information source; its implementation is unspecified. Account format, maximum range, behavior when the maximum is omitted, ordering, response time, validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve pending transactions for an account",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Accept an account and an optional maximum number of results. 2. Select pending transactions corresponding to that account. 3. Supplied-maximum branch: limit the result count to no greater than that maximum. Omitted-maximum branch: behavior remains open. 4. Return the pending transactions. Account validation, maximum validation, result ordering, response time, and all error exits remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Status after block round retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: obtain status from after a specified block round. Public operation: obtain(block round) returns status from after that block round. Collaborator: the status source; its implementation is unspecified. The status contents, allowed round range, waiting behavior, timeout, and errors or other outcomes for invalid or unavailable rounds remain open. No particular polling, blocking, or timeout mechanism is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Obtain status after a block round",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Accept the specified block round. 2. Obtain status from after that block round. 3. Return the status. Round validation, status contents, waiting behavior, timeout behavior, and error exits for invalid or unavailable rounds remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account information retrieval with exclusions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: retrieve account information with requested supported exclusions applied. Public operation: retrieve(account, optional exclusions) returns information corresponding to that account. Supported selections are all, created application parameters, created asset parameters, and both parameter exclusions together. Both together remove both sets of parameters. Collaborator: the account information source; its implementation is unspecified. Account format, precise scope of all, other supported exclusions, response fields when exclusions are omitted, response time, and errors for invalid accounts or exclusions remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account information with exclusions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Accept the account and optional exclusions. 2. Obtain information corresponding to the account. 3. Apply the requested supported selection: created application parameters branch removes those parameters; created asset parameters branch removes those parameters; both parameter exclusions branch removes both sets; all branch applies all with its precise scope still open; omitted-exclusions branch has response fields still open. Other supported exclusions remain open. 4. Return the resulting account information. Account format, response time, validation, and error exits for invalid accounts or exclusions remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Block retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: retrieve a block or only its header for a round. Public operation: retrieve(round number, header-only choice) returns only the header when header-only is selected and otherwise returns the corresponding block. Collaborator: the block source; its implementation is unspecified. Allowed round range, behavior when the choice is omitted, response time, and errors or other outcomes for invalid or unavailable rounds remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve a block",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Accept the round number and header-only choice. 2. Resolve the block or header corresponding to that round. 3. Header-only-selected branch: return only the header. Header-only-not-selected branch: return the corresponding block. Omitted-choice branch: behavior remains open. Round validation, allowed round range, response time, and error exits for invalid or unavailable rounds remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Asset retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: retrieve an asset by asset ID. Public operation: retrieve(asset ID) returns the asset corresponding to that ID. Collaborator: the asset source; its implementation is unspecified. Rule: the returned asset corresponds to the supplied ID. Asset ID format and range, returned asset fields, response time, and errors or other outcomes for invalid or unknown asset IDs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve an asset",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Accept the asset ID. 2. Resolve the asset corresponding to that ID. 3. Return the asset. Asset ID validation, format and range, returned fields, response time, and error exits for invalid or unknown asset IDs remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "Responsibility: retrieve an application by application ID. Public operation: retrieve(application ID) returns the application corresponding to that ID. Collaborator: the application source; its implementation is unspecified. Rule: the returned application corresponds to the supplied ID. Application ID format and range, returned application fields, response time, and errors or other outcomes for invalid or unknown application IDs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve an application",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Accept the application ID. 2. Resolve the application corresponding to that ID. 3. Return the application. Application ID validation, format and range, returned fields, response time, and error exits for invalid or unknown application IDs remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application box retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: retrieve a named box belonging to an application. Public operation: retrieve(application, box name) returns the box matching both the specified application and box name. Collaborator: the application box source; its implementation is unspecified. Application identifier constraints, box name format and length, response time, and errors or other outcomes for invalid identifiers or missing boxes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve an application box",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Accept the specified application and box name. 2. Resolve a box using both the application and box name. 3. Return the matching box belonging to that application. Application identifier validation, box name format and length, response time, and error exits for invalid identifiers or missing boxes remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application boxes listing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "Responsibility: list boxes belonging to an application. Public operation: list(application, optional maximum number of results) returns boxes belonging to that application. When a maximum is supplied, the result count does not exceed it. Collaborator: the application box source; its implementation is unspecified. Application identifier constraints, maximum range, omitted-maximum behavior, ordering, response time, validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "List application boxes",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Accept the application and optional maximum number of results. 2. Select boxes belonging to the application. 3. Supplied-maximum branch: constrain the result count to no greater than that maximum. Omitted-maximum branch: behavior remains open. 4. Return the boxes. Application identifier validation, maximum validation and range, ordering, response time, and all error exits remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account asset information retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: retrieve information for an account and its associated asset. Public operation: retrieve(account, associated asset ID) returns information corresponding to both inputs. Collaborator: the account asset information source; its implementation is unspecified. Rule: matching the asset ID alone is insufficient; the information must also correspond to the account. Identifier constraints, response fields, response time, and errors or other outcomes for invalid identifiers or an asset not associated with the account remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account asset information",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Accept the specified account and associated asset ID. 2. Resolve information corresponding to both the account and asset. 3. Return that information. Identifier validation and constraints, response fields, response time, and error exits for invalid identifiers or an asset not associated with the account remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.23",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account application information retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "Responsibility: retrieve information for an account and its associated application. Public operation: retrieve(account, associated application ID) returns information corresponding to both inputs. Collaborator: the account application information source; its implementation is unspecified. Rule: matching the application ID alone is insufficient; the information must also correspond to the account. Identifier constraints, response fields, response time, and errors or other outcomes for invalid identifiers or an application not associated with the account remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.24",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account application information",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "1. Accept the specified account and associated application ID. 2. Resolve information corresponding to both the account and application. 3. Return that information. Identifier validation and constraints, response fields, response time, and error exits for invalid identifiers or an application not associated with the account remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.25",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Transaction proof retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ],
+        "spec": "Responsibility: retrieve a transaction proof for a transaction and block round. Public operation: retrieve(transaction ID, block round, optional hash type) returns a proof corresponding to that transaction and round, using the supplied hash type when provided. Support sha512_256. Collaborator: the transaction proof source; its implementation is unspecified. Identifier constraints, allowed round range, hash type when omitted, other supported hash types, response time, and errors or other outcomes for invalid inputs or unavailable proofs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.26",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve a transaction proof",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ],
+        "spec": "1. Accept transaction ID, block round, and optional hash type. 2. Supplied-sha512_256 branch: use sha512_256. Other-supplied-hash-type branch: supported types and handling remain open. Omitted-hash-type branch: the hash type remains open. 3. Resolve a proof corresponding to the transaction ID and block round using the supplied hash type when provided. 4. Return the proof. Identifier constraints, allowed round range, response time, validation, and error exits for invalid inputs or unavailable proofs remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.27",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Light block header proof retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ],
+        "spec": "Responsibility: retrieve a light block header proof for a round. Public operation: retrieve(round) returns the light block header proof corresponding to that round. Collaborator: the light block header proof source; its implementation is unspecified. Allowed round range, proof representation, response time, and errors or other outcomes for invalid rounds or unavailable proofs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.28",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve a light block header proof",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ],
+        "spec": "1. Accept the specified round. 2. Resolve the light block header proof corresponding to that round. 3. Return the proof. Round validation and range, proof representation, response time, and error exits for invalid rounds or unavailable proofs remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.29",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "State proof retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ],
+        "spec": "Responsibility: retrieve a state proof for a round. Public operation: retrieve(round) returns the state proof corresponding to that round. Collaborator: the state proof source; its implementation is unspecified. Allowed round range, proof representation, response time, and errors or other outcomes for invalid rounds or unavailable proofs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.30",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve a state proof",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ],
+        "spec": "1. Accept the specified round. 2. Resolve the state proof corresponding to that round. 3. Return the proof. Round validation and range, proof representation, response time, and error exits for invalid rounds or unavailable proofs remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.31",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Block hash lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ],
+        "spec": "Responsibility: look up the block hash for a round. Public operation: look up(round) returns the block hash for that round. Collaborator: the block hash source; its implementation is unspecified. Allowed round range, hash representation, response time, and errors or other outcomes for invalid or unavailable rounds remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.32",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Look up a block hash",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ],
+        "spec": "1. Accept the specified round. 2. Resolve the block hash for that round. 3. Return the block hash. Round validation and range, hash representation, response time, and error exits for invalid or unavailable rounds remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.33",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Ledger state delta retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ],
+        "spec": "Responsibility: retrieve a ledger state delta for a round. Public operation: retrieve(round) returns the ledger state delta corresponding to that round. Collaborator: the ledger state delta source; its implementation is unspecified. Allowed round range, delta representation, response time, and errors or other outcomes for invalid rounds or unavailable deltas remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.34",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve a ledger state delta",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ],
+        "spec": "1. Accept the specified round. 2. Resolve the ledger state delta corresponding to that round. 3. Return the ledger state delta. Round validation and range, delta representation, response time, and error exits for invalid rounds or unavailable deltas remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.35",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Synchronization round management",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ],
+        "spec": "Responsibility: manage whether a synchronization round is set and its value. Public operations: set(round) makes the synchronization round equal to the supplied round; retrieve() returns the currently set synchronization round; unset() removes a previously set synchronization round. Set and unset response contents are unspecified. Collaborator: the synchronization round state holder; its implementation is unspecified. Allowed round range, unset-state response representation, persistence duration, response time, validation, and error outcomes remain open. The design requires no particular storage medium.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.36",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Manage the synchronization round",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ],
+        "spec": "1. Accept the set, retrieve, or unset operation; set includes a specified round. 2. Set branch: make the synchronization round equal to the supplied value; output representation remains unspecified. Retrieve branch: return the currently set synchronization round; the response when unset remains open. Unset branch: remove a previously set synchronization round so that it is no longer set; handling when already unset and output representation remain open. Round validation and range, persistence duration, response time, and all error exits remain open. Duplicate handling and notifications are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.37",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Block timestamp offset management",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ],
+        "spec": "Responsibility: configure and retrieve the block timestamp offset. Public operations: set(offset) configures the supplied offset; retrieve() returns the currently configured offset. Set response contents are unspecified. Collaborator: the block timestamp offset state holder; its implementation is unspecified. Offset units, allowed range, initial value, persistence duration, response time, validation, and error outcomes remain open. The design requires no particular storage medium.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.38",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Manage the block timestamp offset",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ],
+        "spec": "1. Accept the set or retrieve operation; set includes the specified offset. 2. Set branch: configure the offset to the supplied value; output representation remains unspecified. Retrieve branch: return the currently configured offset. Offset validation, units, allowed range, initial value, persistence duration, response time, and all error exits remain open. Duplicate handling and notifications are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.39",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Transaction group ledger state delta retrieval by ID",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.20"
+        ],
+        "spec": "Responsibility: retrieve a transaction group ledger state delta by ID. Public operation: retrieve(ID) returns the transaction group ledger state delta corresponding to that ID. Collaborator: the transaction group ledger state delta source; its implementation is unspecified. ID format and length, delta representation, response time, and errors or other outcomes for invalid IDs or unavailable deltas remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.40",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve a transaction group ledger state delta by ID",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.20"
+        ],
+        "spec": "1. Accept the specified ID. 2. Resolve the transaction group ledger state delta corresponding to that ID. 3. Return the delta. ID validation, format and length, delta representation, response time, and error exits for invalid IDs or unavailable deltas remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.41",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Transaction group ledger state deltas retrieval by round",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.21"
+        ],
+        "spec": "Responsibility: retrieve transaction group ledger state deltas for a round. Public operation: retrieve(round) returns transaction group ledger state deltas corresponding to that round. Collaborator: the transaction group ledger state delta source; its implementation is unspecified. Allowed round range, result ordering and count limits, delta representation, response time, and errors or other outcomes for invalid rounds or unavailable deltas remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.42",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve transaction group ledger state deltas by round",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.21"
+        ],
+        "spec": "1. Accept the specified round. 2. Resolve transaction group ledger state deltas corresponding to that round. 3. Return those deltas. Round validation and range, result ordering and count limits, delta representation, response time, and error exits for invalid rounds or unavailable deltas remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.43",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account assets retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.22"
+        ],
+        "spec": "Responsibility: retrieve assets associated with an account, respecting a supplied result limit and valid continuation token. Public operation: retrieve(account, optional result limit, optional continuation token) returns assets associated with that account. A supplied limit bounds the result count; a valid supplied token continues results from its represented position. Collaborator: the account assets source; its implementation is unspecified. Account constraints, limit range and default, token format and length, token issuance, ordering, response time, and errors for invalid accounts, limits, or tokens remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.44",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account assets",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.22"
+        ],
+        "spec": "1. Accept the account, optional result limit, and optional continuation token. 2. Valid-token-supplied branch: continue from the position represented by that token. Token-omitted branch: no continuation position is supplied; initial-position details remain unspecified. Invalid-token branch: handling remains open. 3. Select assets associated with the account. Supplied-limit branch: constrain the result count to no greater than that limit. Omitted-limit branch: the default remains open. 4. Return the assets. Account validation, limit validation and range, token format, length and issuance, ordering, response time, and error exits for invalid accounts, limits, or tokens remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.45",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account applications retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.23"
+        ],
+        "spec": "Responsibility: retrieve applications associated with an account, respecting a supplied result limit, valid continuation token, and application parameter inclusion choice. Public operation: retrieve(account, optional result limit, optional continuation token, application parameter inclusion choice) returns associated applications. A supplied limit bounds the count; a valid supplied token continues from its represented position; selecting parameter inclusion includes application parameters. Collaborator: the account applications source; its implementation is unspecified. Account constraints, limit range and default, token format and length, token issuance, ordering, behavior when parameter inclusion is not selected, response time, validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.46",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve account applications",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.23"
+        ],
+        "spec": "1. Accept the account, optional result limit, optional continuation token, and application parameter inclusion choice. 2. Valid-token-supplied branch: continue from the token's represented position. Token-omitted branch: no continuation position is supplied; initial-position details remain unspecified. Invalid-token branch: handling remains open. 3. Select applications associated with the account. Supplied-limit branch: the result count does not exceed the limit. Omitted-limit branch: the default remains open. 4. Parameter-inclusion-selected branch: include application parameters. Parameter-inclusion-not-selected branch: behavior remains open. 5. Return the application information. Account constraints, limit range, token format, length and issuance, ordering, response time, validation, and all error exits remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.47",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Block transaction IDs retrieval",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.24"
+        ],
+        "spec": "Responsibility: retrieve transaction IDs for a block round. Public operation: retrieve(block round) returns transaction IDs corresponding to transactions in that block round. Collaborator: the block transaction information source; its implementation is unspecified. Allowed round range, result ordering and count limits, response time, and errors or other outcomes for invalid or unavailable rounds remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.48",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Retrieve block transaction IDs",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.24"
+        ],
+        "spec": "1. Accept the specified block round. 2. Resolve transaction IDs corresponding to transactions in that block round. 3. Return the transaction IDs. Round validation and range, result ordering and count limits, response time, and error exits for invalid or unavailable rounds remain open. No duplicate check, registration, update, or notification is specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

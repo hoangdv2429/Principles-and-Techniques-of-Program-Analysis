@@ -1,0 +1,25 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.1",
+        "reason": "The revised design and designer's answer state the function's input and output but leave interactions with other design items undefined. An integration test identifying a sending item, receiving item and exchanged data cannot be specified without inventing an interaction."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.2",
+        "reason": "The revised design and designer's answer state the function's input and output but leave interactions with other design items undefined. An integration test identifying a sending item, receiving item and exchanged data cannot be specified without inventing an interaction."
+      }
+    ],
+    "items": []
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

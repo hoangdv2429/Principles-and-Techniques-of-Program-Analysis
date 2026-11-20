@@ -1,0 +1,36 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Add a Table to a Document returns a document containing the added table. Access an Existing Table receives that document and returns access to the identified table.",
+        "input": "The document, the table to add, and identification of that table.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document and a table suitable for the library's add operation are available. Identification of the table for the access operation is available.",
+        "status": "active",
+        "steps": [
+          "Pass the document and the table to Add a Table to a Document (DOC-BASIC_DESIGN-0001#item.2).",
+          "Inspect the document returned by Add a Table to a Document for the added table.",
+          "Pass the returned document from Add a Table to a Document (DOC-BASIC_DESIGN-0001#item.2) and identification of the added table to Access an Existing Table (DOC-BASIC_DESIGN-0001#item.1)."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

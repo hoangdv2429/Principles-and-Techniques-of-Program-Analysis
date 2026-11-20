@@ -1,0 +1,148 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Obtain table cell layout-grid span",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: report the number of layout-grid cells spanned by a table cell. Public operation: Obtain table cell layout-grid span. Input: a table cell. Output: the span count; spans of 1, 2, and 4 return 1, 2, and 4 respectively. Collaborator: the supplied table cell, from which the layout-grid span is obtained. This operation reads the cell without changing it. The supported range beyond these values, invalid-input validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Obtain table cell layout-grid span processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive a table cell. Input validation rules and error exits for invalid inputs remain open. 2. Obtain its layout-grid span. 3. Select the matching branch: span 1 returns 1; span 2 returns 2; span 4 returns 4. Support and outcomes for other values remain open. 4. Return the span count for the supported branches. No duplicate check, registration, update, or notification is specified. Further error handling remains open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Identify table cell vertical alignment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: identify a table cell's vertical alignment. Public operation: Identify table cell vertical alignment. Input: a table cell. Output: inherited, bottom, or center when the cell has the corresponding alignment. Report inherited directly without substituting an effective alignment. Collaborator: the supplied table cell; Change table cell vertical alignment and Clear table cell explicit vertical alignment produce states this operation subsequently reports. This operation reads the cell without changing it. Support for other alignment states, invalid-input validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Identify table cell vertical alignment processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive a table cell. Input validation rules and error exits for invalid inputs remain open. 2. Inspect its vertical alignment. 3. Select the matching branch: inherited returns inherited without resolving an effective alignment; bottom returns bottom; center returns center. Support and outcomes for other alignment states remain open. 4. Return the identified alignment for the supported branches. No duplicate check, registration, update, or notification is specified. Further error handling remains open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Change table cell vertical alignment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: change a table cell's vertical alignment for the supported developer requests. Public operation: Change table cell vertical alignment. Inputs: a table cell and a developer request specifying the requested alignment. Supported transitions: inherited to bottom and bottom to center. Output: the cell updated to the requested alignment. The Basic Design does not specify whether the operation also returns a separate value. The existence, type, and value of a separate return remain open for both inherited to bottom and bottom to center; neither a return value nor the absence of one is required. Collaborators: the supplied table cell and Identify table cell vertical alignment, which subsequently reports bottom or center respectively. Other transitions, invalid-input validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Change table cell vertical alignment processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive a table cell and a developer request specifying the requested alignment. Input validation rules and error exits for invalid inputs remain open. 2. Determine the cell's current vertical alignment and the requested alignment. 3. Select the supported transition branch: for inherited to bottom, update the cell to bottom; for bottom to center, update the cell to center. Behavior for all other transitions remains open. 4. The updated cell is the operation's result. The Basic Design does not specify whether processing returns a separate value in addition to updating the cell. The existence, type, and value of a separate return remain open for each supported transition; neither a return value nor the absence of one is required. A subsequent Identify table cell vertical alignment operation reports bottom for the first branch and center for the second. No duplicate check, registration, or notification is specified. Update-failure handling and other error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Clear table cell explicit vertical alignment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: clear a table cell's explicit vertical alignment for the supported starting alignments. Public operation: Clear table cell explicit vertical alignment. Inputs: a table cell and a developer request to clear explicit vertical alignment. For explicit center, remove the explicit setting so vertical alignment becomes inherited. For inherited, preserve inherited vertical alignment. Output: the cell with inherited vertical alignment. The Basic Design does not specify whether the operation also returns a separate value. The existence, type, and value of a separate return remain open for both explicit center and inherited starting alignments; neither a return value nor the absence of one is required. Collaborators: the supplied table cell and Identify table cell vertical alignment, which subsequently reports inherited after either supported operation. Behavior for other starting alignments, invalid-input validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Clear table cell explicit vertical alignment processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive a table cell and a developer request to clear explicit vertical alignment. Input validation rules and error exits for invalid inputs remain open. 2. Determine the cell's starting vertical alignment. 3. Select the starting-alignment branch: for explicit center, clear the explicit setting so alignment becomes inherited; for inherited, preserve inherited alignment. Behavior for other starting alignments remains open. 4. The resulting cell has inherited vertical alignment in either supported branch. The Basic Design does not specify whether processing returns a separate value in addition to producing inherited alignment. The existence, type, and value of a separate return remain open for each supported branch; neither a return value nor the absence of one is required. A subsequent Identify table cell vertical alignment operation reports inherited. No duplicate check, registration, or notification is specified. Clearing-failure handling and other error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Obtain table cell explicit width",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: report whether a table cell has an explicit width and report an explicit width of 1 inch. Public operation: Obtain table cell explicit width. Input: a table cell. Output: an indication of absence when no explicit width is set, or 1 inch when the explicit width is 1 inch. The Basic Design specifies these meanings but does not specify concrete return types or values encoding them. The concrete type and value representing absence, and the concrete type and value representing 1 inch, remain open; no particular representation is required. Collaborators: the supplied table cell and Set table cell explicit width, whose supported updates must subsequently be reported as 1 inch. This operation reads the cell without changing it. Reporting requirements for other widths, supported width limits, invalid-input validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Obtain table cell explicit width processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Receive a table cell. Input validation rules and error exits for invalid inputs remain open. 2. Determine whether an explicit width is set. 3. Select the width branch: if unset, return an indication of absence; if set to 1 inch, return 1 inch. Reporting requirements for other explicit widths remain open. The 1-inch branch also applies after Set table cell explicit width changes an unset width or an explicit width of 2 inches to 1 inch. 4. Return the supported result. The Basic Design specifies the meaning of each result but does not specify its concrete representation. The concrete return type and value for the unset-width branch and the concrete return type and value encoding 1 inch for the 1-inch branch remain open; no particular representation is required. No duplicate check, registration, update, or notification is specified. Supported width limits and further error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Set table cell explicit width",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: set a table cell's explicit width to 1 inch for the supported starting states. Public operation: Set table cell explicit width. Inputs: a table cell and a developer request to set its explicit width to 1 inch. Supported starting states: no explicit width setting, or an explicit width of 2 inches. In either case, set the explicit width to 1 inch. Output: the cell with an explicit width of 1 inch. The Basic Design does not specify whether the operation also returns a separate value. The existence, type, and value of a separate return remain open for both the unset-width and 2-inch starting states; neither a return value nor the absence of one is required. Collaborators: the supplied table cell and Obtain table cell explicit width, which subsequently reports 1 inch. Other width changes, supported width limits, invalid-input validation, and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Set table cell explicit width processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive a table cell and a developer request to set its explicit width to 1 inch. Input validation rules and error exits for invalid inputs remain open. 2. Determine the cell's existing explicit width setting. 3. Select the supported starting-state branch: if no explicit width is set, set it to 1 inch; if the explicit width is 2 inches, change it to 1 inch. Behavior for other starting widths or other requested width changes remains open. 4. The updated cell has an explicit width of 1 inch in either supported branch. The Basic Design does not specify whether processing returns a separate value in addition to updating the cell. The existence, type, and value of a separate return remain open for each supported starting-state branch; neither a return value nor the absence of one is required. A subsequent Obtain table cell explicit width operation reports 1 inch. No duplicate check, registration, or notification is specified. Supported width limits, update-failure handling, and other error exits remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

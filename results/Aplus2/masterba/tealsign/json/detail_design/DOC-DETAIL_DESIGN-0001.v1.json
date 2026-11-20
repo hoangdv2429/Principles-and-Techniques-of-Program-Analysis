@@ -1,0 +1,74 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Data signing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: produce a signature through the Algorand Java SDK for each of the four supported combinations of program identification and private key representation. Public operations: (1) Sign data using a contract address and mnemonic: inputs are Base64-encoded data, a contract address (program hash), and a mnemonic for the private key. (2) Sign data using program bytes and mnemonic: inputs are Base64-encoded data, Base64-encoded program bytes, and a mnemonic for the private key. (3) Sign data using program bytes and private key bytes: inputs are Base64-encoded data, Base64-encoded program bytes, and Base64-encoded private key bytes. (4) Sign data using a contract address and private key bytes: inputs are Base64-encoded data, a contract address (program hash), and Base64-encoded private key bytes. Output for each operation: the signature, expressed in Base64 for comparison with the specified expected signature. Collaborator: the Algorand Java SDK supplies signing functionality. Rules: preserve the selected input combination and satisfy the corresponding exact signature example. Input length limits, execution time limits, validation rules beyond the stated input representations, and error handling remain open. Error categories, error outputs, and error propagation are consequently open for all public operations.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Sign data using a contract address and mnemonic",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive Base64-encoded data, a contract address (program hash), and a mnemonic for the private key. 2. Interpret the inputs according to these representations for signing through the Algorand Java SDK. Validation criteria, input length limits, and the handling of invalid or missing inputs remain open. 3. Produce a signature using the supplied data, contract address (program hash), and mnemonic. Execution time limits and signing failure handling remain open. 4. Output the signature. For data Ux8jntyBJQarjKGF8A==, program hash 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY, and mnemonic \"wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation\", the Base64 signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. The specified flow is the successful signing path; additional branches and every error exit remain open because error handling is unspecified. Duplicate checks, registration or update, and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Sign data using program bytes and mnemonic",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive Base64-encoded data, Base64-encoded program bytes, and a mnemonic for the private key. 2. Interpret the inputs according to these representations for signing through the Algorand Java SDK. Validation criteria, input length limits, and the handling of invalid or missing inputs remain open. 3. Produce a signature using the supplied data, program bytes, and mnemonic. Execution time limits and signing failure handling remain open. 4. Output the signature. For data Ux8jntyBJQarjKGF8A==, program ASABASI=, and mnemonic \"wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation\", the Base64 signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. The specified flow is the successful signing path; additional branches and every error exit remain open because error handling is unspecified. Duplicate checks, registration or update, and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Sign data using program bytes and private key bytes",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive Base64-encoded data, Base64-encoded program bytes, and Base64-encoded private key bytes. 2. Interpret the inputs according to these representations for signing through the Algorand Java SDK. Validation criteria, input length limits, and the handling of invalid or missing inputs remain open. 3. Produce a signature using the supplied data, program bytes, and private key bytes. Execution time limits and signing failure handling remain open. 4. Output the signature. For data Ux8jntyBJQarjKGF8A==, program ASABASI=, and private key 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=, the Base64 signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. The specified flow is the successful signing path; additional branches and every error exit remain open because error handling is unspecified. Duplicate checks, registration or update, and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Sign data using a contract address and private key bytes",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive Base64-encoded data, a contract address (program hash), and Base64-encoded private key bytes. 2. Interpret the inputs according to these representations for signing through the Algorand Java SDK. Validation criteria, input length limits, and the handling of invalid or missing inputs remain open. 3. Produce a signature using the supplied data, contract address (program hash), and private key bytes. Execution time limits and signing failure handling remain open. 4. Output the signature. For data Ux8jntyBJQarjKGF8A==, program hash 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY, and private key 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=, the Base64 signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. The specified flow is the successful signing path; additional branches and every error exit remain open because error handling is unspecified. Duplicate checks, registration or update, and notification are not specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

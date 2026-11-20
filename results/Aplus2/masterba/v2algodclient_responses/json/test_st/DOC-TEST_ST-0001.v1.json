@@ -1,0 +1,280 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The SDK exposes sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transaction Information response.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Pending Transaction Information example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the sender from the returned result."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The exposed transaction array contains three elements. Every transaction's sender is exposed and matches its corresponding source transaction. Element 0 has sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transactions Information response.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Pending Transactions Information example through the SDK; the source sender of each transaction is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the returned transaction array.",
+          "Read each transaction's sender."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The SDK exposes transaction identifier ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "input": "The supplied Send Raw Transaction response.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Send Raw Transaction example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the transaction identifier from the returned result."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The exposed transaction array contains three elements. Every transaction's sender is exposed and matches its corresponding source transaction. Element 0 has sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "input": "The supplied Pending Transactions By Address response.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Pending Transactions By Address example through the SDK; the source sender of each transaction is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the returned transaction array.",
+          "Read each transaction's sender."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The SDK exposes last round 6222190.",
+        "input": "The supplied Node Status response.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Node Status example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the last round from the returned result."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The SDK exposes totalMoney 3093025985939942, onlineMoney 2189181532333805, and round 6222141.",
+        "input": "The supplied Ledger Supply response.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Ledger Supply example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read totalMoney from the returned result.",
+          "Read onlineMoney from the returned result.",
+          "Read round from the returned result."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The SDK exposes last round 6222190.",
+        "input": "The supplied Status After Block response.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Status After Block example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the last round from the returned result."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The SDK exposes address ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "input": "The supplied Account Information response.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Account Information example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the address from the returned result."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The SDK exposes rewards pool //////////////////////////////////////////8=.",
+        "input": "The supplied Get Block rewards pool response.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Get Block rewards pool example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the rewards pool from the returned result."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The SDK exposes heartbeat address ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied JSON Get Block response.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied JSON Get Block example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the JSON example response using the SDK.",
+          "Read the heartbeat address from the returned result."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The SDK exposes heartbeat address ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.",
+        "input": "The supplied MessagePack Get Block response.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied MessagePack Get Block example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the MessagePack example response using the SDK.",
+          "Read the heartbeat address from the returned result."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The SDK exposes rewards pool /v////////////////////////////////////////8=.",
+        "input": "The supplied header-only Get Block response.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied header-only Get Block rewards pool example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the header-only example response using the SDK.",
+          "Read the rewards pool from the returned result."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The certificate remains absent in the returned result; no certificate value is introduced. No particular representation of absence is required by this case.",
+        "input": "A header-only Get Block response in which the certificate is absent.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can parse a header-only Get Block response without a certificate.",
+        "status": "active",
+        "steps": [
+          "Parse the response using the SDK.",
+          "Inspect the returned result for certificate presence."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The payset remains absent in the returned result; no payset value is introduced. No particular representation of absence is required by this case.",
+        "input": "A header-only Get Block response in which the payset is absent.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can parse a header-only Get Block response without a payset.",
+        "status": "active",
+        "steps": [
+          "Parse the response using the SDK.",
+          "Inspect the returned result for payset presence."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The SDK exposes first valid round 6222155.",
+        "input": "The supplied Suggested Transaction Parameters response.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can obtain the supplied Suggested Transaction Parameters example through the SDK.",
+        "status": "active",
+        "steps": [
+          "Obtain the example response using the SDK.",
+          "Read the first valid round from the returned result."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

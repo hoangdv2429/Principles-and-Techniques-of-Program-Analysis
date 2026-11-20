@@ -1,0 +1,258 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Pending Transaction Information sender exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: expose the sender from a Pending Transaction Information response. Public operation: accept a Pending Transaction Information response as input and return its sender. Collaborator: Pending Transaction Information sender processing. Rule: for the supplied example, return MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. Sender length limits, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Pending Transaction Information sender processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive a Pending Transaction Information response. 2. Access its sender. Branch: when the sender is present and valid, proceed to step 3; handling and error exits for missing or invalid values remain open, as do sender length limits and validation criteria. 3. Expose the sender. For the supplied example, the output shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Pending Transactions Information transaction array and sender exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: expose the transaction array and each pending transaction's sender from a Pending Transactions Information response, preserving element order. Public operation: accept that response as input and return its transaction array with access to each element's sender. Collaborator: Pending Transactions Information transaction array and sender processing. Rules: preserve input element order; the supplied example has three elements, and element 0's sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. General array size limits, sender length limits, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Pending Transactions Information transaction array and sender processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive a Pending Transactions Information response. 2. Access its transaction array. Branch: when the array is present and valid, proceed to step 3; handling and error exits for a missing or invalid array remain open. General array size limits and validation criteria remain open. 3. Access each pending transaction's sender in input element order. Branch: when a sender is present and valid, expose it with its corresponding element; handling and error exits for missing or invalid elements or senders remain open. Sender length limits remain open. 4. Expose the transaction array and its senders with element order preserved. For the supplied example, the array shall contain three elements and element 0's sender shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Send Raw Transaction transaction identifier exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: expose the transaction identifier from a Send Raw Transaction response. Public operation: accept a Send Raw Transaction response as input and return its transaction identifier. Collaborator: Send Raw Transaction transaction identifier processing. Rule: for the supplied example, return ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ. Transaction identifier length limits, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Send Raw Transaction transaction identifier processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive a Send Raw Transaction response. 2. Access its transaction identifier. Branch: when the transaction identifier is present and valid, proceed to step 3; handling and error exits for missing or invalid values remain open, as do transaction identifier length limits and validation criteria. 3. Expose the transaction identifier. For the supplied example, the output shall equal ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Pending Transactions By Address transaction array and sender exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: expose the transaction array and each pending transaction's sender from a Pending Transactions By Address response, preserving element order. Public operation: accept that response as input and return its transaction array with access to each element's sender. Collaborator: Pending Transactions By Address transaction array and sender processing. Rules: preserve input element order; the supplied example has three elements, and element 0's sender equals MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. General array size limits, sender length limits, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Pending Transactions By Address transaction array and sender processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive a Pending Transactions By Address response. 2. Access its transaction array. Branch: when the array is present and valid, proceed to step 3; handling and error exits for a missing or invalid array remain open. General array size limits and validation criteria remain open. 3. Access each pending transaction's sender in input element order. Branch: when a sender is present and valid, expose it with its corresponding element; handling and error exits for missing or invalid elements or senders remain open. Sender length limits remain open. 4. Expose the transaction array and its senders with element order preserved. For the supplied example, the array shall contain three elements and element 0's sender shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Node Status last round exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: expose the last round from a Node Status response. Public operation: accept a Node Status response as input and return its last round. Collaborator: Node Status last round processing. Rule: for the supplied example, return 6222190. The supported round range, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Node Status last round processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Receive a Node Status response. 2. Access its last round. Branch: when the last round is present and valid, proceed to step 3; handling and error exits for missing or invalid values remain open, as do the supported round range and validation criteria. 3. Expose the last round. For the supplied example, the output shall equal 6222190.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Ledger Supply value exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: expose totalMoney, onlineMoney, and round from a Ledger Supply response without loss of numeric precision. Public operation: accept a Ledger Supply response as input and return totalMoney, onlineMoney, and round with their exact numeric values preserved. Collaborator: Ledger Supply value processing. Rules: preserve numeric precision throughout processing and output; for the supplied example, totalMoney equals 3093025985939942, onlineMoney equals 2189181532333805, and round equals 6222141. The numeric representation and supported numeric ranges are not specified. Handling of missing or invalid values and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Ledger Supply value processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive a Ledger Supply response. 2. Access totalMoney, onlineMoney, and round while preserving each value's numeric precision. Branch for each value: when present and valid, proceed with that value; handling and error exits for missing or invalid values remain open, as do supported numeric ranges and validation criteria. Handling of a response containing both valid and missing or invalid values remains open. 3. Expose totalMoney, onlineMoney, and round without loss of numeric precision. For the supplied example, totalMoney shall equal 3093025985939942, onlineMoney shall equal 2189181532333805, and round shall equal 6222141. The numeric representation remains unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Status After Block last round exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: expose the last round from a Status After Block response. Public operation: accept a Status After Block response as input and return its last round. Collaborator: Status After Block last round processing. Rule: for the supplied example, return 6222190. The supported round range, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Status After Block last round processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Receive a Status After Block response. 2. Access its last round. Branch: when the last round is present and valid, proceed to step 3; handling and error exits for missing or invalid values remain open, as do the supported round range and validation criteria. 3. Expose the last round. For the supplied example, the output shall equal 6222190.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account Information address exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "Responsibility: expose the address from an Account Information response. Public operation: accept an Account Information response as input and return its address. Collaborator: Account Information address processing. Rule: for the supplied example, return ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU. Address length limits, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Account Information address processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Receive an Account Information response. 2. Access its address. Branch: when the address is present and valid, proceed to step 3; handling and error exits for missing or invalid values remain open, as do address length limits and validation criteria. 3. Expose the address. For the supplied example, the output shall equal ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Get Block rewards pool and heartbeat address exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: expose a Get Block response's rewards pool and parse JSON and MessagePack Get Block responses to expose the heartbeat address. Public operations: accept a Get Block response and return its rewards pool; accept a JSON or MessagePack Get Block response and return its heartbeat address. Collaborator: Get Block rewards pool and heartbeat address processing. Rules: for the supplied rewards pool example, return //////////////////////////////////////////8=; for each supplied JSON and MessagePack heartbeat address example, return ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE. Value length limits, handling of malformed responses or missing or invalid values, and associated error outcomes remain open. Internal field paths and conversion details are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Get Block rewards pool and heartbeat address processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Receive the Get Block response for rewards pool exposure or heartbeat address exposure. 2. For heartbeat address exposure, branch by supplied response format: parse the JSON response on the JSON branch; parse the MessagePack response on the MessagePack branch. Handling of other formats is unspecified. Handling and error exits for malformed responses remain open. 3. Access the rewards pool for rewards pool exposure, or the heartbeat address for heartbeat address exposure. Branch: when the requested value is present and valid, proceed to step 4; handling and error exits for missing or invalid values remain open. Value length limits and validation criteria remain open. 4. Expose the requested value. The supplied rewards pool example shall yield //////////////////////////////////////////8=. Each supplied JSON and MessagePack heartbeat address example shall yield ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE. Internal field paths and conversion details remain unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Header-only Get Block response parsing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "Responsibility: parse a header-only Get Block response, expose its rewards pool, and independently preserve the absence of certificate and payset whenever either is absent in the input. Public operation: accept a header-only Get Block response as input and return a parsed result exposing the rewards pool and preserving the required absences. Collaborator: Header-only Get Block response processing. Rules: the supplied example's rewards pool equals /v////////////////////////////////////////8=; certificate absence is preserved independently of payset absence. For certificate-only absence, preserve certificate absence; for payset-only absence, preserve payset absence; for simultaneous absence, preserve both absences independently. Answer to the tester: DOC-BASIC_DESIGN-0001#item.10 explicitly leaves the public representation of absence and the consumer-accessible check open because the SRS does not prescribe them. Consequently, no concrete representation or consumer-accessible check is selected here. The independent absence-preservation requirements are specified, but concrete consumer assertions for verifying the three cases remain open pending that definition. Value length limits, handling of malformed responses or missing or invalid rewards pool values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Header-only Get Block response processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Receive and parse a header-only Get Block response. Handling and error exits for malformed responses remain open. 2. Access its rewards pool. Branch: when the rewards pool is present and valid, continue; handling and error exits for a missing or invalid rewards pool remain open, as do value length limits and validation criteria. 3. Evaluate certificate absence independently: if certificate is absent, preserve its absence in the parsed result; if present, the absence-preservation rule imposes no additional handling. 4. Evaluate payset absence independently: if payset is absent, preserve its absence in the parsed result; if present, the absence-preservation rule imposes no additional handling. Thus certificate-only absence, payset-only absence, and simultaneous absence each preserve the corresponding absence independently. 5. Expose the parsed result and rewards pool. For the supplied example, the rewards pool shall equal /v////////////////////////////////////////8=. Answer to the tester: DOC-BASIC_DESIGN-0001#item.10 explicitly leaves the observable representation of absence and the SDK consumer access mechanism open. Steps 3 and 4 specify independent preservation without selecting a concrete representation or access mechanism. Concrete consumer assertions for observing certificate-only absence, payset-only absence, and simultaneous absence remain open pending that definition.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Suggested Transaction Parameters first valid round exposure",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: expose the first valid round from a Suggested Transaction Parameters response. Public operation: accept a Suggested Transaction Parameters response as input and return its first valid round. Collaborator: Suggested Transaction Parameters first valid round processing. Rule: for the supplied example, return 6222155. The supported round range, handling of missing or invalid values, and associated error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Suggested Transaction Parameters first valid round processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Receive a Suggested Transaction Parameters response. 2. Access its first valid round. Branch: when the first valid round is present and valid, proceed to step 3; handling and error exits for missing or invalid values remain open, as do the supported round range and validation criteria. 3. Expose the first valid round. For the supplied example, the output shall equal 6222155.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

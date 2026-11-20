@@ -1,0 +1,485 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns 1 and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell spans 1 layout-grid cell; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Obtain table cell layout-grid span.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns 2 and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell spans 2 layout-grid cells; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Obtain table cell layout-grid span.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns 4 and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell spans 4 layout-grid cells; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Obtain table cell layout-grid span.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The span-1 branch returns 1.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell reports a layout-grid span of 1.",
+        "status": "active",
+        "steps": [
+          "Execute Obtain table cell layout-grid span processing."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The span-2 branch returns 2.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell reports a layout-grid span of 2.",
+        "status": "active",
+        "steps": [
+          "Execute Obtain table cell layout-grid span processing."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The span-4 branch returns 4.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell reports a layout-grid span of 4.",
+        "status": "active",
+        "steps": [
+          "Execute Obtain table cell layout-grid span processing."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns inherited without substituting an effective alignment and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has inherited vertical alignment; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Identify table cell vertical alignment.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation returns bottom and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has bottom vertical alignment; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Identify table cell vertical alignment.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation returns center and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has center vertical alignment; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Identify table cell vertical alignment.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The inherited branch returns inherited without resolving an effective alignment.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Identify table cell vertical alignment processing."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The bottom branch returns bottom.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has bottom vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Identify table cell vertical alignment processing."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The center branch returns center.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has center vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Identify table cell vertical alignment processing."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The supplied cell's vertical alignment is updated to bottom.",
+        "input": "The cell and a developer request to change its vertical alignment to bottom.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Invoke Change table cell vertical alignment.",
+          "Inspect the cell's vertical alignment."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The supplied cell's vertical alignment is updated to center.",
+        "input": "The cell and a developer request to change its vertical alignment to center.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has bottom vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Invoke Change table cell vertical alignment.",
+          "Inspect the cell's vertical alignment."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The inherited-to-bottom branch updates the cell's vertical alignment to bottom.",
+        "input": "The cell and a developer request specifying bottom vertical alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Change table cell vertical alignment processing.",
+          "Inspect the cell's vertical alignment."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The bottom-to-center branch updates the cell's vertical alignment to center.",
+        "input": "The cell and a developer request specifying center vertical alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has bottom vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Change table cell vertical alignment processing.",
+          "Inspect the cell's vertical alignment."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The explicit center setting is removed and the cell's vertical alignment becomes inherited.",
+        "input": "The cell and a developer request to clear explicit vertical alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has explicit center vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Invoke Clear table cell explicit vertical alignment.",
+          "Inspect the cell's explicit vertical alignment setting."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The cell retains inherited vertical alignment.",
+        "input": "The cell and a developer request to clear explicit vertical alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Invoke Clear table cell explicit vertical alignment.",
+          "Inspect the cell's vertical alignment."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The explicit-center branch removes the explicit setting and leaves the cell with inherited vertical alignment.",
+        "input": "The cell and a developer request to clear explicit vertical alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has explicit center vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Clear table cell explicit vertical alignment processing.",
+          "Inspect the cell's explicit vertical alignment setting."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The inherited branch preserves inherited vertical alignment.",
+        "input": "The cell and a developer request to clear explicit vertical alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Execute Clear table cell explicit vertical alignment processing.",
+          "Inspect the cell's vertical alignment."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The operation indicates that no explicit width is set and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has no explicit width setting; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Obtain table cell explicit width.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The operation reports an explicit width of 1 inch and leaves the cell unchanged.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has an explicit width of 1 inch; its state is captured.",
+        "status": "active",
+        "steps": [
+          "Invoke Obtain table cell explicit width.",
+          "Compare the cell with its captured state."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The unset-width branch returns an indication that no explicit width is set.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has no explicit width setting.",
+        "status": "active",
+        "steps": [
+          "Execute Obtain table cell explicit width processing."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The 1-inch branch reports an explicit width of 1 inch.",
+        "input": "The prepared table cell.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has an explicit width of 1 inch.",
+        "status": "active",
+        "steps": [
+          "Execute Obtain table cell explicit width processing."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The supplied cell has an explicit width setting of 1 inch.",
+        "input": "The cell and a developer request to set its explicit width to 1 inch.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has no explicit width setting.",
+        "status": "active",
+        "steps": [
+          "Invoke Set table cell explicit width.",
+          "Inspect the cell's explicit width setting."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The supplied cell's explicit width changes from 2 inches to 1 inch.",
+        "input": "The cell and a developer request to set its explicit width to 1 inch.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A table cell has an explicit width of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Invoke Set table cell explicit width.",
+          "Inspect the cell's explicit width setting."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The unset-width branch sets the cell's explicit width to 1 inch.",
+        "input": "The cell and a developer request to set its explicit width to 1 inch.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has no explicit width setting.",
+        "status": "active",
+        "steps": [
+          "Execute Set table cell explicit width processing.",
+          "Inspect the cell's explicit width setting."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The 2-inch branch changes the cell's explicit width to 1 inch.",
+        "input": "The cell and a developer request to set its explicit width to 1 inch.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied cell has an explicit width of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Execute Set table cell explicit width processing.",
+          "Inspect the cell's explicit width setting."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

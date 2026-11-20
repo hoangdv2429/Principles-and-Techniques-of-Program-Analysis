@@ -1,0 +1,575 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The receiving function returns pending transaction information corresponding to T.",
+        "input": "Transaction ID T.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A known transaction T has pending information available.",
+        "status": "active",
+        "steps": [
+          "Pass T from the calling integration to Retrieve pending transaction information in DOC-BASIC_DESIGN-0001#item.1.",
+          "Capture the information returned to the calling integration."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Each returned result count is at most M.",
+        "input": "Maximum M for each dataset.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported positive maximum M and controlled pending transaction datasets containing M-1, M, and M+1 records are available.",
+        "status": "active",
+        "steps": [
+          "Pass M from the calling integration to Retrieve pending transactions with a maximum in DOC-BASIC_DESIGN-0001#item.2 for each dataset.",
+          "Count the records returned for each request."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The receiving function returns pending transactions corresponding to A.",
+        "input": "Account A; maximum omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has known pending transactions; another account also has pending transactions.",
+        "status": "active",
+        "steps": [
+          "Pass A from the calling integration to Retrieve pending transactions for an account in DOC-BASIC_DESIGN-0001#item.3.",
+          "Capture the returned pending transactions."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Every returned transaction corresponds to A, and each result count is at most M.",
+        "input": "Account A and maximum M for each population.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported positive maximum M is known; account A can be populated with M-1, M, and M+1 pending transactions.",
+        "status": "active",
+        "steps": [
+          "Pass A and M from the calling integration to Retrieve pending transactions for an account in DOC-BASIC_DESIGN-0001#item.3 for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The receiving function returns status from a round greater than R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A known round R and status from a later round are available.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Obtain status after a block round in DOC-BASIC_DESIGN-0001#item.4.",
+          "Capture the returned status and identify its round."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The receiving function accepts the omitted optional exclusions and returns information corresponding to A.",
+        "input": "Account A with exclusions omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has known account information, created application parameters, and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Pass A with exclusions omitted from the calling integration to Retrieve account information with exclusions in DOC-BASIC_DESIGN-0001#item.5.",
+          "Capture the returned account information."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "All responses correspond to A. Created application parameters are absent in the first response, created asset parameters are absent in the second, and both sets are absent in the third.",
+        "input": "Separate requests for A excluding created application parameters, excluding created asset parameters, and excluding both.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Pass A and the created application parameter exclusion to DOC-BASIC_DESIGN-0001#item.5.",
+          "Capture the returned information.",
+          "Pass A and the created asset parameter exclusion to DOC-BASIC_DESIGN-0001#item.5.",
+          "Capture the returned information.",
+          "Pass A and both parameter exclusions to DOC-BASIC_DESIGN-0001#item.5.",
+          "Capture the returned information."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The receiving function accepts all as a supported exclusion and returns information corresponding to A. No assertion is made about the unresolved field scope of all.",
+        "input": "Account A and exclusion all.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has retrievable account information.",
+        "status": "active",
+        "steps": [
+          "Pass A and all from the calling integration to Retrieve account information with exclusions in DOC-BASIC_DESIGN-0001#item.5.",
+          "Capture the returned account information."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The first response contains only the header for R; the second contains the block corresponding to R.",
+        "input": "Round R with header-only selected, then unselected.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A known block at round R has a known header and non-header content.",
+        "status": "active",
+        "steps": [
+          "Pass R and header-only selected from the calling integration to Retrieve a block in DOC-BASIC_DESIGN-0001#item.6.",
+          "Capture the response.",
+          "Pass R and header-only unselected to DOC-BASIC_DESIGN-0001#item.6.",
+          "Capture the response."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The receiving function returns the asset corresponding to X.",
+        "input": "Asset ID X.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Asset X is known and retrievable.",
+        "status": "active",
+        "steps": [
+          "Pass X from the calling integration to Retrieve an asset in DOC-BASIC_DESIGN-0001#item.7.",
+          "Capture the returned asset."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The receiving function returns the application corresponding to P.",
+        "input": "Application ID P.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Application P is known and retrievable.",
+        "status": "active",
+        "steps": [
+          "Pass P from the calling integration to Retrieve an application in DOC-BASIC_DESIGN-0001#item.8.",
+          "Capture the returned application."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The receiving function returns box B belonging to P.",
+        "input": "Application P and box name B.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Application P contains a known box named B.",
+        "status": "active",
+        "steps": [
+          "Pass P and B from the calling integration to Retrieve an application box in DOC-BASIC_DESIGN-0001#item.9.",
+          "Capture the returned box."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The receiving function returns boxes belonging to P.",
+        "input": "Application P; maximum omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.13",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Application P has known boxes.",
+        "status": "active",
+        "steps": [
+          "Pass P from the calling integration to List application boxes in DOC-BASIC_DESIGN-0001#item.10 with the optional maximum omitted.",
+          "Capture the returned boxes."
+        ],
+        "test_id": "TC-IT-0013",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Every returned box belongs to P, and each result count is at most M.",
+        "input": "Application P and maximum M for each population.",
+        "item_id": "DOC-TEST_IT-0001#item.14",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported positive maximum M is known; application P can contain M-1, M, and M+1 boxes.",
+        "status": "active",
+        "steps": [
+          "Pass P and M from the calling integration to List application boxes in DOC-BASIC_DESIGN-0001#item.10 for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-IT-0014",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The receiving function returns information corresponding to both A and X.",
+        "input": "Account A and asset ID X.",
+        "item_id": "DOC-TEST_IT-0001#item.15",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A is associated with asset X, and the corresponding information is known.",
+        "status": "active",
+        "steps": [
+          "Pass A and X from the calling integration to Retrieve account asset information in DOC-BASIC_DESIGN-0001#item.11.",
+          "Capture the returned information."
+        ],
+        "test_id": "TC-IT-0015",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The receiving function returns information corresponding to both A and P.",
+        "input": "Account A and application ID P.",
+        "item_id": "DOC-TEST_IT-0001#item.16",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A is associated with application P, and the corresponding information is known.",
+        "status": "active",
+        "steps": [
+          "Pass A and P from the calling integration to Retrieve account application information in DOC-BASIC_DESIGN-0001#item.12.",
+          "Capture the returned information."
+        ],
+        "test_id": "TC-IT-0016",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Both proofs correspond to T and R. The explicitly specified proof uses sha512_256; no default hash type is asserted for the omitted option.",
+        "input": "T and R with hash type omitted, then with sha512_256.",
+        "item_id": "DOC-TEST_IT-0001#item.17",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Transaction T is in round R, and its transaction proof is available.",
+        "status": "active",
+        "steps": [
+          "Pass T and R with hash type omitted from the calling integration to Retrieve a transaction proof in DOC-BASIC_DESIGN-0001#item.13.",
+          "Capture the returned proof.",
+          "Pass T, R, and sha512_256 to DOC-BASIC_DESIGN-0001#item.13.",
+          "Capture the returned proof."
+        ],
+        "test_id": "TC-IT-0017",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The receiving function returns a light block header proof corresponding to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.18",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A light block header proof is available for known round R.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Retrieve a light block header proof in DOC-BASIC_DESIGN-0001#item.14.",
+          "Capture the returned proof."
+        ],
+        "test_id": "TC-IT-0018",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The receiving function returns a state proof corresponding to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.19",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A state proof is available for known round R.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Retrieve a state proof in DOC-BASIC_DESIGN-0001#item.15.",
+          "Capture the returned proof."
+        ],
+        "test_id": "TC-IT-0019",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The receiving function returns H.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.20",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The independently known block hash for round R is H.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Look up a block hash in DOC-BASIC_DESIGN-0001#item.16.",
+          "Capture the returned hash."
+        ],
+        "test_id": "TC-IT-0020",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The receiving function returns the ledger state delta corresponding to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.21",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The ledger state delta for known round R is available.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Retrieve a ledger state delta in DOC-BASIC_DESIGN-0001#item.17.",
+          "Capture the returned delta."
+        ],
+        "test_id": "TC-IT-0021",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The set operation makes the configured synchronization round equal R. The retrieve operation returns R. The unset operation leaves the synchronization round no longer set, without requiring a particular unset-state response representation.",
+        "input": "Set R, retrieve, and unset operations.",
+        "item_id": "DOC-TEST_IT-0001#item.22",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported round R is available, and synchronization configuration state can be inspected in the integration environment.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to the set operation in DOC-BASIC_DESIGN-0001#item.18.",
+          "Inspect the synchronization round configuration.",
+          "Invoke the retrieve operation in DOC-BASIC_DESIGN-0001#item.18 against the configuration written by the set operation.",
+          "Capture the returned round.",
+          "Invoke the unset operation in DOC-BASIC_DESIGN-0001#item.18 against that configuration.",
+          "Inspect the synchronization round configuration."
+        ],
+        "test_id": "TC-IT-0022",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The set operation configures O, and the retrieve operation returns O.",
+        "input": "Offset O.",
+        "item_id": "DOC-TEST_IT-0001#item.23",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported offset O is available, and offset configuration can be inspected in the integration environment.",
+        "status": "active",
+        "steps": [
+          "Pass O from the calling integration to the set operation in DOC-BASIC_DESIGN-0001#item.19.",
+          "Inspect the configured offset.",
+          "Invoke the retrieve operation in DOC-BASIC_DESIGN-0001#item.19 against the configuration written by the set operation.",
+          "Capture the returned offset."
+        ],
+        "test_id": "TC-IT-0023",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The receiving function returns the transaction group ledger state delta corresponding to G.",
+        "input": "ID G.",
+        "item_id": "DOC-TEST_IT-0001#item.24",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A transaction group ledger state delta is available for known ID G.",
+        "status": "active",
+        "steps": [
+          "Pass G from the calling integration to Retrieve a transaction group ledger state delta by ID in DOC-BASIC_DESIGN-0001#item.20.",
+          "Capture the returned delta."
+        ],
+        "test_id": "TC-IT-0024",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The receiving function returns transaction group ledger state deltas corresponding to R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.25",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Transaction group ledger state deltas are available for known round R.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Retrieve transaction group ledger state deltas by round in DOC-BASIC_DESIGN-0001#item.21.",
+          "Capture the returned deltas."
+        ],
+        "test_id": "TC-IT-0025",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The receiving function returns assets associated with A.",
+        "input": "Account A with limit and continuation token omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.26",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has known associated assets.",
+        "status": "active",
+        "steps": [
+          "Pass A from the calling integration to Retrieve account assets in DOC-BASIC_DESIGN-0001#item.22 with both optional inputs omitted.",
+          "Capture the returned assets."
+        ],
+        "test_id": "TC-IT-0026",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "Every returned asset is associated with A, and each result count is at most L.",
+        "input": "Account A and limit L for each population.",
+        "item_id": "DOC-TEST_IT-0001#item.27",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported positive limit L is known; account A can have L-1, L, and L+1 associated assets.",
+        "status": "active",
+        "steps": [
+          "Pass A and L from the calling integration to Retrieve account assets in DOC-BASIC_DESIGN-0001#item.22 for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-IT-0027",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The receiving function returns assets associated with A continuing from the position represented by K.",
+        "input": "Account A and continuation token K.",
+        "item_id": "DOC-TEST_IT-0001#item.28",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A valid continuation token K for account A and its represented position are independently known; assets exist after that position.",
+        "status": "active",
+        "steps": [
+          "Pass A and K from the calling integration to Retrieve account assets in DOC-BASIC_DESIGN-0001#item.22.",
+          "Capture the returned assets."
+        ],
+        "test_id": "TC-IT-0028",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The receiving function returns applications associated with A and includes their application parameters.",
+        "input": "Account A with application parameter inclusion selected; limit and token omitted.",
+        "item_id": "DOC-TEST_IT-0001#item.29",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Account A has known associated applications with known application parameters.",
+        "status": "active",
+        "steps": [
+          "Pass A and the parameter inclusion choice from the calling integration to Retrieve account applications in DOC-BASIC_DESIGN-0001#item.23.",
+          "Capture the returned application information."
+        ],
+        "test_id": "TC-IT-0029",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "Every returned application is associated with A, each result count is at most L, and returned application information includes application parameters.",
+        "input": "Account A, limit L, and application parameter inclusion selected for each population.",
+        "item_id": "DOC-TEST_IT-0001#item.30",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported positive limit L is known; account A can have L-1, L, and L+1 associated applications.",
+        "status": "active",
+        "steps": [
+          "Pass A, L, and parameter inclusion selected from the calling integration to Retrieve account applications in DOC-BASIC_DESIGN-0001#item.23 for each population.",
+          "Inspect each returned result set."
+        ],
+        "test_id": "TC-IT-0030",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The receiving function returns applications associated with A continuing from the position represented by K and includes application parameters.",
+        "input": "Account A, token K, and application parameter inclusion selected.",
+        "item_id": "DOC-TEST_IT-0001#item.31",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A valid continuation token K for account A and its represented position are independently known; applications exist after that position.",
+        "status": "active",
+        "steps": [
+          "Pass A, K, and parameter inclusion selected from the calling integration to Retrieve account applications in DOC-BASIC_DESIGN-0001#item.23.",
+          "Capture the returned applications."
+        ],
+        "test_id": "TC-IT-0031",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The receiving function returns transaction IDs corresponding to transactions in round R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_IT-0001#item.32",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Known round R contains transactions with independently known IDs.",
+        "status": "active",
+        "steps": [
+          "Pass R from the calling integration to Retrieve block transaction IDs in DOC-BASIC_DESIGN-0001#item.24.",
+          "Capture the returned transaction IDs."
+        ],
+        "test_id": "TC-IT-0032",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.24"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

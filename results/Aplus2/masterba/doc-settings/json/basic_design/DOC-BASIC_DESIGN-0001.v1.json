@@ -1,0 +1,61 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a document and provide developers access to its document-level settings, both when settings are already present and when settings are not already present. When the document initially has no settings, expose an empty document-level settings representation to the caller. This representation does not imply that odd and even page headers are enabled or disabled. Whether accessing initially absent settings persists settings in the document remains open. Error handling and processing time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access document-level settings",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a document's settings and return whether odd and even page headers are enabled or disabled, reflecting the state in those settings. The state to report when settings or the setting are absent, error handling, and processing time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Determine odd and even page headers state",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a developer request to enable the odd and even page headers and footers setting in a document. Leave the setting enabled whether its initial state is enabled or disabled. Behavior when the setting is absent, error handling, and processing time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Enable odd and even page headers and footers",
+        "realizes": [
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a developer request to disable the odd and even page headers and footers setting in a document. Leave the setting disabled whether its initial state is enabled or disabled. Behavior when the setting is absent, error handling, and processing time limits remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Disable odd and even page headers and footers",
+        "realizes": [
+          "DOC-SRS-0001#item.5"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

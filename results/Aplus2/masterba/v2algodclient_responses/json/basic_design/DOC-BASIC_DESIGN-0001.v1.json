@@ -1,0 +1,145 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a Pending Transaction Information response and expose its sender. For the supplied example, the sender shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. Sender length limits and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Pending Transaction Information sender",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Pending Transactions Information response and expose its transaction array and each pending transaction's sender, preserving element order. For the supplied example, the array shall contain three elements and the sender of element 0 shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. General array size limits, sender length limits, and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Pending Transactions Information transaction array and senders",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Send Raw Transaction response and expose its transaction identifier. For the supplied example, the transaction identifier shall equal ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ. Transaction identifier length limits and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Send Raw Transaction transaction identifier",
+        "realizes": [
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Pending Transactions By Address response and expose its transaction array and each pending transaction's sender, preserving element order. For the supplied example, the array shall contain three elements and the sender of element 0 shall equal MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. General array size limits, sender length limits, and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Pending Transactions By Address transaction array and senders",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Node Status response and expose its last round. For the supplied example, the last round shall equal 6222190. The supported round range and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Node Status last round",
+        "realizes": [
+          "DOC-SRS-0001#item.7"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Ledger Supply response and expose totalMoney, onlineMoney, and round without loss of numeric precision. For the supplied example, totalMoney shall equal 3093025985939942, onlineMoney shall equal 2189181532333805, and round shall equal 6222141. Supported numeric ranges and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Ledger Supply values",
+        "realizes": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Status After Block response and expose its last round. For the supplied example, the last round shall equal 6222190. The supported round range and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Status After Block last round",
+        "realizes": [
+          "DOC-SRS-0001#item.11"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an Account Information response and expose its address. For the supplied example, the address shall equal ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU. Address length limits and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Account Information address",
+        "realizes": [
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Get Block response and expose its rewards pool. For the supplied rewards pool example, the exposed value shall equal //////////////////////////////////////////8=. Parse JSON and MessagePack Get Block responses to expose the heartbeat address; for each supplied format example, the heartbeat address shall equal ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE. Value length limits and handling of malformed responses or missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Get Block rewards pool and heartbeat address",
+        "realizes": [
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a header-only Get Block response and expose its rewards pool while preserving the absence of a certificate and the absence of a payset whenever either is absent in the input. For the supplied example, the rewards pool shall equal /v////////////////////////////////////////8=. Absence shall be preserved independently for certificate and payset. The representation of absence in the parsed result and how SDK consumers identify it remain open because the SRS does not prescribe them. Value length limits and handling of malformed responses or missing or invalid rewards pool values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Parse header-only Get Block response",
+        "realizes": [
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a Suggested Transaction Parameters response and expose its first valid round. For the supplied example, the first valid round shall equal 6222155. The supported round range and handling of missing or invalid values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Expose Suggested Transaction Parameters first valid round",
+        "realizes": [
+          "DOC-SRS-0001#item.19"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}
