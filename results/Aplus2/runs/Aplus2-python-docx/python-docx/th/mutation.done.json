@@ -1,0 +1,30 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/api-open-document.feature:13": "passed",
+  "python-docx/features/api-open-document.feature:7": "passed",
+  "python-docx/features/blk-add-table.feature:6": "passed",
+  "python-docx/features/cmt-mutations.feature:17": "passed",
+  "python-docx/features/cmt-mutations.feature:33": "passed",
+  "python-docx/features/cmt-mutations.feature:50": "passed",
+  "python-docx/features/doc-settings.feature:18": "passed",
+  "python-docx/features/doc-settings.feature:28": "passed",
+  "python-docx/features/hdr-header-footer.feature:7": "passed",
+  "python-docx/features/hdr-header-footer.feature:79": "passed",
+  "python-docx/features/hdr-header-footer.feature:85": "passed",
+  "python-docx/features/run-enum-props.feature:19": "passed",
+  "python-docx/features/run-enum-props.feature:7": "passed",
+  "python-docx/features/sct-section.feature:104": "passed",
+  "python-docx/features/sct-section.feature:30": "passed",
+  "python-docx/features/tbl-cell-props.feature:29": "passed",
+  "python-docx/features/tbl-cell-props.feature:52": "passed",
+  "python-docx/features/tbl-merge-cells.feature:42": "passed"
+ },
+ "exec_sha256": "7e0551518a99f6c60c471b9f80f3887583b910f15928e6e416f0349b9710a873",
+ "finished_at": "2026-11-20T21:30:13+0700",
+ "pairs": 2274,
+ "passing": 18,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}
