@@ -1,0 +1,85 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned output provides access to the identified existing table in the supplied document, with the fixture table's contents.",
+        "input": "The document fixture and identification of its existing table.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A document fixture contains an existing table with distinguishable contents. The document and table identification are accepted by the operation.",
+        "status": "active",
+        "steps": [
+          "Invoke Access an Existing Table with the document and table identification.",
+          "Inspect the table accessible through the returned output."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The existing-table branch returns access to the table matching the supplied identification within the supplied document.",
+        "input": "The document fixture and identification matching that existing table.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated with a document fixture containing a uniquely identified existing table. The document and identification satisfy the implementation's accepted input conditions.",
+        "status": "active",
+        "steps": [
+          "Execute Access an Existing Table Processing with the document and identification.",
+          "Inspect the table accessible through the processing output."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned document contains the newly added table with the supplied table's contents.",
+        "input": "The document fixture and the table fixture to add.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A document fixture and a table fixture are accepted by the operation. The document does not already contain the supplied table, whose contents are distinguishable.",
+        "status": "active",
+        "steps": [
+          "Invoke Add a Table to a Document with the document and table.",
+          "Inspect the returned document for the supplied table."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The addition-success branch proceeds to output and returns a document containing the supplied table as a newly added table.",
+        "input": "The document fixture and the table fixture to add.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step is isolated with an accepted document fixture and an accepted table fixture absent from that document. Addition can succeed.",
+        "status": "active",
+        "steps": [
+          "Execute Add a Table to a Document Processing with the document and table.",
+          "Inspect the document returned by the processing step."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

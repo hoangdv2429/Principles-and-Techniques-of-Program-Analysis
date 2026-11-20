@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0042",
+  "parent_id": null,
+  "source_ref": "intake/atomic_transaction_composer.md#L202-L211",
+  "status": "active",
+  "text": "Adding a method call must produce an exception with key argument_count_mismatch when the supplied argument count differs from the signature in the specified examples. This validation must cover both missing and excess arguments, including signatures with 15, 16 and 17 arguments."
+}

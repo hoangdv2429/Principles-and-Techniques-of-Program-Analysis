@@ -1,0 +1,169 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept the signing account and create a transaction signer for use when adding method calls and gathering signatures. The signing account inputs for the successful acceptance scenarios remain open. Additional input limits and error handling are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Create transaction signer",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Interpret the supplied method signature and add a conforming method call to the AtomicTransactionComposer using the signing account, application ID, suggested transaction parameters, completion action, transaction signer and method arguments. Preserve the specified order of supplied encoded method arguments. Accept suggested transaction parameters with fee 1234, flat-fee true, first-valid 9000, last-valid 9010, genesis hash Mf0h6zjkEIEZPtNM3zsrg+iHQFS0fZxhgr7w35I464M= and genesis ID cucumbernet. Argument-count errors are handled by Validate method argument count. Other parameter ranges, signature limits and error handling are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Construct and add method call",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Use Construct and add method call to support add(uint64,uint64)uint64 with two encoded uint64 arguments, empty()void with no arguments, boolArgs(bool[])void with encoded boolean array AAqswA==, the supplied fifteenArgs method with fifteen string arguments, and the supplied sixteenArgs method with sixteen uint8 arguments. Output the corresponding constructed method calls. The complete supplied signatures and ordered encoded values for add, fifteenArgs and sixteenArgs remain open where not stated. These examples do not establish a general maximum argument count. Argument-count errors are handled by Validate method argument count; other error handling is unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Construct encoded argument examples",
+        "realizes": [
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept the supplied accountArgs, appArgs and assetArgs examples and construct their method calls. accountArgs accepts account references and an address, including repeated accounts and references to the signing account. appArgs accepts application references and a uint64 value, including repeated application references and references to the current application. assetArgs accepts asset references and a uint64 value, including repeated asset references. Preserve the specified argument order. Complete signatures, ordered encoded argument values and reference values remain open. Reference-count limits and error handling beyond argument-count validation are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Construct reference argument examples",
+        "realizes": [
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Construct create(uint64)uint64 for application ID 0 using encoded argument AAAAAAAAAAQ=. Accept a supplied approval program and clear program, global byte schema count 2, global integer schema count 3, local byte schema count 4, local integer schema count 5 and extra-pages value 1. Support the application creation scenario separately with each completion action noop, optin, delete and update. Output the method call added to the composer. The supplied approval program and clear program remain open. Program size limits, supported ranges beyond the specified values and additional error handling are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Construct application creation method call",
+        "realizes": [
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Build the specified payment transaction from supplied sender and receiver inputs with amount 100001 and an empty close-remainder address. Also support construction of the second payment with amount 200000 and its specified nonempty close-remainder address. Output payment transactions matching the supplied inputs. The sender and receiver values for the first payment and the nonempty close-remainder address and remaining transaction inputs for the second payment remain open. Other amount ranges, input limits and error handling are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Build payment transaction",
+        "realizes": [
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.34"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Pair the current transaction with a signer for use as a method argument. Accept transaction-and-signer pairs alongside encoded arguments in their specified order. Construct payment(pay,address)bool using the supplied payment transaction and address argument, and generic(txn,address)bool using the supplied payment transaction as a generic transaction argument and the supplied address argument. For application ID 5, support the supplied payment, generic and payAndGeneric examples containing two transaction arguments interleaved with uint64 and uint8 arguments. Output the constructed method calls. Address argument values and the complete signatures, transaction inputs and ordered argument values for the interleaved examples remain open. General transaction-argument limits and additional error handling are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Construct method calls with transaction arguments",
+        "realizes": [
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32",
+          "DOC-SRS-0001#item.33"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept in one composer, for application ID 5, the specified sequence optIn(string)string, payment(pay,uint64)bool, add(uint64,uint64)uint64 and closeOut()string, including the payment transaction argument. Preserve the stated call sequence. Accept completion action optin for the specified optIn call and completion action closeout for the specified closeOut call. Output the composer containing the accepted sequence. Complete scenario signatures, transaction inputs and ordered argument values remain open where not stated. General sequence-length limits and additional error handling are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Compose ordered method call sequence",
+        "realizes": [
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Create a new AtomicTransactionComposer with status BUILDING. Build a transaction group from its composed transactions. Construction must complete without an error for each specified successful acceptance scenario and set the composer status to BUILT after success. An attempt to build a composer containing zero transactions must fail with zero group size error and leave the composer in status BUILDING. The complete successful acceptance scenarios remain open. Maximum group size, build time limits and handling of other build failures are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Initialize and build transaction group",
+        "realizes": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39",
+          "DOC-SRS-0001#item.40"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Gather signatures for the composer's transaction group using its transaction signers and set the composer status to SIGNED after successful signature gathering. Produce base64 encoded signed transactions that exactly match the corresponding supplied golden values for every successful construction and signing scenario. The complete scenarios, signing account inputs and golden values remain open. Signature-gathering time limits, failure handling and composer status following a signing failure are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Gather signatures and produce signed transactions",
+        "realizes": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Compare the number of supplied method arguments with the supplied method signature when adding a method call. Adding the specified matching-count examples with 0, 2, 15, 16 and 17 arguments must succeed without an exception. For each specified missing-argument or excess-argument example, including signatures with 15, 16 and 17 arguments, produce an exception with key argument_count_mismatch. The complete signatures and argument lists for all these examples remain open. The stated counts do not define a general maximum argument count. Exception message text and composer state following an argument-count exception are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Validate method argument count",
+        "realizes": [
+          "DOC-SRS-0001#item.41",
+          "DOC-SRS-0001#item.42",
+          "DOC-SRS-0001#item.43"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

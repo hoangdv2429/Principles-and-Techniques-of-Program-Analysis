@@ -1,0 +1,148 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Header linkage",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: determine header linkage and apply developer requests to enable or disable linkage. Public operations: determine linkage takes an input header and returns independent when the header has its own definition, or linked when it has no own definition; set linkage takes a header and a developer-requested state of enabled or disabled and returns the requested linkage state, regardless of whether the header initially has its own definition. Collaborators: the input header, its definition information, the preceding header, and their first paragraphs. Rules: when a header with its own definition is followed by a header without its own definition, the following header's first paragraph contains text identical to the preceding header's first paragraph. Behavior without a preceding header, effects of linkage changes on existing definitions and content, text length limits, and error conditions and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Determine and change header linkage",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive an input header for linkage determination or a header and a developer request to enable or disable linkage. Input validation rules and invalid-input outcomes remain open. 2. Determine initial linkage: the own-definition-present branch returns independent; the own-definition-absent branch returns linked. 3. For a developer linkage request, take the enable branch or disable branch and produce the requested linkage state in either initial-definition branch. Handling of a request matching the existing state, including any duplicate-request check, remains open. Effects on existing definitions and content remain open. 4. For the condition where a header with its own definition is followed by a header without its own definition, the following header's first-paragraph text is identical to the preceding header's first-paragraph text. Behavior when no preceding header exists remains open. The effect of a linkage change on this content is not specified. 5. Return the determined or requested linkage state. Notification behavior is unspecified. Text length limits, error detection, and all error exits and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Header first paragraph style application",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: apply the \"Normal\" style to the first paragraph of a header with its own definition. Public operation: apply first paragraph style takes a developer request identifying such a header and produces a header whose first paragraph has the \"Normal\" style. Collaborators: the identified header, its definition information, and its first paragraph. Rule: the resulting first-paragraph style is \"Normal\". Behavior for a header without its own definition or without a first paragraph, processing limits, and error conditions and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Apply Normal style to header first paragraph",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive a developer request identifying a header. Request format and validation rules remain open. 2. Examine whether the header has its own definition: the own-definition-present branch proceeds to its first paragraph; behavior in the own-definition-absent branch remains open. 3. Examine the first paragraph: the first-paragraph-present branch proceeds to style application; behavior in the first-paragraph-absent branch remains open. Duplicate-request checking and handling when the paragraph already has the \"Normal\" style remain open. 4. Apply the \"Normal\" style to the first paragraph. 5. Produce the resulting header with its first paragraph styled \"Normal\". Notification behavior is unspecified. Processing limits, error detection, and all error exits and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Header image insertion",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: insert an image into a header at a developer's request. Public operation: insert image takes an image and a developer request identifying the target header and produces a header containing the image; insertion completes without an error for the specified successful operation. Collaborators: the target header and the supplied image. Rule: the resulting header contains the supplied image. Supported image formats, image size and count limits, placement rules, unsupported-input handling, and associated error conditions and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Insert image into header",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive an image and a developer request to insert it into a target header. Request format, supported image formats, and input validation rules remain open. 2. Input acceptance criteria remain open: for the specified successful insertion, proceed to insertion; handling of unsupported inputs, including any rejection or error exit, remains open. Duplicate-image or duplicate-request checking and handling remain open. 3. Insert the supplied image into the target header. Placement rules and image size and count limits remain open. 4. Produce the resulting header containing the image and complete insertion without an error. Notification behavior is unspecified. Error conditions and outcomes outside the specified successful insertion remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Footer linkage",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: determine footer linkage and apply developer requests to enable or disable linkage. Public operations: determine linkage takes an input footer and returns independent when the footer has its own definition, or linked when it has no own definition; set linkage takes a footer and a developer-requested state of enabled or disabled and returns the requested linkage state, regardless of whether the footer initially has its own definition. Collaborators: the input footer, its definition information, the preceding footer, and their first paragraphs. Rules: when a footer with its own definition is followed by a footer without its own definition, the following footer's first paragraph contains text identical to the preceding footer's first paragraph. Behavior without a preceding footer, effects of linkage changes on existing definitions and content, text length limits, and error conditions and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Determine and change footer linkage",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive an input footer for linkage determination or a footer and a developer request to enable or disable linkage. Input validation rules and invalid-input outcomes remain open. 2. Determine initial linkage: the own-definition-present branch returns independent; the own-definition-absent branch returns linked. 3. For a developer linkage request, take the enable branch or disable branch and produce the requested linkage state in either initial-definition branch. Handling of a request matching the existing state, including any duplicate-request check, remains open. Effects on existing definitions and content remain open. 4. For the condition where a footer with its own definition is followed by a footer without its own definition, the following footer's first-paragraph text is identical to the preceding footer's first-paragraph text. Behavior when no preceding footer exists remains open. The effect of a linkage change on this content is not specified. 5. Return the determined or requested linkage state. Notification behavior is unspecified. Text length limits, error detection, and all error exits and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Footer first paragraph style application",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: apply the \"Normal\" style to the first paragraph of a footer with its own definition. Public operation: apply first paragraph style takes a developer request identifying such a footer and produces a footer whose first paragraph has the \"Normal\" style. Collaborators: the identified footer, its definition information, and its first paragraph. Rule: the resulting first-paragraph style is \"Normal\". Behavior for a footer without its own definition or without a first paragraph, processing limits, and error conditions and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Apply Normal style to footer first paragraph",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Receive a developer request identifying a footer. Request format and validation rules remain open. 2. Examine whether the footer has its own definition: the own-definition-present branch proceeds to its first paragraph; behavior in the own-definition-absent branch remains open. 3. Examine the first paragraph: the first-paragraph-present branch proceeds to style application; behavior in the first-paragraph-absent branch remains open. Duplicate-request checking and handling when the paragraph already has the \"Normal\" style remain open. 4. Apply the \"Normal\" style to the first paragraph. 5. Produce the resulting footer with its first paragraph styled \"Normal\". Notification behavior is unspecified. Processing limits, error detection, and all error exits and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Footer image insertion",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: insert an image into a footer at a developer's request. Public operation: insert image takes an image and a developer request identifying the target footer and produces a footer containing the image; insertion completes without an error for the specified successful operation. Collaborators: the target footer and the supplied image. Rule: the resulting footer contains the supplied image. Supported image formats, image size and count limits, placement rules, unsupported-input handling, and associated error conditions and outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Insert image into footer",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive an image and a developer request to insert it into a target footer. Request format, supported image formats, and input validation rules remain open. 2. Input acceptance criteria remain open: for the specified successful insertion, proceed to insertion; handling of unsupported inputs, including any rejection or error exit, remains open. Duplicate-image or duplicate-request checking and handling remain open. 3. Insert the supplied image into the target footer. Placement rules and image size and count limits remain open. 4. Produce the resulting footer containing the image and complete insertion without an error. Notification behavior is unspecified. Error conditions and outcomes outside the specified successful insertion remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

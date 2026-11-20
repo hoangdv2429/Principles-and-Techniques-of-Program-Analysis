@@ -1,0 +1,583 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.1",
+        "reason": "The successful signing-account inputs remain customer-open. No concrete account fixture or independently specified signer-usability criterion is supplied for testing successful signer creation without inventing an accepted account."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.2",
+        "reason": "The successful signing-account inputs remain customer-open, preventing a concrete successful creation-and-return test. No alternative validation branch or error outcome is specified."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.7",
+        "reason": "Complete reference-example signatures, ordered encoded arguments and reference values remain customer-open. Without them, the accountArgs, appArgs and assetArgs calls cannot be invoked or checked concretely, including their repeated-reference cases."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.8",
+        "reason": "Complete signatures, ordered encoded values and reference values for all three branches remain customer-open. These are needed to test branch selection, repeated-reference acceptance and argument-order forwarding without inventing the supplied examples."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The returned call is the call added to the composer, conforms to boolArgs(bool[])void, contains AAqswA== as its sole argument, and uses all six stated suggested parameter values.",
+        "input": "Signature boolArgs(bool[])void; ordered arguments [AAqswA==]; suggested parameters: fee 1234, flat-fee true, first-valid 9000, last-valid 9010, genesis hash Mf0h6zjkEIEZPtNM3zsrg+iHQFS0fZxhgr7w35I464M=, genesis ID cucumbernet.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated composer and test doubles for signing inputs are available. Argument-count validation succeeds.",
+        "status": "active",
+        "steps": [
+          "Invoke Construct and add method call with the stated inputs.",
+          "Inspect the returned method call.",
+          "Inspect the call added to the composer."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation reports an exception with key argument_count_mismatch. No assertion is made about exception message text or composer state.",
+        "input": "Method-call inputs passed to the isolated operation; the validator supplies the specified count-error outcome.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Construct and add method call is isolated with an argument-count validator double configured to raise an exception with key argument_count_mismatch.",
+        "status": "active",
+        "steps": [
+          "Invoke Construct and add method call.",
+          "Inspect the raised exception."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Validation receives the supplied signature and argument list before addition. The added call conforms to the signature, retains AAqswA== as its sole argument, and uses the stated suggested parameters. Processing outputs the added call.",
+        "input": "Signature boolArgs(bool[])void; ordered arguments [AAqswA==]; suggested parameters: fee 1234, flat-fee true, first-valid 9000, last-valid 9010, genesis hash Mf0h6zjkEIEZPtNM3zsrg+iHQFS0fZxhgr7w35I464M=, genesis ID cucumbernet.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An isolated composer and signing-input doubles are available. The argument-count validator records its input and returns success.",
+        "status": "active",
+        "steps": [
+          "Execute Construct and add method call processing.",
+          "Inspect the argument-count validator invocation.",
+          "Inspect the constructed call in the composer.",
+          "Inspect the processing output."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Processing raises an exception with key argument_count_mismatch and does not execute the matching-count construction and addition steps. No composer-state guarantee is asserted.",
+        "input": "Method-call inputs whose validation is forced to take the specified count-error exit.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The argument-count validator double raises argument_count_mismatch. Method-call construction and addition are observable through doubles.",
+        "status": "active",
+        "steps": [
+          "Execute Construct and add method call processing.",
+          "Inspect the raised exception.",
+          "Inspect the construction and addition invocation records."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The collaborator receives signature empty()void and zero method arguments. The operation returns the collaborator's constructed call.",
+        "input": "The empty()void example with an empty argument list.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Construct encoded argument examples is isolated with a recording Construct and add method call double that returns a distinguishable call object.",
+        "status": "active",
+        "steps": [
+          "Invoke Construct encoded argument examples.",
+          "Inspect the construction collaborator invocation.",
+          "Inspect the returned object."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The collaborator receives boolArgs(bool[])void and the one-element argument list [AAqswA==]. The operation returns the constructed call.",
+        "input": "The boolArgs(bool[])void example with the single encoded argument AAqswA==.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Construct encoded argument examples is isolated with a recording Construct and add method call double that returns a distinguishable call object.",
+        "status": "active",
+        "steps": [
+          "Invoke Construct encoded argument examples.",
+          "Inspect the construction collaborator invocation.",
+          "Inspect the returned object."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The operation reports an exception with key argument_count_mismatch.",
+        "input": "An encoded-example invocation with its construction collaborator configured to report the specified argument-count error.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Construct and add method call double raises an exception with key argument_count_mismatch.",
+        "status": "active",
+        "steps": [
+          "Invoke Construct encoded argument examples.",
+          "Inspect the raised exception."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The empty branch forwards empty()void with zero arguments. The boolean-array branch forwards boolArgs(bool[])void with AAqswA== as its sole argument. Each execution outputs the corresponding call returned by the collaborator.",
+        "input": "Run separately with empty()void and []; and boolArgs(bool[])void and [AAqswA==].",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Encoded-example processing is isolated with a recording Construct and add method call double that returns a distinguishable call object.",
+        "status": "active",
+        "steps": [
+          "Execute encoded-example processing for each listed input.",
+          "Inspect each construction collaborator invocation.",
+          "Inspect each processing output."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Processing reports an exception with key argument_count_mismatch.",
+        "input": "An encoded-example processing invocation with the construction collaborator forced to take the specified count-error exit.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Construct and add method call double reports argument_count_mismatch.",
+        "status": "active",
+        "steps": [
+          "Execute encoded-example processing.",
+          "Inspect the raised exception."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Each invocation supplies signature create(uint64)uint64, application ID 0, argument list [AAAAAAAAAAQ=], global byte count 2, global integer count 3, local byte count 4, local integer count 5, extra-pages 1, and its selected completion action. Each invocation returns the collaborator's added call. No program content or program-validity criterion is asserted.",
+        "input": "Separate invocations with completion actions noop, optin, delete and update; opaque approval-program and clear-program tokens.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Application-creation construction is isolated with a recording Construct and add method call double. Approval and clear programs are opaque fixture tokens used only to exercise the stated construction fields.",
+        "status": "active",
+        "steps": [
+          "Invoke Construct application creation method call separately for each listed action.",
+          "Inspect each construction collaborator invocation.",
+          "Inspect each returned call."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Every invocation forwards create(uint64)uint64, application ID 0, [AAAAAAAAAAQ=], schema counts 2, 3, 4 and 5 for global bytes, global integers, local bytes and local integers respectively, extra-pages 1, and the selected action. Each output is the corresponding added call.",
+        "input": "Separate invocations with completion actions noop, optin, delete and update.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Application-creation processing is isolated with a recording Construct and add method call double. Program inputs are opaque fixture tokens.",
+        "status": "active",
+        "steps": [
+          "Execute application-creation processing separately for each listed action.",
+          "Inspect each construction collaborator invocation.",
+          "Inspect each processing output."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Processing reports an exception with key argument_count_mismatch.",
+        "input": "The noop application-creation branch with opaque program and signing fixtures.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Application-creation processing is isolated with a Construct and add method call double that raises argument_count_mismatch.",
+        "status": "active",
+        "steps": [
+          "Execute application-creation processing.",
+          "Inspect the raised exception."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Construction uses amount 100001 and an empty close-remainder address. The operation returns the transaction produced from those inputs. No particular sender or receiver value is asserted.",
+        "input": "The first-payment scenario with amount 100001 and an empty close-remainder address.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Payment construction is isolated from address validation and serialization using a recording transaction-construction double. Unresolved address inputs are opaque fixture tokens.",
+        "status": "active",
+        "steps": [
+          "Invoke Build payment transaction for the first-payment scenario.",
+          "Inspect the transaction-construction inputs.",
+          "Inspect the returned transaction."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Construction uses amount 200000, and the operation returns the constructed transaction. The unresolved close-remainder address and remaining transaction values are not asserted.",
+        "input": "The second-payment scenario with amount 200000.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Payment construction is isolated with a recording transaction-construction double. Unresolved transaction inputs are opaque fixture tokens.",
+        "status": "active",
+        "steps": [
+          "Invoke Build payment transaction for the second-payment scenario.",
+          "Inspect the amount supplied to transaction construction.",
+          "Inspect the returned transaction."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The first branch constructs with amount 100001 and an empty close-remainder address. The second branch constructs with amount 200000. Each branch outputs its constructed payment transaction. No unresolved address or remaining transaction value is asserted.",
+        "input": "Run separately for the first-payment branch and the second-payment branch.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Payment processing is isolated with a recording transaction-construction double. Unresolved addresses and remaining inputs are opaque fixture tokens.",
+        "status": "active",
+        "steps": [
+          "Execute payment processing for each listed branch.",
+          "Inspect each transaction-construction invocation.",
+          "Inspect each processing output."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned pair contains transaction T and signer S.",
+        "input": "Current transaction T and signer S.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A distinguishable transaction double T and signer double S are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the transaction-and-signer pairing operation.",
+          "Inspect the returned pair."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "Each invocation forwards its stated signature and retains the transaction-and-signer pair before the address argument. The payment transaction is used in the pay position for payment and the txn position for generic. Each result is the corresponding constructed call. No customer address value is asserted.",
+        "input": "Run separately with payment(pay,address)bool and generic(txn,address)bool; ordered arguments are the pair of T and S followed by A.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Transaction-argument construction is isolated with a recording Construct and add method call double. A payment transaction double T, signer double S and opaque address-argument token A are available.",
+        "status": "active",
+        "steps": [
+          "Invoke transaction-argument method-call construction for each listed signature.",
+          "Inspect each construction collaborator invocation.",
+          "Inspect each returned call."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "Processing pairs T with S and forwards that pair before A for both signatures. The selected signature is preserved, and each output is the corresponding constructed call.",
+        "input": "Run separately with payment(pay,address)bool and generic(txn,address)bool, using T, S and A.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Transaction-argument processing is isolated with a recording Construct and add method call double. Payment transaction T, signer S and address argument A are distinguishable opaque fixtures.",
+        "status": "active",
+        "steps": [
+          "Execute transaction-argument processing for each listed signature.",
+          "Inspect the arguments forwarded to Construct and add method call.",
+          "Inspect each processing output."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "Processing reports an exception with key argument_count_mismatch.",
+        "input": "A transaction-argument processing invocation with the construction collaborator forced to report the specified count error.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The Construct and add method call double raises argument_count_mismatch.",
+        "status": "active",
+        "steps": [
+          "Execute transaction-argument processing.",
+          "Inspect the raised exception."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The same composer receives optIn(string)string, payment(pay,uint64)bool, add(uint64,uint64)uint64 and closeOut()string in exactly that order, each for application ID 5. The optIn call uses optin and the closeOut call uses closeout. The payment call includes the supplied transaction-and-signer fixture. The returned composer contains that sequence. Completion actions for payment and add and unresolved argument values are not asserted.",
+        "input": "One composer, application ID 5, opaque arguments for the stated four calls, and a payment transaction-and-signer fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Sequence composition is isolated with recording construction doubles that accept opaque argument fixtures and append distinguishable calls to one composer.",
+        "status": "active",
+        "steps": [
+          "Invoke Compose ordered method call sequence.",
+          "Inspect the ordered construction invocations.",
+          "Inspect the returned composer."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The payment transaction is paired with S. Additions use one composer and application ID 5 in the order optIn(string)string, payment(pay,uint64)bool, add(uint64,uint64)uint64, closeOut()string. The first call uses optin and the last uses closeout. Processing returns the composer containing those calls. No value is assigned to the unspecified completion actions.",
+        "input": "One composer, application ID 5, opaque sequence-argument fixtures, payment transaction T and signer S.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Sequence processing is isolated with recording method-call construction and transaction-pairing doubles.",
+        "status": "active",
+        "steps": [
+          "Execute ordered method-call sequence processing.",
+          "Inspect the transaction-pairing invocation.",
+          "Inspect the ordered method-call additions.",
+          "Inspect the processing output."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "Processing reports an exception with key argument_count_mismatch. No assertion is made about composer state after the partial sequence failure.",
+        "input": "Application ID 5 and opaque sequence-construction fixtures.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Ordered-sequence processing is isolated with a construction double configured to raise argument_count_mismatch on the payment-call addition.",
+        "status": "active",
+        "steps": [
+          "Execute ordered method-call sequence processing.",
+          "Inspect the raised exception."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "Initialization returns a new AtomicTransactionComposer with status BUILDING.",
+        "input": "No supplied inputs.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The initialization operation is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke initialization.",
+          "Inspect the returned composer status."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "Build fails with zero group size error, and the composer remains BUILDING.",
+        "input": "The zero-transaction composer.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A composer has status BUILDING and contains exactly zero transactions.",
+        "status": "active",
+        "steps": [
+          "Invoke build.",
+          "Inspect the error.",
+          "Inspect the composer status."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "Processing returns a newly created AtomicTransactionComposer with status BUILDING.",
+        "input": "No supplied inputs.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Initialization processing is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute initialization processing.",
+          "Inspect the returned composer."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "Processing takes the zero-transactions exit, reports zero group size error, leaves status BUILDING, and returns no built group.",
+        "input": "The zero-transaction composer.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A composer has status BUILDING and exactly zero composed transactions.",
+        "status": "active",
+        "steps": [
+          "Execute build processing.",
+          "Inspect the error.",
+          "Inspect the composer status.",
+          "Inspect whether a built group was returned."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The operation gathers signatures for the supplied group using its transaction signers and sets the composer status to SIGNED after successful gathering. Exact signed-transaction values are not asserted because customer golden values remain open.",
+        "input": "A composer, its transaction-group fixture and its successful signer doubles.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Signature gathering is isolated with transaction-signer doubles configured to complete successfully for a transaction-group fixture.",
+        "status": "active",
+        "steps": [
+          "Invoke Gather signatures and produce signed transactions.",
+          "Inspect signer invocation records.",
+          "Inspect the composer status."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "Processing gathers signatures using the supplied transaction signers and sets composer status SIGNED on the successful branch. No golden output, failure behavior or prerequisite-status rule is asserted.",
+        "input": "A composer, its transaction-group fixture and its signer doubles.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Signature-gathering processing is isolated with successful signer doubles and a transaction-group fixture.",
+        "status": "active",
+        "steps": [
+          "Execute signature-gathering processing.",
+          "Inspect signer invocation records.",
+          "Inspect the composer status after successful gathering."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "Validation succeeds without an exception because both the signature argument count and supplied argument count are zero.",
+        "input": "Signature empty()void and an empty method argument list.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Validate method argument count is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Validate method argument count.",
+          "Inspect the validation outcome."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "Validation succeeds without an exception because the array is one method argument and the signature requires one argument.",
+        "input": "Signature boolArgs(bool[])void and the one-element method argument list [AAqswA==].",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Validate method argument count is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Invoke Validate method argument count.",
+          "Inspect the validation outcome."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The empty signature requires zero arguments and receives zero. The boolean-array signature requires one argument and receives one. Both executions take the matching-count branch and return successful validation without an exception.",
+        "input": "Run separately with empty()void and []; and boolArgs(bool[])void and [AAqswA==].",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Argument-count validation processing is available in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute argument-count validation processing for each listed input.",
+          "Inspect each validation outcome."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.22"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

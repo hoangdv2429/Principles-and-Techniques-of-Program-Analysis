@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0039",
+  "parent_id": null,
+  "source_ref": "intake/atomic_transaction_composer.md#L180-L181",
+  "status": "active",
+  "text": "Building a composer containing zero transactions must fail with the error zero group size error."
+}

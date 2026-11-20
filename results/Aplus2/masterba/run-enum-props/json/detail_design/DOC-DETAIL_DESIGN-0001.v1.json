@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Read run underline property",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: read the underline state of the input run. Public operation: Read run underline property takes a run and returns None for inherited underline, False for no underline, True for single underline, or WD_UNDERLINE.DOUBLE for double underline. Rules: preserve these four distinct return mappings. Collaborators: the input run and its underline property; Set run underline property uses this operation for subsequent reads. Behavior for other underline states and error handling, including error types and outcomes, remain open. No quantitative limits are specified; figures remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read run underline property processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive the input run. Input validation rules and validation error exits remain open. 2. Read the run's underline state. 3. Select the applicable branch: inherited underline returns None; no underline returns False; single underline returns True; double underline returns WD_UNDERLINE.DOUBLE. 4. Output the result of the selected branch. Behavior and output for any other underline state remain open. Duplicate checking, registration or update, and notification are not specified for this read function. All error handling and error exits remain open. No quantitative limits are specified; figures remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Set run underline property",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: assign a value to the underline property of a run initially having inherited or single underline. Public operation: Set run underline property takes the run and the assigned value. For either supported initial state, assigning True makes a subsequent read return True; assigning False makes it return False; assigning None makes it return None; assigning WD_UNDERLINE.SINGLE makes it return True; assigning WD_UNDERLINE.DOUBLE makes it return WD_UNDERLINE.DOUBLE. Collaborators: the input run and its underline property, and Read run underline property for subsequent reads. Rules: the same five assignment-to-read mappings apply independently to both supported initial states. Assignment return values, behavior for other initial states or other assigned values, and error handling, including error types and outcomes, remain open. No quantitative limits are specified; figures remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Set run underline property processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive the run and the value to assign to its underline property. 2. Distinguish the initial-state branches: inherited underline and single underline both follow the five assignment branches in step 3. Behavior for any other initial state remains open. Validation rules and validation error exits remain open. 3. Assign the supplied value to the run's underline property. For each supported initial state, the branches and subsequent read results are: True yields True; False yields False; None yields None; WD_UNDERLINE.SINGLE yields True; WD_UNDERLINE.DOUBLE yields WD_UNDERLINE.DOUBLE. Behavior for any other assigned value remains open. 4. When a subsequent read is requested, use Read run underline property to obtain the corresponding result. Assignment return values remain open. Duplicate checking and notification are not specified. All error handling and error exits remain open. No quantitative limits are specified; figures remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

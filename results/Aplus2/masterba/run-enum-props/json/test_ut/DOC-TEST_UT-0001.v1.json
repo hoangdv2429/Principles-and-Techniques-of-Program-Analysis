@@ -1,0 +1,485 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns None.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has inherited underline.",
+        "status": "active",
+        "steps": [
+          "Invoke Read run underline property with the run."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns the boolean False.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has no underline.",
+        "status": "active",
+        "steps": [
+          "Invoke Read run underline property with the run."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns the boolean True.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has single underline.",
+        "status": "active",
+        "steps": [
+          "Invoke Read run underline property with the run."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns WD_UNDERLINE.DOUBLE.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has double underline.",
+        "status": "active",
+        "steps": [
+          "Invoke Read run underline property with the run."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The inherited underline branch outputs None.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has inherited underline.",
+        "status": "active",
+        "steps": [
+          "Execute Read run underline property processing with the run."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The no underline branch outputs the boolean False.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has no underline.",
+        "status": "active",
+        "steps": [
+          "Execute Read run underline property processing with the run."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The single underline branch outputs the boolean True.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has single underline.",
+        "status": "active",
+        "steps": [
+          "Execute Read run underline property processing with the run."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The double underline branch outputs WD_UNDERLINE.DOUBLE.",
+        "input": "The run.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The input run has double underline.",
+        "status": "active",
+        "steps": [
+          "Execute Read run underline property processing with the run."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the boolean True.",
+        "input": "The run and the boolean True.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and True.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the boolean False.",
+        "input": "The run and the boolean False.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and False.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "The run and None.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and None.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the boolean True.",
+        "input": "The run and WD_UNDERLINE.SINGLE.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and WD_UNDERLINE.SINGLE.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns WD_UNDERLINE.DOUBLE.",
+        "input": "The run and WD_UNDERLINE.DOUBLE.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and WD_UNDERLINE.DOUBLE.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the boolean True.",
+        "input": "The run and the boolean True.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and True.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the boolean False.",
+        "input": "The run and the boolean False.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and False.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "The run and None.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and None.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the boolean True.",
+        "input": "The run and WD_UNDERLINE.SINGLE.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and WD_UNDERLINE.SINGLE.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns WD_UNDERLINE.DOUBLE.",
+        "input": "The run and WD_UNDERLINE.DOUBLE.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. Read run underline property is verified separately.",
+        "status": "active",
+        "steps": [
+          "Invoke Set run underline property with the run and WD_UNDERLINE.DOUBLE.",
+          "Read the run using Read run underline property."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned True. The subsequent read invokes Read run underline property with the run and returns the boolean True.",
+        "input": "The run and the boolean True.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and True.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned False. The subsequent read invokes Read run underline property with the run and returns the boolean False.",
+        "input": "The run and the boolean False.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and False.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned None. The subsequent read invokes Read run underline property with the run and returns None.",
+        "input": "The run and None.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and None.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned WD_UNDERLINE.SINGLE. The subsequent read invokes Read run underline property with the run and returns the boolean True.",
+        "input": "The run and WD_UNDERLINE.SINGLE.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and WD_UNDERLINE.SINGLE.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned WD_UNDERLINE.DOUBLE. The subsequent read invokes Read run underline property with the run and returns WD_UNDERLINE.DOUBLE.",
+        "input": "The run and WD_UNDERLINE.DOUBLE.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has inherited underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and WD_UNDERLINE.DOUBLE.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned True. The subsequent read invokes Read run underline property with the run and returns the boolean True.",
+        "input": "The run and the boolean True.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and True.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned False. The subsequent read invokes Read run underline property with the run and returns the boolean False.",
+        "input": "The run and the boolean False.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and False.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned None. The subsequent read invokes Read run underline property with the run and returns None.",
+        "input": "The run and None.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and None.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned WD_UNDERLINE.SINGLE. The subsequent read invokes Read run underline property with the run and returns the boolean True.",
+        "input": "The run and WD_UNDERLINE.SINGLE.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and WD_UNDERLINE.SINGLE.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The run's underline property is assigned WD_UNDERLINE.DOUBLE. The subsequent read invokes Read run underline property with the run and returns WD_UNDERLINE.DOUBLE.",
+        "input": "The run and WD_UNDERLINE.DOUBLE.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The run initially has single underline. A spy delegates calls to the separately verified Read run underline property operation.",
+        "status": "active",
+        "steps": [
+          "Execute Set run underline property processing with the run and WD_UNDERLINE.DOUBLE.",
+          "Request a subsequent read through the processing step."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

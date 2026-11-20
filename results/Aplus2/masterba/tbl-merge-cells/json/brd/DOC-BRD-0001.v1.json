@@ -1,0 +1,156 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "For a 3×3 table containing only uniform cells, merging cell 1 with cell 2 must produce the reported row cell text `1\\2 1\\2 3 4 5 6 7 8 9`.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L11-L17",
+        "status": "active",
+        "title": "Merge adjacent uniform cells horizontally"
+      },
+      {
+        "description": "For a 3×3 table containing only uniform cells, merging cell 2 with cell 5 must produce the reported row cell text `1 2\\5 3 4 2\\5 6 7 8 9`.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L11-L18",
+        "status": "active",
+        "title": "Merge adjacent uniform cells vertically"
+      },
+      {
+        "description": "For a 3×3 table containing only uniform cells, merging cell 5 with cell 9 must produce the reported row cell text `1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9`.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L11-L19",
+        "status": "active",
+        "title": "Merge a rectangular range of uniform cells"
+      },
+      {
+        "description": "For the 3×3 table having a horizontal span, merging cell 4 with cell 8 must produce the reported row cell text `1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9`.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L23-L29",
+        "status": "active",
+        "title": "Merge a horizontal span from cell 4 to cell 8"
+      },
+      {
+        "description": "For the 3×3 table having a horizontal span, merging cell 4 with cell 6 must produce the reported row cell text `1 2 3 4\\6 4\\6 4\\6 7 8 9`.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L23-L30",
+        "status": "active",
+        "title": "Merge a horizontal span from cell 4 to cell 6"
+      },
+      {
+        "description": "For the 3×3 table having a horizontal span, merging cell 2 with cell 4 must produce the reported row cell text `1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9`.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L23-L31",
+        "status": "active",
+        "title": "Merge a horizontal span from cell 2 to cell 4"
+      },
+      {
+        "description": "For the 3×3 table having a vertical span, merging cell 5 with cell 9 must produce the reported row cell text `1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9`.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L35-L41",
+        "status": "active",
+        "title": "Merge a vertical span from cell 5 to cell 9"
+      },
+      {
+        "description": "For the 3×3 table having a vertical span, merging cell 2 with cell 5 must produce the reported row cell text `1 2\\5 3 4 2\\5 6 7 2\\5 9`.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L35-L42",
+        "status": "active",
+        "title": "Merge a vertical span from cell 2 to cell 5"
+      },
+      {
+        "description": "For the 3×3 table having a vertical span, merging cell 7 with cell 5 must produce the reported row cell text `1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9`.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L35-L43",
+        "status": "active",
+        "title": "Merge a vertical span from cell 7 to cell 5"
+      },
+      {
+        "description": "For a 3×3 table containing only uniform cells, merging cell 1 with cell 2 must give cell 1 a width of 2.0 inches.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L47-L53",
+        "status": "active",
+        "title": "Set width when merging uniform cells 1 and 2"
+      },
+      {
+        "description": "For a 3×3 table containing only uniform cells, merging cell 1 with cell 5 must give cell 1 a width of 2.0 inches.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L47-L54",
+        "status": "active",
+        "title": "Set width when merging uniform cells 1 and 5"
+      },
+      {
+        "description": "For the 3×3 table having a horizontal span, merging cell 4 with cell 6 must give cell 4 a width of 3.0 inches.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L47-L55",
+        "status": "active",
+        "title": "Set width when extending a horizontal span"
+      },
+      {
+        "description": "For the 3×3 table having a vertical span, merging cell 5 with cell 2 must give cell 2 a width of 1.0 inch.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L47-L56",
+        "status": "active",
+        "title": "Set width when merging a vertical span upward"
+      },
+      {
+        "description": "For the 3×3 table having a vertical span, merging cell 5 with cell 7 must give cell 5 a width of 2.0 inches.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/tbl-merge-cells.md#L47-L57",
+        "status": "active",
+        "title": "Set width when merging a vertical span across columns"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

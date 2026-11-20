@@ -1,0 +1,62 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-SRS-0001#item.3",
+        "reason": "The conditions defining the specified scenario are missing, so the prerequisite for expecting each added-row cell to be 3.0 inches wide cannot be established."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The table has three rows, and the added row contains two cells.",
+        "input": "A request to add a row.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The user has a table with two rows and two columns.",
+        "status": "active",
+        "steps": [
+          "Add a row to the 2 × 2 table.",
+          "Count the rows in the resulting table.",
+          "Count the cells in the added row."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The table has three columns. The added column contains two cells and is 1.0 inch wide.",
+        "input": "A request to add a column with a width of 1.0 inch.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The user has a table with two rows and two columns.",
+        "status": "active",
+        "steps": [
+          "Add a column to the 2 × 2 table with a requested width of 1.0 inch.",
+          "Count the columns in the resulting table.",
+          "Count the cells in the added column.",
+          "Measure the width of the added column."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

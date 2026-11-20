@@ -1,0 +1,413 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The module produces exactly '1\\2 1\\2 3 4 5 6 7 8 9' as the reported row cell text and 2.0 inches as cell 1's width.",
+        "input": "A uniform-cell 3×3 table and the specified pair: cell 1 with cell 2. The collaborator returns the specified text and width.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Uniform-cell table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1\\2 1\\2 3 4 5 6 7 8 9' and cell 1 width 2.0 inches.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2\\5 3 4 2\\5 6 7 8 9' as the reported row cell text.",
+        "input": "A uniform-cell 3×3 table and the specified pair: cell 2 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Uniform-cell table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2\\5 3 4 2\\5 6 7 8 9'.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9' as the reported row cell text.",
+        "input": "A uniform-cell 3×3 table and the specified pair: cell 5 with cell 9.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Uniform-cell table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9'.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The module produces 2.0 inches as cell 1's width. No reported row cell text assertion is made for this operation.",
+        "input": "A uniform-cell 3×3 table and the specified pair: cell 1 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Uniform-cell table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return cell 1 width 2.0 inches.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1\\2 1\\2 3 4 5 6 7 8 9', and cell 1's width is exactly 2.0 inches.",
+        "input": "The uniform-cell 3×3 fixture and the specified pair: cell 1 with cell 2.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Uniform-cell table merge processing in isolation. Execution requires the customer-defined uniform-cell fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2\\5 3 4 2\\5 6 7 8 9'.",
+        "input": "The uniform-cell 3×3 fixture and the specified pair: cell 2 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Uniform-cell table merge processing in isolation. Execution requires the customer-defined uniform-cell fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9'.",
+        "input": "The uniform-cell 3×3 fixture and the specified pair: cell 5 with cell 9.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Uniform-cell table merge processing in isolation. Execution requires the customer-defined uniform-cell fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Cell 1's width is exactly 2.0 inches. No reported row cell text assertion is made for this operation.",
+        "input": "The uniform-cell 3×3 fixture and the specified pair: cell 1 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Uniform-cell table merge processing in isolation. Execution requires the customer-defined uniform-cell fixture; its definition remains open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9' as the reported row cell text.",
+        "input": "A 3×3 table having a horizontal span and the specified pair: cell 4 with cell 8.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Horizontal-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9'.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2 3 4\\6 4\\6 4\\6 7 8 9' as the reported row cell text and 3.0 inches as cell 4's width.",
+        "input": "A 3×3 table having a horizontal span and the specified pair: cell 4 with cell 6.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Horizontal-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2 3 4\\6 4\\6 4\\6 7 8 9' and cell 4 width 3.0 inches.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9' as the reported row cell text.",
+        "input": "A 3×3 table having a horizontal span and the specified pair: cell 2 with cell 4.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Horizontal-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9'.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9'.",
+        "input": "The horizontal-span 3×3 fixture and the specified pair: cell 4 with cell 8.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Horizontal-span table merge processing in isolation. Execution requires the customer-defined horizontal-span fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2 3 4\\6 4\\6 4\\6 7 8 9', and cell 4's width is exactly 3.0 inches.",
+        "input": "The horizontal-span 3×3 fixture and the specified pair: cell 4 with cell 6.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Horizontal-span table merge processing in isolation. Execution requires the customer-defined horizontal-span fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9'.",
+        "input": "The horizontal-span 3×3 fixture and the specified pair: cell 2 with cell 4.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Horizontal-span table merge processing in isolation. Execution requires the customer-defined horizontal-span fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9' as the reported row cell text.",
+        "input": "A 3×3 table having a vertical span and the specified pair: cell 5 with cell 9.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Vertical-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9'.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2\\5 3 4 2\\5 6 7 2\\5 9' as the reported row cell text.",
+        "input": "A 3×3 table having a vertical span and the specified pair: cell 2 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Vertical-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2\\5 3 4 2\\5 6 7 2\\5 9' for this specified operation.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The module produces exactly '1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9' as the reported row cell text.",
+        "input": "A 3×3 table having a vertical span and the specified pair: cell 7 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Vertical-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return reported row cell text '1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9' for this specified operation.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The module produces 1.0 inch as cell 2's width. No reported row cell text assertion is made for this operation.",
+        "input": "A 3×3 table having a vertical span and the specified pair: cell 5 with cell 2.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Vertical-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return cell 2 width 1.0 inch for this specified operation.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The module produces 2.0 inches as cell 5's width. No reported row cell text assertion is made for this operation.",
+        "input": "A 3×3 table having a vertical span and the specified pair: cell 5 with cell 7.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Isolate the Vertical-span table merge module using a stub for its processing collaborator.",
+        "status": "active",
+        "steps": [
+          "Configure the collaborator to return cell 5 width 2.0 inches for this specified operation.",
+          "Invoke the module's merge operation with the table and specified pair."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9'.",
+        "input": "The vertical-span 3×3 fixture and the specified pair: cell 5 with cell 9.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Vertical-span table merge processing in isolation. Execution requires the customer-defined vertical-span fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2\\5 3 4 2\\5 6 7 2\\5 9'.",
+        "input": "The vertical-span 3×3 fixture and the specified pair: cell 2 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Vertical-span table merge processing in isolation. Execution requires the customer-defined vertical-span fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The reported row cell text is exactly '1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9'.",
+        "input": "The vertical-span 3×3 fixture and the specified pair: cell 7 with cell 5.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Vertical-span table merge processing in isolation. Execution requires the customer-defined vertical-span fixture and reported-text collection method; their definitions remain open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Cell 2's width is exactly 1.0 inch. No reported row cell text assertion is made for this operation.",
+        "input": "The vertical-span 3×3 fixture and the specified pair: cell 5 with cell 2.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Vertical-span table merge processing in isolation. Execution requires the customer-defined vertical-span fixture; its definition remains open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Cell 5's width is exactly 2.0 inches. No reported row cell text assertion is made for this operation.",
+        "input": "The vertical-span 3×3 fixture and the specified pair: cell 5 with cell 7.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Exercise Vertical-span table merge processing in isolation. Execution requires the customer-defined vertical-span fixture; its definition remains open.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with the fixture and specified pair."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

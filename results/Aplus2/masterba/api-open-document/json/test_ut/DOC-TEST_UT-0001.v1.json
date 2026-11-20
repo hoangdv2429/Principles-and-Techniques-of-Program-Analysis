@@ -1,0 +1,61 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.3",
+        "reason": "no measurable criterion: the identity of the default document or the rule determining it is missing pending customer answer Q-0001, so the expected opened document cannot be established."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.4",
+        "reason": "no measurable criterion: the identity of the default document or the rule determining it is missing pending customer answer Q-0001, so the successful opening output cannot be established; request validation and failure outcomes are also unspecified."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The document opened for the developer is the specified .docx document, with its identifiable content.",
+        "input": "The developer's specified .docx document.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid .docx document with identifiable content is available and can be opened successfully.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public operation to open the specified .docx document.",
+          "Check the identity and content of the opened document."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The successful opening branch opens the specified .docx document for the developer, with its identifiable content.",
+        "input": "The developer's specified valid .docx document.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid .docx document with identifiable content is available, and successful opening is possible.",
+        "status": "active",
+        "steps": [
+          "Supply the specified .docx document to the processing step.",
+          "Execute the processing step through its successful opening branch.",
+          "Check the identity and content of the opened document."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

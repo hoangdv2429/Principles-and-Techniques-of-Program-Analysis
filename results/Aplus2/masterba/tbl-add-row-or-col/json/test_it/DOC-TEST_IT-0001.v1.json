@@ -1,0 +1,51 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The receiving function returns a table with three rows. The added row contains two cells.",
+        "input": "The 2 × 2 table and a request to add a row.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table with two rows and two columns is available to the integration caller.",
+        "status": "active",
+        "steps": [
+          "Pass the table and add-row request from the integration caller to DOC-BASIC_DESIGN-0001#item.1.",
+          "Inspect the table returned by DOC-BASIC_DESIGN-0001#item.1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The receiving function returns a table with three columns. The added column contains two cells and is 1.0 inch wide.",
+        "input": "The 2 × 2 table and a request to add a column with a width of 1.0 inch.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table with two rows and two columns is available to the integration caller.",
+        "status": "active",
+        "steps": [
+          "Pass the table and column-addition request with the requested width of 1.0 inch from the integration caller to DOC-BASIC_DESIGN-0001#item.2.",
+          "Inspect the table returned by DOC-BASIC_DESIGN-0001#item.2."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

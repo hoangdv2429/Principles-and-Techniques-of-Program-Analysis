@@ -1,0 +1,316 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "The tester shall add a comment to an empty comment collection and verify that its identifier is 0.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "A comment created in an empty comment collection shall have identifier 0.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall create a comment and verify that it contains exactly one paragraph.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "A newly created comment shall contain exactly one paragraph.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall create a comment and verify that its initial paragraph uses the CommentText style.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The initial paragraph of a newly created comment shall use the CommentText style.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a comment to an empty comment collection and verify that the collection contains exactly one comment.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "Adding a comment to an empty comment collection shall leave the collection containing exactly one comment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a comment to an empty comment collection, retrieve the comment using identifier 0, and verify that it is the same comment.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "After adding a comment to an empty comment collection, the system shall allow the developer to retrieve that same comment using identifier 0.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall verify that a comment can be created with a specified author.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "The system shall allow the developer to specify an author when creating a comment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall create a comment with a specified author and verify that its recorded author matches the supplied author.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "A comment created with a specified author shall record the supplied author.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall verify that a comment can be created with specified initials.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "The system shall allow the developer to specify initials when creating a comment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall create a comment with specified initials and verify that its recorded initials match the supplied initials.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "A comment created with specified initials shall record the supplied initials.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph with specified text and style to a default comment and verify that the provided access refers to the newly added paragraph.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "When the developer adds a paragraph with specified text and style to a default comment, the system shall provide access to the newly added paragraph.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph with specified text and style to a default comment and verify that the comment contains exactly two paragraphs.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Adding a paragraph with specified text and style to a default comment shall result in the comment containing exactly two paragraphs.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph with specified text to a comment and verify that the added paragraph contains the supplied text.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "A paragraph added to a comment with specified text shall contain that text.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph with a specified style to a comment and verify that the added paragraph uses the supplied style.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "A paragraph added to a comment with a specified style shall use that style.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph with specified text and style to a comment and verify that it is the last paragraph in the comment.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "A paragraph added to a comment with specified text and style shall be the last paragraph in the comment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph without specifying text or style to a default comment and verify that the provided access refers to the newly added paragraph.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "When the developer adds a paragraph without specifying text or style to a default comment, the system shall provide access to the newly added paragraph.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph without specifying text or style to a default comment and verify that the comment contains exactly two paragraphs.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "Adding a paragraph without specifying text or style to a default comment shall result in the comment containing exactly two paragraphs.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph without specifying text or style to a comment and verify that the added paragraph has empty text.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "A paragraph added to a comment without specifying text or style shall have empty text.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph without specifying text or style to a comment and verify that the added paragraph uses the CommentText style.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "A paragraph added to a comment without specifying text or style shall use the CommentText style.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add a paragraph without specifying text or style to a comment and verify that it is the last paragraph in the comment.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "A paragraph added to a comment without specifying text or style shall be the last paragraph in the comment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall verify that an image can be added within a text run in a newly added paragraph of a default comment.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The system shall allow the developer to add an image within a text run in a newly added paragraph of a default comment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall add an image within a text run in a newly added paragraph of a default comment and verify that the run's content consists of a single picture drawing.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "After an image is added within a text run in a newly added paragraph of a default comment, the run's content shall consist of a single picture drawing.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall verify that a new author can be assigned to an existing comment.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "The system shall allow the developer to change an existing comment's author.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall change an existing comment's author and verify that the comment reports the newly assigned author.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "After an existing comment's author is changed, the comment shall report the newly assigned author.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall verify that new initials can be assigned to an existing comment.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "The system shall allow the developer to change an existing comment's initials.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall change an existing comment's initials and verify that the comment reports the newly assigned initials.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "After an existing comment's initials are changed, the comment shall report the newly assigned initials.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

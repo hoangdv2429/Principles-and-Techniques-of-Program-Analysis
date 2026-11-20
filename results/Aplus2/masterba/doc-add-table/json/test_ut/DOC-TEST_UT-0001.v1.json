@@ -1,0 +1,81 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The target document contains the added table with exactly 2 rows and 2 columns, style 'Normal Table', both columns 3.0 inches wide and all four cells 3.0 inches wide.",
+        "input": "The target document, row count 2 and column count 2, with no style supplied.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document is blank.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public table addition operation with the supplied inputs."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The registration step adds a table to the target document with exactly 2 rows and 2 columns, style 'Normal Table', both columns 3.0 inches wide and all four cells 3.0 inches wide.",
+        "input": "The target document, row count 2 and column count 2, with no style supplied.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document is blank.",
+        "status": "active",
+        "steps": [
+          "Execute the table addition processing step with the supplied inputs."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The target document contains the added table with exactly 2 rows and 2 columns and style 'Table Grid'.",
+        "input": "The target document, row count 2, column count 2 and specified style 'Table Grid'.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document has built-in styles, including 'Table Grid'.",
+        "status": "active",
+        "steps": [
+          "Invoke the module's public table addition operation with the supplied inputs."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The registration step adds a table to the target document with exactly 2 rows and 2 columns and style 'Table Grid'.",
+        "input": "The target document, row count 2, column count 2 and specified style 'Table Grid'.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document has built-in styles, including 'Table Grid'.",
+        "status": "active",
+        "steps": [
+          "Execute the specified-style table addition processing step with the supplied inputs."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

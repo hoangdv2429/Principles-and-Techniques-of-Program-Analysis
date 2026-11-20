@@ -1,0 +1,300 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The enabled fixture is reported as enabled and the disabled fixture is reported as disabled.",
+        "input": "Each fixture; status request.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Section fixtures have known enabled and disabled distinct first-page header and footer settings.",
+        "status": "active",
+        "steps": [
+          "As a developer, request the distinct first-page header and footer status for each fixture."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Both sections report enabled status.",
+        "input": "Enable distinct first-page headers and footers for each fixture.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate section fixtures initially have the setting enabled and disabled.",
+        "status": "active",
+        "steps": [
+          "As a developer, enable distinct first-page headers and footers for each section.",
+          "Read each section's reported status."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Both sections report disabled status.",
+        "input": "Disable distinct first-page headers and footers for each fixture.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate section fixtures initially have the setting enabled and disabled.",
+        "status": "active",
+        "steps": [
+          "As a developer, disable distinct first-page headers and footers for each section.",
+          "Read each section's reported status."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Each accessed even-page footer, even-page header, first-page footer and first-page header is the requested type belonging to the selected section. Each accessed footer and header belongs to the selected section.",
+        "input": "Each selected section and each supported header or footer type.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document has multiple sections with available, independently identifiable even-page footers, even-page headers, first-page footers, first-page headers, footers and headers.",
+        "status": "active",
+        "steps": [
+          "As a developer, request access to each supported header or footer type for each selected section.",
+          "Inspect the identity of each accessed header or footer."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "For each section, the accessed paragraphs and tables match those belonging to that section, with none missing and none belonging exclusively to other sections. Ordering is not assessed.",
+        "input": "Each section in the document.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A multi-section document contains known, distinguishable nonempty paragraph and table collections in each section.",
+        "status": "active",
+        "steps": [
+          "As a developer, access the paragraphs of each selected section.",
+          "Compare the accessed paragraph membership with the fixture.",
+          "Access the tables of each selected section.",
+          "Compare the accessed table membership with the fixture."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Each reported behavior matches the fixture: continuous, new column, new page, even page or odd page respectively.",
+        "input": "Each section; start behavior request.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Five sections have known start settings: continuous, new column, new page, even page and odd page.",
+        "status": "active",
+        "steps": [
+          "As a developer, read each section's start behavior."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The section reports starting on a new page after the first change and starting on an odd page after the second change.",
+        "input": "New page, then odd page.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The selected section initially starts continuously.",
+        "status": "active",
+        "steps": [
+          "As a developer, change the section's start behavior to new page.",
+          "Read the section's start behavior.",
+          "Change the section's start behavior to odd page.",
+          "Read the section's start behavior."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The reported behavior is starting on a new page.",
+        "input": "Reset start behavior.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The selected section starts in a new column.",
+        "status": "active",
+        "steps": [
+          "As a developer, reset the section's start behavior.",
+          "Read the section's start behavior."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The reported width is 8.5 inches and the reported height is 11 inches.",
+        "input": "Page width and height requests.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The acceptance scenario section has known page width of 8.5 inches and page height of 11 inches.",
+        "status": "active",
+        "steps": [
+          "As a developer, read the section's page width.",
+          "Read the section's page height."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The width read immediately after setting width is 11 inches. The height read immediately after setting height is 8.5 inches.",
+        "input": "Page width 11 inches; page height 8.5 inches.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A selected section is available for changing dimensions.",
+        "status": "active",
+        "steps": [
+          "As a developer, set the section's page width to 11 inches.",
+          "Read the section's page width.",
+          "Set the section's page height to 8.5 inches.",
+          "Read the section's page height."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The landscape section reports landscape and the portrait section reports portrait.",
+        "input": "Orientation requests for both sections.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two section fixtures have known landscape and portrait orientations respectively.",
+        "status": "active",
+        "steps": [
+          "As a developer, read each section's orientation."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The section reports landscape after the first change and portrait after the second change.",
+        "input": "Landscape, then portrait.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The selected section has portrait orientation.",
+        "status": "active",
+        "steps": [
+          "As a developer, change the section's orientation to landscape.",
+          "Read the section's orientation.",
+          "Change the section's orientation to portrait.",
+          "Read the section's orientation."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24"
+        ]
+      },
+      {
+        "expected": "The reported orientation is portrait.",
+        "input": "Reset orientation.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The selected section has landscape orientation.",
+        "status": "active",
+        "steps": [
+          "As a developer, reset the section's orientation.",
+          "Read the section's orientation."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.25"
+        ]
+      },
+      {
+        "expected": "Reported margins in inches are left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75.",
+        "input": "Each of the seven margin read requests.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The acceptance scenario section has known margins: left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "As a developer, read each specified margin of the section."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "Each immediate read reports the value just set: left 1.0, right 1.25, top 0.75, bottom 1.5, header 0.25, footer 0.5 and gutter 0.25 inches.",
+        "input": "Margin/value pairs in inches: left/1.0, right/1.25, top/0.75, bottom/1.5, header/0.25, footer/0.5 and gutter/0.25.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A selected section is available for changing margins.",
+        "status": "active",
+        "steps": [
+          "As a developer, set each specified margin to its input value.",
+          "Immediately after each setting, read the margin just set."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

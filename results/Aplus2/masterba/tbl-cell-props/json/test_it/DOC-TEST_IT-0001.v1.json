@@ -1,0 +1,178 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Obtain table cell layout-grid span returns 1, 2, and 4 respectively.",
+        "input": "The three table cells.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Three table-cell fixtures span 1, 2, and 4 layout-grid cells respectively.",
+        "status": "active",
+        "steps": [
+          "Pass the cell spanning 1 layout-grid cell from the fixture to Obtain table cell layout-grid span.",
+          "Pass the cell spanning 2 layout-grid cells from the fixture to Obtain table cell layout-grid span.",
+          "Pass the cell spanning 4 layout-grid cells from the fixture to Obtain table cell layout-grid span."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Identify table cell vertical alignment reports inherited, bottom, and center respectively. For the inherited cell, it reports the inherited state without substituting an effective alignment.",
+        "input": "The three table cells.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Three table-cell fixtures have inherited, bottom, and center vertical alignment respectively.",
+        "status": "active",
+        "steps": [
+          "Pass the cell with inherited vertical alignment from the fixture to Identify table cell vertical alignment.",
+          "Pass the cell with bottom vertical alignment from the fixture to Identify table cell vertical alignment.",
+          "Pass the cell with center vertical alignment from the fixture to Identify table cell vertical alignment."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Change table cell vertical alignment updates the cell to bottom, and Identify table cell vertical alignment reports bottom for the updated cell.",
+        "input": "The table cell and a request to change its vertical alignment to bottom.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table cell has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Pass the cell and the bottom-alignment request to Change table cell vertical alignment.",
+          "Pass the cell updated by Change table cell vertical alignment to Identify table cell vertical alignment."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Change table cell vertical alignment updates the cell to center, and Identify table cell vertical alignment reports center for the updated cell.",
+        "input": "The table cell and a request to change its vertical alignment to center.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table cell has bottom vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Pass the cell and the center-alignment request to Change table cell vertical alignment.",
+          "Pass the cell updated by Change table cell vertical alignment to Identify table cell vertical alignment."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The clear operation removes the explicit center setting, and Identify table cell vertical alignment reports inherited for the cell.",
+        "input": "The table cell and a request to clear explicit vertical alignment.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table cell has explicit center vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Pass the cell and the clear request to Clear table cell explicit vertical alignment.",
+          "Pass the cell after the clear operation to Identify table cell vertical alignment."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The clear operation preserves inherited vertical alignment, and Identify table cell vertical alignment reports inherited.",
+        "input": "The table cell and a request to clear explicit vertical alignment.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table cell already has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Pass the cell and the clear request to Clear table cell explicit vertical alignment.",
+          "Pass the cell after the clear operation to Identify table cell vertical alignment."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Obtain table cell explicit width indicates the absence of an explicit width for the first cell and reports an explicit width of 1 inch for the second cell.",
+        "input": "The two table cells.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "One table-cell fixture has no explicit width setting, and another has an explicit width of 1 inch.",
+        "status": "active",
+        "steps": [
+          "Pass the cell with no explicit width from the fixture to Obtain table cell explicit width.",
+          "Pass the cell with an explicit width of 1 inch from the fixture to Obtain table cell explicit width."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Set table cell explicit width sets the cell's explicit width to 1 inch, and Obtain table cell explicit width reports 1 inch for the updated cell.",
+        "input": "The table cell and a request to set its explicit width to 1 inch.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table cell has no explicit width setting.",
+        "status": "active",
+        "steps": [
+          "Pass the cell and the 1-inch width request to Set table cell explicit width.",
+          "Pass the cell updated by Set table cell explicit width to Obtain table cell explicit width."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Set table cell explicit width changes the cell's explicit width to 1 inch, and Obtain table cell explicit width reports 1 inch for the updated cell.",
+        "input": "The table cell and a request to set its explicit width to 1 inch.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A table cell has an explicit width of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the cell and the 1-inch width request to Set table cell explicit width.",
+          "Pass the cell updated by Set table cell explicit width to Obtain table cell explicit width."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

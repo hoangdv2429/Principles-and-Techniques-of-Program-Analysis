@@ -1,0 +1,36 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "A developer must be able to open a specified .docx document.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/api-open-document.md#L11-L13",
+        "status": "active",
+        "title": "Open a specified document"
+      },
+      {
+        "description": "A developer must be able to open the default document.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/api-open-document.md#L17-L17",
+        "status": "active",
+        "title": "Open the default document"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

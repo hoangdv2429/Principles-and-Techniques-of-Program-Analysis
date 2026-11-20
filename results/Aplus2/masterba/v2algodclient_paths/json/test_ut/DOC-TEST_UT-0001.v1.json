@@ -1,0 +1,1119 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned pending transaction information corresponds to T, not U.",
+        "input": "Transaction ID T.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module uses a controlled source containing distinct pending transaction information for valid transaction IDs T and U.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(T).",
+          "Compare the returned information with the source information associated with T."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned pending transaction information corresponds to T, not U.",
+        "input": "Transaction ID T.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has a controlled source containing distinct pending transaction information for valid transaction IDs T and U.",
+        "status": "active",
+        "steps": [
+          "Execute the retrieval processing step with T.",
+          "Compare the result with the source information associated with T."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Each result contains only pending transaction information from its fixture and has a count no greater than M. This holds with availability just below, at, and just above M.",
+        "input": "Maximum M, separately with each available-record fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "M is a valid supplied maximum greater than one. The isolated module has controlled pending transaction fixtures containing M-1, M, and M+1 available records.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(M) with M-1 available records.",
+          "Invoke retrieve(M) with M available records.",
+          "Invoke retrieve(M) with M+1 available records."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Each result contains pending transaction information from its fixture and has a count no greater than M for availability just below, at, and just above M.",
+        "input": "Maximum M, separately with each available-record fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "M is a valid supplied maximum greater than one. The isolated processing step has controlled pending transaction fixtures containing M-1, M, and M+1 available records.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with maximum M and M-1 available records.",
+          "Execute the processing step with maximum M and M available records.",
+          "Execute the processing step with maximum M and M+1 available records."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Every returned transaction corresponds to A, and each result count is no greater than M. No transaction belonging only to B is returned.",
+        "input": "Account A and maximum M, separately with each fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A and B are valid accounts. M is a valid maximum greater than one. The isolated module has fixtures containing M-1, M, or M+1 pending transactions for A, plus distinguishable pending transactions for B.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(A, M) with M-1 pending transactions for A.",
+          "Invoke retrieve(A, M) with M pending transactions for A.",
+          "Invoke retrieve(A, M) with M+1 pending transactions for A."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The supplied-maximum branch returns only pending transactions corresponding to A, with a count no greater than M in every fixture.",
+        "input": "Account A and maximum M, separately with each fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A and B are valid accounts. M is a valid maximum greater than one. The isolated processing step has fixtures containing M-1, M, or M+1 pending transactions for A, plus distinguishable pending transactions for B.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with A, M, and M-1 available transactions for A.",
+          "Execute the processing step with A, M, and M available transactions for A.",
+          "Execute the processing step with A, M, and M+1 available transactions for A."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned status originates after R; it is not the status originating at or before R.",
+        "input": "Block round R.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "R is a valid available block round. The isolated module has a controlled status source with distinguishable status originating after R and status originating at or before R.",
+        "status": "active",
+        "steps": [
+          "Invoke obtain(R).",
+          "Check the provenance of the returned status against the controlled source."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned status originates after R, rather than at or before R.",
+        "input": "Block round R.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "R is a valid available block round. The isolated processing step has a controlled source with distinguishable status originating after R and status originating at or before R.",
+        "status": "active",
+        "steps": [
+          "Execute the status retrieval processing step with R.",
+          "Check the provenance of the returned status against the controlled source."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A, and created application parameters are absent.",
+        "input": "Account A; exclusion of created application parameters.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has information for valid accounts A and B. A's fixture contains created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve with A and the created application parameters exclusion.",
+          "Inspect the returned account association and created application parameters."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A, and created asset parameters are absent.",
+        "input": "Account A; exclusion of created asset parameters.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has information for valid accounts A and B. A's fixture contains created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve with A and the created asset parameters exclusion.",
+          "Inspect the returned account association and created asset parameters."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A. Both created application parameters and created asset parameters are absent.",
+        "input": "Account A; both parameter exclusions together.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has information for valid account A containing both created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve with A and both parameter exclusions.",
+          "Inspect the returned information for both sets of parameters."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A, and created application parameters are absent.",
+        "input": "Account A; exclusion of created application parameters.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has information for valid accounts A and B. A's information contains created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with A and the created application parameters exclusion.",
+          "Inspect the returned account association and created application parameters."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A, and created asset parameters are absent.",
+        "input": "Account A; exclusion of created asset parameters.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has information for valid accounts A and B. A's information contains created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with A and the created asset parameters exclusion.",
+          "Inspect the returned account association and created asset parameters."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to A. Both created application parameters and created asset parameters are absent.",
+        "input": "Account A; both parameter exclusions together.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has information for valid account A containing both created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with A and both parameter exclusions.",
+          "Inspect the returned information for both sets of parameters."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The result is only the header corresponding to R; block content beyond that header is absent.",
+        "input": "Round R; header-only selected.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinguishable blocks and headers for valid available rounds R and S. The block for R contains content beyond its header.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve with R and header-only selected.",
+          "Compare the result with the controlled header for R."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The result is the block corresponding to R.",
+        "input": "Round R; header-only explicitly not selected.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinguishable blocks for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve with R and header-only not selected.",
+          "Compare the result with the controlled block for R."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The selected branch returns only the header corresponding to R, without block content beyond that header.",
+        "input": "Round R; header-only selected.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinguishable blocks and headers for valid available rounds R and S. The block for R contains content beyond its header.",
+        "status": "active",
+        "steps": [
+          "Execute the block retrieval processing step with R and header-only selected.",
+          "Compare the result with the controlled header for R."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The not-selected branch returns the block corresponding to R.",
+        "input": "Round R; header-only explicitly not selected.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinguishable blocks for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Execute the block retrieval processing step with R and header-only not selected.",
+          "Compare the result with the controlled block for R."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned asset corresponds to X, not Y.",
+        "input": "Asset ID X.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has a controlled source containing distinguishable assets for valid asset IDs X and Y.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(X).",
+          "Compare the returned asset with the source asset associated with X."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The returned asset corresponds to X, not Y.",
+        "input": "Asset ID X.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has a controlled source containing distinguishable assets for valid asset IDs X and Y.",
+        "status": "active",
+        "steps": [
+          "Execute the asset retrieval processing step with X.",
+          "Compare the returned asset with the source asset associated with X."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The returned application corresponds to P, not Q.",
+        "input": "Application ID P.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has a controlled source containing distinguishable applications for valid application IDs P and Q.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(P).",
+          "Compare the returned application with the source application associated with P."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The returned application corresponds to P, not Q.",
+        "input": "Application ID P.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has a controlled source containing distinguishable applications for valid application IDs P and Q.",
+        "status": "active",
+        "steps": [
+          "Execute the application retrieval processing step with P.",
+          "Compare the returned application with the source application associated with P."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned box matches name N and belongs to P; neither P's box K nor Q's box N is returned.",
+        "input": "Application P and box name N.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has valid applications P and Q. Its controlled source contains distinguishable boxes named N and K in P and a box named N in Q. All identifiers and names are valid.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(P, N).",
+          "Compare the returned box with the source boxes."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned box matches both P and N; it is neither P's box K nor Q's box N.",
+        "input": "Application P and box name N.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has valid applications P and Q. Its source contains distinguishable boxes named N and K in P and a box named N in Q. All identifiers and names are valid.",
+        "status": "active",
+        "steps": [
+          "Execute the box retrieval processing step with P and N.",
+          "Compare the returned box with the source boxes."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "Every returned box belongs to P, and each result count is no greater than M for availability just below, at, and just above M.",
+        "input": "Application P and maximum M, separately with each fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "P and Q are valid applications. M is a valid maximum greater than one. The isolated module has fixtures containing M-1, M, or M+1 boxes belonging to P, plus distinguishable boxes belonging to Q.",
+        "status": "active",
+        "steps": [
+          "Invoke list(P, M) with M-1 available boxes for P.",
+          "Invoke list(P, M) with M available boxes for P.",
+          "Invoke list(P, M) with M+1 available boxes for P."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The supplied-maximum branch returns only boxes belonging to P, with a result count no greater than M in every fixture.",
+        "input": "Application P and maximum M, separately with each fixture.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "P and Q are valid applications. M is a valid maximum greater than one. The isolated processing step has fixtures containing M-1, M, or M+1 boxes for P, plus distinguishable boxes for Q.",
+        "status": "active",
+        "steps": [
+          "Execute the listing processing step with P, M, and M-1 available boxes for P.",
+          "Execute the listing processing step with P, M, and M available boxes for P.",
+          "Execute the listing processing step with P, M, and M+1 available boxes for P."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The result corresponds to both A and X; information for (B, X) or (A, Y) is not substituted.",
+        "input": "Account A and associated asset ID X.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinct information for valid associated account-asset pairs (A, X), (B, X), and (A, Y).",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(A, X).",
+          "Compare the result with the controlled information for each pair."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The result corresponds to both A and X, rather than either distractor pair.",
+        "input": "Account A and associated asset ID X.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinct information for valid associated account-asset pairs (A, X), (B, X), and (A, Y).",
+        "status": "active",
+        "steps": [
+          "Execute the account asset information processing step with A and X.",
+          "Compare the result with the controlled information for each pair."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The result corresponds to both A and P; information for (B, P) or (A, Q) is not substituted.",
+        "input": "Account A and associated application ID P.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinct information for valid associated account-application pairs (A, P), (B, P), and (A, Q).",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(A, P).",
+          "Compare the result with the controlled information for each pair."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The result corresponds to both A and P, rather than either distractor pair.",
+        "input": "Account A and associated application ID P.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinct information for valid associated account-application pairs (A, P), (B, P), and (A, Q).",
+        "status": "active",
+        "steps": [
+          "Execute the account application information processing step with A and P.",
+          "Compare the result with the controlled information for each pair."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.24"
+        ]
+      },
+      {
+        "expected": "Proof resolution uses sha512_256, and the returned proof corresponds to both T and R.",
+        "input": "Transaction T, round R, hash type sha512_256.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has a controlled proof source with an available sha512_256 proof for valid transaction T and round R, distinguishable from proofs for other transactions or rounds. The source exposes which hash type was used.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(T, R, sha512_256).",
+          "Inspect the hash type used for proof resolution.",
+          "Compare the result with the controlled proof for T and R."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.25"
+        ]
+      },
+      {
+        "expected": "The supplied-sha512_256 branch uses sha512_256 and returns the proof corresponding to both T and R.",
+        "input": "Transaction T, round R, hash type sha512_256.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has a controlled proof source with an available sha512_256 proof for valid transaction T and round R, distinguishable from proofs for other transactions or rounds. The source exposes which hash type was used.",
+        "status": "active",
+        "steps": [
+          "Execute the transaction proof processing step with T, R, and sha512_256.",
+          "Inspect the hash type used for proof resolution.",
+          "Compare the result with the controlled proof for T and R."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.26"
+        ]
+      },
+      {
+        "expected": "The returned light block header proof corresponds to R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinguishable light block header proofs for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(R).",
+          "Compare the returned proof with the controlled proof associated with R."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.27"
+        ]
+      },
+      {
+        "expected": "The returned light block header proof corresponds to R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinguishable light block header proofs for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Execute the light block header proof processing step with R.",
+          "Compare the returned proof with the controlled proof associated with R."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.28"
+        ]
+      },
+      {
+        "expected": "The returned state proof corresponds to R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinguishable state proofs for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(R).",
+          "Compare the returned proof with the controlled proof associated with R."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.29"
+        ]
+      },
+      {
+        "expected": "The returned state proof corresponds to R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinguishable state proofs for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Execute the state proof processing step with R.",
+          "Compare the returned proof with the controlled proof associated with R."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.30"
+        ]
+      },
+      {
+        "expected": "The returned block hash is the hash for R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.37",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has a controlled source containing distinguishable block hashes for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Invoke look up(R).",
+          "Compare the returned hash with the controlled hash associated with R."
+        ],
+        "test_id": "TC-UT-0037",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.31"
+        ]
+      },
+      {
+        "expected": "The returned block hash is the hash for R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.38",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has a controlled source containing distinguishable block hashes for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Execute the block hash lookup processing step with R.",
+          "Compare the returned hash with the controlled hash associated with R."
+        ],
+        "test_id": "TC-UT-0038",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.32"
+        ]
+      },
+      {
+        "expected": "The returned ledger state delta corresponds to R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.39",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinguishable ledger state deltas for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(R).",
+          "Compare the returned delta with the controlled delta associated with R."
+        ],
+        "test_id": "TC-UT-0039",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.33"
+        ]
+      },
+      {
+        "expected": "The returned ledger state delta corresponds to R, not S.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.40",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinguishable ledger state deltas for valid available rounds R and S.",
+        "status": "active",
+        "steps": [
+          "Execute the ledger state delta processing step with R.",
+          "Compare the returned delta with the controlled delta associated with R."
+        ],
+        "test_id": "TC-UT-0040",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.34"
+        ]
+      },
+      {
+        "expected": "The synchronization round is set to R after each invocation, including when replacing S.",
+        "input": "Set operation with round R.",
+        "item_id": "DOC-TEST_UT-0001#item.41",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module uses an inspectable controlled synchronization round state holder. R and S are distinct valid rounds. Run separately with no round set and with S already set.",
+        "status": "active",
+        "steps": [
+          "Invoke set(R) from each prepared state.",
+          "Inspect the synchronization round in the controlled state holder after each invocation."
+        ],
+        "test_id": "TC-UT-0041",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.35"
+        ]
+      },
+      {
+        "expected": "The returned synchronization round equals R.",
+        "input": "Retrieve operation.",
+        "item_id": "DOC-TEST_UT-0001#item.42",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module's controlled state holder has synchronization round R set, where R is valid.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve().",
+          "Compare the returned round with R."
+        ],
+        "test_id": "TC-UT-0042",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.35"
+        ]
+      },
+      {
+        "expected": "No synchronization round remains set.",
+        "input": "Unset operation.",
+        "item_id": "DOC-TEST_UT-0001#item.43",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module uses an inspectable controlled state holder with synchronization round R set.",
+        "status": "active",
+        "steps": [
+          "Invoke unset().",
+          "Inspect whether a synchronization round remains set in the controlled state holder."
+        ],
+        "test_id": "TC-UT-0043",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.35"
+        ]
+      },
+      {
+        "expected": "The synchronization round equals R after each execution, including when replacing S.",
+        "input": "Set operation with round R.",
+        "item_id": "DOC-TEST_UT-0001#item.44",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step uses an inspectable controlled synchronization round state holder. R and S are distinct valid rounds. Run separately with no round set and with S already set.",
+        "status": "active",
+        "steps": [
+          "Execute the set branch with R from each prepared state.",
+          "Inspect the synchronization round in the controlled state holder after each execution."
+        ],
+        "test_id": "TC-UT-0044",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.36"
+        ]
+      },
+      {
+        "expected": "The returned synchronization round equals R.",
+        "input": "Retrieve operation.",
+        "item_id": "DOC-TEST_UT-0001#item.45",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step's controlled state holder has valid synchronization round R set.",
+        "status": "active",
+        "steps": [
+          "Execute the retrieve branch.",
+          "Compare the returned round with R."
+        ],
+        "test_id": "TC-UT-0045",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.36"
+        ]
+      },
+      {
+        "expected": "No synchronization round remains set.",
+        "input": "Unset operation.",
+        "item_id": "DOC-TEST_UT-0001#item.46",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step uses an inspectable controlled state holder with synchronization round R set.",
+        "status": "active",
+        "steps": [
+          "Execute the unset branch.",
+          "Inspect whether a synchronization round remains set in the controlled state holder."
+        ],
+        "test_id": "TC-UT-0046",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.36"
+        ]
+      },
+      {
+        "expected": "The configured block timestamp offset equals O2.",
+        "input": "Set operation with offset O2.",
+        "item_id": "DOC-TEST_UT-0001#item.47",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module uses an inspectable controlled timestamp offset state holder configured to valid offset O1. O2 is a distinct valid offset.",
+        "status": "active",
+        "steps": [
+          "Invoke set(O2).",
+          "Inspect the configured offset in the controlled state holder."
+        ],
+        "test_id": "TC-UT-0047",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.37"
+        ]
+      },
+      {
+        "expected": "The returned block timestamp offset equals O.",
+        "input": "Retrieve operation.",
+        "item_id": "DOC-TEST_UT-0001#item.48",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module's controlled timestamp offset state holder is configured to valid offset O.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve().",
+          "Compare the returned offset with O."
+        ],
+        "test_id": "TC-UT-0048",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.37"
+        ]
+      },
+      {
+        "expected": "The configured block timestamp offset equals O2.",
+        "input": "Set operation with offset O2.",
+        "item_id": "DOC-TEST_UT-0001#item.49",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step uses an inspectable controlled timestamp offset state holder configured to valid offset O1. O2 is a distinct valid offset.",
+        "status": "active",
+        "steps": [
+          "Execute the set branch with O2.",
+          "Inspect the configured offset in the controlled state holder."
+        ],
+        "test_id": "TC-UT-0049",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.38"
+        ]
+      },
+      {
+        "expected": "The returned block timestamp offset equals O.",
+        "input": "Retrieve operation.",
+        "item_id": "DOC-TEST_UT-0001#item.50",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step's controlled timestamp offset state holder is configured to valid offset O.",
+        "status": "active",
+        "steps": [
+          "Execute the retrieve branch.",
+          "Compare the returned offset with O."
+        ],
+        "test_id": "TC-UT-0050",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.38"
+        ]
+      },
+      {
+        "expected": "The returned transaction group ledger state delta corresponds to G, not H.",
+        "input": "ID G.",
+        "item_id": "DOC-TEST_UT-0001#item.51",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has distinguishable transaction group ledger state deltas for valid available IDs G and H.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(G).",
+          "Compare the returned delta with the controlled delta associated with G."
+        ],
+        "test_id": "TC-UT-0051",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.39"
+        ]
+      },
+      {
+        "expected": "The returned transaction group ledger state delta corresponds to G, not H.",
+        "input": "ID G.",
+        "item_id": "DOC-TEST_UT-0001#item.52",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has distinguishable transaction group ledger state deltas for valid available IDs G and H.",
+        "status": "active",
+        "steps": [
+          "Execute the transaction group delta retrieval processing step with G.",
+          "Compare the returned delta with the controlled delta associated with G."
+        ],
+        "test_id": "TC-UT-0052",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.40"
+        ]
+      },
+      {
+        "expected": "The returned transaction group ledger state deltas correspond to R; deltas belonging only to S are absent.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.53",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has controlled transaction group ledger state delta collections for valid available rounds R and S, with distinguishable membership.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(R).",
+          "Compare the returned deltas with the controlled collection associated with R, without asserting ordering."
+        ],
+        "test_id": "TC-UT-0053",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.41"
+        ]
+      },
+      {
+        "expected": "The returned transaction group ledger state deltas correspond to R; deltas belonging only to S are absent.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_UT-0001#item.54",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has controlled transaction group ledger state delta collections for valid available rounds R and S, with distinguishable membership.",
+        "status": "active",
+        "steps": [
+          "Execute the transaction group delta retrieval processing step with R.",
+          "Compare the returned deltas with the controlled collection associated with R, without asserting ordering."
+        ],
+        "test_id": "TC-UT-0054",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.42"
+        ]
+      },
+      {
+        "expected": "Every returned asset is associated with A. Each result count is no greater than L for availability just below, at, and just above L. No initial position or ordering is asserted.",
+        "input": "Account A and limit L; continuation token omitted; each fixture separately.",
+        "item_id": "DOC-TEST_UT-0001#item.55",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A and B are valid accounts. L is a valid limit greater than one. The isolated module has fixtures containing L-1, L, or L+1 eligible assets associated with A, plus distinguishable assets associated only with B.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve for A with limit L and L-1 eligible assets.",
+          "Invoke retrieve for A with limit L and L eligible assets.",
+          "Invoke retrieve for A with limit L and L+1 eligible assets."
+        ],
+        "test_id": "TC-UT-0055",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.43"
+        ]
+      },
+      {
+        "expected": "Results continue from the position represented by T, contain only assets associated with A, and have a count no greater than L. Assets preceding that continuation position are not returned.",
+        "input": "Account A, limit L, valid continuation token T.",
+        "item_id": "DOC-TEST_UT-0001#item.56",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has assets associated with valid account A. A controlled source supplies valid token T with a known represented continuation position P and distinguishable assets before and following that position. L is a valid supplied limit.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(A, L, T).",
+          "Compare the returned assets with the continuation segment represented by P in the controlled source."
+        ],
+        "test_id": "TC-UT-0056",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.43"
+        ]
+      },
+      {
+        "expected": "The supplied-limit branch returns only assets associated with A, with each result count no greater than L. No initial position or ordering is asserted for the omitted token.",
+        "input": "Account A and limit L; continuation token omitted; each fixture separately.",
+        "item_id": "DOC-TEST_UT-0001#item.57",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A and B are valid accounts. L is a valid limit greater than one. The isolated processing step has fixtures containing L-1, L, or L+1 eligible assets associated with A, plus distinguishable assets associated only with B.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for A with limit L and L-1 eligible assets.",
+          "Execute the processing step for A with limit L and L eligible assets.",
+          "Execute the processing step for A with limit L and L+1 eligible assets."
+        ],
+        "test_id": "TC-UT-0057",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.44"
+        ]
+      },
+      {
+        "expected": "The valid-token branch continues from T's represented position. Results contain only assets associated with A, exclude assets preceding that position, and have a count no greater than L.",
+        "input": "Account A, limit L, valid continuation token T.",
+        "item_id": "DOC-TEST_UT-0001#item.58",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has assets associated with valid account A. Its controlled source supplies valid token T representing known continuation position P, with distinguishable assets before and following that position. L is a valid supplied limit.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with A, L, and T.",
+          "Compare the returned assets with the continuation segment represented by P in the controlled source."
+        ],
+        "test_id": "TC-UT-0058",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.44"
+        ]
+      },
+      {
+        "expected": "Every returned application is associated with A and includes its application parameters. Each result count is no greater than L for availability just below, at, and just above L. No initial position or ordering is asserted.",
+        "input": "Account A, limit L, continuation token omitted, parameter inclusion selected; each fixture separately.",
+        "item_id": "DOC-TEST_UT-0001#item.59",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A and B are valid accounts. L is a valid limit greater than one. The isolated module has fixtures containing L-1, L, or L+1 eligible applications associated with A, plus distinguishable applications associated only with B. Application parameters are available in the fixtures.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve for A with limit L, parameter inclusion selected, and L-1 eligible applications.",
+          "Invoke retrieve for A with limit L, parameter inclusion selected, and L eligible applications.",
+          "Invoke retrieve for A with limit L, parameter inclusion selected, and L+1 eligible applications."
+        ],
+        "test_id": "TC-UT-0059",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.45"
+        ]
+      },
+      {
+        "expected": "Results continue from T's represented position and exclude applications preceding it. Every returned application is associated with A and includes its parameters. The result count is no greater than L.",
+        "input": "Account A, limit L, valid continuation token T, parameter inclusion selected.",
+        "item_id": "DOC-TEST_UT-0001#item.60",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has applications and their parameters associated with valid account A. Its controlled source supplies valid token T representing known continuation position P, with distinguishable applications before and following that position. L is a valid supplied limit.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve with A, L, T, and parameter inclusion selected.",
+          "Compare the returned applications with the continuation segment represented by P.",
+          "Inspect application parameters in the returned information."
+        ],
+        "test_id": "TC-UT-0060",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.45"
+        ]
+      },
+      {
+        "expected": "The supplied-limit branch returns no more than L applications in each fixture. Every returned application is associated with A and includes its parameters through the parameter-inclusion-selected branch. No initial position or ordering is asserted.",
+        "input": "Account A, limit L, continuation token omitted, parameter inclusion selected; each fixture separately.",
+        "item_id": "DOC-TEST_UT-0001#item.61",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A and B are valid accounts. L is a valid limit greater than one. The isolated processing step has fixtures containing L-1, L, or L+1 eligible applications associated with A, plus distinguishable applications associated only with B. Application parameters are available in the fixtures.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for A with limit L, parameter inclusion selected, and L-1 eligible applications.",
+          "Execute the processing step for A with limit L, parameter inclusion selected, and L eligible applications.",
+          "Execute the processing step for A with limit L, parameter inclusion selected, and L+1 eligible applications."
+        ],
+        "test_id": "TC-UT-0061",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.46"
+        ]
+      },
+      {
+        "expected": "The valid-token branch continues from T's represented position and excludes applications preceding it. Every returned application is associated with A and includes its parameters. The result count is no greater than L.",
+        "input": "Account A, limit L, valid continuation token T, parameter inclusion selected.",
+        "item_id": "DOC-TEST_UT-0001#item.62",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has applications and their parameters associated with valid account A. Its controlled source supplies valid token T representing known continuation position P, with distinguishable applications before and following that position. L is a valid supplied limit.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step with A, L, T, and parameter inclusion selected.",
+          "Compare the returned applications with the continuation segment represented by P.",
+          "Inspect application parameters in the returned information."
+        ],
+        "test_id": "TC-UT-0062",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.46"
+        ]
+      },
+      {
+        "expected": "The returned transaction IDs correspond to transactions in block round R; transaction IDs belonging only to S are absent.",
+        "input": "Block round R.",
+        "item_id": "DOC-TEST_UT-0001#item.63",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated module has controlled transaction information for valid available block rounds R and S, with distinguishable transaction IDs in each block.",
+        "status": "active",
+        "steps": [
+          "Invoke retrieve(R).",
+          "Check the block membership of the returned transaction IDs against the controlled source."
+        ],
+        "test_id": "TC-UT-0063",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.47"
+        ]
+      },
+      {
+        "expected": "The returned transaction IDs correspond to transactions in block round R; transaction IDs belonging only to S are absent.",
+        "input": "Block round R.",
+        "item_id": "DOC-TEST_UT-0001#item.64",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The isolated processing step has controlled transaction information for valid available block rounds R and S, with distinguishable transaction IDs in each block.",
+        "status": "active",
+        "steps": [
+          "Execute the block transaction IDs processing step with R.",
+          "Check the block membership of the returned transaction IDs against the controlled source."
+        ],
+        "test_id": "TC-UT-0064",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.48"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

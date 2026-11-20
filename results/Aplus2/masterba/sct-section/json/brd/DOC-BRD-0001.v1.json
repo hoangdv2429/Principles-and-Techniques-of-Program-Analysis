@@ -1,0 +1,346 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Developers shall be able to determine whether distinct first-page headers and footers are enabled for a section.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L12-L18",
+        "status": "active",
+        "title": "Determine first-page header and footer status"
+      },
+      {
+        "description": "Developers shall be able to enable or disable distinct first-page headers and footers for a section, regardless of its initial setting.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L22-L31",
+        "status": "active",
+        "title": "Change first-page header and footer status"
+      },
+      {
+        "description": "Developers shall be able to access a section's even-page footer.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L36-L36",
+        "status": "active",
+        "title": "Access even-page footer"
+      },
+      {
+        "description": "Developers shall be able to access a section's even-page header.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L41-L41",
+        "status": "active",
+        "title": "Access even-page header"
+      },
+      {
+        "description": "Developers shall be able to access a section's first-page footer.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L46-L46",
+        "status": "active",
+        "title": "Access first-page footer"
+      },
+      {
+        "description": "Developers shall be able to access a section's first-page header.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L51-L51",
+        "status": "active",
+        "title": "Access first-page header"
+      },
+      {
+        "description": "Developers shall be able to access a section's footer.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L56-L56",
+        "status": "active",
+        "title": "Access section footer"
+      },
+      {
+        "description": "Developers shall be able to access a section's header.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L61-L61",
+        "status": "active",
+        "title": "Access section header"
+      },
+      {
+        "description": "Developers shall be able to access the paragraphs and tables belonging to a section in a multi-section document.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L65-L66",
+        "status": "active",
+        "title": "Access section content"
+      },
+      {
+        "description": "Developers shall be able to determine whether a section starts continuously, in a new column, on a new page, on an even page, or on an odd page.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L70-L79",
+        "status": "active",
+        "title": "Read section start behavior"
+      },
+      {
+        "description": "Developers shall be able to change a section from starting continuously to starting on a new page, or from starting on a new page to starting on an odd page. The reported start behavior shall reflect the selected change.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L83-L90",
+        "status": "active",
+        "title": "Change section start behavior"
+      },
+      {
+        "description": "Resetting the start behavior of a section that starts in a new column shall cause its reported start behavior to be starting on a new page.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L83-L91",
+        "status": "active",
+        "title": "Reset section start behavior"
+      },
+      {
+        "description": "For the section with known page dimensions in the acceptance scenario, the reported page width shall be 8.5 inches.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L95-L96",
+        "status": "active",
+        "title": "Read section page width"
+      },
+      {
+        "description": "For the section with known page dimensions in the acceptance scenario, the reported page height shall be 11 inches.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L95-L97",
+        "status": "active",
+        "title": "Read section page height"
+      },
+      {
+        "description": "Setting a section's page width to 11 inches shall make the reported page width 11 inches.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L102-L104",
+        "status": "active",
+        "title": "Set section page width"
+      },
+      {
+        "description": "Setting a section's page height to 8.5 inches shall make the reported page height 8.5 inches.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L103-L105",
+        "status": "active",
+        "title": "Set section page height"
+      },
+      {
+        "description": "Developers shall be able to determine whether a section's page orientation is landscape or portrait.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L109-L115",
+        "status": "active",
+        "title": "Read section orientation"
+      },
+      {
+        "description": "Developers shall be able to change a section's orientation from portrait to landscape or from landscape to portrait. The reported orientation shall reflect the selected change.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L119-L126",
+        "status": "active",
+        "title": "Change section orientation"
+      },
+      {
+        "description": "Resetting the orientation of a landscape section shall cause its reported orientation to be portrait.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L119-L127",
+        "status": "active",
+        "title": "Reset section orientation"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported left margin shall be 1.0 inches.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L132",
+        "status": "active",
+        "title": "Read left margin"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported right margin shall be 1.25 inches.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L133",
+        "status": "active",
+        "title": "Read right margin"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported top margin shall be 1.5 inches.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L134",
+        "status": "active",
+        "title": "Read top margin"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported bottom margin shall be 1.75 inches.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L135",
+        "status": "active",
+        "title": "Read bottom margin"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported gutter margin shall be 0.25 inches.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L136",
+        "status": "active",
+        "title": "Read gutter margin"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported header margin shall be 0.5 inches.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L137",
+        "status": "active",
+        "title": "Read header margin"
+      },
+      {
+        "description": "For the section with known page margins in the acceptance scenario, the reported footer margin shall be 0.75 inches.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L131-L138",
+        "status": "active",
+        "title": "Read footer margin"
+      },
+      {
+        "description": "Setting a section's left margin to 1.0 inches shall make the reported left margin 1.0 inches.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L148",
+        "status": "active",
+        "title": "Set left margin"
+      },
+      {
+        "description": "Setting a section's right margin to 1.25 inches shall make the reported right margin 1.25 inches.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L149",
+        "status": "active",
+        "title": "Set right margin"
+      },
+      {
+        "description": "Setting a section's top margin to 0.75 inches shall make the reported top margin 0.75 inches.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L150",
+        "status": "active",
+        "title": "Set top margin"
+      },
+      {
+        "description": "Setting a section's bottom margin to 1.5 inches shall make the reported bottom margin 1.5 inches.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L151",
+        "status": "active",
+        "title": "Set bottom margin"
+      },
+      {
+        "description": "Setting a section's header margin to 0.25 inches shall make the reported header margin 0.25 inches.",
+        "item_id": "DOC-BRD-0001#item.31",
+        "kb_citations": [],
+        "requirement_id": "REQ-0031",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L152",
+        "status": "active",
+        "title": "Set header margin"
+      },
+      {
+        "description": "Setting a section's footer margin to 0.5 inches shall make the reported footer margin 0.5 inches.",
+        "item_id": "DOC-BRD-0001#item.32",
+        "kb_citations": [],
+        "requirement_id": "REQ-0032",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L153",
+        "status": "active",
+        "title": "Set footer margin"
+      },
+      {
+        "description": "Setting a section's gutter margin to 0.25 inches shall make the reported gutter margin 0.25 inches.",
+        "item_id": "DOC-BRD-0001#item.33",
+        "kb_citations": [],
+        "requirement_id": "REQ-0033",
+        "scope": "in",
+        "source_ref": "intake/sct-section.md#L143-L154",
+        "status": "active",
+        "title": "Set gutter margin"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

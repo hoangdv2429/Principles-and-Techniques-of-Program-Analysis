@@ -1,0 +1,238 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The result is the newly created comment in the collection. Its identifier is 0, its author is exactly \"Alice Smith\", and its initials are exactly \"AS\". It contains exactly one paragraph with the CommentText style. The collection contains exactly one comment.",
+        "input": "Author: \"Alice Smith\"; initials: \"AS\".",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Create a comment in the collection with the supplied author and initials."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The result is the newly created comment in the collection. Its identifier is 0 and its author is exactly \"Alice Smith\". It contains exactly one paragraph with the CommentText style. The collection contains exactly one comment.",
+        "input": "Author: \"Alice Smith\"; initials omitted.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Create a comment in the collection with the supplied author and without initials."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The result is the newly created comment in the collection. Its identifier is 0 and its initials are exactly \"AS\". It contains exactly one paragraph with the CommentText style. The collection contains exactly one comment.",
+        "input": "Author omitted; initials: \"AS\".",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Create a comment in the collection without an author and with the supplied initials."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The result is the newly created comment in the collection. Its identifier is 0 and it contains exactly one paragraph with the CommentText style. The collection contains exactly one comment.",
+        "input": "Author and initials omitted.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The comment collection is empty.",
+        "status": "active",
+        "steps": [
+          "Create a comment in the collection without an author or initials."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The result is a newly created comment present in the collection. Its author is exactly \"Bob Jones\" and its initials are exactly \"BJ\". The new comment contains exactly one paragraph with the CommentText style.",
+        "input": "Author: \"Bob Jones\"; initials: \"BJ\".",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The comment collection contains one existing comment.",
+        "status": "active",
+        "steps": [
+          "Create a comment in the nonempty collection with the supplied author and initials."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation provides access to the same comment that was added to the initially empty collection.",
+        "input": "The collection and identifier 0.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A comment has been added to an initially empty collection; that comment has identifier 0 and its identity is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Retrieve the comment with identifier 0 from the collection."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The comment contains exactly two paragraphs. The newly added paragraph is last, contains exactly \"Review this sentence.\", and uses the CommentText style. The operation provides access to that newly added paragraph.",
+        "input": "The default comment; text: \"Review this sentence.\"; style: CommentText.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A default comment contains exactly one paragraph.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph to the comment with the specified text and style."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The newly added paragraph follows both existing paragraphs as the last paragraph, contains exactly \"Additional review.\", and uses the CommentText style. The operation provides access to that newly added paragraph.",
+        "input": "The existing comment; text: \"Additional review.\"; style: CommentText.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An existing comment contains two paragraphs whose identities and order are known.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph to the comment with the specified text and style."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The comment contains exactly two paragraphs. The newly added paragraph is last, has empty text, and uses the CommentText style. The operation provides access to that newly added paragraph.",
+        "input": "The default comment; text and style omitted.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A default comment contains exactly one paragraph.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph to the comment without specifying text or style."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The newly added paragraph follows both existing paragraphs as the last paragraph, has empty text, and uses the CommentText style. The operation provides access to that newly added paragraph.",
+        "input": "The existing comment; text and style omitted.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An existing comment contains two paragraphs whose identities and order are known.",
+        "status": "active",
+        "steps": [
+          "Add a paragraph to the comment without specifying text or style."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The run's content consists of exactly one picture drawing representing the supplied image.",
+        "input": "The empty text run and the supplied image.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A newly added paragraph of a default comment contains a text run without existing content. A developer-supplied image is available.",
+        "status": "active",
+        "steps": [
+          "Add the supplied image within the text run."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The comment reports author \"Bob Jones\".",
+        "input": "The existing comment; newly assigned author: \"Bob Jones\".",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An existing comment reports author \"Alice Smith\".",
+        "status": "active",
+        "steps": [
+          "Change the comment's author to \"Bob Jones\"."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The comment reports initials \"BJ\".",
+        "input": "The existing comment; newly assigned initials: \"BJ\".",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An existing comment reports initials \"AS\".",
+        "status": "active",
+        "steps": [
+          "Change the comment's initials to \"BJ\"."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

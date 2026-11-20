@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0003",
+  "parent_id": null,
+  "source_ref": "intake/tbl-merge-cells.md#L11-L19",
+  "status": "active",
+  "text": "For a 3×3 table containing only uniform cells, merging cell 5 with cell 9 must produce the reported row cell text `1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9`."
+}

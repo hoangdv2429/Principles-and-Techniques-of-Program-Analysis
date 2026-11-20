@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Table addition using row and column counts",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: add a table to a document using only row and column counts. Public operation: add a table; inputs are the target document, row count and column count; output is the target document containing the added table. For a blank document with row count 2 and column count 2, the added table has 2 rows, 2 columns, style 'Normal Table', each column 3.0 inches wide and each cell 3.0 inches wide. Collaborator: the target document receiving the table. The mechanism for document modification remains open. Supported count ranges, input formats, behavior for other dimensions or document conditions, and errors and their outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process table addition using row and column counts",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Input: receive the target document, row count and column count, with no style supplied. 2. Validation: supported count ranges, input formats, validation rules and validation error exits remain open. 3. Duplicate check: whether a duplicate check is required and any associated branches or error exits remain open. 4. Registration: for the specified branch where the target document is blank and both counts are 2, add a table with 2 rows, 2 columns, style 'Normal Table', each column 3.0 inches wide and each cell 3.0 inches wide. Behavior for every other dimension or document condition remains open. 5. Notification: notification requirements remain open. 6. Output: the document in the specified branch contains the added 2 × 2 table with the stated style and widths; the operation's return format remains open. 7. Error handling: error conditions, error exits and failure outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Table addition with a specified style",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: add a table to a document using row and column counts and a specified style. Public operation: add a table with a specified style; inputs are the target document, row count, column count and specified style; output is the target document containing the added table. For a document having built-in styles, row count 2, column count 2 and specified style 'Table Grid', the added table has 2 rows, 2 columns and style 'Table Grid'. Collaborator: the target document having built-in styles. The mechanisms for document modification and style application remain open. Supported count ranges, input formats, behavior for other styles or document conditions, column and cell widths for this operation, and errors and their outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process table addition with a specified style",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Input: receive the target document, row count, column count and specified style. 2. Validation: supported count ranges, input formats, style validation rules and validation error exits remain open. 3. Duplicate check: whether a duplicate check is required and any associated branches or error exits remain open. 4. Registration: for the specified branch where the document has built-in styles, both counts are 2 and the specified style is 'Table Grid', add a table with 2 rows, 2 columns and style 'Table Grid'. Column and cell widths for this operation remain open. Behavior for other dimensions, styles or document conditions remains open. 5. Notification: notification requirements remain open. 6. Output: the document in the specified branch contains the added 2 × 2 table with style 'Table Grid'; the operation's return format remains open. 7. Error handling: error conditions, error exits and failure outcomes remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

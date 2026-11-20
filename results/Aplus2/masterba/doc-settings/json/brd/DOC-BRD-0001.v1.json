@@ -1,0 +1,66 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Developers must be able to access document-level settings whether or not settings are already present in the document.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/doc-settings.md#L13-L19",
+        "status": "active",
+        "title": "Access document settings"
+      },
+      {
+        "description": "Developers must be able to determine that odd and even page headers are enabled in a document's settings.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/doc-settings.md#L23-L28",
+        "status": "active",
+        "title": "Determine enabled odd and even page headers"
+      },
+      {
+        "description": "Developers must be able to determine that odd and even page headers are disabled in a document's settings.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/doc-settings.md#L23-L29",
+        "status": "active",
+        "title": "Determine disabled odd and even page headers"
+      },
+      {
+        "description": "Developers must be able to enable the odd and even page headers and footers setting regardless of whether it is initially enabled or disabled.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/doc-settings.md#L33-L41",
+        "status": "active",
+        "title": "Enable odd and even page headers and footers"
+      },
+      {
+        "description": "Developers must be able to disable the odd and even page headers and footers setting regardless of whether it is initially enabled or disabled.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/doc-settings.md#L33-L42",
+        "status": "active",
+        "title": "Disable odd and even page headers and footers"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

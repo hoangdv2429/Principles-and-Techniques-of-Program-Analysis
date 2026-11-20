@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0041",
+  "parent_id": null,
+  "source_ref": "intake/atomic_transaction_composer.md#L197-L201",
+  "status": "active",
+  "text": "Adding a method call must succeed without an exception when its supplied argument count matches its signature in the specified examples with 0, 2, 15, 16 and 17 arguments."
+}

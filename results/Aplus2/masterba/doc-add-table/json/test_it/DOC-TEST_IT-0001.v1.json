@@ -1,0 +1,37 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The first operation adds a table with 2 rows and 2 columns, style 'Normal Table', both columns 3.0 inches wide and all four cells 3.0 inches wide. The receiving operation accepts the document having built-in styles and adds a table with 2 rows and 2 columns and style 'Table Grid'.",
+        "input": "Row count 2 and column count 2 for the first operation; row count 2, column count 2 and style 'Table Grid' for the second operation.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A blank document having built-in styles is available.",
+        "status": "active",
+        "steps": [
+          "Invoke DOC-BASIC_DESIGN-0001#item.1 on the blank document, supplying only row count 2 and column count 2.",
+          "Inspect the table added by DOC-BASIC_DESIGN-0001#item.1.",
+          "Pass the document containing that table from DOC-BASIC_DESIGN-0001#item.1 to DOC-BASIC_DESIGN-0001#item.2, supplying row count 2, column count 2 and style 'Table Grid'.",
+          "Inspect the table added by DOC-BASIC_DESIGN-0001#item.2."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

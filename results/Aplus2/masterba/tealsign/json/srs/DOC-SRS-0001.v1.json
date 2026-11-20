@@ -1,0 +1,64 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "For data Ux8jntyBJQarjKGF8A==, program hash 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY, and mnemonic \"wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation\", the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The Algorand Java SDK shall sign Base64-encoded data using a contract address (program hash) and a mnemonic for the private key.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For data Ux8jntyBJQarjKGF8A==, program ASABASI=, and mnemonic \"wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation\", the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The Algorand Java SDK shall sign Base64-encoded data using Base64-encoded program bytes and a mnemonic for the private key.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For data Ux8jntyBJQarjKGF8A==, program ASABASI=, and private key 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=, the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The Algorand Java SDK shall sign Base64-encoded data using Base64-encoded program bytes and Base64-encoded private key bytes.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For data Ux8jntyBJQarjKGF8A==, program hash 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY, and private key 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=, the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The Algorand Java SDK shall sign Base64-encoded data using a contract address (program hash) and Base64-encoded private key bytes.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

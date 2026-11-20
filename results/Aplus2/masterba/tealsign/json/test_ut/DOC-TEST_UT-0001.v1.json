@@ -1,0 +1,89 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns the Base64 signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Base64 data: Ux8jntyBJQarjKGF8A==; contract address (program hash): 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY; mnemonic: wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The data signing module and its Algorand Java SDK collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the operation for signing data using a contract address and mnemonic with the specified inputs.",
+          "Compare the returned Base64 signature with the specified expected signature."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns the Base64 signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Base64 data: Ux8jntyBJQarjKGF8A==; Base64 program bytes: ASABASI=; mnemonic: wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The data signing module and its Algorand Java SDK collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the operation for signing data using program bytes and mnemonic with the specified inputs.",
+          "Compare the returned Base64 signature with the specified expected signature."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation returns the Base64 signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Base64 data: Ux8jntyBJQarjKGF8A==; Base64 program bytes: ASABASI=; Base64 private key bytes: 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The data signing module and its Algorand Java SDK collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the operation for signing data using program bytes and private key bytes with the specified inputs.",
+          "Compare the returned Base64 signature with the specified expected signature."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The operation returns the Base64 signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Base64 data: Ux8jntyBJQarjKGF8A==; contract address (program hash): 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY; Base64 private key bytes: 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The data signing module and its Algorand Java SDK collaborator are available.",
+        "status": "active",
+        "steps": [
+          "Invoke the operation for signing data using a contract address and private key bytes with the specified inputs.",
+          "Compare the returned Base64 signature with the specified expected signature."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

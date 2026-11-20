@@ -1,0 +1,82 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Uniform-cell table merge",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: merge the specified cells in a 3×3 table containing only uniform cells. Public operation: merge, taking the table and the specified cell pair as inputs and producing the reported row cell text and cell width where specified in Uniform-cell table merge processing. Collaborator: Uniform-cell table merge processing. Rules: preserve the exact reported text and widths specified for each operation; do not infer text for an operation specified only by width. Initial cell contents, widths and cell-number mapping remain open. Backslash meaning and reported row cell text collection remain open. Input representation, validation, duplicate handling, errors and their outputs, behavior for other inputs, and processing time limits are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Uniform-cell table merge processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive a 3×3 table containing only uniform cells and the cells to merge. Initial cell contents, widths and cell-number mapping remain open. 2. Validation and duplicate-check rules are unspecified. 3. Perform the applicable merge with these specified outcomes: branch merging cell 1 with cell 2: reported row cell text is exactly `1\\2 1\\2 3 4 5 6 7 8 9`, and cell 1 has width 2.0 inches; branch merging cell 2 with cell 5: reported row cell text is exactly `1 2\\5 3 4 2\\5 6 7 8 9`, with resulting widths unspecified; branch merging cell 5 with cell 9: reported row cell text is exactly `1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9`, with resulting widths unspecified; branch merging cell 1 with cell 5: cell 1 has width 2.0 inches, with reported row cell text unspecified. Internal merge and update mechanics are unspecified. 4. Notification behavior is unspecified. 5. Produce the exact reported row cell text and width outcomes specified for the applicable branch. Backslash meaning and reported row cell text collection remain open. 6. Other-input branches, error conditions, error exits and processing time limits are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Horizontal-span table merge",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: merge the specified cells in the 3×3 table having a horizontal span. Public operation: merge, taking the table and the specified cell pair as inputs and producing the reported row cell text and cell width where specified in Horizontal-span table merge processing. Collaborator: Horizontal-span table merge processing. Rules: preserve the exact reported text and widths specified for each operation. Initial cell contents, widths, cell-number mapping and exact pre-existing span locations remain open. Backslash meaning and reported row cell text collection remain open. Input representation, validation, duplicate handling, errors and their outputs, behavior for other inputs, and processing time limits are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Horizontal-span table merge processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive the 3×3 table having a horizontal span and the cells to merge. Initial cell contents, widths, cell-number mapping and exact pre-existing span locations remain open. 2. Validation and duplicate-check rules are unspecified. 3. Perform the applicable merge with these specified outcomes: branch merging cell 4 with cell 8: reported row cell text is exactly `1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9`, with resulting widths unspecified; branch merging cell 4 with cell 6: reported row cell text is exactly `1 2 3 4\\6 4\\6 4\\6 7 8 9`, and cell 4 has width 3.0 inches; branch merging cell 2 with cell 4: reported row cell text is exactly `1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9`, with resulting widths unspecified. Internal merge and update mechanics are unspecified. 4. Notification behavior is unspecified. 5. Produce the exact reported row cell text and width outcomes specified for the applicable branch. Backslash meaning and reported row cell text collection remain open. 6. Other-input branches, error conditions, error exits and processing time limits are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Vertical-span table merge",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: merge the specified cells in the 3×3 table having a vertical span. Public operation: merge, taking the table and the specified cell pair as inputs and producing the reported row cell text and cell width where specified in Vertical-span table merge processing. Collaborator: Vertical-span table merge processing. Rules: preserve each operation as stated, including the distinction between merging cell 2 with cell 5 and cell 5 with cell 2, and between merging cell 7 with cell 5 and cell 5 with cell 7; equivalence of reversed operations is unspecified. Do not infer text for an operation specified only by width. Initial cell contents, widths, cell-number mapping and exact pre-existing span locations remain open. Backslash meaning and reported row cell text collection remain open. Input representation, validation, duplicate handling, errors and their outputs, behavior for other inputs, and processing time limits are unspecified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Vertical-span table merge processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive the 3×3 table having a vertical span and the cells to merge. Initial cell contents, widths, cell-number mapping and exact pre-existing span locations remain open. 2. Validation and duplicate-check rules are unspecified. 3. Perform the applicable merge with these specified outcomes: branch merging cell 5 with cell 9: reported row cell text is exactly `1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9`, with resulting widths unspecified; branch merging cell 2 with cell 5: reported row cell text is exactly `1 2\\5 3 4 2\\5 6 7 2\\5 9`, with resulting widths unspecified; branch merging cell 7 with cell 5: reported row cell text is exactly `1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9`, with resulting widths unspecified; branch merging cell 5 with cell 2: cell 2 has width 1.0 inch, with reported row cell text unspecified; branch merging cell 5 with cell 7: cell 5 has width 2.0 inches, with reported row cell text unspecified. Equivalence of reversed operations and internal merge and update mechanics are unspecified. 4. Notification behavior is unspecified. 5. Produce the exact reported row cell text and width outcomes specified for the applicable branch. Backslash meaning and reported row cell text collection remain open. 6. Other-input branches, error conditions, error exits and processing time limits are unspecified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

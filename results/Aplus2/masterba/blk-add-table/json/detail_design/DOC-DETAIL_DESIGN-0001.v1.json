@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Existing Table Access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: allow a developer to access an existing table contained in a document. Public operation: Access an Existing Table. Inputs: the document and identification of the existing table. Output: access to that table. Errors: handling of a missing table or invalid document remains open; error types, codes and output representations remain open. Collaborators: the supplied document and its existing table; implementation collaborators remain open. Rules: access the identified existing table within the supplied document. The table identification mechanism, supported document formats, and size and count limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Access an Existing Table Processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive the document and identification of the existing table; the table identification mechanism remains open. 2. Validation: supported document formats, size and count limits, and validation criteria remain open. Invalid-document branch: handling and error exit remain open. 3. Locate the identified existing table in the document. Missing-table branch: handling and error exit remain open. Duplicate-check requirements and handling of identification that matches multiple tables remain open. 4. Registration or update is not specified for this access function. 5. Notification behavior is not specified. 6. Existing-table branch: return access to the identified table. The Basic Design does not specify the return representation that exposes this access; that representation remains open. 7. Error handling: missing-table and invalid-document outcomes remain open; other failure branches and error exits are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Table Addition",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: allow a developer to add a table to a document. Public operation: Add a Table to a Document. Inputs: the document and the table to add. Output: the document containing the new table. Errors: handling of invalid input or failure to add the table remains open; error types, codes and output representations remain open. Collaborators: the supplied document and the table to add; implementation collaborators remain open. Rules: add the supplied table to the document. The table input representation, table specification, placement, supported document formats, and size and count limits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Add a Table to a Document Processing",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive the document and the table to add; the table input representation and table specification remain open. 2. Validation: supported document formats, size and count limits, and validation criteria remain open. Invalid-input branch: handling and error exit remain open. 3. Duplicate check: whether a duplicate check is required, its criteria, and any duplicate branch or error exit remain open. 4. Add the supplied table to the document; placement remains open. Addition-success branch: proceed to output. Failure-to-add branch: handling and error exit remain open, including the resulting state of the document. 5. Notification behavior is not specified. 6. Return the document containing the new table. The Basic Design does not specify whether successful addition returns the supplied document or a separate resulting document; this choice remains open. 7. Error handling: invalid-input and failure-to-add outcomes remain open; other failure branches and error exits are not specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

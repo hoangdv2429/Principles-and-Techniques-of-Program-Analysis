@@ -1,0 +1,76 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Adding a row to a 2 × 2 table must increase the table's row count to three.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/tbl-add-row-or-col.md#L12-L14",
+        "status": "active",
+        "title": "Add a table row"
+      },
+      {
+        "description": "A row added to a 2 × 2 table must contain two cells.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/tbl-add-row-or-col.md#L12-L15",
+        "status": "active",
+        "title": "Cell count in an added row"
+      },
+      {
+        "description": "When a row is added to the table in the specified scenario, each cell in the new row must be 3.0 inches wide.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/tbl-add-row-or-col.md#L15-L16",
+        "status": "active",
+        "title": "Cell widths in an added row"
+      },
+      {
+        "description": "Adding a 1.0-inch column to a 2 × 2 table must increase the table's column count to three.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/tbl-add-row-or-col.md#L20-L22",
+        "status": "active",
+        "title": "Add a table column"
+      },
+      {
+        "description": "A 1.0-inch column added to a 2 × 2 table must contain two cells.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/tbl-add-row-or-col.md#L20-L23",
+        "status": "active",
+        "title": "Cell count in an added column"
+      },
+      {
+        "description": "A column added with a requested width of 1.0 inch must be 1.0 inch wide.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/tbl-add-row-or-col.md#L21-L24",
+        "status": "active",
+        "title": "Width of an added column"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

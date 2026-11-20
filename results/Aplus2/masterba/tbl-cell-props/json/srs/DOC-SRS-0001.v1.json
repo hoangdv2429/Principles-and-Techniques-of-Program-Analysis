@@ -1,0 +1,184 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "For table cells spanning 1, 2, and 4 layout-grid cells, the reported spans shall be 1, 2, and 4 respectively.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The system shall allow developers to obtain the number of layout-grid cells a table cell spans, including spans of 1, 2, and 4.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a table cell with inherited vertical alignment, the system shall identify the vertical alignment as inherited.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The system shall allow developers to identify that a table cell's vertical alignment is inherited.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a table cell with bottom vertical alignment, the system shall identify the vertical alignment as bottom.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The system shall allow developers to identify bottom vertical alignment in a table cell.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a table cell with center vertical alignment, the system shall identify the vertical alignment as center.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The system shall allow developers to identify center vertical alignment in a table cell.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer changes a table cell's inherited vertical alignment to bottom, the cell's vertical alignment shall be bottom.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The system shall allow developers to change a table cell's inherited vertical alignment to bottom vertical alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer changes a table cell's bottom vertical alignment to center, the cell's vertical alignment shall be center.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "The system shall allow developers to change a table cell's bottom vertical alignment to center vertical alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer clears a table cell's explicit center vertical alignment, the cell's vertical alignment shall be inherited.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "The system shall allow developers to clear a table cell's explicit center vertical alignment so that its vertical alignment is inherited.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After explicit vertical alignment is cleared on a table cell with inherited vertical alignment, the cell's vertical alignment shall remain inherited.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The system shall preserve inherited vertical alignment when explicit vertical alignment is cleared on a table cell whose vertical alignment is already inherited.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a table cell with no explicit width setting, the system shall indicate that no explicit width is set.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The system shall allow developers to determine that a table cell has no explicit width setting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "For a table cell with an explicit width of 1 inch, the reported width shall be 1 inch.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "The system shall report a width of 1 inch for a table cell with an explicit width of 1 inch.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer sets a table cell with no explicit width setting to 1 inch, the cell's explicit width shall be 1 inch.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall allow developers to set a table cell with no explicit width setting to a width of 1 inch.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer sets a previously unset table cell width to 1 inch, the reported width shall be 1 inch.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall report a width of 1 inch after a developer sets a previously unset table cell width to 1 inch.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer changes a table cell's explicit width from 2 inches to 1 inch, the cell's explicit width shall be 1 inch.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "The system shall allow developers to change a table cell's explicit width from 2 inches to 1 inch.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "After a developer changes a table cell's explicit width from 2 inches to 1 inch, the reported width shall be 1 inch.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "The system shall report a width of 1 inch after a developer changes a table cell's explicit width from 2 inches to 1 inch.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

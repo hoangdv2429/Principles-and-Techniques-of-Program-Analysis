@@ -1,0 +1,51 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The developer obtains access to the identified table contained in the document.",
+        "input": "The document and identification of its existing table.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document containing an existing table is available to the developer.",
+        "status": "active",
+        "steps": [
+          "Use the library to access the identified existing table.",
+          "Inspect the accessed table."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The resulting document contains the newly added table.",
+        "input": "The document and the table to add.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A document and a table to add are available to the developer.",
+        "status": "active",
+        "steps": [
+          "Use the library to add the table to the document.",
+          "Inspect the resulting document."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

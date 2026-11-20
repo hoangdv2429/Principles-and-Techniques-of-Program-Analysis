@@ -1,0 +1,228 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Distinct first-page headers and footers",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: read and change the selected section's distinct first-page headers and footers setting. Public operations: read(selected section) returns enabled or disabled; enable(selected section) results in enabled status; disable(selected section) results in disabled status. Enable and disable have the specified result from either initial setting. The change operations' return format is open. Collaborator: the selected section's setting. Section selection limits, execution time, validation and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or change distinct first-page headers and footers",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Accept the selected section and the request: read, enable or disable. Section selection limits and validation remain open. 2. For read, obtain the selected section's current setting and report enabled or disabled. 3. For enable, change disabled to enabled or leave enabled as enabled; the resulting status is enabled. 4. For disable, change enabled to disabled or leave disabled as disabled; the resulting status is disabled. 5. The change operations' return format remains open. Invalid request branches, invalid section selection, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section header and footer access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: provide access to the requested header or footer belonging to the selected section. Public operation: access(selected section, requested header or footer) returns access to that section's even-page footer, even-page header, first-page footer, first-page header, footer or header, according to the request. Collaborator: the selected section's headers and footers. The access representation is open. Dependence on distinct first-page settings, unavailable headers or footers, invalid section selection, invalid requests, access limits, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Access a section header or footer",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Accept a selected section and the requested header or footer. Validation remains open. 2. Select the matching branch: even-page footer, even-page header, first-page footer, first-page header, footer or header. 3. Obtain access to the requested header or footer belonging to the selected section. Dependence on distinct first-page settings remains open. 4. Return that access; its representation remains open. Unavailable header or footer branches, invalid section selection, invalid requests, all error exits, access limits and execution time remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section paragraph access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: provide access to the paragraphs belonging to a selected section in a multi-section document. Public operation: access paragraphs(selected section) returns access to that section's paragraphs. Collaborator: the selected section's paragraphs. The access representation, paragraph ordering, maximum paragraph count, behavior for a section with no paragraphs, invalid section selection, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Access section paragraphs",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Accept a selected section in a multi-section document. Section selection validation remains open. 2. Obtain access to paragraphs belonging to the selected section. Paragraph ordering and maximum paragraph count remain open. 3. Return access to those paragraphs; its representation remains open. The no-paragraphs branch, invalid section selection, all error exits and execution time remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section table access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: provide access to the tables belonging to a selected section in a multi-section document. Public operation: access tables(selected section) returns access to that section's tables. Collaborator: the selected section's tables. The access representation, table ordering, maximum table count, behavior for a section with no tables, invalid section selection, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Access section tables",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Accept a selected section in a multi-section document. Section selection validation remains open. 2. Obtain access to tables belonging to the selected section. Table ordering and maximum table count remain open. 3. Return access to those tables; its representation remains open. The no-tables branch, invalid section selection, all error exits and execution time remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section start behavior",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: read, change and reset the selected section's start behavior. Public operations: read(selected section) returns starting continuously, in a new column, on a new page, on an even page or on an odd page; change(selected section, requested start behavior) supports starting continuously to starting on a new page and starting on a new page to starting on an odd page; reset(selected section) supports starting in a new column to starting on a new page. Subsequent reads report the specified resulting start behavior. Change and reset return formats remain open. Collaborator: the selected section's start behavior. Other change transitions, reset behavior for other initial start behaviors, invalid inputs, invalid section selection, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or change section start behavior",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Accept a selected section and a read or change request; a change request includes the requested start behavior. Input validation remains open. 2. For read, obtain the selected section's setting and report starting continuously, in a new column, on a new page, on an even page or on an odd page, as applicable. 3. For change from starting continuously to starting on a new page, set starting on a new page. 4. For change from starting on a new page to starting on an odd page, set starting on an odd page. 5. After either specified change, a subsequent read reports the selected start behavior; the change operation's return format remains open. Other transition branches, invalid inputs, invalid section selection, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Reset section start behavior",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Accept a reset request for a selected section. Section selection validation remains open. 2. For a section starting in a new column, reset its start behavior to starting on a new page. Reset behavior for every other initial start behavior remains open. 3. After this reset, the section start behavior read operation reports starting on a new page. The reset operation's return format remains open. Invalid section selection, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section page dimensions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: read and set the selected section's page width and page height in inches. Public operations: read(selected section, dimension) returns the requested page width or page height in inches; set(selected section, dimension, value in inches) sets the corresponding dimension. For the section with known page dimensions in the acceptance scenario, reads report width 8.5 inches and height 11 inches. Setting width to 11 inches makes a subsequent width read report 11 inches; setting height to 8.5 inches makes a subsequent height read report 8.5 inches. The set operation's return format remains open. Collaborators: the selected section's page width and page height. Acceptance values establish neither defaults nor an allowed range. Numeric representation, allowed ranges, precision, effects on orientation or the other dimension, input validation, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or set section page dimensions",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Accept a selected section and a read or set request identifying page width or page height; a set request includes a value in inches. Validation, allowed ranges and precision remain open. 2. For read width, report the selected section's page width in inches; for read height, report its page height in inches. For the known acceptance section before changes, these values are 8.5 and 11 inches respectively. 3. For set width, set the corresponding dimension; the specified setting of 11 inches must subsequently read as 11 inches. 4. For set height, set the corresponding dimension; the specified setting of 8.5 inches must subsequently read as 8.5 inches. Effects on orientation or the other dimension remain open. 5. The set operation's return format remains open. Acceptance values are not defaults or range bounds. Invalid request and invalid section branches, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section orientation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: read, change and reset the selected section's page orientation. Public operations: read(selected section) returns landscape or portrait according to its setting; change(selected section, requested orientation) supports portrait to landscape and landscape to portrait; reset(selected section) supports landscape to portrait. Subsequent reads report the specified resulting orientation. Change and reset return formats remain open. Collaborator: the selected section's orientation. Same-orientation change behavior, reset behavior for other initial settings, effects on page dimensions, invalid inputs, invalid section selection, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read or change section orientation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Accept a selected section and a read or change request; a change request includes the requested orientation. Validation remains open. 2. For read, report landscape or portrait according to the selected section's setting. 3. For portrait to landscape, set landscape; a subsequent read reports landscape. 4. For landscape to portrait, set portrait; a subsequent read reports portrait. Same-orientation change branches and effects on page dimensions remain open. 5. The change operation's return format remains open. Invalid inputs, invalid section selection, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Reset section orientation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Accept a reset request for a selected section. Section selection validation remains open. 2. For a landscape section, reset orientation to portrait. Reset behavior for other initial settings and effects on page dimensions remain open. 3. After the specified reset, the section orientation read operation reports portrait. The reset operation's return format remains open. Invalid section selection, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Section margins",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10",
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: read and set the selected section's margins in inches. Public operations: read(selected section, margin) returns the requested left, right, top, bottom, gutter, header or footer margin in inches; set(selected section, margin, value in inches) supports left 1.0, right 1.25, top 0.75, bottom 1.5, header 0.25, footer 0.5 and gutter 0.25 inches. After each specified setting, read reports the specified value for that margin. For the section with known page margins in the acceptance scenario, reads report left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 and footer 0.75 inches. The set operation's return format remains open. Collaborator: the selected section's margins. Acceptance scenario values establish neither defaults nor allowed ranges. Numeric representation, allowed ranges beyond the specified settings, precision, effects on other margins, invalid inputs, invalid section selection, execution time and error outcomes remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read section margins",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Accept a selected section and a requested margin. Validation remains open. 2. Select the matching margin branch: left, right, top, bottom, gutter, header or footer. 3. Obtain and report that margin in inches. For the section with known page margins in the acceptance scenario, report left 1.0, right 1.25, top 1.5, bottom 1.75, gutter 0.25, header 0.5 or footer 0.75 inches, according to the request. After a specified setting through the section margin setting operation, report the value specified for that setting. 4. Acceptance scenario values establish neither defaults nor allowed ranges. Allowed ranges, precision, invalid margin requests, invalid section selection, all error exits and execution time remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Set section margins",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Accept a selected section, the margin to set and its value in inches. Validation, precision and allowed ranges beyond the specified values remain open. 2. Apply the matching specified setting branch: left to 1.0, right to 1.25, top to 0.75, bottom to 1.5, header to 0.25, footer to 0.5 or gutter to 0.25 inches. Behavior for other values and effects on other margins remain open. 3. After each specified setting, the section margin read operation reports the specified value for that margin. The set operation's return format remains open. Invalid inputs, invalid section selection, all error exits and execution time remain open. No duplicate check, registration or notification is specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

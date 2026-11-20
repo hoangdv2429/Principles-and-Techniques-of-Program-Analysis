@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0035",
+  "parent_id": null,
+  "source_ref": "intake/atomic_transaction_composer.md#L136-L165",
+  "status": "active",
+  "text": "A single composer must support the specified sequence of optIn(string)string, payment(pay,uint64)bool, add(uint64,uint64)uint64 and closeOut()string calls for application ID 5, including the payment transaction argument."
+}

@@ -1,0 +1,85 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned signature equals lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program hash: 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY; mnemonic: wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can invoke the Algorand Java SDK.",
+        "status": "active",
+        "steps": [
+          "Request a signature from the SDK using the supplied Base64-encoded data, contract address, and mnemonic.",
+          "Compare the returned signature with the acceptance signature."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned signature equals lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program: ASABASI=; mnemonic: wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can invoke the Algorand Java SDK.",
+        "status": "active",
+        "steps": [
+          "Request a signature from the SDK using the supplied Base64-encoded data, Base64-encoded program bytes, and mnemonic.",
+          "Compare the returned signature with the acceptance signature."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned signature equals lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program: ASABASI=; private key: 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can invoke the Algorand Java SDK.",
+        "status": "active",
+        "steps": [
+          "Request a signature from the SDK using the supplied Base64-encoded data, Base64-encoded program bytes, and Base64-encoded private key bytes.",
+          "Compare the returned signature with the acceptance signature."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned signature equals lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.",
+        "input": "Data: Ux8jntyBJQarjKGF8A==; program hash: 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY; private key: 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An SDK consumer can invoke the Algorand Java SDK.",
+        "status": "active",
+        "steps": [
+          "Request a signature from the SDK using the supplied Base64-encoded data, contract address, and Base64-encoded private key bytes.",
+          "Compare the returned signature with the acceptance signature."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

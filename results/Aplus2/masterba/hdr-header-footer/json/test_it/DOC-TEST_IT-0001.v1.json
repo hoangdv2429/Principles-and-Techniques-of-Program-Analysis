@@ -1,0 +1,155 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Style application produces a first paragraph with the 'Normal' style. Header linkage determines that the second header is independent and the third header is linked to the second. The second and third headers' first paragraphs contain identical text.",
+        "input": "A request to apply the 'Normal' style to the second header's first paragraph, followed by linkage determination for the second and third headers.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A preceding header exists. The next header has its own definition and a first paragraph containing 'Header Alpha'. A third header follows it without its own definition.",
+        "status": "active",
+        "steps": [
+          "Submit the second header and the style request to header first paragraph style application (DOC-BASIC_DESIGN-0001#item.2).",
+          "Inspect the resulting first paragraph's style.",
+          "Pass the resulting header from style application to header linkage (DOC-BASIC_DESIGN-0001#item.1) for linkage determination.",
+          "Submit the third header to header linkage for linkage determination.",
+          "Read the linkage states and the second and third headers' first-paragraph text."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Each image insertion completes without an error and produces a header containing the image before the linkage request. Header linkage returns an enabled linkage state for both fixtures, regardless of whether they initially had their own definition. No assertion is made about content after the linkage changes.",
+        "input": "The image, an insertion request for each fixture, and a request to enable linkage for each fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two separate header fixtures each have a preceding header. Fixture A initially has its own definition; fixture B initially lacks its own definition. An image is available for insertion.",
+        "status": "active",
+        "steps": [
+          "Submit the image and fixture A's insertion request to header image insertion (DOC-BASIC_DESIGN-0001#item.3).",
+          "Inspect the insertion outcome and fixture A's header.",
+          "Pass the resulting header from image insertion to header linkage (DOC-BASIC_DESIGN-0001#item.1) with a request to enable linkage.",
+          "Read fixture A's resulting linkage state.",
+          "Submit the image and fixture B's insertion request to header image insertion.",
+          "Inspect the insertion outcome and fixture B's header.",
+          "Pass the resulting header from image insertion to header linkage with a request to enable linkage.",
+          "Read fixture B's resulting linkage state."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Each image insertion completes without an error and produces a header containing the image before the linkage request. Header linkage returns a disabled linkage state for both fixtures, regardless of whether they initially had their own definition. No assertion is made about content after the linkage changes.",
+        "input": "The image, an insertion request for each fixture, and a request to disable linkage for each fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two separate header fixtures each have a preceding header. Fixture A initially has its own definition; fixture B initially lacks its own definition. An image is available for insertion.",
+        "status": "active",
+        "steps": [
+          "Submit the image and fixture A's insertion request to header image insertion (DOC-BASIC_DESIGN-0001#item.3).",
+          "Inspect the insertion outcome and fixture A's header.",
+          "Pass the resulting header from image insertion to header linkage (DOC-BASIC_DESIGN-0001#item.1) with a request to disable linkage.",
+          "Read fixture A's resulting linkage state.",
+          "Submit the image and fixture B's insertion request to header image insertion.",
+          "Inspect the insertion outcome and fixture B's header.",
+          "Pass the resulting header from image insertion to header linkage with a request to disable linkage.",
+          "Read fixture B's resulting linkage state."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Style application produces a first paragraph with the 'Normal' style. Footer linkage determines that the second footer is independent and the third footer is linked to the second. The second and third footers' first paragraphs contain identical text.",
+        "input": "A request to apply the 'Normal' style to the second footer's first paragraph, followed by linkage determination for the second and third footers.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A preceding footer exists. The next footer has its own definition and a first paragraph containing 'Footer Alpha'. A third footer follows it without its own definition.",
+        "status": "active",
+        "steps": [
+          "Submit the second footer and the style request to footer first paragraph style application (DOC-BASIC_DESIGN-0001#item.5).",
+          "Inspect the resulting first paragraph's style.",
+          "Pass the resulting footer from style application to footer linkage (DOC-BASIC_DESIGN-0001#item.4) for linkage determination.",
+          "Submit the third footer to footer linkage for linkage determination.",
+          "Read the linkage states and the second and third footers' first-paragraph text."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Each image insertion completes without an error and produces a footer containing the image before the linkage request. Footer linkage returns an enabled linkage state for both fixtures, regardless of whether they initially had their own definition. No assertion is made about content after the linkage changes.",
+        "input": "The image, an insertion request for each fixture, and a request to enable linkage for each fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two separate footer fixtures each have a preceding footer. Fixture A initially has its own definition; fixture B initially lacks its own definition. An image is available for insertion.",
+        "status": "active",
+        "steps": [
+          "Submit the image and fixture A's insertion request to footer image insertion (DOC-BASIC_DESIGN-0001#item.6).",
+          "Inspect the insertion outcome and fixture A's footer.",
+          "Pass the resulting footer from image insertion to footer linkage (DOC-BASIC_DESIGN-0001#item.4) with a request to enable linkage.",
+          "Read fixture A's resulting linkage state.",
+          "Submit the image and fixture B's insertion request to footer image insertion.",
+          "Inspect the insertion outcome and fixture B's footer.",
+          "Pass the resulting footer from image insertion to footer linkage with a request to enable linkage.",
+          "Read fixture B's resulting linkage state."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Each image insertion completes without an error and produces a footer containing the image before the linkage request. Footer linkage returns a disabled linkage state for both fixtures, regardless of whether they initially had their own definition. No assertion is made about content after the linkage changes.",
+        "input": "The image, an insertion request for each fixture, and a request to disable linkage for each fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two separate footer fixtures each have a preceding footer. Fixture A initially has its own definition; fixture B initially lacks its own definition. An image is available for insertion.",
+        "status": "active",
+        "steps": [
+          "Submit the image and fixture A's insertion request to footer image insertion (DOC-BASIC_DESIGN-0001#item.6).",
+          "Inspect the insertion outcome and fixture A's footer.",
+          "Pass the resulting footer from image insertion to footer linkage (DOC-BASIC_DESIGN-0001#item.4) with a request to disable linkage.",
+          "Read fixture A's resulting linkage state.",
+          "Submit the image and fixture B's insertion request to footer image insertion.",
+          "Inspect the insertion outcome and fixture B's footer.",
+          "Pass the resulting footer from image insertion to footer linkage with a request to disable linkage.",
+          "Read fixture B's resulting linkage state."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

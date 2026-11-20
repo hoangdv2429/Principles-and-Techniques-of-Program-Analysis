@@ -1,0 +1,59 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The document contains a table with exactly 2 rows and 2 columns. Its style is 'Normal Table'. Each of its two columns is 3.0 inches wide, and each of its four cells is 3.0 inches wide.",
+        "input": "Row count 2 and column count 2, with no other table parameters specified.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a blank document.",
+        "status": "active",
+        "steps": [
+          "Use the library to add a table to the blank document, specifying only row count 2 and column count 2.",
+          "Inspect the resulting table's row and column counts.",
+          "Inspect the resulting table's style.",
+          "Inspect the width of each column.",
+          "Inspect the width of each cell."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The document contains the added table with exactly 2 rows and 2 columns and style 'Table Grid'.",
+        "input": "Row count 2, column count 2 and style 'Table Grid'.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document having built-in styles, including 'Table Grid'.",
+        "status": "active",
+        "steps": [
+          "Use the library to add a table to the document, specifying row count 2, column count 2 and style 'Table Grid'.",
+          "Inspect the added table's row and column counts.",
+          "Inspect the added table's style."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

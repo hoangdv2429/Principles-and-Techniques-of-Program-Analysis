@@ -1,0 +1,38 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Allows a developer to access an existing table contained in a document. Inputs are the document and identification of the existing table; the output is access to that table. The SRS does not specify what table identification mechanism a developer must use; this remains open. Supported document formats, size and count limits, and handling of a missing table or invalid document remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access an Existing Table",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Allows a developer to add a table to a document. Inputs are the document and the table to add; the output is the document containing the new table. The SRS does not specify what input representation a developer must use to specify the table supplied to the add operation; this remains open. Table specification, placement, supported document formats, size and count limits, and handling of invalid input or failure to add the table remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Add a Table to a Document",
+        "realizes": [
+          "DOC-SRS-0001#item.2"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

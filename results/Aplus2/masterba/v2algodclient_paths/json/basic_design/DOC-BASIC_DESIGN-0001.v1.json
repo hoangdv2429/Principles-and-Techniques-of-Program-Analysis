@@ -1,0 +1,296 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a transaction ID and return pending transaction information corresponding to that transaction ID. Transaction ID format, response fields, response time, and handling of invalid or unknown IDs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve pending transaction information",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified maximum number of results and return pending transaction information with a result count that does not exceed that maximum. The allowed maximum range, result ordering, response time, and handling of invalid maximum values remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve pending transactions with a maximum",
+        "realizes": [
+          "DOC-SRS-0001#item.2"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and an optional maximum number of results. Return pending transactions corresponding to that account, with the result count not exceeding the maximum when supplied. Account format, maximum range, behavior when the maximum is omitted, result ordering, response time, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve pending transactions for an account",
+        "realizes": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified block round and return status from after that block round. The status contents, allowed round range, waiting behavior, timeout, and handling of invalid or unavailable rounds remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Obtain status after a block round",
+        "realizes": [
+          "DOC-SRS-0001#item.5"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and optional exclusions, and return information corresponding to that account with the requested supported exclusions applied. Support the all exclusion, exclusion of created application parameters, exclusion of created asset parameters, and both parameter exclusions together. When both parameter exclusions are requested, both sets of parameters are absent. Account format, the precise scope of all, other supported exclusions, response fields when exclusions are omitted, response time, and handling of invalid accounts or exclusions remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account information with exclusions",
+        "realizes": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a round number and a header-only choice. Return only the header for that round when header-only is selected; otherwise return the block corresponding to that round. The allowed round range, behavior when the header-only choice is omitted, response time, and handling of invalid or unavailable rounds remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve a block",
+        "realizes": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an asset ID and return the asset corresponding to that ID. Asset ID format and range, returned asset fields, response time, and handling of invalid or unknown asset IDs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve an asset",
+        "realizes": [
+          "DOC-SRS-0001#item.9"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an application ID and return the application corresponding to that ID. Application ID format and range, returned application fields, response time, and handling of invalid or unknown application IDs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve an application",
+        "realizes": [
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and box name. Return the box matching that name and belonging to that application. Application identifier constraints, box name format and length, response time, and handling of invalid identifiers or missing boxes remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve an application box",
+        "realizes": [
+          "DOC-SRS-0001#item.11"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and an optional maximum number of results. Return boxes belonging to that application, with the result count not exceeding the maximum when supplied. Application identifier constraints, maximum range, behavior when the maximum is omitted, result ordering, response time, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "List application boxes",
+        "realizes": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and associated asset ID. Return information corresponding to both that account and that asset. Identifier constraints, response fields, response time, and handling of invalid identifiers or an asset not associated with the account remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account asset information",
+        "realizes": [
+          "DOC-SRS-0001#item.15"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and associated application ID. Return information corresponding to both that account and that application. Identifier constraints, response fields, response time, and handling of invalid identifiers or an application not associated with the account remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account application information",
+        "realizes": [
+          "DOC-SRS-0001#item.16"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a transaction ID, block round, and optional hash type. Return a transaction proof corresponding to that transaction and round, using the specified hash type when provided. Support sha512_256. Identifier constraints, allowed round range, hash type used when omitted, other supported hash types, response time, and handling of invalid inputs or unavailable proofs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve a transaction proof",
+        "realizes": [
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified round and return a light block header proof corresponding to that round. The allowed round range, proof representation, response time, and handling of invalid rounds or unavailable proofs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve a light block header proof",
+        "realizes": [
+          "DOC-SRS-0001#item.19"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified round and return a state proof corresponding to that round. The allowed round range, proof representation, response time, and handling of invalid rounds or unavailable proofs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve a state proof",
+        "realizes": [
+          "DOC-SRS-0001#item.20"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified round and return the block hash for that round. The allowed round range, hash representation, response time, and handling of invalid or unavailable rounds remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Look up a block hash",
+        "realizes": [
+          "DOC-SRS-0001#item.21"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified round and return the ledger state delta corresponding to that round. The allowed round range, delta representation, response time, and handling of invalid rounds or unavailable deltas remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve a ledger state delta",
+        "realizes": [
+          "DOC-SRS-0001#item.22"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Provide operations to set, retrieve, and unset the synchronization round. The set operation accepts a specified round and makes the synchronization round equal to that value. The retrieve operation returns the currently set synchronization round. The unset operation removes a previously set synchronization round so that it is no longer set. The allowed round range, unset-state response representation, persistence duration, response time, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Manage the synchronization round",
+        "realizes": [
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Provide operations to set and retrieve the block timestamp offset. The set operation accepts a specified offset and configures that value. The retrieve operation returns the currently configured offset. Offset units, allowed range, initial value, persistence duration, response time, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Manage the block timestamp offset",
+        "realizes": [
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified ID and return the transaction group ledger state delta corresponding to that ID. ID format and length, delta representation, response time, and handling of invalid IDs or unavailable deltas remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve a transaction group ledger state delta by ID",
+        "realizes": [
+          "DOC-SRS-0001#item.28"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified round and return transaction group ledger state deltas corresponding to that round. The allowed round range, result ordering and count limits, delta representation, response time, and handling of invalid rounds or unavailable deltas remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve transaction group ledger state deltas by round",
+        "realizes": [
+          "DOC-SRS-0001#item.29"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account, an optional result limit, and an optional continuation token. Return assets associated with that account. When a result limit is supplied, the result count does not exceed it. When a valid continuation token is supplied, results continue from the position represented by that token. Account constraints, limit range and default, token format and length, token issuance, result ordering, response time, and handling of invalid accounts, limits, or tokens remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account assets",
+        "realizes": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.35"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account, an optional result limit, an optional continuation token, and a choice to include application parameters. Return applications associated with that account. When a result limit is supplied, the result count does not exceed it. When a valid continuation token is supplied, results continue from the position represented by that token. When application parameters are selected for inclusion, the returned information includes those parameters. Account constraints, limit range and default, token format and length, token issuance, result ordering, behavior when parameter inclusion is not selected, response time, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.23",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve account applications",
+        "realizes": [
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified block round and return transaction IDs corresponding to transactions in that block round. The allowed round range, result ordering and count limits, response time, and handling of invalid or unavailable rounds remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.24",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Retrieve block transaction IDs",
+        "realizes": [
+          "DOC-SRS-0001#item.40"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

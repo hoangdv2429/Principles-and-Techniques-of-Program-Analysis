@@ -1,0 +1,273 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns access to the document's existing document-level settings with their known contents.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The document has existing document-level settings with known contents.",
+        "status": "active",
+        "steps": [
+          "Invoke the document-level settings access operation."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The operation returns an empty document-level settings representation that represents neither enabled nor disabled odd and even page headers.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The document initially has no document-level settings.",
+        "status": "active",
+        "steps": [
+          "Invoke the document-level settings access operation."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The present-settings branch returns access to the existing document-level settings with their known contents.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied document has existing document-level settings with known contents.",
+        "status": "active",
+        "steps": [
+          "Execute the document-level settings access processing."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The initially-absent-settings branch returns an empty document-level settings representation without interpreting it as enabled or disabled odd and even page headers.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied document initially has no document-level settings.",
+        "status": "active",
+        "steps": [
+          "Execute the document-level settings access processing."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns enabled.",
+        "input": "The document's settings.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied settings contain the odd and even page headers setting in the enabled state.",
+        "status": "active",
+        "steps": [
+          "Invoke the odd and even page headers state determination operation."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation returns disabled.",
+        "input": "The document's settings.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied settings contain the odd and even page headers setting in the disabled state.",
+        "status": "active",
+        "steps": [
+          "Invoke the odd and even page headers state determination operation."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The setting-present, enabled branch returns enabled.",
+        "input": "The document's settings.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied settings contain the odd and even page headers setting in the enabled state.",
+        "status": "active",
+        "steps": [
+          "Execute the odd and even page headers state determination processing."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The setting-present, disabled branch returns disabled.",
+        "input": "The document's settings.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied settings contain the odd and even page headers setting in the disabled state.",
+        "status": "active",
+        "steps": [
+          "Execute the odd and even page headers state determination processing."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The target document's odd and even page headers and footers setting remains enabled.",
+        "input": "A developer request identifying the target document and requesting enablement.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and enabled.",
+        "status": "active",
+        "steps": [
+          "Invoke the odd and even page headers and footers enablement operation."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The target document's odd and even page headers and footers setting becomes enabled.",
+        "input": "A developer request identifying the target document and requesting enablement.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and disabled.",
+        "status": "active",
+        "steps": [
+          "Invoke the odd and even page headers and footers enablement operation."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The initially-enabled branch completes with the setting still enabled.",
+        "input": "A developer request to enable the setting in the target document.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and enabled.",
+        "status": "active",
+        "steps": [
+          "Execute the odd and even page headers and footers enablement processing."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The initially-disabled branch changes the setting to enabled and completes with the setting enabled.",
+        "input": "A developer request to enable the setting in the target document.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and disabled.",
+        "status": "active",
+        "steps": [
+          "Execute the odd and even page headers and footers enablement processing."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The target document's odd and even page headers and footers setting becomes disabled.",
+        "input": "A developer request identifying the target document and requesting disablement.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and enabled.",
+        "status": "active",
+        "steps": [
+          "Invoke the odd and even page headers and footers disablement operation."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The target document's odd and even page headers and footers setting remains disabled.",
+        "input": "A developer request identifying the target document and requesting disablement.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and disabled.",
+        "status": "active",
+        "steps": [
+          "Invoke the odd and even page headers and footers disablement operation."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The initially-enabled branch changes the setting to disabled and completes with the setting disabled.",
+        "input": "A developer request to disable the setting in the target document.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and enabled.",
+        "status": "active",
+        "steps": [
+          "Execute the odd and even page headers and footers disablement processing."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The initially-disabled branch completes with the setting still disabled.",
+        "input": "A developer request to disable the setting in the target document.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target document's odd and even page headers and footers setting is present and disabled.",
+        "status": "active",
+        "steps": [
+          "Execute the odd and even page headers and footers disablement processing."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

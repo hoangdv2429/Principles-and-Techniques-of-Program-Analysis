@@ -1,0 +1,40 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "A tester shall confirm that a developer can access an existing table contained in a document using the library.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The library shall allow a developer to access an existing table contained in a document.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall add a table to a document using the library and confirm that the new table appears in that document.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The library shall allow a developer to add a table to a document so that the new table appears in that document.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

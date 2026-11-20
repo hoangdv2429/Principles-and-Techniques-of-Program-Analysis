@@ -1,0 +1,90 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "For an input header, determine linkage to the preceding header from whether it has its own definition: a header with its own definition is independent; a header without its own definition is linked. Accept developer requests to enable or disable linkage, regardless of whether the header initially has its own definition, and produce the requested linkage state. When a header with its own definition is followed by a header without its own definition, the following header's first paragraph contains identical text to the preceding header's first paragraph. Behavior when no preceding header exists, the effect of linkage changes on existing definitions and content, text length limits, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Header linkage",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a developer request identifying a header with its own definition and apply the \"Normal\" style to its first paragraph. The resulting first paragraph has the \"Normal\" style. Behavior when the header lacks its own definition or has no first paragraph, processing limits, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Header first paragraph style application",
+        "realizes": [
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an image and a developer request to insert it into a header. The resulting header contains the image, and insertion completes without an error. Supported image formats, image size and count limits, placement rules, and handling of unsupported inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Header image insertion",
+        "realizes": [
+          "DOC-SRS-0001#item.7"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For an input footer, determine linkage to the preceding footer from whether it has its own definition: a footer with its own definition is independent; a footer without its own definition is linked. Accept developer requests to enable or disable linkage, regardless of whether the footer initially has its own definition, and produce the requested linkage state. When a footer with its own definition is followed by a footer without its own definition, the following footer's first paragraph contains identical text to the preceding footer's first paragraph. Behavior when no preceding footer exists, the effect of linkage changes on existing definitions and content, text length limits, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Footer linkage",
+        "realizes": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a developer request identifying a footer with its own definition and apply the \"Normal\" style to its first paragraph. The resulting first paragraph has the \"Normal\" style. Behavior when the footer lacks its own definition or has no first paragraph, processing limits, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Footer first paragraph style application",
+        "realizes": [
+          "DOC-SRS-0001#item.13"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an image and a developer request to insert it into a footer. The resulting footer contains the image, and insertion completes without an error. Supported image formats, image size and count limits, placement rules, and handling of unsupported inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Footer image insertion",
+        "realizes": [
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

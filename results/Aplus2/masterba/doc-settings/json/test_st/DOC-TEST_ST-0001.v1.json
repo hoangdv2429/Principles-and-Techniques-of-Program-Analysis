@@ -1,0 +1,149 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The developer can access the document-level settings.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document with document-level settings already present.",
+        "status": "active",
+        "steps": [
+          "Request access to the document-level settings through the developer interface."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The developer can access the document-level settings despite their initial absence.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document without document-level settings already present.",
+        "status": "active",
+        "steps": [
+          "Request access to the document-level settings through the developer interface."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The developer receives an enabled state.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document whose settings enable odd and even page headers.",
+        "status": "active",
+        "steps": [
+          "Request the odd and even page headers state through the developer interface."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The developer receives a disabled state.",
+        "input": "The document.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document whose settings disable odd and even page headers.",
+        "status": "active",
+        "steps": [
+          "Request the odd and even page headers state through the developer interface."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The odd and even page headers and footers setting is enabled.",
+        "input": "An enable request for the document.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document with the odd and even page headers and footers setting enabled.",
+        "status": "active",
+        "steps": [
+          "Enable the odd and even page headers and footers setting through the developer interface.",
+          "Inspect the document's setting through the developer interface."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The odd and even page headers and footers setting is enabled.",
+        "input": "An enable request for the document.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document with the odd and even page headers and footers setting disabled.",
+        "status": "active",
+        "steps": [
+          "Enable the odd and even page headers and footers setting through the developer interface.",
+          "Inspect the document's setting through the developer interface."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The odd and even page headers and footers setting is disabled.",
+        "input": "A disable request for the document.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document with the odd and even page headers and footers setting enabled.",
+        "status": "active",
+        "steps": [
+          "Disable the odd and even page headers and footers setting through the developer interface.",
+          "Inspect the document's setting through the developer interface."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The odd and even page headers and footers setting is disabled.",
+        "input": "A disable request for the document.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document with the odd and even page headers and footers setting disabled.",
+        "status": "active",
+        "steps": [
+          "Disable the odd and even page headers and footers setting through the developer interface.",
+          "Inspect the document's setting through the developer interface."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

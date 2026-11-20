@@ -1,0 +1,436 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The SDK must support creating a transaction signer for the signing account.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L17-L17",
+        "status": "active",
+        "title": "Transaction signer creation"
+      },
+      {
+        "description": "The SDK must interpret a supplied method signature for method call construction.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L19-L19",
+        "status": "active",
+        "title": "Method signature interpretation"
+      },
+      {
+        "description": "The SDK must accept the supplied encoded method arguments in their specified order.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L22-L22",
+        "status": "active",
+        "title": "Encoded method arguments"
+      },
+      {
+        "description": "The AtomicTransactionComposer must support adding a method call using the signing account, application ID, suggested transaction parameters, completion action, transaction signer and method arguments.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L23-L23",
+        "status": "active",
+        "title": "Method call composition"
+      },
+      {
+        "description": "Method call construction must accept the suggested transaction parameters specified in the acceptance scenarios: fee 1234, flat-fee true, first-valid 9000, last-valid 9010, genesis hash Mf0h6zjkEIEZPtNM3zsrg+iHQFS0fZxhgr7w35I464M= and genesis ID cucumbernet.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L13-L13",
+        "status": "active",
+        "title": "Suggested transaction parameters"
+      },
+      {
+        "description": "Building the transaction groups specified in the successful acceptance scenarios must complete without an error.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L25-L25",
+        "status": "active",
+        "title": "Successful transaction group construction"
+      },
+      {
+        "description": "The composer must have status BUILT after successful transaction group construction.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L25-L26",
+        "status": "active",
+        "title": "Built composer status"
+      },
+      {
+        "description": "The composer must support gathering signatures for its transaction group.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L28-L28",
+        "status": "active",
+        "title": "Signature gathering"
+      },
+      {
+        "description": "The composer must have status SIGNED after successfully gathering signatures.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L28-L29",
+        "status": "active",
+        "title": "Signed composer status"
+      },
+      {
+        "description": "The base64 encoded signed transactions must exactly match the supplied golden values for each successful construction and signing scenario.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L30-L30",
+        "status": "active",
+        "title": "Signed transaction golden matching"
+      },
+      {
+        "description": "Method call construction must support the supplied add(uint64,uint64)uint64 example with two encoded uint64 arguments.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L34-L34",
+        "status": "active",
+        "title": "Unsigned integer method arguments"
+      },
+      {
+        "description": "Method call construction must support empty()void with no arguments.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L35-L35",
+        "status": "active",
+        "title": "Argument-free method calls"
+      },
+      {
+        "description": "Method call construction must support boolArgs(bool[])void with the encoded boolean array AAqswA==.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L36-L36",
+        "status": "active",
+        "title": "Boolean array method arguments"
+      },
+      {
+        "description": "Method call construction must support the supplied fifteenArgs method with fifteen string arguments.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L37-L37",
+        "status": "active",
+        "title": "Fifteen-argument method construction"
+      },
+      {
+        "description": "Method call construction must support the supplied sixteenArgs method with sixteen uint8 arguments.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L38-L38",
+        "status": "active",
+        "title": "Sixteen-argument method construction"
+      },
+      {
+        "description": "Method call construction must support the supplied accountArgs example containing account references and an address, including repeated accounts and references to the signing account.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L39-L39",
+        "status": "active",
+        "title": "Account reference arguments"
+      },
+      {
+        "description": "Method call construction must support the supplied appArgs example containing application references and a uint64 value, including repeated application references and references to the current application.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L40-L40",
+        "status": "active",
+        "title": "Application reference arguments"
+      },
+      {
+        "description": "Method call construction must support the supplied assetArgs example containing asset references and a uint64 value, including repeated asset references.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L41-L41",
+        "status": "active",
+        "title": "Asset reference arguments"
+      },
+      {
+        "description": "The composer must support constructing a create(uint64)uint64 method call for application ID 0 using the encoded argument AAAAAAAAAAQ=.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L47-L51",
+        "status": "active",
+        "title": "Application creation method call"
+      },
+      {
+        "description": "Application creation method calls must accept a supplied approval program.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Application approval program"
+      },
+      {
+        "description": "Application creation method calls must accept a supplied clear program.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Application clear program"
+      },
+      {
+        "description": "Application creation method calls must support a global byte schema count of 2.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Global byte schema"
+      },
+      {
+        "description": "Application creation method calls must support a global integer schema count of 3.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Global integer schema"
+      },
+      {
+        "description": "Application creation method calls must support a local byte schema count of 4.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Local byte schema"
+      },
+      {
+        "description": "Application creation method calls must support a local integer schema count of 5.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Local integer schema"
+      },
+      {
+        "description": "Application creation method calls must support an extra-pages value of 1.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L52-L52",
+        "status": "active",
+        "title": "Extra application pages"
+      },
+      {
+        "description": "The application creation method call scenario must support each specified completion action: noop, optin, delete and update.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L61-L64",
+        "status": "active",
+        "title": "Application creation completion actions"
+      },
+      {
+        "description": "The SDK must support building the specified payment transaction with sender, receiver, amount 100001 and an empty close-remainder address.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L74-L74",
+        "status": "active",
+        "title": "Payment transaction construction"
+      },
+      {
+        "description": "The SDK must support pairing the current transaction with a signer for use as a method argument.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L75-L75",
+        "status": "active",
+        "title": "Transaction and signer pairing"
+      },
+      {
+        "description": "Method calls must accept a transaction paired with its signer alongside encoded arguments in the specified order.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L80-L81",
+        "status": "active",
+        "title": "Transaction method arguments"
+      },
+      {
+        "description": "The composer must support the payment(pay,address)bool method using the supplied payment transaction and address argument.",
+        "item_id": "DOC-BRD-0001#item.31",
+        "kb_citations": [],
+        "requirement_id": "REQ-0031",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L93-L93",
+        "status": "active",
+        "title": "Payment argument type"
+      },
+      {
+        "description": "The composer must support the generic(txn,address)bool method using the supplied payment transaction as a generic transaction argument.",
+        "item_id": "DOC-BRD-0001#item.32",
+        "kb_citations": [],
+        "requirement_id": "REQ-0032",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L94-L94",
+        "status": "active",
+        "title": "Generic transaction argument type"
+      },
+      {
+        "description": "The composer must support two transaction arguments interleaved with uint64 and uint8 arguments in the supplied payment, generic and payAndGeneric method examples for application ID 5.",
+        "item_id": "DOC-BRD-0001#item.33",
+        "kb_citations": [],
+        "requirement_id": "REQ-0033",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L130-L132",
+        "status": "active",
+        "title": "Multiple interleaved transaction arguments"
+      },
+      {
+        "description": "Payment transaction construction must support the specified nonempty close-remainder address for the second payment of amount 200000.",
+        "item_id": "DOC-BRD-0001#item.34",
+        "kb_citations": [],
+        "requirement_id": "REQ-0034",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L115-L115",
+        "status": "active",
+        "title": "Payment close-remainder address"
+      },
+      {
+        "description": "A single composer must support the specified sequence of optIn(string)string, payment(pay,uint64)bool, add(uint64,uint64)uint64 and closeOut()string calls for application ID 5, including the payment transaction argument.",
+        "item_id": "DOC-BRD-0001#item.35",
+        "kb_citations": [],
+        "requirement_id": "REQ-0035",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L136-L165",
+        "status": "active",
+        "title": "Multiple method calls per composer"
+      },
+      {
+        "description": "The composer must support adding the specified optIn method call with completion action optin.",
+        "item_id": "DOC-BRD-0001#item.36",
+        "kb_citations": [],
+        "requirement_id": "REQ-0036",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L145-L145",
+        "status": "active",
+        "title": "Opt-in method completion"
+      },
+      {
+        "description": "The composer must support adding the specified closeOut method call with completion action closeout.",
+        "item_id": "DOC-BRD-0001#item.37",
+        "kb_citations": [],
+        "requirement_id": "REQ-0037",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L165-L165",
+        "status": "active",
+        "title": "Close-out method completion"
+      },
+      {
+        "description": "A newly created AtomicTransactionComposer must have status BUILDING.",
+        "item_id": "DOC-BRD-0001#item.38",
+        "kb_citations": [],
+        "requirement_id": "REQ-0038",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L175-L176",
+        "status": "active",
+        "title": "Initial composer status"
+      },
+      {
+        "description": "Building a composer containing zero transactions must fail with the error zero group size error.",
+        "item_id": "DOC-BRD-0001#item.39",
+        "kb_citations": [],
+        "requirement_id": "REQ-0039",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L180-L181",
+        "status": "active",
+        "title": "Empty group rejection"
+      },
+      {
+        "description": "The composer must remain in status BUILDING after an attempt to build a group containing zero transactions.",
+        "item_id": "DOC-BRD-0001#item.40",
+        "kb_citations": [],
+        "requirement_id": "REQ-0040",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L180-L182",
+        "status": "active",
+        "title": "Status after empty group failure"
+      },
+      {
+        "description": "Adding a method call must succeed without an exception when its supplied argument count matches its signature in the specified examples with 0, 2, 15, 16 and 17 arguments.",
+        "item_id": "DOC-BRD-0001#item.41",
+        "kb_citations": [],
+        "requirement_id": "REQ-0041",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L197-L201",
+        "status": "active",
+        "title": "Matching argument count acceptance"
+      },
+      {
+        "description": "Adding a method call must produce an exception with key argument_count_mismatch when the supplied argument count differs from the signature in the specified examples. This validation must cover both missing and excess arguments, including signatures with 15, 16 and 17 arguments.",
+        "item_id": "DOC-BRD-0001#item.42",
+        "kb_citations": [],
+        "requirement_id": "REQ-0042",
+        "scope": "in",
+        "source_ref": "intake/atomic_transaction_composer.md#L202-L211",
+        "status": "active",
+        "title": "Argument count mismatch rejection"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

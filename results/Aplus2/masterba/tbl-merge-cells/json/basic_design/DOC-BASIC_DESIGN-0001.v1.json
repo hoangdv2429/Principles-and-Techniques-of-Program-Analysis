@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a 3×3 table containing only uniform cells and the cells to merge. Produce these exact reported row cell texts for the specified operations: merging cell 1 with cell 2 produces `1\\2 1\\2 3 4 5 6 7 8 9`; merging cell 2 with cell 5 produces `1 2\\5 3 4 2\\5 6 7 8 9`; merging cell 5 with cell 9 produces `1 2 3 4 5\\6\\8\\9 5\\6\\8\\9 7 5\\6\\8\\9 5\\6\\8\\9`. Merging cell 1 with cell 2 gives cell 1 a width of 2.0 inches. Merging cell 1 with cell 5 gives cell 1 a width of 2.0 inches; its reported row cell text is unspecified. Initial cell contents, widths and cell-number mapping remain open. The meaning of the backslash separator and how reported row cell text is collected remain open. Behavior for other inputs, error handling and processing time limits are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Merge cells in a 3×3 table containing only uniform cells",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept the 3×3 table having a horizontal span and the cells to merge. Produce these exact reported row cell texts for the specified operations: merging cell 4 with cell 8 produces `1 2 3 4\\7\\8 4\\7\\8 6 4\\7\\8 4\\7\\8 9`; merging cell 4 with cell 6 produces `1 2 3 4\\6 4\\6 4\\6 7 8 9`; merging cell 2 with cell 4 produces `1\\2\\4 1\\2\\4 3 1\\2\\4 1\\2\\4 6 7 8 9`. Merging cell 4 with cell 6 gives cell 4 a width of 3.0 inches. Initial cell contents, widths, cell-number mapping and exact pre-existing span locations remain open. The meaning of the backslash separator and how reported row cell text is collected remain open. Behavior for other inputs, error handling and processing time limits are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Merge cells in the 3×3 table having a horizontal span",
+        "realizes": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept the 3×3 table having a vertical span and the cells to merge. Produce these exact reported row cell texts for the specified operations: merging cell 5 with cell 9 produces `1 2 3 4 5\\6\\9 5\\6\\9 7 5\\6\\9 5\\6\\9`; merging cell 2 with cell 5 produces `1 2\\5 3 4 2\\5 6 7 2\\5 9`; merging cell 7 with cell 5 produces `1 2 3 4\\5\\7 4\\5\\7 6 4\\5\\7 4\\5\\7 9`. Merging cell 5 with cell 2 gives cell 2 a width of 1.0 inch. Merging cell 5 with cell 7 gives cell 5 a width of 2.0 inches. Reported row cell texts for these latter two operations are unspecified. Initial cell contents, widths, cell-number mapping and exact pre-existing span locations remain open. The meaning of the backslash separator and how reported row cell text is collected remain open. Behavior for other inputs, error handling and processing time limits are unspecified.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Merge cells in the 3×3 table having a vertical span",
+        "realizes": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

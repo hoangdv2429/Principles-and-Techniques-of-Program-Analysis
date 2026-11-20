@@ -1,0 +1,36 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The library must allow a developer to access a table contained in a document.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/blk-add-table.md#L11-L12",
+        "status": "active",
+        "title": "Access an existing table"
+      },
+      {
+        "description": "The library must allow a developer to add a table to a document, with the new table appearing in that document.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/blk-add-table.md#L15-L17",
+        "status": "active",
+        "title": "Add a table to a document"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The Algorand Java SDK accepts Base64-encoded data, a contract address (program hash), and a mnemonic for the private key, and produces a signature. For data Ux8jntyBJQarjKGF8A==, program hash 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY, and mnemonic \"wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation\", the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. Input length limits, execution time limits, and error handling are open because the SRS does not specify them.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Sign data using a contract address and mnemonic",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "The Algorand Java SDK accepts Base64-encoded data, Base64-encoded program bytes, and a mnemonic for the private key, and produces a signature. For data Ux8jntyBJQarjKGF8A==, program ASABASI=, and mnemonic \"wish used round alert sock survey mind dilemma giraffe usage hockey thing rifle trim swim fault sort denial phrase century hundred shoulder chat absent nation\", the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. Input length limits, execution time limits, and error handling are open because the SRS does not specify them.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Sign data using program bytes and mnemonic",
+        "realizes": [
+          "DOC-SRS-0001#item.2"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "The Algorand Java SDK accepts Base64-encoded data, Base64-encoded program bytes, and Base64-encoded private key bytes, and produces a signature. For data Ux8jntyBJQarjKGF8A==, program ASABASI=, and private key 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=, the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. Input length limits, execution time limits, and error handling are open because the SRS does not specify them.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Sign data using program bytes and private key bytes",
+        "realizes": [
+          "DOC-SRS-0001#item.3"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "The Algorand Java SDK accepts Base64-encoded data, a contract address (program hash), and Base64-encoded private key bytes, and produces a signature. For data Ux8jntyBJQarjKGF8A==, program hash 6Z3C3LDVWGMX23BMSYMANACQOSINPFIRF77H7N3AWJZYV6OH6GWTJKVMXY, and private key 5Pf7eGMA52qfMT4R4/vYCt7con/7U3yejkdXkrcb26Q=, the signature shall equal lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==. Input length limits, execution time limits, and error handling are open because the SRS does not specify them.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Sign data using a contract address and private key bytes",
+        "realizes": [
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

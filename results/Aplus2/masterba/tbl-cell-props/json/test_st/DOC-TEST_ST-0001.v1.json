@@ -1,0 +1,219 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The developer receives reported spans of 1, 2, and 4 respectively.",
+        "input": "The three table cells.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has table cells spanning 1, 2, and 4 layout-grid cells respectively.",
+        "status": "active",
+        "steps": [
+          "Request the layout-grid span of the cell spanning 1 layout-grid cell.",
+          "Request the layout-grid span of the cell spanning 2 layout-grid cells.",
+          "Request the layout-grid span of the cell spanning 4 layout-grid cells."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The system identifies the vertical alignment as inherited.",
+        "input": "The table cell.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The system identifies the vertical alignment as bottom.",
+        "input": "The table cell.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with bottom vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The system identifies the vertical alignment as center.",
+        "input": "The table cell.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with center vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The cell's vertical alignment is bottom, and the system reports bottom.",
+        "input": "A request to change the cell's vertical alignment to bottom.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Change the table cell's vertical alignment to bottom.",
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The cell's vertical alignment is center, and the system reports center.",
+        "input": "A request to change the cell's vertical alignment to center.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with bottom vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Change the table cell's vertical alignment to center.",
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The cell's vertical alignment becomes inherited, and the system reports inherited.",
+        "input": "A request to clear the cell's explicit vertical alignment.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with explicit center vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Clear the table cell's explicit vertical alignment.",
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The cell's vertical alignment remains inherited, and the system reports inherited.",
+        "input": "A request to clear the cell's explicit vertical alignment.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell whose vertical alignment is already inherited.",
+        "status": "active",
+        "steps": [
+          "Clear the table cell's explicit vertical alignment.",
+          "Request the table cell's vertical alignment."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The system indicates that no explicit width is set.",
+        "input": "The table cell.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with no explicit width setting.",
+        "status": "active",
+        "steps": [
+          "Request the table cell's explicit width."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The system reports a width of 1 inch.",
+        "input": "The table cell.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with an explicit width of 1 inch.",
+        "status": "active",
+        "steps": [
+          "Request the table cell's explicit width."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The cell has an explicit width of 1 inch, and the system reports a width of 1 inch.",
+        "input": "A request to set the table cell's explicit width to 1 inch.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with no explicit width setting.",
+        "status": "active",
+        "steps": [
+          "Set the table cell's explicit width to 1 inch.",
+          "Request the table cell's explicit width."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The cell has an explicit width of 1 inch, and the system reports a width of 1 inch.",
+        "input": "A request to change the table cell's explicit width to 1 inch.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The developer has a table cell with an explicit width of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Change the table cell's explicit width to 1 inch.",
+          "Request the table cell's explicit width."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}
