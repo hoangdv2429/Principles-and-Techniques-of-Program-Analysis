@@ -9,7 +9,7 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | 2 | `build.sh`, `jacoco.init.gradle`, `build_baseline.csv` | 21/11/2026 | xong |
 | 3 | `mau_bao_cao.docx` | | chưa làm |
 | 4 | Chạy JaCoCo cho test của Hào | | chờ test của Hào |
-| 5 | `m2/` (slide dữ liệu nền) | | chưa làm |
+| 5 | `m2/slides.pdf`, `m2/loi_noi.md` (slide và lời nói M2) | 21/11/2026 | xong |
 
 ## Việc 2 · Dữ liệu nền 5 repo DevBench
 
@@ -71,6 +71,20 @@ Chạy `build.sh` hai lượt. Số test và độ phủ khớp nhau, thời gia
 - **Actor_relationship_game:** test gọi TMDB API thật. Kết quả phụ thuộc mạng và API lúc chạy. Key lấy từ `setup_shell_script.sh` của repo.
 - **redis-cache:** Redis được khởi động trong container trước khi chạy test, giống `unit_test_script.sh` của repo.
 
+## Việc 5 · Slide M2
+
+- `m2/slides.pdf`: 2 slide Beamer (16:9) về dữ liệu nền DevBench, khoảng 2 phút 30.
+- `m2/loi_noi.md`: lời nói cho từng slide, câu chuyển ý, và câu hỏi có thể gặp.
+- Số liệu trên slide không gõ tay. `m2/make_data.py` đọc `build_baseline.csv` và sinh `m2/gen/data.tex`, gồm các số tổng, bảng và biểu đồ. Sau đó `slides.tex` đọc file này.
+
+Cách build lại (cần TeX Live có XeLaTeX, Beamer, TikZ; font TeX Gyre Heros đi kèm TeX Live):
+
+```bash
+cd work/WS5-luu/m2
+python3 make_data.py
+latexmk -xelatex slides.tex
+```
+
 ## Phần dùng AI
 
-Claude Code đã giúp viết `Dockerfile`, `jacoco.init.gradle`, `run_in_container.sh`, `build.sh`, `parse_results.py` và README này. Người làm tự chạy lại `build.sh`, đọc log và kiểm tra bảng trước khi mở PR.
+Claude Code đã giúp viết `Dockerfile`, `jacoco.init.gradle`, `run_in_container.sh`, `build.sh`, `parse_results.py`, slide M2 (`m2/make_data.py`, `m2/slides.tex`), bản nháp lời nói `m2/loi_noi.md` và README này. Người làm tự chạy lại `build.sh`, đọc log và kiểm tra bảng trước khi mở PR.
