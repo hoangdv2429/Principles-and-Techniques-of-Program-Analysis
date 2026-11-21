@@ -1,0 +1,46 @@
+== algorand-sdk/th: 21 instance(s), 21 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment ec3718125 in /home/linux_system/.req2test/envs/algorand-sdk/ec3718125 (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment ec3718125 is up and qualified (3 workers)
+execute: 21 instances, 0 already done, 21 to run on 3 worker(s)
+[1/7] algorand-sdk/features/unit/atomic_transaction_composer.feature:175 -> failed (20.2s/item)
+[1/7] algorand-sdk/features/unit/atomic_transaction_composer.feature:170 -> passed (21.2s/item)
+[1/7] algorand-sdk/features/unit/atomic_transaction_composer.feature:131 -> passed (21.9s/item)
+[2/7] algorand-sdk/features/unit/atomic_transaction_composer.feature:7 -> passed (20.3s/item)
+[2/7] algorand-sdk/features/unit/tealsign.feature:15 -> passed (20.5s/item)
+[2/7] algorand-sdk/features/unit/atomic_transaction_composer.feature:40 -> passed (20.5s/item)
+[3/7] algorand-sdk/features/unit/tealsign.feature:37 -> passed (20.5s/item)
+[3/7] algorand-sdk/features/unit/tealsign.feature:4 -> passed (20.8s/item)
+[3/7] algorand-sdk/features/unit/tealsign.feature:26 -> passed (20.8s/item)
+[4/7] algorand-sdk/features/unit/v2algodclient_paths.feature:34 -> passed (20.4s/item)
+[4/7] algorand-sdk/features/unit/v2algodclient_paths.feature:153 -> passed (20.5s/item)
+[4/7] algorand-sdk/features/unit/v2algodclient_paths.feature:50 -> failed (20.6s/item)
+[5/7] algorand-sdk/features/unit/v2algodclient_paths.feature:83 -> failed (20.3s/item)
+[5/7] algorand-sdk/features/unit/v2algodclient_paths.feature:58 -> failed (20.3s/item)
+[5/7] algorand-sdk/features/unit/v2algodclient_paths.feature:94 -> failed (20.3s/item)
+[6/7] algorand-sdk/features/unit/v2algodclient_responses.feature:25 -> passed (20.6s/item)
+[6/7] algorand-sdk/features/unit/v2algodclient_responses.feature:15 -> passed (20.7s/item)
+[6/7] algorand-sdk/features/unit/v2algodclient_responses.feature:35 -> passed (20.7s/item)
+[7/7] algorand-sdk/features/unit/v2algodclient_responses.feature:65 -> passed (20.8s/item)
+[7/7] algorand-sdk/features/unit/v2algodclient_responses.feature:85 -> passed (20.9s/item)
+[7/7] algorand-sdk/features/unit/v2algodclient_responses.feature:5 -> passed (21.0s/item)
+execute: worker 0: 7 instance(s), outcomes {'passed': 6, 'failed': 1}
+execute: worker 1: 7 instance(s), outcomes {'passed': 6, 'failed': 1}
+execute: worker 2: 7 instance(s), outcomes {'failed': 3, 'passed': 4}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 16 passing instance(s)
+mutate: 16 passing instance(s), 2300 G pairs, 0 already done, 2300 to run
+mutate: worker 0: 767 pair(s), killed=696 survived=71 dropped=0, 12575.3 s
+mutate: worker 1: 767 pair(s), killed=696 survived=71 dropped=0, 12547.5 s
+mutate: worker 2: 766 pair(s), killed=684 survived=82 dropped=0, 12626.7 s
+algorand-sdk/th: stages done in 12895 s
+algorand-sdk/th: pass 16/21, kill_complete 8/21, API F1 (passing) 0.805311750449146, coverage J (passing) 0.9241949616818659
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/Aplus2r2-algorand-sdk/summary.json and /home/linux_system/.req2test/runs/Aplus2r2-algorand-sdk/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 76.2  KillComplete@1 38.1  API F1 61.4  Coverage J 70.4  Mutation R 66.3
+wrote /home/linux_system/.req2test/runs/Aplus2r2-algorand-sdk/summary.json and /home/linux_system/.req2test/runs/Aplus2r2-algorand-sdk/report.md

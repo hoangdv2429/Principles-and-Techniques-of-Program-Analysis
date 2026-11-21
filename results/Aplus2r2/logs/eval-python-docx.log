@@ -1,0 +1,46 @@
+== python-docx/th: 24 instance(s), 24 prediction(s)
+env: bringing up 3 worker(s) for python-docx
+== env python-docx: environment e904db80c in /home/linux_system/.req2test/envs/python-docx/e904db80c (K=3)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 3 workers
+== env python-docx: environment e904db80c is up and qualified (3 workers)
+execute: 24 instances, 0 already done, 24 to run on 3 worker(s)
+[1/8] python-docx/features/api-open-document.feature:7 -> passed (0.7s/item)
+[1/8] python-docx/features/blk-add-table.feature:10 -> passed (0.7s/item)
+[1/8] python-docx/features/api-open-document.feature:13 -> passed (0.7s/item)
+[2/8] python-docx/features/cmt-mutations.feature:17 -> passed (0.7s/item)
+[2/8] python-docx/features/cmt-mutations.feature:33 -> passed (0.7s/item)
+[2/8] python-docx/features/blk-add-table.feature:6 -> passed (0.7s/item)
+[3/8] python-docx/features/cmt-mutations.feature:50 -> passed (0.7s/item)
+[3/8] python-docx/features/doc-add-table.feature:16 -> failed (0.7s/item)
+[3/8] python-docx/features/doc-add-table.feature:7 -> failed (0.7s/item)
+[4/8] python-docx/features/doc-settings.feature:28 -> passed (0.7s/item)
+[4/8] python-docx/features/doc-settings.feature:18 -> passed (0.7s/item)
+[4/8] python-docx/features/hdr-header-footer.feature:7 -> passed (0.7s/item)
+[5/8] python-docx/features/hdr-header-footer.feature:85 -> passed (0.7s/item)
+[5/8] python-docx/features/hdr-header-footer.feature:79 -> passed (0.7s/item)
+[5/8] python-docx/features/run-enum-props.feature:19 -> passed (0.8s/item)
+[6/8] python-docx/features/sct-section.feature:104 -> passed (0.7s/item)
+[6/8] python-docx/features/run-enum-props.feature:7 -> passed (0.7s/item)
+[6/8] python-docx/features/sct-section.feature:30 -> passed (0.7s/item)
+[7/8] python-docx/features/tbl-add-row-or-col.feature:7 -> failed (0.7s/item)
+[7/8] python-docx/features/tbl-add-row-or-col.feature:15 -> failed (0.7s/item)
+[7/8] python-docx/features/tbl-cell-props.feature:29 -> passed (0.8s/item)
+[8/8] python-docx/features/tbl-cell-props.feature:52 -> passed (0.7s/item)
+[8/8] python-docx/features/tbl-merge-cells.feature:18 -> failed (0.7s/item)
+[8/8] python-docx/features/tbl-merge-cells.feature:42 -> failed (0.7s/item)
+execute: worker 0: 8 instance(s), outcomes {'passed': 7, 'failed': 1}
+execute: worker 1: 8 instance(s), outcomes {'passed': 5, 'failed': 3}
+execute: worker 2: 8 instance(s), outcomes {'passed': 6, 'failed': 2}
+mutate: baseline of 18 passing instance(s)
+mutate: 18 passing instance(s), 2200 G pairs, 0 already done, 2200 to run
+mutate: worker 0: 734 pair(s), killed=624 survived=110 dropped=0, 410.9 s
+mutate: worker 1: 733 pair(s), killed=625 survived=108 dropped=0, 409.1 s
+mutate: worker 2: 733 pair(s), killed=637 survived=96 dropped=0, 409.9 s
+python-docx/th: stages done in 429 s
+python-docx/th: pass 18/24, kill_complete 11/24, API F1 (passing) 0.7504795132246113, coverage J (passing) 0.7702377005667652
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/Aplus2r2-python-docx/summary.json and /home/linux_system/.req2test/runs/Aplus2r2-python-docx/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 75.0  KillComplete@1 45.8  API F1 56.3  Coverage J 57.8  Mutation R 63.8
+wrote /home/linux_system/.req2test/runs/Aplus2r2-python-docx/summary.json and /home/linux_system/.req2test/runs/Aplus2r2-python-docx/report.md

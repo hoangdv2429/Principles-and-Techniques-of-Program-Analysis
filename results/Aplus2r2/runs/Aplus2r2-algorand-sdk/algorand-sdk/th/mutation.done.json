@@ -1,0 +1,28 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:131": "passed",
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:170": "passed",
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:40": "passed",
+  "algorand-sdk/features/unit/atomic_transaction_composer.feature:7": "passed",
+  "algorand-sdk/features/unit/tealsign.feature:15": "passed",
+  "algorand-sdk/features/unit/tealsign.feature:26": "passed",
+  "algorand-sdk/features/unit/tealsign.feature:37": "passed",
+  "algorand-sdk/features/unit/tealsign.feature:4": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:153": "passed",
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:34": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:15": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:25": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:35": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:5": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:65": "passed",
+  "algorand-sdk/features/unit/v2algodclient_responses.feature:85": "passed"
+ },
+ "exec_sha256": "db884b6309f1a0abd8e8b0bdb42320ed4707b96eb1c4c981106c58d5e3eb102e",
+ "finished_at": "2026-11-21T05:11:13+0700",
+ "pairs": 2300,
+ "passing": 16,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}

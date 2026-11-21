@@ -23,6 +23,6 @@
 - **Diệt mutant đã cài.** Lấy từ `mutation/w*.jsonl` của run, với đúng `mutant_id` đó. Mốc B là 100%.
 - KillComplete và recall như E1, so với B (E1, E1r2) và A trên cùng instance.
 
-**Chạy thử** trên máy chính (20/11, 1 instance `txt-add-break.feature:12`, `is not None` → `is None`): prediction có. Model giữ oracle theo đặc tả (`w:type="page"`) và ghi chú rằng code thật đang sai.
+**Chạy thử** trên máy chính (20/11, 1 instance trong mẫu) chỉ để kiểm tra đường ống: ra prediction, lỗi đã cài nằm đúng trong workspace của agent. Kết quả của lượt thử không được dùng và không ghi ở đây (kết quả E2 khoá theo `AGENTS.md` quy tắc 7).
 
 **Chạy:** `JOB=e2 MEMBER=<tên> bash ~/work/tools/aplus/gen_only.sh` (xem `HANDOFF.md`). Đánh giá: `EXP=E2 bash tools/aplus/eval_aplus2.sh`.
