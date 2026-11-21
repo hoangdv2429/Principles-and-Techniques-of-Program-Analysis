@@ -1,0 +1,2040 @@
+{
+  "selected": 30,
+  "projects": {
+    "python-docx": 20,
+    "algorand-sdk": 10
+  },
+  "feature_files": 30,
+  "all_input_checks": true,
+  "return_only_instances": [
+    "python-docx/features/sty-access-font.feature:7",
+    "python-docx/features/blk-add-table.feature:6",
+    "python-docx/features/blk-add-paragraph.feature:6",
+    "python-docx/features/sty-latent-add-del.feature:7",
+    "python-docx/features/shp-inline-shape-size.feature:6",
+    "python-docx/features/hlk-props.feature:43",
+    "python-docx/features/doc-comments.feature:8",
+    "python-docx/features/sty-access-parfmt.feature:7",
+    "python-docx/features/run-access-font.feature:7"
+  ],
+  "mean_return_share_per_instance": 0.5711814136215262,
+  "operators": {
+    "ReturnValue": 16,
+    "NegateConditional": 7,
+    "MethodCallRemoval": 5,
+    "ConstantReplacement": 1,
+    "LogicalConnector": 1
+  },
+  "return_values": {
+    "return None": 14,
+    "return null;": 1,
+    "return false;": 1
+  },
+  "eligible_operators_on_selected_instances": {
+    "ReturnValue": 218,
+    "NegateConditional": 193,
+    "ArithmeticOperator": 34,
+    "MethodCallRemoval": 66,
+    "TrueValue": 9,
+    "RemoveNegation": 11,
+    "ConstantReplacement": 56,
+    "ConditionalBoundary": 8,
+    "Increment": 3,
+    "LogicalConnector": 47,
+    "FalseValue": 4
+  },
+  "records": [
+    {
+      "instance": "python-docx/features/sty-access-font.feature:7",
+      "mutant": "244a6a41b576e15e",
+      "operator": "ReturnValue",
+      "file": "src/docx/styles/style.py",
+      "line": 189,
+      "original": "return Font(self._element)",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:21747",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c01/python-docx/th/instances.jsonl:15"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/instances.jsonl:15"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c01/python-docx/th/mutation/w0.jsonl:636"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/mutation/w0.jsonl:618"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        6005,
+        6031
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.styles.style.CharacterStyle.font",
+          "end_byte": 6032,
+          "kind": "getter",
+          "path": "src/docx/styles/style.py",
+          "start_byte": 5856
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:125",
+      "source_sha256": "0681974114b238398f237f1b00458f8135c43f0857c9561967d9d26314521cf3",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:12",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c01.B.tasks.jsonl:8",
+      "sample_matches": true,
+      "sample_n_valid": 1,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "e7de4bd8e8ec65542d12eb45b2bc204753c8b8f3f29302b130167db44f3ba21d",
+      "alternatives": {
+        "ReturnValue": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/blk-add-table.feature:6",
+      "mutant": "90cba801ac9a1512",
+      "operator": "ReturnValue",
+      "file": "src/docx/document.py",
+      "line": 230,
+      "original": "return self._body.tables",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:755",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c04/python-docx/th/instances.jsonl:1"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/instances.jsonl:1"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c04/python-docx/th/mutation/w3.jsonl:14"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/mutation/w2.jsonl:62"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        9950,
+        9974
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.document.Document.tables",
+          "end_byte": 9975,
+          "kind": "getter",
+          "path": "src/docx/document.py",
+          "start_byte": 9590
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:4",
+      "source_sha256": "b54354a7f068191e37dc9b4256480f0222665b60d22951f365402b0a7b46d9ce",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:27",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c04.B.tasks.jsonl:15",
+      "sample_matches": true,
+      "sample_n_valid": 2,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "e4a4c96cb2428d6e1dcd57aa98681bbe0f69238195b5f2df7e70c5b4947c7432",
+      "alternatives": {
+        "ReturnValue": 2
+      }
+    },
+    {
+      "instance": "python-docx/features/blk-iter-inner-content.feature:17",
+      "mutant": "7af77b4181520ae7",
+      "operator": "ReturnValue",
+      "file": "src/docx/oxml/section.py",
+      "line": 48,
+      "original": "return self.xpath(\"./w:p | ./w:tbl\")",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:1035",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c03/python-docx/th/instances.jsonl:3"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/instances.jsonl:3"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c03/python-docx/th/mutation/w0.jsonl:503"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/mutation/w3.jsonl:462"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        1416,
+        1452
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.section.CT_HdrFtr.inner_content_elements",
+          "end_byte": 1453,
+          "kind": "getter",
+          "path": "src/docx/oxml/section.py",
+          "start_byte": 1177
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:8",
+      "source_sha256": "9f2e9f84ee69e17135e828e65e0b15d9ffcb521c88fddd2f7e7c726339eadc8e",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:20",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c03.B.tasks.jsonl:6",
+      "sample_matches": true,
+      "sample_n_valid": 10,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "ef21304c74642d1b3f19ca2d0883ef72f0efa776618d02263c66d079d30e3c16",
+      "alternatives": {
+        "NegateConditional": 2,
+        "ReturnValue": 7,
+        "ArithmeticOperator": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/par-add-run.feature:13",
+      "mutant": "c8225ce29edccccd",
+      "operator": "NegateConditional",
+      "file": "src/docx/styles/styles.py",
+      "line": 132,
+      "original": "!=",
+      "mutated": "==",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:14111",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c01/python-docx/th/instances.jsonl:8"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/instances.jsonl:8"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c01/python-docx/th/mutation/w0.jsonl:654"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/mutation/w0.jsonl:636"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        5394,
+        5396
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.styles.styles.Styles._get_style_id_from_style",
+          "end_byte": 5608,
+          "kind": "method",
+          "path": "src/docx/styles/styles.py",
+          "start_byte": 5217
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:80",
+      "source_sha256": "8eaebf1f3827dd7885f8da35d24c2abc31d3607a1b5f7f34f77f6c416aa4c062",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:13",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c01.B.tasks.jsonl:10",
+      "sample_matches": true,
+      "sample_n_valid": 19,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if style.type == style_type:",
+      "reconstructed_sha256": "260cff3cb2288bae208162ababb6acad469bab8a3f9517e5aa4e4df19e3609fa",
+      "alternatives": {
+        "NegateConditional": 6,
+        "ArithmeticOperator": 1,
+        "ReturnValue": 11,
+        "MethodCallRemoval": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/blk-add-paragraph.feature:6",
+      "mutant": "12e79725c596276b",
+      "operator": "ReturnValue",
+      "file": "src/docx/blkcntnr.py",
+      "line": 101,
+      "original": "return Paragraph(self._element.add_p(), self)",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:256",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c03/python-docx/th/instances.jsonl:2"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/instances.jsonl:2"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c03/python-docx/th/mutation/w1.jsonl:57"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/mutation/w3.jsonl:2"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        3479,
+        3524
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.blkcntnr.BlockItemContainer._add_paragraph",
+          "end_byte": 3525,
+          "kind": "method",
+          "path": "src/docx/blkcntnr.py",
+          "start_byte": 3382
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:3",
+      "source_sha256": "ff17bb533dd1042cf84cf297a48cd1c6d1a0fb560f6f78001bd62fb12532a0b5",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:24",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c03.B.tasks.jsonl:20",
+      "sample_matches": true,
+      "sample_n_valid": 3,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "e633b94fe681cd98682fa4fc794fa871116a708ded1767b03799a8c206add655",
+      "alternatives": {
+        "ReturnValue": 3
+      }
+    },
+    {
+      "instance": "python-docx/features/par-style-prop.feature:19",
+      "mutant": "a163a3ba487b64b4",
+      "operator": "NegateConditional",
+      "file": "src/docx/styles/styles.py",
+      "line": 93,
+      "original": "is",
+      "mutated": "is not",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:15272",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c01/python-docx/th/instances.jsonl:11"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/instances.jsonl:11"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c01/python-docx/th/mutation/w3.jsonl:655"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/mutation/w0.jsonl:633"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        3560,
+        3562
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.styles.styles.Styles.get_style_id",
+          "end_byte": 3809,
+          "kind": "method",
+          "path": "src/docx/styles/styles.py",
+          "start_byte": 3149
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:86",
+      "source_sha256": "8eaebf1f3827dd7885f8da35d24c2abc31d3607a1b5f7f34f77f6c416aa4c062",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:14",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c01.B.tasks.jsonl:12",
+      "sample_matches": true,
+      "sample_n_valid": 17,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if style_or_name is not None:",
+      "reconstructed_sha256": "57ce152584725e80360a3782df448a81702f2a904938938d737f5a2cf32976e2",
+      "alternatives": {
+        "NegateConditional": 5,
+        "ArithmeticOperator": 1,
+        "ReturnValue": 11
+      }
+    },
+    {
+      "instance": "python-docx/features/sty-latent-add-del.feature:7",
+      "mutant": "8892279d88ebaa09",
+      "operator": "ReturnValue",
+      "file": "src/docx/styles/__init__.py",
+      "line": 34,
+      "original": "return cls.internal_style_names.get(ui_style_name, ui_style_name)",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:22885",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c04/python-docx/th/instances.jsonl:16"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/instances.jsonl:16"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c04/python-docx/th/mutation/w2.jsonl:658"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/mutation/w0.jsonl:689"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        1047,
+        1112
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.styles.BabelFish.ui2internal",
+          "end_byte": 1113,
+          "kind": "method",
+          "path": "src/docx/styles/__init__.py",
+          "start_byte": 914
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:131",
+      "source_sha256": "68226a847e09846fdc226de2c15246b56a565b4017271dd031a83b30e466add2",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:25",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c04.B.tasks.jsonl:5",
+      "sample_matches": true,
+      "sample_n_valid": 1,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "83cca8379cc508d79ccdf954f2a12d4286ae41778c7ca9cd8275057cd5f06aa8",
+      "alternatives": {
+        "ReturnValue": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/txt-add-break.feature:12",
+      "mutant": "d017a3391a0f3b77",
+      "operator": "NegateConditional",
+      "file": "src/docx/text/run.py",
+      "line": 54,
+      "original": "is not",
+      "mutated": "is",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:34918",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c04/python-docx/th/instances.jsonl:20"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/instances.jsonl:20"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c04/python-docx/th/mutation/w0.jsonl:671"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/mutation/w3.jsonl:732"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2017,
+        2023
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.text.run.Run.add_break",
+          "end_byte": 2117,
+          "kind": "method",
+          "path": "src/docx/text/run.py",
+          "start_byte": 1319
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:207",
+      "source_sha256": "caeafcc5ee50be34282da55827feac16e29c5740534e43090bb8fb7a15a04efe",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:29",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c04.B.tasks.jsonl:21",
+      "sample_matches": true,
+      "sample_n_valid": 1,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if type_ is None:",
+      "reconstructed_sha256": "672bdfc44987ae5b7db1aa04504b8f264523b1567dfcb7fd208448106321b1e2",
+      "alternatives": {
+        "NegateConditional": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/shp-inline-shape-size.feature:6",
+      "mutant": "1700ba04d39aed47",
+      "operator": "ReturnValue",
+      "file": "src/docx/shape.py",
+      "line": 98,
+      "original": "return self._inline.extent.cx",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:21589",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c02/python-docx/th/instances.jsonl:11"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/instances.jsonl:11"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c02/python-docx/th/mutation/w2.jsonl:647"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/mutation/w2.jsonl:647"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2793,
+        2822
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.shape.InlineShape.width",
+          "end_byte": 2823,
+          "kind": "getter",
+          "path": "src/docx/shape.py",
+          "start_byte": 2679
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:123",
+      "source_sha256": "e5a81ab2b7971ec54839d775cfc77eddeacfbe5b1b0512508c743420b49f79a2",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:18",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c02.B.tasks.jsonl:13",
+      "sample_matches": true,
+      "sample_n_valid": 2,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "8591a31854320a618acaa565d9816208ca462a52dc4d8b0781a2b22a3c12055f",
+      "alternatives": {
+        "ReturnValue": 2
+      }
+    },
+    {
+      "instance": "python-docx/features/run-char-style.feature:7",
+      "mutant": "62f8d8c1f03996a0",
+      "operator": "ReturnValue",
+      "file": "src/docx/oxml/styles.py",
+      "line": 300,
+      "original": "return default_styles_for_type[-1]",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:18088",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c02/python-docx/th/instances.jsonl:8"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/instances.jsonl:8"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c02/python-docx/th/mutation/w0.jsonl:542"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/mutation/w0.jsonl:542"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        9907,
+        9941
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.styles.CT_Styles.default_for",
+          "end_byte": 9942,
+          "kind": "method",
+          "path": "src/docx/oxml/styles.py",
+          "start_byte": 9567
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:99",
+      "source_sha256": "d54db891c0bd861ccc3f335c835f51542509975fea59ab970892071bf2a9d08a",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:19",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c02.B.tasks.jsonl:20",
+      "sample_matches": true,
+      "sample_n_valid": 10,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "6ab35a77efc26446aefd80607ae24d21f2ec2a8df33f74ebc5694ddde902096e",
+      "alternatives": {
+        "NegateConditional": 4,
+        "ReturnValue": 6
+      }
+    },
+    {
+      "instance": "python-docx/features/run-access-inner-content.feature:23",
+      "mutant": "f9eb1bfd512c7879",
+      "operator": "ReturnValue",
+      "file": "src/docx/oxml/text/run.py",
+      "line": 188,
+      "original": "return \"\\n\" if self.type == \"textWrapping\" else \"\"",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:16601",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c05/python-docx/th/instances.jsonl:6"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c05/python-docx/th/instances.jsonl:6"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c05/python-docx/th/mutation/w0.jsonl:473"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c05/python-docx/th/mutation/w2.jsonl:477"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        6718,
+        6768
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.text.run.CT_Br.__str__",
+          "end_byte": 6769,
+          "kind": "method",
+          "path": "src/docx/oxml/text/run.py",
+          "start_byte": 6375
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:94",
+      "source_sha256": "be98349fe24fc012de6a4caeb4f790e301d11a92f63e3a9628cceb8162a26e15",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:30",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c05.B.tasks.jsonl:11",
+      "sample_matches": true,
+      "sample_n_valid": 9,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "20f5ef44fc77aa5db666a187c036b7399aac724f4b3282cf4223c656e5f8c6bf",
+      "alternatives": {
+        "ReturnValue": 8,
+        "NegateConditional": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/doc-add-picture.feature:21",
+      "mutant": "b4ed0e2a34b8e399",
+      "operator": "ReturnValue",
+      "file": "src/docx/oxml/shape.py",
+      "line": 103,
+      "original": "return inline",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:6754",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c04/python-docx/th/instances.jsonl:6"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/instances.jsonl:6"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c04/python-docx/th/mutation/w1.jsonl:498"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/mutation/w1.jsonl:570"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        3401,
+        3414
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.shape.CT_Inline.new_pic_inline",
+          "end_byte": 3415,
+          "kind": "method",
+          "path": "src/docx/oxml/shape.py",
+          "start_byte": 3046
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:38",
+      "source_sha256": "be1ab576209db7f4d0c3003a4313e8cc80ffab0754fc0423226ade4e6f46649c",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:28",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c04.B.tasks.jsonl:17",
+      "sample_matches": true,
+      "sample_n_valid": 33,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "3466706dda54d998ec20eb6c3232d3f3653a0dab690547e1f5a26cae500a99e0",
+      "alternatives": {
+        "ReturnValue": 21,
+        "ArithmeticOperator": 7,
+        "NegateConditional": 5
+      }
+    },
+    {
+      "instance": "python-docx/features/hlk-props.feature:43",
+      "mutant": "40059afc1b13d81c",
+      "operator": "ReturnValue",
+      "file": "src/docx/text/hyperlink.py",
+      "line": 80,
+      "original": "return self._hyperlink.anchor or \"\"",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:12654",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c03/python-docx/th/instances.jsonl:8"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/instances.jsonl:8"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c03/python-docx/th/mutation/w3.jsonl:608"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/mutation/w1.jsonl:581"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        3450,
+        3485
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.text.hyperlink.Hyperlink.fragment",
+          "end_byte": 3486,
+          "kind": "getter",
+          "path": "src/docx/text/hyperlink.py",
+          "start_byte": 2339
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:70",
+      "source_sha256": "1fb606087f398bb10370f41c6282e1e0c3b1ff0fb1352b9c0396c0808dc7b554",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:23",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c03.B.tasks.jsonl:17",
+      "sample_matches": true,
+      "sample_n_valid": 3,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "11ba7e68e203d832feec938f6b63c76d63b1e3397f649aff4624ff417563d65f",
+      "alternatives": {
+        "ReturnValue": 3
+      }
+    },
+    {
+      "instance": "python-docx/features/hdr-header-footer.feature:85",
+      "mutant": "befd35184184c001",
+      "operator": "ReturnValue",
+      "file": "src/docx/oxml/shape.py",
+      "line": 155,
+      "original": "return pic",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:11998",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c02/python-docx/th/instances.jsonl:5"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/instances.jsonl:5"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c02/python-docx/th/mutation/w3.jsonl:512"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/mutation/w3.jsonl:512"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        5192,
+        5202
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.shape.CT_Picture.new",
+          "end_byte": 5203,
+          "kind": "method",
+          "path": "src/docx/oxml/shape.py",
+          "start_byte": 4909
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:64",
+      "source_sha256": "be1ab576209db7f4d0c3003a4313e8cc80ffab0754fc0423226ade4e6f46649c",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:15",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c02.B.tasks.jsonl:3",
+      "sample_matches": true,
+      "sample_n_valid": 29,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "21519f344ddf1ded4a52c0cdf92c2aef2f48aea61f412ef8d01a721a8c56dfcf",
+      "alternatives": {
+        "ReturnValue": 20,
+        "ArithmeticOperator": 4,
+        "NegateConditional": 5
+      }
+    },
+    {
+      "instance": "python-docx/features/doc-comments.feature:8",
+      "mutant": "a2f0107fefbd08b6",
+      "operator": "ReturnValue",
+      "file": "src/docx/parts/document.py",
+      "line": 50,
+      "original": "return self._comments_part.comments",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:8941",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c04/python-docx/th/instances.jsonl:7"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/instances.jsonl:7"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c04/python-docx/th/mutation/w1.jsonl:592"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c04/python-docx/th/mutation/w2.jsonl:681"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        1882,
+        1917
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.parts.document.DocumentPart.comments",
+          "end_byte": 1918,
+          "kind": "getter",
+          "path": "src/docx/parts/document.py",
+          "start_byte": 1784
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:44",
+      "source_sha256": "0ea6a46e07b9fdd89e1923897c603e3a93cca0b3b63ac4db73deec738dc38a14",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:26",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c04.B.tasks.jsonl:11",
+      "sample_matches": true,
+      "sample_n_valid": 4,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "e960802a9b009dc784676f30f43b9d5dc8069a37f87782a486120c67fec95ac2",
+      "alternatives": {
+        "ReturnValue": 4
+      }
+    },
+    {
+      "instance": "python-docx/features/sty-access-parfmt.feature:7",
+      "mutant": "28e96805bf0c0d27",
+      "operator": "ReturnValue",
+      "file": "src/docx/styles/style.py",
+      "line": 232,
+      "original": "return ParagraphFormat(self._element)",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:22179",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c03/python-docx/th/instances.jsonl:15"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/instances.jsonl:15"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c03/python-docx/th/mutation/w2.jsonl:593"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/mutation/w3.jsonl:573"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        7520,
+        7557
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.styles.style.ParagraphStyle.paragraph_format",
+          "end_byte": 7558,
+          "kind": "getter",
+          "path": "src/docx/styles/style.py",
+          "start_byte": 7368
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:128",
+      "source_sha256": "0681974114b238398f237f1b00458f8135c43f0857c9561967d9d26314521cf3",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:21",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c03.B.tasks.jsonl:13",
+      "sample_matches": true,
+      "sample_n_valid": 1,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "d77221b2a350c31bfa3fb27a09059c2750de097d227acdf6fc16823c9d734d7e",
+      "alternatives": {
+        "ReturnValue": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/doc-add-comment.feature:7",
+      "mutant": "df5e6317259964c9",
+      "operator": "NegateConditional",
+      "file": "src/docx/oxml/text/run.py",
+      "line": 294,
+      "original": "==",
+      "mutated": "!=",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:4949",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c02/python-docx/th/instances.jsonl:3"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/instances.jsonl:3"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c02/python-docx/th/mutation/w0.jsonl:564"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/mutation/w0.jsonl:564"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        10687,
+        10689
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.text.run._RunContentAppender.add_char",
+          "end_byte": 10883,
+          "kind": "method",
+          "path": "src/docx/oxml/text/run.py",
+          "start_byte": 10351
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:29",
+      "source_sha256": "be98349fe24fc012de6a4caeb4f790e301d11a92f63e3a9628cceb8162a26e15",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:16",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c02.B.tasks.jsonl:4",
+      "sample_matches": true,
+      "sample_n_valid": 20,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if char != \"\\t\":",
+      "reconstructed_sha256": "46d508079b9ebc2c660416cfa4a42d9ed79e94f6868086f9c9d71cfa77a9871b",
+      "alternatives": {
+        "ReturnValue": 10,
+        "MethodCallRemoval": 7,
+        "NegateConditional": 3
+      }
+    },
+    {
+      "instance": "python-docx/features/run-clear-run.feature:7",
+      "mutant": "194548fe289e28fb",
+      "operator": "MethodCallRemoval",
+      "file": "src/docx/oxml/text/run.py",
+      "line": 60,
+      "original": "self.remove(e)",
+      "mutated": "pass",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:18211",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c01/python-docx/th/instances.jsonl:13"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/instances.jsonl:13"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c01/python-docx/th/mutation/w2.jsonl:534"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c01/python-docx/th/mutation/w2.jsonl:512"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2175,
+        2189
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.text.run.CT_R.clear_content",
+          "end_byte": 2190,
+          "kind": "method",
+          "path": "src/docx/oxml/text/run.py",
+          "start_byte": 1955
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:101",
+      "source_sha256": "be98349fe24fc012de6a4caeb4f790e301d11a92f63e3a9628cceb8162a26e15",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:11",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c01.B.tasks.jsonl:6",
+      "sample_matches": true,
+      "sample_n_valid": 2,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "            pass",
+      "reconstructed_sha256": "29c937aa5b0a3695eec1ec8ba5f28a5499ad0cc943a7d59e389c32bad8f82702",
+      "alternatives": {
+        "MethodCallRemoval": 2
+      }
+    },
+    {
+      "instance": "python-docx/features/run-access-font.feature:7",
+      "mutant": "f3ccf73a69f06389",
+      "operator": "ReturnValue",
+      "file": "src/docx/text/run.py",
+      "line": 137,
+      "original": "return Font(self._element)",
+      "mutated": "return None",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:16437",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c02/python-docx/th/instances.jsonl:6"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/instances.jsonl:6"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c02/python-docx/th/mutation/w2.jsonl:674"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/mutation/w2.jsonl:674"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        5120,
+        5146
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.text.run.Run.font",
+          "end_byte": 5147,
+          "kind": "getter",
+          "path": "src/docx/text/run.py",
+          "start_byte": 4973
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:91",
+      "source_sha256": "caeafcc5ee50be34282da55827feac16e29c5740534e43090bb8fb7a15a04efe",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:17",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c02.B.tasks.jsonl:8",
+      "sample_matches": true,
+      "sample_n_valid": 1,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return None",
+      "reconstructed_sha256": "f19575d03e8c3cb0f94f435fa1532a18ba0885cdbf3329958a92bdae9ec5b181",
+      "alternatives": {
+        "ReturnValue": 1
+      }
+    },
+    {
+      "instance": "python-docx/features/sty-add-style.feature:7",
+      "mutant": "a966acd89e0f20aa",
+      "operator": "NegateConditional",
+      "file": "src/docx/oxml/styles.py",
+      "line": 198,
+      "original": "is not",
+      "mutated": "is",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/python-docx/1.1/mutation/pools.jsonl.zst:22434",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-python-docx-c03/python-docx/th/instances.jsonl:16"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/instances.jsonl:16"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-python-docx-c03/python-docx/th/mutation/w2.jsonl:517"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/mutation/w2.jsonl:496"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        6526,
+        6532
+      ],
+      "hidden": [
+        {
+          "declaration_id": "docx.oxml.styles.CT_Style.name_val.setter",
+          "end_byte": 6604,
+          "kind": "setter",
+          "path": "src/docx/oxml/styles.py",
+          "start_byte": 6480
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/python-docx/manifests.jsonl:129",
+      "source_sha256": "d54db891c0bd861ccc3f335c835f51542509975fea59ab970892071bf2a9d08a",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:22",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/python-docx-c03.B.tasks.jsonl:15",
+      "sample_matches": true,
+      "sample_n_valid": 7,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if value is None:",
+      "reconstructed_sha256": "50cdc330ac037eff1be872a10ae9afb08538ca679725010c96229086e3bf6aa4",
+      "alternatives": {
+        "NegateConditional": 3,
+        "TrueValue": 1,
+        "ReturnValue": 3
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/tealsign.feature:26",
+      "mutant": "756c5903beab4757",
+      "operator": "MethodCallRemoval",
+      "file": "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+      "line": 33,
+      "original": "System.arraycopy(rawBytes, 0, this.bytes, 0, ED25519_SIG_SIZE);",
+      "mutated": ";",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:6835",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c04/algorand-sdk/th/instances.jsonl:5"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c04/algorand-sdk/th/instances.jsonl:5"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c04/algorand-sdk/th/mutation/w1.jsonl:131"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c04/algorand-sdk/th/mutation/w1.jsonl:131"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        1033,
+        1096
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.crypto.Signature#<init>(byte[])",
+          "end_byte": 1102,
+          "kind": "constructor",
+          "path": "src/main/java/com/algorand/algosdk/crypto/Signature.java",
+          "start_byte": 783
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:28",
+      "source_sha256": "9f4888f29aa0b87bf708e2e5f130f8a94ac75fe9ee9df305baa5b4d69d8c902a",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:6",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c04.B.tasks.jsonl:4",
+      "sample_matches": true,
+      "sample_n_valid": 43,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        ;",
+      "reconstructed_sha256": "74b7b20fd51b4dd173fe52211d0b94566f508a7fc478c53cd1b8aac9f726fe9b",
+      "alternatives": {
+        "ReturnValue": 9,
+        "MethodCallRemoval": 11,
+        "NegateConditional": 10,
+        "ConstantReplacement": 9,
+        "ArithmeticOperator": 2,
+        "FalseValue": 1,
+        "LogicalConnector": 1
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/abijson.feature:86",
+      "mutant": "08d2d89175ec3bfa",
+      "operator": "MethodCallRemoval",
+      "file": "src/main/java/com/algorand/algosdk/abi/Method.java",
+      "line": 141,
+      "original": "res.add(method.substring(leftParenIndex + 1, i));",
+      "mutated": ";",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:494",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c04/algorand-sdk/th/instances.jsonl:2"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c04/algorand-sdk/th/instances.jsonl:2"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c04/algorand-sdk/th/mutation/w2.jsonl:23"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c04/algorand-sdk/th/mutation/w2.jsonl:23"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        4925,
+        4974
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.abi.Method#methodParse(String)",
+          "end_byte": 5178,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/abi/Method.java",
+          "start_byte": 4252
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:8",
+      "source_sha256": "88c4f3b9c692fadeeef0ef3e0c8ecf7f923f2aae6498940c31fe90267636642c",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:7",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c04.B.tasks.jsonl:10",
+      "sample_matches": true,
+      "sample_n_valid": 57,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "                    ;",
+      "reconstructed_sha256": "e1a12452f7dad26589364a6187353665de8a9ff7d034e434b08678f9036322ea",
+      "alternatives": {
+        "NegateConditional": 24,
+        "MethodCallRemoval": 5,
+        "RemoveNegation": 1,
+        "ReturnValue": 8,
+        "ConstantReplacement": 9,
+        "ConditionalBoundary": 3,
+        "Increment": 3,
+        "ArithmeticOperator": 4
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/v2algodclient_responses.feature:15",
+      "mutant": "c6bccb5506a0524a",
+      "operator": "MethodCallRemoval",
+      "file": "src/main/java/com/algorand/algosdk/crypto/Address.java",
+      "line": 65,
+      "original": "System.arraycopy(bytes, 0, this.bytes, 0, LEN_BYTES);",
+      "mutated": ";",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:9672",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c05/algorand-sdk/th/instances.jsonl:6"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c05/algorand-sdk/th/instances.jsonl:6"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c05/algorand-sdk/th/mutation/w1.jsonl:135"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c05/algorand-sdk/th/mutation/w1.jsonl:135"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2348,
+        2401
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.crypto.Address#<init>(byte[])",
+          "end_byte": 2407,
+          "kind": "constructor",
+          "path": "src/main/java/com/algorand/algosdk/crypto/Address.java",
+          "start_byte": 2120
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:63",
+      "source_sha256": "a62cce565a27e28e3aeed0e059d79d0c5b6cc84be8d8b8912d95b5ba5c0d5a8a",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:10",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c05.B.tasks.jsonl:8",
+      "sample_matches": true,
+      "sample_n_valid": 33,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        ;",
+      "reconstructed_sha256": "e58c212398952f2125c2b76acfe3490241287726d4ec5cd30d437b2eb163a1df",
+      "alternatives": {
+        "ConstantReplacement": 7,
+        "RemoveNegation": 1,
+        "NegateConditional": 14,
+        "MethodCallRemoval": 3,
+        "LogicalConnector": 1,
+        "ReturnValue": 6,
+        "ConditionalBoundary": 1
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/atomic_transaction_composer.feature:175",
+      "mutant": "a8d635a3b6d436d0",
+      "operator": "ReturnValue",
+      "file": "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java",
+      "line": 52,
+      "original": "return this.status;",
+      "mutated": "return null;",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:1598",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c02/algorand-sdk/th/instances.jsonl:1"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c02/algorand-sdk/th/instances.jsonl:1"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c02/algorand-sdk/th/mutation/w0.jsonl:192"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c02/algorand-sdk/th/mutation/w0.jsonl:192"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        1609,
+        1628
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.transaction.AtomicTransactionComposer#getStatus()",
+          "end_byte": 1634,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/transaction/AtomicTransactionComposer.java",
+          "start_byte": 1599
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:12",
+      "source_sha256": "8ea10a66825f3e31cca029b2efc2feedd578d905bdceeaa5b7e85ce32ee19515",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:3",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c02.B.tasks.jsonl:8",
+      "sample_matches": true,
+      "sample_n_valid": 4,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return null;",
+      "reconstructed_sha256": "fdbc1f582398336eaee449336c87bac1efafebca3197c9091b41cee7c8a10b76",
+      "alternatives": {
+        "ConstantReplacement": 1,
+        "NegateConditional": 2,
+        "ReturnValue": 1
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/feetest.feature:7",
+      "mutant": "665b154cdec57319",
+      "operator": "ConstantReplacement",
+      "file": "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCreateTransactionBuilder.java",
+      "line": 71,
+      "original": "0",
+      "mutated": "1",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:3757",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c03/algorand-sdk/th/instances.jsonl:3"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c03/algorand-sdk/th/instances.jsonl:3"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c03/algorand-sdk/th/mutation/w1.jsonl:97"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c03/algorand-sdk/th/mutation/w1.jsonl:97"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2291,
+        2292
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.builder.transaction.ApplicationCreateTransactionBuilder#extraPages(Long)",
+          "end_byte": 2499,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCreateTransactionBuilder.java",
+          "start_byte": 2242
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:16",
+      "source_sha256": "2382a273e6b78209e1ff75460eb5b9724015ad9d4309af719145bb0d51188658",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:4",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c03.B.tasks.jsonl:3",
+      "sample_matches": true,
+      "sample_n_valid": 80,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if (extraPages == null || extraPages < 1 || extraPages > 3) {",
+      "reconstructed_sha256": "99d57f11316704b4b1e1323608f2acde1791022cc2581203ea3092c08d28825c",
+      "alternatives": {
+        "ReturnValue": 24,
+        "NegateConditional": 22,
+        "LogicalConnector": 9,
+        "ConstantReplacement": 10,
+        "MethodCallRemoval": 10,
+        "ConditionalBoundary": 2,
+        "ArithmeticOperator": 3
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/transactions.feature:45",
+      "mutant": "01e2ed391d52afdd",
+      "operator": "LogicalConnector",
+      "file": "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+      "line": 427,
+      "original": "&&",
+      "mutated": "||",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:7085",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c04/algorand-sdk/th/instances.jsonl:6"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c04/algorand-sdk/th/instances.jsonl:6"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c04/algorand-sdk/th/mutation/w2.jsonl:232"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c04/algorand-sdk/th/mutation/w2.jsonl:232"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        17710,
+        17712
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.transaction.Transaction#setNote(byte[])",
+          "end_byte": 17778,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/transaction/Transaction.java",
+          "start_byte": 17683
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:31",
+      "source_sha256": "58b956dcfbc70009cc5f8d374fa29aa6ddb2a0c0321148e100c9341c94058dc1",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:5",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c04.B.tasks.jsonl:1",
+      "sample_matches": true,
+      "sample_n_valid": 180,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if (note != null || note.length != 0) {",
+      "reconstructed_sha256": "81ec0032391446ef8687911b663573dfe4243c97867028cae3f90e73eebc700e",
+      "alternatives": {
+        "LogicalConnector": 33,
+        "MethodCallRemoval": 12,
+        "NegateConditional": 70,
+        "ReturnValue": 34,
+        "ConstantReplacement": 12,
+        "RemoveNegation": 7,
+        "TrueValue": 6,
+        "ArithmeticOperator": 5,
+        "FalseValue": 1
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/v2indexerclient_responses.feature:5",
+      "mutant": "65cd964afd325d5e",
+      "operator": "MethodCallRemoval",
+      "file": "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetBalances.java",
+      "line": 80,
+      "original": "resp.setValueType(AssetBalancesResponse.class);",
+      "mutated": ";",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:12498",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c05/algorand-sdk/th/instances.jsonl:9"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c05/algorand-sdk/th/instances.jsonl:9"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c05/algorand-sdk/th/mutation/w2.jsonl:424"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c05/algorand-sdk/th/mutation/w2.jsonl:424"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2579,
+        2626
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.v2.client.indexer.LookupAssetBalances#execute()",
+          "end_byte": 2653,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/v2/client/indexer/LookupAssetBalances.java",
+          "start_byte": 2507
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:106",
+      "source_sha256": "315754d7b6c85f8395ee043662e82f85eda4911cdf9104cb7415af9455acbb03",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:8",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c05.B.tasks.jsonl:3",
+      "sample_matches": true,
+      "sample_n_valid": 29,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        ;",
+      "reconstructed_sha256": "33c3caa7ce7591e5f5c6b21eb7f0a9a55899b43729f744a50337fb7550aec5b1",
+      "alternatives": {
+        "ReturnValue": 10,
+        "NegateConditional": 5,
+        "RemoveNegation": 1,
+        "ConstantReplacement": 4,
+        "ArithmeticOperator": 4,
+        "MethodCallRemoval": 4,
+        "ConditionalBoundary": 1
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+      "mutant": "caf038f490435818",
+      "operator": "NegateConditional",
+      "file": "src/main/java/com/algorand/algosdk/v2/client/algod/GetApplicationBoxes.java",
+      "line": 66,
+      "original": "==",
+      "mutated": "!=",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:9327",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c05/algorand-sdk/th/instances.jsonl:5"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c05/algorand-sdk/th/instances.jsonl:5"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c05/algorand-sdk/th/mutation/w0.jsonl:376"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c05/algorand-sdk/th/mutation/w0.jsonl:376"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2128,
+        2130
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.v2.client.algod.GetApplicationBoxes#getRequestString()",
+          "end_byte": 2478,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/v2/client/algod/GetApplicationBoxes.java",
+          "start_byte": 2095
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:60",
+      "source_sha256": "a84c03794f913b815c4897f6baff0133d8cbb6244fc0e7f1a4a499fdb6c9b106",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:9",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c05.B.tasks.jsonl:6",
+      "sample_matches": true,
+      "sample_n_valid": 13,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if (this.applicationId != null) {",
+      "reconstructed_sha256": "28b4d817177fe1c82970babff697008a17ff2e7a63b0723c1d401912b1f99c2e",
+      "alternatives": {
+        "ReturnValue": 3,
+        "MethodCallRemoval": 7,
+        "NegateConditional": 3
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/program_sanity_check.feature:3",
+      "mutant": "66424666d8e4e958",
+      "operator": "ReturnValue",
+      "file": "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+      "line": 53,
+      "original": "return isBreakLine || isStdPrintable;",
+      "mutated": "return false;",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:5889",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c02/algorand-sdk/th/instances.jsonl:4"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c02/algorand-sdk/th/instances.jsonl:4"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c02/algorand-sdk/th/mutation/w2.jsonl:84"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c02/algorand-sdk/th/mutation/w2.jsonl:84"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        2165,
+        2202
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.crypto.LogicsigSignature#isAsciiPrintable(byte)",
+          "end_byte": 2208,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java",
+          "start_byte": 1921
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:24",
+      "source_sha256": "91246e8b252c9ffa09cfd5079b53fff639cc1fa4570ccfd1d3fa3211888316e8",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:2",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c02.B.tasks.jsonl:1",
+      "sample_matches": true,
+      "sample_n_valid": 25,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": false,
+      "reconstructed_line": "        return false;",
+      "reconstructed_sha256": "7c2b3b851474eba83bc33d1d3262b3d6bcf6aa20e51f8a74e6bfb8c345677c13",
+      "alternatives": {
+        "ConditionalBoundary": 1,
+        "ReturnValue": 3,
+        "NegateConditional": 6,
+        "RemoveNegation": 1,
+        "MethodCallRemoval": 2,
+        "TrueValue": 2,
+        "ArithmeticOperator": 2,
+        "FalseValue": 2,
+        "LogicalConnector": 3,
+        "ConstantReplacement": 3
+      }
+    },
+    {
+      "instance": "algorand-sdk/features/unit/algodclient_paths.feature:7",
+      "mutant": "a94c3cceabd12efb",
+      "operator": "NegateConditional",
+      "file": "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+      "line": 36,
+      "original": "!=",
+      "mutated": "==",
+      "gold": "killed",
+      "pool_ref": "/home/recollector/.req2test/kits/algorand-sdk/1.1/mutation/pools.jsonl.zst:603",
+      "pass_refs": {
+        "E1": [
+          true,
+          "results/E1/runs/E1-B-algorand-sdk-c01/algorand-sdk/th/instances.jsonl:2"
+        ],
+        "E1r2": [
+          true,
+          "results/E1r2/runs/E1r2-B-algorand-sdk-c01/algorand-sdk/th/instances.jsonl:2"
+        ]
+      },
+      "kill_refs": {
+        "E1": [
+          [
+            "failed",
+            "results/E1/runs/E1-B-algorand-sdk-c01/algorand-sdk/th/mutation/w1.jsonl:480"
+          ]
+        ],
+        "E1r2": [
+          [
+            "failed",
+            "results/E1r2/runs/E1r2-B-algorand-sdk-c01/algorand-sdk/th/mutation/w1.jsonl:480"
+          ]
+        ]
+      },
+      "manifest_equal": true,
+      "original_bytes_match": true,
+      "byte_range": [
+        953,
+        955
+      ],
+      "hidden": [
+        {
+          "declaration_id": "com.algorand.algosdk.v2.client.common.Client#getHttpUrl(QueryData,int,String)",
+          "end_byte": 2357,
+          "kind": "method",
+          "path": "src/main/java/com/algorand/algosdk/v2/client/common/Client.java",
+          "start_byte": 824
+        }
+      ],
+      "view_ref": "/home/recollector/.req2test/views/algorand-sdk/manifests.jsonl:9",
+      "source_sha256": "dee4ab770d31ee54d42b7fd7705c06d096c9f40df548ae928873c82408dada36",
+      "task_ref": "results/E2/inputs/Bbuggy.tasks.jsonl:1",
+      "task_equal_original": true,
+      "original_task_ref": "results/E1/inputs/chunks/algorand-sdk-c01.B.tasks.jsonl:10",
+      "sample_matches": true,
+      "sample_n_valid": 10,
+      "overlay_has_target": true,
+      "th_contains_mutated_span_original": true,
+      "reconstructed_line": "        if (parsedHttpUrl == null) {",
+      "reconstructed_sha256": "a1e9ed14ba327bf6dd0d6d66e62a30640ed03414b42ee23bd492c1046939ff10",
+      "alternatives": {
+        "ReturnValue": 5,
+        "NegateConditional": 2,
+        "MethodCallRemoval": 2,
+        "ConstantReplacement": 1
+      }
+    }
+  ]
+}
