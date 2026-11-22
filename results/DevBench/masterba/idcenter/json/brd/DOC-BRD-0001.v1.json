@@ -1,0 +1,256 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The product must provide identifier generation through a library interface.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L1-L1",
+        "status": "active",
+        "title": "Library access"
+      },
+      {
+        "description": "The product must provide identifier generation through a command-line interface.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L1-L1",
+        "status": "active",
+        "title": "Command-line access"
+      },
+      {
+        "description": "The system must support ID generation in a single-threaded environment.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L23-L24",
+        "status": "active",
+        "title": "Single-threaded ID generation"
+      },
+      {
+        "description": "The system must support concurrent ID generation across multiple threads.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L23-L24",
+        "status": "active",
+        "title": "Concurrent ID generation"
+      },
+      {
+        "description": "Generated IDs must be unique.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L17-L17",
+        "status": "active",
+        "title": "Unique generated IDs"
+      },
+      {
+        "description": "IdWorker must generate IDs in an increasing sequence.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L91-L91",
+        "status": "active",
+        "title": "Increasing IdWorker sequence"
+      },
+      {
+        "description": "IdWorker operations must be thread-safe during concurrent ID generation.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L30-L30",
+        "status": "active",
+        "title": "IdWorker thread safety"
+      },
+      {
+        "description": "IdWorker must resume ID generation after a system restart.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L92-L92",
+        "status": "active",
+        "title": "ID generation after restart"
+      },
+      {
+        "description": "IdWorker must preserve ID uniqueness across a system restart.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L92-L92",
+        "status": "active",
+        "title": "Uniqueness across restart"
+      },
+      {
+        "description": "IdWorker must preserve the increasing ID sequence across a system restart.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L92-L92",
+        "status": "active",
+        "title": "Sequence continuity across restart"
+      },
+      {
+        "description": "Each SidWorker ID must reflect the timestamp of its generation.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L94-L95",
+        "status": "active",
+        "title": "SidWorker generation timestamps"
+      },
+      {
+        "description": "When multiple SidWorker IDs are generated within the same millisecond, their sequence component must maintain uniqueness.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L96-L97",
+        "status": "active",
+        "title": "SidWorker uniqueness within a millisecond"
+      },
+      {
+        "description": "The system must encode numeric IDs as Base62 strings.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L41-L42",
+        "status": "active",
+        "title": "Base62 encoding"
+      },
+      {
+        "description": "The system must decode Base62-encoded IDs back to their original form.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L43-L43",
+        "status": "active",
+        "title": "Reversible Base62 encoding"
+      },
+      {
+        "description": "The command-line tool must accept external parameters for ID generation.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L48-L49",
+        "status": "active",
+        "title": "External generation parameters"
+      },
+      {
+        "description": "The command-line tool must select the ID generation capability according to the supplied parameters.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L48-L49",
+        "status": "active",
+        "title": "Generator selection"
+      },
+      {
+        "description": "The system must support generating a specified number of IDs in a batch.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L48-L49",
+        "status": "active",
+        "title": "Configurable batch generation"
+      },
+      {
+        "description": "The system must store generated IDs in a designated file.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L48-L49",
+        "status": "active",
+        "title": "Batch file storage"
+      },
+      {
+        "description": "The command-line tool must support selecting IdWorker for ID generation.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L65-L65",
+        "status": "active",
+        "title": "IdWorker command-line availability"
+      },
+      {
+        "description": "The command-line tool must support selecting SidWorker for ID generation.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L66-L66",
+        "status": "active",
+        "title": "SidWorker command-line availability"
+      },
+      {
+        "description": "Each IdWorker output line must contain the generated ID and its timestamp.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L69-L71",
+        "status": "active",
+        "title": "IdWorker output information"
+      },
+      {
+        "description": "For the documented IdWorker invocation with a count parameter of 100, the designated output file must contain 200 lines.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L76-L76",
+        "status": "active",
+        "title": "IdWorker example output count"
+      },
+      {
+        "description": "Each SidWorker output line must contain a generated ID.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L78-L80",
+        "status": "active",
+        "title": "SidWorker output information"
+      },
+      {
+        "description": "For the documented SidWorker invocation with a count parameter of 100, the designated output file must contain 100 lines.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/idcenter.md#L84-L84",
+        "status": "active",
+        "title": "SidWorker example output count"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

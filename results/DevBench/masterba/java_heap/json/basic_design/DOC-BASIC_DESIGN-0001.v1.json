@@ -1,0 +1,173 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept elements for insertion into a Leftist Tree, return its elements as a list in in-order traversal order, and meld it with another Leftist Tree. Inserted elements must be present, and the resulting melded Leftist Tree must contain the elements from both input Leftist Trees. Element types, capacity limits, effects on the input Leftist Trees after melding, and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Leftist Tree operations",
+        "realizes": [
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept elements for insertion into a Fibonacci Heap, find its minimum element, delete one occurrence of its minimum element, and meld it with another Fibonacci Heap. Inserted elements must be present, minimum lookup must return the minimum element, and the resulting melded Fibonacci Heap must contain the elements from both input Fibonacci Heaps. Element types, capacity limits, behavior on an empty Fibonacci Heap, effects on input Fibonacci Heaps after melding, and error handling are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Fibonacci Heap operations",
+        "realizes": [
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified number of elements to insert and execute insertion of that number of elements into each of a Leftist Tree and a Fibonacci Heap. This supplies the populated data structures for performance work. The source and values of elements, permitted element-count range, input mechanism, and handling of invalid counts or execution failures are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Execution with a specified element count",
+        "realizes": [
+          "DOC-SRS-0001#item.34"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Execute insertion, deletion, and melding operations for Leftist Trees and Fibonacci Heaps and record the time for each operation and data structure in Operation time records. Use performance profiling tools and provide evidence of their use. The deletion operation for Leftist Trees remains open; Fibonacci Heap deletion removes one occurrence of its minimum element. Timing units, precision, measurement boundaries, repetition counts, profiling tools, and handling of failed operations or timing failures are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Operation time recording",
+        "realizes": [
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Keep recorded insertion, deletion, and melding times for both Leftist Trees and Fibonacci Heaps, associated with the operation and data structure to which each time belongs. Supply recorded times to performance comparisons and analysis. Time units, precision, retention period, storage capacity, and handling of recording failures are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "data_entity",
+        "name": "Operation time records",
+        "realizes": [
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Use operation time records and their input conditions to produce insertion, deletion, and melding performance comparisons that include both Leftist Trees and Fibonacci Heaps. Insertion comparisons must cover multiple input sizes; the sizes remain open. Use performance analysis tools and provide evidence of their use. Performance metrics, comparison conditions, criteria for determining which data structure outperforms the other, and the Leftist Tree deletion operation remain open. Output format and handling of missing or failed measurements are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Operation performance comparisons",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.15"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Use the insertion, deletion, and melding capabilities of Leftist Trees and Fibonacci Heaps as inputs and produce a description comparing both data structures for each operation. The Leftist Tree deletion operation remains open; Fibonacci Heap deletion supports removing one occurrence of its minimum element. Comparison detail, output format, output length limits, and handling of unavailable capability information are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Operation capability comparisons",
+        "realizes": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Use performance comparisons and capability comparisons to identify scenarios in which Leftist Trees outperform Fibonacci Heaps or Fibonacci Heaps outperform Leftist Trees, and provide insights into when to choose each data structure in algorithm design. Performance metrics and decision criteria for determining outperformance remain open, so specific scenario conclusions depend on their resolution. Output format, output length limits, and handling of insufficient or inconclusive comparison information are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Scenario identification and selection insights",
+        "realizes": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Take insertion, deletion, and melding executions for both Leftist Trees and Fibonacci Heaps as inputs to time complexity measurement, and report time complexity for each operation and both data structures. The measurement method and acceptance criteria remain open, as does the Leftist Tree deletion operation. No complexity values are prescribed. Measurement limits, report format, and handling of insufficient measurements or measurement failures are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Time complexity measurement and reporting",
+        "realizes": [
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept melding operation performance information for Leftist Trees and Fibonacci Heaps and support analysis of the impact of melding operations on data structure performance. Produce analysis of that impact. Performance measures and comparison conditions remain open. Analysis limits, output format, and handling of insufficient or failed measurements are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Melding impact analysis",
+        "realizes": [
+          "DOC-SRS-0001#item.16"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Execute scalability tests for both Leftist Trees and Fibonacci Heaps across multiple input sizes and evaluate the resulting performance information. Produce scalability test results and an evaluation covering both data structures across those sizes. Input sizes and evaluation criteria remain open. Test repetition counts, execution time limits, result format, and handling of failed or incomplete tests are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Scalability testing and evaluation",
+        "realizes": [
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Provide project documentation supporting understanding the project and replicating its results, using the project and its results as source material. The project must be accessible to users with basic knowledge of Java, and its source code must be documented for clarity. Documentation content and review criteria, the standard or review criteria for source code clarity, and the tasks and success criteria demonstrating accessibility remain open. Documentation format, length limits, and handling of documentation deficiencies are open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Project documentation and accessibility support",
+        "realizes": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.32",
+          "DOC-SRS-0001#item.33"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

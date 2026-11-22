@@ -1,0 +1,40 @@
+{
+  "stage": "SRS",
+  "status": "done",
+  "run_id": "RUN-0002",
+  "rounds": 1,
+  "issues_raised": 0,
+  "issues_resolved": 0,
+  "advisory_issues": [],
+  "escalations": [],
+  "tokens_used": 30580,
+  "document_id": "DOC-SRS-0001",
+  "document_ids": [
+    "DOC-SRS-0001"
+  ],
+  "exchanges": 0,
+  "requirement_ids": [],
+  "xlsx": "/home/recollector/r2t-work/DevBench/mb-java_heap/projects/PRJ-001/xlsx/srs/DOC-SRS-0001.v1.xlsx",
+  "open_questions": [
+    "REQ-0001, REQ-0007, REQ-0022: Which deletion operation shall be used for Leftist Trees in deletion timing, performance comparisons, and time complexity measurements?",
+    "REQ-0002: Which performance metrics and decision criteria shall determine whether one data structure outperforms the other?",
+    "REQ-0012, REQ-0024: Which input sizes shall be used for insertion comparisons and scalability testing?",
+    "REQ-0013: Which performance measures and comparison conditions shall be used to assess the impact of melding operations?",
+    "REQ-0021, REQ-0022, REQ-0023: What measurement method and acceptance criteria shall be used to determine the time complexity of insertion, deletion, and melding operations?",
+    "REQ-0024: Which criteria shall be used to evaluate scalability across input sizes?",
+    "REQ-0010: What documentation content and review criteria shall demonstrate support for understanding the project and replicating its results?",
+    "REQ-0027: What documentation standard or review criteria shall establish that the source code is documented clearly?"
+  ],
+  "uncovered_lines": [],
+  "question_ids": [
+    "Q-0003",
+    "Q-0004",
+    "Q-0005",
+    "Q-0006",
+    "Q-0007",
+    "Q-0008",
+    "Q-0009",
+    "Q-0010"
+  ],
+  "reasked": 0
+}

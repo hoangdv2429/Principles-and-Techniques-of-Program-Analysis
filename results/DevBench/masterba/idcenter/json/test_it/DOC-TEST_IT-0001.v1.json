@@ -1,0 +1,252 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.1",
+        "reason": "The designer confirmed that the callable entry-point name or signature, invocation arguments and return representation remain unspecified. A concrete library invocation and its observable return cannot yet be specified."
+      }
+    ],
+    "items": [
+      {
+        "expected": "IdWorker receives the generation request and returns generated IDs. The designated-file output function receives those IDs and the designated file and stores the IDs in that file.",
+        "input": "The supported parameters selecting IdWorker and the designated output file.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Supported command-line parameters selecting IdWorker and a designated output file are available; component interactions can be inspected.",
+        "status": "active",
+        "steps": [
+          "Pass the external parameters to the command-line function.",
+          "Pass the resulting generation request from the command-line function to IdWorker.",
+          "Pass the generated output from the command-line function to the designated-file output function."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "SidWorker receives the generation request and returns generated IDs. The designated-file output function receives those IDs and the designated file and stores the IDs in that file.",
+        "input": "The supported parameters selecting SidWorker and the designated output file.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Supported command-line parameters selecting SidWorker and a designated output file are available; component interactions can be inspected.",
+        "status": "active",
+        "steps": [
+          "Pass the external parameters to the command-line function.",
+          "Pass the resulting generation request from the command-line function to SidWorker.",
+          "Pass the generated output from the command-line function to the designated-file output function."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "IdWorker returns an ID for every request. All returned IDs are distinct, and each successive ID is greater than the preceding ID.",
+        "input": "A permitted batch size N of at least three and selection of IdWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The batch function is connected to IdWorker in a single-threaded environment; generation requests and responses can be inspected.",
+        "status": "active",
+        "steps": [
+          "Pass N and the IdWorker selection to the batch function.",
+          "Pass generation requests sequentially from the batch function to IdWorker.",
+          "Collect the IDs returned by IdWorker to the batch function in request order."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Both batch callers receive generated IDs, and all observed IDs are distinct.",
+        "input": "One batch request with a permitted positive size from each of two threads, both selecting IdWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two batch callers are connected to one IdWorker instance; overlapping generation requests and their responses can be inspected.",
+        "status": "active",
+        "steps": [
+          "Submit the two batch requests concurrently.",
+          "Pass overlapping generation requests from the batch functions to the shared IdWorker instance.",
+          "Collect the responses returned by IdWorker to both batch callers."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "IdWorker returns IDs to the batch function before and after restart. All observed IDs are distinct, each sequence increases in request order, and the first post-restart ID is greater than the last pre-restart ID.",
+        "input": "One batch of a permitted positive size before a system restart and one batch of that size after the restart, both selecting IdWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The batch function is connected to IdWorker in a single-threaded environment; returned IDs and their request order can be retained outside the restarted system.",
+        "status": "active",
+        "steps": [
+          "Pass the first batch request to the batch function.",
+          "Pass its generation requests sequentially from the batch function to IdWorker.",
+          "Retain all returned IDs in request order after the batch completes.",
+          "Restart the system.",
+          "Pass the second batch request to the resumed batch function.",
+          "Pass its generation requests sequentially from the batch function to the resumed IdWorker.",
+          "Collect the post-restart IDs in request order."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "SidWorker returns an ID for every request, and all returned IDs are distinct.",
+        "input": "A permitted batch size N of at least three and selection of SidWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The batch function is connected to SidWorker in a single-threaded environment; generation requests and responses can be inspected.",
+        "status": "active",
+        "steps": [
+          "Pass N and the SidWorker selection to the batch function.",
+          "Pass generation requests sequentially from the batch function to SidWorker.",
+          "Collect the identifiers returned by SidWorker to the batch function."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Both batch callers receive generated IDs, and all observed IDs are distinct.",
+        "input": "One batch request with a permitted positive size from each of two threads, both selecting SidWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two batch callers are connected to one SidWorker instance; overlapping generation requests and their responses can be inspected.",
+        "status": "active",
+        "steps": [
+          "Submit the two batch requests concurrently.",
+          "Pass overlapping generation requests from the batch functions to the shared SidWorker instance.",
+          "Collect the responses returned by SidWorker to both batch callers."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The encoder returns a string, the decoder accepts that string, and the decoder returns exactly the original numeric ID.",
+        "input": "The supported numeric ID.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The Base62 encoder and decoder are connected; a supported numeric ID is available.",
+        "status": "active",
+        "steps": [
+          "Pass the numeric ID to the Base62 encoder.",
+          "Pass the string returned by the encoder to the Base62 decoder."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "IdWorker supplies the generated IDs and the batch function produces exactly N IDs.",
+        "input": "The permitted batch size N and selection of IdWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A permitted positive batch size is available; the batch function is connected to IdWorker and its generated results can be counted.",
+        "status": "active",
+        "steps": [
+          "Pass N and the generator selection to the batch function.",
+          "Pass generation requests from the batch function to IdWorker.",
+          "Return the generated IDs from IdWorker to the batch function."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "SidWorker supplies the generated IDs and the batch function produces exactly N IDs.",
+        "input": "The permitted batch size N and selection of SidWorker.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A permitted positive batch size is available; the batch function is connected to SidWorker and its generated results can be counted.",
+        "status": "active",
+        "steps": [
+          "Pass N and the generator selection to the batch function.",
+          "Pass generation requests from the batch function to SidWorker.",
+          "Return the generated IDs from SidWorker to the batch function."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The designated file stores the supplied generated IDs. Each IdWorker output line contains a generated ID and its associated timestamp.",
+        "input": "Generated IdWorker IDs with their associated timestamps and the designated file.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "IdWorker is connected to the designated-file output function; a writable designated file and a supported output configuration are available.",
+        "status": "active",
+        "steps": [
+          "Pass the generated IdWorker output and file designation to the designated-file output function.",
+          "Read the output lines written by that function."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The designated file stores the supplied generated IDs. Each SidWorker output line contains a generated ID.",
+        "input": "Generated SidWorker IDs and the designated file.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "SidWorker is connected to the designated-file output function; a writable designated file and a supported output configuration are available.",
+        "status": "active",
+        "steps": [
+          "Pass the generated SidWorker output and file designation to the designated-file output function.",
+          "Read the output lines written by that function."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

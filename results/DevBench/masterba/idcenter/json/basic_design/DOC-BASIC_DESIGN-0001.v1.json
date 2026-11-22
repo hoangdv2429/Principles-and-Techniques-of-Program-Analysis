@@ -1,0 +1,113 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Provide identifier generation through a library interface. A callable library entry point accepts an identifier-generation request and returns a generated identifier. The SRS does not specify the callable entry-point name or signature, invocation arguments, or return representation; these remain open, so a concrete library invocation cannot yet be specified. Supported input limits and error behavior also remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Library identifier generation",
+        "realizes": [
+          "DOC-SRS-0001#item.1"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept external command-line parameters, select the ID generation capability according to the supplied parameters and generate IDs. Support selection of IdWorker and SidWorker, with generated output passed to the designated-file output function. The complete parameter set, accepted values, selection mapping, documented invocations, parameter limits and handling of missing or invalid parameters remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Command-line identifier generation",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept ID generation requests in single-threaded and concurrent multiple-thread environments and return unique IDs in an increasing sequence. IdWorker operations must be thread-safe during concurrent generation. After a system restart, resume generation, preserve uniqueness relative to IDs generated before the restart and continue the increasing sequence. The overall scope of uniqueness, ordering of overlapping calls and observable thread-safety correctness criteria remain open. ID ranges, generation limits, the restart continuity mechanism and error behavior also remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "IdWorker ID generation",
+        "realizes": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept ID generation requests in single-threaded and concurrent multiple-thread environments and return unique SidWorker IDs. Each ID reflects its generation timestamp. IDs generated within the same millisecond have distinct sequence components. The SRS does not specify the sequence component's location, encoding or extraction rule in a returned SidWorker ID; identification of that component therefore remains open, and a concrete procedure for verifying distinct sequence components cannot yet be specified. Timestamp representation, precision, time basis and interpretation remain open, as does the overall scope of uniqueness. ID ranges, sequence capacity, behavior when that capacity is exhausted and other error behavior remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "SidWorker ID generation",
+        "realizes": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Encode numeric IDs as Base62 strings and decode those strings back to their original numeric IDs. Encoding a supported numeric ID and decoding the result must return the original numeric ID. The Base62 alphabet and character ordering remain open. Supported numeric ranges, encoded-string lengths and handling of invalid or out-of-range inputs remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Base62 ID conversion",
+        "realizes": [
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified number of IDs to generate, invoke the selected ID generation capability and produce that specified number of IDs. Permitted batch sizes and handling of invalid sizes or interrupted generation remain open. The relationship between the IdWorker command-line count parameter, specified batch size and output-line count remains open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Batch ID generation",
+        "realizes": [
+          "DOC-SRS-0001#item.17"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept generated IDs and a designated output file and store the generated IDs in that file. Each IdWorker output line contains a generated ID and its timestamp; each SidWorker output line contains a generated ID. The SRS requires 200 file lines for the documented IdWorker invocation with count 100 and 100 file lines for the documented SidWorker invocation with count 100. The complete documented invocations and initial output-file conditions remain open. The relationship between the IdWorker count, batch size and output lines remains open. Line formatting, timestamp formatting, file-size limits, file replacement or append behavior and handling of file-write errors remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Designated-file ID output",
+        "realizes": [
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

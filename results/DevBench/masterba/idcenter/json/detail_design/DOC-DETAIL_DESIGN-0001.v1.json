@@ -1,0 +1,170 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Library identifier generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: provide identifier generation through a callable library entry point. Public operation: accept an identifier-generation request and return a generated identifier. The entry-point name, signature, invocation arguments, request fields and types, return representation, supported input limits and error behavior remain open; a concrete library invocation cannot yet be specified. Collaborators: identifier generation capabilities; their selection and binding to the library request remain open. Rule: return the identifier generated for the request without assuming an invocation contract that the Basic Design does not define.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process library identifier-generation request",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive an identifier-generation request through the callable library entry point; its name, signature and invocation arguments remain open. 2. Validate the request according to supported inputs; validation rules, limits and the invalid-input error exit remain open. 3. Invoke identifier generation; capability selection and duplicate-check behavior at this boundary remain open. 4. Return the generated identifier; its representation remains open. Generation-failure and other error exits remain open. No separate registration, update or notification behavior is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Command-line identifier generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: accept external command-line parameters, select an ID generation capability and pass generated output to designated-file ID output. Public operation: process external command-line parameters; input is the supplied parameters, and the required result is generation and handoff of IDs for file output. Command name, complete parameter set, accepted values, selection mapping, documented invocations, parameter limits, return representation, exit codes and missing-parameter or invalid-parameter errors remain open. Collaborators: IdWorker ID generation, SidWorker ID generation, batch ID generation when a specified number is supplied, and designated-file ID output. Rules: support selection of both IdWorker and SidWorker; do not infer how parameter values select them. The relationship between the IdWorker count parameter, batch size and output-line count remains open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process command-line identifier generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive external command-line parameters. 2. Interpret and validate them; parameter definitions, limits, missing-parameter and invalid-parameter error exits remain open. 3. Select the generation capability according to the supplied parameters: the IdWorker branch invokes IdWorker ID generation, and the SidWorker branch invokes SidWorker ID generation. The parameter-to-branch mapping remains open; handling of unsupported selections remains open. 4. Generate IDs using the selected capability; where a specified batch size applies, use batch ID generation. Count-to-batch mapping and generation-failure error exits remain open. 5. Pass generated output to designated-file ID output. 6. Complete command processing; completion representation, exit codes and file-output failure handling remain open. No additional duplicate check, registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "IdWorker ID generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: generate unique IDs in an increasing sequence in single-threaded and concurrent multiple-thread environments, including continuity after system restart. Public operation: accept an ID generation request and return a generated ID. Request fields, ID representation, ID ranges, generation limits and errors remain open. Collaborators: callers including command-line and batch generation; the restart continuity mechanism and any supporting state remain open. Rules: operations must be thread-safe; after restart, preserve uniqueness relative to IDs generated before restart and continue the increasing sequence. Overall uniqueness scope, ordering of overlapping calls and observable thread-safety correctness criteria remain open. No synchronization algorithm, duplicate-detection algorithm or persistence structure is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process IdWorker ID generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive an ID generation request in a single-threaded or concurrent multiple-thread environment. Input validation rules, limits and validation-error exits remain open. 2. Establish generation continuity: during ongoing execution, continue the increasing sequence; after system restart, resume generation while preserving uniqueness relative to IDs generated before restart and continuing that sequence. The continuity mechanism and recovery-failure exit remain open. 3. Generate a unique ID while maintaining thread-safe operations. Duplicate checking, state updates and synchronization mechanisms remain open; the ordering of overlapping calls, overall uniqueness scope and observable thread-safety criteria remain open. 4. Return the generated ID. Range-limit, generation-limit and other generation-error exits remain open. No separate registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "SidWorker ID generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: generate unique SidWorker IDs for requests in single-threaded and concurrent multiple-thread environments. Public operation: accept an ID generation request and return a SidWorker ID reflecting its generation timestamp. Request fields, returned ID representation, ID ranges, generation limits and errors remain open. Collaborators: callers including command-line and batch generation; sources of generation time and sequence state are unspecified. Rules: IDs generated within the same millisecond have distinct sequence components. The sequence component's location, encoding and extraction rule remain open, so a concrete procedure for verifying distinct sequence components cannot yet be specified. Timestamp representation, precision, time basis and interpretation, overall uniqueness scope, sequence capacity and capacity-exhaustion behavior remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process SidWorker ID generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive an ID generation request in a single-threaded or concurrent multiple-thread environment; validation rules and validation-error exits remain open. 2. Obtain the generation timestamp reflected in the returned ID; its representation, precision, time basis and interpretation remain open. 3. Generate a unique SidWorker ID with a sequence component distinct from those of other IDs generated within the same millisecond. Handling must cover both single-threaded and concurrent requests; duplicate checking and state-management mechanisms remain open. The sequence component's location, encoding and extraction rule remain open, preventing specification of a concrete component-verification procedure. 4. Return the generated SidWorker ID. Sequence capacity and the capacity-exhaustion branch, ID-range failures and other error exits remain open. Overall uniqueness scope remains open. No separate registration or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Base62 ID conversion",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: convert numeric IDs to Base62 strings and convert those strings back to their original numeric IDs. Public operations: encode, accepting a supported numeric ID and returning a Base62 string; decode, accepting a Base62 string and returning its original numeric ID. Operation names are descriptive, not specified callable signatures. Numeric types and ranges, encoded-string lengths, invalid-input handling and out-of-range errors remain open. Collaborators: callers supplying numeric IDs or Base62 strings; no specific integration with ID generation or file output is required. Rule: decoding the result of encoding any supported numeric ID returns that original numeric ID. The Base62 alphabet and character ordering remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process Base62 ID conversion",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Receive a conversion request on either the encode branch or the decode branch; the callable invocation contract remains open. 2. On the encode branch, accept a numeric ID and validate its supported range; numeric types, bounds and invalid-input or out-of-range error exits remain open. Encode the supported numeric ID as a Base62 string and return it. 3. On the decode branch, accept a Base62 string and validate it; alphabet, character ordering, string-length limits and invalid-input or out-of-range error exits remain open. Decode the string and return the original numeric ID. 4. Maintain the round-trip rule: decoding the encoded form of a supported numeric ID returns the original numeric ID. Concrete conversion examples remain unspecified because the alphabet and ordering remain open. No duplicate check, registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Batch ID generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: produce a specified number of IDs using the selected ID generation capability. Public operation: accept the specified number of IDs and the selected capability, invoke that capability and produce that specified number of IDs. Input representation, permitted batch sizes, output representation, invalid-size errors and interrupted-generation handling remain open. Collaborators: IdWorker ID generation or SidWorker ID generation, according to the selected capability. Rules: for a permitted batch size and completed generation, produce the specified number of IDs and retain the selected capability's generation requirements. The relationship between the IdWorker command-line count parameter, specified batch size and output-line count remains open; no conversion formula is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process batch ID generation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive the specified number of IDs and selected ID generation capability. 2. Validate the specified number; permitted sizes, representation and the invalid-size error exit remain open. 3. Invoke the selected capability to generate IDs: the IdWorker branch uses IdWorker ID generation, and the SidWorker branch uses SidWorker ID generation. Invocation granularity, scheduling and any additional duplicate checking remain unspecified. 4. On completed generation, produce exactly the specified number of IDs. 5. On interrupted generation or a generation error, handling of partial results and error exits remains open. The relationship between the IdWorker command-line count, specified batch size and output-line count remains open. No separate registration, update or notification is specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Designated-file ID output",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: store generated IDs in a designated output file. Public operation: accept generated IDs and a designated output file and write the generated IDs to that file. Input representations, file-designation format, return representation and file-write errors remain open. Collaborators: command-line identifier generation as the output caller and the designated output file. Rules: each IdWorker output line contains a generated ID and its timestamp; each SidWorker output line contains a generated ID. The documented IdWorker invocation with count 100 requires 200 file lines; the documented SidWorker invocation with count 100 requires 100 file lines. Complete documented invocations and initial output-file conditions remain open, as does the relationship between IdWorker count, batch size and output lines. Line formatting, timestamp formatting, file-size limits, file replacement or append behavior and file-write error handling remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process designated-file ID output",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Receive generated IDs and a designated output file. Input validation, file-designation restrictions and validation-error exits remain open. 2. Prepare output according to the generation capability: on the IdWorker branch, each output line contains a generated ID and its timestamp; on the SidWorker branch, each output line contains a generated ID. Line and timestamp formatting remain open. 3. Store the generated IDs in the designated file. File-size limits, initial file conditions and replacement or append behavior remain open; no duplicate check is specified. 4. Apply the stated example constraints: the documented IdWorker invocation with count 100 requires 200 file lines, and the documented SidWorker invocation with count 100 requires 100 file lines. Complete invocations remain open. These constraints do not define an IdWorker count-to-batch or count-to-line formula; that relationship remains open. 5. Complete file output; completion representation, file-write error exits, partial-write handling and any notification remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

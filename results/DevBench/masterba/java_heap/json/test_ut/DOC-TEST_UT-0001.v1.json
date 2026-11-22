@@ -1,0 +1,620 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.14",
+        "reason": "no measurable criterion: performance metrics and decision criteria defining valid scenario conclusions and selection insights are unresolved in existing customer questions."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.15",
+        "reason": "no measurable criterion: neither outperformance branch has a prescribed scenario conclusion, and selection insights depend on performance metrics and decision criteria already awaiting customer resolution."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.16",
+        "reason": "no measurable criterion: the time complexity measurement method and acceptance criteria are unresolved in an existing customer question; no complexity values are prescribed."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.17",
+        "reason": "no measurable criterion: measurement and reporting are subject to resolution of the measurement method and acceptance criteria already awaiting customer response; no expected complexity values are defined."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.18",
+        "reason": "no measurable criterion: performance measures and comparison conditions needed to judge melding impact analysis are unresolved in an existing customer question, and no impact conclusion is prescribed."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.19",
+        "reason": "no measurable criterion: the performance measures and comparison conditions needed to evaluate the impact analysis remain unresolved in an existing customer question; no expected analysis conclusion is defined."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.22",
+        "reason": "no measurable criterion: documentation content and review criteria, source code clarity standards, and accessibility tasks and success criteria are unresolved in existing customer questions."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.23",
+        "reason": "no measurable criterion: required documentation content, documentation and clarity review criteria, and accessibility acceptance tasks and expected results remain unresolved in existing customer questions."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The returned Leftist Tree contains e.",
+        "input": "T and e.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Leftist Tree T and an admissible element e absent from T are available.",
+        "status": "active",
+        "steps": [
+          "Invoke insertion with T and e.",
+          "Inspect the returned tree's elements."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned list exactly matches the independently derived in-order list.",
+        "input": "T.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid nonempty Leftist Tree T with known node identities and child relationships is available.",
+        "status": "active",
+        "steps": [
+          "Derive the expected element list by visiting each left subtree, its node, and its right subtree.",
+          "Invoke traversal with T.",
+          "Compare the returned list with the derived list."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Every element originally present in A or B is present in the returned Leftist Tree.",
+        "input": "A and B.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Two valid nonempty Leftist Trees A and B with disjoint element sets are available.",
+        "status": "active",
+        "steps": [
+          "Invoke melding with A and B.",
+          "Inspect the returned tree's elements."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The insertion branch returns a Leftist Tree containing e.",
+        "input": "An insertion request containing T and e.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Leftist Tree T and an admissible element e absent from T are available.",
+        "status": "active",
+        "steps": [
+          "Submit the insertion request to the processing step.",
+          "Inspect the returned operation result."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The traversal branch returns exactly the expected in-order element list.",
+        "input": "An in-order traversal request containing T.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid nonempty Leftist Tree T has known node identities and child relationships.",
+        "status": "active",
+        "steps": [
+          "Derive the expected list from T's child relationships using left-subtree, node, right-subtree order.",
+          "Submit the traversal request to the processing step.",
+          "Compare the returned result with the expected list."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The melding branch returns a Leftist Tree containing every element from both input trees.",
+        "input": "A melding request containing A and B.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid nonempty Leftist Trees A and B have disjoint element sets.",
+        "status": "active",
+        "steps": [
+          "Submit the melding request to the processing step.",
+          "Inspect the returned operation result."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned Fibonacci Heap contains e.",
+        "input": "H and e.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Fibonacci Heap H and an admissible element e absent from H are available.",
+        "status": "active",
+        "steps": [
+          "Invoke insertion with H and e.",
+          "Inspect the returned heap's elements."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Minimum lookup returns m.",
+        "input": "H.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid nonempty Fibonacci Heap H has a known minimum m under its applicable ordering.",
+        "status": "active",
+        "steps": [
+          "Invoke minimum lookup with H.",
+          "Compare the returned element with m."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned heap's multiset equals the original multiset with exactly one occurrence of m removed.",
+        "input": "H.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Fibonacci Heap H contains a unique minimum m and other elements; its initial element multiset is known.",
+        "status": "active",
+        "steps": [
+          "Invoke minimum deletion with H.",
+          "Inspect the returned heap's element multiset."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Exactly one occurrence of m is removed; all other occurrences and elements remain.",
+        "input": "H.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Fibonacci Heap fixture H contains multiple occurrences of its minimum m; its initial multiset is known. Fixture construction does not depend on insertion duplicate semantics.",
+        "status": "active",
+        "steps": [
+          "Invoke minimum deletion with H.",
+          "Inspect the returned heap's element multiset."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned Fibonacci Heap contains every element originally present in either input heap.",
+        "input": "A and B.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid nonempty Fibonacci Heaps A and B have disjoint element sets.",
+        "status": "active",
+        "steps": [
+          "Invoke melding with A and B.",
+          "Inspect the returned heap's elements."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The insertion branch returns a Fibonacci Heap containing e.",
+        "input": "An insertion request containing H and e.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Fibonacci Heap H and an admissible element e absent from H are available.",
+        "status": "active",
+        "steps": [
+          "Submit the insertion request to the processing step.",
+          "Inspect the returned operation result."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The minimum lookup branch returns m.",
+        "input": "A minimum lookup request containing H.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid nonempty Fibonacci Heap H has a known minimum m under its applicable ordering.",
+        "status": "active",
+        "steps": [
+          "Submit the minimum lookup request to the processing step.",
+          "Compare the returned result with m."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned heap's multiset equals the initial multiset with exactly one occurrence of m removed.",
+        "input": "A minimum deletion request containing H.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Fibonacci Heap H has a unique minimum m and other elements; its initial multiset is known.",
+        "status": "active",
+        "steps": [
+          "Submit the minimum deletion request to the processing step.",
+          "Inspect the returned heap's element multiset."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The minimum deletion branch removes exactly one occurrence of m and preserves every other occurrence and element.",
+        "input": "A minimum deletion request containing H.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid Fibonacci Heap fixture H contains multiple occurrences of its minimum m; its initial multiset is known. Fixture construction does not depend on insertion duplicate semantics.",
+        "status": "active",
+        "steps": [
+          "Submit the minimum deletion request to the processing step.",
+          "Inspect the returned heap's element multiset."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The melding branch returns a Fibonacci Heap containing every element from both input heaps.",
+        "input": "A melding request containing A and B.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid nonempty Fibonacci Heaps A and B have disjoint element sets.",
+        "status": "active",
+        "steps": [
+          "Submit the melding request to the processing step.",
+          "Inspect the returned operation result."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Exactly N element insertions are executed into each data structure, and both populated data structures are returned.",
+        "input": "N and the supplied test elements.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An accepted positive element count N and admissible distinct elements are available. Element acquisition and both insertion collaborators are replaced by successful test doubles with call capture.",
+        "status": "active",
+        "steps": [
+          "Invoke the population module with N.",
+          "Inspect insertion calls for the Leftist Tree.",
+          "Inspect insertion calls for the Fibonacci Heap.",
+          "Inspect the returned data structures."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Exactly N insertions are executed into the Leftist Tree and exactly N into the Fibonacci Heap; both populated structures are supplied for performance work.",
+        "input": "N and admissible distinct test elements.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "An accepted positive count N is available. Successful element acquisition and insertion test doubles capture calls; the performance-work consumer captures supplied structures.",
+        "status": "active",
+        "steps": [
+          "Execute the specified-element-count processing step with N.",
+          "Inspect the insertion calls for each data structure.",
+          "Inspect the structures supplied for performance work."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The selected operation executes; its obtained time is associated with the selected operation and data structure; profiling tool use produces evidence supplied with the record. Fibonacci Heap deletion invokes removal of one occurrence of the minimum.",
+        "input": "Each of the five defined operation and data structure combinations, tested independently.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Operation collaborators, profiling integration, and record storage are isolated by successful test doubles. Valid inputs are available for Leftist Tree insertion and melding and Fibonacci Heap insertion, minimum deletion, and melding.",
+        "status": "active",
+        "steps": [
+          "Invoke the recording module for the selected combination.",
+          "Inspect the selected operation collaborator's invocation.",
+          "Inspect the output time record.",
+          "Inspect the output evidence of profiling tool use."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The selected operation executes with profiling tool use; its obtained time is recorded with the matching operation and data structure; records and profiling evidence are supplied. The Fibonacci Heap deletion branch removes one occurrence of the minimum.",
+        "input": "Each of the five defined operation and data structure branches, tested independently.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Successful operation, profiling, and recording collaborators are isolated by test doubles with call capture. Valid inputs are available for Leftist Tree insertion and melding and Fibonacci Heap insertion, minimum deletion, and melding.",
+        "status": "active",
+        "steps": [
+          "Execute the time-recording processing step for the selected branch.",
+          "Inspect operation execution interactions.",
+          "Inspect profiling interactions.",
+          "Inspect the record supplied to storage.",
+          "Inspect the returned records.",
+          "Inspect the supplied profiling evidence."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The record retains t with its supplied operation and data structure, without changing the association.",
+        "input": "Each pairing of operation in {insertion, deletion, melding} and data structure in {Leftist Tree, Fibonacci Heap}, with t; each pairing is tested independently.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The logical record storage interface is available, and an admissible recorded-time value t is supplied.",
+        "status": "active",
+        "steps": [
+          "Store a complete logical record for the selected pairing.",
+          "Retrieve the stored record."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The incomplete record is not retained as a valid Operation time record because all three logical values are required. No particular physical nullability declaration, error message, or recovery behavior is asserted.",
+        "input": "Three otherwise valid records: one without operation, one without data structure, and one without recorded time; tested independently.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Logical record constraint validation is available.",
+        "status": "active",
+        "steps": [
+          "Attempt to store the selected incomplete record.",
+          "Inspect retained logical records."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "No valid Operation time record is retained with the supplied operation outside insertion, deletion, or melding.",
+        "input": "An otherwise complete record with operation set to traversal.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Logical record constraint validation is available, with an admissible recorded-time value.",
+        "status": "active",
+        "steps": [
+          "Attempt to store the record.",
+          "Inspect retained logical records."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "No valid Operation time record is retained with the supplied data structure outside Leftist Tree or Fibonacci Heap.",
+        "input": "An otherwise complete record with data structure set to Binary Search Tree.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Logical record constraint validation is available, with an admissible recorded-time value.",
+        "status": "active",
+        "steps": [
+          "Attempt to store the record.",
+          "Inspect retained logical records."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The insertion comparison covers both data structures and the multiple supplied input sizes, and evidence of performance analysis tool use is supplied. No outperformance conclusion is asserted.",
+        "input": "The supplied insertion records and input conditions.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Usable insertion records and their conditions cover both data structures at multiple distinct supplied input sizes. A successful analysis-tool test double supplies identifiable comparison output and evidence.",
+        "status": "active",
+        "steps": [
+          "Invoke the performance comparison module.",
+          "Inspect the insertion comparison output.",
+          "Inspect evidence of analysis tool use."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The melding comparison covers Leftist Trees and Fibonacci Heaps, and evidence of performance analysis tool use is supplied. No performance ranking is asserted.",
+        "input": "The supplied melding records and conditions.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Usable melding records and their conditions cover both data structures. A successful analysis-tool test double supplies identifiable comparison output and evidence.",
+        "status": "active",
+        "steps": [
+          "Invoke the performance comparison module.",
+          "Inspect the melding comparison output.",
+          "Inspect evidence of analysis tool use."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Performance analysis tools are used for the insertion comparison; output covers both data structures across the multiple supplied sizes and includes evidence of tool use. No metric value or winner is asserted.",
+        "input": "The supplied insertion records and conditions.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Usable insertion records and conditions cover both data structures at multiple distinct supplied input sizes. The analysis-tool collaborator is replaced by a successful test double with call capture.",
+        "status": "active",
+        "steps": [
+          "Execute the performance comparison processing step.",
+          "Inspect the analysis-tool interaction.",
+          "Inspect the insertion comparison.",
+          "Inspect the supplied evidence."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Performance analysis tools are used for the melding comparison; output covers both data structures and includes evidence of tool use. No comparison criterion or outperformance conclusion is asserted.",
+        "input": "The supplied melding records and conditions.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Usable melding records and conditions cover both data structures. The analysis-tool collaborator is replaced by a successful test double with call capture.",
+        "status": "active",
+        "steps": [
+          "Execute the performance comparison processing step.",
+          "Inspect the analysis-tool interaction.",
+          "Inspect the melding comparison.",
+          "Inspect the supplied evidence."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Insertion and melding descriptions compare both data structures using the supplied capabilities. The deletion description identifies Fibonacci Heap deletion as removing one occurrence of its minimum and identifies Leftist Tree deletion as unresolved.",
+        "input": "The supplied capability information.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Capability information for insertion and melding of both data structures is available; Fibonacci Heap minimum deletion is described, and Leftist Tree deletion is unresolved.",
+        "status": "active",
+        "steps": [
+          "Invoke the capability comparison module.",
+          "Inspect the insertion description.",
+          "Inspect the melding description.",
+          "Inspect the deletion description."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "Descriptions are output for all three operations and compare both data structures. Insertion and melding use supplied capabilities; deletion states that Fibonacci Heap deletion removes one occurrence of its minimum and that Leftist Tree deletion remains open.",
+        "input": "The supplied capability information.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Available capability information covers insertion and melding for both data structures and Fibonacci Heap minimum deletion; Leftist Tree deletion remains unresolved.",
+        "status": "active",
+        "steps": [
+          "Execute the capability comparison processing step.",
+          "Inspect the insertion branch description.",
+          "Inspect the melding branch description.",
+          "Inspect the deletion branch description."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "Scalability execution covers both data structures across the supplied multiple sizes; returned test results and evaluation cover both data structures across those sizes. No evaluation conclusion or performance threshold is asserted.",
+        "input": "The supplied sizes and test inputs.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Multiple distinct admissible input sizes and compatible test inputs are supplied. Scalability execution and evaluation collaborators are replaced by successful test doubles returning identifiable results.",
+        "status": "active",
+        "steps": [
+          "Invoke the scalability testing module.",
+          "Inspect the execution collaborator's captured inputs.",
+          "Inspect the returned results.",
+          "Inspect the returned evaluation."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "Tests execute for both data structures across the supplied sizes; the resulting performance information is passed to evaluation; results and evaluation covering both data structures across those sizes are supplied. No particular workload, repetition count, or evaluation conclusion is asserted.",
+        "input": "The supplied sizes and scalability test inputs.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Multiple distinct admissible sizes and compatible inputs are supplied. Successful execution and evaluation test doubles capture interactions and return identifiable performance information and evaluation.",
+        "status": "active",
+        "steps": [
+          "Execute the scalability processing step.",
+          "Inspect captured test execution inputs.",
+          "Inspect the information passed to evaluation.",
+          "Inspect the supplied results.",
+          "Inspect the supplied evaluation."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

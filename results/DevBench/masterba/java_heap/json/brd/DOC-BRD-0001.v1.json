@@ -1,0 +1,296 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The project must compare the performance and capabilities of Leftist Trees and Fibonacci Heaps in insertion, deletion, and melding scenarios.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L15-L15",
+        "status": "active",
+        "title": "Compare data structure performance and capabilities"
+      },
+      {
+        "description": "The analysis must identify scenarios in which one data structure outperforms the other.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L18-L18",
+        "status": "active",
+        "title": "Identify relative performance advantages"
+      },
+      {
+        "description": "The project must provide insights into when to choose Leftist Trees or Fibonacci Heaps in algorithm design.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L19-L19",
+        "status": "active",
+        "title": "Support algorithm design decisions"
+      },
+      {
+        "description": "The project must provide a functional Leftist Tree for performance comparison.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L28-L28",
+        "status": "active",
+        "title": "Provide a functional Leftist Tree"
+      },
+      {
+        "description": "The project must provide a functional Fibonacci Heap for performance comparison.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L34-L34",
+        "status": "active",
+        "title": "Provide a functional Fibonacci Heap"
+      },
+      {
+        "description": "The project must record insertion time for both Leftist Trees and Fibonacci Heaps.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L39-L39",
+        "status": "active",
+        "title": "Record insertion time"
+      },
+      {
+        "description": "The project must record deletion time for both Leftist Trees and Fibonacci Heaps.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L39-L39",
+        "status": "active",
+        "title": "Record deletion time"
+      },
+      {
+        "description": "The project must record melding time for both Leftist Trees and Fibonacci Heaps.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L39-L39",
+        "status": "active",
+        "title": "Record melding time"
+      },
+      {
+        "description": "Implementation of specific applications is excluded from the project.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "out",
+        "source_ref": "intake/java_heap.md#L46-L46",
+        "status": "active",
+        "title": "Exclude specific applications"
+      },
+      {
+        "description": "The project must include documentation that supports understanding the project and replicating its results.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L47-L47",
+        "status": "active",
+        "title": "Document the project"
+      },
+      {
+        "description": "The project must use tools for performance profiling and analysis.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L52-L52",
+        "status": "active",
+        "title": "Use performance profiling and analysis tools"
+      },
+      {
+        "description": "The project must support comparing insertion operations between Leftist Trees and Fibonacci Heaps across multiple input sizes.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L57-L57",
+        "status": "active",
+        "title": "Compare insertion across input sizes"
+      },
+      {
+        "description": "The project must support analyzing the impact of melding operations on data structure performance.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L59-L59",
+        "status": "active",
+        "title": "Analyze melding performance impact"
+      },
+      {
+        "description": "The Leftist Tree must support inserting elements.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L65-L65",
+        "status": "active",
+        "title": "Insert into a Leftist Tree"
+      },
+      {
+        "description": "The Leftist Tree must support traversal that returns a list of its elements in in-order traversal order.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L65-L65",
+        "status": "active",
+        "title": "Traverse a Leftist Tree"
+      },
+      {
+        "description": "The Leftist Tree must support melding with another Leftist Tree.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L65-L65",
+        "status": "active",
+        "title": "Meld Leftist Trees"
+      },
+      {
+        "description": "The Fibonacci Heap must support inserting elements.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L66-L66",
+        "status": "active",
+        "title": "Insert into a Fibonacci Heap"
+      },
+      {
+        "description": "The Fibonacci Heap must support deleting its minimum element.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L66-L66",
+        "status": "active",
+        "title": "Delete the Fibonacci Heap minimum"
+      },
+      {
+        "description": "The Fibonacci Heap must support finding its minimum element.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L66-L66",
+        "status": "active",
+        "title": "Find the Fibonacci Heap minimum"
+      },
+      {
+        "description": "The Fibonacci Heap must support melding with another Fibonacci Heap.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L66-L66",
+        "status": "active",
+        "title": "Meld Fibonacci Heaps"
+      },
+      {
+        "description": "The project must measure and report the time complexity of insertion operations.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L75-L75",
+        "status": "active",
+        "title": "Measure and report insertion complexity"
+      },
+      {
+        "description": "The project must measure and report the time complexity of deletion operations.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L75-L75",
+        "status": "active",
+        "title": "Measure and report deletion complexity"
+      },
+      {
+        "description": "The project must measure and report the time complexity of melding operations.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L75-L75",
+        "status": "active",
+        "title": "Measure and report melding complexity"
+      },
+      {
+        "description": "The project must test and evaluate the scalability of both data structures across multiple input sizes.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L79-L79",
+        "status": "active",
+        "title": "Evaluate scalability"
+      },
+      {
+        "description": "The project must be accessible to users with basic knowledge of Java.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L86-L86",
+        "status": "active",
+        "title": "Support users with basic Java knowledge"
+      },
+      {
+        "description": "A user interface is excluded from the project.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "out",
+        "source_ref": "intake/java_heap.md#L94-L94",
+        "status": "active",
+        "title": "Exclude a user interface"
+      },
+      {
+        "description": "The source code must be documented for clarity.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L95-L95",
+        "status": "active",
+        "title": "Document source code"
+      },
+      {
+        "description": "The project must support execution with a specified number of elements to insert into the data structures.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/java_heap.md#L115-L118",
+        "status": "active",
+        "title": "Execute with a specified element count"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

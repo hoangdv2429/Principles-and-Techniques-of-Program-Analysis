@@ -1,0 +1,421 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-SRS-0001#item.7",
+        "reason": "Performance metrics and decision criteria establishing outperformance await a customer answer; no specific scenario conclusion can yet be verified."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.12",
+        "reason": "Documentation content and review criteria demonstrating support for understanding the project await a customer answer."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.13",
+        "reason": "Documentation content and review criteria demonstrating support for replicating results await a customer answer."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.24",
+        "reason": "The measurement method and acceptance criteria for insertion time complexity await a customer answer; the correctness of measurement cannot yet be verified."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.26",
+        "reason": "The measurement method and acceptance criteria for deletion time complexity and the Leftist Tree deletion operation await customer answers."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.28",
+        "reason": "The measurement method and acceptance criteria for melding time complexity await a customer answer; the correctness of measurement cannot yet be verified."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.31",
+        "reason": "no measurable criterion: scalability evaluation criteria are missing and await a customer answer."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.32",
+        "reason": "Tasks and success criteria demonstrating accessibility to users with basic Java knowledge await a customer answer."
+      },
+      {
+        "item_ref": "DOC-SRS-0001#item.33",
+        "reason": "The documentation standard or review criteria establishing source code clarity await a customer answer."
+      }
+    ],
+    "items": [
+      {
+        "expected": "Insertion performance comparisons include Leftist Trees and Fibonacci Heaps across more than one distinct input size.",
+        "input": "More than one distinct supported input size.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The system can execute insertion comparisons for more than one distinct supported input size.",
+        "status": "active",
+        "steps": [
+          "Run insertion performance comparisons for the supplied sizes.",
+          "View the comparison results."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The deletion performance comparison includes both Leftist Trees and Fibonacci Heaps. The test does not prescribe which Leftist Tree deletion operation is used.",
+        "input": "The deletion comparison results.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Deletion performance comparison results are available for both structures.",
+        "status": "active",
+        "steps": [
+          "Open the deletion performance comparison results."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The melding performance comparison includes both Leftist Trees and Fibonacci Heaps.",
+        "input": "Supported pairs of populated structures.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Melding operations can be executed for both structures.",
+        "status": "active",
+        "steps": [
+          "Run melding performance comparisons.",
+          "View the results."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Each operation has a capability description comparing both data structures. The Fibonacci Heap deletion description includes removing one occurrence of the minimum. No particular Leftist Tree deletion semantics are required by this test.",
+        "input": "Insertion, deletion, and melding capability comparisons.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Capability comparison output is available.",
+        "status": "active",
+        "steps": [
+          "View the insertion capability comparison.",
+          "View the deletion capability comparison.",
+          "View the melding capability comparison."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The analysis provides insights into when to choose Leftist Trees and when to choose Fibonacci Heaps. No particular winning scenario is asserted.",
+        "input": "Data structure selection analysis.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The system's analysis output is available.",
+        "status": "active",
+        "steps": [
+          "View the algorithm design selection insights."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "An insertion time is recorded for each structure and is identifiable as belonging to that structure's insertion operation.",
+        "input": "Supported insertion elements for each structure.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Supported insertion operations can be executed for both structures.",
+        "status": "active",
+        "steps": [
+          "Execute insertion operations for a Leftist Tree.",
+          "Execute insertion operations for a Fibonacci Heap.",
+          "View the recorded insertion times."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "A deletion time is recorded for each structure and is identifiable as belonging to that structure's deletion operation.",
+        "input": "Populated structures suitable for their available deletion operations.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Executable deletion operations are available for both structures. This test does not define the Leftist Tree deletion operation.",
+        "status": "active",
+        "steps": [
+          "Execute the available Leftist Tree deletion operation.",
+          "Execute Fibonacci Heap minimum deletion.",
+          "View the recorded deletion times."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "A melding time is recorded for each structure and is identifiable as belonging to that structure's melding operation.",
+        "input": "Two populated Leftist Trees and two populated Fibonacci Heaps.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Supported melding operations can be executed for both structures.",
+        "status": "active",
+        "steps": [
+          "Execute Leftist Tree melding.",
+          "Execute Fibonacci Heap melding.",
+          "View the recorded melding times."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Evidence shows that tools were used for performance profiling.",
+        "input": "Project profiling evidence.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Performance executions have completed.",
+        "status": "active",
+        "steps": [
+          "Review the evidence of performance profiling tool use."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "Evidence shows that tools were used for performance analysis.",
+        "input": "Project analysis evidence.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Performance analysis has been performed.",
+        "status": "active",
+        "steps": [
+          "Review the evidence of performance analysis tool use."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The output analyzes the impact of melding operations on the performance of both structures. No particular metric or comparison conclusion is required.",
+        "input": "The available melding performance information.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Melding performance information for both structures is available.",
+        "status": "active",
+        "steps": [
+          "Run the supported melding impact analysis.",
+          "View its output."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned element list contains the inserted elements.",
+        "input": "The supported elements.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A Leftist Tree and a supported element fixture are available.",
+        "status": "active",
+        "steps": [
+          "Insert the elements into the Leftist Tree.",
+          "Request its element traversal."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned list exactly matches the fixture's in-order traversal sequence.",
+        "input": "The known tree fixture.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A Leftist Tree fixture has known elements, a known topology, and an independently established in-order sequence.",
+        "status": "active",
+        "steps": [
+          "Request traversal of the Leftist Tree.",
+          "Compare the returned list with the fixture's in-order sequence."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The resulting tree contains the elements from both input trees.",
+        "input": "The two Leftist Trees.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two Leftist Trees with known element collections are available.",
+        "status": "active",
+        "steps": [
+          "Meld the two Leftist Trees.",
+          "Request traversal of the resulting tree."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The inserted elements are present, and minimum lookup returns the fixture's minimum element.",
+        "input": "The supported elements.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A Fibonacci Heap and a supported ordered element fixture with a known minimum are available.",
+        "status": "active",
+        "steps": [
+          "Insert the elements into the Fibonacci Heap.",
+          "Inspect the heap's elements through the available observation interface.",
+          "Request its minimum element."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "Exactly one occurrence of the minimum is removed, and the other elements remain.",
+        "input": "The populated heap.",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A Fibonacci Heap contains known supported elements with a unique minimum and at least one other element.",
+        "status": "active",
+        "steps": [
+          "Delete the heap's minimum element.",
+          "Inspect the resulting element collection."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "Exactly one occurrence of the minimum is removed. Another occurrence remains, minimum lookup returns that minimum, and all other elements remain.",
+        "input": "The populated heap with repeated minimum elements.",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A Fibonacci Heap contains known supported elements including more than one occurrence of the minimum.",
+        "status": "active",
+        "steps": [
+          "Delete the heap's minimum element.",
+          "Inspect the resulting element collection.",
+          "Request its minimum element."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The resulting heap contains the elements from both input heaps.",
+        "input": "The two Fibonacci Heaps.",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two Fibonacci Heaps with known element collections are available.",
+        "status": "active",
+        "steps": [
+          "Meld the two Fibonacci Heaps.",
+          "Inspect the resulting heap's element collection."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.23"
+        ]
+      },
+      {
+        "expected": "Reported results include time complexity for both Leftist Trees and Fibonacci Heaps for each of insertion, deletion, and melding. No particular complexity value or measurement method is asserted.",
+        "input": "The time complexity reports.",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Time complexity reports are available for insertion, deletion, and melding.",
+        "status": "active",
+        "steps": [
+          "View the insertion time complexity results.",
+          "View the deletion time complexity results.",
+          "View the melding time complexity results."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.29"
+        ]
+      },
+      {
+        "expected": "Scalability test results cover both Leftist Trees and Fibonacci Heaps across more than one distinct input size.",
+        "input": "The available distinct input sizes.",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "More than one distinct supported input size is available.",
+        "status": "active",
+        "steps": [
+          "Execute scalability tests for both structures across the supplied sizes.",
+          "View the scalability test results."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.30"
+        ]
+      },
+      {
+        "expected": "Each data structure contains the specified number of inserted elements.",
+        "input": "The specified supported element count.",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A supported element count and a corresponding element source are available.",
+        "status": "active",
+        "steps": [
+          "Execute the system with the specified element count.",
+          "Inspect the number of inserted elements in the resulting Leftist Tree.",
+          "Inspect the number of inserted elements in the resulting Fibonacci Heap."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.34"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}
