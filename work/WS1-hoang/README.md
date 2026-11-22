@@ -5,3 +5,4 @@
 | `e2-khung.md` | 22/11/2026 | `e2-khung-dukien.md`, thiết kế E2, rà soát WS6, review giao thức | tài liệu, không cần chạy | AI soạn câu chữ theo quyết định của Hoàng |
 | `e2-khung-dukien.md` | 21/11/2026 | thiết kế E2, dữ liệu E1/E1r2 | tài liệu, không cần chạy | AI soạn dữ kiện |
 | `quyet-dinh-2026-11-22.md` | 22/11/2026 | review MR #3, #4, #5 | tài liệu, không cần chạy | AI đề nghị và ghi, Hoàng duyệt |
+| `ghi-chu-bo-sung-A-plus.md` | 22/11/2026 | `results/*/quota.tsv`, `results/Aplus2*/RUNINFO.md`, `DECISIONS.md` | tài liệu, không cần chạy | AI soạn và đối chiếu log theo yêu cầu của Hoàng |
