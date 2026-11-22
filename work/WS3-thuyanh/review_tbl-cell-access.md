@@ -1,7 +1,5 @@
 # Bảng duyệt `tbl-cell-access` (24 ca)
 
-Mỗi hàng đặt một ca UT cạnh dòng Examples mà máy ghép được. Chị đọc hai cột giữa: nếu đầu vào và kỳ vọng giống nhau thì nhãn `lap_examples` đúng, đánh `x` vào cột *Đúng?* rồi điền `Thuỳ Anh` vào `duyet_boi` của dòng đó trong `ut_codes.csv`. Nếu thấy khác thì ghi lý do vào cột *Ghi chú*.
-
 | test_id | Ca UT nói gì (input → expected) | Dòng Examples trong intake | Nhãn đề xuất | Đúng? | Ghi chú |
 |---|---|---|---|---|---|
 | TC-UT-0001 | row · only uniform cells → `1 2 3 4 5 6 7 8 9` | dòng 16: `only uniform cells · 1 2 3 4 5 6 7 8 9` | lap_examples | [ ] | |
