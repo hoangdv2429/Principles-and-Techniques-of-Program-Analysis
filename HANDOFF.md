@@ -20,3 +20,16 @@ tmux new -s <lô> 'JOB=<lô> MEMBER=<ten> bash ~/work/tools/aplus/gen_only.sh; e
 | `e2` | `E2` / `e2-<ten>` | E2: đề bài nhánh B nhưng code có cài sẵn một lỗi (mutant của benchmark), 30 instance (`results/E2/README.md`) | 30 | ~6% | **sẵn sàng** |
 
 Chạy lần lượt theo bảng, mỗi lúc một lô.
+
+## Lô công cụ BA cho DevBench (WS6 Việc 5)
+Lô này **không** dùng `gen_only.sh`. Nó chạy công cụ BA (gpt-6.1-sol, medium, 4 giai đoạn như A+) trên `work/WS4-hao/intake/idcenter.md`, rồi `java_heap.md`. Chỉ chạy được khi MR intake của Hào đã gộp vào `main`.
+```sh
+cd ~/work && git checkout main && git pull
+MEMBER=<ten> DRY=1 bash tools/aplus/devbench_run.sh     # chỉ kiểm tra, không gọi Codex, không ghi gì
+tmux new -s devbench 'MEMBER=<ten> bash ~/work/tools/aplus/devbench_run.sh; exec bash'
+```
+- Kết quả ở `results/DevBench/` (đặc tả trong `masterba/<repo>/`), không ghi vào `results/Aplus/`.
+- Theo dõi: `tail -f ~/work/results/DevBench/logs/batch.log`.
+- Dừng giữa chừng thì chạy lại đúng lệnh. Giai đoạn đã xong được bỏ qua, BRD dở dang được cất sang bên rồi làm lại.
+- Xong khi **terminal** in `pushed devbench-<ten>`. Script tự quay về `main`. Mở PR cho nhánh đó và báo Hào.
+- Không dùng lượt reset hạn mức.
