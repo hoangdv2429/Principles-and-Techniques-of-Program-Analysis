@@ -63,3 +63,13 @@ Ngày 22/11/2026, 22:55, Hoàng duyệt 4 dòng "chờ Hoàng" ở mục "Sửa 
 
 ## 7. Đính chính: repo là private
 Ngoại lệ quy tắc 1 của `AGENTS.md`, một lần: ngày 22/11 Hoàng yêu cầu AI máy chính sửa dòng ghi repo "public" trong `ONBOARDING-Aplus2.md`. Chỉ sửa dòng đó. Repo là private, vẫn không commit file đăng nhập.
+
+## 8. Khoá cách trộn bằng hash của script đóng gói
+Ngày 22/11/2026, 23:22, Hoàng duyệt đề xuất của AI máy chính, bổ sung cho mục 2.
+
+- **Lý do:** hash seed chưa khoá cách trộn. Đổi script thì cùng seed vẫn ra thứ tự khác.
+- **Trước khi mở E2:** Duy push `work/WS7-duy/e2_pack.sha256` cùng hash seed. File gồm một dòng 64 ký tự hex, là SHA-256 của `work/WS7-duy/e2_pack.py` sau khi đổi CRLF thành LF (cùng cách tính ở giao thức mục 4.2, bước 3). Chưa push script.
+- **Phải sửa script:** push hash mới kèm lý do trước khi tạo gói, giữ hash cũ trong lịch sử git. Lý do không nêu số liệu, instance hay trích dữ liệu E2, E2ctrl.
+- **Sau khi nhãn được chốt:** push script theo giao thức mục 4.1, bước 7, và kiểm khớp hash cuối cùng.
+- **Đã xem kết quả E2 khi quyết:** Chưa (trừ lượt chạy thử, khung mục 7). Không đổi chỉ số chính, mốc so sánh hay ngưỡng diễn đạt.
+- Theo khung mục 10, thay đổi này cần một dòng ở mục "Sửa đổi" của giao thức (Hiền ghi).
