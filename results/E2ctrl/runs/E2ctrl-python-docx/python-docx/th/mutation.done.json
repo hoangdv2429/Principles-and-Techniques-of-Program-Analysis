@@ -1,0 +1,32 @@
+{
+ "baseline_failed": [],
+ "baseline_infrastructure": [],
+ "baselines": {
+  "python-docx/features/blk-add-paragraph.feature:6": "passed",
+  "python-docx/features/blk-add-table.feature:6": "passed",
+  "python-docx/features/blk-iter-inner-content.feature:17": "passed",
+  "python-docx/features/doc-add-comment.feature:7": "passed",
+  "python-docx/features/doc-add-picture.feature:21": "passed",
+  "python-docx/features/doc-comments.feature:8": "passed",
+  "python-docx/features/hdr-header-footer.feature:85": "passed",
+  "python-docx/features/hlk-props.feature:43": "passed",
+  "python-docx/features/par-add-run.feature:13": "passed",
+  "python-docx/features/par-style-prop.feature:19": "passed",
+  "python-docx/features/run-access-font.feature:7": "passed",
+  "python-docx/features/run-access-inner-content.feature:23": "passed",
+  "python-docx/features/run-char-style.feature:7": "passed",
+  "python-docx/features/run-clear-run.feature:7": "passed",
+  "python-docx/features/shp-inline-shape-size.feature:6": "passed",
+  "python-docx/features/sty-access-font.feature:7": "passed",
+  "python-docx/features/sty-access-parfmt.feature:7": "passed",
+  "python-docx/features/sty-add-style.feature:7": "passed",
+  "python-docx/features/sty-latent-add-del.feature:7": "passed",
+  "python-docx/features/txt-add-break.feature:12": "passed"
+ },
+ "exec_sha256": "723da599d495755c3eca90309dedcc379c46361ee2fa4e7adb08645064ddfac2",
+ "finished_at": "2026-11-22T14:32:39+0700",
+ "pairs": 2703,
+ "passing": 20,
+ "schema": "req2test.mutation-done/1",
+ "sweeps": null
+}
