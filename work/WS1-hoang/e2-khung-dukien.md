@@ -65,7 +65,7 @@ Lưu ý kỹ thuật:
 | B gốc (E1, E1r2) trên 30 instance | Có | Cặp đúng instance, cùng đề bài | 100% theo cách chọn. Mọi khác biệt chỉ có một chiều, và gồm cả dao động giữa các lượt, không riêng do lỗi đã cài |
 | Dao động giữa các lượt của B (E1 → E1r2, toàn bộ 180) | Có (WS7) | Ước được phần giảm không do lỗi | Ước gián tiếp, trên quần thể khác. Ví dụ: trong 173 instance B pass ở lượt 1, có 167 (96,5%) pass ở lượt 2. Chưa có số cho "diệt đúng một mutant" |
 | A (E1, E1r2) trên 30 instance | Có | A không thấy code, nên không bị lỗi đã cài ảnh hưởng | Khác đề bài (TH so với B), nên so sánh không chỉ khác ở lỗi |
-| Lượt B mới, code đúng, trên 30 instance (đối chứng cùng thời điểm) | Chưa có, tốn khoảng 30 lượt sinh (~6% khung tuần của Việt) | Tách được dao động khỏi tác động của lỗi | Là thiết kế bổ sung. Phải quyết **trước** khi mở kết quả, nếu không sẽ thành chọn theo kết quả |
+| Lượt B mới, code đúng, trên 30 instance (đính chính 22/11: không cùng thời điểm; khác máy, tài khoản và ngày, xem khung S1) | Chưa có, tốn khoảng 30 lượt sinh (~6% khung tuần của Việt) | Tách được dao động khỏi tác động của lỗi | Là thiết kế bổ sung. Phải quyết **trước** khi mở kết quả, nếu không sẽ thành chọn theo kết quả |
 
 ## 4. Độ chính xác với n = 30
 
