@@ -40,3 +40,8 @@ Ngoại lệ quy tắc 1 của `AGENTS.md`, Hoàng duyệt 22/11, cho đúng cá
 - Việc 2 trong TASK của Hiền;
 - `tools/aplus/batch_run.sh`;
 - gói DevBench (`tools/aplus/devbench_run.sh`, `HANDOFF.md`).
+
+Hoàng duyệt thêm sau đó, cùng tối 22/11:
+- thêm Việc 5 vào TASK của Duy và Việc 7 vào TASK của Hiền;
+- `tools/aplus/gen_only.sh`;
+- gộp nhánh `ws1-hoang` vào `main` bằng merge commit.

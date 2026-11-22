@@ -62,6 +62,22 @@ Thư mục: `work/WS2-hien/` · Nhánh: `ws2-hien`. Đọc `AGENTS.md` trước.
 
 - 1–2 slide và lời nói khoảng 2–3 phút: related work, và giao thức E2 hoặc nguyên nhân lượt trượt (phần nào có trước). Đặt ở `work/WS2-hien/m2/`.
 
+## Việc 7 · Gán nhãn và phân tích E2 (nhãn: hạn sáng 24/11; phân tích: chiều 24/11; **khi có gói thì làm trước các việc còn lại**)
+
+Hoàng giao ngày 22/11. Ngoại lệ quy tắc 1 (`AGENTS.md`): Hoàng cho AI trên máy chính thêm việc này vào TASK.
+
+- **Điều kiện bắt đầu:** giao thức đã gộp và Duy đã giao gói `work/WS7-duy/e2-goi/`.
+- **Trước khi nhãn được chốt:** chỉ đọc gói ẩn danh. Không chạy `e2_analysis.py run` trên E2, không mở E2, E2ctrl, không hỏi Duy về số liệu. AI đề xuất nhãn chạy trong một phiên mới, ở thư mục ngoài repo chỉ có gói và tiêu chí gán nhãn của giao thức.
+- **Các bước:**
+  1. Gán nhãn vào `work/WS2-hien/e2_labels.csv`, các cột theo giao thức. AI được đề xuất, Hiền duyệt từng dòng (`duyet_boi`).
+  2. Gán xong thì chỉ push `work/WS2-hien/e2_labels.sha256`. Tính hash sau khi đổi CRLF thành LF, để Windows và Linux ra cùng số:
+     `python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read().replace(b'\r\n',b'\n')).hexdigest())" work/WS2-hien/e2_labels.csv`
+  3. Khi cả Hiền và Hoàng đã push hash thì mới push file nhãn và xem nhãn của nhau (`work/WS1-hoang/e2_labels.csv`). Kiểm hash khớp.
+  4. Tính đồng thuận, rồi hai người thống nhất các ca lệch, vẫn trên mã ẩn danh. Ghi lại các ca đó.
+  5. Ghi `work/WS2-hien/e2_labels_agreed.csv` (`ma_an,nhan_cuoi`, không có ca trượt thì chỉ có dòng tiêu đề) và mở PR. Gộp file này là chốt nhãn.
+  6. Sau khi Duy công bố bảng giải mã: nối thành `work/WS2-hien/e2_labels_final.csv` và hai file nhãn riêng cho độ nhạy theo người gán, rồi chạy phân tích theo giao thức.
+- **Đầu ra cuối:** `work/WS2-hien/e2_results.md`, có độ đồng thuận, các giới hạn và mọi sai khác so với giao thức.
+
 ## Sản phẩm cuối
 
 `work/WS2-hien/README.md` liệt kê các sản phẩm trên, ngày làm, và phần nào dùng AI.
