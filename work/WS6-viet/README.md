@@ -1,5 +1,12 @@
 # Sản phẩm WS6 — Trần Tuấn Việt
 
+## README Aplus2 — 22/11/2026
+
+- Người hoàn thiện: Trần Tuấn Việt. Sản phẩm: [README Aplus2](../../results/Aplus2/README.md), theo ngoại lệ Việc 1 trong TASK.md.
+- Bổ sung môi trường lịch sử và cấu hình máy hiện tại tách riêng, thời gian lô, số lượt gọi/lỗi, phân bố mẫu và kiểm tra A+ chỉ thêm một fact.
+- Đầu vào, cách chạy lại phép kiểm số liệu, script nhúng và bản ghi đo máy: [aplus2-readme-evidence.md](aplus2-readme-evidence.md).
+- AI hỗ trợ đọc log, tính số liệu, đo cấu hình hiện tại và soạn tài liệu. Không chạy lại benchmark, không sửa dữ liệu/kết quả. Chưa xác nhận cấu hình CPU/RAM hiện tại chính là cấu hình lúc chạy.
+
 ## Rà soát thiết kế E2 — 21/11/2026
 
 - Người phụ trách: Trần Tuấn Việt (`viettt`); Việt đã chọn giữ mẫu E2 cho mục tiêu thăm dò ngày 21/11/2026, chờ Hoàng chốt thiết kế.
