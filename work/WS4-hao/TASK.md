@@ -2,6 +2,8 @@
 
 Thư mục: `work/WS4-hao/` · Nhánh: `ws4-hao`. Đọc `AGENTS.md` trước.
 
+Ngoại lệ quy tắc 1 (`AGENTS.md`), một lần: ngày 22/11 Hoàng giao AI trên máy chính đính chính lỗi trong `README.md`, `chon_repo.md`, `prd_review.md` sau review MR #3, không đổi thang, điểm, intake.
+
 Câu hỏi của phần này (RQ1 trên DevBench): ca UT do công cụ BA tạo sinh, khi chuyển thành JUnit, chạy được và đạt tới đâu?
 
 ## Chuẩn bị

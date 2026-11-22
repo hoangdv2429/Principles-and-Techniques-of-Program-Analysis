@@ -55,7 +55,7 @@ Không repo nào đạt mức 3. Điểm theo quy tắc mới trùng với đi�
 
 **Cách đếm C3 (để Hào kiểm lại):**
 - idcenter (theo danh sách 9 yêu cầu ở mục 1): (i) có 1, 2, 3, 6, 8, 9; (ii) thêm 7 (Base62 chuẩn). Không đạt: 4 (khởi động lại khó viết thành unit test), 5 (không có ngưỡng "drift").
-- java_heap: (i) không có yêu cầu nào; (ii) có 1–8 (ngữ nghĩa min-heap). Không đạt: 9 (đo thời gian), 10 (CLI không nêu đầu ra).
+- java_heap: (i) không có yêu cầu nào; (ii) có 1–8 (ngữ nghĩa min-heap; riêng 3 theo thuật toán leftist heap chuẩn và chỉ khi các khoá khác nhau). Không đạt: 9 (đo thời gian), 10 (CLI không nêu đầu ra).
 - image-similarity: (i) và (ii) chỉ có 5 (số dòng và định dạng đầu ra).
 - redis-cache: (i) và (ii) có 2, 3 (serializer khứ hồi).
 - Actor_relationship_game: (i) có 3, 4, 5, 7; (ii) thêm 6. Không đạt: 1, 2 (dữ liệu API không cố định), 8 (không có định dạng dòng).
@@ -126,7 +126,7 @@ Số đo thô bằng `find` + `wc -l`, chưa build. Cột LOC tính mọi file `
 **Chỗ mơ hồ / mâu thuẫn:**
 - "Extract minimal and delete" (dòng 61): một thao tác (extract-min) hay hai (extract-min và xoá phần tử bất kỳ)?
 - Mục tiêu nói đo "delete" (dòng 13, 35) nhưng Fibonacci Heap trong PRD chỉ có "Delete Min" (dòng 62). `UML_class.md` lại có `delete(HeapNode x)`, `size()`, `potential()`, `totalLinks()`, `totalCuts()`: thiết kế có nhiều thao tác hơn PRD.
-- "Traverse (returning a list of an in order traversal ...)" (dòng 61): in-order của heap không có thứ tự sắp xếp, kết quả phụ thuộc cách cài meld, nên không lấy được giá trị kỳ vọng từ PRD.
+- "Traverse (returning a list of an in order traversal ...)" (dòng 61): in-order của heap không có thứ tự sắp xếp, nên không lấy được giá trị kỳ vọng chỉ từ PRD (C3(i)). Theo thuật toán leftist heap chuẩn (C3(ii)), kết quả xác định khi các khoá khác nhau; có khoá trùng thì phụ thuộc cách cài meld.
 - Tên gọi lệch: PRD nói "Leftist Tree" và "Melding", UML dùng `LeftistHeap.merge()`.
 - Tiêu chí nghiệm thu chỉ có "accurate and reproducible" (dòng 95) và yêu cầu build.gradle (dòng 96), không có tiêu chí chức năng nào.
 - "Measure and report the time complexity" (dòng 71): đo thời gian thực hay báo độ phức tạp?
@@ -145,11 +145,11 @@ Số đo thô bằng `find` + `wc -l`, chưa build. Cột LOC tính mọi file `
 5. Ghi đầu ra `true|false`, tab, ảnh 1, tab, ảnh 2; số dòng bằng đầu vào (dòng 86–91).
 6. Xử lý được nhiều định dạng, kích thước ảnh và đầu vào không hợp lệ (dòng 110–111).
 
-**Đầu vào / đầu ra / lỗi.** CLI có ví dụ đầu vào và đầu ra. Lỗi chỉ nói chung chung ("proper error handling mechanisms", dòng 111), không nói đầu ra khi ảnh hỏng hay URL không truy cập được.
+**Đầu vào / đầu ra / lỗi.** CLI có ví dụ đầu vào và đầu ra. Lỗi chỉ nói chung chung ("proper error handling mechanisms", dòng 110–111), không nói đầu ra khi ảnh hỏng hay URL không truy cập được.
 
 **Chỗ mơ hồ / mâu thuẫn:**
 - Cờ bị đảo: bước 2 "batch image comparison using histograms" dùng cờ `p` (dòng 67–70), bước 3 "using hash calculation" dùng `h` (dòng 73–76); nhưng chú thích lại nói "`p` stands for Perceptual Hashing ... and `h` stands for Histogram" (dòng 79).
-- Không có ngưỡng "similar": "accurately determine the similarity" (dòng 98–99) không nêu ngưỡng khoảng cách Hamming hay hệ số histogram, nên kỳ vọng `true/false` cho hai ảnh khác nhau không suy ra được từ PRD. `UML_class.md` cho thấy `calcSimilarity()` và `distance()` trả về số, PRD không nói số đó được chuyển thành `true/false` thế nào.
+- Không có ngưỡng "similar": "accurately determine the similarity" (dòng 98–99) không nêu ngưỡng khoảng cách Hamming hay hệ số histogram, nên kỳ vọng `true/false` cho hai ảnh khác nhau không suy ra được từ PRD. `UML_class.md` có `calcSimilarity()` và `distance()` nhưng không ghi kiểu trả về (trong code là `double` và `int`), PRD không nói số đó được chuyển thành `true/false` thế nào.
 - Đầu ra ví dụ dùng hai tab (dòng 88–89) nhưng không nói thành yêu cầu.
 - Phụ thuộc Internet (dòng 46, 53) và URL bên ngoài (dòng 84): test có thể không ổn định.
 - Nhiều tiêu chí không kiểm được bằng unit test: "high efficiency" (dòng 104), "configurability" (dòng 113), "extensibility" (dòng 116).
