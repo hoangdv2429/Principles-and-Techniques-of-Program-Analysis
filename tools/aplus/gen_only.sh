@@ -52,5 +52,8 @@ if git rev-parse --verify -q $BR >/dev/null; then git checkout -q $BR; else git 
 git add results/$EXP
 if git ls-files --cached | grep -E 'codex-home|auth\.json' ; then echo "Có file đăng nhập trong index, KHÔNG push"; exit 1; fi
 git commit -q -m "$EXP: kết quả sinh test của $MEMBER ($(cat $O/predictions/*.jsonl | wc -l) instance)" || true
-git push -u origin $BR && log "pushed $BR — nhắn người điều phối"
+git push -u origin $BR || { log "DỪNG: push $BR lỗi"; exit 1; }
+# batch.log đã được commit: ghi dòng "pushed" rồi commit + push thêm, để quay về main không bị chặn
+log "pushed $BR — nhắn người điều phối"
+git commit -q -m "$EXP: ghi dòng pushed vào batch.log" results/$EXP/logs/batch.log && git push -q origin $BR
 git checkout -q main
