@@ -8,9 +8,9 @@
   - `intake/`: đầu vào cho master-ba, làm theo đúng mẫu của pilot (4 dòng đầu, rồi file feature).
   - `inputs/A.tasks.jsonl`: task A gốc của E1.
 - **Ai chạy:**
-  - Một thành viên có Linux + ChatGPT Plus chạy master-ba và sinh test (xem `ONBOARDING-Aplus2.md`), rồi đẩy lên nhánh `aplus2-<tên>`.
-  - Người điều phối gộp nhánh và chạy đánh giá mutation trên máy chính để đồng nhất với E1.
-- **So sánh:** A+ với A (E1 lượt 1 và E1r2) và với B trên cùng 45 instance. Có thể gộp thêm 13 instance của pilot (cùng cấu hình).
+  - Trần Tuấn Việt (`zeki`) đã chạy công cụ BA và sinh test ngày 20/11/2026 theo `ONBOARDING-Aplus2.md`, rồi đẩy lên nhánh `aplus2-zeki` (commit `483d313`).
+  - Máy chính đã gộp nhánh và chấm mutation để phần chấm đồng nhất với E1, xong 20/11 lúc 21:30 (`runs/`, `logs/eval.log`).
+- **So sánh (kế hoạch phân tích, README này không chứa kết quả):** A+ với A (E1 lượt 1 và E1r2) và với B trên cùng 45 instance. Có thể gộp thêm 13 instance của pilot (cùng cấu hình).
 - **Lưu ý:** với algorand-sdk, A+ thấy thêm các scenario khác của cùng feature (xem `DECISIONS.md` ngày 19/11).
 
 ## Môi trường và cấu hình máy thực nghiệm
@@ -24,6 +24,8 @@ Lô sinh đặc tả và sinh test do Trần Tuấn Việt chạy với mã thà
 | CPU | `16` luồng khả dụng theo RUNINFO (script ghi bằng `nproc`); chưa lưu model CPU hoặc số nhân vật lý |
 | RAM | Không có số liệu RAM lịch sử trong RUNINFO và các log cấu hình đã đối chiếu |
 | Codex CLI | `0.161.0` |
+| Tài khoản | ChatGPT Plus của Việt, không dùng API trả tiền; `quota.tsv` ghi `plus` ở 45/45 phiên sinh test |
+| Số luồng sinh test | `--workers 3` (`tools/aplus/batch_run.sh` ở commit `72eb62a`) |
 | Sinh test | `gpt-6.1-sol`, reasoning effort `high`; được xác nhận thêm bởi `*.run_agent.log`, `*.gen_status.json` và `quota.tsv` |
 | Công cụ BA tạo sinh | `gpt-6.1-sol`, reasoning effort `medium`; toàn bộ bản ghi `llm_calls.tsv` cùng cấu hình này |
 | Benchmark | Req2Test-Bench commit `c0d7138f408bb7935d2c82e0fed82884f519b199` (RUNINFO ghi `c0d7138`) |
@@ -76,14 +78,29 @@ Phân bố thực tế từ [inputs/features.tsv](inputs/features.tsv):
 
 ## Tái lập và kiểm tra tài liệu
 
-Đầu vào đã đóng gói nằm ở `inputs/`, `intake/`; đặc tả đã sinh ở `masterba/`; task A+ ở `Aplus.tasks.jsonl`; prediction ở `predictions/`. Đọc [hướng dẫn Aplus2](../../ONBOARDING-Aplus2.md) để chuẩn bị môi trường và các commit lịch sử ở trên. Lệnh chạy lô gốc là:
+Đầu vào đã đóng gói nằm ở `inputs/`, `intake/`; đặc tả đã sinh ở `masterba/`; task A+ ở `Aplus.tasks.jsonl`; prediction ở `predictions/`. Đọc [hướng dẫn Aplus2](../../ONBOARDING-Aplus2.md) để chuẩn bị môi trường và các commit lịch sử ở trên. Lệnh chạy lô gốc ngày 20/11, ở commit `72eb62a`, là `MEMBER=zeki bash ~/work/tools/aplus/batch_run.sh`. **Đây là lệnh lịch sử, không dùng để tái lập trên `main`:** kết quả và các file `.ok` đã commit nên script không chạy lại bước nào. Từ `4552094` script tự dừng; các bản trước đó còn sửa `RUNINFO.md` rồi push.
+
+Muốn tái lập từ đầu thì cần Hoàng giao (`AGENTS.md`, quy tắc 4), vì sẽ tốn hạn mức Plus cho khoảng 228 lượt gọi công cụ BA và 45 lượt sinh test. Dùng một terminal riêng, HOME mới và chặn push:
 
 ```sh
-MEMBER=zeki bash ~/work/tools/aplus/batch_run.sh
+# Bước 1: chạy nguyên khối. Các lệnh nối bằng && để lỗi ở đâu thì dừng ở đó.
+NEWHOME="$HOME/aplus2-tai-lap" && mkdir "$NEWHOME" && export HOME="$NEWHOME" &&
+git clone git@github.com:hoangdv2429/Principles-and-Techniques-of-Program-Analysis.git "$HOME/work" &&
+cd "$HOME/work" && git checkout -q 72eb62a &&
+git remote set-url --push origin DISABLED &&
+git config user.name tai-lap && git config user.email tai-lap@localhost
 ```
 
-Lệnh này sinh đặc tả, dựng task, sinh test và tự commit/push nhánh lô; có cơ chế bỏ qua các bước đã có kết quả. Muốn chạy một lượt độc lập phải chuẩn bị đầu ra/workspace riêng theo điều phối, không xem việc chạy tiếp trên thư mục đã hoàn tất là một lần tái lập mới. Phần đánh giá mutation do máy chính thực hiện riêng. Lượt hoàn thiện tài liệu này không chạy lại bất kỳ bước nào trong lô.
+Bước 2, vẫn trong terminal đó: làm `ONBOARDING-Aplus2.md` của commit này, gồm phần còn lại của bước 2 (bỏ lệnh clone repo nhóm) và các bước 3–6. Sau đó chạy:
+
+```sh
+cd "$HOME/work" && MEMBER=tai-lap bash tools/aplus/batch_run.sh
+```
+
+Script sẽ chạy đủ 15 feature và 45 instance, commit lên nhánh cục bộ `aplus2-tai-lap`, rồi **báo lỗi ở bước push, đúng như dự kiến**. Model không tất định nên kết quả mới không trùng kết quả ngày 20/11. Phần đánh giá mutation do máy chính thực hiện riêng. Lượt hoàn thiện tài liệu này không chạy lại bất kỳ bước nào trong lô.
 
 Các phép đếm và kiểm tra task ở trên có script Python chỉ đọc dữ liệu, cùng bản ghi cấu hình hiện tại và cách chạy lại, trong [bằng chứng WS6](../../work/WS6-viet/aplus2-readme-evidence.md).
 
 Người hoàn thiện: Trần Tuấn Việt, ngày 22/11/2026. AI hỗ trợ đọc log, tính lại số liệu, đo cấu hình hiện tại và soạn tài liệu; thông tin chưa xác minh được ghi rõ. Không thay đổi mã nguồn, dữ liệu thí nghiệm hoặc kết quả đánh giá.
+
+Đính chính 22/11/2026 sau review MR #4, do AI máy chính soạn theo yêu cầu của Hoàng (Việt chưa duyệt phần này): mục "Ai chạy", nhãn của mục "So sánh", hai dòng tài khoản và số luồng, hướng dẫn tái lập. Không đổi số liệu nào của lô.

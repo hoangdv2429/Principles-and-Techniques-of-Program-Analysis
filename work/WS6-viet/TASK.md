@@ -4,6 +4,8 @@ Thư mục: `work/WS6-viet/` · Nhánh việc viết: `ws6-viet` · Nhánh lô c
 
 Ngoại lệ của quy tắc 1 và 4 trong `AGENTS.md`: Việt được chạy Codex và công cụ BA theo `HANDOFF.md`, được viết `results/Aplus2/README.md` và `results/DevBench/`.
 
+Ngoại lệ quy tắc 1 (`AGENTS.md`), một lần: ngày 22/11 Hoàng giao AI trên máy chính đính chính `results/Aplus2/README.md` sau review MR #4, không đổi số liệu.
+
 ## Việc 1 · README cho A+ mẫu vừa (hạn 21/11)
 
 - Đầu ra: `results/Aplus2/README.md`.

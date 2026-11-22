@@ -15,7 +15,7 @@ Người làm: Đoàn Chính Hào · Nhánh: `ws4-hao` · Việc chi tiết: [TA
 ## Đầu vào
 
 - DevEval, commit `bb593c1f`, clone ngoài repo này (`E:\Master\HPC\DevEval`). 5 repo ở `benchmark_data/java/`.
-- `work/WS5-luu/build_baseline.csv` (nhánh `ws5-luu`, commit `023d542`).
+- `work/WS5-luu/build_baseline.csv` (commit `023d542`, đã gộp vào `main` ở `08c1ac3`).
 
 ## Cách dựng lại intake
 
@@ -34,3 +34,8 @@ Phần PRD trong intake giống hệt bản gốc, chỉ thêm một ký tự xu
 - Việc 1: AI tóm tắt PRD, tách yêu cầu, tìm chỗ mơ hồ, và **đề xuất thang và điểm độ rõ** theo yêu cầu của Hào. TASK.md quy định phần thang và điểm do Hào tự làm; Hào duyệt lại và chịu trách nhiệm cho điểm cuối.
 - Việc 2: AI soạn bản nháp lý do chọn và loại từ bảng của Lưu và `prd_review.md`. Hào duyệt quyết định.
 - Việc 3: AI viết dòng `Product:` và script chép PRD. Hào kiểm tra intake trước khi gửi Việt.
+- Đính chính 22/11/2026 sau review MR #3, do AI máy chính soạn theo yêu cầu của Hoàng (Hào chưa duyệt phần này):
+  - `chon_repo.md`: số phương thức công khai, quyền truy cập của `nextId()`, lưu ý Java 8, nguồn bảng của Lưu;
+  - `prd_review.md`: điều kiện của Traverse ở C3(ii), kiểu trả về trong UML của image-similarity, một số dòng trích dẫn;
+  - `README.md`: nguồn bảng của Lưu.
+  Không đổi thang, số đếm C1–C5, điểm, lựa chọn repo hay intake.

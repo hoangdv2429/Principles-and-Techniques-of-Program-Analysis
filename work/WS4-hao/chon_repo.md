@@ -6,7 +6,7 @@ Người làm: Đoàn Chính Hào · Ngày: 22/11/2026
 
 ## Đầu vào
 
-- `work/WS5-luu/build_baseline.csv` của Lưu, nhánh `ws5-luu`, commit `023d542` (21/11/2026). Chạy trong Docker JDK 14.0.2.
+- `work/WS5-luu/build_baseline.csv` của Lưu, commit `023d542` (21/11/2026), đã gộp vào `main` ở `08c1ac3`. Chạy trong Docker JDK 14.0.2.
 - `work/WS4-hao/prd_review.md` (điểm độ rõ PRD, phụ thuộc bên ngoài).
 
 ## Bảng đối chiếu
@@ -57,8 +57,8 @@ Hai repo bổ sung nhau ở chỉ số C3(i) (chỉ từ PRD): idcenter 67%, jav
 
 | | idcenter | java_heap |
 |---|---|---|
-| Phương thức công khai | ít: `Base62.encode(long)`, `Base62.decode(String)`, `IdWorker.getId()`, `getIdTimestamp(long)`, 4 constructor, `SidWorker.nextSid()` (static), `Main.main` | nhiều hơn: 13 phương thức ở `FibonacciHeap`, 7 ở `LeftistHeap`, cộng `HeapPerformanceTest` |
-| Tên trong PRD khớp code? | PRD chỉ nêu tên lớp, không nêu tên phương thức. `nextId()` trong UML là `private`; code công khai là `getId()` | Fibonacci khớp (`insert`, `deleteMin`, `findMin`, `meld`). Leftist lệch: PRD "Melding", "Traverse", code `merge`, `in_order`, `extract_min` |
+| Phương thức công khai (không tính constructor và lớp lồng) | ít: 10, gồm `Base62.encode(long)`, `Base62.decode(String)`, 6 ở `IdWorker` (`getId()`, `getIdTimestamp(long)`, `getWorkerId()`, `getDatacenterId()`, `getTime()`, `toString()`), `SidWorker.nextSid()` (static), `Main.main`; `IdWorker` có thêm 4 constructor | nhiều hơn: 20, gồm 11 ở `FibonacciHeap`, 7 ở `LeftistHeap`, 2 ở `HeapPerformanceTest`; thêm lần lượt 2, 1, 1 constructor |
+| Tên trong PRD khớp code? | PRD chỉ nêu tên lớp, không nêu tên phương thức. `nextId()` trong UML là public (`+`) nhưng trong code là `private`; code công khai là `getId()` | Fibonacci khớp (`insert`, `deleteMin`, `findMin`, `meld`). Leftist lệch: PRD "Melding", "Traverse", code `merge`, `in_order`, `extract_min` |
 | Kết quả có tất định? | Không: ID phụ thuộc thời gian; chỉ ca kiểm thuộc tính mới ổn định | Có |
 | Số `@Test` gốc | 4 | 2 |
 
@@ -79,6 +79,7 @@ Code giải thích được hai chỗ mơ hồ của PRD idcenter: `Main` ghi 2 
 
 - Cả hai repo đều nhỏ, mỗi repo chỉ 2 file test gốc. Kết quả RQ1 trên DevBench chỉ là case study, không khái quát được.
 - Đặc tả UT có thể đặt tên lớp hay method khác code thật. Khi chuyển sang JUnit, những ca không ánh xạ được vào API có sẵn sẽ được ghi riêng ở cột `ly_do_truot`, không sửa đặc tả cho khớp code.
+- `build.gradle` của idcenter đặt `sourceCompatibility` 1.8: khi chuyển ca UT sang JUnit, chỉ dùng cú pháp Java 8, dù chạy trên JDK 14 (đọc từ file build, chưa build thử).
 - Với idcenter, ID phụ thuộc thời gian. Ca UT có giá trị kỳ vọng cụ thể (một ID nhất định) sẽ không ổn định. Chỉ ca kiểm thuộc tính mới chạy lại ra cùng kết quả.
 
 ## Phần nào dùng AI
