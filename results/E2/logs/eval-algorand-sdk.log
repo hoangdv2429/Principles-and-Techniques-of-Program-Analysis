@@ -1,0 +1,50 @@
+== algorand-sdk/th: 10 instance(s), 10 prediction(s)
+env: bringing up 3 worker(s) for algorand-sdk
+== env algorand-sdk: environment e986ca53c in /home/linux_system/.req2test/envs/algorand-sdk/e986ca53c (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment e986ca53c is up and qualified (3 workers)
+execute: 10 instances, 0 already done, 10 to run on 3 worker(s)
+[1/3] algorand-sdk/features/unit/algodclient_paths.feature:7 -> passed (21.8s/item)
+[1/4] algorand-sdk/features/unit/abijson.feature:86 -> passed (22.1s/item)
+[1/3] algorand-sdk/features/unit/atomic_transaction_composer.feature:175 -> passed (22.3s/item)
+[2/3] algorand-sdk/features/unit/program_sanity_check.feature:3 -> passed (21.3s/item)
+[2/3] algorand-sdk/features/unit/tealsign.feature:26 -> passed (22.0s/item)
+[2/4] algorand-sdk/features/unit/feetest.feature:7 -> passed (22.1s/item)
+[3/3] algorand-sdk/features/unit/v2algodclient_paths.feature:94 -> passed (21.3s/item)
+[3/4] algorand-sdk/features/unit/transactions.feature:45 -> passed (22.0s/item)
+[3/3] algorand-sdk/features/unit/v2algodclient_responses.feature:15 -> passed (22.1s/item)
+[4/4] algorand-sdk/features/unit/v2indexerclient_responses.feature:5 -> passed (19.4s/item)
+execute: worker 0: 4 instance(s), outcomes {'passed': 4}
+execute: worker 1: 3 instance(s), outcomes {'passed': 3}
+execute: worker 2: 3 instance(s), outcomes {'passed': 3}
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: baseline of 10 passing instance(s)
+mutate: 10 passing instance(s), 818 G pairs, 0 already done, 818 to run
+== env starting rootless Docker daemon req2test-docker-082779c6 (data root /home/linux_system/.req2test/docker/data)
+req2test: error: could not start req2test-docker-082779c6 with systemd-run --user: [0;1;31mFailed to start transient service unit: Unit req2test-docker-082779c6.service already exists.[0m
+Start a rootless daemon yourself and pass --docker-host unix:///PATH
+== algorand-sdk/th: 10 instance(s), 10 prediction(s)
+execute: 10 instances, 10 already done, 0 to run
+env: bringing up 3 worker(s) for algorand-sdk
+== env starting rootless Docker daemon req2test-docker-082779c6 (data root /home/linux_system/.req2test/docker/data)
+== env algorand-sdk: environment e306f63f8 in /home/linux_system/.req2test/envs/algorand-sdk/e306f63f8 (K=3)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 3 workers
+== env algorand-sdk: environment e306f63f8 is up and qualified (3 workers)
+mutate: staged 53 analysis classpath jar(s) in worker 0
+mutate: staged 53 analysis classpath jar(s) in worker 1
+mutate: staged 53 analysis classpath jar(s) in worker 2
+mutate: 10 passing instance(s), 818 G pairs, 417 already done, 401 to run
+mutate: worker 0: 134 pair(s), killed=113 survived=21 dropped=0, 3220.3 s
+mutate: worker 1: 134 pair(s), killed=111 survived=23 dropped=0, 3221.1 s
+mutate: worker 2: 133 pair(s), killed=111 survived=22 dropped=0, 3204.9 s
+algorand-sdk/th: stages done in 3271 s
+algorand-sdk/th: pass 10/10, kill_complete 3/10, API F1 (passing) 0.7894736842105263, coverage J (passing) 0.8378468037895133
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/E2-algorand-sdk/summary.json and /home/linux_system/.req2test/runs/E2-algorand-sdk/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+th: Pass@1 100.0  KillComplete@1 30.0  API F1 78.9  Coverage J 83.8  Mutation R 85.4
+wrote /home/linux_system/.req2test/runs/E2-algorand-sdk/summary.json and /home/linux_system/.req2test/runs/E2-algorand-sdk/report.md
