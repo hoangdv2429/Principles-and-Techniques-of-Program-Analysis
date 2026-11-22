@@ -45,3 +45,18 @@ Hoàng duyệt thêm sau đó, cùng tối 22/11:
 - thêm Việc 5 vào TASK của Duy và Việc 7 vào TASK của Hiền;
 - `tools/aplus/gen_only.sh`;
 - gộp nhánh `ws1-hoang` vào `main` bằng merge commit.
+
+## 6. Duyệt sửa đổi giao thức E2 trước khi gộp MR #5
+
+Ngày 22/11/2026, 22:55, Hoàng duyệt 4 dòng "chờ Hoàng" ở mục "Sửa đổi" của `work/WS2-hien/e2-protocol.md`, bản `5fee9ae`:
+
+| Sửa đổi (Hiền đề xuất) | Quyết định | Đã xem kết quả E2? |
+|---|---|---|
+| Bản ghi mutant có `outcome` khác `failed`/`passed`: không diệt, loại 5, liệt kê | Duyệt | Chưa (trừ lượt chạy thử, khung mục 7) |
+| Script: thay `--dry-run` bằng `--unlabeled`, không in số cần nhãn, thêm danh sách ca cần gán nhãn | Duyệt | Chưa (trừ lượt chạy thử, khung mục 7) |
+| Mục 3.1: bỏ ví dụ `add_break()`, thay ví dụ `isAsciiPrintable` bằng ví dụ giả định `getTimeout()` | Duyệt | Chưa (trừ lượt chạy thử, khung mục 7) |
+| Script: sửa lỗi `agree`, CSV có BOM, danh sách ca lệch C2/C3, độ nhạy khi bỏ hết cặp | Duyệt | Chưa (trừ lượt chạy thử, khung mục 7) |
+
+- Không dòng nào đổi chỉ số chính, mốc so sánh hay ngưỡng diễn đạt (khung mục 10).
+- Nhánh `ws2-hien` đã được rebase và force-push trước khi gộp. Bản đầu `ab36a25` mà giao thức trích dẫn ứng với `c6166bf` trên lịch sử mới, cùng nội dung thay đổi (`git range-diff` báo trùng).
+- Hoàng yêu cầu gộp `ws1-hoang`, `devbench-zeki` (`e812718`) và `ws2-hien` (`5fee9ae`) bằng merge commit. Gộp giao thức không mở khoá E2 (mục 1).
