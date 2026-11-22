@@ -60,3 +60,6 @@ Ngày 22/11/2026, 22:55, Hoàng duyệt 4 dòng "chờ Hoàng" ở mục "Sửa 
 - Không dòng nào đổi chỉ số chính, mốc so sánh hay ngưỡng diễn đạt (khung mục 10).
 - Nhánh `ws2-hien` đã được rebase và force-push trước khi gộp. Bản đầu `ab36a25` mà giao thức trích dẫn ứng với `c6166bf` trên lịch sử mới, cùng nội dung thay đổi (`git range-diff` báo trùng).
 - Hoàng yêu cầu gộp `ws1-hoang`, `devbench-zeki` (`e812718`) và `ws2-hien` (`5fee9ae`) bằng merge commit. Gộp giao thức không mở khoá E2 (mục 1).
+
+## 7. Đính chính: repo là private
+Ngoại lệ quy tắc 1 của `AGENTS.md`, một lần: ngày 22/11 Hoàng yêu cầu AI máy chính sửa dòng ghi repo "public" trong `ONBOARDING-Aplus2.md`. Chỉ sửa dòng đó. Repo là private, vẫn không commit file đăng nhập.

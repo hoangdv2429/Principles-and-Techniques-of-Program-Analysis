@@ -17,7 +17,7 @@ Bối cảnh và kết quả pilot: `results/Aplus/README.md`. Các quyết đ�
 **Hạn mức:** script tự dừng khi khung 5 giờ dùng tới 90% (hoặc khung tuần tới 97%), rồi tự chạy tiếp khi khung reset. Bạn chỉ cần để máy chạy.
 
 ## Những điều KHÔNG được làm
-- **Không commit, gửi hay chia sẻ** thư mục `~/work/codex-home` hoặc file `auth.json`. Trong đó có token đăng nhập ChatGPT của bạn, và repo này để **public**.
+- **Không commit, gửi hay chia sẻ** thư mục `~/work/codex-home` hoặc file `auth.json`. Trong đó có token đăng nhập ChatGPT của bạn. Repo này **private**, nhưng mọi thành viên đều đọc được file đã commit.
 - **Không đổi phiên bản hay model:**
   - Codex phải là đúng 0.161.0;
   - model là gpt-6.1-sol (reasoning high khi sinh test, medium khi chạy master-ba), các script đã đặt sẵn;
