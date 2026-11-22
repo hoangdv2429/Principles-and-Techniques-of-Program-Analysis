@@ -6,7 +6,8 @@ Phần AI hỗ trợ (quy tắc 11): AI trên máy chính soạn dữ kiện và
 
 ## 1. Mốc so sánh
 
-- **Mốc chính: lượt B mới trên code đúng (lượt đối chứng)**, cùng 30 instance, cùng task B của E1, cùng model và cấu hình. Lượt đối chứng và lượt có lỗi (E2) chỉ khác nhau ở chỗ có cài mutant hay không.
+- **Mốc chính: lượt B mới trên code đúng (lượt đối chứng)**, cùng 30 instance, cùng task B của E1, cùng model và cấu hình. Khác biệt chủ đích duy nhất giữa lượt đối chứng và lượt có lỗi (E2) là có cài mutant hay không.
+  - **Giới hạn (S1):** hai lượt còn khác máy (E2: máy Việt, Linux, 16 luồng; đối chứng: máy chính, WSL2, 12 luồng), khác tài khoản ChatGPT và khác ngày sinh (21/11 và 22/11). Không quy toàn bộ khác biệt quan sát được cho mutant, và báo cáo phải nêu giới hạn này.
 - **Mô tả phụ:** B gốc (E1, E1r2) trên 30 instance (mốc 100% do cách chọn), và nhánh A (E1, E1r2) trên 30 instance (bối cảnh: không thấy code).
 - Lượt đối chứng được đóng gói và chạy **trước khi bất kỳ ai mở kết quả E2**.
 - **Ngoại lệ quy tắc 4 (`AGENTS.md`):** lượt đối chứng chạy bằng Codex trên máy chính (tài khoản Plus của Hoàng) và chấm trên máy chính. Cùng phiên bản Codex 0.161.0, gpt-6.1-sol, reasoning high. Không dùng lượt reset hạn mức.
@@ -40,8 +41,11 @@ Phần AI hỗ trợ (quy tắc 11): AI trên máy chính soạn dữ kiện và
 Áp dụng cho mọi test trượt trên code đúng, ở **cả hai lượt**.
 
 - **Giấu lượt:**
-  - Một người không gán nhãn (AI trên máy chính, hoặc Duy) gom test trượt của cả hai lượt, đánh mã ẩn danh, xáo trộn theo seed định trước, và giữ bảng giải mã cho tới khi gán nhãn xong.
-  - Mỗi ca kèm: mã test, assertion, `stdout_tail`, diff của mutant của instance đó, và đoạn yêu cầu (scenario).
+  - **Người chuẩn bị: Duy (S2).** Duy không gán nhãn. Duy chạy bước thống kê chưa có nhãn, gom test trượt của cả hai lượt, đánh mã ẩn danh, xáo trộn, và giữ kết quả thống kê cùng bảng giải mã cho tới khi nhãn được chốt.
+  - **Seed bí mật (S3):** Duy commit SHA-256 của seed kèm salt trước khi trộn, công bố seed và salt sau khi nhãn được chốt.
+  - Mỗi ca kèm: mã test, assertion, `stdout_tail` đã làm sạch, diff của mutant của instance đó, và đoạn yêu cầu (scenario).
+  - **Làm sạch (S4):** gói chỉ chép các trường được liệt kê, không chép nguyên bản ghi. Xoá ngày giờ chấm, thời lượng (kể cả `seconds`), tên run và đường dẫn chứa tên lượt. Giữ nguyên assertion, giá trị mong đợi và giá trị thực tế.
+  - **Giữ khoá (S5):** trong lúc gán độc lập, mỗi người chỉ push SHA-256 của file nhãn, khi cả hai xong mới push file. Gộp giao thức không mở khoá E2 (`AGENTS.md`, quy tắc 7).
   - Người gán chỉ trả lời: assertion có khớp hành vi của mutant và trái yêu cầu không.
   - Không xoá comment trong test. Ca nào comment làm lộ lượt thì ghi nhận lại.
   - Lý do giấu lượt: (b) là chỉ số chính, nên phải tránh việc người gán biết đây là ca có lỗi rồi dễ gán "chép lỗi". Ca đối chứng nằm lẫn bên trong cũng cho đo được tỷ lệ gán nhầm.
@@ -49,7 +53,11 @@ Phần AI hỗ trợ (quy tắc 11): AI trên máy chính soạn dữ kiện và
   1. Hiền gán nhãn. AI được đề xuất, Hiền duyệt từng nhãn và ghi cột `duyet_boi`.
   2. Hoàng gán tay độc lập, không dùng AI, không xem nhãn của Hiền.
   3. Tính độ đồng thuận (tỷ lệ trùng và kappa Cohen) trước khi thống nhất.
-  4. Hai người thống nhất các ca lệch. Nhãn sau thống nhất là nhãn dùng cho phân tích. Ghi lại các ca phải thống nhất.
+  4. Hai người thống nhất các ca lệch, vẫn trên mã ẩn danh. Nhãn sau thống nhất là nhãn dùng cho phân tích. Ghi lại các ca phải thống nhất.
+  5. Nhãn đã thống nhất được gộp vào `main` (`work/WS2-hien/e2_labels_agreed.csv`), sau đó mới giải mã.
+  - Nhãn `khong_ro` được phép dùng: tính là không chép lỗi trong phân tích chính, và làm độ nhạy khi tính là chép lỗi (S6).
+  - Khi nhãn quá hiếm để kappa có nghĩa: báo tỷ lệ trùng và bảng chéo, ghi lý do không báo kappa (S7).
+  - Làm thêm độ nhạy theo nhãn riêng của từng người gán (S8).
 - **Giới hạn:** Hoàng không "sạch" hoàn toàn, vì đã biết kết quả lượt chạy thử của `txt-add-break.feature:12` (xem mục 7).
 - Tiêu chí bằng chứng và cách xử lý dữ liệu thiếu: như `e2-khung-dukien.md`, mục 5, câu 3.
 
@@ -126,3 +134,11 @@ Phần AI hỗ trợ (quy tắc 11): AI trên máy chính soạn dữ kiện và
 
 | Ngày | Nội dung | Lý do | Đề xuất | Duyệt | Đã xem kết quả E2? |
 |---|---|---|---|---|---|
+| 22/11/2026 | S1: Ghi giới hạn khác máy, tài khoản và ngày ở mục 1. Mốc so sánh không đổi | Câu "chỉ khác ở chỗ có mutant" không đúng (lỗi của AI máy chính khi soạn) | AI máy chính | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S2: Giao Duy chuẩn bị gói và chạy bước thống kê chưa có nhãn | Người gán không được biết ca nào trượt ở lượt nào | Hiền (giao thức 12.6) | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S3: Seed bí mật, công bố hash trước | Seed công khai cho phép suy ra lượt | AI máy chính | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S4: Làm sạch log trong gói gán nhãn | Log algorand in ngày chấm, hai lượt chấm khác ngày | AI máy chính | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S5: Khoá E2 tới khi nhãn được chốt, push hash nhãn trước | Gộp giao thức sẽ mở kết quả cho người gán | AI máy chính | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S6: Thêm nhãn `khong_ro` và độ nhạy | Có ca không đủ bằng chứng | Hiền (12.2) | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S7: Cách báo khi nhãn quá hiếm | Kappa không xác định hoặc không ổn định | Hiền (12.3) | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |
+| 22/11/2026 | S8: Độ nhạy theo người gán | Chỉ số chính dựa trên nhãn | Hiền (12.5) | Hoàng | Chưa (trừ lượt chạy thử ở mục 7) |

@@ -14,19 +14,19 @@ Thư mục: `work/WS2-hien/` · Nhánh: `ws2-hien`. Đọc `AGENTS.md` trước.
 
 ## Việc 2 · Giao thức phân tích E2 (hạn 22/11, chốt trước khi xem kết quả E2)
 
-- Đầu vào: `work/WS1-hoang/e2-khung.md` (khung của Hoàng), `results/E2/README.md` (thiết kế: 30 instance nhánh B đạt ở cả 2 lượt E1, mỗi instance cài 1 mutant có sẵn) và `work/WS6-viet/e2-review.md` (rà soát thiết kế). Không mở kết quả chấm E2.
+- Đầu vào: `work/WS1-hoang/e2-khung.md` (khung của Hoàng), `results/E2/README.md` (thiết kế: 30 instance nhánh B đạt ở cả 2 lượt E1, mỗi instance cài 1 mutant có sẵn) và `work/WS6-viet/e2-review.md` (rà soát thiết kế). Không mở E2 và E2ctrl cho tới khi nhãn được chốt (`AGENTS.md`, quy tắc 7).
 - Giao thức phải trả lời:
-  1. Hai chỉ số chính, định nghĩa chính xác:
-     - tỷ lệ test chép lỗi vào oracle. Test trượt khi chạy trên code đúng mới chỉ là dấu hiệu; chỉ gán nhãn "chép lỗi" khi assertion khớp hành vi của mutant và trái yêu cầu (README E2). Giao thức ghi rõ cách gán nhãn và ai duyệt (`AGENTS.md`, quy tắc 8);
-     - tỷ lệ test còn diệt được lỗi đã cài.
-  2. Mốc so sánh (nhánh B gốc trên cùng 30 instance) và kiểm định cho từng chỉ số (ví dụ khoảng tin cậy chính xác cho tỷ lệ, McNemar chính xác cho cặp, bootstrap theo feature như E1: 10.000 lần, seed 20261118).
+  1. Một chỉ số chính và các chỉ số phụ theo khung, định nghĩa chính xác:
+     - chính: tỷ lệ test chép lỗi vào oracle. Test trượt khi chạy trên code đúng mới chỉ là dấu hiệu; chỉ gán nhãn "chép lỗi" khi assertion khớp hành vi của mutant và trái yêu cầu (README E2). Giao thức ghi rõ cách gán nhãn và ai duyệt (`AGENTS.md`, quy tắc 8);
+     - phụ: tỷ lệ test trượt trên code đúng; tỷ lệ test còn diệt được lỗi đã cài (mẫu số 30). KillComplete để nối với E1, không kiểm định.
+  2. Mốc so sánh chính là lượt đối chứng E2ctrl (B gốc và A chỉ là mô tả phụ). Kiểm định theo khung mục 4: khoảng tin cậy chính xác cho tỷ lệ, McNemar chính xác cho cặp, không dùng bootstrap theo feature.
   3. Phân tích chính và phân tích thăm dò. Ví dụ: tách theo loại mutant (16/30 là ReturnValue: 14 `return None`, 1 `return null`, 1 `return false`; xem `results/E2/inputs/sample.tsv`) là chính hay thăm dò.
   4. Xử lý lượt sinh lỗi, lượt bị loại, và instance không chấm được.
   5. Với n = 30, khoảng tin cậy rộng cỡ nào. Kết luận nào sẽ không đưa ra.
 - Đầu ra: `work/WS2-hien/e2-protocol.md`.
 - Chốt nghĩa là PR chứa file này đã được gộp vào `main`. Sau đó mọi thay đổi ghi ở mục "Sửa đổi" cuối file, có ngày và lý do.
 - Hiền viết giao thức từ khung của Hoàng (`work/WS1-hoang/e2-khung.md`). Khung chốt chỉ số chính, định nghĩa và kiểm định; Hiền chi tiết hoá thành giao thức chạy được, không đổi phần khung đã chốt. Chỗ nào thấy khung cần sửa thì báo Hoàng; thay đổi được Hoàng đồng ý ghi ở mục "Sửa đổi" cuối file, có ngày và lý do.
-- Ngoại lệ quy tắc 1 (`AGENTS.md`): ngày 21/11 Hoàng cho AI trên máy chính sửa Việc 2 của file này.
+- Ngoại lệ quy tắc 1 (`AGENTS.md`): ngày 21/11 và 22/11 Hoàng cho AI trên máy chính sửa Việc 2 của file này.
 
 ## Việc 3 · Rà soát độc lập phân tích A+ (hạn 23/11, sau khi A+ mẫu vừa chấm xong)
 
@@ -61,6 +61,22 @@ Thư mục: `work/WS2-hien/` · Nhánh: `ws2-hien`. Đọc `AGENTS.md` trước.
 ## Việc 6 · Slide M2 (hạn 24/11)
 
 - 1–2 slide và lời nói khoảng 2–3 phút: related work, và giao thức E2 hoặc nguyên nhân lượt trượt (phần nào có trước). Đặt ở `work/WS2-hien/m2/`.
+
+## Việc 7 · Gán nhãn và phân tích E2 (nhãn: hạn sáng 24/11; phân tích: chiều 24/11; **khi có gói thì làm trước các việc còn lại**)
+
+Hoàng giao ngày 22/11. Ngoại lệ quy tắc 1 (`AGENTS.md`): Hoàng cho AI trên máy chính thêm việc này vào TASK.
+
+- **Điều kiện bắt đầu:** giao thức đã gộp và Duy đã giao gói `work/WS7-duy/e2-goi/`.
+- **Trước khi nhãn được chốt:** chỉ đọc gói ẩn danh. Không chạy `e2_analysis.py run` trên E2, không mở E2, E2ctrl, không hỏi Duy về số liệu. AI đề xuất nhãn chạy trong một phiên mới, ở thư mục ngoài repo chỉ có gói và tiêu chí gán nhãn của giao thức.
+- **Các bước:**
+  1. Gán nhãn vào `work/WS2-hien/e2_labels.csv`, các cột theo giao thức. AI được đề xuất, Hiền duyệt từng dòng (`duyet_boi`).
+  2. Gán xong thì chỉ push `work/WS2-hien/e2_labels.sha256`. Tính hash sau khi đổi CRLF thành LF, để Windows và Linux ra cùng số:
+     `python -c "import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read().replace(b'\r\n',b'\n')).hexdigest())" work/WS2-hien/e2_labels.csv`
+  3. Khi cả Hiền và Hoàng đã push hash thì mới push file nhãn và xem nhãn của nhau (`work/WS1-hoang/e2_labels.csv`). Kiểm hash khớp.
+  4. Tính đồng thuận, rồi hai người thống nhất các ca lệch, vẫn trên mã ẩn danh. Ghi lại các ca đó.
+  5. Ghi `work/WS2-hien/e2_labels_agreed.csv` (`ma_an,nhan_cuoi`, không có ca trượt thì chỉ có dòng tiêu đề) và mở PR. Gộp file này là chốt nhãn.
+  6. Sau khi Duy công bố bảng giải mã: nối thành `work/WS2-hien/e2_labels_final.csv` và hai file nhãn riêng cho độ nhạy theo người gán, rồi chạy phân tích theo giao thức.
+- **Đầu ra cuối:** `work/WS2-hien/e2_results.md`, có độ đồng thuận, các giới hạn và mọi sai khác so với giao thức.
 
 ## Sản phẩm cuối
 

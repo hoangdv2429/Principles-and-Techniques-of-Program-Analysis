@@ -16,7 +16,10 @@
 4. **Không chạy** Codex, công cụ BA, sinh test hay benchmark Req2Test. Chỉ Việt chạy, theo `HANDOFF.md`. Không ai dùng lượt reset hạn mức ChatGPT.
 5. **Không dựng lại môi trường chấm** (Docker rootless, bwrap, venv req2test). Các việc phân tích chỉ cần Python 3 đọc file `.jsonl`, `.tsv`, `.json` có sẵn trong repo.
 6. **Việc ghi "độc lập" trong TASK.md:** tự viết phép tính từ dữ liệu gốc trước. Chỉ mở script hay kết quả có sẵn để đối chiếu sau khi đã có số của mình, và ghi lại chỗ khớp, chỗ khác.
-7. **Kết quả chấm E2 đang khoá:** không mở, đọc hay tóm tắt kết quả chấm E2 (`instances.jsonl`, bảng tổng hợp, log chấm dưới `results/E2/`) cho tới khi `work/WS2-hien/e2-protocol.md` đã được gộp vào `main`. Được đọc `results/E2/README.md`.
+7. **E2 và E2ctrl đang khoá cho tới khi nhãn được chốt** (Hoàng duyệt sửa 22/11): không mở, đọc hay tóm tắt prediction, workspace, log sinh, log chấm và kết quả chấm của hai lượt này, ở bất kỳ bản nào (thư mục `results/E2/`, `results/E2ctrl/`, `~/.req2test/runs/E2*`, `~/r2t-work/E2*`, nhánh và lịch sử git).
+   - **Nhãn được chốt** khi `work/WS2-hien/e2_labels_agreed.csv` (nhãn đã thống nhất, còn ẩn danh, cột `ma_an,nhan_cuoi`) được gộp vào `main`. **Gộp `e2-protocol.md` không mở khoá.**
+   - Vẫn được đọc: `README.md`, `RUNINFO.md`, `inputs/` và metadata vận hành (`quota*.tsv`, `*.gen_status.json`, `logs/batch.log`).
+   - Ngoại lệ, chỉ sau khi `e2-protocol.md` đã gộp: **Lê Hoàng Duy** là người chuẩn bị gói gán nhãn và chạy bước thống kê chưa có nhãn, được mở hai lượt. Duy không chia sẻ kết quả, số đếm theo lượt, seed hay bảng giải mã trước khi nhãn được chốt. Người gán nhãn và AI của họ chỉ đọc gói ẩn danh Duy giao.
 8. **Gán nhãn** (mã hoá ca UT, phân loại nguyên nhân lượt trượt): AI được đề xuất nhãn trước, người phụ trách duyệt từng nhãn và ghi vào cột `duyet_boi`. Phần mã hoá lại để đo đồng thuận do người làm tay, không dùng AI và không xem nhãn của người kia.
 9. **Slide, báo cáo, bài viết:** gọi đối tác là "công ty" hoặc "bộ phận", gọi công cụ là "công cụ BA tạo sinh". Không ghi tên công ty, tên công cụ hay đường dẫn repo của công cụ.
 10. **Không bịa số.** Mọi con số đưa vào slide hay báo cáo phải có script trong thư mục của người làm, chạy lại ra đúng số đó.

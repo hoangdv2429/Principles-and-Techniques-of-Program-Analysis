@@ -10,6 +10,13 @@ source ~/work/env.sh; export CODEX_HOME=$HOME/work/codex-home
 export APLUS_OUT=$HOME/work/results/Aplus2 APLUS_WORK=$HOME/r2t-work/Aplus2
 export APLUS_CALLS=$APLUS_OUT/llm_calls.tsv
 O=$APLUS_OUT; W=$APLUS_WORK; A=$HOME/work/tools/aplus; T=$HOME/work/tools/overnight
+# Lô đã commit kết quả thì không "chạy lại": các file .ok làm mọi bước bị bỏ qua, chỉ còn sửa RUNINFO và push đè.
+if git -C $HOME/work show HEAD:results/Aplus2/RUNINFO.md 2>/dev/null | grep -- '^- kết thúc:' >/dev/null; then
+  echo "DỪNG: Aplus2 đã chạy xong và đã commit, script không ghi hay push gì."
+  echo "  Push lần trước lỗi: git push -u origin aplus2-<tên>"
+  echo "  Tái lập: HOME mới, clone rồi checkout 72eb62a, chặn push (git remote set-url --push origin DISABLED)."
+  exit 1
+fi
 mkdir -p $O/logs $W; DRY=${DRY:-0}
 run() { if [ $DRY = 1 ]; then echo "DRY: $*"; else "$@"; fi; }
 log() { echo "$(date '+%F %T') $*" | tee -a $O/logs/batch.log; }

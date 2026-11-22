@@ -13,6 +13,18 @@ J=$HOME/work/tools/aplus/jobs/$JOB.env; [ -f $J ] || { echo "Không có lô $J";
 source $J; source ~/work/env.sh; export CODEX_HOME=$HOME/work/codex-home
 O=$HOME/work/results/$EXP; W=$HOME/r2t-work/$EXP; T=$HOME/work/tools/overnight
 BR=$(echo "$EXP" | tr A-Z a-z)-$MEMBER; DRY=${DRY:-0}
+# Lô đã xong thì không "chạy lại": các file .ok làm mọi bước bị bỏ qua, chỉ còn sửa RUNINFO và push đè.
+for ref in HEAD $BR; do
+  if git -C $HOME/work show "$ref:results/$EXP/RUNINFO.md" 2>/dev/null | grep -- '^- kết thúc:' >/dev/null; then
+    echo "DỪNG: lô $EXP đã chạy xong và đã commit (ở $ref), script không ghi hay push gì."
+    echo "  Push lần trước lỗi: git push -u origin $BR && git checkout main"
+    exit 1
+  fi
+done
+if git -C $HOME/work ls-remote --exit-code --heads origin $BR >/dev/null 2>&1; then
+  echo "DỪNG: nhánh $BR đã có trên origin (lô $EXP đã nộp), script không ghi hay push gì."
+  exit 1
+fi
 mkdir -p $O/logs $W
 run() { if [ $DRY = 1 ]; then echo "DRY: $*"; else "$@"; fi; }
 log() { echo "$(date '+%F %T') $*" | tee -a $O/logs/batch.log; }
@@ -52,7 +64,8 @@ if git rev-parse --verify -q $BR >/dev/null; then git checkout -q $BR; else git 
 git add results/$EXP
 if git ls-files --cached | grep -E 'codex-home|auth\.json' ; then echo "Có file đăng nhập trong index, KHÔNG push"; exit 1; fi
 git commit -q -m "$EXP: kết quả sinh test của $MEMBER ($(cat $O/predictions/*.jsonl | wc -l) instance)" || true
-git push -u origin $BR || { log "DỪNG: push $BR lỗi"; exit 1; }
+# Push lỗi: chỉ in ra terminal, vì ghi vào batch.log (đã commit) sẽ chặn việc quay về main
+git push -u origin $BR || { echo "DỪNG: push $BR lỗi. Chạy: git push -u origin $BR && git checkout main"; exit 1; }
 # batch.log đã được commit: ghi dòng "pushed" rồi commit + push thêm, để quay về main không bị chặn
 log "pushed $BR — nhắn người điều phối"
 git commit -q -m "$EXP: ghi dòng pushed vào batch.log" results/$EXP/logs/batch.log && git push -q origin $BR
