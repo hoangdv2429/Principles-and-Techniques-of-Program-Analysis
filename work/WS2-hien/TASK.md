@@ -27,6 +27,7 @@ Thư mục: `work/WS2-hien/` · Nhánh: `ws2-hien`. Đọc `AGENTS.md` trước.
 - Chốt nghĩa là PR chứa file này đã được gộp vào `main`. Sau đó mọi thay đổi ghi ở mục "Sửa đổi" cuối file, có ngày và lý do.
 - Hiền viết giao thức từ khung của Hoàng (`work/WS1-hoang/e2-khung.md`). Khung chốt chỉ số chính, định nghĩa và kiểm định; Hiền chi tiết hoá thành giao thức chạy được, không đổi phần khung đã chốt. Chỗ nào thấy khung cần sửa thì báo Hoàng; thay đổi được Hoàng đồng ý ghi ở mục "Sửa đổi" cuối file, có ngày và lý do.
 - Ngoại lệ quy tắc 1 (`AGENTS.md`): ngày 21/11 và 22/11 Hoàng cho AI trên máy chính sửa Việc 2 của file này.
+- Ngoại lệ quy tắc 1 (`AGENTS.md`), một lần: ngày 22/11 Hoàng nhận sửa thay Hiền sau khi chốt và giao AI trên máy chính soạn, trong `e2-protocol.md` và dòng trạng thái tương ứng ở `README.md`: ghi 4 dòng đã duyệt, luật 1, hash script. Hoàng duyệt trước khi push.
 
 ## Việc 3 · Rà soát độc lập phân tích A+ (hạn 23/11, sau khi A+ mẫu vừa chấm xong)
 

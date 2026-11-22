@@ -4,7 +4,7 @@ Người phụ trách: Nguyễn Thị Thu Hiền (WS2). Ngày soạn: 22/11/2026
 
 Giao thức này chi tiết hoá khung của Hoàng (`work/WS1-hoang/e2-khung.md`, gọi tắt là **khung**) thành các bước chạy được. Phần khung đã chốt (mốc so sánh, chỉ số chính, định nghĩa, kiểm định, ngưỡng diễn đạt) được giữ nguyên và chỉ trích lại để tiện tra; chỗ nào giao thức thêm chi tiết thì ghi "(giao thức)". Các sửa đổi S1–S8 của khung và quyết định ngày 22/11 (`work/WS1-hoang/quyet-dinh-2026-11-22.md`, gọi tắt là **quyết định 22/11**) đã được đưa vào. Mục 12 ghi các điểm đã báo Hoàng và quyết định tương ứng. Mọi thay đổi so với bản đầu (commit `ab36a25`) ghi ở mục "Sửa đổi" cuối file.
 
-**Trạng thái:** Hiền đã duyệt bản đầu và bản sửa theo S1–S8, quyết định 22/11 (22/11/2026), chưa chốt. Các dòng "chờ Hoàng" ở mục "Sửa đổi" cần Hoàng duyệt. Chốt nghĩa là PR chứa file này đã gộp vào `main` (TASK WS2, Việc 2). **Gộp giao thức không mở khoá E2** (`AGENTS.md`, quy tắc 7; khung S5).
+**Trạng thái:** Hiền đã duyệt bản đầu và bản sửa theo S1–S8, quyết định 22/11 (22/11/2026), đã chốt 22/11 lúc 22:56 (`fbf1666`). Các sửa sau chốt do AI máy chính soạn, ghi ở mục "Sửa đổi", Hiền chưa duyệt. Chốt nghĩa là PR chứa file này đã gộp vào `main` (TASK WS2, Việc 2). **Gộp giao thức không mở khoá E2** (`AGENTS.md`, quy tắc 7; khung S5).
 
 ## 0. Mức tiếp xúc với kết quả
 
@@ -81,6 +81,12 @@ Không thoả C2 khi: assertion trượt vì lỗi import, fixture, thứ tự, 
 Luật cho các trường hợp hay gặp (giao thức):
 
 1. **Xét assertion nào.** Chỉ xét **chỗ làm test trượt đầu tiên**: bước có `result = failed` đầu tiên trong `per_step`, và assertion hoặc dòng lệnh gây lỗi trong bước đó. Không xét các assertion phía sau (chưa được chạy) hay phía trước (đã pass).
+   Khi **không có bước nào `failed`** (sửa sau chốt):
+   - Có bước `undefined` hoặc `pending`: không có assertion nào gây trượt, C2 không thoả → `ly_do_khac`.
+   - Còn lại (`per_step` rỗng, hoặc chỉ có `passed`, `skipped`): chỗ làm test trượt là lỗi đầu tiên đọc được trong `stdout_tail`.
+     - Lỗi biên dịch, nạp, binding, import, fixture: C2 không thoả → `ly_do_khac`.
+     - Lỗi khác: xét theo các luật 2–5 như khi có bước `failed`.
+     - Không xác định được lỗi (kể cả do log bị cắt): `khong_ro`, ghi lý do vào `bang_chung`.
 2. **Trượt vì ngoại lệ, không phải `assert`.** Nếu test chủ động kỳ vọng ngoại lệ (`pytest.raises`, `assertThrows`, `try/except` rồi `fail`), coi phần kỳ vọng ngoại lệ đó là assertion và xét C2, C3 như thường. Nếu ngoại lệ không được test kỳ vọng (ví dụ `AttributeError`, `NullPointerException` do test gọi sai), thì C2 không thoả → `ly_do_khac`.
 3. **Kịch bản không nói về giá trị bị kiểm.** C3 cần một câu cụ thể trong kịch bản (bước `Given/When/Then`, bảng `Examples`, hoặc tên kịch bản) mâu thuẫn với giá trị kỳ vọng. Nếu kịch bản không nói gì về giá trị đó, C3 không thoả → `ly_do_khac`. Không dùng hiểu biết riêng về thư viện để suy ra yêu cầu.
 4. **Kịch bản nói mơ hồ** (có câu liên quan nhưng đọc được theo hai cách, một cách khớp với test): `khong_ro`, ghi câu đó vào `bang_chung`.
@@ -128,7 +134,7 @@ Người gán ghi thêm hai cột có/không cho C2 và C3 riêng, để đo đ�
 
 Người chuẩn bị: **Lê Hoàng Duy** (khung S2), không gán nhãn. Duy được mở E2 và E2ctrl chỉ sau khi giao thức đã gộp, và **không chia sẻ** kết quả, số đếm theo lượt, seed hay bảng giải mã (kể cả trong chat, tên commit, slide) trước khi nhãn được chốt (`AGENTS.md`, quy tắc 7). Các bước (quyết định 22/11, mục 2; `work/WS7-duy/TASK.md`, Việc 5):
 
-1. **Seed bí mật (S3).** Sinh `seed = secrets.randbits(128)` và `salt = secrets.token_hex(16)`, giữ ngoài repo, không ghi vào script. Commit và push `work/WS7-duy/e2-seed.sha256` = SHA-256 của chuỗi `<seed>:<salt>` **trước khi trộn**.
+1. **Seed bí mật (S3).** Sinh `seed = secrets.randbits(128)` và `salt = secrets.token_hex(16)`, giữ ngoài repo, không ghi vào script. Commit và push `work/WS7-duy/e2-seed.sha256` = SHA-256 của chuỗi `<seed>:<salt>` **trước khi trộn**. Cùng lúc, trước khi mở E2, push `work/WS7-duy/e2_pack.sha256` = SHA-256 của script đóng gói, chưa push script (quyết định 22/11, mục 8).
 2. **Bước thống kê chưa có nhãn (S2).** Chạy `e2_analysis.py run … --unlabeled` (mục 9). Kết quả giữ ngoài repo, không báo cho ai. Chỉ báo Hoàng nếu script dừng vì lỗi dữ liệu, và không kèm số.
 3. **Trộn và đánh mã.** Lấy đúng danh sách "Ca cần gán nhãn" của script (cả hai lượt), sắp theo `(instance_id, lượt)`, trộn bằng seed, rồi đánh mã ẩn danh sau khi trộn (ví dụ `E2L-NNN`). Cách trộn nằm trong script của Duy để dựng lại được sau khi công bố seed.
 4. **Gói `work/WS7-duy/e2-goi/`.** Mỗi ca một file theo mã ẩn danh, kèm một CSV nhãn trống. **Chỉ chép các trường sau, không chép nguyên bản ghi (S4):**
@@ -139,7 +145,7 @@ Người chuẩn bị: **Lê Hoàng Duy** (khung S2), không gán nhãn. Duy đ�
    - `per_step` (chỉ `text`, `result`, `error`) và `stdout_tail`, lấy từ `exec.jsonl` nối bằng `item_id`.
 5. **Làm sạch (S4)** ở cả `error` và `stdout_tail`: xoá ngày giờ chấm, thời lượng (kể cả `seconds`), tên run, đường dẫn chứa tên lượt. Giữ nguyên assertion, giá trị mong đợi và giá trị thực tế.
 6. **Quét gói** trước khi giao: không còn ngày giờ chấm, tên run, `Bbuggy`, `E2ctrl`. Đạt thì push, mở PR, báo Hiền và Hoàng.
-7. **Sau khi nhãn được chốt** (mục 4.2, bước 5): Duy push seed, salt, script và `work/WS7-duy/e2-key.csv` (cột `ma_an,luot,instance_id`; `luot` là `treat` hoặc `ctrl`), rồi báo Hiền.
+7. **Sau khi nhãn được chốt** (mục 4.2, bước 5): Duy push seed, salt, script (phải khớp hash cuối cùng đã push) và `work/WS7-duy/e2-key.csv` (cột `ma_an,luot,instance_id`; `luot` là `treat` hoặc `ctrl`), rồi báo Hiền.
 
 Không xoá comment trong test. Nếu comment hoặc tên test làm lộ lượt (ví dụ "code has a bug here"), người gán vẫn gán, và đánh dấu cột `lo_luot = co`.
 
@@ -264,7 +270,7 @@ Theo đúng bảng ở khung mục 8. Nhắc lại các điểm chính và thêm
 | Bước | Việc | Người | Điều kiện |
 |---|---|---|---|
 | 0 | Gộp PR chứa file này vào `main` (chốt giao thức; **không** mở khoá E2) | Hoàng | – |
-| 1 | Commit hash của seed (mục 4.1, bước 1) | Duy | sau bước 0 |
+| 1 | Commit hash của seed và của script (mục 4.1, bước 1) | Duy | sau bước 0 |
 | 2 | Bước thống kê chưa có nhãn: kiểm dữ liệu (mục 2), bảng (a), diệt, KillComplete, loại 5, danh sách ca cần gán nhãn. Kết quả giữ ngoài repo | Duy, `e2_analysis.py run … --unlabeled` | sau bước 1 |
 | 3 | Trộn, tạo gói, làm sạch, quét, PR (mục 4.1) | Duy | sau bước 2 |
 | 4 | Gán nhãn độc lập, push hash rồi mới push file (mục 4.2, bước 1–3) | Hiền (AI đề xuất, Hiền duyệt), Hoàng (tay) | sau bước 3 |
@@ -315,7 +321,7 @@ Mốc phụ B gốc và A (mục 3.3): cùng lệnh, với `--treat results/E1 -
 
 ## 11. Phần dùng AI (quy tắc 11)
 
-AI (Claude Code, trên máy của Hiền) soạn bản nháp giao thức từ khung, viết `e2_precision.py` và `e2_analysis.py`, chạy thử script trên E1/E1r2 và dữ liệu giả, và đọc cấu trúc trường dữ liệu của E1 để mô tả mục 2 và 6. Ngày 22/11, AI soạn bản sửa theo S1–S8 và quyết định 22/11, sửa script (`--unlabeled`, outcome mutant lạ, KillComplete chỉ mô tả, các lỗi ở mục "Sửa đổi") và chạy thử lại. Hiền duyệt từng thay đổi.
+AI (Claude Code, trên máy của Hiền) soạn bản nháp giao thức từ khung, viết `e2_precision.py` và `e2_analysis.py`, chạy thử script trên E1/E1r2 và dữ liệu giả, và đọc cấu trúc trường dữ liệu của E1 để mô tả mục 2 và 6. Ngày 22/11, AI soạn bản sửa theo S1–S8 và quyết định 22/11, sửa script (`--unlabeled`, outcome mutant lạ, KillComplete chỉ mô tả, các lỗi ở mục "Sửa đổi") và chạy thử lại. Hiền duyệt từng thay đổi. Riêng các sửa sau chốt ngày 22/11 do AI trên máy chính soạn theo yêu cầu của Hoàng, Hoàng duyệt, Hiền chưa duyệt. AI này đã biết kết quả lượt chạy thử (khung mục 7).
 
 ## 12. Điểm đã báo Hoàng và quyết định
 
@@ -333,7 +339,7 @@ Hoàng trả lời ngày 22/11 (quyết định 22/11, mục 3). Các quyết đ
 
 ## Sửa đổi
 
-Theo khung mục 10. Các dòng dưới đây đều làm **trước khi chốt** giao thức, so với bản đầu (commit `ab36a25`).
+Theo khung mục 10. Các dòng dưới đây làm **trước khi chốt** giao thức, so với bản đầu (commit `ab36a25`, sau rebase là `c6166bf`), trừ các dòng ghi **Sau chốt**.
 
 | Ngày | Nội dung | Lý do | Đề xuất | Duyệt | Đã xem kết quả E2? |
 |---|---|---|---|---|---|
@@ -345,7 +351,9 @@ Theo khung mục 10. Các dòng dưới đây đều làm **trước khi chốt*
 | 22/11/2026 | S6, S7, S8: ghi là đã được duyệt ở mục 3.1, 4.2, 5.3 | Hoàng đồng ý điểm 12.2, 12.3, 12.5 | Hiền | Hoàng | Chưa |
 | 22/11/2026 | Mục 2: `exec.jsonl` nối bằng `item_id`; kịch bản lấy từ `requirement` trong `Bbuggy.tasks.jsonl`, không từ `stdout_tail` | `exec.jsonl` không có `instance_id`; `stdout_tail` chỉ có một phần kịch bản | Hoàng (quyết định 22/11, mục 2) | Hoàng | Chưa |
 | 22/11/2026 | KillComplete chỉ mô tả, bỏ McNemar (mục 3.2, 5.2; script) | Khung không có kiểm định cho chỉ số này | Hoàng (quyết định 22/11, mục 3) | Hoàng | Chưa |
-| 22/11/2026 | Bản ghi mutant có `outcome` khác `failed`/`passed` (vd. `timeout`): không diệt, loại 5, liệt kê (mục 3.2, 6; script) | Giao thức chưa có luật cho giá trị lạ ở bản ghi mutant | Hiền | chờ Hoàng | Chưa |
-| 22/11/2026 | Script: thay `--dry-run` bằng `--unlabeled`; không in số hay p cho chỉ số cần nhãn, gộp loại 1 và 2, bỏ dòng "không phải E2"; thêm danh sách ca cần gán nhãn | Bước 2 chạy trên E2 thật trước khi có nhãn | Hiền | chờ Hoàng | Chưa |
-| 22/11/2026 | Mục 3.1: bỏ ví dụ `add_break()` ở dòng NegateConditional; thay ví dụ `isAsciiPrintable` ở dòng ReturnValue bằng ví dụ giả định `getTimeout()` không thuộc 30 instance (Hiền chọn) | `add_break` là instance đã lộ ở lượt chạy thử (khung mục 7); `isAsciiPrintable` là hàm private, test không gọi trực tiếp được, và lấy từ một instance trong mẫu nên dễ mồi người gán | Hiền | chờ Hoàng | Chưa |
-| 22/11/2026 | Script, sửa lỗi (không đổi luật tính): `agree` với 0 ca; đọc CSV có BOM; liệt kê ca lệch cho C2 và C3; độ nhạy khi bỏ hết cặp | Bản cũ dừng vì `KeyError` hoặc chia cho 0; chỉ liệt kê ca lệch nhãn 3 mức | Hiền | chờ Hoàng | Chưa |
+| 22/11/2026 | Bản ghi mutant có `outcome` khác `failed`/`passed` (vd. `timeout`): không diệt, loại 5, liệt kê (mục 3.2, 6; script) | Giao thức chưa có luật cho giá trị lạ ở bản ghi mutant | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
+| 22/11/2026 | Script: thay `--dry-run` bằng `--unlabeled`; không in số hay p cho chỉ số cần nhãn, gộp loại 1 và 2, bỏ dòng "không phải E2"; thêm danh sách ca cần gán nhãn | Bước 2 chạy trên E2 thật trước khi có nhãn | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
+| 22/11/2026 | Mục 3.1: bỏ ví dụ `add_break()` ở dòng NegateConditional; thay ví dụ `isAsciiPrintable` ở dòng ReturnValue bằng ví dụ giả định `getTimeout()` không thuộc 30 instance (Hiền chọn) | `add_break` là instance đã lộ ở lượt chạy thử (khung mục 7); `isAsciiPrintable` là hàm private, test không gọi trực tiếp được, và lấy từ một instance trong mẫu nên dễ mồi người gán | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
+| 22/11/2026 | Script, sửa lỗi (không đổi luật tính): `agree` với 0 ca; đọc CSV có BOM; liệt kê ca lệch cho C2 và C3; độ nhạy khi bỏ hết cặp | Bản cũ dừng vì `KeyError` hoặc chia cho 0; chỉ liệt kê ca lệch nhãn 3 mức | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
+| 22/11/2026 | **Sau chốt:** Duy push hash của script đóng gói cùng hash seed (mục 4.1, 9) | Hash seed chưa khoá cách trộn | AI máy chính | Hoàng (quyết định 22/11, mục 8) | Chưa (trừ lượt chạy thử, khung mục 7) |
+| 22/11/2026 | **Sau chốt:** luật 1 thêm cách xét khi không có bước `failed` (mục 3.1) | Luật cũ không chỉ ra chỗ cần xét trong trường hợp này. Soạn khi chưa có gói gán nhãn trên origin | AI máy chính | chờ Hoàng | Chưa (trừ lượt chạy thử, khung mục 7) |
