@@ -1,0 +1,398 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.1",
+        "reason": "no measurable criterion: a concrete callable contract identifying the entry point, valid request arguments, return representation and generation-capability binding is missing, so a valid invocation and its returned identifier cannot yet be specified."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.2",
+        "reason": "no measurable criterion: the entry-point invocation contract, valid request definition, generation-capability selection and returned-identifier representation are missing, preventing a concrete execution of the processing step."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.3",
+        "reason": "no measurable criterion: the command name, supported parameters, accepted values and parameter-to-capability mapping are missing, so no valid command stimulus can be specified for either supported selection. These customer details are already covered by open questions."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.4",
+        "reason": "no measurable criterion: supported command-line inputs and their mapping to the IdWorker and SidWorker branches are missing, preventing a concrete input that exercises either branch. These customer details are already covered by open questions."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The second ID differs from the first and is greater than the first.",
+        "input": "Two valid requests submitted sequentially to the same running IdWorker.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A valid IdWorker request and a means of comparing returned IDs in sequence order are available.",
+        "status": "active",
+        "steps": [
+          "Submit the first request and capture its returned ID.",
+          "After the first request completes, submit the second request and capture its returned ID.",
+          "Compare the returned IDs."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Both requests return an ID, and the second returned ID is greater than the first.",
+        "input": "Two valid requests with no overlap.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The IdWorker processing step can receive valid requests, and returned IDs can be compared in sequence order.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for the first request and capture its ID.",
+          "Execute the processing step for the second request after the first completes and capture its ID.",
+          "Compare the returned IDs."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The post-restart ID differs from and is greater than the retained pre-restart ID.",
+        "input": "One valid request before system restart and one valid request after restart.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A running IdWorker can generate IDs, the test can restart the system, and captured IDs remain available to the test after restart.",
+        "status": "active",
+        "steps": [
+          "Generate and retain an ID before restart.",
+          "Restart the system.",
+          "Generate an ID after restart.",
+          "Compare the two IDs."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Generation resumes successfully, and the returned post-restart ID is greater than the retained pre-restart ID.",
+        "input": "Valid requests spanning a system restart.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The IdWorker processing step is accessible before and after system restart, and returned IDs can be retained and compared.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step and retain its returned ID.",
+          "Restart the system.",
+          "Execute the processing step for another valid request.",
+          "Compare its returned ID with the retained ID."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Each request returns an ID, and the two returned IDs differ.",
+        "input": "Two valid sequential requests to the same SidWorker.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid SidWorker requests can be submitted in a single-threaded environment, and returned IDs can be compared for equality.",
+        "status": "active",
+        "steps": [
+          "Submit the first request and capture its returned ID.",
+          "Submit the second request after the first completes and capture its returned ID.",
+          "Compare the returned IDs."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Both executions return IDs, and the returned IDs differ.",
+        "input": "Two valid sequential requests.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The SidWorker processing step accepts valid requests in a single-threaded environment.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step for the first request and capture its ID.",
+          "Execute the processing step for the second request and capture its ID.",
+          "Compare the returned IDs."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Both requests return IDs, and the returned IDs differ; no ordering between their completion or returned values is asserted.",
+        "input": "Two valid requests submitted concurrently.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid SidWorker requests can be submitted from multiple threads to the same SidWorker.",
+        "status": "active",
+        "steps": [
+          "Release two threads to submit their respective requests concurrently.",
+          "Collect the returned IDs after both requests complete.",
+          "Compare the returned IDs."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Each execution returns an ID, and the two returned IDs differ.",
+        "input": "Two valid concurrent requests.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The SidWorker processing step is accessible from multiple threads.",
+        "status": "active",
+        "steps": [
+          "Release two threads to execute the processing step concurrently.",
+          "Collect both returned IDs.",
+          "Compare the returned IDs."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Encoding returns a string, and decoding that string returns the original numeric value x.",
+        "input": "A supported numeric ID x.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The encode and decode operations are accessible, and a numeric ID confirmed to be supported is available.",
+        "status": "active",
+        "steps": [
+          "Encode x and retain the returned string.",
+          "Decode the returned string.",
+          "Compare the decoded numeric value with x."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The encode branch returns a string, and the decode branch returns x.",
+        "input": "A supported numeric ID x and the string produced by encoding x.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The conversion processing step is accessible for both branches, and a supported numeric ID is available.",
+        "status": "active",
+        "steps": [
+          "Execute the encode branch for x and retain the returned string.",
+          "Execute the decode branch for that string.",
+          "Compare the decoded numeric value with x."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Generation uses the selected IdWorker collaborator, all produced IDs come from that collaborator, and exactly N IDs are produced.",
+        "input": "Permitted batch size N and IdWorker as the selected capability.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A permitted batch size N is available, and an isolated IdWorker collaborator supplies identifiable generated IDs successfully.",
+        "status": "active",
+        "steps": [
+          "Submit the batch request.",
+          "Capture the produced IDs.",
+          "Inspect the generation collaborator trace.",
+          "Count the produced IDs."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Generation uses the selected SidWorker collaborator, all produced IDs come from that collaborator, and exactly N IDs are produced.",
+        "input": "Permitted batch size N and SidWorker as the selected capability.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A permitted batch size N is available, and an isolated SidWorker collaborator supplies identifiable generated IDs successfully.",
+        "status": "active",
+        "steps": [
+          "Submit the batch request.",
+          "Capture the produced IDs.",
+          "Inspect the generation collaborator trace.",
+          "Count the produced IDs."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The processing step invokes IdWorker generation, and the completed batch contains exactly N IDs supplied by that capability.",
+        "input": "Permitted batch size N and selection of the IdWorker branch.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The batch processing step accepts a permitted size N, and isolated generation collaborators are available with successful IdWorker generation.",
+        "status": "active",
+        "steps": [
+          "Execute the batch processing step.",
+          "Inspect which generation capability was invoked.",
+          "Capture the completed batch.",
+          "Count its IDs."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The processing step invokes SidWorker generation, and the completed batch contains exactly N IDs supplied by that capability.",
+        "input": "Permitted batch size N and selection of the SidWorker branch.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The batch processing step accepts a permitted size N, and isolated generation collaborators are available with successful SidWorker generation.",
+        "status": "active",
+        "steps": [
+          "Execute the batch processing step.",
+          "Inspect which generation capability was invoked.",
+          "Capture the completed batch.",
+          "Count its IDs."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The designated file stores the supplied generated IDs, and each line written by the operation contains a generated ID and its associated timestamp.",
+        "input": "Generated IdWorker IDs with their associated timestamps and a designated output file.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid file-output inputs are available, the designated file accepts writes, and the test can identify the lines written by this operation.",
+        "status": "active",
+        "steps": [
+          "Invoke designated-file output with the IdWorker data.",
+          "Read the lines written by this operation.",
+          "Check the generated IDs and their associated timestamps in those lines."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The designated file stores the supplied generated IDs, and each line written by the operation contains a generated ID.",
+        "input": "Generated SidWorker IDs and a designated output file.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "Valid file-output inputs are available, the designated file accepts writes, and the test can identify the lines written by this operation.",
+        "status": "active",
+        "steps": [
+          "Invoke designated-file output with the SidWorker data.",
+          "Read the lines written by this operation.",
+          "Check the generated IDs in those lines."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The supplied IDs are stored in the designated file, and every written line contains a generated ID and its associated timestamp.",
+        "input": "Generated IdWorker IDs with their associated timestamps and a designated file.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The file-output processing step accepts valid IdWorker inputs, file writes succeed, and the test can identify the lines written by this execution.",
+        "status": "active",
+        "steps": [
+          "Execute the file-output processing step on its IdWorker branch.",
+          "Read the lines written to the designated file.",
+          "Check each written line against the supplied IDs and timestamps."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The supplied IDs are stored in the designated file, and every written line contains a generated ID.",
+        "input": "Generated SidWorker IDs and a designated file.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The file-output processing step accepts valid SidWorker inputs, file writes succeed, and the test can identify the lines written by this execution.",
+        "status": "active",
+        "steps": [
+          "Execute the file-output processing step on its SidWorker branch.",
+          "Read the lines written to the designated file.",
+          "Check each written line against the supplied IDs."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "Both concurrent requests are accepted, and each request completes successfully with a returned ID.",
+        "input": "One valid IdWorker generation request from each of two threads.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The same running IdWorker is accessible from two threads, valid requests are available, and the test harness can arrange overlapping calls and capture each call's result.",
+        "status": "active",
+        "steps": [
+          "Submit the two requests from separate threads with overlapping execution.",
+          "Collect the outcome of each request."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Both concurrent requests are accepted, and each execution completes successfully with a returned ID.",
+        "input": "One valid request to the IdWorker processing step from each of two threads.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The IdWorker processing step is accessible from two threads, valid requests are available, and the test harness can arrange overlapping executions and capture each execution's result.",
+        "status": "active",
+        "steps": [
+          "Execute the processing step from two separate threads with overlapping execution.",
+          "Collect the outcome of each execution."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

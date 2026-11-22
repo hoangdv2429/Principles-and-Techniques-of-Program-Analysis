@@ -1,0 +1,269 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Leftist Tree operations",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: provide insertion, in-order traversal, and melding for Leftist Trees. Public operations: insertion accepts a Leftist Tree and an element and returns a Leftist Tree containing that element; traversal accepts a Leftist Tree and returns its elements as a list in in-order traversal order; melding accepts two Leftist Trees and returns a Leftist Tree containing the elements from both inputs. Collaborators: execution with a specified element count and operation time recording. Rules: inserted elements must be present, traversal must follow in-order traversal order, and melding must preserve the required presence of elements from both inputs. Tester answer: the Basic Design does not determine element types, ordering rules, duplicate-element semantics, capacity limits, or post-meld effects on input Leftist Trees; all remain open, with no concrete types, limits, or mutation guarantees prescribed. Operation errors and their reporting remain open. No Leftist Tree deletion operation is defined.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process Leftist Tree operations",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive the requested operation and its inputs. Branches: insertion, in-order traversal, and melding. 2. Validate inputs against element and capacity rules once defined; validation rules, duplicate checks, and their outcomes remain open. 3. In the insertion branch, insert the supplied element and produce a Leftist Tree containing it. In the in-order traversal branch, visit the supplied Leftist Tree in in-order traversal order and collect its elements into a list. In the melding branch, produce a Leftist Tree containing the elements from both inputs; effects on the inputs remain open. 4. Return the corresponding result. No separate notification is specified. Tester answer: input validation, empty-input behavior where relevant, unsupported-operation behavior, and validation or execution error results are not determined by the Basic Design. The validation-failure, empty-input, unsupported-operation, and execution-failure branches therefore have open outcomes; no error codes, recovery rules, or error result formats are defined.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Fibonacci Heap operations",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: provide insertion, minimum lookup, minimum deletion, and melding for Fibonacci Heaps. Public operations: insertion accepts a Fibonacci Heap and an element and returns a Fibonacci Heap containing that element; minimum lookup accepts a Fibonacci Heap and returns its minimum element; minimum deletion accepts a Fibonacci Heap and returns the Fibonacci Heap after removing one occurrence of its minimum element; melding accepts two Fibonacci Heaps and returns a Fibonacci Heap containing the elements from both inputs. Collaborators: execution with a specified element count and operation time recording. Rules: inserted elements must be present, lookup must return the minimum element, and deletion removes one occurrence of the minimum element. Tester answer: element types, ordering rules, insertion duplicate semantics, capacity limits, empty-Fibonacci-Heap behavior, and post-meld effects on input Fibonacci Heaps are not determined by the Basic Design and remain open. Operation errors and their reporting remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process Fibonacci Heap operations",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive the requested operation and its Fibonacci Heap inputs, plus an element for insertion. Branches: insertion, minimum lookup, minimum deletion, and melding. 2. Validate inputs; validation rules and insertion duplicate checks remain open. For minimum lookup and minimum deletion, the empty-Fibonacci-Heap branch has an open outcome. 3. In the insertion branch, insert the element so that it is present. In the minimum lookup branch, identify the minimum element. In the minimum deletion branch, remove one occurrence of the minimum element. In the melding branch, produce a Fibonacci Heap containing the elements from both inputs; effects on the inputs remain open. 4. Return the corresponding result. No separate notification is specified. Tester answer: validation rules and observable outcomes for invalid inputs, empty-Fibonacci-Heap lookup or deletion, unsupported operations, and execution failures are not determined by the Basic Design. The validation-failure, empty-Fibonacci-Heap, unsupported-operation, and execution-failure exits remain open; no error codes or recovery behavior are prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Execution with a specified element count",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: populate a Leftist Tree and a Fibonacci Heap for performance work using a specified number of insertions. Public operation: accept an element count, obtain elements from a source that remains open, execute that number of element insertions into each data structure, and output the populated Leftist Tree and Fibonacci Heap. Collaborators: Leftist Tree operations, Fibonacci Heap operations, and consumers performing performance work. Rule: apply the specified insertion count to each data structure. Tester answer: element source and values, count representation and permitted range, input mechanism, initial data structure contents, and duplicate policy are not determined by the Basic Design and remain open. The specified count describes insertions; no final size guarantee beyond the stated insertion behavior is defined. Invalid-count errors, insertion failures, partial-execution treatment, and error outputs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Execute the specified element count",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive the specified element count through an input mechanism that remains open. 2. Validate the count; permitted range and format remain open. The invalid-count branch has an open error exit. 3. Obtain the elements to insert; their source, values, and duplicate handling remain open. The element-acquisition-failure branch has an open outcome. 4. Execute the specified number of element insertions into a Leftist Tree and the specified number into a Fibonacci Heap using their operation modules. Ordering between the two sets of insertions remains open. The insertion-failure branch has an open outcome. 5. Supply the populated data structures for performance work. No separate notification is specified. Tester answer: observable error results for invalid counts, element-acquisition failures, and insertion failures, including treatment of partially populated data structures, are not determined by the Basic Design. Whether partial results are returned, retained, discarded, or recovered remains open; no error codes or recovery policy are prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Operation time recording",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: execute insertion, deletion, and melding for Leftist Trees and Fibonacci Heaps and record the time associated with each operation and data structure. Public operation: accept the operation, data structure, and required operation inputs; output Operation time records and evidence of performance profiling tool use. Collaborators: Leftist Tree operations, Fibonacci Heap operations, Operation time records, and performance profiling tools. Rules: associate every recorded time with its operation and data structure; Fibonacci Heap deletion removes one occurrence of its minimum element. Leftist Tree deletion remains open. Tester answer: timing units, precision, measurement boundaries, repetition counts, profiling tool selection, and evidence format are not determined by the Basic Design and remain open. Performance profiling tools must be used and evidence supplied, but no particular tool or evidence representation is prescribed. Failed-operation handling, timing failures, recording failures, and error outputs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Execute and record operation times",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive the data structure, operation, and operation inputs. Branches: insertion, deletion, and melding for each of Leftist Trees and Fibonacci Heaps. 2. Validate measurement inputs; validation rules and duplicate-execution checks remain open. The Leftist Tree deletion branch has an unresolved operation definition; Fibonacci Heap deletion removes one occurrence of its minimum element. 3. Use performance profiling tools while executing the applicable operation and obtaining its time. Tool selection, measurement boundaries, units, precision, and repetition counts remain open. 4. Record the obtained time with its operation and data structure in Operation time records. 5. Supply the records and evidence of profiling tool use. Evidence format and separate notifications are unspecified. Tester answer: validation and duplicate-execution rules are not determined by the Basic Design. Validation-failure, operation-failure, timing-failure, profiling-failure, and recording-failure branches have open error results. Treatment of measurements associated with those failures, including any partial measurements or records, remains open; no retention, exclusion, retry, or recovery policy is prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "db_table",
+        "name": "Operation time records",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Purpose: keep recorded insertion, deletion, and melding times for Leftist Trees and Fibonacci Heaps and supply them to performance comparisons and analysis. Logical columns: operation, a categorical value restricted to insertion, deletion, or melding; data structure, a categorical value restricted to Leftist Tree or Fibonacci Heap; recorded time, a time-measurement value. Each recorded time requires its operation and data structure association. Tester answer: recorded-time numeric representation, units, precision, range, and length remain open. Physical types, column lengths, and nullability declarations remain open; the logical requirement for all three values does not specify physical storage declarations. Primary keys, other keys, indexes, duplicate-record policy, retention period, storage capacity, storage implementation, and recording-failure behavior are not determined by the Basic Design and remain open. An operation and data structure pair is not specified as unique. Stated constraints are the required association and category restrictions; further constraints remain open. Storage of comparison input conditions in this table is not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Operation performance comparisons",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: produce insertion, deletion, and melding performance comparisons covering both Leftist Trees and Fibonacci Heaps. Public operation: accept Operation time records and their input conditions; output comparisons and evidence of performance analysis tool use. Collaborators: Operation time records, operation time recording, performance analysis tools, and scenario identification and selection insights. Rules: insertion comparisons cover multiple input sizes; their values remain open. Fibonacci Heap deletion removes one occurrence of its minimum element; Leftist Tree deletion remains open. Performance metrics, comparison conditions, and criteria for outperformance remain open. Tester answer: analysis tool selection, evidence format, comparison output format and limits, and behavior for missing or failed measurements are not determined by the Basic Design and remain open. Performance analysis tools must be used and evidence supplied, but no particular tool, format, limit, error output, or missing-measurement policy is prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Produce operation performance comparisons",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive Operation time records and their input conditions. 2. Identify insertion, deletion, and melding records for both data structures. Validate the information needed for comparison; validation criteria and duplicate-record treatment remain open. Missing-measurement and failed-measurement branches have open outcomes. 3. Use performance analysis tools to produce comparisons for each operation covering both data structures. The insertion branch covers multiple input sizes whose values remain open. The deletion branch uses removal of one occurrence of the minimum element for Fibonacci Heaps; the Leftist Tree deletion definition remains open. Metrics, comparison conditions, and criteria for outperformance remain open. 4. Output comparisons and evidence of performance analysis tool use. Tool selection, evidence format, output format, and separate notifications remain unspecified. Tester answer: validation criteria, duplicate-record treatment, and observable outcomes for missing measurements, failed measurements, and analysis failures are not determined by the Basic Design. Validation-failure, missing-measurement, failed-measurement, and analysis-failure exits remain open; no error codes or partial-comparison policy are prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Operation capability comparisons",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: describe and compare insertion, deletion, and melding capabilities of Leftist Trees and Fibonacci Heaps. Public operation: accept capability information for both data structures and output a description comparing them for each operation. Collaborators: Leftist Tree operations, Fibonacci Heap operations, and scenario identification and selection insights. Rules: include both data structures for all three operations; identify Fibonacci Heap deletion as removal of one occurrence of its minimum element and leave Leftist Tree deletion unresolved. Tester answer: comparison detail beyond this required coverage, output format, output length limits, unavailable-information behavior, and related error outputs are not determined by the Basic Design and remain open. No particular level of detail, representation, length, or fallback description is prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Produce operation capability comparisons",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Receive insertion, deletion, and melding capability information for Leftist Trees and Fibonacci Heaps. 2. Validate availability of the supplied information; availability validation criteria and duplicate-information handling remain open. The unavailable-information branch has an open outcome. 3. Produce a description for each operation comparing both data structures. Insertion and melding branches use the supplied capabilities. The deletion branch states that Fibonacci Heap deletion removes one occurrence of its minimum element and that Leftist Tree deletion remains open. Comparison detail remains open. 4. Output the descriptions. Output format, length limits, and separate notifications remain unspecified. Tester answer: availability validation, duplicate-information handling, and observable outcomes for unavailable capability information and processing failures are not determined by the Basic Design. Validation-failure, unavailable-information, and processing-failure exits remain open; no error codes, recovery rules, or partial-description behavior are prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Scenario identification and selection insights",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "Responsibility: use performance and capability comparisons to identify scenarios of outperformance and provide insights for choosing Leftist Trees or Fibonacci Heaps in algorithm design. Public operation: accept performance comparisons and capability comparisons; output scenario identification and selection insights to the extent supported by resolved criteria and supplied comparisons. Collaborators: operation performance comparisons and operation capability comparisons. Rules: consider both data structures. Performance metrics and decision criteria for outperformance remain open, so no specific scenario conclusion or selection rule is defined. Output format, output length limits, treatment of insufficient or inconclusive information, and error outputs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Identify scenarios and produce selection insights",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Receive performance comparisons and capability comparisons. 2. Examine their availability and relevance; validation criteria and duplicate-information handling remain open. Insufficient-information and inconclusive-information branches have open outcomes and error exits. 3. Use the comparisons to identify scenarios in which Leftist Trees outperform Fibonacci Heaps or Fibonacci Heaps outperform Leftist Trees, subject to resolution of performance metrics and decision criteria. Neither outperformance branch has a prescribed scenario conclusion. 4. Produce insights into when to choose each data structure in algorithm design, subject to the same unresolved criteria. 5. Output scenario information and insights. Output format, length limits, separate notifications, analysis-failure handling, and error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Time complexity measurement and reporting",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: measure and report time complexity for insertion, deletion, and melding for both Leftist Trees and Fibonacci Heaps. Public operation: accept executions of those operations and output a time complexity report covering each operation and both data structures. Collaborators: operation execution and measurement functions for Leftist Trees and Fibonacci Heaps. Rules: no complexity value is prescribed; Fibonacci Heap deletion removes one occurrence of its minimum element and Leftist Tree deletion remains open. Measurement method, acceptance criteria, measurement limits, report format, insufficient-measurement handling, measurement failures, and error outputs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Measure and report time complexity",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Receive insertion, deletion, and melding executions for Leftist Trees and Fibonacci Heaps. 2. Examine measurement availability; validation rules, duplicate-execution handling, and insufficient-measurement branches and error exits remain open. 3. Measure time complexity for each operation and each data structure using a method that remains open. In the deletion branch, Fibonacci Heap deletion removes one occurrence of its minimum element and Leftist Tree deletion remains unresolved. Measurement limits and acceptance criteria remain open; no theoretical or measured complexity values are prescribed. 4. Report time complexity for both data structures and all three operations subject to resolution of the measurement method and acceptance criteria. Report format, separate notifications, measurement-failure branches, and error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Melding impact analysis",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "Responsibility: support analysis of the impact of melding operations on data structure performance. Public operation: accept melding operation performance information for Leftist Trees and Fibonacci Heaps and output analysis of that impact. Collaborators: producers of melding performance information and Operation time records as a source of recorded melding times. Rules: cover both data structures without prescribing performance measures or conclusions. Performance measures, comparison conditions, analysis limits, output format, treatment of insufficient or failed measurements, and error outputs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Analyze melding impact",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Receive melding operation performance information for Leftist Trees and Fibonacci Heaps. 2. Examine availability and suitability for analysis; validation criteria and duplicate-information handling remain open. Insufficient-measurement and failed-measurement branches have open outcomes and error exits. 3. Analyze the impact of melding on data structure performance for both data structures. Performance measures, comparison conditions, and analysis limits remain open, so no impact conclusion is prescribed. 4. Output the impact analysis. Output format, separate notifications, analysis-failure handling, and error exits remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Scalability testing and evaluation",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: execute scalability tests for Leftist Trees and Fibonacci Heaps across multiple input sizes and evaluate the resulting performance information. Public operation: accept input sizes and test inputs whose definitions remain open; output scalability test results and an evaluation covering both data structures across those sizes. Collaborators: execution with a specified element count and operation execution and timing functions as applicable to the eventual test definition. Rules: include multiple input sizes and both data structures; specific input sizes and evaluation criteria remain open. Tester answer: scalability workload and input definitions, repetition counts, execution time limits, result format, and behavior for failed or incomplete tests are not determined by the Basic Design and remain open. No workload, count, time limit, fallback result, or error output is prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Execute and evaluate scalability tests",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Receive multiple input sizes and scalability test inputs; sizes and test configuration details remain open. 2. Validate inputs against the eventual test definition; validation rules and duplicate-size handling remain open. The invalid-input branch has an open error exit. 3. Execute scalability tests for Leftist Trees and Fibonacci Heaps across those sizes and obtain resulting performance information. Test repetition counts, execution time limits, and detailed workload remain open. Failed-test and incomplete-test branches have open outcomes. 4. Evaluate the resulting performance information using evaluation criteria that remain open; no evaluation conclusion is prescribed. The evaluation-failure branch has an open outcome. 5. Output scalability test results and an evaluation covering both data structures across the sizes. Result format and separate notifications remain unspecified. Tester answer: validation rules, duplicate-size handling, partial-result treatment, and observable error outcomes for invalid inputs, failed or incomplete tests, and evaluation failures are not determined by the Basic Design. All associated error exits remain open; no partial-result retention, return, discard, retry, or recovery policy is prescribed.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Project documentation and accessibility support",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "Responsibility: provide project documentation supporting understanding of the project and replication of its results, and document source code for clarity while supporting accessibility to users with basic knowledge of Java. Public operation: accept the project, its source code, and its results as source material; output project documentation and source code documentation. Collaborators: project source code and producers of project results. Rules: documentation supports understanding and replication, and the project must be accessible to users with basic knowledge of Java. Documentation content and review criteria, source code documentation standards and clarity review criteria, and accessibility tasks and success criteria remain open. Documentation format, length limits, deficiency handling, and error outputs remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.23",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Provide project documentation and accessibility support",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "1. Receive the project, its source code, and its results as documentation source material. 2. Examine the source material; validation criteria, duplicate-material handling, and missing-material error exits remain open. 3. Produce documentation supporting understanding of the project and replication of its results. Required content and documentation review criteria remain open. 4. Document source code for clarity; the documentation standard and clarity review criteria remain open. 5. Support accessibility to users with basic knowledge of Java; demonstration tasks and success criteria remain open, so no accessibility acceptance procedure or expected result is defined. 6. Provide the documentation. Format, length limits, separate notifications, documentation-deficiency handling, production-failure handling, and error exits remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

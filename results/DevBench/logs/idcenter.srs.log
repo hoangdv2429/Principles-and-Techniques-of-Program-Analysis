@@ -1,0 +1,40 @@
+{
+  "stage": "SRS",
+  "status": "done",
+  "run_id": "RUN-0002",
+  "rounds": 1,
+  "issues_raised": 0,
+  "issues_resolved": 0,
+  "advisory_issues": [],
+  "escalations": [],
+  "tokens_used": 28586,
+  "document_id": "DOC-SRS-0001",
+  "document_ids": [
+    "DOC-SRS-0001"
+  ],
+  "exchanges": 0,
+  "requirement_ids": [],
+  "xlsx": "/home/recollector/r2t-work/DevBench/mb-idcenter/projects/PRJ-001/xlsx/srs/DOC-SRS-0001.v1.xlsx",
+  "open_questions": [
+    "REQ-0005: What is the required scope of ID uniqueness across generators, threads, system instances, and time?",
+    "REQ-0006, REQ-0004: What ordering defines the increasing IdWorker sequence when ID generation calls overlap across threads?",
+    "REQ-0007: What observable correctness criteria must IdWorker operations satisfy to demonstrate thread safety during concurrent ID generation?",
+    "REQ-0011: How must a SidWorker ID represent its generation timestamp, including its precision, time basis, and interpretation?",
+    "REQ-0013, REQ-0014: Which Base62 alphabet and character ordering must be used?",
+    "REQ-0015, REQ-0016, REQ-0019, REQ-0020: Which external command-line parameters and accepted values must be supported, and how do their values select the ID generation capability?",
+    "REQ-0022, REQ-0024: What are the complete documented IdWorker and SidWorker invocations and initial output-file conditions for the examples requiring 200 and 100 lines respectively?",
+    "REQ-0017, REQ-0021, REQ-0022: How does the IdWorker count parameter relate to the specified batch size and output lines, given that a count of 100 must produce a file containing 200 lines and each IdWorker output line must contain a generated ID and its timestamp?"
+  ],
+  "uncovered_lines": [],
+  "question_ids": [
+    "Q-0001",
+    "Q-0002",
+    "Q-0003",
+    "Q-0004",
+    "Q-0005",
+    "Q-0006",
+    "Q-0007",
+    "Q-0008"
+  ],
+  "reasked": 0
+}

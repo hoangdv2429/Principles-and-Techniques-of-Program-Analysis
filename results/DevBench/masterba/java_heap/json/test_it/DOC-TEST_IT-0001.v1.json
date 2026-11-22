@@ -1,0 +1,224 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.12",
+        "reason": "Documentation content and review criteria, source code clarity criteria, and accessibility tasks and success criteria await customer answers. The stated support and clarity outcomes cannot yet be judged OK or NG."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The returned traversal list contains all supplied elements, with the specified total count, in the tree's in-order traversal order.",
+        "input": "The fixture and its element count.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported element fixture and a specified count matching its size are available.",
+        "status": "active",
+        "steps": [
+          "Pass the specified count to execution with a specified element count in design item 3.",
+          "Have item 3 pass the insertion elements to Leftist Tree operations in item 1.",
+          "Pass the populated Leftist Tree to the traversal operation in item 1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The traversal returns the resulting tree's elements in in-order traversal order and contains the elements from both input trees.",
+        "input": "The two trees and their known element collections.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two Leftist Trees containing known supported elements are available.",
+        "status": "active",
+        "steps": [
+          "Pass both trees to the melding operation in design item 1.",
+          "Pass the resulting tree to the traversal operation in item 1."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Insertion produces a heap containing the supplied elements and the specified total count. Minimum lookup returns the fixture's minimum element. Deletion removes exactly one occurrence of that minimum and preserves the other occurrences and elements.",
+        "input": "The fixture and its element count.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supported ordered element fixture with repeated minimum elements is available.",
+        "status": "active",
+        "steps": [
+          "Pass the specified count to execution in design item 3.",
+          "Have item 3 pass the insertion elements to Fibonacci Heap operations in item 2.",
+          "Pass the populated heap to minimum lookup in item 2.",
+          "Pass the heap to minimum deletion in item 2.",
+          "Inspect the resulting heap's element collection."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The resulting heap contains the elements from both input heaps, and minimum lookup returns the minimum of the combined elements.",
+        "input": "The two heaps and their known element collections.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two Fibonacci Heaps containing known supported elements are available.",
+        "status": "active",
+        "steps": [
+          "Pass both heaps to the melding operation in design item 2.",
+          "Pass the resulting heap to minimum lookup in item 2.",
+          "Inspect the resulting heap's element collection."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Item 5 keeps and supplies a time record for each of the six combinations with its operation and data structure association preserved. Evidence identifies profiling tool use for the executions.",
+        "input": "The six operation and data structure combinations.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Successful insertion, deletion, and melding executions for both data structures are available to the recording function. The Leftist Tree deletion execution is supplied without prescribing its deletion semantics.",
+        "status": "active",
+        "steps": [
+          "Have operation time recording in design item 4 execute each supplied operation.",
+          "Have item 4 pass each recorded time and its operation and data structure association to operation time records in item 5.",
+          "Have item 5 supply the stored records to performance comparisons in item 6.",
+          "Inspect the profiling evidence produced by item 4."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Comparisons include insertion, deletion, and melding for both structures. Insertion comparisons cover more than one distinct input size. Evidence identifies performance analysis tool use. No particular winner or performance metric is asserted.",
+        "input": "Insertion, deletion, and melding records with their input conditions.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Operation time records and associated input conditions are available for both structures, including insertion records for more than one distinct input size.",
+        "status": "active",
+        "steps": [
+          "Have operation time records in design item 5 pass the records to performance comparisons in item 6.",
+          "Pass the associated input conditions to item 6.",
+          "Inspect the comparisons and analysis tool evidence returned by item 6."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Item 7 returns insertion and melding descriptions comparing both structures and describing their stated capabilities.",
+        "input": "The stated capability information, without an assumed Leftist Tree deletion operation.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Capability information is available for insertion and melding in both structures and for minimum deletion in Fibonacci Heaps.",
+        "status": "active",
+        "steps": [
+          "Pass the capabilities of Leftist Tree operations in design item 1 to capability comparisons in item 7.",
+          "Pass the capabilities of Fibonacci Heap operations in item 2 to item 7.",
+          "Inspect the insertion and melding capability descriptions returned by item 7."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "Item 8 provides insights addressing when to choose Leftist Trees and when to choose Fibonacci Heaps in algorithm design. Specific outperformance conclusions are not assessed while decision criteria remain open.",
+        "input": "The comparison outputs.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Performance comparisons and capability comparisons for both structures are available.",
+        "status": "active",
+        "steps": [
+          "Have performance comparisons in design item 6 pass their output to selection insights in item 8.",
+          "Have capability comparisons in item 7 pass their output to item 8.",
+          "Inspect the selection insights returned by item 8."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The report includes time complexity results identified by insertion, deletion, and melding and by both data structures. This case checks report coverage only; it does not validate the unresolved measurement method or complexity values.",
+        "input": "The operation execution inputs.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Insertion, deletion, and melding execution inputs for both structures are available to the complexity reporting function; no Leftist Tree deletion semantics are prescribed by this test.",
+        "status": "active",
+        "steps": [
+          "Have operation execution in design item 4 pass the execution inputs to complexity measurement and reporting in item 9.",
+          "Inspect the report returned by item 9."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Item 10 produces analysis addressing the impact of melding on the performance of both structures. No particular performance measure, comparison condition, or numerical conclusion is required.",
+        "input": "The melding performance information.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Melding performance comparisons for both structures are available.",
+        "status": "active",
+        "steps": [
+          "Have performance comparisons in design item 6 pass melding performance information to impact analysis in item 10.",
+          "Inspect the analysis returned by item 10."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Scalability test results cover both Leftist Trees and Fibonacci Heaps at more than one distinct input size. Evaluation conclusions are not assessed while evaluation criteria remain open.",
+        "input": "The available distinct input sizes.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "More than one distinct supported input size is available for both structures.",
+        "status": "active",
+        "steps": [
+          "Have scalability testing in design item 11 pass each input size to execution in item 3.",
+          "Have item 3 supply the populated structures for the scalability tests in item 11.",
+          "Inspect the scalability results returned by item 11."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}
