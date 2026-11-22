@@ -1,0 +1,22 @@
+// Gradle init script: bật JaCoCo cho mọi project Java mà không sửa file build của repo.
+// Dùng: ./gradlew -I jacoco.init.gradle test jacocoTestReport
+// Gọi qua biến `p` vì trong init script, apply/tasks trần sẽ trỏ vào đối tượng Gradle, không phải Project.
+allprojects { p ->
+    p.plugins.withId('java') {
+        p.apply plugin: 'jacoco'
+
+        p.tasks.withType(Test).configureEach {
+            // Test trượt vẫn để build chạy tiếp, để luôn có báo cáo độ phủ.
+            // Số test đạt/trượt được đọc từ build/test-results.
+            ignoreFailures = true
+            finalizedBy 'jacocoTestReport'
+        }
+
+        p.tasks.named('jacocoTestReport') {
+            reports {
+                xml.required = true
+                html.required = true
+            }
+        }
+    }
+}
