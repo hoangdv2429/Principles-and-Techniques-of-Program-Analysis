@@ -20,3 +20,15 @@ Hoàng duyệt sáng 23/11, sau khi kiểm phát hiện của Thuỳ Anh.
   3. Thuỳ Anh tự chốt và ghi luật cho 5 ca ranh giới, rồi sửa `codebook.md` dòng 14 và 66 (ví dụ `mau_thuan`).
 - Danh sách ca ở trên không gửi cho Hiền trước khi Hiền mã hoá lại độc lập (Việc 3).
 - Ghi kèm vào `work/WS3-thuyanh/TASK.md`, Việc 1 (ngoại lệ quy tắc 1 của `AGENTS.md`, chỉ dòng đó).
+
+## 2. Kiểm tra gói E2 rỗng trước khi chốt nhãn
+
+Hoàng duyệt ngày 23/11, sau khi Duy push gói `work/WS7-duy/e2-goi/` (`c334e56`). Gói không có ca nào cần gán nhãn.
+
+- **Lý do:** gói rỗng do lỗi script thì sau khi gộp `e2_labels_agreed.csv`, E2 sẽ mở khoá và không gán nhãn mù được nữa. Cần kiểm trước khi chốt.
+- **Ngoại lệ quy tắc 7 của `AGENTS.md`, một lần:** AI máy chính được đọc `instances.jsonl` của E2 và E2ctrl, và chạy `work/WS2-hien/e2_analysis.py run --unlabeled`. Kết quả ghi vào file tạm, xoá sau khi đọc.
+- **Chỉ in một kết luận** (ĐÚNG, SAI, LỆCH hoặc KHÔNG KIỂM ĐƯỢC). Kết luận này gộp cả hai lượt, không in số đếm, instance hay outcome. Kiểm hai cách:
+  - mục "Ca cần gán nhãn" của script của Hiền;
+  - phép đếm riêng: đủ 30 instance mỗi lượt, đếm dòng `outcome ≠ pass`.
+- **Kết quả: ĐÚNG.** Số ca cần gán nhãn bằng 0, hai cách khớp. Kết quả này không cho biết gì thêm ngoài điều gói rỗng đã cho thấy.
+- Script kiểm không nằm trong repo. AI máy chính không đọc hay ghi lại thông tin nào khác của E2, E2ctrl.
