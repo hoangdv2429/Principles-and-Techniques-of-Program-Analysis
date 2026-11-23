@@ -20,6 +20,7 @@ Câu hỏi của phần này: đặc tả UT do công cụ BA tạo sinh thêm �
   - `khong_kiem_duoc`: không kiểm được bằng test.
 
   Mỗi nhãn có định nghĩa, một ví dụ thật (`feature`, `test_id`), và quy tắc ưu tiên khi một ca hợp nhiều nhãn.
+  - Ngoại lệ (Hoàng duyệt 23/11, `work/WS1-hoang/quyet-dinh-2026-11-23.md` mục 1): nhãn không tìm được ví dụ thật trong 415 ca (hiện là `ca_loi`, và `mau_thuan` nếu không có ví dụ khác) thì ghi "chưa tìm thấy ví dụ thật trong 415 ca" kèm một ví dụ ghi rõ là giả định. Không bỏ nhãn, không ép ví dụ.
 - Đầu ra 2: mã hoá 24 ca của `tbl-cell-access` vào `work/WS3-thuyanh/ut_codes.csv`, các cột:
   `thi_nghiem,feature,test_id,nhan,ly_do,de_xuat_boi,duyet_boi`
   - `thi_nghiem`: `Aplus` hoặc `Aplus2`.
