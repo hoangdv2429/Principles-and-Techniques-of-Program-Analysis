@@ -4,7 +4,7 @@ Người phụ trách: Nguyễn Thị Thu Hiền (WS2). Ngày soạn: 22/11/2026
 
 Giao thức này chi tiết hoá khung của Hoàng (`work/WS1-hoang/e2-khung.md`, gọi tắt là **khung**) thành các bước chạy được. Phần khung đã chốt (mốc so sánh, chỉ số chính, định nghĩa, kiểm định, ngưỡng diễn đạt) được giữ nguyên và chỉ trích lại để tiện tra; chỗ nào giao thức thêm chi tiết thì ghi "(giao thức)". Các sửa đổi S1–S8 của khung và quyết định ngày 22/11 (`work/WS1-hoang/quyet-dinh-2026-11-22.md`, gọi tắt là **quyết định 22/11**) đã được đưa vào. Mục 12 ghi các điểm đã báo Hoàng và quyết định tương ứng. Mọi thay đổi so với bản đầu (commit `ab36a25`) ghi ở mục "Sửa đổi" cuối file.
 
-**Trạng thái:** Hiền đã duyệt bản đầu và bản sửa theo S1–S8, quyết định 22/11 (22/11/2026), đã chốt 22/11 lúc 22:56 (`fbf1666`). Các sửa sau chốt do AI máy chính soạn, ghi ở mục "Sửa đổi", Hiền chưa duyệt. Chốt nghĩa là PR chứa file này đã gộp vào `main` (TASK WS2, Việc 2). **Gộp giao thức không mở khoá E2** (`AGENTS.md`, quy tắc 7; khung S5).
+**Trạng thái:** Hiền đã duyệt bản đầu và bản sửa theo S1–S8, quyết định 22/11 (22/11/2026), đã chốt 22/11 lúc 22:56 (`fbf1666`). Các sửa sau chốt do AI máy chính soạn, ghi ở mục "Sửa đổi", Hiền đã duyệt ngày 23/11/2026. Chốt nghĩa là PR chứa file này đã gộp vào `main` (TASK WS2, Việc 2). **Gộp giao thức không mở khoá E2** (`AGENTS.md`, quy tắc 7; khung S5).
 
 ## 0. Mức tiếp xúc với kết quả
 
@@ -321,7 +321,7 @@ Mốc phụ B gốc và A (mục 3.3): cùng lệnh, với `--treat results/E1 -
 
 ## 11. Phần dùng AI (quy tắc 11)
 
-AI (Claude Code, trên máy của Hiền) soạn bản nháp giao thức từ khung, viết `e2_precision.py` và `e2_analysis.py`, chạy thử script trên E1/E1r2 và dữ liệu giả, và đọc cấu trúc trường dữ liệu của E1 để mô tả mục 2 và 6. Ngày 22/11, AI soạn bản sửa theo S1–S8 và quyết định 22/11, sửa script (`--unlabeled`, outcome mutant lạ, KillComplete chỉ mô tả, các lỗi ở mục "Sửa đổi") và chạy thử lại. Hiền duyệt từng thay đổi. Riêng các sửa sau chốt ngày 22/11 do AI trên máy chính soạn theo yêu cầu của Hoàng, Hoàng duyệt, Hiền chưa duyệt. AI này đã biết kết quả lượt chạy thử (khung mục 7).
+AI (Claude Code, trên máy của Hiền) soạn bản nháp giao thức từ khung, viết `e2_precision.py` và `e2_analysis.py`, chạy thử script trên E1/E1r2 và dữ liệu giả, và đọc cấu trúc trường dữ liệu của E1 để mô tả mục 2 và 6. Ngày 22/11, AI soạn bản sửa theo S1–S8 và quyết định 22/11, sửa script (`--unlabeled`, outcome mutant lạ, KillComplete chỉ mô tả, các lỗi ở mục "Sửa đổi") và chạy thử lại. Hiền duyệt từng thay đổi. Riêng các sửa sau chốt ngày 22/11 do AI trên máy chính soạn theo yêu cầu của Hoàng, Hoàng duyệt, Hiền duyệt ngày 23/11/2026. AI này đã biết kết quả lượt chạy thử (khung mục 7).
 
 ## 12. Điểm đã báo Hoàng và quyết định
 
@@ -355,5 +355,6 @@ Theo khung mục 10. Các dòng dưới đây làm **trước khi chốt** giao 
 | 22/11/2026 | Script: thay `--dry-run` bằng `--unlabeled`; không in số hay p cho chỉ số cần nhãn, gộp loại 1 và 2, bỏ dòng "không phải E2"; thêm danh sách ca cần gán nhãn | Bước 2 chạy trên E2 thật trước khi có nhãn | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
 | 22/11/2026 | Mục 3.1: bỏ ví dụ `add_break()` ở dòng NegateConditional; thay ví dụ `isAsciiPrintable` ở dòng ReturnValue bằng ví dụ giả định `getTimeout()` không thuộc 30 instance (Hiền chọn) | `add_break` là instance đã lộ ở lượt chạy thử (khung mục 7); `isAsciiPrintable` là hàm private, test không gọi trực tiếp được, và lấy từ một instance trong mẫu nên dễ mồi người gán | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
 | 22/11/2026 | Script, sửa lỗi (không đổi luật tính): `agree` với 0 ca; đọc CSV có BOM; liệt kê ca lệch cho C2 và C3; độ nhạy khi bỏ hết cặp | Bản cũ dừng vì `KeyError` hoặc chia cho 0; chỉ liệt kê ca lệch nhãn 3 mức | Hiền | Hoàng (quyết định 22/11, mục 6) | Chưa |
-| 22/11/2026 | **Sau chốt:** Duy push hash của script đóng gói cùng hash seed (mục 4.1, 9) | Hash seed chưa khoá cách trộn | AI máy chính | Hoàng (quyết định 22/11, mục 8) | Chưa (trừ lượt chạy thử, khung mục 7) |
-| 22/11/2026 | **Sau chốt:** luật 1 thêm cách xét khi không có bước `failed` (mục 3.1) | Luật cũ không chỉ ra chỗ cần xét trong trường hợp này. Soạn khi chưa có gói gán nhãn trên origin | AI máy chính | Hoàng (22/11 23:28, duyệt chữ ở `efe0168`) | Chưa (trừ lượt chạy thử, khung mục 7) |
+| 22/11/2026 | **Sau chốt:** Duy push hash của script đóng gói cùng hash seed (mục 4.1, 9) | Hash seed chưa khoá cách trộn | AI máy chính | Hoàng (quyết định 22/11, mục 8); Hiền (23/11) | Chưa (trừ lượt chạy thử, khung mục 7) |
+| 22/11/2026 | **Sau chốt:** luật 1 thêm cách xét khi không có bước `failed` (mục 3.1) | Luật cũ không chỉ ra chỗ cần xét trong trường hợp này. Soạn khi chưa có gói gán nhãn trên origin | AI máy chính | Hoàng (22/11 23:28, duyệt chữ ở `efe0168`); Hiền (23/11) | Chưa (trừ lượt chạy thử, khung mục 7) |
+| 23/11/2026 | **Sau chốt:** Hiền ghi dòng sửa đổi cho quyết định 22/11, mục 8 (khoá cách trộn bằng hash script đóng gói `work/WS7-duy/e2_pack.sha256`, mục 4.1, bước 1 và 7; mục 9, bước 1), theo yêu cầu "Hiền ghi" ở quyết định đó. Nội dung như dòng "Duy push hash của script đóng gói" ở trên. Hiền đã duyệt sửa đổi này | Khung mục 10: mỗi thay đổi sau chốt cần một dòng ở mục này | Hoàng (quyết định 22/11, mục 8) | Hoàng (quyết định 22/11, mục 8); Hiền (23/11) | Chưa |
