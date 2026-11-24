@@ -10,3 +10,5 @@
 | `ghi-chu-bo-sung-A-plus.md` | 22/11/2026 | `results/*/quota.tsv`, `results/Aplus2*/RUNINFO.md`, `DECISIONS.md` | tài liệu, không cần chạy | AI soạn và đối chiếu log theo yêu cầu của Hoàng |
 | `quyet-dinh-2026-11-24.md` | 24/11/2026 | tiến độ slide M2 trên `main`, `AGENTS.md`, `PHAN_CONG.md` | tài liệu, không cần chạy | AI soạn theo lời duyệt của Hoàng |
 | `m2/` (slide mở đầu, E1, kết luận; khung chung; nguồn số; ghép deck) | 24/11/2026 | `results/E1*`, `results/Aplus2*`, `results/E2*`, script của WS2, WS7 (xem `m2/README.md`) | `python3 -B m2/make_data.py`, rồi `bash m2/ghep.sh` | AI máy chính soạn (ngoại lệ ở `quyet-dinh-2026-11-24.md`), chờ Hoàng duyệt |
+| `quyet-dinh-2026-11-25.md` | 25/11/2026 | yêu cầu của Hoàng về script cho số phân tích ca | tài liệu, không cần chạy | AI soạn theo lời duyệt của Hoàng |
+| `phan-tich-ca/` (phiên E1 có chạy thử test không) | 25/11/2026 | `codex-home/sessions` (chỉ máy chính, không commit), `results/E1*/…run_agent.log`, `results/E1*/runs/*/*/th/instances.jsonl` | `python3 -B phan-tich-ca/chay_thu.py dem` (xem `phan-tich-ca/README.md`) | AI máy chính viết (ngoại lệ ở `quyet-dinh-2026-11-25.md`), chờ Hoàng duyệt |

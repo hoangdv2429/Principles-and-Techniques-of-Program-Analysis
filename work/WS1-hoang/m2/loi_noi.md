@@ -39,7 +39,7 @@ Vậy thấy code giúp test đạt nhiều hơn. Phần tăng KillComplete ch�
 Câu hỏi của công ty vì thế chưa trả lời được. Với 45 instance, chỉ phát hiện được khác biệt từ khoảng 13 điểm phần trăm trở lên.
 
 **Slide 6, giới hạn và việc tiếp (45 giây).** Giới hạn:
-- Một benchmark, hai project Python, một model, hai lượt mỗi nhánh.
+- Một benchmark, hai project: python-docx viết bằng Python, algorand-sdk viết bằng Java. Một model, hai lượt mỗi nhánh.
 - A+ chạy trên máy và tài khoản khác với A.
 - Mutant của E2 phần lớn là kiểu dễ nhận ra.
 
