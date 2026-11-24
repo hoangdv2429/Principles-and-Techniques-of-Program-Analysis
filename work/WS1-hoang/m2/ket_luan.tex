@@ -1,0 +1,72 @@
+% Slide M2 · Kết luận (WS1, Đỗ Việt Hoàng)
+% Build: python3 -B make_data.py && tectonic ket_luan.tex
+% Mọi số lấy từ gen/data.tex (make_data.py). Không gõ số tay.
+\documentclass[aspectratio=169,11pt]{beamer}
+\newcommand{\nguoitrinhbay}{WS1 Đỗ Việt Hoàng}
+\input{mau/preamble.tex}
+\input{gen/data.tex}
+
+\begin{document}
+
+% ---------- 1. Kết luận ----------
+\begin{frame}
+  \frametitle{Kết luận M2}
+  \framesubtitle{Một model, hai project Python, hai lượt mỗi nhánh}
+
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{2.3cm} p{5.6cm} p{5.6cm}@{}}
+    \toprule
+    \textbf{Thí nghiệm} & \textbf{Số liệu} & \textbf{Đọc thế nào} \\
+    \midrule
+    \textbf{E1}\newline A với B, \eOneN\ inst.
+      & B $-$ A: Pass@1 \eOnePassDiff\ \ktc{\eOnePassLo}{\eOnePassHi};\newline
+        KillComplete@1 \eOneKcDiff\ \ktc{\eOneKcLo}{\eOneKcHi} điểm \%
+      & Thấy code giúp test đạt và diệt mutant nhiều hơn. Mức chênh nhỏ, phần lớn do đạt thêm. \\
+    \textbf{E1+}\newline A với A+, \ePlusN\ inst.
+      & Pass: A \ePlusPassAOne, \ePlusPassATwo; A+ \ePlusPassPOne, \ePlusPassPTwo\ (trên \ePlusN)\newline
+        KC: A \ePlusKcAOne, \ePlusKcATwo; A+ \ePlusKcPOne, \ePlusKcPTwo
+      & \textbf{Không phát hiện được} A+ khác A vượt mức dao động giữa hai lượt. \\
+    \textbf{E2}\newline B có lỗi với đối chứng, \eTwoN\ inst.
+      & Chép lỗi: \eTwoChepT/\eTwoN\ và \eTwoChepC/\eTwoN\ (KTC trên \eTwoChepHi\%)\newline
+        Diệt lỗi đã cài: \eTwoDietT/\eTwoN\ và \eTwoDietC/\eTwoN, p = \eTwoDietP
+      & \textbf{Không phát hiện được} khác biệt với n = \eTwoN. Không có test nào trượt trên code đúng. \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{8pt}
+  \ketluan{Câu hỏi của công ty \textbf{chưa trả lời được}: với \ePlusN\ instance, chỉ phát hiện được khác biệt
+  từ khoảng \ePlusMinDiscPct\ điểm \% trở lên (\ePlusMinDisc\ instance lệch cùng một chiều). Không viết ``A+ không giúp gì''.}
+
+  \nguon{E1: results/E1rep/RESULTS.md · E1+: work/WS7-duy/aplus\_vs\_noise.md · E2: work/WS2-hien/e2\_results.md ·
+  số trên slide: work/WS1-hoang/m2/make\_data.py}
+\end{frame}
+
+% ---------- 2. Giới hạn và việc tiếp ----------
+\begin{frame}
+  \frametitle{Giới hạn và việc tiếp theo}
+
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      {\color{accWarn}\bfseries\small Giới hạn}\par\vspace{4pt}
+      \begin{itemize}\setlength{\itemsep}{4pt}\footnotesize
+        \item Một benchmark, hai project Python, một model; hai lượt mỗi nhánh.
+        \item E1+: \ePlusN\ instance; hai lượt A+ chạy trên máy và tài khoản khác hai lượt A.
+        \item E2: \eTwoN\ instance, \eTwoReturnValue/\eTwoN\ mutant là ReturnValue (dễ nhận ra).
+          Không có ca trượt nên chưa xét được tiêu chí chép lỗi.
+        \item Mã hoá đặc tả UT: chưa có số đồng thuận giữa hai người mã hoá.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      {\color{forest}\bfseries\small Việc tiếp theo, trước khi bảo vệ}\par\vspace{4pt}
+      \begin{itemize}\setlength{\itemsep}{4pt}\footnotesize
+        \item Mã hoá lại 10\% số ca UT, tính Cohen's kappa.
+        \item Phân loại nguyên nhân lượt trượt, E1 hai lượt và A+ (30/11).
+        \item DevBench: ca UT thành JUnit; đo biên dịch, chạy, đạt, JaCoCo (RQ1).
+        \item Báo cáo theo mẫu của trường.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
