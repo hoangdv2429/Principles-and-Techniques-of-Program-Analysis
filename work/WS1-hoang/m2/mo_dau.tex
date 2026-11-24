@@ -1,0 +1,110 @@
+% Slide M2 · Mở đầu và E1 (WS1, Đỗ Việt Hoàng)
+% Build: python3 -B make_data.py && tectonic mo_dau.tex
+% Mọi số lấy từ gen/data.tex (make_data.py). Không gõ số tay.
+\documentclass[aspectratio=169,11pt]{beamer}
+\newcommand{\nguoitrinhbay}{WS1 Đỗ Việt Hoàng}
+\input{mau/preamble.tex}
+\input{gen/data.tex}
+
+\begin{document}
+
+% ---------- 1. Trang tên ----------
+\begin{frame}[plain]
+  \vspace*{1.2cm}
+  {\color{forest}\fontsize{24}{28}\selectfont\bfseries Test do LLM sinh từ yêu cầu:\\ bắt lỗi tới đâu?\par}
+  \vspace{0.4cm}
+  {\color{slate}\large Đề tài 1TT · Đánh giá triển khai thực tế · Báo cáo M2\par}
+  \vspace{0.9cm}
+  {\small Nhóm M3: Đỗ Việt Hoàng, Trần Tuấn Việt, Nguyễn Thị Thu Hiền, Đinh Thuỳ Anh,\\
+   Lê Hoàng Duy, Đoàn Chính Hào, Ngô Văn Tấn Lưu\par}
+  \vspace{0.3cm}
+  {\color{slate}\small IT5440 Nguyên lý và kỹ thuật phân tích chương trình · 25/11/2026\par}
+\end{frame}
+
+% ---------- 2. Bối cảnh và câu hỏi ----------
+\begin{frame}
+  \frametitle{Câu hỏi của công ty, câu hỏi nghiên cứu}
+  \framesubtitle{Bộ phận phát triển dùng công cụ BA tạo sinh: từ yêu cầu sinh BRD, SRS, thiết kế và đặc tả kiểm thử}
+
+  \ketluan{\textbf{Công ty cần biết:} đặc tả unit test (UT) do công cụ BA tạo sinh viết có giúp test bắt lỗi tốt hơn không?}
+  \vspace{8pt}
+
+  \begin{itemize}\setlength{\itemsep}{5pt}\small
+    \item \textbf{RQ1.} Đặc tả UT chuyển thành test chạy được thì kiểm đúng điều kiện nghiệm thu tới đâu, sai ở khâu nào?
+    \item \textbf{RQ2.} Cho LLM thấy thêm code thì khả năng phát hiện lỗi và tỷ lệ oracle sai đổi ra sao?
+    \item \textbf{RQ3.} Trong các test đã chạy đạt, Pass và coverage có dự báo được KillComplete không?
+    \item {\color{slate}\textbf{RQ4.} Lan truyền yêu cầu thay đổi: thu nhỏ hoặc cắt.}
+  \end{itemize}
+\end{frame}
+
+% ---------- 3. Thiết kế ----------
+\begin{frame}
+  \frametitle{Thiết kế: chỉ đổi nguồn để LLM hiểu yêu cầu}
+  \framesubtitle{Req2Test-Bench v1.1.0 · python-docx (\eOneNPython) và algorand-sdk (\eOneNAlgorand) · gpt-6.1-sol qua Codex 0.161.0}
+
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      {\color{forest}\bfseries\small Ba nhánh}\par\vspace{4pt}
+      \begin{itemize}\setlength{\itemsep}{4pt}\footnotesize
+        \item \textbf{A:} chỉ thấy kịch bản Gherkin, code đích bị giấu (view chuẩn của benchmark)
+        \item \textbf{B:} thấy cả code đích
+        \item \textbf{A+:} như A, thêm đặc tả UT do công cụ BA tạo sinh viết
+      \end{itemize}
+      \vspace{6pt}
+      {\color{forest}\bfseries\small Chỉ số chính}\par\vspace{2pt}
+      {\footnotesize \textbf{KillComplete@1}: test chạy đạt \emph{và} diệt hết mutant mà test của lập trình viên diệt được. Kèm Pass@1.}
+    \end{column}
+    \begin{column}{0.57\textwidth}
+      {\footnotesize
+      \begin{tabular}{@{}l l l@{}}
+        \toprule
+        \textbf{Thí nghiệm} & \textbf{So sánh} & \textbf{Quy mô} \\
+        \midrule
+        E1 (RQ2) & A với B & \eOneN\ instance × 2 lượt \\
+        E1+ (công ty) & A với A+ & \ePlusN\ instance × 2 lượt \\
+        E2 (RQ2) & B: code có cài lỗi & \eTwoN\ instance, \\
+                 & với code đúng & gán nhãn mù \\
+        DevBench (RQ1) & đặc tả UT $\rightarrow$ JUnit & \devRepo\ repo Java \\
+        \bottomrule
+      \end{tabular}}
+      \par\vspace{8pt}
+      {\footnotesize Phân tích theo cặp: McNemar, khoảng tin cậy cluster bootstrap (cụm là file feature).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------- 4. E1 ----------
+\begin{frame}
+  \frametitle{E1: thấy code, test đạt và diệt mutant nhiều hơn một chút}
+  \framesubtitle{Gộp 2 lượt · \eOneN\ instance · \eOneFeat\ file feature · KTC 95\% cluster bootstrap}
+
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      {\small
+      \begin{tabular}{@{}l r r r l@{}}
+        \toprule
+        & \textbf{A} & \textbf{B} & \textbf{B $-$ A} & \textbf{KTC 95\%} \\
+        & {\scriptsize giấu code} & {\scriptsize thấy code} & {\scriptsize điểm \%} & \\
+        \midrule
+        Pass@1 & \eOnePassA\% & \eOnePassB\% & \textbf{\eOnePassDiff} & \ktc{\eOnePassLo}{\eOnePassHi} \\
+        KillComplete@1 & \eOneKcA\% & \eOneKcB\% & \textbf{\eOneKcDiff} & \ktc{\eOneKcLo}{\eOneKcHi} \\
+        \bottomrule
+      \end{tabular}}
+      \par\vspace{10pt}
+      {\footnotesize\color{slate} Theo project, B $-$ A của KillComplete@1:
+       python-docx \eOneKcDiffPython\ \ktc{\eOneKcLoPython}{\eOneKcHiPython},
+       algorand-sdk \eOneKcDiffAlgorand\ \ktc{\eOneKcLoAlgorand}{\eOneKcHiAlgorand}.}
+      \par\vspace{8pt}
+      {\footnotesize Trong các test đã chạy đạt, tỷ lệ đạt KillComplete gần như nhau:
+       A \eOneKcGivenPassA\%, B \eOneKcGivenPassB\%. Phần tăng KillComplete chủ yếu đến từ việc đạt thêm.}
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \statbox{\eOnePassDiff\ điểm \%}{Pass@1, B so với A}\par\vspace{5pt}
+      \statbox[accWarn]{\eOneKcDiff\ điểm \%}{KillComplete@1; KTC sát 0}
+    \end{column}
+  \end{columns}
+
+  \nguon{results/E1rep/RESULTS.md (tools/e1/repeats.py); đếm lại: work/WS1-hoang/m2/make\_data.py}
+\end{frame}
+
+\end{document}

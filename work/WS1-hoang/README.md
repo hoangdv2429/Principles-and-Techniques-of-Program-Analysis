@@ -8,3 +8,5 @@
 | `e2_labels.csv`, `e2_labels.sha256` | 23/11/2026 | gói `work/WS7-duy/e2-goi/` (không có ca nào) | hash: lệnh ở giao thức E2 mục 4.2 bước 3 | gói không có ca nên file nhãn chỉ có dòng tiêu đề, không có nhãn nào. AI tạo theo yêu cầu của Hoàng, Hoàng review |
 | `quyet-dinh-2026-11-23.md` | 23/11/2026 | phát hiện của Thuỳ Anh, đặc tả UT pilot và mẫu vừa, prompt UT của công cụ BA | tài liệu, không cần chạy | AI kiểm dữ liệu và ghi, Hoàng duyệt |
 | `ghi-chu-bo-sung-A-plus.md` | 22/11/2026 | `results/*/quota.tsv`, `results/Aplus2*/RUNINFO.md`, `DECISIONS.md` | tài liệu, không cần chạy | AI soạn và đối chiếu log theo yêu cầu của Hoàng |
+| `quyet-dinh-2026-11-24.md` | 24/11/2026 | tiến độ slide M2 trên `main`, `AGENTS.md`, `PHAN_CONG.md` | tài liệu, không cần chạy | AI soạn theo lời duyệt của Hoàng |
+| `m2/` (slide mở đầu, E1, kết luận; khung chung; nguồn số; ghép deck) | 24/11/2026 | `results/E1*`, `results/Aplus2*`, `results/E2*`, script của WS2, WS7 (xem `m2/README.md`) | `python3 -B m2/make_data.py`, rồi `bash m2/ghep.sh` | AI máy chính soạn (ngoại lệ ở `quyet-dinh-2026-11-24.md`), chờ Hoàng duyệt |

@@ -1,0 +1,62 @@
+% Khung chung cho slide M2, nhóm M3 · Đề tài 1TT.
+% Cùng màu và font với slide của WS3 và WS5 đã có trên main.
+% Dùng: trong slides.tex, sau \documentclass, định nghĩa \nguoitrinhbay rồi \input{preamble.tex}.
+% Build: python3 make_data.py && tectonic slides.tex   (hoặc latexmk -xelatex slides.tex)
+
+\usepackage{fontspec}
+% TeX Gyre Heros: có dấu tiếng Việt, đi kèm TeX Live và Tectonic. Gọi theo tên file để máy nào cũng tìm thấy.
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[table]{xcolor}
+
+% ---------- Màu (cùng bộ với WS3, WS5) ----------
+\definecolor{ink}{HTML}{1F2A30}
+\definecolor{forest}{HTML}{1B4D3E}
+\definecolor{mint}{HTML}{EAF2EE}
+\definecolor{slate}{HTML}{5B7083}
+\definecolor{grid}{HTML}{DDE3E0}
+% Màu nhấn: dùng cho hai nhánh so sánh hoặc hai lượt.
+\definecolor{accA}{HTML}{9AA8B3}   % xám: nhánh chuẩn (A)
+\definecolor{accB}{HTML}{2E8B57}   % xanh lá: nhánh so sánh (B, A+, ...)
+\definecolor{accWarn}{HTML}{D98E04} % cam: lưu ý, giới hạn
+\definecolor{accBad}{HTML}{C0392B}  % đỏ: lỗi
+
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=forest}
+\setbeamercolor{framesubtitle}{fg=slate}
+\setbeamercolor{itemize item}{fg=forest}
+\setbeamercolor{itemize subitem}{fg=slate}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,series=\mdseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\providecommand{\nguoitrinhbay}{WS? Họ tên}
+\setbeamertemplate{footline}{%
+  \hspace{1.2em}{\color{slate}\scriptsize Nhóm M3 · Đề tài 1TT · \nguoitrinhbay}%
+  \hfill{\color{slate}\scriptsize\insertframenumber}\hspace{1.2em}\vspace{0.8em}}
+
+% ---------- Lệnh dùng chung ----------
+% Ô số liệu lớn: \statbox[màu]{số}{chú thích}
+\newcommand{\statbox}[3][accB]{%
+  \begin{tikzpicture}
+    \node[fill=mint, rounded corners=6pt, minimum height=1.05cm,
+          inner sep=7pt, align=left, text width=4.3cm] {%
+      {\color{#1}\fontsize{20}{22}\selectfont\bfseries #2}\\[1pt]
+      {\footnotesize #3}};
+  \end{tikzpicture}}
+
+% Dòng nguồn ở cuối slide (quy tắc 10): \nguon{work/WS<n>-<tên>/file.md, bảng 1}
+\newcommand{\nguon}[1]{%
+  \vfill{\color{slate}\scriptsize Nguồn: #1}}
+
+% Ô nhấn một câu kết luận: \ketluan{...}
+\newcommand{\ketluan}[1]{%
+  \begin{tikzpicture}
+    \node[fill=mint, rounded corners=6pt, inner sep=8pt, text width=0.92\textwidth, align=left]
+      {\small #1};
+  \end{tikzpicture}}
+
+% Khoảng tin cậy: \ktc{+3,5}{+12,3} -> [+3,5; +12,3]
+\newcommand{\ktc}[2]{[#1;\,#2]}

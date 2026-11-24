@@ -1,0 +1,13 @@
+# Tệp sinh ra khi build slide và ghép deck
+gen/
+build/
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
