@@ -57,7 +57,7 @@ Thứ tự này chính là **quy tắc ưu tiên** (mục 5).
 - ✔ *Thuỳ Anh quyết:* giá trị âm mà kịch bản **cho phép** (ví dụ `first_line indent = -18 pt` ở `txt-parfmt-props`) **không** phải `ca_loi`.
 - **Không nhầm với:** `lap_examples`. Nếu lỗi đã có trong kịch bản gốc thì là lặp. Ở `atomic_transaction_composer` (Aplus2), `TC-UT-0002`, `0004` (`argument_count_mismatch`) và `0024`, `0026` (zero group size error) đều đã có trong intake, nên là `lap_examples`.
 - ✔ *Thuỳ Anh quyết (23/11):* **ca dùng test double để ép lại một lỗi đã có trong kịch bản gốc** gán `lap_examples`. Loại ca này cài một bộ phận giả để bắt một bước xử lý báo lại lỗi đó, và kiểm xem lỗi có được báo ra ở bước khác không. Lý do: ca không đưa vào đầu vào sai nào mới, nên không phải `ca_loi`. Kỳ vọng vẫn là một lỗi cụ thể, nên cũng không phải `khong_kiem_duoc`. `ly_do` ghi "ép lại lỗi <tên> đã có trong intake bằng test double". Ví dụ: `atomic_transaction_composer` `TC-UT-0007`, `0009`, `0012`, `0019`, `0022`.
-- **Ví dụ thật:** chưa tìm thấy ví dụ thật trong 415 ca (86 ca pilot và 329 ca A+ mẫu vừa). Mọi ca kiểm lỗi tìm được đều kiểm lỗi đã có trong kịch bản gốc. Anh Hoàng đã duyệt ngoại lệ này so với `TASK.md`: giữ nhãn, không tạo ví dụ cho đủ.
+- **Ví dụ thật:** chưa tìm thấy ví dụ thật trong 415 ca (86 ca pilot và 329 ca A+ mẫu vừa). Mọi ca kiểm lỗi tìm được đều kiểm lỗi đã có trong kịch bản gốc.
 - **Ví dụ minh hoạ (giả định, không phải dữ liệu thật):** `tbl-cell-access` thêm ca "gọi `table.cell(5, 5)` trên bảng 3×3, kỳ vọng `IndexError`".
 - **Mẫu `ly_do`:** "Thêm đầu vào không hợp lệ <…>, kỳ vọng <lỗi>; Examples không có."
 
@@ -67,7 +67,6 @@ Thứ tự này chính là **quy tắc ưu tiên** (mục 5).
 - ✔ *Thuỳ Anh quyết:* ca chỉ mâu thuẫn **một phần** thì không tách ca. Gán `mau_thuan` cho cả ca và ghi phần mâu thuẫn trong `ly_do`.
 - **Không nhầm với:** `khong_kiem_duoc`. Ca kiểm *thứ khác* (không phải trái ngược) là `khong_kiem_duoc`.
 - **Ví dụ thật:** `Aplus2` · `doc-settings` · `TC-UT-0002`. Kịch bản: tài liệu không có settings part vẫn có Settings object (dòng 19 intake), và Settings không có thiết lập odd/even header cho `False` (dòng 29). Ca UT lại kỳ vọng Settings trống "represents neither enabled nor disabled". Code đúng theo kịch bản trả về `False` nên trượt ca này. Đây là ví dụ duy nhất tìm được trong 415 ca.
-- **Không lấy làm ví dụ:** `hdr-header-footer` `TC-UT-0017`. Câu "I can't detect the image" (dòng 47–50 intake) nói *test không dò được ảnh*, không nói *header không có ảnh*. Vì vậy kỳ vọng "header contains the supplied image" không trái kịch bản.
 - **Mẫu `ly_do`:** "Kỳ vọng <…> trái với `Then` <…> (dòng N)."
 
 ### 4.5 `khong_kiem_duoc`: không kiểm được bằng test
