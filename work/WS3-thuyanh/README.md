@@ -10,9 +10,9 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `match_examples.py` | 1 | 22/11 | Xong | AI viết. Đối chiếu tự động ca UT của `tbl-cell-access` với bảng Examples. |
 | `review_tbl-cell-access.md` | 1 | 22/11 | Xong | Script sinh (`--review`). Bảng đặt từng ca UT cạnh dòng Examples để duyệt. |
 | `ut_codes.csv` (24 dòng `tbl-cell-access`) | 1 | 22/11 | Xong, Thuỳ Anh đã duyệt 24/24 (22/11) | Nhãn và lý do do AI đề xuất (`de_xuat_boi=ai`). Thuỳ Anh duyệt bằng cách so mẫu ca UT với dòng Examples trong `review_tbl-cell-access.md`, dựa trên kết quả đối chiếu tự động 24/24 của `match_examples.py`; đồng ý cả 24 nhãn. |
-| `ut_codes.csv` (62 dòng `txt-parfmt-props`, `v2indexerclient_paths`) | 2 | 23/11 | AI đề xuất, chờ Thuỳ Anh duyệt | Nhãn do AI đề xuất (`de_xuat_boi=ai`) bằng `propose_viec2.py`: 24 `lap_examples`, 38 `khong_kiem_duoc` (kiểm lệch đối tượng). Script tự dừng nếu một ca có giá trị kỳ vọng không có trong intake, hoặc có nhắc tới đường dẫn. |
+| `ut_codes.csv` (62 dòng `txt-parfmt-props`, `v2indexerclient_paths`) | 2 | 23/11 | Thuỳ Anh đã duyệt 62/62 theo nhóm A, B (24/11) | Nhãn do AI đề xuất (`de_xuat_boi=ai`) bằng `propose_viec2.py`: 24 `lap_examples`, 38 `khong_kiem_duoc` (kiểm lệch đối tượng). Script tự dừng nếu một ca có giá trị kỳ vọng không có trong intake, hoặc có nhắc tới đường dẫn. |
 | `propose_viec2.py`, `make_review.py` | 2 | 23/11 | Xong | AI viết. Ghi nhãn đề xuất và sinh bảng duyệt. |
-| `ut_codes.csv` (329 dòng Aplus2) | 4 | 23/11 | AI đề xuất, chờ Thuỳ Anh duyệt | Nhãn do AI đề xuất bằng `propose_viec4.py`: 248 `lap_examples`, 69 `khong_kiem_duoc`, 11 `ca_bien`, 1 `mau_thuan`, 0 `ca_loi`. 18 ca đánh dấu `[ranh giới]` trong `ly_do`. Script tự dừng nếu thiếu ca, nếu ca *_paths nhắc tới đường dẫn, hoặc nếu ca `lap_examples` của python-docx có giá trị kỳ vọng không có trong intake. |
+| `ut_codes.csv` (329 dòng Aplus2) | 4 | 23–24/11 | Thuỳ Anh đã duyệt 300/329 theo nhóm C, D (24/11); còn 29 ca | Nhãn do AI đề xuất bằng `propose_viec4.py`: 248 `lap_examples`, 69 `khong_kiem_duoc`, 11 `ca_bien`, 1 `mau_thuan`, 0 `ca_loi`. 18 ca đánh dấu `[ranh giới]` trong `ly_do`. Script tự dừng nếu thiếu ca, nếu ca *_paths nhắc tới đường dẫn, hoặc nếu ca `lap_examples` của python-docx có giá trị kỳ vọng không có trong intake. |
 | `propose_viec4.py`, `review_Aplus2.md` | 4 | 23/11 | Chờ Thuỳ Anh duyệt | AI viết script và sinh bảng duyệt (`make_review.py Aplus2 --all`), 18 ca ranh giới xếp lên đầu. |
 | `review_txt-parfmt-props.md`, `review_v2indexerclient_paths.md` | 2 | 23/11 | Chờ Thuỳ Anh đánh dấu | Script sinh. Bảng đặt từng ca cạnh nhãn và lý do để duyệt. |
 | `sample.py`, `recode_sample.csv`, `recode_sample_Aplus2.csv` | 3 | 23/11 | Xong, chờ gửi Hiền | AI viết. Chọn 10% số ca, phân tầng theo feature, seed 20261118; mỗi feature lấy ceil(10%), ít nhất 1 ca (pilot 10/86, Aplus2 41/329). Loại 17 ca được nêu trong codebook vì Hiền đọc codebook khi mã hoá lại. File chỉ có `thi_nghiem,feature,test_id`, không kèm nhãn. **Đã gửi Hiền thì không chạy lại**, vì mẫu đổi khi codebook đổi. |
@@ -57,6 +57,17 @@ Lưu ý: `--csv` ghi đè các dòng `Aplus,tbl-cell-access`, kể cả cột `d
 - `mau_thuan`: ví dụ thật `doc-settings` TC-UT-0002 (Aplus2), tìm được 23/11 khi soát lại từng ca. Ví dụ cũ `hdr-header-footer` TC-UT-0017 đã bỏ, vì "can't detect the image" là test không dò được ảnh, không phải không có ảnh.
 - Ca dùng test double ép lại lỗi đã có trong kịch bản (`atomic_transaction_composer` TC-UT-0007, 0009, 0012, 0019, 0022) gán `lap_examples`, ghi ở mục 4.3 codebook.
 - Không gửi `ut_codes.csv` hay bảng duyệt cho Hiền: Hiền mã hoá lại độc lập, chỉ nhận danh sách ca (Việc 3).
+
+## Duyệt theo nhóm (24/11)
+
+Thuỳ Anh duyệt 362 ca theo nhóm, sau khi đọc lý do chung của từng nhóm và đánh giá độ chắc chắn AI đưa ra; điền `duyet_boi` cho:
+
+- A: 24 ca pilot `txt-parfmt-props` (`lap_examples`).
+- B: 38 ca pilot `v2indexerclient_paths` (`khong_kiem_duoc`, kiểm lệch URL).
+- C: 64 ca Aplus2 `v2algodclient_paths` (`khong_kiem_duoc`, kiểm lệch URL).
+- D: 236 ca Aplus2 `lap_examples` không đánh dấu ranh giới.
+
+Còn 29 ca chưa duyệt: 11 `ca_bien` (`cmt-mutations`, `sct-section`), 1 `mau_thuan` (`doc-settings` 0002), 5 `khong_kiem_duoc` (`hdr-header-footer` ảnh, `doc-settings` 0004), 12 `lap_examples` ranh giới (`api-open-document`, `atomic_transaction_composer`, `cmt-mutations` 0007).
 
 ## Việc chưa làm được
 
