@@ -173,8 +173,8 @@ def build():
         s[t(n)] = (L, f"Dòng with/without của {g}; {LAP}")
     for n in rng(3, 6):
         s[t(n)] = (L, f"Một trong 4 dòng của {st}; {LAP}")
-    for n, key in zip(rng(7, 12), ["even_page_footer", "even_page_header", "first_page_footer",
-                                   "first_page_header", "Section.footer", "Section.header"]):
+    for n, key in zip(rng(7, 12), ["Section.even_page_footer", "Section.even_page_header", "Section.first_page_footer",
+                                   "Section.first_page_header", "Section.footer", "Section.header"]):
         s[t(n)] = (B, f"[ranh giới] Thêm tài liệu 2 section A, B và kiểm lấy đúng của B; {scen(f, key)} chỉ có \"a Section object\" "
                       f"và kiểm kiểu đối tượng (phần tử gần giống để phân biệt, mục 4.2).")
     for n in (13, 14):
