@@ -100,10 +100,12 @@ Giới hạn:
 | Aplus | python-docx | A+ | 6/6 | 0:01:32 | 0:00:00 | 0:01:32 | 0:02:33 | – | – |
 | Aplus2 | algorand-sdk | A+ | 21/21 | 0:09:19 | 0:00:00 | 0:09:19 | 0:04:26 | 4:00:04 | 1:54:19 |
 | Aplus2 | python-docx | A+ | 24/24 | 0:06:19 | 0:00:00 | 0:06:19 | 0:02:38 | 0:07:28 | 0:03:07 |
-| Aplus2r2 | algorand-sdk | A+ | 21/21 | 3:03:53 | 2:53:02 | 0:10:51 | 0:05:10 | – | – |
-| Aplus2r2 | python-docx | A+ | 24/24 | 0:06:03 | 0:00:00 | 0:06:03 | 0:02:31 | – | – |
+| Aplus2r2 | algorand-sdk | A+ | 21/21 | 3:03:53 | 2:53:02 | 0:10:51 | 0:05:10 | 3:34:56 | 1:42:21 |
+| Aplus2r2 | python-docx | A+ | 24/24 | 0:06:03 | 0:00:00 | 0:06:03 | 0:02:31 | 0:07:09 | 0:02:59 |
+| E2 | algorand-sdk | E2 | 10/10 | 0:05:10 | 0:00:00 | 0:05:10 | 0:05:10 | – | – |
+| E2 | python-docx | E2 | 20/20 | 0:05:11 | 0:00:00 | 0:05:11 | 0:02:36 | – | – |
 
-Nguồn thời gian sinh: Aplus: ước lượng: phiên Codex đầu tiên → quota.tsv; Aplus2: batch.log + quota.tsv; Aplus2r2: batch.log + quota.tsv; E1: timings.tsv; E1r2: timings.tsv.
+Nguồn thời gian sinh: Aplus: ước lượng: phiên Codex đầu tiên → quota.tsv; Aplus2: batch.log + quota.tsv; Aplus2r2: batch.log + quota.tsv; E1: timings.tsv; E1r2: timings.tsv; E2: batch.log + quota.tsv.
 
 ### Bảng 2. Token và lượt gọi model mỗi instance (sinh test)
 | Thí nghiệm | Project | Nhánh | Instance có số token | Token TB | Token trung vị | Lượt gọi TB | Phiên bị chặn hạn mức |
@@ -122,6 +124,8 @@ Nguồn thời gian sinh: Aplus: ước lượng: phiên Codex đầu tiên → 
 | Aplus2 | python-docx | A+ | 24/24 | 106.938 | 100.398 | 5.25 | 0 |
 | Aplus2r2 | algorand-sdk | A+ | 21/21 | 234.104 | 175.862 | 8.62 | 4 |
 | Aplus2r2 | python-docx | A+ | 24/24 | 107.819 | 103.069 | 5.12 | 0 |
+| E2 | algorand-sdk | E2 | 10/10 | 251.378 | 212.598 | 9.1 | 0 |
+| E2 | python-docx | E2 | 20/20 | 116.949 | 104.188 | 5.6 | 0 |
 
 Phiên Codex không gắn được instance (không tính vào Bảng 2, vẫn tính vào Bảng 3): Aplus2: 1 phiên, 15.394 token; E1: 3 phiên, 801.897 token; E1r2: 44 phiên, 993.186 token.
 
@@ -142,6 +146,8 @@ Phiên Codex không gắn được instance (không tính vào Bảng 2, vẫn t
 | Aplus2 | zeki | python-docx | A+ | 24 | 27.0 | 4.0 | 11.2 | 1.7 |
 | Aplus2r2 | zeki | algorand-sdk | A+ | 21 | 30.0 | 5.0 | 14.3 | 2.4 |
 | Aplus2r2 | zeki | python-docx | A+ | 24 | 22.0 | 3.0 | 9.2 | 1.2 |
+| E2 | zeki | algorand-sdk | E2 | 10 | 14.0 | 2.0 | 14.0 | 2.0 |
+| E2 | zeki | python-docx | E2 | 20 | 20.0 | 3.0 | 10.0 | 1.5 |
 
 Gộp theo thí nghiệm:
 
@@ -152,6 +158,7 @@ Gộp theo thí nghiệm:
 | Aplus | main | 13 | 20.0 | 5.0 | 15.4 | 3.8 |
 | Aplus2 | zeki | 45 | 57.0 | 9.0 | 12.7 | 2.0 |
 | Aplus2r2 | zeki | 45 | 52.0 | 8.0 | 11.6 | 1.8 |
+| E2 | zeki | 30 | 34.0 | 5.0 | 11.3 | 1.7 |
 
 ### Bảng 4. Công cụ BA tạo sinh, theo feature
 | Thí nghiệm | Feature | Lượt gọi | Lượt lỗi | Thời gian 4 bước | Tổng giây trong lượt gọi | Token vào | Token ra |
