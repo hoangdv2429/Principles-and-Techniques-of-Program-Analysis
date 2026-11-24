@@ -123,10 +123,7 @@ def main():
         intake_lines = INTAKE.read_text(encoding="utf-8").splitlines()
         by_id = {r["test_id"]: r for r in out_rows}
         md = [f"# Bảng duyệt `{FEATURE}` (24 ca)", "",
-              "Mỗi hàng đặt một ca UT cạnh dòng Examples mà máy ghép được. "
-              "Chị đọc hai cột giữa: nếu đầu vào và kỳ vọng giống nhau thì nhãn `lap_examples` đúng, "
-              "đánh `x` vào cột *Đúng?* rồi điền `Thuỳ Anh` vào `duyet_boi` của dòng đó trong `ut_codes.csv`. "
-              "Nếu thấy khác thì ghi lý do vào cột *Ghi chú*.", "",
+              
               "| test_id | Ca UT nói gì (input → expected) | Dòng Examples trong intake | Nhãn đề xuất | Đúng? | Ghi chú |",
               "|---|---|---|---|---|---|"]
         for it in items:

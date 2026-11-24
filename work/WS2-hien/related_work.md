@@ -1,0 +1,211 @@
+# Dàn ý related work (TASK WS2, Việc 1)
+
+Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026. Trạng thái: **bản nháp do AI soạn, Hiền chưa duyệt**.
+
+## Cách đọc
+
+- Mỗi bài: khoá trong `refs.bib`, DOI và/hoặc arXiv id, 1–2 câu về đóng góp, 1 câu về liên hệ với đề tài.
+- "Nguồn tóm tắt" ghi AI dựa vào đâu để viết câu đóng góp:
+  - `abstract arXiv`: AI đọc tóm tắt arXiv.
+  - `chỉ tên bài`: Crossref không có tóm tắt và bài không có arXiv. Câu đóng góp chỉ diễn lại tên bài, Hiền phải đọc bài rồi viết lại.
+- Metadata (tên bài, tác giả, tạp chí, tập, trang, năm) đã đối chiếu tự động với Crossref (11 DOI) và arXiv API (9 id) ngày 23/11/2026. Tất cả khớp với danh sách đầu vào. Riêng [15], Crossref không ghi tác giả và tập; tác giả lấy từ bản preprint (xem ghi chú ở bài đó).
+- Trích **bản đăng tạp chí**. Bản arXiv chỉ để đọc miễn phí và có thể khác bản đăng; ví dụ bản arXiv của A3Test ghi đang bình duyệt ở TOSEM, nhưng bài đăng ở IST.
+- Theo `AGENTS.md` quy tắc 9: gọi đối tác là "công ty", gọi công cụ là "công cụ BA tạo sinh".
+
+## Nhóm 0. Ba bài gốc nhóm đã đọc
+
+Ba bài trong sheet "Ý hiểu về 3 paper research" (bản PDF Hiền gửi ngày 23/11/2026). Nguồn tóm tắt: paper.
+
+Trong danh mục chung, [1]–[3] là ba bài này và [4]–[5] là hai benchmark ở nhóm 1 (Hiền xác nhận ngày 23/11/2026); 11 bài ScienceDirect là [6]–[16].
+
+- [x] **Liang et al., LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence (2026)** — `liang2026llmtestgen`, arXiv:2610.05001 (preprint, chưa có DOI).
+  - Đóng góp: tổng quan dạng tường thuật có cấu trúc trên 95 nguồn (tới 29/9/2026). Bài xếp các nghiên cứu theo bốn chiều: mục tiêu và sản phẩm kiểm thử, thông tin được dùng lúc huấn luyện và lúc sinh, cơ chế sinh, và bằng chứng chất lượng. Luận điểm chính: chạy được, độ phủ, khớp với bản tham chiếu, phát hiện lỗi và không bác bỏ cài đặt hợp lệ là các loại bằng chứng khác nhau, không gộp thành một điểm.
+  - Liên hệ: khung trực tiếp cho thiết kế của đề tài. E1 (A giấu code so với B thấy code) là thay đổi "thông tin được dùng lúc sinh". E2 (B cài lỗi) đúng là câu hỏi mà bài gọi là tác động của code sai lên oracle (mục 7.3). Việc đề tài lấy KillComplete thay vì chỉ Pass khớp với lập luận "chạy được không phải là oracle đúng" (mục 7.1). A+ tương ứng với nguồn gốc đặc tả (specification provenance).
+- [x] **Ba, Jiang, Rigger, Metamorphic Coverage (PACMSE 3, ISSTA 2026)** — `ba2026metamorphic`, doi:10.1145/3832104, arXiv:2508.16307.
+  - Đóng góp: đề xuất Metamorphic Coverage (MC), tức phần code chỉ một trong hai đầu vào của một cặp kiểm thử biến hình chạy qua (hiệu đối xứng độ phủ). Trên 5 phương pháp kiểm thử biến hình (SQLite, DuckDB, TVM, Z3, CVC4): phần MC đo được trùng chỗ sửa của 50/64 lỗi thật; MC nhạy hơn line coverage 4 lần (hệ số biến thiên); tốn ít thời gian hơn mutation testing 359 lần; dùng MC dẫn hướng fuzzing tìm thêm 41% lỗi so với dẫn hướng bằng code coverage.
+  - Liên hệ: cùng câu hỏi với RQ3. Độ phủ thông thường không phân biệt được bộ test mạnh và yếu, còn mutation thì đắt; đề tài cũng thấy Pass cao mà KillComplete thấp, và chi phí chấm mutation là đường găng. Ý "so sánh hai lần chạy theo cặp" cũng gần với thiết kế cặp E2 và E2ctrl.
+  - Ghi chú: bài ghi "64 lỗi" ở bảng 2 và tóm tắt nhưng "65 bug fixes" ở đoạn ngay dưới bảng. Nếu trích số thì dùng 50/64 như bảng.
+- [x] **Wang, Pradel, Liu, Names Are All You Need: Effective and Safe Regression Test Selection for Python (2026)** — `wang2026namerts`, arXiv:2605.25356 (arXiv ghi "Accepted at ISSTA 2026"; chưa có DOI, Hiền kiểm lại trước khi nộp).
+  - Đóng góp: NameRTS chọn test hồi quy cho Python bằng đồ thị hai phía giữa tên định danh và phần tử code, coi việc chọn test là bài toán khả đạt, không cần dựng call graph. Bài thêm hai cách cắt tỉa dùng dữ liệu chạy trước và ngữ cảnh. Trên bộ dữ liệu mới có ground truth (500 commit, 10 dự án Python), NameRTS bỏ qua 69,90% file test, giảm 45,59% thời gian và an toàn ở 99,6% commit, so với 76,6% của BabelRTS.
+  - Liên hệ: gián tiếp. Bài cho thấy phân tích tĩnh trên Python khó vì kiểu động và cơ chế import, nên dùng xấp xỉ bảo thủ kết hợp dữ liệu chạy; python-docx của đề tài cũng là Python. Ý chọn test theo phụ thuộc có thể dùng để giảm chi phí chấm mutation (chỉ chạy test chạm tới code bị đột biến). Bài không nói về sinh test bằng LLM.
+
+## Nhóm 1. Benchmark sinh test từ yêu cầu và đánh giá LLM trên vòng đời phần mềm
+
+Hai benchmark đề tài dùng (`PLAN.md` mục 2).
+
+- [x] **Req2Test-Bench** — `qi2026req2test`, arXiv:2610.36584. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: benchmark 5.086 instance lấy từ artefact BDD của lập trình viên trong 8 dự án mã nguồn mở. Agent nhận yêu cầu Gherkin và giao diện cần kiểm, phải sinh test hoàn chỉnh; đo bằng kill-completeness (diệt mọi mutant mà test gốc diệt). Cấu hình tốt nhất pass 82,8% nhưng chỉ 33,8% kill-complete.
+  - Liên hệ: xương sống định lượng của đề tài (E1, E1+, E2). Chỉ số chính KillComplete lấy từ bài này.
+- [x] **DevEval** — `li2024deveval`, arXiv:2403.08604. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: đánh giá LLM trên cả vòng đời phát triển (thiết kế, dựng môi trường, cài đặt, kiểm thử nghiệm thu, kiểm thử đơn vị), bốn ngôn ngữ; các LLM hiện tại, kể cả GPT-4, chưa giải được các bài này.
+  - Liên hệ: đề tài dùng 5 repo Java của DevEval làm case study nhỏ cho công cụ BA tạo sinh.
+
+## Nhóm 2. Sinh unit test bằng LLM và học sâu (đầu vào là code)
+
+- [x] **[6] Walczak, Tomalak, Laskowski (JSS 237, 2026)** — `walczak2026impact`, doi:10.1016/j.jss.2026.112834, arXiv:2507.14256. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: đo ảnh hưởng của ngữ cảnh code (docstring, toàn bộ cài đặt) và chiến lược prompt tới chất lượng unit test do nhiều họ LLM sinh. Docstring cải thiện rõ độ đủ; thêm toàn bộ cài đặt chỉ lợi ít hơn; chain-of-thought cho kết quả tốt nhất (tới 96,3% branch coverage, mutation score trung bình 57%).
+  - Liên hệ: gần nhất với RQ2 / E1 (A giấu code so với B thấy code): bài đo tác dụng của việc cấp thêm cài đặt, nhưng là kiểm thử hộp trắng, không xuất phát từ yêu cầu.
+- [x] **[8] Moradi Dakhel et al. (IST 171, 2024)** — `dakhel2024effective`, doi:10.1016/j.infsof.2024.107468, arXiv:2308.16557. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: MuTAP đưa các mutant còn sống vào prompt để LLM sinh test bắt lỗi tốt hơn; phát hiện thêm tới 28% đoạn code lỗi do người viết, mutation score 93,57% trên code lỗi tổng hợp.
+  - Liên hệ: dùng mutation testing làm thước đo và tín hiệu như đề tài; bài cũng nêu coverage tương quan yếu với khả năng bắt lỗi (RQ3).
+- [x] **[9] Alagarsamy, Tantithamthavorn, Aleti (IST 176, 2024)** — `alagarsamy2024a3test`, doi:10.1016/j.infsof.2024.107565, arXiv:2302.10352. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: A3Test sinh test case bằng học sâu, bổ sung kiến thức về assertion và bước kiểm tra tên, chữ ký test; trên 5.278 focal method của Defects4J sinh đúng nhiều hơn AthenaTest 147%.
+  - Liên hệ: nhấn mạnh assertion (oracle) là chỗ yếu của test sinh tự động; đề tài đo đúng chỗ này ở E2 (test có chép lỗi vào oracle không).
+
+## Nhóm 3. Sinh test từ yêu cầu ngôn ngữ tự nhiên
+
+- [x] **[7] Alagarsamy et al. (JSS 230, 2025)** — `alagarsamy2025enhancing`, doi:10.1016/j.jss.2025.112531, arXiv:2402.11910. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: tinh chỉnh GPT-3.5 và thiết kế prompt cho bài toán sinh test từ văn bản yêu cầu (bối cảnh TDD); trên năm dự án mã nguồn mở đạt 78,5% đúng cú pháp, 67,09% khớp yêu cầu, 61,7% code coverage.
+  - Liên hệ: cùng hướng "yêu cầu → test" với đề tài, nhưng đo bằng độ khớp yêu cầu và coverage, không đo khả năng diệt mutant.
+- [x] **[10] Navarro, Ibarra (IST 189, 2026)** — `navarro2026automatic`, doi:10.1016/j.infsof.2025.107929, không có arXiv. Nguồn tóm tắt: paper.
+  - Đóng góp: nghiên cứu ánh xạ hệ thống theo phương pháp của Petersen trên 5 cơ sở dữ liệu. Từ 1.262 bài, nhóm tác giả chọn 61 nghiên cứu sơ cấp (2004–2024) về sinh test case bằng NLP, kể cả các bài có dùng LLM ở một bước, và trả lời 16 câu hỏi chủ đề cùng 4 câu hỏi thư mục học. Kết quả chính:
+    - Kỹ thuật NLP hay dùng nhất là gán nhãn từ loại, phân tích phụ thuộc và tách từ; công cụ hay dùng nhất là Stanford CoreNLP, NLTK, spaCy.
+    - Đầu vào chủ yếu là yêu cầu viết bằng ngôn ngữ tự nhiên. Phần lớn cách tiếp cận chỉ tự động hoá ở mức trung bình.
+    - Chỉ 9/61 bài dùng kỹ thuật thiết kế test (giá trị biên, phân hoạch tương đương, chuyển trạng thái, bảng quyết định).
+    - Các bài dùng LLM phần lớn được đánh giá trên dự án học thuật (9/13).
+  - Liên hệ: đặt đề tài trong hướng sinh test từ yêu cầu và cho thấy khoảng trống mà đề tài nhắm tới. Chỉ số hay được báo cáo nhất là precision, mà bài định nghĩa là tỷ lệ test case đúng cú pháp; độ phủ hay đo nhất là độ phủ yêu cầu. Mutation score chỉ xuất hiện ở 6 bài. Đề tài đo bằng khả năng diệt mutant (KillComplete) trên dự án thật, nên đo được điều mà các chỉ số này không đo.
+
+- [x] **[11] Fischbach et al. (JSS 197, 2023)** — `fischbach2023automatic`, doi:10.1016/j.jss.2022.111549, arXiv:2202.00932. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: CiRA trích các câu điều kiện trong yêu cầu không hình thức để sinh tập test nghiệm thu tối thiểu; case study với ba đối tác công nghiệp, 71,8% trong 578 test viết tay sinh được tự động, và tìm thêm 80 test bị bỏ sót.
+  - Liên hệ: sinh test nghiệm thu từ yêu cầu, có đánh giá trong công nghiệp; cũng là một ứng viên cho nhóm 8.
+
+## Nhóm 4. BDD và đặc tả Gherkin
+
+- [x] **[12] Binamungu, Maro (JSS 203, 2023)** — `binamungu2023bdd`, doi:10.1016/j.jss.2023.111749, arXiv:2305.05567. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: ánh xạ hệ thống 166 bài về BDD (2006–2021); thiếu nghiên cứu có góc nhìn công nghiệp và rất thiếu thước đo chất lượng cho đặc tả BDD.
+  - Liên hệ: Req2Test-Bench dựng trên kịch bản Gherkin; bài này giải thích bối cảnh BDD và khoảng trống về thước đo mà đề tài góp một phần.
+- [x] **[13] Hassani, Sabetzadeh, Amyot (IST 195, 2026)** — `hassani2026law`, doi:10.1016/j.infsof.2026.108122, arXiv:2508.20744. Nguồn tóm tắt: abstract arXiv.
+  - Đóng góp: tựa thí nghiệm có người tham gia: 10 người đánh giá 60 đặc tả Gherkin do Claude và Llama sinh từ quy định an toàn thực phẩm; điểm cao ở cả năm tiêu chí nhưng vẫn có thiếu sót, bịa và lẫn ý định, cần người duyệt.
+  - Liên hệ: đặc tả kiểm thử do LLM sinh, đánh giá bằng người; đề tài đánh giá đặc tả UT do công cụ BA tạo sinh bằng cách chạy test (A+). Cũng là ứng viên cho nhóm 6.
+
+## Nhóm 5. Độ đủ của test: coverage và mutation
+
+- [x] **[14] Schwartz et al. (JSS 144, 2018)** — `schwartz2018investigating`, doi:10.1016/j.jss.2018.06.024, không có arXiv. Nguồn tóm tắt: paper.
+  - Đóng góp: tác giả xét xem loại lỗi có giải thích được vì sao các nghiên cứu cho kết quả trái ngược về quan hệ giữa độ phủ code và khả năng tìm lỗi hay không. Dữ liệu là 10 chương trình Java mã nguồn mở có bộ JUnit do lập trình viên viết, độ phủ câu lệnh ≥ 80%. Tác giả dùng MuJava với 45 toán tử đột biến (19 truyền thống, 26 mức lớp), sinh 163.919 mutant, mỗi mutant chỉ có một lỗi. Hồi quy và phần dư studentized cho thấy:
+    - AORB (thay toán tử số học) và ROR (thay toán tử quan hệ) bị diệt nhiều hơn kỳ vọng.
+    - AOIS (chèn `++`/`--`), AODU (xoá toán tử một ngôi), PCI (chèn ép kiểu) và EAM (gọi nhầm getter) bị diệt ít hơn kỳ vọng.
+    - Ba trong bốn loại khó diệt đều làm sai trạng thái bên trong bằng một giá trị sai. Tác giả kết luận là độ phủ chỉ cho thấy code đã chạy qua; muốn bắt được lỗi thì oracle phải kiểm đủ kỹ, nên phải xét độ phủ và độ mạnh của oracle cùng nhau.
+  - Liên hệ: cơ sở trực tiếp cho RQ3 (Pass và độ phủ có dự báo được KillComplete không). Bài cho thấy bộ test đạt độ phủ cao vẫn bỏ sót lỗi khi assertion không kiểm giá trị bị thay đổi, đúng khoảng cách giữa Pass và KillComplete mà đề tài đo. Bài cũng cho thấy tỷ lệ diệt khác nhau rõ theo loại mutant, nên đề tài có lý do để tách kết quả theo loại mutant (E2, mục 5.4 của giao thức). Lưu ý là toán tử của MuJava khác toán tử mutant của benchmark, nên không so trực tiếp từng loại được.
+- [x] **[15] Papadakis et al. (Advances in Computers 112, 2019)** — `papadakis2019mutation`, doi:10.1016/bs.adcom.2018.03.015, không có arXiv. **Chương sách**, khai báo `@incollection`. Nguồn tóm tắt: **toàn văn bản preprint** (mutationtesting.uni.lu/survey.pdf, ghi ngày 14/12/2017).
+  - Đóng góp: khảo sát hơn 400 bài về mutation testing trong khoảng mười năm. Các nội dung chính:
+    - Quan hệ giữa mutant và lỗi thật.
+    - Các bài toán cốt lõi: chọn và giảm mutant, mutant tương đương và mutant dư thừa, sinh test từ mutant, giảm chi phí chạy.
+    - Công cụ và các hướng mở rộng.
+    - Các yếu tố có thể làm sai kết luận của thí nghiệm dùng mutation, trong đó có "subsumed mutant threat": mutant tầm thường hoặc dư thừa làm lệch mutation score.
+    - Kết thúc bằng danh sách 7 điểm thực hành tốt khi dùng mutation trong thí nghiệm có kiểm soát: giải thích chọn toán tử, ghi rõ công cụ và phiên bản, kiểm soát mutant dư thừa, giải thích chọn bộ test và kích thước, nói rõ có dựa vào giả định chương trình sạch (Clean Program Assumption) không, lặp thí nghiệm, trình bày kết quả.
+  - Liên hệ: nền tảng phương pháp cho việc dùng mutant làm thước đo (KillComplete) và cài mutant (E2). Danh sách 7 điểm dùng được như checklist cho phần phương pháp của báo cáo. Hai điểm áp trực tiếp:
+    - Đề tài chấm test trên code đúng rồi chạy trên mutant, tức là dựa vào giả định chương trình sạch, nên cần nêu rõ.
+    - Cách benchmark chọn tập mutant (chỉ các mutant mà test gốc diệt được) cần được giải thích trước mối lo về mutant dư thừa.
+  - Ghi chú về `refs.bib`:
+    - Tác giả lấy từ bản preprint, khớp với BibTeX trên trang chủ mutationtesting.uni.lu.
+    - Nhà xuất bản (Elsevier) và trang 275–378 lấy từ Crossref.
+    - Tập 112 lấy từ danh sách đầu vào, Crossref không ghi.
+    - Đã bỏ trường người biên tập vì không có nguồn nào xác nhận.
+    - Nguồn đọc: bản preprint mutationtesting.uni.lu/survey.pdf (Hiền chọn ngày 23/11/2026, không đối chiếu thân bài với bản đăng). Tóm tắt bản đăng (chương 6, Hiền dán) khớp với tóm tắt bản preprint, chỉ khác chính tả và dấu câu. Khi trích vẫn dùng DOI bản đăng.
+- [x] **[16] Zhu, Zaidman, Panichella (JSS 173, 2021)** — `zhu2021kill`, doi:10.1016/j.jss.2020.110864, không có arXiv. Nguồn tóm tắt: paper.
+  - Đóng góp: tác giả xét vì sao có mutant khó diệt từ phía code sản phẩm, không chỉ từ phía bộ test. Dữ liệu gồm 6 dự án Java mã nguồn mở, khoảng 106.900 mutant do PIT sinh bằng bộ toán tử mặc định (trong đó có đảo điều kiện, thay giá trị trả về, xoá lời gọi hàm void), phân tích ở mức phương thức. Kết quả:
+    - 64 chỉ số chất lượng code có sẵn tương quan yếu với mutation score (|ρ| < 0,27).
+    - 19 chỉ số "khả năng quan sát" (code observability) mới tương quan mạnh hơn (|ρ| < 0,5). Mạnh nhất là mức độ test gọi trực tiếp phương thức: `test_distance` ρ = −0,49, `direct_test_no` ρ = 0,42. Tiếp theo là các chỉ số về assertion (ρ khoảng 0,39–0,41).
+    - Mô hình Random Forest kết hợp hai nhóm chỉ số dự đoán tốt nhất, và `test_distance` là đặc trưng quan trọng nhất.
+    - Từ cây quyết định, tác giả rút ra 6 "anti-pattern" và sửa thử 16 đoạn code. Mutant sống sót thường diệt được bằng cách thêm test gọi trực tiếp, thêm assertion, đổi `private` thành `public`, đổi hàm `void` thành hàm có giá trị trả về, hoặc thêm getter. Tác giả lưu ý các cách sửa này có thể phá tính đóng gói.
+  - Liên hệ: giải thích vì sao test pass mà vẫn không diệt được mutant, tức khoảng cách giữa Pass và KillComplete (RQ3). Test sinh từ kịch bản Gherkin chủ yếu gọi qua giao diện công khai, nên mutant nằm trong code `private`, trong hàm `void` hoặc ở chỗ test không quan sát được thì khó bị diệt. Bộ toán tử của PIT gần với các loại mutant trong E2 (ReturnValue, NegateConditional, MethodCallRemoval), nên có thể dùng bài này làm khung để đọc các ca pass mà không diệt.
+  - Ghi chú khi trích:
+    - Tác giả coi mọi mutant là không tương đương.
+    - Phần lớn phương thức chỉ có ít mutant, nên mutation score chủ yếu bằng 0 hoặc 1; tác giả tự nêu đây là thiên lệch không tránh được.
+    - Kết quả phần sửa code dựa trên 16 ca phân tích tay, không phải phép kiểm định.
+
+## Nhóm 6. Đặc tả kiểm thử do AI sinh
+
+- [x] **Milchevski et al. (ACL 2025, Industry Track)** — `milchevski2025multistep`, doi:10.18653/v1/2025.acl-industry.11, không có arXiv. Nguồn tóm tắt: **toàn văn PDF**. 
+  - Đóng góp: công cụ trợ lý dùng LLM (Llama-3.1-70B) và các agent để sinh đặc tả kiểm thử mức hệ thống từ yêu cầu viết bằng ngôn ngữ tự nhiên, triển khai trong công nghiệp ô tô (Bosch). Công cụ đi theo quy trình của kỹ sư test, qua các sản phẩm trung gian: yêu cầu → thiết kế test (bảng quyết định, sơ đồ luồng, …) → kịch bản → mục đích test → đặc tả (tiền điều kiện, các bước, kết quả mong đợi). Kết quả:
+    - Cho thêm ví dụ đặc tả tương tự (lấy theo yêu cầu và mục đích tương tự) tăng ROUGE-L tới khoảng 30 điểm so với zero-shot. BERTScore và điểm do LLM chấm tăng ít hơn nhiều; tác giả hiểu là phần tăng chủ yếu nằm ở văn phong bề mặt.
+    - Agent phản tỉnh (reflection) làm kết quả kém đi. Yêu cầu tuân theo ISO 26262 không giúp gì.
+    - LLM có xu hướng liệt kê vét cạn mọi tổ hợp, trong khi kỹ sư chỉ chọn các kịch bản liên quan.
+    - Khảo sát người dùng (10 kỹ sư, 87 lượt chạy): người dùng ước lượng tiết kiệm 30–40% thời gian.
+  - Liên hệ: sát nhất với A+. Chuỗi sinh đặc tả qua các bước trung gian giống cách công cụ BA tạo sinh đi từ yêu cầu xuống đặc tả UT. Bài chỉ đánh giá đặc tả bằng độ giống với đặc tả lịch sử, LLM chấm điểm và cảm nhận của người dùng; không chạy đặc tả thành test, không đo khả năng phát hiện lỗi. Đề tài làm phần còn thiếu: biến đặc tả UT thành test chạy được và đo bằng KillComplete. Bài cũng dùng được cho nhóm 8 (triển khai trong công nghiệp).
+  - Ghi chú khi trích:
+    - Bài làm ở mức hệ thống, đặc tả bằng ngôn ngữ tự nhiên, không chạy được; đề tài làm ở mức unit test.
+    - Con số 30–40% là ước lượng chủ quan của người dùng, không phải thời gian đo.
+    - Các ví dụ trong bài là ví dụ tổng hợp, vì dữ liệu gốc là dữ liệu nội bộ.
+- Liên quan: [13] (Gherkin do LLM sinh, đánh giá bằng người).
+
+## Nhóm 7. Truy vết yêu cầu tới test
+
+- [x] **Leon-Quinstedt, Lindgren, Yurdakul, Gomes de Oliveira Neto (AST 2026)** — `leonquinstedt2026restat`, doi:10.1145/3793654.3793746, không có arXiv. Bản đăng truy cập mở (CC BY 4.0). Nguồn tóm tắt: **toàn văn PDF bản đăng ACM**.
+  - Đóng góp: REST-at, công cụ mã nguồn mở dùng LLM sinh liên kết truy vết giữa yêu cầu (mô tả ngôn ngữ tự nhiên ngắn) và test thủ công mức hệ thống. Công cụ làm cùng một công ty tư vấn kiểm thử (Test Scouts).
+    - Cách làm: gửi cho LLM từng yêu cầu một, kèm toàn bộ bộ test; LLM trả về danh sách test kiểm yêu cầu đó. Mã định danh liên kết sẵn có bị xoá khỏi dữ liệu, để mô hình chỉ dựa vào nội dung.
+    - Hai câu hỏi nghiên cứu: loại LLM ảnh hưởng thế nào tới chất lượng liên kết (RQ1); thành phần prompt ảnh hưởng thế nào (RQ2).
+    - Dữ liệu có sẵn liên kết đúng để đối chiếu:
+      - GBGE, của một công ty năng lượng: 40 yêu cầu, 41 test, chỉ 2,8% số cặp có liên kết.
+      - BTHS, đặc tả Bluetooth Headset Profile 1.2: 8 yêu cầu, 16 test.
+    - So sánh 5 LLM: GPT-3.5, GPT-4, Mistral 7B, Mixtral 8x7B, Llama 3 70B. Mỗi mô hình chạy 30 lần, nhiệt độ 0,1.
+    - Kết quả:
+      - Trên GBGE, F1 khoảng 93–98% ở mọi mô hình; Llama 3 đạt recall 100%.
+      - Trên BTHS, F1 thấp hơn nhiều, khoảng 57–79%.
+      - Kích thước mô hình không có ảnh hưởng rõ; Mixtral và Llama 3 ổn định nhất.
+      - Cách viết prompt ảnh hưởng mạnh, và mỗi mô hình phản ứng khác nhau (thử 8 mẫu prompt). Ví dụ, GPT-3.5 với một mẫu prompt cho kết quả bằng 0 trên BTHS; chỉ đổi định dạng đầu ra là kết quả thay đổi hẳn.
+      - Lỗi thường gặp đến từ yêu cầu và mô tả test viết mơ hồ. Tác giả giải thích kết quả cao trên GBGE là nhờ công ty có quy chuẩn viết yêu cầu và test.
+    - Bài còn nêu khó khăn khi triển khai: chi phí, quản trị dữ liệu khi dùng mô hình thương mại, tài liệu thiếu của mô hình mở.
+    - Hướng tiếp theo tác giả nêu: truy vết yêu cầu tới mã nguồn, ví dụ unit test.
+  - Liên hệ:
+    - Bài khôi phục liên kết giữa yêu cầu và test đã có sẵn. Ở đề tài, liên kết được tạo ra ngay khi sinh: mỗi instance của Req2Test-Bench ghép một kịch bản Gherkin với test của nó, và đặc tả UT của công cụ BA tạo sinh có trường `verifies` trỏ về yêu cầu.
+    - Cách đối chiếu với liên kết đúng (precision, recall) của bài có thể dùng để kiểm xem test do LLM sinh còn truy vết được về đúng yêu cầu hay không.
+    - Bài chỉ đánh giá liên kết có đúng hay không, không đánh giá test có kiểm đúng yêu cầu hay không. Đó là phần đề tài đo bằng KillComplete.
+    - Tác giả nêu truy vết tới unit test là hướng tiếp theo; đề tài làm ở đúng mức unit test (đặc tả UT → test chạy được).
+    - Nhận xét "yêu cầu mơ hồ gây lỗi truy vết" khớp với Req2Test-Bench (yêu cầu thiếu đặc tả) và Ferreira et al. (chất lượng test phụ thuộc độ rõ của user story).
+  - Ghi chú khi trích:
+    - Hai bộ dữ liệu rất nhỏ (tổng 48 yêu cầu, 57 test). Tác giả tự nêu đây là giới hạn về khả năng khái quát.
+    - Các mô hình là phiên bản chạy trong tháng 5–7/2024.
+    - Tên tác giả theo bản đăng ACM, khớp với Crossref ("Nicole Leon-Quinstedt"). Trang research.chalmers.se ghi khác ("Nicole Andrea Quinstedt"); dùng theo bản đăng.
+
+## Nhóm 8. Thực nghiệm trong công nghiệp với test sinh bằng LLM
+
+- [x] **Ferreira, Viegas, Faria, Lima (AST 2025)** — `ferreira2025acceptance`, doi:10.1109/AST66626.2025.00007, arXiv:2504.07244. Nguồn tóm tắt: **toàn văn PDF bản arXiv v1**.
+  - Đóng góp: quy trình hai bước sinh test nghiệm thu cho ứng dụng web bằng GPT-4 Turbo, triển khai tại một đối tác ngành ô tô (Critical TechWorks).
+    - Bước 1, công cụ AutoUAT: từ tiêu đề và mô tả user story sinh kịch bản nghiệm thu bằng Gherkin.
+      - Workshop với 6 product owner: điểm chất lượng trung bình 8/10.
+      - Hai tháng dùng trong công ty: 166 lượt dùng, 65 lượt có phản hồi; 62/65 (95%) cho là hữu ích. Có người dùng nhờ công cụ mà nghĩ ra kịch bản lỗi chưa tính tới.
+    - Bước 2, công cụ Test Flow: từ user story, kịch bản Gherkin và HTML của trang (đã lược bỏ style, script), sinh script Cypress chạy được. Đánh giá trên 13 user story của một sản phẩm thương mại điện tử, ra 13 script với 50 test case (mỗi kịch bản Gherkin một test case):
+      - 100% đúng cú pháp; 60% phản ánh đúng kịch bản Gherkin ngay từ đầu.
+      - Trong 50 test case, 31 chạy thành công và 19 chạy không thành công.
+      - Phân loại cuối: 60% dùng được ngay, 24% cần thêm ngữ cảnh rồi sinh lại, 8% cần sửa nhỏ (dưới một dòng code), 8% lỗi phức tạp phải viết tay. Sau khi thêm ngữ cảnh và sửa nhỏ, 92% phản ánh đúng kịch bản.
+      - Một test trượt đã chỉ ra lỗi thật của ứng dụng: user story và Gherkin yêu cầu nút bị vô hiệu hoá, nhưng ứng dụng lại ẩn nút.
+      - Chất lượng test gắn với độ rõ và đủ ngữ cảnh của user story và Gherkin, không gắn với trang cụ thể.
+      - Chi phí trung bình 0,12 € cho mỗi script; prompt vào trung bình khoảng 9.500 token.
+      - Khảo sát 16 lập trình viên và Scrum Master: phản hồi tích cực, nhưng có băn khoăn về tích hợp CI/CD và bảo mật dữ liệu.
+  - Liên hệ:
+    - Cùng bối cảnh với đề tài: kịch bản Gherkin, sinh test chạy được, có đối tác công nghiệp.
+    - Bước 2 cho LLM xem HTML của trang, tương tự nhánh B của E1 cho xem code.
+    - Bài đánh giá test bằng việc đối chiếu tay với kịch bản Gherkin (test có phản ánh đúng kịch bản không) và mức độ hữu ích do người dùng cảm nhận. Bài không đo khả năng phát hiện lỗi một cách có hệ thống; chỉ có một ca tình cờ tìm ra lỗi. Đề tài bổ sung đúng phần này bằng KillComplete.
+    - Nhận xét "chất lượng test phụ thuộc độ rõ của user story và Gherkin" khớp với kết luận của Req2Test-Bench rằng yêu cầu thiếu đặc tả gây ra khoảng trống thông tin.
+  - Ghi chú khi trích:
+    - Tác giả tự nêu các hạn chế: chỉ một công ty có quy trình chất lượng tốt; cỡ mẫu nhỏ (13 user story cho Test Flow); đánh giá trong hai tháng; chỉ 65 trên 166 lượt dùng AutoUAT có phản hồi, nên kết quả có thể nghiêng về phía tích cực.
+    - Dữ liệu không công bố vì lý do bảo mật.
+    - Bài định nghĩa "complete" là "phủ hết các bước" của kịch bản, không phải phủ hết hành vi.
+
+## Nhóm 9. Code có lỗi và proxy metric với test do LLM sinh
+
+- [x] **Huang, Zhang, Harman, Du, Cui (ICSE 2026)** — `huang2026incorrect`, doi:10.1145/3744916.3764532, arXiv:2409.09464. Nguồn tóm tắt: **toàn văn PDF bản đăng ACM**.
+  - Đóng góp: so năm kiểu prompt (chỉ mô tả; mô tả + code đúng; mô tả + code sai; chỉ code đúng; chỉ code sai) trên 11 LLM, HumanEval/MBPP/APPS và 41 ví dụ thực tế (10 BugsInPy, 31 SWE-Bench).
+    - Mô tả + code đúng so với mô tả + code sai: độ chính xác của test cao hơn 57% (73,9% so với 47,1%), độ phủ dòng cao hơn 12%, tỷ lệ phát hiện lỗi cao hơn 24%.
+    - Ví dụ thực tế: chỉ code sai cho tỷ lệ phát hiện lỗi thấp hơn 47% so với chỉ code đúng (7,1% so với 13,5%).
+    - Chỉ mô tả cũng nằm trong nhóm tốt nhất về độ chính xác (Scott-Knott); tác giả khuyên khi không chắc code đúng thì chỉ đưa mô tả.
+    - Phần lớn test sai là do oracle sai, không do đầu vào sai.
+    - Không dùng mutation; lỗi lấy từ code sai do LLM sinh hoặc bản trước khi sửa.
+  - Liên hệ: gần nhất với RQ2 (nhánh A so với B, và E2). Khác đề tài: sinh test ở mức hàm bằng một lần gọi, đầu vào là đề bài hoặc docstring; đề tài dùng agent trên cả kho mã với kịch bản yêu cầu, đo bằng mutant của benchmark.
+
+- [x] **Zhao, Zhou, Cohen, Misguidance Effect (PACMSE 3, ISSTA 2026)** — `zhao2026misguidance`, doi:10.1145/3832204. Nguồn tóm tắt: **toàn văn PDF bản đăng ACM**.
+  - Đóng góp: định nghĩa "test bị dẫn sai" là test đạt trên bản lỗi nhưng hỏng trên bản đã sửa, và chỉ ra thước đo của Huang et al. đếm cả test đạt trên hai bản (hơn 90% số test đạt trên bản lỗi).
+    - 318 phương thức lỗi của Defects4J, 11 LLM (13 cấu hình). Đưa code lỗi: trung bình 137,69 test bị dẫn sai và 104,15 test phát hiện lỗi; đưa code đã sửa: 16,46 và 304,08.
+    - Đề xuất thay code bằng docstring đặc tả do LLM sinh từ code: test bị dẫn sai giảm còn 113,00, test phát hiện lỗi tăng lên 186,77. Đặt docstring cạnh code chỉ được 121,92 test phát hiện lỗi; bỏ code mà không có docstring thì nhiều test không khớp bản nào.
+    - Ưu thế vẫn giữ trong vòng sửa nhiều lượt theo phản hồi lỗi.
+  - Liên hệ: định nghĩa "test bị dẫn sai" chính là "oracle chép lỗi" mà E2 đo (RQ2). Kết quả thay code bằng đặc tả hỗ trợ giả thuyết của E1+ (A+). Khác đề tài: đặc tả của bài sinh từ code, đặc tả của công cụ BA tạo sinh sinh từ yêu cầu.
+
+- [x] **Zhao, Zhou, Cohen, Replicability Study (PACMSE 3, ISSTA 2026)** — `zhao2026coverage`, doi:10.1145/3832093. Nguồn tóm tắt: **toàn văn PDF bản đăng ACM**.
+  - Đóng góp: lặp lại Inozemtseva và Holmes (2014) và Papadakis et al. (2018) với hơn 100.000 test do 11 LLM sinh cho Defects4J.
+    - So giữa các mô hình, khi code đưa vào là bản đúng: độ phủ và raw mutation score tương quan vừa tới mạnh với tỷ lệ phát hiện lỗi thật (ví dụ branch coverage r = 0,861; raw mutation r = 0,863).
+    - Trong cùng một mô hình: tương quan yếu (thường dưới 0,2).
+    - Khi code đưa vào có lỗi: độ phủ tương quan yếu với việc phát hiện lỗi đó; mutation không áp dụng được.
+    - Kích thước bộ test không phải yếu tố gây nhiễu chính, khác với hai bài gốc.
+    - Hướng tiếp theo tác giả nêu: kiểm tra trong bối cảnh hộp đen, sinh test từ đặc tả ngôn ngữ tự nhiên mà không thấy cài đặt.
+  - Liên hệ: RQ3 nằm đúng hướng tiếp theo này. E1 chỉ dùng một mô hình, nên kết quả "trong cùng mô hình tương quan yếu" là mốc để so.
