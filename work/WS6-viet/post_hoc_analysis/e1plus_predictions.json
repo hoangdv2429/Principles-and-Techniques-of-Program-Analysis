@@ -1,0 +1,282 @@
+[
+  {
+    "run": "Aplus2",
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:58",
+    "source": "results/Aplus2/predictions/algorand-sdk.jsonl",
+    "line": 2,
+    "path_check_candidate": true,
+    "snippets": [
+      "10: import static org.assertj.core.api.Assertions.assertThat;",
+      "26:         assertThat(format).isEqualTo(\"msgpack\");",
+      "27:         assertThat(headerOnly).isIn(\"true\", \"false\");",
+      "31:     @Then(\"expect the path used to be {string}\")",
+      "32:     public void expectPath(String expectedPath) {",
+      "33:         assertThat(request).isNotNull();",
+      "34:         TestingUtils.verifyPathUrls(request.getRequestUrl(), expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/GetBlockPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.unit.utils.TestingUtils;\nimport com.algorand.algosdk.v2.client.algod.GetBlock;\nimport com.algorand.algosdk.v2.client.common.AlgodClient;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class GetBlockPathSteps {\n    private AlgodClient client;\n    private GetBlock request;\n\n    @Given(\"mock server recording request paths\")\n    public void preparePathRecording() {\n        // These path checks inspect the SDK URL without making a network call.\n        client = new AlgodClient(\"http://localhost\", 4001, \"\");\n        request = null;\n    }\n\n    @When(\"we make a Get Block call for round {long} with format {string} and header-only {string}\")\n    public void getBlock(Long round, String format, String headerOnly) {\n        // GetBlock selects msgpack itself and exposes no format setter.\n        assertThat(format).isEqualTo(\"msgpack\");\n        assertThat(headerOnly).isIn(\"true\", \"false\");\n        request = client.GetBlock(round).headerOnly(Boolean.valueOf(headerOnly));\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(request).isNotNull();\n        TestingUtils.verifyPathUrls(request.getRequestUrl(), expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus2",
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:153",
+    "source": "results/Aplus2/predictions/algorand-sdk.jsonl",
+    "line": 7,
+    "path_check_candidate": true,
+    "snippets": [
+      "9: import static org.assertj.core.api.Assertions.assertThat;",
+      "24:         requestUrl = client.GetBlockHash(round).getRequestUrl();",
+      "27:     @Then(\"expect the path used to be {string}\")",
+      "28:     public void expectPath(String expectedPath) {",
+      "29:         assertThat(requestUrl).isNotNull();",
+      "30:         TestingUtils.verifyPathUrls(requestUrl, expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/LookupBlockHashPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.unit.utils.TestingUtils;\nimport com.algorand.algosdk.v2.client.common.AlgodClient;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class LookupBlockHashPathSteps {\n    private AlgodClient client;\n    private String requestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void recordingRequestPaths() {\n        // Record generated request URLs without sending requests to a node.\n        client = new AlgodClient(\"http://localhost\", 4001, \"test-token\");\n        requestUrl = null;\n    }\n\n    @When(\"we make a Lookup Block Hash call against round {long}\")\n    public void lookupBlockHash(long round) {\n        requestUrl = client.GetBlockHash(round).getRequestUrl();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(requestUrl).isNotNull();\n        TestingUtils.verifyPathUrls(requestUrl, expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus2",
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:50",
+    "source": "results/Aplus2/predictions/algorand-sdk.jsonl",
+    "line": 10,
+    "path_check_candidate": true,
+    "snippets": [
+      "10: import static org.assertj.core.api.Assertions.assertThat;",
+      "26:         assertThat(format).isEqualTo(\"msgpack\");",
+      "27:         URI requestUrl = URI.create(client.GetBlock(round).getRequestUrl());",
+      "34:     @Then(\"expect the path used to be {string}\")",
+      "35:     public void expectPath(String expectedPath) {",
+      "36:         assertThat(recordedPath).isEqualTo(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/GetBlockPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.v2.client.common.AlgodClient;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.net.URI;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class GetBlockPathSteps {\n    private AlgodClient client;\n    private String recordedPath;\n\n    @Given(\"mock server recording request paths\")\n    public void preparePathRecording() {\n        // URL construction is sufficient for this path-only scenario; no HTTP call is needed.\n        client = new AlgodClient(\"http://localhost\", 4001, \"test-token\");\n        recordedPath = null;\n    }\n\n    @When(\"we make a Get Block call against block number {long} with format {string}\")\n    public void getBlock(long round, String format) {\n        // The Java SDK selects msgpack itself and exposes no format setter.\n        assertThat(format).isEqualTo(\"msgpack\");\n        URI requestUrl = URI.create(client.GetBlock(round).getRequestUrl());\n        recordedPath = requestUrl.getRawPath();\n        if (requestUrl.getRawQuery() != null) {\n            recordedPath += \"?\" + requestUrl.getRawQuery();\n        }\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(recordedPath).isEqualTo(expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus2",
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:34",
+    "source": "results/Aplus2/predictions/algorand-sdk.jsonl",
+    "line": 15,
+    "path_check_candidate": true,
+    "snippets": [
+      "18: import static org.assertj.core.api.Assertions.assertThat;",
+      "36:         requestUrl = query.getRequestUrl();",
+      "40:     @Then(\"expect the path used to be {string}\")",
+      "41:     public void expectPath(String expectedPath) {",
+      "42:         assertThat(algod.recordedUrl).isNotNull().isEqualTo(requestUrl);",
+      "48:         assertThat(path).isEqualTo(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/StatusAfterBlockSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.v2.client.common.AlgodClient;\nimport com.algorand.algosdk.v2.client.common.Query;\nimport com.squareup.okhttp.Call;\nimport com.squareup.okhttp.MediaType;\nimport com.squareup.okhttp.OkHttpClient;\nimport com.squareup.okhttp.Protocol;\nimport com.squareup.okhttp.Request;\nimport com.squareup.okhttp.Response;\nimport com.squareup.okhttp.ResponseBody;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.net.URI;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\npublic class StatusAfterBlockSteps {\n    private RecordingAlgodClient algod;\n    private String requestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws Exception {\n        algod = new RecordingAlgodClient();\n        requestUrl = null;\n    }\n\n    @When(\"we make a Status after Block call with round {long}\")\n    public void statusAfterBlock(long round) throws Exception {\n        Query query = algod.WaitForBlock(round);\n        requestUrl = query.getRequestUrl();\n        query.execute();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(algod.recordedUrl).isNotNull().isEqualTo(requestUrl);\n        URI uri = URI.create(requestUrl);\n        String path = uri.getRawPath();\n        if (uri.getRawQuery() != null) {\n            path += \"?\" + uri.getRawQuery();\n        }\n        assertThat(path).isEqualTo(expectedPath);\n    }\n\n    /** Replaces only the HTTP transport; SDK request construction stays intact. */\n    private static class RecordingAlgodClient extends AlgodClient {\n        private String recordedUrl;\n\n        RecordingAlgodClient() throws Exception {\n            super(\"http://localhost\", 8080, \"test-token\");\n            client = mock(OkHttpClient.class);\n            when(client.newCall(any(Request.class))).thenAnswer(invocation -> {\n                Request request = invocation.getArgument(0);\n                recordedUrl = request.urlString();\n                Response response = new Response.Builder()\n                        .request(request)\n                        .protocol(Protocol.HTTP_1_1)\n                        .code(200)\n                        .message(\"OK\")\n                        .body(ResponseBody.create(MediaType.parse(\"application/json\"), \"{}\"))\n                        .build();\n                Call call = mock(Call.class);\n                when(call.execute()).thenReturn(response);\n                return call;\n            });\n        }\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus2",
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+    "source": "results/Aplus2/predictions/algorand-sdk.jsonl",
+    "line": 17,
+    "path_check_candidate": true,
+    "snippets": [
+      "11: import static org.assertj.core.api.Assertions.assertThat;",
+      "31:         URI url = URI.create(request.getRequestUrl());",
+      "38:     @Then(\"expect the path used to be {string}\")",
+      "39:     public void expectPath(String expectedPath) {",
+      "40:         assertThat(requestPath).isEqualTo(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/GetApplicationBoxesPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.v2.client.algod.GetApplicationBoxes;\nimport com.algorand.algosdk.v2.client.common.AlgodClient;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.net.URI;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class GetApplicationBoxesPathSteps {\n    private AlgodClient client;\n    private String requestPath;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() {\n        // Path tests inspect the generated URL without making a network request.\n        client = new AlgodClient(\"http://localhost\", 4001, \"test-token\");\n        requestPath = null;\n    }\n\n    @When(\"we make a GetApplicationBoxes call for applicationID {long} with max {long}\")\n    public void getApplicationBoxes(long applicationId, long max) {\n        GetApplicationBoxes request = client.GetApplicationBoxes(applicationId);\n        if (max != 0) {\n            request = request.max(max);\n        }\n\n        URI url = URI.create(request.getRequestUrl());\n        requestPath = url.getRawPath();\n        if (url.getRawQuery() != null) {\n            requestPath += \"?\" + url.getRawQuery();\n        }\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(requestPath).isEqualTo(expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus2",
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:83",
+    "source": "results/Aplus2/predictions/algorand-sdk.jsonl",
+    "line": 20,
+    "path_check_candidate": true,
+    "snippets": [
+      "11: import static org.assertj.core.api.Assertions.assertThat;",
+      "29:                 .getRequestUrl();",
+      "32:     @Then(\"expect the path used to be {string}\")",
+      "33:     public void expectPath(String expectedPath) {",
+      "34:         assertThat(recordedRequestUrl).isNotNull();",
+      "40:         assertThat(actualPath).isEqualTo(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/ApplicationBoxPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.unit.utils.ClientMocker;\nimport com.algorand.algosdk.v2.client.common.AlgodClient;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.net.URI;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class ApplicationBoxPathSteps {\n    private AlgodClient client;\n    private String recordedRequestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws IllegalAccessException {\n        client = new AlgodClient(\"http://localhost\", 4001, \"\");\n        ClientMocker.infect(client);\n        recordedRequestUrl = null;\n    }\n\n    @When(\"we make a GetApplicationBoxByName call for applicationID {long} with encoded box name {string}\")\n    public void getApplicationBoxByName(long applicationId, String encodedBoxName) {\n        // Inspect the SDK's request URL without sending an HTTP request.\n        recordedRequestUrl = client.GetApplicationBoxByName(applicationId)\n                .name(encodedBoxName)\n                .getRequestUrl();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(recordedRequestUrl).isNotNull();\n        URI requestUri = URI.create(recordedRequestUrl);\n        String actualPath = requestUri.getRawPath();\n        if (requestUri.getRawQuery() != null) {\n            actualPath += \"?\" + requestUri.getRawQuery();\n        }\n        assertThat(actualPath).isEqualTo(expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:79",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 1,
+    "path_check_candidate": true,
+    "snippets": [
+      "11: import static org.assertj.core.api.Assertions.assertThat;",
+      "29:     @Then(\"expect the path used to be {string}\")",
+      "30:     public void expectPath(String expectedPath) {",
+      "31:         assertThat(query).as(\"asset lookup query\").isNotNull();",
+      "32:         TestingUtils.verifyPathUrls(query.getRequestUrl(), expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/IndexerClientPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.unit.utils.ClientMocker;\nimport com.algorand.algosdk.unit.utils.TestingUtils;\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.common.Query;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class IndexerClientPathSteps {\n    private IndexerClient client;\n    private Query query;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws IllegalAccessException {\n        client = new IndexerClient(\"http://localhost\", 8980, \"\");\n        ClientMocker.infect(client);\n        query = null;\n    }\n\n    @When(\"we make a Lookup Asset by ID call against asset index {long}\")\n    public void lookupAssetById(long index) {\n        query = client.lookupAssetByID(index);\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(query).as(\"asset lookup query\").isNotNull();\n        TestingUtils.verifyPathUrls(query.getRequestUrl(), expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:100",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 2,
+    "path_check_candidate": true,
+    "snippets": [
+      "19: import static org.assertj.core.api.Assertions.assertThat;",
+      "52:         assertThat(onlineOnly).isIn(\"true\", \"false\");",
+      "55:         requestUrl = query.getRequestUrl();",
+      "59:     @Then(\"expect the path used to be {string}\")",
+      "60:     public void expectPathUsed(String expectedPath) {",
+      "61:         assertThat(requestUrl).isNotNull();",
+      "67:         assertThat(path).isEqualTo(expectedPath);",
+      "68:         assertThat(recordedPaths).containsExactly(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/SearchAccountsOnlineOnlySteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.indexer.SearchForAccounts;\nimport com.sun.net.httpserver.HttpServer;\nimport io.cucumber.java.After;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.io.IOException;\nimport java.io.OutputStream;\nimport java.net.InetSocketAddress;\nimport java.net.URI;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Queue;\nimport java.util.concurrent.ConcurrentLinkedQueue;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class SearchAccountsOnlineOnlySteps {\n    private final Queue<String> recordedPaths = new ConcurrentLinkedQueue<>();\n    private HttpServer server;\n    private IndexerClient client;\n    private String requestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws IOException {\n        recordedPaths.clear();\n        requestUrl = null;\n        server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        server.createContext(\"/\", exchange -> {\n            recordedPaths.add(exchange.getRequestURI().toString());\n            byte[] response = \"{\\\"accounts\\\":[],\\\"current-round\\\":0}\"\n                    .getBytes(StandardCharsets.UTF_8);\n            try {\n                exchange.getResponseHeaders().set(\"Content-Type\", \"application/json\");\n                exchange.sendResponseHeaders(200, response.length);\n                try (OutputStream body = exchange.getResponseBody()) {\n                    body.write(response);\n                }\n            } finally {\n                exchange.close();\n            }\n        });\n        server.start();\n        client = new IndexerClient(\"http://127.0.0.1\", server.getAddress().getPort(), \"\");\n    }\n\n    @When(\"we make a Search Accounts call with onlineOnly {string}\")\n    public void searchAccountsWithOnlineOnly(String onlineOnly) throws Exception {\n        assertThat(onlineOnly).isIn(\"true\", \"false\");\n        SearchForAccounts query = client.searchForAccounts()\n                .onlineOnly(Boolean.valueOf(onlineOnly));\n        requestUrl = query.getRequestUrl();\n        query.execute();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPathUsed(String expectedPath) {\n        assertThat(requestUrl).isNotNull();\n        URI uri = URI.create(requestUrl);\n        String path = uri.getRawPath();\n        if (uri.getRawQuery() != null) {\n            path += \"?\" + uri.getRawQuery();\n        }\n        assertThat(path).isEqualTo(expectedPath);\n        assertThat(recordedPaths).containsExactly(expectedPath);\n    }\n\n    @After\n    public void stopMockServer() {\n        if (server != null) {\n            server.stop(0);\n            server = null;\n        }\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:18",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 3,
+    "path_check_candidate": true,
+    "snippets": [
+      "19: import static org.assertj.core.api.Assertions.assertThat;",
+      "99:         assertThat(query.execute().isSuccessful()).isTrue();",
+      "102:     @Then(\"expect the path used to be {string}\")",
+      "103:     public void expectThePathUsedToBe(String expectedPath) {",
+      "104:         assertThat(query).isNotNull();",
+      "105:         TestingUtils.verifyPathUrls(query.getRequestUrl(), expectedPath);",
+      "106:         assertThat(recordedPath).as(\"request received by mock server\").isNotNull();",
+      "107:         TestingUtils.verifyPathUrls(\"http://127.0.0.1\" + recordedPath, expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/IndexerAssetTransactionPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.crypto.Address;\nimport com.algorand.algosdk.unit.utils.TestingUtils;\nimport com.algorand.algosdk.util.Encoder;\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.common.Utils;\nimport com.algorand.algosdk.v2.client.indexer.LookupAssetTransactions;\nimport com.algorand.algosdk.v2.client.model.Enums;\nimport com.sun.net.httpserver.HttpServer;\nimport io.cucumber.java.After;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.net.InetSocketAddress;\nimport java.nio.charset.StandardCharsets;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class IndexerAssetTransactionPathSteps {\n    private HttpServer server;\n    private IndexerClient client;\n    private LookupAssetTransactions query;\n    private volatile String recordedPath;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws Exception {\n        server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        server.createContext(\"/\", exchange -> {\n            recordedPath = exchange.getRequestURI().toASCIIString();\n            byte[] response = \"{}\".getBytes(StandardCharsets.UTF_8);\n            exchange.getResponseHeaders().set(\"Content-Type\", \"application/json\");\n            exchange.sendResponseHeaders(200, response.length);\n            try {\n                exchange.getResponseBody().write(response);\n            } finally {\n                exchange.close();\n            }\n        });\n        server.start();\n        client = new IndexerClient(\"http://127.0.0.1\", server.getAddress().getPort(), \"\");\n    }\n\n    @When(\"we make a Lookup Asset Transactions call against asset index {long} with NotePrefix {string} TxType {string} SigType {string} txid {string} round {long} minRound {long} maxRound {long} limit {long} beforeTime {string} afterTime {string} currencyGreaterThan {long} currencyLessThan {long} address {string} addressRole {string} ExcluseCloseTo {string}\")\n    public void lookupAssetTransactions(\n            long index, String notePrefixB64, String txType, String sigType, String txid,\n            long round, long minRound, long maxRound, long limit,\n            String beforeTime, String afterTime, long currencyGreaterThan,\n            long currencyLessThan, String address, String addressRole,\n            String excludeCloseTo) throws Exception {\n        query = client.lookupAssetTransactions(index);\n\n        // Zero is an explicit lower currency bound in every example.\n        query.currencyGreaterThan(currencyGreaterThan);\n        if (currencyLessThan != 0) {\n            query.currencyLessThan(currencyLessThan);\n        }\n        if (round != 0) {\n            query.round(round);\n        }\n        if (minRound != 0) {\n            query.minRound(minRound);\n        }\n        if (maxRound != 0) {\n            query.maxRound(maxRound);\n        }\n        if (limit != 0) {\n            query.limit(limit);\n        }\n        if (!notePrefixB64.isEmpty()) {\n            query.notePrefix(Encoder.decodeFromBase64(notePrefixB64));\n        }\n        if (!txType.isEmpty()) {\n            query.txType(Enums.TxType.forValue(txType));\n        }\n        if (!sigType.isEmpty()) {\n            query.sigType(Enums.SigType.forValue(sigType));\n        }\n        if (!txid.isEmpty()) {\n            query.txid(txid);\n        }\n        if (!beforeTime.isEmpty()) {\n            query.beforeTime(Utils.parseDate(beforeTime));\n        }\n        if (!afterTime.isEmpty()) {\n            query.afterTime(Utils.parseDate(afterTime));\n        }\n        if (!address.isEmpty()) {\n            query.address(new Address(address));\n        }\n        if (!addressRole.isEmpty()) {\n            query.addressRole(Enums.AddressRole.forValue(addressRole));\n        }\n        if (!excludeCloseTo.isEmpty()) {\n            query.excludeCloseTo(Boolean.valueOf(excludeCloseTo));\n        }\n\n        assertThat(query.execute().isSuccessful()).isTrue();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectThePathUsedToBe(String expectedPath) {\n        assertThat(query).isNotNull();\n        TestingUtils.verifyPathUrls(query.getRequestUrl(), expectedPath);\n        assertThat(recordedPath).as(\"request received by mock server\").isNotNull();\n        TestingUtils.verifyPathUrls(\"http://127.0.0.1\" + recordedPath, expectedPath);\n    }\n\n    @After\n    public void stopMockServer() {\n        if (server != null) {\n            server.stop(0);\n        }\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:238",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 4,
+    "path_check_candidate": true,
+    "snippets": [
+      "12: import static org.assertj.core.api.Assertions.assertThat;",
+      "49:         requestUrl = query.getRequestUrl();",
+      "52:     @Then(\"expect the path used to be {string}\")",
+      "53:     public void expectPathUsedToBe(String expectedPath) {",
+      "54:         assertThat(requestUrl).isNotNull();",
+      "55:         TestingUtils.verifyPathUrls(requestUrl, expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/IndexerApplicationLogsPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.crypto.Address;\nimport com.algorand.algosdk.unit.utils.ClientMocker;\nimport com.algorand.algosdk.unit.utils.TestingUtils;\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.indexer.LookupApplicationLogsByID;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class IndexerApplicationLogsPathSteps {\n    private IndexerClient client;\n    private String requestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws Exception {\n        client = new IndexerClient(\"http://localhost\", 4001, \"\");\n        ClientMocker.infect(client);\n        requestUrl = null;\n    }\n\n    @When(\"we make a LookupApplicationLogsByID call with applicationID {long} limit {long} minRound {long} maxRound {long} nextToken {string} sender {string} and txID {string}\")\n    public void lookupApplicationLogsById(Long applicationId, Long limit,\n                                          Long minRound, Long maxRound,\n                                          String nextToken, String senderAddr,\n                                          String txid) throws Exception {\n        LookupApplicationLogsByID query = client.lookupApplicationLogsByID(applicationId);\n        if (TestingUtils.notEmpty(limit)) {\n            query.limit(limit);\n        }\n        if (TestingUtils.notEmpty(minRound)) {\n            query.minRound(minRound);\n        }\n        if (TestingUtils.notEmpty(maxRound)) {\n            query.maxRound(maxRound);\n        }\n        if (TestingUtils.notEmpty(nextToken)) {\n            query.next(nextToken);\n        }\n        if (TestingUtils.notEmpty(senderAddr)) {\n            query.senderAddress(new Address(senderAddr));\n        }\n        if (TestingUtils.notEmpty(txid)) {\n            query.txid(txid);\n        }\n        requestUrl = query.getRequestUrl();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPathUsedToBe(String expectedPath) {\n        assertThat(requestUrl).isNotNull();\n        TestingUtils.verifyPathUrls(requestUrl, expectedPath);\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:262",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 5,
+    "path_check_candidate": true,
+    "snippets": [
+      "20: import static org.assertj.core.api.Assertions.assertThat;",
+      "74:         queryPath = pathAndQuery(query.getRequestUrl());",
+      "78:     @Then(\"expect the path used to be {string}\")",
+      "79:     public void expectPathUsedToBe(String expectedPath) {",
+      "80:         assertThat(queryPath).isEqualTo(expectedPath);",
+      "81:         assertThat(recordedPath).isEqualTo(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/LookupAccountCreatedAssetsPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.crypto.Address;\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.indexer.LookupAccountCreatedAssets;\nimport com.squareup.okhttp.Call;\nimport com.squareup.okhttp.MediaType;\nimport com.squareup.okhttp.OkHttpClient;\nimport com.squareup.okhttp.Protocol;\nimport com.squareup.okhttp.Request;\nimport com.squareup.okhttp.Response;\nimport com.squareup.okhttp.ResponseBody;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\nimport org.apache.commons.lang3.reflect.FieldUtils;\n\nimport java.net.URI;\n\nimport static org.assertj.core.api.Assertions.assertThat;\nimport static org.mockito.ArgumentMatchers.any;\nimport static org.mockito.Mockito.mock;\nimport static org.mockito.Mockito.when;\n\npublic class LookupAccountCreatedAssetsPathSteps {\n    private IndexerClient indexer;\n    private String recordedPath;\n    private String queryPath;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() throws Exception {\n        recordedPath = null;\n        queryPath = null;\n        indexer = new IndexerClient(\"http://localhost\", 8080, \"\");\n        OkHttpClient transport = mock(OkHttpClient.class);\n        FieldUtils.writeField(indexer, \"client\", transport, true);\n\n        when(transport.newCall(any(Request.class))).thenAnswer(invocation -> {\n            Request request = invocation.getArgument(0);\n            recordedPath = pathAndQuery(request.urlString());\n            Response response = new Response.Builder()\n                    .request(request)\n                    .protocol(Protocol.HTTP_1_1)\n                    .code(200)\n                    .message(\"OK\")\n                    .body(ResponseBody.create(MediaType.parse(\"application/json\"),\n                            \"{\\\"assets\\\":[],\\\"current-round\\\":1}\"))\n                    .build();\n            Call call = mock(Call.class);\n            when(call.execute()).thenReturn(response);\n            return call;\n        });\n    }\n\n    @When(\"we make a LookupAccountCreatedAssets call with accountID {string} assetID {long} includeAll {string} limit {long} next {string}\")\n    public void lookupAccountCreatedAssets(String accountId, long assetId,\n                                          String includeAll, long limit, String next)\n            throws Exception {\n        LookupAccountCreatedAssets query =\n                indexer.lookupAccountCreatedAssets(new Address(accountId));\n        // These examples use zero, false and empty strings for omitted filters.\n        if (assetId != 0) {\n            query.assetId(assetId);\n        }\n        if (Boolean.parseBoolean(includeAll)) {\n            query.includeAll(true);\n        }\n        if (limit != 0) {\n            query.limit(limit);\n        }\n        if (!next.isEmpty()) {\n            query.next(next);\n        }\n        queryPath = pathAndQuery(query.getRequestUrl());\n        query.execute();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPathUsedToBe(String expectedPath) {\n        assertThat(queryPath).isEqualTo(expectedPath);\n        assertThat(recordedPath).isEqualTo(expectedPath);\n    }\n\n    private static String pathAndQuery(String url) {\n        URI uri = URI.create(url);\n        return uri.getRawPath()\n                + (uri.getRawQuery() == null ? \"\" : \"?\" + uri.getRawQuery());\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:276",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 6,
+    "path_check_candidate": true,
+    "snippets": [
+      "15: import static org.assertj.core.api.Assertions.assertThat;",
+      "47:         requestUrl = query.getRequestUrl();",
+      "50:     @Then(\"expect the path used to be {string}\")",
+      "51:     public void expectPathUsedToBe(String expectedPath) {",
+      "52:         assertThat(requestUrl).as(\"generated request URL\").isNotNull();",
+      "54:         URI expected = URI.create(expectedPath);",
+      "55:         assertThat(actual.getRawPath()).isEqualTo(expected.getRawPath());",
+      "56:         assertThat(queryParameters(actual))"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/IndexerAccountAppLocalStatesPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.crypto.Address;\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.indexer.LookupAccountAppLocalStates;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.net.URI;\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class IndexerAccountAppLocalStatesPathSteps {\n    private IndexerClient indexer;\n    private String requestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() {\n        // These path tests inspect the SDK's generated request URL directly.\n        // No HTTP response or running indexer is needed.\n        indexer = new IndexerClient(\"http://localhost\", 8080, \"\");\n        requestUrl = null;\n    }\n\n    @When(\"we make a LookupAccountAppLocalStates call with accountID {string} applicationID {long} includeAll {string} limit {long} next {string}\")\n    public void lookupAccountAppLocalStates(String accountId, long applicationId,\n                                            String includeAll, long limit,\n                                            String next) throws Exception {\n        LookupAccountAppLocalStates query =\n                indexer.lookupAccountAppLocalStates(new Address(accountId));\n        if (applicationId != 0) {\n            query = query.applicationId(applicationId);\n        }\n        if (Boolean.parseBoolean(includeAll)) {\n            query = query.includeAll(true);\n        }\n        if (limit != 0) {\n            query = query.limit(limit);\n        }\n        if (!next.isEmpty()) {\n            query = query.next(next);\n        }\n        requestUrl = query.getRequestUrl();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPathUsedToBe(String expectedPath) {\n        assertThat(requestUrl).as(\"generated request URL\").isNotNull();\n        URI actual = URI.create(requestUrl);\n        URI expected = URI.create(expectedPath);\n        assertThat(actual.getRawPath()).isEqualTo(expected.getRawPath());\n        assertThat(queryParameters(actual))\n                .containsExactlyInAnyOrderElementsOf(queryParameters(expected));\n    }\n\n    private static List<String> queryParameters(URI uri) {\n        String query = uri.getRawQuery();\n        return query == null ? Collections.emptyList() : Arrays.asList(query.split(\"&\", -1));\n    }\n}\n"
+      }
+    ]
+  },
+  {
+    "run": "Aplus",
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:62",
+    "source": "results/Aplus/predictions/algorand-sdk.jsonl",
+    "line": 7,
+    "path_check_candidate": true,
+    "snippets": [
+      "17: import static org.assertj.core.api.Assertions.assertThat;",
+      "32:         requestUrl = lookup.getRequestUrl();",
+      "36:     @Then(\"expect the path used to be {string}\")",
+      "37:     public void expectPath(String expectedPath) {",
+      "38:         assertThat(requestUrl).isNotNull();",
+      "40:         assertThat(url).isNotNull();",
+      "41:         assertThat(pathAndQuery(url)).isEqualTo(expectedPath);",
+      "42:         assertThat(indexer.recordedPaths).containsExactly(expectedPath);"
+    ],
+    "files": [
+      {
+        "path": "src/test/java/com/algorand/algosdk/unit/IndexerLookupBlockPathSteps.java",
+        "content": "package com.algorand.algosdk.unit;\n\nimport com.algorand.algosdk.v2.client.common.IndexerClient;\nimport com.algorand.algosdk.v2.client.indexer.LookupBlock;\nimport com.squareup.okhttp.HttpUrl;\nimport com.squareup.okhttp.MediaType;\nimport com.squareup.okhttp.Protocol;\nimport com.squareup.okhttp.Response;\nimport com.squareup.okhttp.ResponseBody;\nimport io.cucumber.java.en.Given;\nimport io.cucumber.java.en.Then;\nimport io.cucumber.java.en.When;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\npublic class IndexerLookupBlockPathSteps {\n    private RecordingIndexerClient indexer;\n    private String requestUrl;\n\n    @Given(\"mock server recording request paths\")\n    public void mockServerRecordingRequestPaths() {\n        indexer = new RecordingIndexerClient();\n        requestUrl = null;\n    }\n\n    @When(\"we make a Lookup Block call against round {long}\")\n    public void lookupBlock(long round) throws Exception {\n        LookupBlock lookup = indexer.lookupBlock(Long.valueOf(round));\n        requestUrl = lookup.getRequestUrl();\n        lookup.execute();\n    }\n\n    @Then(\"expect the path used to be {string}\")\n    public void expectPath(String expectedPath) {\n        assertThat(requestUrl).isNotNull();\n        HttpUrl url = HttpUrl.parse(requestUrl);\n        assertThat(url).isNotNull();\n        assertThat(pathAndQuery(url)).isEqualTo(expectedPath);\n        assertThat(indexer.recordedPaths).containsExactly(expectedPath);\n    }\n\n    private static String pathAndQuery(HttpUrl url) {\n        String query = url.encodedQuery();\n        return url.encodedPath() + (query == null ? \"\" : \"?\" + query);\n    }\n\n    /** Supplies a response in memory while recording the SDK's actual request. */\n    private static final class RecordingIndexerClient extends IndexerClient {\n        private final List<String> recordedPaths = new ArrayList<>();\n\n        private RecordingIndexerClient() {\n            super(\"http://localhost\", 4001, \"test-token\");\n            client.interceptors().add(chain -> {\n                recordedPaths.add(pathAndQuery(chain.request().httpUrl()));\n                return new Response.Builder()\n                        .request(chain.request())\n                        .protocol(Protocol.HTTP_1_1)\n                        .code(200)\n                        .message(\"OK\")\n                        .body(ResponseBody.create(MediaType.parse(\"application/json\"), \"{}\"))\n                        .build();\n            });\n        }\n    }\n}\n"
+      }
+    ]
+  }
+]

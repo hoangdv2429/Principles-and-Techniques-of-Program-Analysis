@@ -1,0 +1,54 @@
+[
+  {
+    "run": "E1",
+    "branch": "A",
+    "quota_sessions": 178,
+    "linked_instances": 171,
+    "available_sessions": 0,
+    "sessions_running_tests": null,
+    "sessions_receiving_failure": null,
+    "sessions_editing_after_failure": null,
+    "sessions_failure_to_pass": null,
+    "context_table_repairs": null,
+    "note": "NULL = not adjudicated; never infer zero from missing logs. See execution_candidates.json on a machine with sessions."
+  },
+  {
+    "run": "E1",
+    "branch": "B",
+    "quota_sessions": 179,
+    "linked_instances": 177,
+    "available_sessions": 0,
+    "sessions_running_tests": null,
+    "sessions_receiving_failure": null,
+    "sessions_editing_after_failure": null,
+    "sessions_failure_to_pass": null,
+    "context_table_repairs": null,
+    "note": "NULL = not adjudicated; never infer zero from missing logs. See execution_candidates.json on a machine with sessions."
+  },
+  {
+    "run": "E1r2",
+    "branch": "A",
+    "quota_sessions": 190,
+    "linked_instances": 180,
+    "available_sessions": 0,
+    "sessions_running_tests": null,
+    "sessions_receiving_failure": null,
+    "sessions_editing_after_failure": null,
+    "sessions_failure_to_pass": null,
+    "context_table_repairs": null,
+    "note": "NULL = not adjudicated; never infer zero from missing logs. See execution_candidates.json on a machine with sessions."
+  },
+  {
+    "run": "E1r2",
+    "branch": "B",
+    "quota_sessions": 179,
+    "linked_instances": 178,
+    "available_sessions": 0,
+    "sessions_running_tests": null,
+    "sessions_receiving_failure": null,
+    "sessions_editing_after_failure": null,
+    "sessions_failure_to_pass": null,
+    "context_table_repairs": null,
+    "note": "NULL = not adjudicated; never infer zero from missing logs. See execution_candidates.json on a machine with sessions."
+  }
+]

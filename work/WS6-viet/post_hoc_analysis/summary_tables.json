@@ -1,0 +1,68 @@
+{
+  "e1": [
+    {
+      "run": "E1",
+      "branch": "A",
+      "instances": 180,
+      "passed": 158,
+      "kill_complete": 86,
+      "outcome_pass": 158,
+      "outcome_assertion_failure": 22,
+      "pass_rate": 0.8777777777777778,
+      "kc_given_pass": 0.5443037974683544,
+      "context_table_log_mentions": 18,
+      "context_table_nonetype_tracebacks": 17
+    },
+    {
+      "run": "E1",
+      "branch": "B",
+      "instances": 180,
+      "passed": 173,
+      "kill_complete": 94,
+      "outcome_pass": 173,
+      "outcome_assertion_failure": 7,
+      "pass_rate": 0.9611111111111111,
+      "kc_given_pass": 0.5433526011560693,
+      "context_table_log_mentions": 7,
+      "context_table_nonetype_tracebacks": 5
+    },
+    {
+      "run": "E1r2",
+      "branch": "A",
+      "instances": 180,
+      "passed": 159,
+      "kill_complete": 90,
+      "outcome_pass": 159,
+      "outcome_assertion_failure": 21,
+      "pass_rate": 0.8833333333333333,
+      "kc_given_pass": 0.5660377358490566,
+      "context_table_log_mentions": 16,
+      "context_table_nonetype_tracebacks": 14
+    },
+    {
+      "run": "E1r2",
+      "branch": "B",
+      "instances": 180,
+      "passed": 171,
+      "kill_complete": 99,
+      "outcome_pass": 171,
+      "outcome_assertion_failure": 9,
+      "pass_rate": 0.95,
+      "kc_given_pass": 0.5789473684210527,
+      "context_table_log_mentions": 9,
+      "context_table_nonetype_tracebacks": 8
+    }
+  ],
+  "path_predictions": [
+    {
+      "run": "Aplus",
+      "number": 7,
+      "path_check_candidates": 7
+    },
+    {
+      "run": "Aplus2",
+      "number": 6,
+      "path_check_candidates": 6
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+instance_id,mutant_id,file,line,original,mutated,requirement,prediction_comparison,session_timeline,status
+python-docx/features/run-access-inner-content.feature:23,f9eb1bfd512c7879,src/docx/oxml/text/run.py,188,"return ""\n"" if self.type == ""textWrapping"" else """"",return None,"  Scenario: Run.text contains the text content of the run
+    Given a run having mixed text content
+     Then run.text contains the text content of the run",NOT_READ_LOCKED,NOT_READ_LOCKED,INCONCLUSIVE
+algorand-sdk/features/unit/program_sanity_check.feature:3,66424666d8e4e958,src/main/java/com/algorand/algosdk/crypto/LogicsigSignature.java,53,return isBreakLine || isStdPrintable;,return false;,"  Scenario Outline: Read a slice of bytes and heuristically decide if it look like program bytes
+    Given a base64 encoded program bytes for heuristic sanity check ""<bytes>""
+    When I start heuristic sanity check over the bytes
+    Then if the heuristic sanity check throws an error, the error contains ""<error>""",NOT_READ_LOCKED,NOT_READ_LOCKED,INCONCLUSIVE
+algorand-sdk/features/unit/feetest.feature:7,665b154cdec57319,src/main/java/com/algorand/algosdk/builder/transaction/ApplicationCreateTransactionBuilder.java,71,0,1,"  Scenario Outline: App Call Fee Test
+    When I build an application transaction with operation ""<operation>"", application-id <application-id>, sender ""<sender>"", approval-program ""<approval-prog-file>"", clear-program ""<clear-prog-file>"", global-bytes <global-bytes>, global-ints <global-ints>, local-bytes <local-bytes>, local-ints <local-ints>, app-args ""<app-args>"", foreign-apps ""<foreign-apps>"", foreign-assets ""<foreign-assets>"", app-accounts ""<app-accounts>"", fee <fee>, first-valid <first-valid>, last-valid <last-valid>, genesis-hash ""<genesis-hash>"", extra-pages <extra-pages>, boxes """"
+    And sign the transaction
+    Then fee field is in txn
+    When I build an application transaction with operation ""<operation>"", application-id <application-id>, sender ""<sender>"", approval-program ""<approval-prog-file>"", clear-program ""<clear-prog-file>"", global-bytes <global-bytes>, global-ints <global-ints>, local-bytes <local-bytes>, local-ints <local-ints>, app-args ""<app-args>"", foreign-apps ""<foreign-apps>"", foreign-assets ""<foreign-assets>"", app-accounts ""<app-accounts>"", fee 0, first-valid <first-valid>, last-valid <last-valid>, genesis-hash ""<genesis-hash>"", extra-pages <extra-pages>, boxes """"
+    And sign the transaction
+    Then fee field not in txn",NOT_READ_LOCKED,NOT_READ_LOCKED,INCONCLUSIVE
+algorand-sdk/features/unit/transactions.feature:45,01e2ed391d52afdd,src/main/java/com/algorand/algosdk/transaction/Transaction.java,427,&&,||,"  Scenario Outline: Payment Transaction Tests
+    Given suggested transaction parameters fee <fee>, flat-fee ""<flat-fee>"", first-valid <first-valid>, last-valid <last-valid>, genesis-hash ""<genesis-hash>"", genesis-id ""<genesis-id>""
+    When I build a payment transaction with sender ""<sender>"", receiver ""<receiver>"", amount <amount>, close remainder to ""<close_remainder_to>""
+    And sign the transaction
+    Then the base64 encoded signed transaction should equal ""<golden>""
+    And the decoded transaction should equal the original",NOT_READ_LOCKED,NOT_READ_LOCKED,INCONCLUSIVE
