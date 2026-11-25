@@ -1,0 +1,18 @@
+--- prompt-goc
++++ prompt-e2p
+@@ -1,4 +1,4 @@
+-All behave test code has been removed from the python-docx repository. Write the Python step-definition code that makes ONE scenario run and pass against the unmodified production code.
++All behave test code has been removed from the python-docx repository. Write the Python step-definition code that makes ONE scenario run against the unmodified production code and checks exactly what the scenario requires. The Gherkin scenario is the specification and the oracle. The production code may contain bugs. If the code's behaviour contradicts the scenario, keep the assertion the scenario requires; do not change inputs, expected values or steps to make the test pass.
+ 
+ Feature: Remove the content of a run
+   In order to edit the content of a run while preserving its formatting
+@@ -34,7 +34,7 @@
+ 
+ You write executable behave test code for the python-docx library for reading and writing Word .docx files (Python 3.12, lxml).
+ 
+-All test code has been removed from the repository. Given one Gherkin scenario, produce the Python step-definition code that makes exactly that scenario run and pass against the unmodified production code.
++All test code has been removed from the repository. Given one Gherkin scenario, produce the Python step-definition code that makes exactly that scenario run against the unmodified production code and checks exactly what the scenario requires.
+ 
+ Facts about the environment you cannot see:
+ 
+
