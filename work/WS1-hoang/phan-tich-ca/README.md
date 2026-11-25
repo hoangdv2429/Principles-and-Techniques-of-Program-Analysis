@@ -42,3 +42,9 @@ python3 -B work/WS1-hoang/phan-tich-ca/chay_thu.py dem     # mọi máy; ghi l�
 AI máy chính (Claude Code, Claude Opus 5.5) viết `chay_thu.py` và chạy hai bước để sinh `phien_chay_thu.tsv`, `chay_thu.md`. Hoàng duyệt định nghĩa "chạy được" và câu chữ trước khi đưa lên slide.
 
 Phân loại nguyên nhân lượt trượt không làm ở đây: đó là Việc 4 của Hiền (`PHAN_CONG.md`). Bảng này là đầu vào cho việc đó.
+
+## Các script khác trong thư mục
+
+Phân tích ca E1, E1+, E2 (24–25/11, phiên claude.ai của Hoàng, chưa commit): `e1_luot_truot.py`, `e1_dat_chua_kc.py`,
+`paths_execute.py`, `e2_chinh_test.py`, `aplus_theo_feature.py`, `cong_cu_ba_duong_dan.py`, `repro_context_table.py`,
+`tao_ket_qua.py`, `common.py`; đầu ra ở `ket_qua.md`. Mô tả, tóm tắt quan sát và bảng kiểm 7 suy đoán: `kiem_suy_doan.md`.
