@@ -47,11 +47,15 @@ def sandbox_norun(orig):
     def wrapped(setup, args, command, net, start, hide):
         extra = []
         for b in setup["binds"]:
-            if os.path.isdir(os.path.join(b["source"], BEHAVE_REL)):
-                extra.append(os.path.join(b["target"], BEHAVE_REL))
+            for rel in (BEHAVE_REL, "rootfs/" + BEHAVE_REL):  # pack python-docx: rt/rootfs/usr/... tại /r2t-rt
+                if os.path.isdir(os.path.join(b["source"], rel)):
+                    extra.append(os.path.join(b["target"], rel))
         if not extra:
-            raise SystemExit("Bnorun: không tìm thấy gói behave trong các bind của sandbox; dừng, không sinh.")
+            raise SystemExit("Bnorun: không tìm thấy gói behave trong các bind của sandbox; dừng, không sinh. "
+                             f"binds={[(b['source'], b['target']) for b in setup['binds']]}")
         print(f"Bnorun: làm rỗng {extra}", file=sys.stderr, flush=True)
+        if os.environ.get("YK_DRY"):  # chỉ kiểm, không gọi agent
+            raise SystemExit(f"YK_DRY: hide={list(hide) + extra}")
         return orig(setup, args, command, net, start, list(hide) + extra)
     return wrapped
 
