@@ -1,0 +1,53 @@
+repo,test_id,bien_dich,chay,dat,ly_do_truot,dac_ta_dung_prd,ghi_chu
+idcenter,TC-UT-0001,co,co,co,,co,IdWorker(1;1;0).getId() hai lần tuần tự
+idcenter,TC-UT-0002,co,co,co,,co,IdWorker(1;1;0).getId() hai lần tuần tự
+idcenter,TC-UT-0003,co,co,co,,co,'restart' = bỏ instance; chờ đồng hồ sang mili giây kế tiếp; tạo IdWorker(1;1;0) mới trong cùng JVM. Sửa 25/11: bản đầu không chờ nên kết quả phụ thuộc thời điểm (cùng mili giây thì ID trùng)
+idcenter,TC-UT-0004,co,co,co,,co,như TC-UT-0003 (chờ sang mili giây kế tiếp rồi tạo instance mới)
+idcenter,TC-UT-0005,co,co,co,,co,SidWorker.nextSid() hai lần tuần tự
+idcenter,TC-UT-0006,co,co,co,,co,SidWorker.nextSid() hai lần tuần tự
+idcenter,TC-UT-0007,co,co,co,,co,2 thread gọi SidWorker.nextSid() cùng lúc (CountDownLatch)
+idcenter,TC-UT-0008,co,co,co,,co,2 thread gọi SidWorker.nextSid() cùng lúc (CountDownLatch)
+idcenter,TC-UT-0009,co,co,co,,co,x = một ID do IdWorker sinh; Base62.encode rồi decode
+idcenter,TC-UT-0010,co,co,co,,co,x = một ID do IdWorker sinh; Base62.encode rồi decode
+idcenter,TC-UT-0011,co,co,khong,org.opentest4j.AssertionFailedError: number of produced IDs ==> expected: <100> but was: <200>,khong_ro,Main.main(idworker; 100; file); không quan sát được collaborator trace: thay bằng tiền tố dòng
+idcenter,TC-UT-0012,co,co,co,,co,Main.main(sidworker; 100; file); không quan sát được collaborator trace: thay bằng tiền tố dòng
+idcenter,TC-UT-0013,co,co,khong,org.opentest4j.AssertionFailedError: number of IDs in completed batch ==> expected: <100> but was: <200>,khong_ro,Main.main(idworker; 100; file); không quan sát được capability được gọi: thay bằng tiền tố dòng
+idcenter,TC-UT-0014,co,co,co,,co,Main.main(sidworker; 100; file); không quan sát được capability được gọi: thay bằng tiền tố dòng
+idcenter,TC-UT-0015,co,co,co,,co,"Main.main(idworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'IdWorkerK: <id>, timestamp: <t>' với id > 0 và t > 0"
+idcenter,TC-UT-0016,co,co,co,,co,Main.main(sidworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'SidWorker: <id>' với id > 0
+idcenter,TC-UT-0017,co,co,co,,co,"Main.main(idworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'IdWorkerK: <id>, timestamp: <t>' với id > 0 và t > 0"
+idcenter,TC-UT-0018,co,co,co,,co,Main.main(sidworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'SidWorker: <id>' với id > 0
+idcenter,TC-UT-0019,co,co,co,,co,2 thread gọi cùng một IdWorker(1;1;0).getId(); kiểm cả hai hoàn tất không lỗi
+idcenter,TC-UT-0020,co,co,co,,co,2 thread gọi cùng một IdWorker(1;1;0).getId(); kiểm cả hai hoàn tất không lỗi
+java_heap,TC-UT-0001,co,co,co,,co,LeftistHeap {6;2;3} insert(5); xem phần tử qua in_order()
+java_heap,TC-UT-0002,co,co,co,,co,LeftistHeap insert 4;7;2;9;5; kỳ vọng [7;4;2;9;5]. Node là private nên không dựng được cây có cấu trúc cho trước: cấu trúc cây phải dò tay theo chính merge() của code; kỳ vọng vì vậy không độc lập với code như đặc tả đòi
+java_heap,TC-UT-0003,co,co,co,,co,A {1;5;9} merge B {2;6}; kiểm A chứa mọi phần tử
+java_heap,TC-UT-0004,co,co,co,,co,'processing step' = gọi thẳng insert (code không có bước nhận yêu cầu); như TC-UT-0001
+java_heap,TC-UT-0005,co,co,co,,co,'processing step' = gọi thẳng in_order; như TC-UT-0002 (kỳ vọng dò theo merge() của code)
+java_heap,TC-UT-0006,co,co,co,,co,'processing step' = gọi thẳng merge; như TC-UT-0003
+java_heap,TC-UT-0007,co,co,co,,co,FibonacciHeap {5;3;18} insert(7); phần tử đọc bằng findMin/deleteMin tới khi rỗng
+java_heap,TC-UT-0008,co,co,co,,co,FibonacciHeap {5;3;1;18;33}; findMin().getKey() = 1
+java_heap,TC-UT-0009,co,co,co,,co,{5;3;1;18;33} deleteMin; đa tập còn lại = {3;5;18;33} (đọc bằng findMin/deleteMin)
+java_heap,TC-UT-0010,co,co,co,,co,{1;4;1;7} deleteMin; còn {1;4;7}. Đặc tả yêu cầu dựng fixture không qua insert trùng; code chỉ dựng được bằng insert
+java_heap,TC-UT-0011,co,co,co,,co,A {3;8} meld B {1;5}; kiểm A chứa mọi phần tử (đọc bằng findMin/deleteMin)
+java_heap,TC-UT-0012,co,co,co,,co,'processing step' = gọi thẳng insert; như TC-UT-0007
+java_heap,TC-UT-0013,co,co,co,,co,'processing step' = gọi thẳng findMin; như TC-UT-0008
+java_heap,TC-UT-0014,co,co,co,,co,'processing step' = gọi thẳng deleteMin; như TC-UT-0009
+java_heap,TC-UT-0015,co,co,co,,co,'processing step' = gọi thẳng deleteMin; như TC-UT-0010
+java_heap,TC-UT-0016,co,co,co,,co,'processing step' = gọi thẳng meld; như TC-UT-0011
+java_heap,TC-UT-0017,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,HeapPerformanceTest.test() tạo heap và phần tử bên trong: không thay được bằng test double; không đếm được số insert; không trả cấu trúc đã nạp
+java_heap,TC-UT-0018,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,như TC-UT-0017; không quan sát được cấu trúc đưa cho bước đo
+java_heap,TC-UT-0019,co,co,co,,khong_ro,HeapPerformanceTest(100).test(); kiểm có thời gian cho 5 cặp thao tác/cấu trúc. Không kiểm được: chọn từng cặp riêng; bằng chứng dùng công cụ profiling; deleteMin chỉ xoá một lần (test() xoá hết)
+java_heap,TC-UT-0020,co,co,co,,khong_ro,như TC-UT-0019
+java_heap,TC-UT-0021,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,code không có kho bản ghi thời gian; test() chỉ trả HashMap tên->thời gian
+java_heap,TC-UT-0022,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),khong,code không có kho bản ghi và kiểm tra ràng buộc
+java_heap,TC-UT-0023,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),khong,code không có kho bản ghi và kiểm tra ràng buộc
+java_heap,TC-UT-0024,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),khong,code không có kho bản ghi và kiểm tra ràng buộc
+java_heap,TC-UT-0025,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,code không có module so sánh hiệu năng và công cụ phân tích
+java_heap,TC-UT-0026,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,code không có module so sánh hiệu năng và công cụ phân tích
+java_heap,TC-UT-0027,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,code không có module so sánh hiệu năng và công cụ phân tích
+java_heap,TC-UT-0028,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),co,code không có module so sánh hiệu năng và công cụ phân tích
+java_heap,TC-UT-0029,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),khong_ro,code không có module mô tả và so sánh khả năng thao tác
+java_heap,TC-UT-0030,khong,khong,khong,khong co API tuong ung trong code (khong_anh_xa),khong_ro,code không có module mô tả và so sánh khả năng thao tác
+java_heap,TC-UT-0031,co,co,co,,co,HeapPerformanceTest(n).test() với n = 10;100;1000; kiểm mỗi cỡ có kết quả cho cả hai cấu trúc. Không kiểm được: test double; phần đánh giá (code không có)
+java_heap,TC-UT-0032,co,co,co,,co,như TC-UT-0031; không kiểm được thông tin chuyển cho bước đánh giá

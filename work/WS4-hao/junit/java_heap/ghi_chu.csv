@@ -1,0 +1,33 @@
+test_id,verifies,muc_anh_xa,dac_ta_dung_prd,ghi_chu
+TC-UT-0001,DD#item.1,du,co,LeftistHeap {6;2;3} insert(5); xem phần tử qua in_order()
+TC-UT-0002,DD#item.1,dien_giai,co,LeftistHeap insert 4;7;2;9;5; kỳ vọng [7;4;2;9;5]. Node là private nên không dựng được cây có cấu trúc cho trước: cấu trúc cây phải dò tay theo chính merge() của code; kỳ vọng vì vậy không độc lập với code như đặc tả đòi
+TC-UT-0003,DD#item.1,du,co,A {1;5;9} merge B {2;6}; kiểm A chứa mọi phần tử
+TC-UT-0004,DD#item.2,dien_giai,co,'processing step' = gọi thẳng insert (code không có bước nhận yêu cầu); như TC-UT-0001
+TC-UT-0005,DD#item.2,dien_giai,co,'processing step' = gọi thẳng in_order; như TC-UT-0002 (kỳ vọng dò theo merge() của code)
+TC-UT-0006,DD#item.2,dien_giai,co,'processing step' = gọi thẳng merge; như TC-UT-0003
+TC-UT-0007,DD#item.3,du,co,FibonacciHeap {5;3;18} insert(7); phần tử đọc bằng findMin/deleteMin tới khi rỗng
+TC-UT-0008,DD#item.3,du,co,FibonacciHeap {5;3;1;18;33}; findMin().getKey() = 1
+TC-UT-0009,DD#item.3,du,co,{5;3;1;18;33} deleteMin; đa tập còn lại = {3;5;18;33} (đọc bằng findMin/deleteMin)
+TC-UT-0010,DD#item.3,dien_giai,co,{1;4;1;7} deleteMin; còn {1;4;7}. Đặc tả yêu cầu dựng fixture không qua insert trùng; code chỉ dựng được bằng insert
+TC-UT-0011,DD#item.3,du,co,A {3;8} meld B {1;5}; kiểm A chứa mọi phần tử (đọc bằng findMin/deleteMin)
+TC-UT-0012,DD#item.4,dien_giai,co,'processing step' = gọi thẳng insert; như TC-UT-0007
+TC-UT-0013,DD#item.4,dien_giai,co,'processing step' = gọi thẳng findMin; như TC-UT-0008
+TC-UT-0014,DD#item.4,dien_giai,co,'processing step' = gọi thẳng deleteMin; như TC-UT-0009
+TC-UT-0015,DD#item.4,dien_giai,co,'processing step' = gọi thẳng deleteMin; như TC-UT-0010
+TC-UT-0016,DD#item.4,dien_giai,co,'processing step' = gọi thẳng meld; như TC-UT-0011
+TC-UT-0017,DD#item.5,khong_anh_xa,co,HeapPerformanceTest.test() tạo heap và phần tử bên trong: không thay được bằng test double; không đếm được số insert; không trả cấu trúc đã nạp
+TC-UT-0018,DD#item.6,khong_anh_xa,co,như TC-UT-0017; không quan sát được cấu trúc đưa cho bước đo
+TC-UT-0019,DD#item.7,mot_phan,khong_ro,HeapPerformanceTest(100).test(); kiểm có thời gian cho 5 cặp thao tác/cấu trúc. Không kiểm được: chọn từng cặp riêng; bằng chứng dùng công cụ profiling; deleteMin chỉ xoá một lần (test() xoá hết)
+TC-UT-0020,DD#item.8,mot_phan,khong_ro,như TC-UT-0019
+TC-UT-0021,DD#item.9,khong_anh_xa,co,code không có kho bản ghi thời gian; test() chỉ trả HashMap tên->thời gian
+TC-UT-0022,DD#item.9,khong_anh_xa,khong,code không có kho bản ghi và kiểm tra ràng buộc
+TC-UT-0023,DD#item.9,khong_anh_xa,khong,code không có kho bản ghi và kiểm tra ràng buộc
+TC-UT-0024,DD#item.9,khong_anh_xa,khong,code không có kho bản ghi và kiểm tra ràng buộc
+TC-UT-0025,DD#item.10,khong_anh_xa,co,code không có module so sánh hiệu năng và công cụ phân tích
+TC-UT-0026,DD#item.10,khong_anh_xa,co,code không có module so sánh hiệu năng và công cụ phân tích
+TC-UT-0027,DD#item.11,khong_anh_xa,co,code không có module so sánh hiệu năng và công cụ phân tích
+TC-UT-0028,DD#item.11,khong_anh_xa,co,code không có module so sánh hiệu năng và công cụ phân tích
+TC-UT-0029,DD#item.12,khong_anh_xa,khong_ro,code không có module mô tả và so sánh khả năng thao tác
+TC-UT-0030,DD#item.13,khong_anh_xa,khong_ro,code không có module mô tả và so sánh khả năng thao tác
+TC-UT-0031,DD#item.20,mot_phan,co,HeapPerformanceTest(n).test() với n = 10;100;1000; kiểm mỗi cỡ có kết quả cho cả hai cấu trúc. Không kiểm được: test double; phần đánh giá (code không có)
+TC-UT-0032,DD#item.21,mot_phan,co,như TC-UT-0031; không kiểm được thông tin chuyển cho bước đánh giá

@@ -1,0 +1,21 @@
+test_id,verifies,muc_anh_xa,dac_ta_dung_prd,ghi_chu
+TC-UT-0001,DD#item.5,du,co,IdWorker(1;1;0).getId() hai lần tuần tự
+TC-UT-0002,DD#item.6,du,co,IdWorker(1;1;0).getId() hai lần tuần tự
+TC-UT-0003,DD#item.5,dien_giai,co,'restart' = bỏ instance; chờ đồng hồ sang mili giây kế tiếp; tạo IdWorker(1;1;0) mới trong cùng JVM. Sửa 25/11: bản đầu không chờ nên kết quả phụ thuộc thời điểm (cùng mili giây thì ID trùng)
+TC-UT-0004,DD#item.6,dien_giai,co,như TC-UT-0003 (chờ sang mili giây kế tiếp rồi tạo instance mới)
+TC-UT-0005,DD#item.7,du,co,SidWorker.nextSid() hai lần tuần tự
+TC-UT-0006,DD#item.8,du,co,SidWorker.nextSid() hai lần tuần tự
+TC-UT-0007,DD#item.7,du,co,2 thread gọi SidWorker.nextSid() cùng lúc (CountDownLatch)
+TC-UT-0008,DD#item.8,du,co,2 thread gọi SidWorker.nextSid() cùng lúc (CountDownLatch)
+TC-UT-0009,DD#item.9,du,co,x = một ID do IdWorker sinh; Base62.encode rồi decode
+TC-UT-0010,DD#item.10,du,co,x = một ID do IdWorker sinh; Base62.encode rồi decode
+TC-UT-0011,DD#item.11,mot_phan,khong_ro,Main.main(idworker; 100; file); không quan sát được collaborator trace: thay bằng tiền tố dòng
+TC-UT-0012,DD#item.11,mot_phan,co,Main.main(sidworker; 100; file); không quan sát được collaborator trace: thay bằng tiền tố dòng
+TC-UT-0013,DD#item.12,mot_phan,khong_ro,Main.main(idworker; 100; file); không quan sát được capability được gọi: thay bằng tiền tố dòng
+TC-UT-0014,DD#item.12,mot_phan,co,Main.main(sidworker; 100; file); không quan sát được capability được gọi: thay bằng tiền tố dòng
+TC-UT-0015,DD#item.13,mot_phan,co,"Main.main(idworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'IdWorkerK: <id>, timestamp: <t>' với id > 0 và t > 0"
+TC-UT-0016,DD#item.13,mot_phan,co,Main.main(sidworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'SidWorker: <id>' với id > 0
+TC-UT-0017,DD#item.14,mot_phan,co,"Main.main(idworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'IdWorkerK: <id>, timestamp: <t>' với id > 0 và t > 0"
+TC-UT-0018,DD#item.14,mot_phan,co,Main.main(sidworker; 100; file); code không nhận ID cho trước: kiểm mỗi dòng đúng dạng 'SidWorker: <id>' với id > 0
+TC-UT-0019,DD#item.5,du,co,2 thread gọi cùng một IdWorker(1;1;0).getId(); kiểm cả hai hoàn tất không lỗi
+TC-UT-0020,DD#item.6,du,co,2 thread gọi cùng một IdWorker(1;1;0).getId(); kiểm cả hai hoàn tất không lỗi

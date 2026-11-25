@@ -3,7 +3,7 @@
 Người làm: Đoàn Chính Hào · Ngày: 22/11/2026
 Nguồn: DevEval commit `bb593c1f`, `benchmark_data/java/<repo>/docs/PRD.md`; đọc thêm `docs/UML_class.md` và `repo_config.json` để đối chiếu. Số dòng trong trích dẫn là số dòng của `PRD.md`.
 
-> **Lưu ý về AI:** TASK.md quy định thang độ rõ và điểm chấm do Hào tự làm. Bản này có thang và điểm **do AI đề xuất** theo yêu cầu của Hào; Hào phải đọc lại, sửa hoặc giữ, rồi ghi rõ trong PR và README là phần nào AI đề xuất (xem mục cuối).
+> **Lưu ý về AI:** TASK.md quy định thang độ rõ và điểm chấm do Hào tự làm. Bản này có thang và điểm **do AI đề xuất** theo yêu cầu của Hào; Hào đã đọc lại và duyệt (22/11/2026), và duyệt các đính chính sau review MR #3 (26/11/2026). Phần nào AI đề xuất ghi ở mục cuối và trong README.
 
 ## Thang độ rõ (AI đề xuất, Hào duyệt)
 
@@ -41,7 +41,7 @@ C3 quyết định điểm vì nó gần nhất với câu hỏi của đề tà
 
 ## Bảng tổng hợp
 
-Số đếm tay là AI đề xuất, Hào phải kiểm lại từng yêu cầu. C5 lấy từ `prd_smells.csv`.
+Số đếm tay đã kiểm lại (22/11/2026). C5 lấy từ `prd_smells.csv`.
 
 | Repo | C1 | C2 | C3 (i) chỉ PRD | C3 (ii) PRD + ngữ nghĩa chuẩn | C4 | C5 (smell/100 từ) | Điểm | Lý do |
 |---|---|---|---|---|---|---|---|---|
