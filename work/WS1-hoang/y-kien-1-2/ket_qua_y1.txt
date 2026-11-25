@@ -1,0 +1,49 @@
+# Ý kiến 1: E2p/E2pctrl so với E2/E2ctrl cũ (1 lượt, sơ bộ)
+Sinh bởi tinh_y_kien_1.py. Không sửa tay.
+
+Số instance đủ cả bốn lượt: 30/30
+
+| Số đo | Project | Cũ | Mới |
+|---|---|---|---|
+| M1 bắt được lỗi cài (E2 → E2p) | python-docx | 19/20 | 20/20 |
+| M1 bắt được lỗi cài (E2 → E2p) | algorand-sdk | 7/10 | 8/10 |
+| M1 bắt được lỗi cài (E2 → E2p) | tổng | 26/30 | 28/30 |
+| (a) trượt trên code đúng, E2 → E2p (cận trên M2) | python-docx | 0/20 | 0/20 |
+| (a) trượt trên code đúng, E2 → E2p (cận trên M2) | algorand-sdk | 0/10 | 1/10 |
+| (a) trượt trên code đúng, E2 → E2p (cận trên M2) | tổng | 0/30 | 1/30 |
+| M3 báo động giả (E2ctrl → E2pctrl) | python-docx | 0/20 | 0/20 |
+| M3 báo động giả (E2ctrl → E2pctrl) | algorand-sdk | 0/10 | 2/10 |
+| M3 báo động giả (E2ctrl → E2pctrl) | tổng | 0/30 | 2/30 |
+| M3, phần lỗi nối | python-docx | 0/20 | 0/20 |
+| M3, phần lỗi nối | algorand-sdk | 0/10 | 1/10 |
+| M3, phần lỗi nối | tổng | 0/30 | 1/30 |
+| M3, phần lỗi oracle | python-docx | 0/20 | 0/20 |
+| M3, phần lỗi oracle | algorand-sdk | 0/10 | 1/10 |
+| M3, phần lỗi oracle | tổng | 0/30 | 1/30 |
+| M3, không đọc được lỗi | python-docx | 0/20 | 0/20 |
+| M3, không đọc được lỗi | algorand-sdk | 0/10 | 0/10 |
+| M3, không đọc được lỗi | tổng | 0/30 | 0/30 |
+
+Bảng cặp M1 (hàng: E2 cũ, cột: E2p)
+
+| | E2p bắt | E2p bỏ sót |
+|---|---|---|
+| E2 bắt | 25 | 1 |
+| E2 bỏ sót | 3 | 1 |
+
+McNemar chính xác (hai phía): b = 3, c = 1, p = 0,625
+
+M2 chép lỗi: cũ 0/30 (E2 cũ không có ca trượt trên code đúng) → mới chưa duyệt (cận trên = số trượt trên code đúng = 1)
+
+Chênh M1 (mới − cũ): +2 ca; lỗi oracle E2pctrl so với E2ctrl: 0 → 1
+Nhãn đọc (giao_thuc.md): **chưa thấy khác**
+
+Instance đổi kết quả M1 (cũ → mới):
+- algorand-sdk/features/unit/atomic_transaction_composer.feature:175: bắt → bỏ sót
+- algorand-sdk/features/unit/program_sanity_check.feature:3: bỏ sót → bắt
+- algorand-sdk/features/unit/transactions.feature:45: bỏ sót → bắt
+- python-docx/features/run-access-inner-content.feature:23: bỏ sót → bắt
+
+Instance E2p bỏ sót lỗi cài (xem tay, nhãn ở nhan_e2p.csv):
+- algorand-sdk/features/unit/atomic_transaction_composer.feature:175: trượt trên code đúng
+- algorand-sdk/features/unit/feetest.feature:7: đạt trên code đúng, mutant sống
