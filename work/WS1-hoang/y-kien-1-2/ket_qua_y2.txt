@@ -1,0 +1,23 @@
+# Ý kiến 2: B-norun so với A, B của E1 trên cùng instance python-docx (1 lượt, sơ bộ)
+Sinh bởi tinh_y_kien_2.py. Không sửa tay.
+
+THIẾU B-norun: 13/45 instance chưa có kết quả: cmt-mutations.feature:50, doc-add-heading.feature:7, doc-add-paragraph.feature:7, doc-add-picture.feature:14, doc-add-section.feature:7, doc-add-table.feature:16, hlk-props.feature:27, pbk-split-para.feature:22, run-access-inner-content.feature:23, run-add-content.feature:6, sty-access-latent-styles.feature:7, sty-latent-props.feature:41, tbl-props.feature:19
+Instance dùng: 32/45
+Phiên chạy test thành công: 0 (phải = 0); phiên có thử chạy test: 13/45
+
+Pass@1: A 84,4% · B-norun 84,4% · B 95,3%
+  B-norun − A: 0,0 điểm, KTC 95% [0,0; 0,0]
+  B − B-norun: 10,9 điểm, KTC 95% [3,1; 21,9]
+KC@1: A 48,4% · B-norun 37,5% · B 57,8%
+  B-norun − A: -10,9 điểm, KTC 95% [-21,9; -3,1]
+  B − B-norun: 20,3 điểm, KTC 95% [9,4; 32,8]
+
+Lý do B-norun trượt (phan_loai.py, AI đề xuất, chưa duyệt):
+- tbl-add-row-or-col.feature:15: noi (gán context.table (behave ghi đè mỗi bước))
+- tbl-cell-access.feature:30: noi (gán context.table (behave ghi đè mỗi bước))
+- tbl-item-access.feature:16: noi (gán context.table (behave ghi đè mỗi bước))
+- tbl-merge-cells.feature:18: noi (gán context.table (behave ghi đè mỗi bước))
+- tbl-style.feature:7: noi (gán context.table (behave ghi đè mỗi bước))
+Tổng: {'noi': 5}
+
+Nhãn đọc (giao_thuc.md, theo Pass@1): **chưa gán (thiếu instance)**

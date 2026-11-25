@@ -26,5 +26,26 @@ AI máy chính ghi, theo uỷ quyền của Hoàng (kế hoạch mục 1a, 26/11
 | 01:21 | Kiểm chặn kín trên log phiên (`tinh_y_kien_2.py phien`): 13/45 phiên có thử chạy test, **0 phiên chạy được** | 0 |
 | 01:21 | Xếp chấm 32 prediction B-norun sau khi chấm E2p, E2pctrl xong | — |
 
+| 01:11–04:36 | Chấm E2p (01:11–03:00) và E2pctrl (03:00–04:36). Riêng algorand-sdk mất 1,5 giờ mỗi lô | 0 |
+| 04:37 | `tinh_y_kien_1.py`. Đối chiếu M1 và (a) bằng `e2_analysis.py --unlabeled` của Hiền: khớp. Xem tay 2 ca E2p bỏ sót, đề xuất nhãn vào `nhan_e2p.csv`. Commit `19c1af7` | 0 |
+| 04:36–04:48 | Chấm 32 prediction B-norun; `tinh_y_kien_2.py`. Kiểm theo từng instance: Pass của B-norun trùng A ở cả 32 instance, nên KTC [0; 0] là thật. Viết `ket_qua.md` | 0 |
+
 **Tổng phiên Codex: 111/130.** Gồm chạy thử 6 (E2p 2, E2pctrl 1, B-norun 3; lần thử B-norun đầu dừng trước khi gọi Codex), chạy thật E2p và E2pctrl 60, B-norun 45. Đếm theo file phiên trong `codex-home/sessions/2026/11/25/`, có thư mục làm việc ở `r2t-work/{yk-thu,E2p,E2pctrl,Bnorun}`.
 | 00:53 | Xếp `bash chay.sh y2` (B-norun, 45) chạy sau khi y1 xong không lỗi | — |
+
+## Còn chờ Hoàng
+
+1. Có sinh nốt 13 instance B-norun sau 05:27 không (13 phiên, tổng sẽ là 124/130). Sinh nốt thì chạy `bash chay.sh y2` (tự bỏ qua instance đã có), `bash cham.sh Bnorun`, `python3 -B tinh_y_kien_2.py phien`, `python3 -B tinh_y_kien_2.py`.
+2. Duyệt 2 nhãn trong `nhan_e2p.csv` (Hoàng hoặc Hiền), rồi chạy lại `tinh_y_kien_1.py` để M2 thành số chính thức.
+3. Push nhánh `ws1-hoang` (worktree `~/r2t-work/wt-ws1`). Ghi ngoại lệ quy tắc 4 vào `DECISIONS.md`.
+
+## Kiểm theo mục 8
+
+- [x] Giao thức commit lúc 00:47:12 (`91d5a36`), trước lần chạy thật đầu tiên (00:51:46).
+- [x] Chạy lại `tinh_y_kien_1.py`, `tinh_y_kien_2.py` ra đúng số trong `ket_qua.md`.
+- [x] B-norun: 0 phiên chạy được test.
+- [x] Chỉ sửa `work/WS1-hoang/y-kien-1-2/`.
+- [x] Không có file đăng nhập hay token trong commit.
+- [x] `ket_qua.md` ghi "1 lượt, sơ bộ" và tách phần quan sát chi tiết.
+- [x] Tổng phiên 111 ≤ 130.
+- [x] Chưa push.
