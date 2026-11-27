@@ -33,6 +33,7 @@ cd work/WS1-hoang/y-kien-1-2
 python3 -B chon_mau.py                       # task
 bash chay.sh thu | y1 | y2                   # sinh test (chỉ máy chính, gọi Codex)
 bash cham.sh E2p; bash cham.sh E2pctrl; bash cham.sh Bnorun   # chấm (máy chính)
+RID_SUFFIX=-45 bash cham.sh Bnorun           # chấm lại khi prediction đã đổi (run-id mới, harness không cho dùng lại run-id cũ)
 python3 -B tinh_y_kien_2.py phien            # đếm phiên chạy test (máy chính, đọc codex-home)
 python3 -B tinh_y_kien_1.py                  # mọi máy, từ runs/
 python3 -B tinh_y_kien_2.py                  # mọi máy, từ runs/ và phien_bnorun.tsv
