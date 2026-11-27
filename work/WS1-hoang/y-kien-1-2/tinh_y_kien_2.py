@@ -153,9 +153,15 @@ def main():
         code = {json.loads(l)["instance_id"]: "\n".join(f["code"] for f in json.loads(l).get("produced_files") or [])
                 for l in open(d / "predictions.norm.jsonl")}
         c = collections.Counter()
-        L.append("Lý do B-norun trượt (phan_loai.py, AI đề xuất, chưa duyệt):")
+        # Nhãn đã duyệt (nhan_bnorun.csv, cột duyet_boi) thay cho đề xuất của phan_loai.py.
+        labf = HERE / "nhan_bnorun.csv"
+        labs = {r["instance_id"]: r for r in csv.DictReader(open(labf, encoding="utf-8"))} if labf.exists() else {}
+        ok = all(labs.get(i, {}).get("duyet_boi", "").strip() for i, _ in fails)
+        L.append("Lý do B-norun trượt (" + ("nhan_bnorun.csv, đã duyệt" if ok else "phan_loai.py, AI đề xuất, chưa duyệt") + "):")
         for i, _ in fails:
             lab, why = classify(code.get(i, ""), ex[i].get("stdout_tail"), ex[i].get("per_step"))
+            if ok:
+                lab, why = labs[i]["nhan"], labs[i]["ly_do"] + ", duyệt: " + labs[i]["duyet_boi"].strip()
             c[lab] += 1
             L.append(f"- {i.split('/')[-1]}: {lab} ({why})")
         L.append(f"Tổng: {dict(c)}")

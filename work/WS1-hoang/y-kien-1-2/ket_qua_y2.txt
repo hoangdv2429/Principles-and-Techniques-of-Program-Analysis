@@ -11,14 +11,14 @@ KC@1: A 46,7% · B-norun 40,0% · B 55,6%
   B-norun − A: -6,7 điểm, KTC 95% [-14,4; 0,0]
   B − B-norun: 15,6 điểm, KTC 95% [6,7; 25,6]
 
-Lý do B-norun trượt (phan_loai.py, AI đề xuất, chưa duyệt):
-- doc-add-table.feature:16: noi (gán context.table (behave ghi đè mỗi bước))
-- tbl-add-row-or-col.feature:15: noi (gán context.table (behave ghi đè mỗi bước))
-- tbl-cell-access.feature:30: noi (gán context.table (behave ghi đè mỗi bước))
-- tbl-item-access.feature:16: noi (gán context.table (behave ghi đè mỗi bước))
-- tbl-merge-cells.feature:18: noi (gán context.table (behave ghi đè mỗi bước))
-- tbl-props.feature:19: noi (gán context.table (behave ghi đè mỗi bước))
-- tbl-style.feature:7: noi (gán context.table (behave ghi đè mỗi bước))
+Lý do B-norun trượt (nhan_bnorun.csv, đã duyệt):
+- doc-add-table.feature:16: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
+- tbl-add-row-or-col.feature:15: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
+- tbl-cell-access.feature:30: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
+- tbl-item-access.feature:16: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
+- tbl-merge-cells.feature:18: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
+- tbl-props.feature:19: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
+- tbl-style.feature:7: noi (gán context.table (behave ghi đè mỗi bước), duyệt: hoang)
 Tổng: {'noi': 7}
 
 Nhãn đọc (giao_thuc.md, theo Pass@1): **chạy được test**

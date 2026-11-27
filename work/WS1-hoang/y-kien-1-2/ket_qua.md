@@ -1,6 +1,6 @@
 # Kết quả ý kiến 1–2 (1 lượt, sơ bộ)
 
-Số chép nguyên từ `ket_qua_y1.txt` (`tinh_y_kien_1.py`) và `ket_qua_y2.txt` (`tinh_y_kien_2.py`). Giao thức: `giao_thuc.md`, commit lúc 00:47, trước khi sinh test. 2 nhãn ý kiến 1 (`nhan_e2p.csv`) Hoàng duyệt 27/11; nhãn lý do trượt (`phan_loai.py`) chưa duyệt. Ý kiến 2 cập nhật 27/11 với đủ 45 instance.
+Số chép nguyên từ `ket_qua_y1.txt` (`tinh_y_kien_1.py`) và `ket_qua_y2.txt` (`tinh_y_kien_2.py`). Giao thức: `giao_thuc.md`, commit lúc 00:47, trước khi sinh test. 2 nhãn ý kiến 1 (`nhan_e2p.csv`) Hoàng duyệt 27/11; 7 nhãn lý do trượt B-norun (`nhan_bnorun.csv`) Hoàng duyệt 27/11; nhãn lỗi nối / lỗi oracle của E2pctrl (`phan_loai.py`) chưa duyệt. Ý kiến 2 cập nhật 27/11 với đủ 45 instance.
 
 ```
 Ý kiến 1 (E2 với prompt "kịch bản là chuẩn"), 30 instance, 1 lượt, sơ bộ
@@ -22,7 +22,7 @@ Số chép nguyên từ `ket_qua_y1.txt` (`tinh_y_kien_1.py`) và `ket_qua_y2.tx
 
 - **Ý kiến 1, so với E2 cũ lẫn khác biệt máy.** E2 cũ sinh trên máy khác (thành viên "zeki"); E2p sinh trên máy chính. E2pctrl và E2ctrl cũ cùng máy.
 - **Ý kiến 2 sinh làm hai đợt.** 32 instance sinh đêm 25–26/11. 13 instance còn lại sinh tối 27/11, sau khi Hoàng cho sinh nốt (13 phiên, tổng 124/130). Cả hai đợt dùng cùng driver, model và cấu hình. Lần chấm thứ hai chấm lại cả 45 (run-id `Bnorun-python-docx-45`, vì harness không cho chấm lại run-id cũ khi file prediction đã đổi). 32 instance cũ ra đúng như lần chấm đầu (`passed`, `kill_complete`, `outcome`).
-- **KTC [0,0; 0,0] không phải lỗi tính.** Trên cả 45 instance, Pass của B-norun trùng A ở từng instance. Trong E1, A không có instance nào đạt đúng 1/2 lượt. 7 instance A trượt cả hai lượt thì B-norun cũng trượt, và cả 7 đều do gán `context.table` (`phan_loai.py`, AI đề xuất, chưa duyệt).
+- **KTC [0,0; 0,0] không phải lỗi tính.** Trên cả 45 instance, Pass của B-norun trùng A ở từng instance. Trong E1, A không có instance nào đạt đúng 1/2 lượt. 7 instance A trượt cả hai lượt thì B-norun cũng trượt, và cả 7 đều do gán `context.table` (`nhan_bnorun.csv`, AI đề xuất, Hoàng duyệt 27/11).
 - **KC@1 B-norun − A:** cận trên KTC là 0,0, nên chưa nói được B-norun thấp hơn A.
 
 ## Quan sát chi tiết (làm sau khi xem số; chỉ báo là thăm dò)

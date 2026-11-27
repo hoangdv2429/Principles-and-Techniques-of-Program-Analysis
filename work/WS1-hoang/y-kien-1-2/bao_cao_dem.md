@@ -46,7 +46,7 @@ AI máy chính ghi, theo uỷ quyền của Hoàng (kế hoạch mục 1a, 26/11
 ## Còn chờ Hoàng
 
 1. ~~Sinh nốt 13 instance B-norun.~~ Xong tối 27/11 (xem trên).
-2. ~~Duyệt 2 nhãn trong `nhan_e2p.csv`, chạy lại `tinh_y_kien_1.py`.~~ Hoàng duyệt 27/11; M2 = 0/30, ca có dấu hiệu bị chỉnh 1/30 (feetest:7). **Còn:** duyệt 7 nhãn lý do trượt B-norun (`phan_loai.py`, đều là lỗi nối `context.table`).
+2. ~~Duyệt 2 nhãn trong `nhan_e2p.csv`, chạy lại `tinh_y_kien_1.py`.~~ Hoàng duyệt 27/11; M2 = 0/30, ca có dấu hiệu bị chỉnh 1/30 (feetest:7). 7 nhãn lý do trượt B-norun (`nhan_bnorun.csv`, đều là lỗi nối `context.table`) Hoàng duyệt 27/11.
 3. ~~Push commit tối 27/11 lên `ws1-hoang`. Ghi ngoại lệ quy tắc 4 vào `DECISIONS.md`.~~ Xong 27/11.
 
 ## Kiểm theo mục 8
