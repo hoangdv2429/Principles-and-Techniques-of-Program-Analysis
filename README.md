@@ -4,7 +4,7 @@ Tiểu luận môn IT5440 "Nguyên lý và kỹ thuật phân tích chương tr�
 
 ## Đề tài trong một đoạn
 
-Một LLM agent đọc yêu cầu (kịch bản Gherkin) rồi viết test. Chúng tôi đo test đó **bắt lỗi** tốt tới đâu, không chỉ là chạy đạt, khi cho agent thêm thông tin:
+Một LLM agent đọc yêu cầu (kịch bản Gherkin) rồi viết test. Chúng em đo test đó **bắt lỗi** tốt tới đâu, không chỉ là chạy đạt, khi cho agent thêm thông tin:
 
 - **A:** chỉ có yêu cầu, phần code cần kiểm bị che.
 - **A+:** như A, cộng đặc tả unit test do công cụ BA tạo sinh của công ty viết từ yêu cầu.
@@ -16,7 +16,7 @@ Thước đo chính: Pass@1 và KillComplete@1 của benchmark Req2Test-Bench (t
 ## Câu hỏi nghiên cứu
 
 | RQ | Câu hỏi | Thí nghiệm |
-|---|---|---|
+| --- | --- | --- |
 | RQ1 | Đặc tả UT chuyển thành test chạy được thì kiểm đúng điều kiện nghiệm thu tới đâu, hỏng ở khâu nào? | E1, A+, DevBench |
 | RQ2 | Cho agent thấy code thì khả năng bắt lỗi và tỷ lệ oracle sai đổi ra sao? | E1 (A so với B), E2 |
 | RQ3 | Pass và độ phủ có dự báo được KillComplete không? | E1 |
@@ -24,7 +24,7 @@ Thước đo chính: Pass@1 và KillComplete@1 của benchmark Req2Test-Bench (t
 ## Tìm gì ở đâu
 
 | Thư mục | Nội dung |
-|---|---|
+| --- | --- |
 | [`Reference/`](Reference/) | Tài liệu tham khảo (22 bài), thông báo của giảng viên |
 | [`Code/`](Code/) | Bản đồ mã nguồn: công cụ chạy thí nghiệm, script phân tích của từng người |
 | [`Paper/`](Paper/) | Báo cáo tiểu luận và các phần đã viết |
@@ -38,7 +38,7 @@ Bốn thư mục đầu là mục lục, trỏ tới file thật trong `results/
 ## Nhóm
 
 | Thành viên | Phần |
-|---|---|
+| --- | --- |
 | Đỗ Việt Hoàng | Điều phối, máy chính, chấm mutation (WS1) |
 | Nguyễn Thị Thu Hiền | Tài liệu, thống kê (WS2) |
 | Đinh Thuỳ Anh | Chất lượng đặc tả UT (WS3) |
