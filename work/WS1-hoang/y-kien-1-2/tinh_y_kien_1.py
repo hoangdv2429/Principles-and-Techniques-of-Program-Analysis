@@ -2,7 +2,7 @@
 
 Đọc:  cũ  results/E2/runs/E2-*/…/th, results/E2ctrl/runs/E2ctrl-*/…/th
       mới y-kien-1-2/runs/E2p-*/…/th, y-kien-1-2/runs/E2pctrl-*/…/th  (do cham.sh chép)
-      mutant results/E2/inputs/mutants.json; nhãn đã duyệt nhan_e2p.csv (nếu có)
+      mutant results/E2/inputs/mutants.json; nhãn đã duyệt nhan_e2p.csv, nhan_e2pctrl.csv (nếu có)
 In bảng M1, M2, M3, bảng cặp và p McNemar chính xác; ghi ket_qua_y1.txt.
 Dùng: python3 -B tinh_y_kien_1.py
 """
@@ -68,6 +68,14 @@ def main():
     old_c = load(ROOT / "results/E2ctrl/runs/E2ctrl-*/*/th")
     new_t = load(HERE / "runs/E2p-*/*/th")
     new_c = load(HERE / "runs/E2pctrl-*/*/th")
+    # Nhãn lỗi nối / lỗi oracle đã duyệt (nhan_e2pctrl.csv) thay đề xuất của phan_loai.py khi đủ chữ ký.
+    labf = HERE / "nhan_e2pctrl.csv"
+    labs_c = {r["instance_id"]: r for r in csv.DictReader(open(labf, encoding="utf-8"))} if labf.exists() else {}
+    fails_c = [i for i, r in new_c.items() if not r["passed"]]
+    m3_ok = bool(fails_c) and all(labs_c.get(i, {}).get("duyet_boi", "").strip() for i in fails_c)
+    if m3_ok:
+        for i in fails_c:
+            new_c[i]["cls"] = labs_c[i]["nhan"]
     L = ["# Ý kiến 1: E2p/E2pctrl so với E2/E2ctrl cũ (1 lượt, sơ bộ)", "Sinh bởi tinh_y_kien_1.py. Không sửa tay.", ""]
     miss = {n: [i for i in IDS if i not in d] for n, d in
             (("E2 cũ", old_t), ("E2ctrl cũ", old_c), ("E2p", new_t), ("E2pctrl", new_c))}
@@ -134,7 +142,8 @@ def main():
         lab = "tín hiệu tốt"
     else:
         lab = "có đánh đổi"
-    L.append(f"Chênh M1 (mới − cũ): {dm1:+d} ca; lỗi oracle E2pctrl so với E2ctrl: {o_or} → {n_or}")
+    L.append(f"Chênh M1 (mới − cũ): {dm1:+d} ca; lỗi oracle E2pctrl so với E2ctrl: {o_or} → {n_or}"
+             + (" (nhãn E2pctrl đã duyệt, nhan_e2pctrl.csv)" if m3_ok else " (nhãn E2pctrl AI đề xuất, chưa duyệt)"))
     L.append(f"Nhãn đọc (giao_thuc.md): **{lab}**")
     L.append("")
 
