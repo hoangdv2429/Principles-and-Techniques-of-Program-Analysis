@@ -28,5 +28,9 @@ Số chép nguyên từ `ket_qua_y1.txt` (`tinh_y_kien_1.py`) và `ket_qua_y2.tx
 ## Quan sát chi tiết (làm sau khi xem số; chỉ báo là thăm dò)
 
 - **Ý kiến 1:** 4 ca test E2 cũ bị chỉnh theo lỗi (WS1 `phan-tich-ca`). Với prompt mới, 3 ca bắt được lỗi: `program_sanity_check:3`, `transactions:45`, `run-access-inner-content:23`. Ca `feetest:7` vẫn né `extraPages(0)` y như cũ.
-- **Ý kiến 1:** ca E2p mất so với E2 cũ (`atomic_transaction_composer:175`) trượt vì assert thông báo lỗi đúng từng chữ theo kịch bản. E2pctrl trượt y hệt, nên không liên quan lỗi cài. Có thể prompt mới làm test bám câu chữ kịch bản hơn; chưa kiểm.
+- **Ý kiến 1:** ca E2p mất so với E2 cũ (`atomic_transaction_composer:175`) trượt vì assert thông báo lỗi đúng từng chữ theo kịch bản. E2pctrl trượt y hệt, nên không liên quan lỗi cài. Có thể prompt mới làm test bám câu chữ kịch bản hơn. Kiểm 28/11 (sau khi xem số, thăm dò):
+  - Kịch bản ghi `If there is an error it is "zero group size error"`. Đây là tên loại lỗi, không phải thông báo thật của code (`should not build transaction group with 0 transaction in composer`).
+  - E2 cũ và E2ctrl cũ: kiểm tham số bằng `"zero group size error"` rồi assert `hasMessage` bằng thông báo thật của code, nên đạt.
+  - E2p và E2pctrl: assert `hasMessage(expectedError)`, tức coi tên loại lỗi trong kịch bản là thông báo đúng từng chữ, nên trượt trên cả code đúng lẫn code có lỗi.
+  - Quét cả 30 instance ở 4 nhánh (E2, E2ctrl, E2p, E2pctrl): chỉ instance này có assert thông báo lỗi đúng từng chữ (`hasMessage` hoặc tương đương), ở cả 4 nhánh; assert thông báo lỗi dạng "chứa" có ở 3 instance, như nhau ở 4 nhánh. Mẫu chỉ có 1 cơ hội để thấy hiệu ứng này, nên không kết luận được prompt mới làm test bám câu chữ hơn nói chung. Chỉ nói được: ở ca duy nhất có cơ hội, prompt mới làm test chép câu chữ kịch bản thay vì đối chiếu với code.
 - **Ý kiến 2:** khi không chạy được test, Pass của B-norun về đúng mức A ở từng instance. Trên 32 instance đầu, KC@1 của B-norun thấp hơn A (−10,9 điểm). Đủ 45 instance thì còn −6,7 điểm và KTC chạm 0. 1 lượt, sơ bộ.
