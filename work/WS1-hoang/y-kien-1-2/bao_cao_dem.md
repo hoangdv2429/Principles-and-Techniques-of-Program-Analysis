@@ -46,8 +46,8 @@ AI máy chính ghi, theo uỷ quyền của Hoàng (kế hoạch mục 1a, 26/11
 ## Còn chờ Hoàng
 
 1. ~~Sinh nốt 13 instance B-norun.~~ Xong tối 27/11 (xem trên).
-2. Duyệt 2 nhãn trong `nhan_e2p.csv` (Hoàng hoặc Hiền), rồi chạy lại `tinh_y_kien_1.py` để M2 thành số chính thức. Duyệt thêm 7 nhãn lý do trượt B-norun (`phan_loai.py`, đều là lỗi nối `context.table`).
-3. Push commit tối 27/11 lên `ws1-hoang` (đến `10a8b72` đã push). Ghi ngoại lệ quy tắc 4 vào `DECISIONS.md` (gồm cả đợt sinh nốt 27/11).
+2. ~~Duyệt 2 nhãn trong `nhan_e2p.csv`, chạy lại `tinh_y_kien_1.py`.~~ Hoàng duyệt 27/11; M2 = 0/30, ca có dấu hiệu bị chỉnh 1/30 (feetest:7). **Còn:** duyệt 7 nhãn lý do trượt B-norun (`phan_loai.py`, đều là lỗi nối `context.table`).
+3. ~~Push commit tối 27/11 lên `ws1-hoang`. Ghi ngoại lệ quy tắc 4 vào `DECISIONS.md`.~~ Xong 27/11.
 
 ## Kiểm theo mục 8
 
@@ -58,4 +58,4 @@ AI máy chính ghi, theo uỷ quyền của Hoàng (kế hoạch mục 1a, 26/11
 - [x] Không có file đăng nhập hay token trong commit.
 - [x] `ket_qua.md` ghi "1 lượt, sơ bộ" và tách phần quan sát chi tiết.
 - [x] Tổng phiên 111 ≤ 130 (124 sau đợt 27/11).
-- [x] Chưa push (đêm 25–26/11). Commit 27/11 cũng chưa push.
+- [x] Chưa push (đêm 25–26/11). Commit 27/11 push sau khi Hoàng duyệt nhãn.

@@ -1,6 +1,6 @@
 # Ý kiến 1 và 2 (slide xin ý kiến) · chạy bước đầu, 1 lượt, sơ bộ
 
-Người làm: Đỗ Việt Hoàng · Ngày: 26/11/2026 · Trạng thái: **AI máy chính chạy không người trực theo uỷ quyền của Hoàng (26/11, 00:37), chờ Hoàng duyệt**
+Người làm: Đỗ Việt Hoàng · Ngày: 26/11/2026 · Trạng thái: **AI máy chính chạy không người trực theo uỷ quyền của Hoàng (26/11, 00:37), nhãn ý kiến 1 Hoàng duyệt 27/11; nhãn lý do trượt chưa duyệt**
 
 ## Mục đích
 
@@ -23,7 +23,7 @@ Giao thức viết trước khi sinh test: `giao_thuc.md`. Cấu hình và cách
 | `phan_loai.py` | Luật tách lỗi nối / lỗi oracle (đề xuất, chưa duyệt; trùng Việc 4 của Hiền) | AI |
 | `tinh_y_kien_1.py`, `ket_qua_y1.txt` | Số ý kiến 1 | AI |
 | `tinh_y_kien_2.py`, `phien_bnorun.tsv`, `ket_qua_y2.txt` | Số ý kiến 2, kiểm chặn kín | AI |
-| `nhan_e2p.csv` | Nhãn ca E2p bỏ sót lỗi: AI đề xuất, `duyet_boi` trống | AI đề xuất, Hoàng/Hiền duyệt |
+| `nhan_e2p.csv` | Nhãn ca E2p bỏ sót lỗi: AI đề xuất, Hoàng duyệt 27/11 | AI đề xuất, Hoàng duyệt |
 | `ket_qua.md`, `bao_cao_dem.md` | Kết quả theo khung; nhật ký đêm | AI |
 
 ## Chạy lại

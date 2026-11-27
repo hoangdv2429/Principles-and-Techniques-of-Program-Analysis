@@ -1,13 +1,13 @@
 # Kết quả ý kiến 1–2 (1 lượt, sơ bộ)
 
-Số chép nguyên từ `ket_qua_y1.txt` (`tinh_y_kien_1.py`) và `ket_qua_y2.txt` (`tinh_y_kien_2.py`). Giao thức: `giao_thuc.md`, commit lúc 00:47, trước khi sinh test. Nhãn chưa duyệt. Ý kiến 2 cập nhật 27/11 với đủ 45 instance.
+Số chép nguyên từ `ket_qua_y1.txt` (`tinh_y_kien_1.py`) và `ket_qua_y2.txt` (`tinh_y_kien_2.py`). Giao thức: `giao_thuc.md`, commit lúc 00:47, trước khi sinh test. 2 nhãn ý kiến 1 (`nhan_e2p.csv`) Hoàng duyệt 27/11; nhãn lý do trượt (`phan_loai.py`) chưa duyệt. Ý kiến 2 cập nhật 27/11 với đủ 45 instance.
 
 ```
 Ý kiến 1 (E2 với prompt "kịch bản là chuẩn"), 30 instance, 1 lượt, sơ bộ
 - Bắt được lỗi cài: cũ 26/30 → mới 28/30  (McNemar p = 0,625)
-- Chép lỗi: cũ 0/30 → mới chưa duyệt (cận trên 1/30; nhãn đề xuất cho ca đó: không phải chép lỗi)
+- Chép lỗi: cũ 0/30 → mới 0/30 (ca trượt duy nhất, atomic_transaction_composer:175, nhãn "lý do khác", Hoàng duyệt)
 - Báo động giả trên code đúng: cũ 0/30 → mới 2/30  (trong đó lỗi oracle: cũ 0 → mới 1)
-- Ca bỏ sót có dấu hiệu bị chỉnh (đã duyệt): chưa duyệt (AI đề xuất 1 ca: feetest:7)
+- Ca bỏ sót có dấu hiệu bị chỉnh (đã duyệt): 1/30 (feetest:7, Hoàng duyệt)
 - Nhãn đọc: chưa thấy khác
 
 Ý kiến 2 (ô "thấy code, không chạy test"), 45 instance python-docx, 1 lượt, sơ bộ
