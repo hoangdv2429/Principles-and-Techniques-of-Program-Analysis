@@ -35,5 +35,5 @@ AI máy chính soạn ngày 22/11/2026 theo yêu cầu của Hoàng. **Chờ Ho�
 
 ## Đã thêm
 
-- [ ] Duy
-- [ ] Hiền
+- [x] Duy: không cần thêm. `work/WS7-duy/aplus_vs_noise.md` đã nêu giới hạn này (bảng đầu vào ghi máy, tài khoản từng lượt; mục "Đọc kết quả" ý 4; mục "Cỡ mẫu cho phép kết luận đến đâu"). Bản của Duy không nói riêng ý "so A+ lượt 1 với lượt 2 cũng không đo được dao động khác máy", không đáng thêm. Hoàng xác nhận 28/11/2026.
+- [ ] Hiền: chưa có `aplus_recompute.py`, `aplus_review.md` (28/11/2026, hạn TASK 23/11).
