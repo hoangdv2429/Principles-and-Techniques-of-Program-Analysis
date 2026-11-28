@@ -25,7 +25,7 @@ Thước đo chính: Pass@1 và KillComplete@1 của benchmark Req2Test-Bench (t
 
 | Thư mục | Nội dung |
 | --- | --- |
-| [`Reference/`](Reference/) | Tài liệu tham khảo (22 bài), thông báo của giảng viên |
+| [`Reference/`](Reference/) | Tài liệu tham khảo (29 tài liệu, kèm PDF), thông báo của giảng viên |
 | [`Code/`](Code/) | Bản đồ mã nguồn: công cụ chạy thí nghiệm, script phân tích của từng người |
 | [`Paper/`](Paper/) | Báo cáo tiểu luận và các phần đã viết |
 | [`Presentation/`](Presentation/) | Slide các buổi báo cáo |

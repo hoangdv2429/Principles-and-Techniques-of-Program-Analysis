@@ -16,6 +16,8 @@ master-ba/
 r2t-ws/
 __pycache__/
 *.pyc
+# File hệ thống macOS
+.DS_Store
 # Dấu chạy tạm của pipeline
 results/**/*.done
 results/**/.pair.md
