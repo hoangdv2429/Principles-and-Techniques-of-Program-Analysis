@@ -16,6 +16,8 @@ rq1_devbench.csv: mỗi dòng là một ca UT trong junit/<repo>/ghi_chu.csv (đ
 - Ca có muc_anh_xa = khong_anh_xa (code không có API để viết test): phương thức JUnit chỉ giữ
   test_id và bị @Disabled; tính bien_dich = chay = dat = khong.
 - dac_ta_dung_prd, ghi_chu: lấy nguyên từ junit/<repo>/ghi_chu.csv (dac_ta_dung_prd do Hào điền).
+- muc_anh_xa (du, dien_giai, mot_phan, khong_anh_xa): lấy từ ghi_chu.csv, thêm sau review PR #16 để
+  người chỉ đọc CSV phân biệt được "đạt" của ca mot_phan với ca du. Đặt cuối để giữ nguyên 8 cột của TASK.md.
 
 do_phu.csv: độ phủ dòng và nhánh toàn repo (counter cấp report của JaCoCo) cho 2 lượt.
 """
@@ -24,7 +26,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-COLS = ["repo", "test_id", "bien_dich", "chay", "dat", "ly_do_truot", "dac_ta_dung_prd", "ghi_chu"]
+COLS = ["repo", "test_id", "bien_dich", "chay", "dat", "ly_do_truot", "dac_ta_dung_prd", "ghi_chu", "muc_anh_xa"]
 
 
 def meta(d: Path) -> dict:
@@ -107,7 +109,7 @@ def main() -> None:
                     bien_dich, ly_do = "khong", "khong co API tuong ung trong code (khong_anh_xa)"
                 rows.append({"repo": repo, "test_id": tid, "bien_dich": bien_dich, "chay": chay, "dat": dat,
                              "ly_do_truot": ly_do, "dac_ta_dung_prd": g.get("dac_ta_dung_prd", ""),
-                             "ghi_chu": g.get("ghi_chu", "")})
+                             "ghi_chu": g.get("ghi_chu", ""), "muc_anh_xa": g.get("muc_anh_xa", "")})
         for lan in ("truoc", "sau"):
             d = work / f"{repo}-{lan}"
             c = coverage(d)

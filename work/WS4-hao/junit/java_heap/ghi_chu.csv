@@ -1,6 +1,6 @@
 test_id,verifies,muc_anh_xa,dac_ta_dung_prd,ghi_chu
 TC-UT-0001,DD#item.1,du,co,LeftistHeap {6;2;3} insert(5); xem phần tử qua in_order()
-TC-UT-0002,DD#item.1,dien_giai,co,LeftistHeap insert 4;7;2;9;5; kỳ vọng [7;4;2;9;5]. Node là private nên không dựng được cây có cấu trúc cho trước: cấu trúc cây phải dò tay theo chính merge() của code; kỳ vọng vì vậy không độc lập với code như đặc tả đòi
+TC-UT-0002,DD#item.1,dien_giai,co,LeftistHeap insert 4;7;2;9;5; kỳ vọng [7;4;2;9;5]. Node là private nên không dựng được cây có cấu trúc cho trước: cấu trúc cây dò theo merge() của code. Đối chiếu 26/11: dò bằng thuật toán leftist heap chuẩn (đổi nhánh khi npl trái < npl phải) cũng ra cây này; chỉ phụ thuộc quy ước khi npl bằng nhau
 TC-UT-0003,DD#item.1,du,co,A {1;5;9} merge B {2;6}; kiểm A chứa mọi phần tử
 TC-UT-0004,DD#item.2,dien_giai,co,'processing step' = gọi thẳng insert (code không có bước nhận yêu cầu); như TC-UT-0001
 TC-UT-0005,DD#item.2,dien_giai,co,'processing step' = gọi thẳng in_order; như TC-UT-0002 (kỳ vọng dò theo merge() của code)
