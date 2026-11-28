@@ -8,9 +8,9 @@ Người làm: Đoàn Chính Hào · Nhánh: `ws4-hao` · Việc chi tiết: [TA
 |---|---|---|---|
 | 1 | [`prd_review.md`](prd_review.md): rà soát PRD 5 repo, thang và điểm độ rõ; [`prd_smells.py`](prd_smells.py) và [`prd_smells.csv`](prd_smells.csv): đếm smell (chỉ số C5) | 22/11/2026 | xong, Hào đã duyệt (22/11) |
 | 2 | [`chon_repo.md`](chon_repo.md): chọn `idcenter` và `java_heap` | 22/11/2026 | xong, Hào đã duyệt giữ 2 repo (22/11) |
-| 3 | [`intake/idcenter.md`](intake/idcenter.md), [`intake/java_heap.md`](intake/java_heap.md): đầu vào cho công cụ BA | 22/11/2026 | xong, chờ mở PR và báo Việt chạy |
-| 4 | `junit/<repo>/`, `run.sh`, `rq1_devbench.csv` | | chờ đặc tả UT |
-| 5 | `m2/`: slide và lời nói M2 | | chưa làm |
+| 3 | [`intake/idcenter.md`](intake/idcenter.md), [`intake/java_heap.md`](intake/java_heap.md): đầu vào cho công cụ BA | 22/11/2026 | xong; Việt đã chạy công cụ BA (commit `e812718`) |
+| 4 | [`junit/idcenter/`](junit/idcenter/), [`junit/java_heap/`](junit/java_heap/), [`run.sh`](run.sh), [`parse_rq1.py`](parse_rq1.py), [`rq1_devbench.csv`](rq1_devbench.csv), [`do_phu.csv`](do_phu.csv) | 25/11/2026 | JUnit xong 2 repo; số hiện có là bản đối chiếu, chờ Lưu đo chính thức; `dac_ta_dung_prd` do AI đề xuất, Hào đã duyệt (26/11) |
+| 5 | `m2/`: slide và lời nói M2 | | không làm (Hào quyết định) |
 
 ## Đầu vào
 
@@ -29,12 +29,88 @@ git -C ../DevEval show bb593c1f:benchmark_data/java/idcenter/docs/PRD.md
 
 Phần PRD trong intake giống hệt bản gốc, chỉ thêm một ký tự xuống dòng ở cuối vì bản gốc không có.
 
+## Việc 4: JUnit từ ca UT và độ phủ
+
+**Đầu vào:** đặc tả UT do công cụ BA tạo sinh, Việt chạy (commit `e812718`, đã gộp vào `main`):
+- [`results/DevBench/masterba/idcenter/json/test_ut/DOC-TEST_UT-0001.v1.json`](../../results/DevBench/masterba/idcenter/json/test_ut/DOC-TEST_UT-0001.v1.json): 20 ca;
+- [`results/DevBench/masterba/java_heap/json/test_ut/DOC-TEST_UT-0001.v1.json`](../../results/DevBench/masterba/java_heap/json/test_ut/DOC-TEST_UT-0001.v1.json): 32 ca.
+
+**JUnit:** mỗi ca một phương thức tên `TC_UT_xxxx` (ứng với test_id `TC-UT-xxxx`). Không sửa giá trị kỳ vọng.
+- idcenter: [`Ws4UtIdcenterTest.java`](junit/idcenter/src/test/java/com/sohu/idcenter/Ws4UtIdcenterTest.java), ghi chú từng ca ở [`junit/idcenter/ghi_chu.csv`](junit/idcenter/ghi_chu.csv).
+- java_heap: [`Ws4UtJavaHeapTest.java`](junit/java_heap/src/test/java/test/Ws4UtJavaHeapTest.java), ghi chú từng ca ở [`junit/java_heap/ghi_chu.csv`](junit/java_heap/ghi_chu.csv).
+- Cột `muc_anh_xa` trong `ghi_chu.csv`:
+  - `du`: dịch thẳng;
+  - `dien_giai`: phải hiểu thêm một chỗ của đặc tả, cách hiểu ghi ở cột `ghi_chu`;
+  - `mot_phan`: chỉ kiểm được một phần kỳ vọng;
+  - `khong_anh_xa`: code không có API mà ca cần (kho bản ghi, công cụ phân tích, test double...). Phương thức vẫn có, mang test_id, nhưng đánh `@Disabled` kèm lý do; `parse_rq1.py` tính là không biên dịch, không chạy, không đạt.
+- `rq1_devbench.csv` có thêm cột `muc_anh_xa` ở cuối (sau review PR #16), ngoài 8 cột TASK.md quy định.
+- Cột `dac_ta_dung_prd` (đặc tả có đúng PRD không, xét riêng với chuyện test có khớp code) **do AI đề xuất theo yêu cầu của Hào, Hào đã duyệt (26/11/2026)**. Quy tắc:
+  - `co`: kỳ vọng lần được về PRD, trực tiếp hoặc qua ngữ nghĩa chuẩn của khái niệm PRD gọi tên (min-heap, leftist heap), và không trái PRD;
+  - `khong`: đặc tả thêm hành vi mà PRD không có cơ sở;
+  - `khong_ro`: PRD mâu thuẫn hoặc mơ hồ đúng ở chỗ ca đó kiểm, nên không phán được.
+- Kết quả: idcenter `co` 18, `khong_ro` 2; java_heap `co` 25, `khong_ro` 4, `khong` 3. Các ca không phải `co`:
+  - idcenter TC-UT-0011, 0013 (`khong_ro`): đặc tả đòi đúng N ID; PRD dòng 45 ("a specified number of IDs") ủng hộ, dòng 72 (100 cho 200 dòng) thì trái.
+  - java_heap TC-UT-0019, 0020 (`khong_ro`): đặc tả đo 5 tổ hợp, bỏ "Leftist delete" vì coi là chưa rõ; PRD dòng 35 đòi đo delete cho cả hai cấu trúc, nhưng dòng 61 ("Extract minimal and delete") mơ hồ.
+  - java_heap TC-UT-0029, 0030 (`khong_ro`): ghi Leftist delete là chưa giải quyết; cùng chỗ mơ hồ ở PRD dòng 61.
+  - java_heap TC-UT-0022, 0023, 0024 (`khong`): ràng buộc bản ghi thời gian (thiếu trường, thao tác "traversal", cấu trúc "Binary Search Tree") không có trong PRD.
+
+**Phân công đo (Hào chốt 25/11/2026):**
+- Lưu (Việc 4 trong `work/WS5-luu/TASK.md`) chạy build và JaCoCo cho JUnit của Hào. **Số của Lưu là số chính thức.**
+- `run.sh` build và đo theo đúng cách của Lưu: dùng nguyên `work/WS5-luu/Dockerfile`, `run_in_container.sh`, `jacoco.init.gradle` (chỉ đọc, không sửa). Khác `build.sh` của Lưu ở 2 chỗ: chép thêm JUnit của WS4 vào lượt "sau", và ghi kết quả vào `work/WS4-hao/`.
+- Số dưới đây do AI của Hào chạy bằng `run.sh`, là **bản đối chiếu**. Khi Lưu có số, ghi chỗ khớp và chỗ khác ở đây.
+
+**Chạy lại** (cần Docker và DevEval @ `bb593c1f`):
+
+```bash
+DEVEVAL=/e/Master/HPC/DevEval bash work/WS4-hao/run.sh        # cả idcenter và java_heap
+```
+
+Mỗi repo chạy 2 lượt trên bản sao sạch lấy từ git của DevEval: `truoc` (chỉ test gốc) và `sau` (test gốc cộng JUnit của WS4). `parse_rq1.py` đọc JUnit XML và báo cáo JaCoCo, ghi `rq1_devbench.csv` và `do_phu.csv`; log ở `logs/`.
+
+**Kết quả đối chiếu (25/11/2026, chạy 2 lần, giống nhau trừ số ID trong `ly_do_truot`):**
+
+| Repo | Ca UT | Biên dịch | Chạy | Đạt | Độ phủ dòng trước → sau | Độ phủ nhánh trước → sau |
+|---|---|---|---|---|---|---|
+| idcenter | 20 | 20 | 20 | 18 | 54,2% → 74,0% (71 → 97 / 131) | 48,0% → 64,0% (24 → 32 / 50) |
+| java_heap | 32 | 20 | 20 | 20 | 45,3% → 72,3% (121 → 193 / 267) | 42,2% → 66,7% (38 → 60 / 90) |
+
+- Lượt "trước" khớp `work/WS5-luu/build_baseline.csv` cả 2 repo (idcenter 4/4, dòng 54,2%, nhánh 48,0%; java_heap 2/2, dòng 45,3%, nhánh 42,2%).
+- **Biên dịch 20/32 của java_heap là quy ước, không phải lỗi biên dịch.** Cả 32 phương thức đều biên dịch được; 12 ca `khong_anh_xa` chỉ có phương thức rỗng đánh `@Disabled`, nên được tính là không biên dịch, không chạy, không đạt.
+- **"Đạt" gộp nhiều mức ánh xạ.** Tách theo cột `muc_anh_xa` (đã thêm vào `rq1_devbench.csv`):
+
+  | Repo | Đạt | `du` | `dien_giai` | `mot_phan` |
+  |---|---|---|---|---|
+  | idcenter | 18 | 10 | 2 | 6 |
+  | java_heap | 20 | 6 | 10 | 4 |
+
+  Ca `mot_phan` chỉ kiểm phần quan sát được, nên "đạt" của chúng yếu hơn "đạt" của ca `du`.
+- idcenter trượt TC-UT-0011, 0013: lệnh `idworker` ghi 2 dòng mỗi lượt (`IdWorker1`, `IdWorker2`) nên N = 100 cho 200 ID, đặc tả đòi đúng N.
+- java_heap: 12 ca `khong_anh_xa` (TC-UT-0017, 0018, 0021 đến 0030). Code chỉ có hai heap và `HeapPerformanceTest`. 20 ca còn lại đều đạt.
+
+**Sửa trong quá trình làm (đều không đổi giá trị kỳ vọng):**
+- idcenter TC-UT-0003, 0004: bản đầu tạo instance mới ngay, không chờ. Nếu cùng mili giây thì ID trùng và ca trượt, nên kết quả phụ thuộc thời điểm chạy. Đã sửa: chờ đồng hồ sang mili giây kế tiếp rồi mới tạo instance mới (một lần khởi động lại thật không xong trong cùng mili giây). Hai ca này chuyển từ trượt sang đạt.
+- idcenter TC-UT-0015 đến 0018: bản đầu chỉ kiểm dòng có chữ "timestamp" và có một số bất kỳ. Đã sửa: kiểm từng dòng đúng dạng `IdWorkerK: <id>, timestamp: <t>` (hoặc `SidWorker: <id>`) với giá trị dương.
+- `run.sh`: `git archive` thêm `-c core.autocrlf=false` vì Git cho Windows đổi `gradlew` sang CRLF. Script của Lưu cũng bị CRLF trên bản checkout Windows, nên `run.sh` bỏ `\r` vào file tạm trong container trước khi chạy, không sửa file của Lưu.
+
+**Điểm yếu còn lại của JUnit (để Hào kiểm):**
+- java_heap TC-UT-0002, 0005: `Node` là private nên không dựng được cây có cấu trúc cho trước, phải dựng bằng `insert` 4, 7, 2, 9, 5. Kỳ vọng `[7, 4, 2, 9, 5]` ban đầu dò theo `merge()` của code. Đối chiếu 26/11: dò bằng thuật toán leftist heap chuẩn (merge vào nhánh phải, đổi nhánh khi npl trái < npl phải) cũng ra cây `2(4(7), 5(9))`, nên kỳ vọng suy ra được mà không cần code, chỉ phụ thuộc quy ước khi npl bằng nhau (không đổi nhánh). Nếu dùng hai ca này trong báo cáo thì nêu điều kiện này.
+- java_heap: Fibonacci Heap không có phép duyệt phần tử, nên tập phần tử đọc bằng `findMin` và `deleteMin` tới khi rỗng. Ca kiểm `insert` hay `meld` vì vậy cũng phụ thuộc `deleteMin` đúng.
+- java_heap TC-UT-0010, 0015: đặc tả đòi dựng heap có phần tử trùng mà không qua `insert`; code chỉ dựng được bằng `insert`.
+- Ca `mot_phan` (idcenter 11 đến 18; java_heap 19, 20, 31, 32) chỉ kiểm phần quan sát được, nên "đạt" ở đây yếu hơn đạt của ca `du`.
+
+**Sửa sau review PR #16 (Hoàng, 28/11/2026):**
+- Thêm cột `muc_anh_xa` vào `rq1_devbench.csv`; thêm chú thích biên dịch 20/32 và bảng tách "đạt" theo mức ánh xạ.
+- Ghi lại điều kiện của kỳ vọng TC-UT-0002, 0005 (README và `junit/java_heap/ghi_chu.csv`).
+- Cập nhật trạng thái Việc 3 và Việc 5.
+- Không đổi JUnit, giá trị kỳ vọng hay số biên dịch, chạy, đạt, độ phủ.
+
 ## Phần dùng AI
 
 - Việc 1: AI tóm tắt PRD, tách yêu cầu, tìm chỗ mơ hồ, và **đề xuất thang và điểm độ rõ** theo yêu cầu của Hào. TASK.md quy định phần thang và điểm do Hào tự làm; Hào duyệt lại và chịu trách nhiệm cho điểm cuối.
 - Việc 2: AI soạn bản nháp lý do chọn và loại từ bảng của Lưu và `prd_review.md`. Hào duyệt quyết định.
 - Việc 3: AI viết dòng `Product:` và script chép PRD. Hào kiểm tra intake trước khi gửi Việt.
-- Đính chính 22/11/2026 sau review MR #3, do AI máy chính soạn theo yêu cầu của Hoàng (Hào chưa duyệt phần này):
+- Việc 4: AI dịch 52 ca UT (idcenter 20, java_heap 32) sang JUnit, chọn mức `muc_anh_xa`, viết cột `ghi_chu`, `run.sh` và `parse_rq1.py`. AI đối chiếu từng JUnit với đặc tả và PRD, và **đề xuất cột `dac_ta_dung_prd`** theo yêu cầu của Hào (26/11/2026), khác với quy định "Hào tự làm" trong TASK.md; Hào đã duyệt nhãn và nghĩa từng JUnit (26/11/2026), chịu trách nhiệm cho nhãn cuối.
+- Đính chính 22/11/2026 sau review MR #3, do AI máy chính soạn theo yêu cầu của Hoàng, Hào đã duyệt (26/11/2026):
   - `chon_repo.md`: số phương thức công khai, quyền truy cập của `nextId()`, lưu ý Java 8, nguồn bảng của Lưu;
   - `prd_review.md`: điều kiện của Traverse ở C3(ii), kiểu trả về trong UML của image-similarity, một số dòng trích dẫn;
   - `README.md`: nguồn bảng của Lưu.
