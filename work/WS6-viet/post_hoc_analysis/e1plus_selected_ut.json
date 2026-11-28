@@ -1,0 +1,125 @@
+[
+  {
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:58",
+    "run": "Aplus2",
+    "ut_ids": [
+      "TC-UT-0015",
+      "TC-UT-0016",
+      "TC-UT-0017",
+      "TC-UT-0018"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0015: precondition: The isolated module has distinguishable blocks and headers for valid available rounds R and S. The block for R contains content beyond its header. | input: Round R; header-only selected. | steps: Invoke retrieve with R and header-only selected.; Compare the result with the controlled header for R. | expected: The result is only the header corresponding to R; block content beyond that header is absent.\n- TC-UT-0016: precondition: The isolated module has distinguishable blocks for valid available rounds R and S. | input: Round R; header-only explicitly not selected. | steps: Invoke retrieve with R and header-only not selected.; Compare the result with the controlled block for R. | expected: The result is the block corresponding to R.\n- TC-UT-0017: precondition: The isolated processing step has distinguishable blocks and headers for valid available rounds R and S. The block for R contains content beyond its header. | input: Round R; header-only selected. | steps: Execute the block retrieval processing step with R and header-only selected.; Compare the result with the controlled header for R. | expected: The selected branch returns only the header corresponding to R, without block content beyond that header.\n- TC-UT-0018: precondition: The isolated processing step has distinguishable blocks for valid available rounds R and S. | input: Round R; header-only explicitly not selected. | steps: Execute the block retrieval processing step with R and header-only not selected.; Compare the result with the controlled block for R. | expected: The not-selected branch returns the block corresponding to R."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:153",
+    "run": "Aplus2",
+    "ut_ids": [
+      "TC-UT-0037",
+      "TC-UT-0038"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0037: precondition: The isolated module has a controlled source containing distinguishable block hashes for valid available rounds R and S. | input: Round R. | steps: Invoke look up(R).; Compare the returned hash with the controlled hash associated with R. | expected: The returned block hash is the hash for R, not S.\n- TC-UT-0038: precondition: The isolated processing step has a controlled source containing distinguishable block hashes for valid available rounds R and S. | input: Round R. | steps: Execute the block hash lookup processing step with R.; Compare the returned hash with the controlled hash associated with R. | expected: The returned block hash is the hash for R, not S."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:50",
+    "run": "Aplus2",
+    "ut_ids": [
+      "TC-UT-0015",
+      "TC-UT-0016",
+      "TC-UT-0017",
+      "TC-UT-0018"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0015: precondition: The isolated module has distinguishable blocks and headers for valid available rounds R and S. The block for R contains content beyond its header. | input: Round R; header-only selected. | steps: Invoke retrieve with R and header-only selected.; Compare the result with the controlled header for R. | expected: The result is only the header corresponding to R; block content beyond that header is absent.\n- TC-UT-0016: precondition: The isolated module has distinguishable blocks for valid available rounds R and S. | input: Round R; header-only explicitly not selected. | steps: Invoke retrieve with R and header-only not selected.; Compare the result with the controlled block for R. | expected: The result is the block corresponding to R.\n- TC-UT-0017: precondition: The isolated processing step has distinguishable blocks and headers for valid available rounds R and S. The block for R contains content beyond its header. | input: Round R; header-only selected. | steps: Execute the block retrieval processing step with R and header-only selected.; Compare the result with the controlled header for R. | expected: The selected branch returns only the header corresponding to R, without block content beyond that header.\n- TC-UT-0018: precondition: The isolated processing step has distinguishable blocks for valid available rounds R and S. | input: Round R; header-only explicitly not selected. | steps: Execute the block retrieval processing step with R and header-only not selected.; Compare the result with the controlled block for R. | expected: The not-selected branch returns the block corresponding to R."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:34",
+    "run": "Aplus2",
+    "ut_ids": [
+      "TC-UT-0007",
+      "TC-UT-0008"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0007: precondition: R is a valid available block round. The isolated module has a controlled status source with distinguishable status originating after R and status originating at or before R. | input: Block round R. | steps: Invoke obtain(R).; Check the provenance of the returned status against the controlled source. | expected: The returned status originates after R; it is not the status originating at or before R.\n- TC-UT-0008: precondition: R is a valid available block round. The isolated processing step has a controlled source with distinguishable status originating after R and status originating at or before R. | input: Block round R. | steps: Execute the status retrieval processing step with R.; Check the provenance of the returned status against the controlled source. | expected: The returned status originates after R, rather than at or before R."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:94",
+    "run": "Aplus2",
+    "ut_ids": [
+      "TC-UT-0025",
+      "TC-UT-0026"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0025: precondition: P and Q are valid applications. M is a valid maximum greater than one. The isolated module has fixtures containing M-1, M, or M+1 boxes belonging to P, plus distinguishable boxes belonging to Q. | input: Application P and maximum M, separately with each fixture. | steps: Invoke list(P, M) with M-1 available boxes for P.; Invoke list(P, M) with M available boxes for P.; Invoke list(P, M) with M+1 available boxes for P. | expected: Every returned box belongs to P, and each result count is no greater than M for availability just below, at, and just above M.\n- TC-UT-0026: precondition: P and Q are valid applications. M is a valid maximum greater than one. The isolated processing step has fixtures containing M-1, M, or M+1 boxes for P, plus distinguishable boxes for Q. | input: Application P and maximum M, separately with each fixture. | steps: Execute the listing processing step with P, M, and M-1 available boxes for P.; Execute the listing processing step with P, M, and M available boxes for P.; Execute the listing processing step with P, M, and M+1 available boxes for P. | expected: The supplied-maximum branch returns only boxes belonging to P, with a result count no greater than M in every fixture."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:83",
+    "run": "Aplus2",
+    "ut_ids": [
+      "TC-UT-0023",
+      "TC-UT-0024"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0023: precondition: The isolated module has valid applications P and Q. Its controlled source contains distinguishable boxes named N and K in P and a box named N in Q. All identifiers and names are valid. | input: Application P and box name N. | steps: Invoke retrieve(P, N).; Compare the returned box with the source boxes. | expected: The returned box matches name N and belongs to P; neither P's box K nor Q's box N is returned.\n- TC-UT-0024: precondition: The isolated processing step has valid applications P and Q. Its source contains distinguishable boxes named N and K in P and a box named N in Q. All identifiers and names are valid. | input: Application P and box name N. | steps: Execute the box retrieval processing step with P and N.; Compare the returned box with the source boxes. | expected: The returned box matches both P and N; it is neither P's box K nor Q's box N."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:18",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0003",
+      "TC-UT-0004"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0003: precondition: The module is isolated. Its processing collaborator supplies distinguishable matching results for asset A with and without the rekeying restriction. | input: Two invocations for asset A: restriction selected; restriction unselected. | steps: Invoke Retrieve asset transactions with the restriction selected.; Invoke Retrieve asset transactions with the restriction unselected.; Inspect each collaborator invocation.; Compare each returned result with its collaborator fixture. | expected: Each invocation passes A and the corresponding restriction selection to processing and returns that invocation's fixture. Selected results involve both A and account rekeying; unselected results include the supplied non-rekeying transaction for A.\n- TC-UT-0004: precondition: The isolated processing step has retrieval fixtures containing T1 associated with A and involving rekeying, T2 associated with A without rekeying, and T3 associated with B and involving rekeying. | input: Two invocations for asset A: restriction selected; restriction unselected. | steps: Execute Retrieve asset transactions processing with the restriction selected.; Execute Retrieve asset transactions processing with the restriction unselected.; Inspect each returned transaction set. | expected: With the restriction selected, T1 qualifies and T2 and T3 do not. With it unselected, both T1 and T2 qualify and T3 does not. The unselected branch does not remove T2 because it lacks rekeying."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:79",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0013",
+      "TC-UT-0014"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0013: precondition: The module is isolated. Processing returns a distinguishable information fixture corresponding to asset A. | input: Specified asset A. | steps: Invoke Retrieve asset information with A.; Inspect the collaborator invocation.; Compare the output with the fixture. | expected: Processing receives A, and the module returns its information fixture for A.\n- TC-UT-0014: precondition: The processing step is isolated. Retrieval fixtures distinguish information corresponding to assets A and B. | input: Accepted fixture asset A. | steps: Execute Retrieve asset information processing with A.; Inspect the returned information. | expected: Returned information corresponds to A and does not substitute B's fixture. No particular information field set is asserted."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:100",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0015",
+      "TC-UT-0016",
+      "TC-UT-0017",
+      "TC-UT-0018"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0015: precondition: The module is isolated. Processing provides fixtures of accounts satisfying authenticating address X, including populated instances of all four excludable categories. | input: Authenticating address X supplied or absent; online restriction unselected; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection. | steps: Invoke Search accounts separately for each input combination.; Inspect each collaborator invocation.; Compare each output with its processing fixture. | expected: Processing receives the supplied restrictions and exact exclusions. The module returns the corresponding fixture. When X is supplied, every returned account satisfies X. Every selected category is absent from every returned account; unselected fixture categories remain present.\n- TC-UT-0016: precondition: The module is isolated. Processing supplies a matching account fixture for a request with the online restriction selected and authenticating address X supplied. Online classification is provided by the fixture oracle; this test does not define online. | input: Online restriction selected; authenticating address X; no category exclusions. | steps: Invoke Search accounts with the supplied restrictions.; Inspect the collaborator invocation.; Compare the output with the processing fixture. | expected: Both restrictions are passed together to processing, and the module returns the supplied fixture satisfying both restrictions according to the fixture oracle.\n- TC-UT-0017: precondition: The processing step is isolated. Candidate accounts include accounts satisfying X and accounts satisfying a different authenticating address. Each candidate has all four excludable categories. | input: Authenticating address X supplied or absent; online restriction unselected; every subset of {asset holdings, created assets, application local states, created applications} as the exclusion selection. | steps: Execute Search accounts processing separately for each input combination.; Inspect each returned account set.; Inspect category presence in each returned account. | expected: When X is supplied, only candidates satisfying X qualify. When it is absent, no authenticating address restriction is applied. No online restriction is applied. In every returned account, all selected categories are omitted and all unselected fixture categories are retained.\n- TC-UT-0018: precondition: The processing step is isolated. A supplied classification oracle marks candidates as online or not online without defining that business classification. Candidates cover all combinations of that classification and satisfaction of authenticating address X. | input: Online restriction selected; authenticating address X supplied or absent; no exclusions. | steps: Execute Search accounts processing separately for each input.; Inspect each returned account set. | expected: Only candidates classified online by the oracle qualify. When X is also supplied, each qualifying account satisfies X as well. With X absent, no authenticating address restriction is applied."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:262",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0033",
+      "TC-UT-0034"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0033: precondition: The module is isolated. Processing supplies an asset fixture created by account A. | input: Specified account A. | steps: Invoke Retrieve account created assets with A.; Inspect the collaborator invocation.; Compare the output with the fixture. | expected: Processing receives A, and the module returns its supplied fixture of assets created by A.\n- TC-UT-0034: precondition: The processing step is isolated. Retrieval fixtures contain assets created by A and assets created by B, including an asset held by A but created by B. | input: Accepted fixture account A. | steps: Execute Retrieve account created assets processing with A.; Inspect the returned assets. | expected: Every returned asset was created by A. Assets created by B do not qualify, including the asset held by A but created by B."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:238",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0029",
+      "TC-UT-0030"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0029: precondition: The module is isolated. Processing supplies a nonempty fixture of logs belonging to application P. | input: Specified application P. | steps: Invoke Retrieve application logs with P.; Inspect the collaborator invocation.; Compare the output with the fixture. | expected: Processing receives P, and the module returns its supplied log fixture belonging to P.\n- TC-UT-0030: precondition: The processing step is isolated. Retrieval fixtures distinguish logs belonging to applications P and Q. | input: Accepted fixture application P. | steps: Execute Retrieve application logs processing with P.; Inspect the returned logs. | expected: Every returned log belongs to P; no log belonging only to Q is returned. No unspecified log selection range is asserted."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:276",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0035",
+      "TC-UT-0036"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0035: precondition: The module is isolated. Processing supplies a distinguishable fixture of application local states corresponding to account A. | input: Specified account A. | steps: Invoke Retrieve account application local states with A.; Inspect the collaborator invocation.; Compare the output with the fixture. | expected: Processing receives A, and the module returns its supplied application local state fixture corresponding to A.\n- TC-UT-0036: precondition: The processing step is isolated. Retrieval fixtures distinguish application local states for A and B, including different local states for the same application. | input: Accepted fixture account A. | steps: Execute Retrieve account application local states processing with A.; Inspect the returned local states. | expected: Every returned local state corresponds to A. B's local states are not substituted, including those for an application also used by A."
+  },
+  {
+    "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:62",
+    "run": "Aplus",
+    "ut_ids": [
+      "TC-UT-0007",
+      "TC-UT-0008"
+    ],
+    "fact": "Unit-test specification for this feature, written by a requirements-analysis pipeline (master-ba) from the feature file alone, without access to the code. It describes what the requirement implies should be checked; names, inputs and expected values are its own reading of the requirement, not facts about the code.\n\n- TC-UT-0007: precondition: The module is isolated. Processing returns block B for fixture round R on a full-block request and its distinguishable header H on a header-only request. B contains H and non-header content. | input: Two invocations for round R: header-only selected; header-only unselected. | steps: Invoke Retrieve block with header-only selected.; Invoke Retrieve block with header-only unselected.; Inspect each collaborator invocation.; Inspect each returned result. | expected: Processing receives R and the corresponding selection. The selected invocation returns H without non-header content. The unselected invocation returns B, including its non-header content.\n- TC-UT-0008: precondition: The processing step is isolated. Retrieval supplies block B for accepted fixture round R and a different block for another round. B contains distinguishable header H and non-header content. | input: Two invocations for round R: header-only selected; header-only unselected. | steps: Execute Retrieve block processing with header-only selected.; Execute Retrieve block processing with header-only unselected.; Inspect each returned result. | expected: The selected invocation returns only H from B. The unselected invocation returns B with its non-header content. Neither result comes from the other round's block."
+  }
+]

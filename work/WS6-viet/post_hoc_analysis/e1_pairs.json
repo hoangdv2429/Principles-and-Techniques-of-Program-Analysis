@@ -1,0 +1,346 @@
+[
+  {
+    "run": "E1-A-python-docx-c02",
+    "instance_id": "python-docx/features/tbl-merge-cells.feature:42",
+    "source": "results/E1/runs/E1-A-python-docx-c02/python-docx/th/exec.jsonl",
+    "line": 17,
+    "outcome": "failed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.055453,
+        "text": "a 3x3 table having only uniform cells"
+      },
+      {
+        "error": "'NoneType' object has no attribute 'cell'",
+        "result": "failed",
+        "seconds": 0.001337,
+        "text": "I merge from cell 1 to cell 2"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of cell 1 is 2.0 inches"
+      }
+    ],
+    "stdout_tail": "          origin_cell = context.table.cell(*_coordinates(origin))\n                        ^^^^^^^^^^^^^^^^^^\n      AttributeError: 'NoneType' object has no attribute 'cell'\n\n    Then the width of cell 2 is 1.0 inches                                               # None\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.5 Reported row cell contents  # features/_bench_item.feature:17\n    Given a 3x3 table having a vertical span                                             # features/steps/tbl_merge_cells.py:15\n    When I merge from cell 5 to cell 7                                                   # features/steps/tbl_merge_cells.py:38\n      Traceback (most recent call last):\n        File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n          match.run(runner.context)\n        File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n          self.func(context, *args, **kwargs)\n        File \"features/steps/tbl_merge_cells.py\", line 40, in when_merge_cells\n          origin_cell = context.table.cell(*_coordinates(origin))\n                        ^^^^^^^^^^^^^^^^^^\n      AttributeError: 'NoneType' object has no attribute 'cell'\n\n    Then the width of cell 5 is 2.0 inches                                               # None\n\n\nErrored scenarios:\n  features/_bench_item.feature:13  Horizontal span adds cell widths -- @1.1 Reported row cell contents\n  features/_bench_item.feature:14  Horizontal span adds cell widths -- @1.2 Reported row cell contents\n  features/_bench_item.feature:15  Horizontal span adds cell widths -- @1.3 Reported row cell contents\n  features/_bench_item.feature:16  Horizontal span adds cell widths -- @1.4 Reported row cell contents\n  features/_bench_item.feature:17  Horizontal span adds cell widths -- @1.5 Reported row cell contents\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 5 error, 0 skipped\n5 steps passed, 0 failed, 5 error, 5 skipped\nTook 0min 0.298s\n",
+    "produced_files": [
+      {
+        "code": "\"\"\"Steps for the horizontal-span cell-width scenario.\"\"\"\n\nfrom behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\ndef _coordinates(cell_number):\n    \"\"\"Convert a one-based, row-major cell number to a 3x3 grid address.\"\"\"\n    assert 1 <= cell_number <= 9, f\"Invalid cell number: {cell_number}\"\n    return divmod(cell_number - 1, 3)\n\n\n@given(\"a 3x3 table having {span_state}\")\ndef given_table(context, span_state):\n    initial_span = {\n        \"only uniform cells\": None,\n        \"a horizontal span\": (4, 5),\n        \"a vertical span\": (5, 8),\n    }[span_state]\n\n    context.document = Document()\n    table = context.document.add_table(rows=3, cols=3)\n    context.table = table\n    for column in table.columns:\n        column.width = Inches(1)\n    for number in range(1, 10):\n        cell = table.cell(*_coordinates(number))\n        cell.width = Inches(1)\n        cell.text = str(number)\n\n    if initial_span is not None:\n        origin, other = initial_span\n        table.cell(*_coordinates(origin)).merge(table.cell(*_coordinates(other)))\n\n\n@when(\"I merge from cell {origin:d} to cell {other:d}\")\ndef when_merge_cells(context, origin, other):\n    origin_cell = context.table.cell(*_coordinates(origin))\n    other_cell = context.table.cell(*_coordinates(other))\n    context.merged_cell = origin_cell.merge(other_cell)\n\n\n@then(\"the width of cell {merged:d} is {width:f} inches\")\ndef then_cell_width(context, merged, width):\n    actual_width = context.table.cell(*_coordinates(merged)).width\n    expected_width = Inches(width)\n    assert actual_width == expected_width, (\n        f\"Cell {merged}: expected {width} inches ({expected_width} EMU), \"\n        f\"got {actual_width} EMU\"\n    )\n",
+        "file_path": "features/steps/tbl_merge_cells.py"
+      }
+    ]
+  },
+  {
+    "run": "E1-A-python-docx-c03",
+    "instance_id": "python-docx/features/doc-add-table.feature:7",
+    "source": "results/E1/runs/E1-A-python-docx-c03/python-docx/th/exec.jsonl",
+    "line": 6,
+    "outcome": "failed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.02603,
+        "text": "a blank document"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.017801,
+        "text": "I add a 2 x 2 table specifying only row and column count"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.000992,
+        "text": "the document contains a 2 x 2 table"
+      },
+      {
+        "error": "'NoneType' object has no attribute 'style'",
+        "result": "failed",
+        "seconds": 0.006667,
+        "text": "table.style is styles['Normal Table']"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each column is 3.0 inches"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each cell is 3.0 inches"
+      }
+    ],
+    "stdout_tail": "ture:1\n  In order to include tablular information in a document\n  As a developer using python-docx\n  I need a way to add a table\n  Scenario: Add a table specifying only row and column count      # features/_bench_item.feature:6\n    Given a blank document                                        # features/steps/doc_add_table.py:7\n    When I add a 2 x 2 table specifying only row and column count # features/steps/doc_add_table.py:12\n    Then the document contains a 2 x 2 table                      # features/steps/doc_add_table.py:17\n    And table.style is styles['Normal Table']                     # features/steps/doc_add_table.py:28\n      Traceback (most recent call last):\n        File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n          match.run(runner.context)\n        File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n          self.func(context, *args, **kwargs)\n        File \"features/steps/doc_add_table.py\", line 31, in then_table_has_style\n          actual = context.table.style\n                   ^^^^^^^^^^^^^^^^^^^\n      AttributeError: 'NoneType' object has no attribute 'style'\n\n    And the width of each column is 3.0 inches                    # None\n    And the width of each cell is 3.0 inches                      # None\n----\nCAPTURED STDERR: scenario\nfeatures/steps/doc_add_table.py:14: ContextMaskWarning: user code is masking context attribute 'table' originally set by behave\n  context.table = context.document.add_table(rows=rows, cols=cols)\nfeatures/steps/doc_add_table.py:21: ContextMaskWarning: user code is masking context attribute 'table' originally set by behave\n  context.table = tables[0]\n---- CAPTURED_SCENARIO_OUTPUT_END ----\n\n\nErrored scenarios:\n  features/_bench_item.feature:6  Add a table specifying only row and column count\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 1 error, 0 skipped\n3 steps passed, 0 failed, 1 error, 2 skipped\nTook 0min 0.051s\n",
+    "produced_files": [
+      {
+        "code": "from behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\n@given(\"a blank document\")\ndef given_a_blank_document(context):\n    context.document = Document()\n\n\n@when(\"I add a {rows:d} x {cols:d} table specifying only row and column count\")\ndef when_add_table_with_row_and_column_count(context, rows, cols):\n    context.table = context.document.add_table(rows=rows, cols=cols)\n\n\n@then(\"the document contains a {rows:d} x {cols:d} table\")\ndef then_document_contains_table(context, rows, cols):\n    tables = context.document.tables\n    assert len(tables) == 1, f\"Expected one table, got {len(tables)}\"\n    context.table = tables[0]\n    actual_rows = len(context.table.rows)\n    actual_cols = len(context.table.columns)\n    assert actual_rows == rows, f\"Expected {rows} rows, got {actual_rows}\"\n    assert actual_cols == cols, f\"Expected {cols} columns, got {actual_cols}\"\n\n\n@then(\"table.style is styles['{style_name}']\")\ndef then_table_has_style(context, style_name):\n    expected = context.document.styles[style_name]\n    actual = context.table.style\n    assert actual == expected, f\"Expected style {style_name!r}, got {actual!r}\"\n\n\n@then(\"the width of each column is {width:f} inches\")\ndef then_each_column_has_width(context, width):\n    expected = Inches(width)\n    for index, column in enumerate(context.table.columns):\n        actual = column.width\n        assert actual == expected, (\n            f\"Column {index}: expected width {expected} EMU, got {actual}\"\n        )\n\n\n@then(\"the width of each cell is {width:f} inches\")\ndef then_each_cell_has_width(context, width):\n    expected = Inches(width)\n    for row_index, row in enumerate(context.table.rows):\n        for col_index, cell in enumerate(row.cells):\n            actual = cell.width\n            assert actual == expected, (\n                f\"Cell ({row_index}, {col_index}): \"\n                f\"expected width {expected} EMU, got {actual}\"\n            )\n",
+        "file_path": "features/steps/doc_add_table.py"
+      }
+    ]
+  },
+  {
+    "run": "E1-B-python-docx-c02",
+    "instance_id": "python-docx/features/tbl-merge-cells.feature:42",
+    "source": "results/E1/runs/E1-B-python-docx-c02/python-docx/th/exec.jsonl",
+    "line": 17,
+    "outcome": "passed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.060285,
+        "text": "a 3x3 table having only uniform cells"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.013938,
+        "text": "I merge from cell 1 to cell 2"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.002475,
+        "text": "the width of cell 1 is 2.0 inches"
+      }
+    ],
+    "stdout_tail": " cells                                          # features/steps/tbl_merge_cells.py:13\n    When I merge from cell 1 to cell 5                                                   # features/steps/tbl_merge_cells.py:34\n    Then the width of cell 1 is 2.0 inches                                               # features/steps/tbl_merge_cells.py:41\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.3 Reported row cell contents  # features/_bench_item.feature:15\n    Given a 3x3 table having a horizontal span                                           # features/steps/tbl_merge_cells.py:13\n    When I merge from cell 4 to cell 6                                                   # features/steps/tbl_merge_cells.py:34\n    Then the width of cell 4 is 3.0 inches                                               # features/steps/tbl_merge_cells.py:41\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.4 Reported row cell contents  # features/_bench_item.feature:16\n    Given a 3x3 table having a vertical span                                             # features/steps/tbl_merge_cells.py:13\n    When I merge from cell 5 to cell 2                                                   # features/steps/tbl_merge_cells.py:34\n    Then the width of cell 2 is 1.0 inches                                               # features/steps/tbl_merge_cells.py:41\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.5 Reported row cell contents  # features/_bench_item.feature:17\n    Given a 3x3 table having a vertical span                                             # features/steps/tbl_merge_cells.py:13\n    When I merge from cell 5 to cell 7                                                   # features/steps/tbl_merge_cells.py:34\n    Then the width of cell 5 is 2.0 inches                                               # features/steps/tbl_merge_cells.py:41\n\n1 feature passed, 0 failed, 0 skipped\n5 scenarios passed, 0 failed, 0 skipped\n15 steps passed, 0 failed, 0 skipped\nTook 0min 0.393s\n",
+    "produced_files": [
+      {
+        "code": "from behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\ndef _coordinates(cell_number):\n    \"\"\"Convert the feature's row-major cell numbers (1–9) to grid indices.\"\"\"\n    assert 1 <= cell_number <= 9, f\"Invalid cell number: {cell_number}\"\n    return divmod(cell_number - 1, 3)\n\n\n@given(\"a 3x3 table having {span_state}\")\ndef given_table(context, span_state):\n    context.document = Document()\n    table = context.document.add_table(rows=3, cols=3)\n    context.merge_table = table\n\n    for column in table.columns:\n        column.width = Inches(1)\n    for number in range(1, 10):\n        cell = table.cell(*_coordinates(number))\n        cell.width = Inches(1)\n        cell.text = str(number)\n\n    if span_state == \"a horizontal span\":\n        table.cell(1, 0).merge(table.cell(1, 1))\n    elif span_state == \"a vertical span\":\n        table.cell(1, 1).merge(table.cell(2, 1))\n    else:\n        assert span_state == \"only uniform cells\", f\"Unknown span state: {span_state}\"\n\n\n@when(\"I merge from cell {origin:d} to cell {other:d}\")\ndef when_merge_cells(context, origin, other):\n    origin_cell = context.merge_table.cell(*_coordinates(origin))\n    other_cell = context.merge_table.cell(*_coordinates(other))\n    context.merged_cell = origin_cell.merge(other_cell)\n\n\n@then(\"the width of cell {merged:d} is {width:f} inches\")\ndef then_cell_width(context, merged, width):\n    cell = context.merge_table.cell(*_coordinates(merged))\n    actual = cell.width\n    expected = Inches(width)\n    assert actual == expected, (\n        f\"Cell {merged}: expected {width} inches ({expected} EMU), got {actual} EMU\"\n    )\n",
+        "file_path": "features/steps/tbl_merge_cells.py"
+      }
+    ]
+  },
+  {
+    "run": "E1-B-python-docx-c03",
+    "instance_id": "python-docx/features/doc-add-table.feature:7",
+    "source": "results/E1/runs/E1-B-python-docx-c03/python-docx/th/exec.jsonl",
+    "line": 6,
+    "outcome": "failed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.018789,
+        "text": "a blank document"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.01176,
+        "text": "I add a 2 x 2 table specifying only row and column count"
+      },
+      {
+        "error": "Document does not contain the added table",
+        "result": "failed",
+        "seconds": 0.000465,
+        "text": "the document contains a 2 x 2 table"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "table.style is styles['Normal Table']"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each column is 3.0 inches"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each cell is 3.0 inches"
+      }
+    ],
+    "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Add a table # features/_bench_item.feature:1\n  In order to include tablular information in a document\n  As a developer using python-docx\n  I need a way to add a table\n  Scenario: Add a table specifying only row and column count      # features/_bench_item.feature:6\n    Given a blank document                                        # features/steps/add_table.py:7\n    When I add a 2 x 2 table specifying only row and column count # features/steps/add_table.py:12\n    Then the document contains a 2 x 2 table                      # features/steps/add_table.py:17\n      ASSERT FAILED: Document does not contain the added table\n\n    And table.style is styles['Normal Table']                     # None\n    And the width of each column is 3.0 inches                    # None\n    And the width of each cell is 3.0 inches                      # None\n----\nCAPTURED STDERR: scenario\nfeatures/steps/add_table.py:14: ContextMaskWarning: user code is masking context attribute 'table' originally set by behave\n  context.table = context.document.add_table(rows=rows, cols=cols)\n---- CAPTURED_SCENARIO_OUTPUT_END ----\n\n\nFailing scenarios:\n  features/_bench_item.feature:6  Add a table specifying only row and column count\n\n0 features passed, 1 failed, 0 skipped\n0 scenarios passed, 1 failed, 0 skipped\n2 steps passed, 1 failed, 3 skipped\nTook 0min 0.031s\n",
+    "produced_files": [
+      {
+        "code": "from behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\n@given(\"a blank document\")\ndef given_blank_document(context):\n    context.document = Document()\n\n\n@when(\"I add a {rows:d} x {cols:d} table specifying only row and column count\")\ndef when_add_table(context, rows, cols):\n    context.table = context.document.add_table(rows=rows, cols=cols)\n\n\n@then(\"the document contains a {rows:d} x {cols:d} table\")\ndef then_document_contains_table(context, rows, cols):\n    tables = context.document.tables\n    assert len(tables) == 1, f\"Expected one table, got {len(tables)}\"\n    table = tables[0]\n    assert table == context.table, \"Document does not contain the added table\"\n    assert len(table.rows) == rows, f\"Expected {rows} rows, got {len(table.rows)}\"\n    assert len(table.columns) == cols, (\n        f\"Expected {cols} columns, got {len(table.columns)}\"\n    )\n\n\n@then(\"table.style is styles['{style_name}']\")\ndef then_table_style(context, style_name):\n    expected = context.document.styles[style_name]\n    assert context.table.style == expected, f\"Expected table style {style_name!r}\"\n\n\n@then(\"the width of each column is {width:f} inches\")\ndef then_column_widths(context, width):\n    expected = Inches(width)\n    for index, column in enumerate(context.table.columns):\n        actual = column.width\n        assert actual == expected, (\n            f\"Column {index}: expected {expected} EMU, got {actual}\"\n        )\n\n\n@then(\"the width of each cell is {width:f} inches\")\ndef then_cell_widths(context, width):\n    expected = Inches(width)\n    for row_index, row in enumerate(context.table.rows):\n        for col_index, cell in enumerate(row.cells):\n            actual = cell.width\n            assert actual == expected, (\n                f\"Cell ({row_index}, {col_index}): \"\n                f\"expected {expected} EMU, got {actual}\"\n            )\n",
+        "file_path": "features/steps/add_table.py"
+      }
+    ]
+  },
+  {
+    "run": "E1r2-A-python-docx-c02",
+    "instance_id": "python-docx/features/tbl-merge-cells.feature:42",
+    "source": "results/E1r2/runs/E1r2-A-python-docx-c02/python-docx/th/exec.jsonl",
+    "line": 17,
+    "outcome": "failed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.068572,
+        "text": "a 3x3 table having only uniform cells"
+      },
+      {
+        "error": "'NoneType' object has no attribute 'cell'",
+        "result": "failed",
+        "seconds": 0.001565,
+        "text": "I merge from cell 1 to cell 2"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of cell 1 is 2.0 inches"
+      }
+    ],
+    "stdout_tail": "buteError: 'NoneType' object has no attribute 'cell'\n\n    Then the width of cell 2 is 1.0 inches                                               # None\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.5 Reported row cell contents  # features/_bench_item.feature:17\n    Given a 3x3 table having a vertical span                                             # features/steps/table_merge.py:12\n    When I merge from cell 5 to cell 7                                                   # features/steps/table_merge.py:36\n      Traceback (most recent call last):\n        File \"/usr/local/lib/python3.12/site-packages/behave/model.py\", line 1991, in run\n          match.run(runner.context)\n        File \"/usr/local/lib/python3.12/site-packages/behave/matchers.py\", line 105, in run\n          self.func(context, *args, **kwargs)\n        File \"features/steps/table_merge.py\", line 38, in when_merge_cells\n          numbered_cell(context.table, origin).merge(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File \"features/steps/table_merge.py\", line 9, in numbered_cell\n          return table.cell(row, column)\n                 ^^^^^^^^^^\n      AttributeError: 'NoneType' object has no attribute 'cell'\n\n    Then the width of cell 5 is 2.0 inches                                               # None\n\n\nErrored scenarios:\n  features/_bench_item.feature:13  Horizontal span adds cell widths -- @1.1 Reported row cell contents\n  features/_bench_item.feature:14  Horizontal span adds cell widths -- @1.2 Reported row cell contents\n  features/_bench_item.feature:15  Horizontal span adds cell widths -- @1.3 Reported row cell contents\n  features/_bench_item.feature:16  Horizontal span adds cell widths -- @1.4 Reported row cell contents\n  features/_bench_item.feature:17  Horizontal span adds cell widths -- @1.5 Reported row cell contents\n\n0 features passed, 0 failed, 1 error, 0 skipped\n0 scenarios passed, 0 failed, 5 error, 0 skipped\n5 steps passed, 0 failed, 5 error, 5 skipped\nTook 0min 0.305s\n",
+    "produced_files": [
+      {
+        "code": "from behave import given, when, then\nfrom docx import Document\nfrom docx.shared import Inches\n\n\ndef numbered_cell(table, number):\n    \"\"\"Resolve a one-based, row-major cell number in the 3x3 layout grid.\"\"\"\n    row, column = divmod(number - 1, 3)\n    return table.cell(row, column)\n\n\n@given(\"a 3x3 table having {span_state}\")\ndef given_table(context, span_state):\n    initial_spans = {\n        \"only uniform cells\": None,\n        \"a horizontal span\": (4, 5),\n        \"a vertical span\": (5, 8),\n    }\n    assert span_state in initial_spans, f\"Unknown span state: {span_state!r}\"\n\n    context.document = Document()\n    context.table = context.document.add_table(rows=3, cols=3)\n    for column in context.table.columns:\n        column.width = Inches(1)\n    for number in range(1, 10):\n        numbered_cell(context.table, number).width = Inches(1)\n\n    span = initial_spans[span_state]\n    if span is not None:\n        origin, other = span\n        numbered_cell(context.table, origin).merge(\n            numbered_cell(context.table, other)\n        )\n\n\n@when(\"I merge from cell {origin:d} to cell {other:d}\")\ndef when_merge_cells(context, origin, other):\n    numbered_cell(context.table, origin).merge(\n        numbered_cell(context.table, other)\n    )\n\n\n@then(\"the width of cell {merged:d} is {width:f} inches\")\ndef then_cell_width(context, merged, width):\n    actual = numbered_cell(context.table, merged).width\n    expected = Inches(width)\n    assert actual == expected, (\n        f\"Cell {merged}: expected width {width} inches ({expected} EMU), \"\n        f\"got {actual!r} EMU\"\n    )\n",
+        "file_path": "features/steps/table_merge.py"
+      }
+    ]
+  },
+  {
+    "run": "E1r2-A-python-docx-c03",
+    "instance_id": "python-docx/features/doc-add-table.feature:7",
+    "source": "results/E1r2/runs/E1r2-A-python-docx-c03/python-docx/th/exec.jsonl",
+    "line": 6,
+    "outcome": "failed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.017973,
+        "text": "a blank document"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.010606,
+        "text": "I add a 2 x 2 table specifying only row and column count"
+      },
+      {
+        "error": "The added table is missing from the document",
+        "result": "failed",
+        "seconds": 0.000334,
+        "text": "the document contains a 2 x 2 table"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "table.style is styles['Normal Table']"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each column is 3.0 inches"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each cell is 3.0 inches"
+      }
+    ],
+    "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Add a table # features/_bench_item.feature:1\n  In order to include tablular information in a document\n  As a developer using python-docx\n  I need a way to add a table\n  Scenario: Add a table specifying only row and column count      # features/_bench_item.feature:6\n    Given a blank document                                        # features/steps/doc_add_table.py:9\n    When I add a 2 x 2 table specifying only row and column count # features/steps/doc_add_table.py:14\n    Then the document contains a 2 x 2 table                      # features/steps/doc_add_table.py:19\n      ASSERT FAILED: The added table is missing from the document\n\n    And table.style is styles['Normal Table']                     # None\n    And the width of each column is 3.0 inches                    # None\n    And the width of each cell is 3.0 inches                      # None\n----\nCAPTURED STDERR: scenario\nfeatures/steps/doc_add_table.py:16: ContextMaskWarning: user code is masking context attribute 'table' originally set by behave\n  context.table = context.document.add_table(rows=rows, cols=cols)\n---- CAPTURED_SCENARIO_OUTPUT_END ----\n\n\nFailing scenarios:\n  features/_bench_item.feature:6  Add a table specifying only row and column count\n\n0 features passed, 1 failed, 0 skipped\n0 scenarios passed, 1 failed, 0 skipped\n2 steps passed, 1 failed, 3 skipped\nTook 0min 0.029s\n",
+    "produced_files": [
+      {
+        "code": "\"\"\"Steps for adding a table with only row and column counts.\"\"\"\n\nfrom behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\n@given(\"a blank document\")\ndef given_a_blank_document(context):\n    context.document = Document()\n\n\n@when(\"I add a {rows:d} x {cols:d} table specifying only row and column count\")\ndef when_add_table_with_counts(context, rows, cols):\n    context.table = context.document.add_table(rows=rows, cols=cols)\n\n\n@then(\"the document contains a {rows:d} x {cols:d} table\")\ndef then_document_contains_table(context, rows, cols):\n    tables = context.document.tables\n    assert len(tables) == 1, f\"Expected one table, got {len(tables)}\"\n    table = tables[0]\n    assert table == context.table, \"The added table is missing from the document\"\n    assert len(table.rows) == rows, f\"Expected {rows} rows, got {len(table.rows)}\"\n    assert len(table.columns) == cols, (\n        f\"Expected {cols} columns, got {len(table.columns)}\"\n    )\n\n\n@then(\"table.style is styles['{style_name}']\")\ndef then_table_has_style(context, style_name):\n    expected = context.document.styles[style_name]\n    actual = context.table.style\n    assert actual == expected, f\"Expected style {style_name!r}, got {actual!r}\"\n\n\n@then(\"the width of each column is {width:f} inches\")\ndef then_columns_have_width(context, width):\n    expected = Inches(width)\n    for index, column in enumerate(context.table.columns):\n        actual = column.width\n        assert actual == expected, (\n            f\"Column {index}: expected {expected} EMU, got {actual}\"\n        )\n\n\n@then(\"the width of each cell is {width:f} inches\")\ndef then_cells_have_width(context, width):\n    expected = Inches(width)\n    for row_index, row in enumerate(context.table.rows):\n        for col_index, cell in enumerate(row.cells):\n            actual = cell.width\n            assert actual == expected, (\n                f\"Cell ({row_index}, {col_index}): \"\n                f\"expected {expected} EMU, got {actual}\"\n            )\n",
+        "file_path": "features/steps/doc_add_table.py"
+      }
+    ]
+  },
+  {
+    "run": "E1r2-B-python-docx-c02",
+    "instance_id": "python-docx/features/tbl-merge-cells.feature:42",
+    "source": "results/E1r2/runs/E1r2-B-python-docx-c02/python-docx/th/exec.jsonl",
+    "line": 17,
+    "outcome": "passed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.052801,
+        "text": "a 3x3 table having only uniform cells"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.02337,
+        "text": "I merge from cell 1 to cell 2"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.004857,
+        "text": "the width of cell 1 is 2.0 inches"
+      }
+    ],
+    "stdout_tail": " cells                                          # features/steps/tbl_merge_cells.py:15\n    When I merge from cell 1 to cell 5                                                   # features/steps/tbl_merge_cells.py:41\n    Then the width of cell 1 is 2.0 inches                                               # features/steps/tbl_merge_cells.py:48\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.3 Reported row cell contents  # features/_bench_item.feature:15\n    Given a 3x3 table having a horizontal span                                           # features/steps/tbl_merge_cells.py:15\n    When I merge from cell 4 to cell 6                                                   # features/steps/tbl_merge_cells.py:41\n    Then the width of cell 4 is 3.0 inches                                               # features/steps/tbl_merge_cells.py:48\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.4 Reported row cell contents  # features/_bench_item.feature:16\n    Given a 3x3 table having a vertical span                                             # features/steps/tbl_merge_cells.py:15\n    When I merge from cell 5 to cell 2                                                   # features/steps/tbl_merge_cells.py:41\n    Then the width of cell 2 is 1.0 inches                                               # features/steps/tbl_merge_cells.py:48\n\n  Scenario Outline: Horizontal span adds cell widths -- @1.5 Reported row cell contents  # features/_bench_item.feature:17\n    Given a 3x3 table having a vertical span                                             # features/steps/tbl_merge_cells.py:15\n    When I merge from cell 5 to cell 7                                                   # features/steps/tbl_merge_cells.py:41\n    Then the width of cell 5 is 2.0 inches                                               # features/steps/tbl_merge_cells.py:48\n\n1 feature passed, 0 failed, 0 skipped\n5 scenarios passed, 0 failed, 0 skipped\n15 steps passed, 0 failed, 0 skipped\nTook 0min 0.390s\n",
+    "produced_files": [
+      {
+        "code": "\"\"\"Steps for the horizontal-span cell-width scenario.\"\"\"\n\nfrom behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\ndef cell_coordinates(number):\n    \"\"\"Convert a row-major cell number (1–9) to table coordinates.\"\"\"\n    assert 1 <= number <= 9, f\"cell number out of range: {number}\"\n    return divmod(number - 1, 3)\n\n\n@given(\"a 3x3 table having {span_state}\")\ndef given_table_with_span_state(context, span_state):\n    initial_spans = {\n        \"only uniform cells\": None,\n        \"a horizontal span\": (4, 5),\n        \"a vertical span\": (5, 8),\n    }\n    assert span_state in initial_spans, f\"unknown span state: {span_state!r}\"\n\n    context.document = Document()\n    table = context.document.add_table(rows=3, cols=3)\n    for column in table.columns:\n        column.width = Inches(1)\n    for number in range(1, 10):\n        cell = table.cell(*cell_coordinates(number))\n        cell.width = Inches(1)\n        cell.text = str(number)\n\n    span = initial_spans[span_state]\n    if span is not None:\n        origin = table.cell(*cell_coordinates(span[0]))\n        other = table.cell(*cell_coordinates(span[1]))\n        origin.merge(other)\n    context.merge_table = table\n\n\n@when(\"I merge from cell {origin:d} to cell {other:d}\")\ndef when_merge_cells(context, origin, other):\n    origin_cell = context.merge_table.cell(*cell_coordinates(origin))\n    other_cell = context.merge_table.cell(*cell_coordinates(other))\n    context.merged_cell = origin_cell.merge(other_cell)\n\n\n@then(\"the width of cell {merged:d} is {width:f} inches\")\ndef then_cell_width(context, merged, width):\n    cell = context.merge_table.cell(*cell_coordinates(merged))\n    actual = cell.width\n    expected = Inches(width)\n    assert actual == expected, (\n        f\"cell {merged}: expected width {width} inches ({expected} EMU), \"\n        f\"got {actual!r} EMU\"\n    )\n",
+        "file_path": "features/steps/tbl_merge_cells.py"
+      }
+    ]
+  },
+  {
+    "run": "E1r2-B-python-docx-c03",
+    "instance_id": "python-docx/features/doc-add-table.feature:7",
+    "source": "results/E1r2/runs/E1r2-B-python-docx-c03/python-docx/th/exec.jsonl",
+    "line": 6,
+    "outcome": "failed",
+    "per_step": [
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.017896,
+        "text": "a blank document"
+      },
+      {
+        "error": null,
+        "result": "passed",
+        "seconds": 0.011161,
+        "text": "I add a 2 x 2 table specifying only row and column count"
+      },
+      {
+        "error": "The added table is missing from the document",
+        "result": "failed",
+        "seconds": 0.000301,
+        "text": "the document contains a 2 x 2 table"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "table.style is styles['Normal Table']"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each column is 3.0 inches"
+      },
+      {
+        "error": null,
+        "result": "skipped",
+        "seconds": 0.0,
+        "text": "the width of each cell is 3.0 inches"
+      }
+    ],
+    "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Add a table # features/_bench_item.feature:1\n  In order to include tablular information in a document\n  As a developer using python-docx\n  I need a way to add a table\n  Scenario: Add a table specifying only row and column count      # features/_bench_item.feature:6\n    Given a blank document                                        # features/steps/doc_add_table.py:7\n    When I add a 2 x 2 table specifying only row and column count # features/steps/doc_add_table.py:12\n    Then the document contains a 2 x 2 table                      # features/steps/doc_add_table.py:17\n      ASSERT FAILED: The added table is missing from the document\n\n    And table.style is styles['Normal Table']                     # None\n    And the width of each column is 3.0 inches                    # None\n    And the width of each cell is 3.0 inches                      # None\n----\nCAPTURED STDERR: scenario\nfeatures/steps/doc_add_table.py:14: ContextMaskWarning: user code is masking context attribute 'table' originally set by behave\n  context.table = context.document.add_table(rows=rows, cols=cols)\n---- CAPTURED_SCENARIO_OUTPUT_END ----\n\n\nFailing scenarios:\n  features/_bench_item.feature:6  Add a table specifying only row and column count\n\n0 features passed, 1 failed, 0 skipped\n0 scenarios passed, 1 failed, 0 skipped\n2 steps passed, 1 failed, 3 skipped\nTook 0min 0.029s\n",
+    "produced_files": [
+      {
+        "code": "from behave import given, when, then\n\nfrom docx import Document\nfrom docx.shared import Inches\n\n\n@given(\"a blank document\")\ndef given_a_blank_document(context):\n    context.document = Document()\n\n\n@when(\"I add a {rows:d} x {cols:d} table specifying only row and column count\")\ndef when_add_table_with_row_and_column_count(context, rows, cols):\n    context.table = context.document.add_table(rows=rows, cols=cols)\n\n\n@then(\"the document contains a {rows:d} x {cols:d} table\")\ndef then_document_contains_table(context, rows, cols):\n    tables = context.document.tables\n    assert len(tables) == 1, f\"Expected one table, got {len(tables)}\"\n    table = tables[0]\n    assert table == context.table, \"The added table is missing from the document\"\n    assert len(table.rows) == rows, f\"Expected {rows} rows, got {len(table.rows)}\"\n    assert len(table.columns) == cols, (\n        f\"Expected {cols} columns, got {len(table.columns)}\"\n    )\n\n\n@then(\"table.style is styles['{style_name}']\")\ndef then_table_has_style(context, style_name):\n    expected_style = context.document.styles[style_name]\n    assert context.table.style == expected_style, (\n        f\"Expected table style {style_name!r}, got {context.table.style!r}\"\n    )\n\n\n@then(\"the width of each column is {width:f} inches\")\ndef then_each_column_has_width(context, width):\n    expected_width = Inches(width)\n    for index, column in enumerate(context.table.columns):\n        assert column.width == expected_width, (\n            f\"Column {index}: expected {expected_width} EMU, got {column.width}\"\n        )\n\n\n@then(\"the width of each cell is {width:f} inches\")\ndef then_each_cell_has_width(context, width):\n    expected_width = Inches(width)\n    for row_index, row in enumerate(context.table.rows):\n        for col_index, cell in enumerate(row.cells):\n            assert cell.width == expected_width, (\n                f\"Cell ({row_index}, {col_index}): expected {expected_width} EMU, \"\n                f\"got {cell.width}\"\n            )\n",
+        "file_path": "features/steps/doc_add_table.py"
+      }
+    ]
+  }
+]
