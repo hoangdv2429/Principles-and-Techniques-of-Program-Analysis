@@ -1,6 +1,13 @@
 # Presentation · Slide các buổi báo cáo
 
-## M2 (25/11/2026)
+| Buổi | Ngày | File |
+|---|---|---|
+| Báo cáo tiến độ 1 | 19/11/2026 | [`Report_1/bao-cao-tien-do-1TT-19-11.pptx`](Report_1/bao-cao-tien-do-1TT-19-11.pptx) |
+| Báo cáo tiến độ 2 (M2) | 25/11/2026 | [`Report_2/bao-cao-tien-do-2-1TT-25-11.pptx`](Report_2/bao-cao-tien-do-2-1TT-25-11.pptx) |
+
+Tài liệu tham khảo [1]–[29] trích trong slide: xem [`Reference/`](../Reference/).
+
+## Nguồn từng phần của M2 (25/11/2026)
 
 Mỗi người trình bày phần mình. Slide viết bằng Beamer, dùng chung khung [`work/WS1-hoang/m2/mau/`](../work/WS1-hoang/m2/mau/).
 
