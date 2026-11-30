@@ -18,6 +18,7 @@ tmux new -s <lô> 'JOB=<lô> MEMBER=<ten> bash ~/work/tools/aplus/gen_only.sh; e
 |---|---|---|---|---|---|
 | `aplus2r2` | `Aplus2r2` / `aplus2r2-<ten>` | A+ lượt 2 trên 45 instance của Aplus2 (dùng lại đặc tả UT master-ba lượt 1) | 45 | ~8% | **sẵn sàng** |
 | `e2` | `E2` / `e2-<ten>` | E2: đề bài nhánh B nhưng code có cài sẵn một lỗi (mutant của benchmark), 30 instance (`results/E2/README.md`) | 30 | ~6% | **sẵn sàng** |
+| `y1mr-m2` | (y1-mo-rong) / `y1mr-m2-<ten>` | Ý kiến 1 mở rộng, đợt m2 phần algorand-sdk: 6 lô × 2 nhánh E2o/E2p. **Không** dùng `gen_only.sh`, chạy theo `work/WS1-hoang/y1-mo-rong/HUONG_DAN_m2.md` | 112 | ~20% | **sẵn sàng** (30/11) |
 
 Chạy lần lượt theo bảng, mỗi lúc một lô.
 
