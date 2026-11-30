@@ -4,12 +4,10 @@
  "model": "gpt-6.1-sol",
  "effort": "high",
  "n": 10,
- "predicted": 9,
- "missing": [
-  "algorand-sdk/features/unit/atomic_transaction_composer.feature:40"
- ],
+ "predicted": 10,
+ "missing": [],
  "rounds": 1,
  "resets_waited": 0,
  "nonquota_retries": 0,
- "stopped_reason": "hạn mức Plus: đã chờ 0 lần reset, vẫn thiếu 1 instance"
+ "stopped_reason": null
 }
