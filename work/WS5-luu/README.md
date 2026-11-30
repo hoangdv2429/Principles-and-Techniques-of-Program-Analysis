@@ -7,7 +7,7 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | Việc | Sản phẩm | Ngày | Trạng thái |
 |---|---|---|---|
 | 2 | `build.sh`, `jacoco.init.gradle`, `build_baseline.csv` | 21/11/2026 | xong |
-| 3 | `mau_bao_cao.docx` | | chưa làm |
+| 3 | `mau_bao_cao.docx`, `mau/` (script sinh mẫu) | 30/11/2026 | xong, trễ 4 ngày so với hạn 26/11 |
 | 4 | Chạy JaCoCo cho test của Hào | | chờ test của Hào |
 | 5 | `m2/slides.pdf`, `m2/loi_noi.md` (slide và lời nói M2) | 21/11/2026 | xong |
 
@@ -71,6 +71,58 @@ Chạy `build.sh` hai lượt. Số test và độ phủ khớp nhau, thời gia
 - **Actor_relationship_game:** test gọi TMDB API thật. Kết quả phụ thuộc mạng và API lúc chạy. Key lấy từ `setup_shell_script.sh` của repo.
 - **redis-cache:** Redis được khởi động trong container trước khi chạy test, giống `unit_test_script.sh` của repo.
 
+## Việc 3 · Mẫu Word báo cáo
+
+File: [`mau_bao_cao.docx`](mau_bao_cao.docx). Mở bằng Microsoft Word. Khi Word hỏi *"update the fields"*, chọn **Yes** để tạo mục lục, danh mục bảng và danh mục hình.
+
+### Quy cách đã áp dụng
+
+Theo `Reference/thong-bao/HuongDanTieuLuan 2026.pdf`, mục III.1:
+
+| Quy cách | Cách làm trong mẫu |
+|---|---|
+| Times New Roman 13, căn hai bên, dãn dòng 1,5, cách đoạn trên 6 pt | Style `Normal` (thụt dòng đầu 1 cm) |
+| Lề trên 3,5 cm, dưới 3 cm, trái và phải 2,5 cm; khổ A4 | Cài sẵn ở cả 3 phần (section) |
+| Số trang ở giữa chân trang | Footer có field `PAGE`. Trang bìa không có số, phần đầu đánh i, ii, iii, nội dung chính đánh lại từ 1 |
+| Tối đa 4 cấp, đánh số dạng 4.1.2.3 | `Heading 1` đến `Heading 4`, tự đánh số `CHƯƠNG 1`, `1.1`, `1.1.1`, `1.1.1.1` |
+| Chương 16 đậm; mục 14 hoa đậm; tiểu mục 14 đậm; tiểu mục con 14 nghiêng | Định dạng của 4 style heading tương ứng |
+| Bảng, hình đánh số theo chương, căn giữa | Style `Caption` với field `STYLEREF 1 \s` và `SEQ Bảng`/`SEQ Hình`, ví dụ "Bảng 5.1" |
+| Đầu đề bảng ở trên, đầu đề hình ở dưới | Theo cách đặt trong trang ví dụ |
+| Công thức đánh số (5.1) ở lề phải | Style `Công thức`: tab giữa cho công thức, tab phải cho số |
+| Trích dẫn dạng [x,y,z]; danh mục tài liệu theo mẫu | Style `Tài liệu tham khảo` tự đánh [1], [2]…; tác giả trên 3 người ghi "và cộng sự" |
+| Bố cục: bìa, cam kết, mục lục, danh sách bảng, hình, từ viết tắt, nội dung, phụ lục, tài liệu tham khảo | Đủ các phần theo đúng thứ tự này |
+
+Trang ví dụ là Chương 5, mục 5.1 "Dữ liệu nền DevBench". Trang này có đề mục đủ 4 cấp, Bảng 5.1, Hình 5.1, công thức (5.1), tham chiếu chéo và trích dẫn [2], [1,2], [1,3], [4]. Số liệu lấy từ `build_baseline.csv` (Việc 2), không gõ tay.
+
+### Cách dùng (cho cả nhóm)
+
+- **Viết mục:** chọn style trong Home > Styles: `Heading 2` cho mục, `Heading 3` cho tiểu mục, `Heading 4` cho tiểu mục con, `Normal` cho thân bài. Không gõ số đề mục bằng tay. Mỗi nhóm tiểu mục có ít nhất 2 mục.
+- **Bảng mới:** chép đầu đề "Bảng 5.1…" và bảng mẫu, rồi sửa nội dung. Chữ trong bảng dùng style `Nội dung bảng`.
+- **Hình mới:** chèn hình vào một đoạn style `Hình`, chép đầu đề "Hình 5.1…" đặt dưới hình.
+- Muốn dùng References > Insert Caption thì tạo nhãn mới `Bảng` hoặc `Hình`, bấm Numbering và chọn *Include chapter number*, *Heading 1*, dấu chấm. Word sẽ sinh đúng field như mẫu.
+- **Nhắc tới bảng, hình:** dùng References > Cross-reference, kiểu *Only label and number*, để số tự cập nhật.
+- **Trích dẫn:** gõ [x,y,z] theo số trong danh mục tài liệu tham khảo. Số tài liệu chung của nhóm theo `Reference/README.md`.
+- **Cập nhật số:** Ctrl+A rồi F9 (trên Mac là Cmd+A rồi F9 hoặc Fn+F9). Số bảng, hình, mục lục sẽ cập nhật theo.
+- Các chương 1–4 và 6 là khung tạm. Đề cương chương do Hoàng chốt.
+
+### Cách tạo lại
+
+```bash
+python3 work/WS5-luu/mau/make_figure.py     # vẽ Hình 5.1 từ build_baseline.csv (cần xelatex, pdftoppm)
+python3 work/WS5-luu/mau/make_template.py   # sinh mau_bao_cao.docx, chỉ dùng thư viện chuẩn Python
+```
+
+- [`mau/make_template.py`](mau/make_template.py) ghép XML của file Word (styles, numbering, field) rồi nén thành `.docx`. Không cần cài `python-docx`.
+- [`mau/make_figure.py`](mau/make_figure.py) sinh [`mau/gen/hinh_do_phu.tex`](mau/gen/hinh_do_phu.tex) (TikZ, chữ Times New Roman 13), rồi xuất ra [`mau/hinh_do_phu.png`](mau/hinh_do_phu.png) ở 300 dpi.
+- Chạy lại cho ra file giống hệt từng byte (đã kiểm tra bằng md5).
+
+### Ghi chú
+
+- Hướng dẫn ghi tiêu đề mục "kích thước 24", lớn hơn cả tiêu đề chương (16). Đây có thể là lỗi gõ, nên mẫu dùng 14 cho cùng cỡ với tiểu mục. Cần hỏi lại giảng viên.
+- Hướng dẫn ghi tiểu mục con "chữ thường in nghiêng". Mẫu làm theo chữ: nghiêng, không đậm. Trang mẫu của chính file hướng dẫn lại dùng đậm nghiêng.
+- Số chương không có dấu chấm cuối (`CHƯƠNG 5`, `5.1`). Lý do: field `STYLEREF 1 \s` giữ dấu phân cách, nên `CHƯƠNG 5.` sẽ làm đầu đề thành "Bảng 5..1".
+- Máy làm mẫu không có Word hay LibreOffice. Đã kiểm tra XML hợp lệ (`xmllint`) và xem bản xem nhanh của macOS (Quick Look), nhưng bản này không chia trang. Cần mở bằng Word, cập nhật field, rồi xem lại ngắt trang, số trang và số bảng, hình trước khi cả nhóm dùng.
+
 ## Việc 5 · Slide M2
 
 - `m2/slides.pdf`: 2 slide Beamer (16:9) về dữ liệu nền DevBench, khoảng 2 phút 30.
@@ -88,3 +140,5 @@ latexmk -xelatex slides.tex
 ## Phần dùng AI
 
 Claude Code đã giúp viết `Dockerfile`, `jacoco.init.gradle`, `run_in_container.sh`, `build.sh`, `parse_results.py`, slide M2 (`m2/make_data.py`, `m2/slides.tex`), bản nháp lời nói `m2/loi_noi.md` và README này. Người làm tự chạy lại `build.sh`, đọc log và kiểm tra bảng trước khi mở PR.
+
+Việc 3: Claude Code viết `mau/make_template.py`, `mau/make_figure.py`, nội dung mẫu (lời cam đoan, chữ ở trang ví dụ, danh mục tài liệu) và mục này của README. Người làm mở mẫu bằng Word để kiểm tra quy cách trước khi gộp.
