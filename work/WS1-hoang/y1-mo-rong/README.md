@@ -1,6 +1,6 @@
 # Ý kiến 1 mở rộng · E2p so với E2o trên 173 instance
 
-Người làm: Đỗ Việt Hoàng · Ngày: 28/11/2026 · Trạng thái: **giao thức đã chốt, chưa sinh test**. AI máy chính thiết kế và soạn theo yêu cầu của Hoàng; Hoàng duyệt thiết kế và ngoại lệ quy tắc 4 ngày 28/11/2026.
+Người làm: Đỗ Việt Hoàng · Ngày: 28/11/2026 · Trạng thái (30/11): pilot và `chinh` đã sinh xong; `m2` chia máy (algorand-sdk trên máy Việt, `HUONG_DAN_m2.md`). AI máy chính thiết kế và soạn theo yêu cầu của Hoàng; Hoàng duyệt thiết kế và ngoại lệ quy tắc 4 ngày 28/11/2026.
 
 Làm lại ý kiến 1 (`../y-kien-1-2/`) cho đủ cỡ mẫu: bỏ điều kiện "B đã bắt được lỗi" gây trần, sinh cả hai nhánh trên cùng máy, xen nhau. Chi tiết: `giao_thuc.md`.
 
@@ -13,7 +13,8 @@ Làm lại ý kiến 1 (`../y-kien-1-2/`) cho đủ cỡ mẫu: bỏ điều ki�
 | `sample.tsv`, `mutants_1.json`, `mutants_2.json`, `pilot.ids`, `tasks/` | Mẫu đã chọn, task B gốc của E1 | AI (`chon_mau.py`) |
 | `lap_lo.py`, `lo/` | Chia lô, thứ tự hai nhánh trong lô | AI |
 | `drive_ym.py`, `gen_ym.py`, `kiem_prompt.py` | Driver: `gen.py` nguyên vẹn, hai nhánh E2o/E2p; kiểm prompt trùng y-kien-1-2 | AI |
-| `chay.sh`, `cham.sh` | Sinh test, chấm | AI |
+| `chay.sh`, `cham.sh` | Sinh test, chấm (tham số thứ hai tuỳ chọn: chỉ một project) | AI |
+| `thanh_vien_m2.sh`, `HUONG_DAN_m2.md` | Sinh `m2` algorand-sdk trên máy thành viên, gom kết quả vào `work/WS6-viet/y1mr-m2/` | AI |
 | `tinh.py` | Quyết định sau pilot và phân tích chính (viết trước khi có số) | AI |
 
 ## Chạy lại
