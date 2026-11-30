@@ -1,0 +1,28 @@
+# TẠM THỜI (30/11/2026): chỉ đợt thu + chinh, mutant_1. KHÔNG phải kết quả chính.
+# Kết quả chính theo giao_thuc.md mục 6 gộp thêm đợt m2 (đang sinh). m2 chạy bất kể số dưới đây.
+
+# Ý kiến 1 mở rộng: E2p so với E2o (cùng máy, cùng đợt)
+Sinh bởi tinh.py. Không sửa tay.
+
+Đợt: thu, chinh · cặp đủ hai nhánh: 173 · bỏ vì thiếu một nhánh: 0
+
+## Chính: M1 bắt được lỗi cài
+
+| | E2p bắt | E2p bỏ sót |
+|---|---|---|
+| E2o bắt | 128 | 5 |
+| E2o bỏ sót | 29 | 11 |
+
+- M1: E2o 133/173 · E2p 157/173
+- Hiệu E2p − E2o: +13.9 điểm %, KTC 95% [+8.1; +19.8] (bootstrap 80 cụm feature)
+- p (hoán dấu theo cụm, hai phía): 0.0001
+- Độ nhạy, chỉ mutant_1 (173 cặp): lệch 29 về E2p, 5 về E2o, McNemar chính xác p = 0.0000
+
+## Phụ (mô tả, không kiểm định)
+
+- E2o: đạt trên code đúng 160/173; KillComplete 78/173; loại trượt trên code đúng (luật phan_loai.py, chưa duyệt): {'oracle': 1, 'noi': 12}
+- E2p: đạt trên code đúng 162/173; KillComplete 89/173; loại trượt trên code đúng (luật phan_loai.py, chưa duyệt): {'noi': 10, 'oracle': 1}
+- python-docx: M1 E2o 94/116 · E2p 107/116
+- algorand-sdk: M1 E2o 39/57 · E2p 50/57
+
+Nhãn chép lỗi (M2) do AI đề xuất, Hoàng duyệt, gán trên gói ẩn nhánh: chưa có trong file này.
