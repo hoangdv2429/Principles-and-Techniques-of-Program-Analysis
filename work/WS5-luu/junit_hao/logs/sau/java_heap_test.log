@@ -1,0 +1,85 @@
+[0.005s][error][cds] Unable to map CDS archive -- os::vm_allocation_granularity() expected: 65536 actual: 4096
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+[0.003s][error][cds] Unable to map CDS archive -- os::vm_allocation_granularity() expected: 65536 actual: 4096
+
+FibonacciHeapTest > testHeap() PASSED
+
+LeftistHeapTest > testLeftistHeap() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0001() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0002() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0003() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0004() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0005() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0006() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0007() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0008() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0009() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0010() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0011() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0012() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0013() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0014() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0015() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0016() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0017() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0018() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0019() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0020() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0021() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0022() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0023() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0024() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0025() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0026() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0027() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0028() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0029() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0030() SKIPPED
+
+Ws4UtJavaHeapTest > TC_UT_0031() PASSED
+
+Ws4UtJavaHeapTest > TC_UT_0032() PASSED
+
+> Task :jacocoTestReport
+
+BUILD SUCCESSFUL in 5s
+4 actionable tasks: 2 executed, 2 up-to-date

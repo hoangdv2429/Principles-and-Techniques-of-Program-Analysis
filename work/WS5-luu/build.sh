@@ -7,6 +7,9 @@
 #   DEVEVAL       đường dẫn repo DevEval (mặc định: <repo nhóm>/../DevEval)
 #   WORK_DIR      nơi chép repo ra để build (mặc định: ~/.cache/ws5-devbench)
 #   GRADLE_CACHE  cache Gradle dùng lại giữa các lần chạy (mặc định: ~/.cache/ws5-gradle)
+#   EXTRA_SRC     (Việc 4) thư mục có <repo>/src: chép thêm test vào bản sao trước khi build
+#   OUT_CSV       file csv ra (mặc định: build_baseline.csv)
+#   LOG_DIR       thư mục log (mặc định: logs/)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -15,6 +18,9 @@ DEVEVAL="${DEVEVAL:-$ROOT/../DevEval}"
 # Docker (colima) chỉ thấy thư mục trong $HOME, nên không dùng /tmp.
 WORK_DIR="${WORK_DIR:-$HOME/.cache/ws5-devbench}"
 GRADLE_CACHE="${GRADLE_CACHE:-$HOME/.cache/ws5-gradle}"
+EXTRA_SRC="${EXTRA_SRC:-}"
+OUT_CSV="${OUT_CSV:-$HERE/build_baseline.csv}"
+LOG_DIR="${LOG_DIR:-$HERE/logs}"
 IMAGE="ws5-devbench-jdk14"
 COMMIT="bb593c1f"
 
@@ -31,7 +37,7 @@ head=$(git -C "$DEVEVAL" rev-parse --short=8 HEAD)
 [ "$head" = "$COMMIT" ] || { echo "DevEval đang ở $head, cần $COMMIT"; exit 1; }
 
 docker build -q -t "$IMAGE" "$HERE" >/dev/null
-mkdir -p "$WORK_DIR" "$GRADLE_CACHE" "$HERE/logs"
+mkdir -p "$WORK_DIR" "$GRADLE_CACHE" "$LOG_DIR"
 
 for repo in "${REPOS[@]}"; do
     echo "== $repo"
@@ -51,6 +57,12 @@ for repo in "${REPOS[@]}"; do
         echo "wrapper đổi từ mirror Tencent sang services.gradle.org (cùng bản $(grep -o 'gradle-[0-9.]*-bin' "$wrapper"))" > "$dst/ws5_note.txt"
     fi
 
+    # Việc 4: thêm test ngoài (JUnit của Hào) vào src/ của bản sao.
+    if [ -n "$EXTRA_SRC" ]; then
+        [ -d "$EXTRA_SRC/$repo/src" ] || { echo "Không có $EXTRA_SRC/$repo/src"; exit 1; }
+        cp -R "$EXTRA_SRC/$repo/src/." "$dst/src/"
+    fi
+
     needs_redis=0
     [ "$repo" = "redis-cache" ] && needs_redis=1
 
@@ -68,9 +80,9 @@ for repo in "${REPOS[@]}"; do
         -e TMDB_API_KEY="$tmdb_key" \
         "$IMAGE" bash /ws5/run_in_container.sh
 
-    cp "$dst/ws5_build.log" "$HERE/logs/${repo}_build.log"
-    [ -f "$dst/ws5_test.log" ] && cp "$dst/ws5_test.log" "$HERE/logs/${repo}_test.log"
+    cp "$dst/ws5_build.log" "$LOG_DIR/${repo}_build.log"
+    [ -f "$dst/ws5_test.log" ] && cp "$dst/ws5_test.log" "$LOG_DIR/${repo}_test.log"
     cat "$dst/ws5_meta.txt"
 done
 
-python3 "$HERE/parse_results.py" "$WORK_DIR" "$HERE/build_baseline.csv" "${REPOS[@]}"
+python3 "$HERE/parse_results.py" "$WORK_DIR" "$OUT_CSV" "${REPOS[@]}"

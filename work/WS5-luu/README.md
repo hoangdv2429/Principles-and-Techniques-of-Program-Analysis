@@ -8,7 +8,7 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 |---|---|---|---|
 | 2 | `build.sh`, `jacoco.init.gradle`, `build_baseline.csv` | 21/11/2026 | xong |
 | 3 | `mau_bao_cao.docx`, `mau/` (script sinh mẫu) | 30/11/2026 | xong, trễ 4 ngày so với hạn 26/11 |
-| 4 | Chạy JaCoCo cho test của Hào | | chờ test của Hào |
+| 4 | `junit_hao/`: số chính thức cho JUnit của Hào, so với bản đối chiếu của Hào | 30/11/2026 | xong; khớp 52/52 ca và độ phủ |
 | 5 | `m2/slides.pdf`, `m2/loi_noi.md` (slide và lời nói M2) | 21/11/2026 | xong |
 
 ## Việc 2 · Dữ liệu nền 5 repo DevBench
@@ -123,6 +123,48 @@ python3 work/WS5-luu/mau/make_template.py   # sinh mau_bao_cao.docx, chỉ dùng
 - Số chương không có dấu chấm cuối (`CHƯƠNG 5`, `5.1`). Lý do: field `STYLEREF 1 \s` giữ dấu phân cách, nên `CHƯƠNG 5.` sẽ làm đầu đề thành "Bảng 5..1".
 - Máy làm mẫu không có Word hay LibreOffice. Đã kiểm tra XML hợp lệ (`xmllint`) và xem bản xem nhanh của macOS (Quick Look), nhưng bản này không chia trang. Cần mở bằng Word, cập nhật field, rồi xem lại ngắt trang, số trang và số bảng, hình trước khi cả nhóm dùng.
 
+## Việc 4 · Đo JUnit của Hào (số chính thức)
+
+### Đầu vào
+
+- JUnit của Hào: `work/WS4-hao/junit/{idcenter,java_heap}/src`, lấy từ `main` @ `522667a`, file sửa lần cuối ở `8d29859`. idcenter có 20 ca, java_heap có 32 ca, mỗi ca một phương thức `TC_UT_xxxx`.
+- DevEval @ `bb593c1f`. Môi trường giống Việc 2: Docker `ws5-devbench-jdk14`, JDK 14.0.2, `jacoco.init.gradle`.
+
+### Cách chạy lại
+
+```bash
+work/WS5-luu/junit_hao/run.sh            # khoảng 1 phút cho 2 repo x 2 lượt
+python3 work/WS5-luu/junit_hao/so_sanh.py
+```
+
+- `run.sh` gọi `build.sh` 2 lượt. Lượt `truoc` chỉ có test gốc. Lượt `sau` thêm JUnit của Hào qua biến `EXTRA_SRC`.
+- `build.sh` có thêm 3 biến không bắt buộc: `EXTRA_SRC`, `OUT_CSV`, `LOG_DIR`. Không đặt biến nào thì `build.sh` chạy như Việc 2.
+- [`parse_junit.py`](junit_hao/parse_junit.py) đọc JUnit XML và báo cáo JaCoCo, rồi ghi:
+  - [`ket_qua_ca_ut.csv`](junit_hao/ket_qua_ca_ut.csv): kết quả từng ca, lấy thẳng từ JUnit (`dat`, `truot`, `loi`, `bo_qua`);
+  - [`do_phu.csv`](junit_hao/do_phu.csv): số test và độ phủ dòng, nhánh, có cả tử số và mẫu số.
+- [`so_sanh.py`](junit_hao/so_sanh.py) chỉ đọc `work/WS4-hao/rq1_devbench.csv` và `do_phu.csv`, rồi ghi [`so_sanh_ca_ut.csv`](junit_hao/so_sanh_ca_ut.csv).
+- `truoc.csv`, `sau.csv` là bảng cùng dạng `build_baseline.csv`. Log nằm ở `junit_hao/logs/`.
+
+### Kết quả chính thức (30/11/2026)
+
+| Repo | Ca UT | Chạy | Đạt | Trượt | Bỏ qua (`@Disabled`) | Độ phủ dòng trước → sau | Độ phủ nhánh trước → sau |
+|---|---|---|---|---|---|---|---|
+| idcenter | 20 | 20 | 18 | 2 | 0 | 54,2% → 74,0% (71 → 97 / 131) | 48,0% → 64,0% (24 → 32 / 50) |
+| java_heap | 32 | 20 | 20 | 0 | 12 | 45,3% → 72,3% (121 → 193 / 267) | 42,2% → 66,7% (38 → 60 / 90) |
+
+- Cả 2 repo biên dịch được ở cả 2 lượt. Lượt `truoc` khớp `build_baseline.csv`.
+- idcenter trượt TC-UT-0011 và TC-UT-0013, cùng lỗi `expected: <100> but was: <200>`.
+- java_heap có 12 ca đánh `@Disabled` (TC-UT-0017, 0018, 0021 đến 0030), nên JUnit báo bỏ qua.
+- Đã chạy 2 lần. `ket_qua_ca_ut.csv` và `do_phu.csv` giống hệt nhau từng byte. Chỉ thời gian chạy lệch dưới 1 giây.
+
+### So với bản đối chiếu của Hào
+
+- **Từng ca: khớp 52/52.** So theo quy ước của Hào: ca `@Disabled` tính là không biên dịch, không chạy, không đạt. Lý do trượt của 2 ca idcenter giống hệt chữ trong `ly_do_truot` của Hào.
+- **Độ phủ: khớp cả 4 dòng** (2 repo x 2 lượt), khớp cả tử số và mẫu số của LINE và BRANCH.
+- **Chỗ khác duy nhất là cách đếm số test,** không phải kết quả đo. Lượt `sau` của java_heap: JUnit đếm 34 test (22 đạt, 12 bỏ qua), còn `do_phu.csv` của Hào ghi `so_test` = 22, tức không đếm ca bị bỏ qua. Khi đưa vào báo cáo nên ghi rõ đang dùng cách đếm nào.
+- Không sửa file nào của Hào. Việc ghi số chính thức vào `rq1_devbench.csv` là phần của Hào.
+- Lưu ý: trước khi chạy, Lưu đã đọc README của Hào, nên đây không phải phép đo mù. Số của Lưu do script riêng của Lưu đọc thẳng từ JUnit XML và báo cáo JaCoCo, không dùng `parse_rq1.py`.
+
 ## Việc 5 · Slide M2
 
 - `m2/slides.pdf`: 2 slide Beamer (16:9) về dữ liệu nền DevBench, khoảng 2 phút 30.
@@ -142,3 +184,5 @@ latexmk -xelatex slides.tex
 Claude Code đã giúp viết `Dockerfile`, `jacoco.init.gradle`, `run_in_container.sh`, `build.sh`, `parse_results.py`, slide M2 (`m2/make_data.py`, `m2/slides.tex`), bản nháp lời nói `m2/loi_noi.md` và README này. Người làm tự chạy lại `build.sh`, đọc log và kiểm tra bảng trước khi mở PR.
 
 Việc 3: Claude Code viết `mau/make_template.py`, `mau/make_figure.py`, nội dung mẫu (lời cam đoan, chữ ở trang ví dụ, danh mục tài liệu) và mục này của README. Người làm mở mẫu bằng Word để kiểm tra quy cách trước khi gộp.
+
+Việc 4: Claude Code thêm biến `EXTRA_SRC`, `OUT_CSV`, `LOG_DIR` vào `build.sh`, viết `junit_hao/run.sh`, `parse_junit.py`, `so_sanh.py` và mục này của README. Người làm xem log và đối chiếu số trước khi mở PR.
