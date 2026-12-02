@@ -1,4 +1,4 @@
-# Bảng duyệt `v2indexerclient_paths` (Aplus, 38 ca)
+ # Bảng duyệt `v2indexerclient_paths` (Aplus, 38 ca)
 
 Kịch bản gốc: `results/Aplus/intake/v2indexerclient_paths.md`. Đọc input và expected, so với scenario ghi trong lý do. Đồng ý thì đánh `x` và điền `Thuỳ Anh` vào `duyet_boi` trong `ut_codes.csv`; không đồng ý thì sửa `nhan`, đổi `de_xuat_boi` thành `nguoi`.
 
