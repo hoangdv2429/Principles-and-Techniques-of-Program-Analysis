@@ -56,3 +56,12 @@ Phân tích sau khi xem số, ngoài mọi giao thức. Hoàng duyệt chạy 02
 - Đọc: trần lợi ích của một luật tĩnh kèm sửa tự động; Pass gần như hết trượt do khâu nối, nhưng chỉ 63/98 lượt được cứu diệt hết mutant, nên Pass tăng mạnh hơn KillComplete (RQ3).
 
 Chạy lại: `python3 -B work/WS1-hoang/quan_sat/sua_context_table.py tinh` (đọc `runs/`, chép từ `~/.req2test/runs/CT-*` sau khi chấm).
+
+## Cổng 2 cho algorand-sdk: kiểm tĩnh chỉ phát hiện (ghi 02/12/2026, trước khi chạy)
+
+Phân tích sau khi xem số, ngoài giao thức; Hoàng duyệt chạy 02/12. Code Java khó sửa tự động an toàn (muốn sửa phải biết khi nào bỏ setter), nên cổng chỉ **báo**, không sửa; đo như một bộ phân loại trên mọi lượt algorand-sdk đã chấm (E1, E1r2, A+ ba lượt, E2, E2ctrl, y-kien-1-2, y1-mo-rong).
+
+- **R1 `lap_path`:** URL gốc của client chứa `/v2` (`new AlgodClient("…/v2", …)`, `new IndexerClient(…)`), hoặc code gọi `getRequestUrl(` ở vị trí trước `.execute(` trong cùng file.
+- **R2 `mac_dinh_setter`:** bảng Examples của scenario có cột mang giá trị `false` hoặc `0` ở một dòng mà cột `path` của dòng đó không chứa tham số tương ứng (`<cột>=`); và code gọi setter cùng tên (camelCase của cột) mà không có câu `if` nào nhắc tới biến truyền vào setter đó.
+- Không viết luật cho lỗi thứ tự tham số (4 lượt) và lỗi khác (4 lượt); các lượt đó tính là không được phát hiện.
+- **Số sẽ báo (`cong2_algorand.py`), chỉ mô tả:** trong các lượt trượt, số lượt bị báo (theo luật và tổng); trong các lượt đạt, số lượt bị báo nhầm; tách theo nhóm thí nghiệm. Nhóm lỗi thật của lượt trượt lấy từ thông báo lỗi đầu tiên (giá trị mặc định thừa, path lặp, URL khác, khác).
