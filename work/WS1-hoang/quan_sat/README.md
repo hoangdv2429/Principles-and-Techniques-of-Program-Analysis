@@ -81,3 +81,7 @@ Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đ�
 
 - 1429 lượt đạt, 650 lượt không KillComplete. Chạy k mutant ngẫu nhiên mỗi instance: k = 10 bắt 50% lượt không KillComplete với 8% chi phí; k = 20 bắt 66% với 16% chi phí. Không báo nhầm (theo định nghĩa).
 - Mutant sống tập trung ở hạ tầng: python-docx `opc/` (đọc gói .docx) chiếm phần lớn; loại `ReturnValue` nhiều nhất ở cả hai project. Quan sát sau khi xem số: một phần "không KillComplete" có thể do mutant ở code mà kịch bản không nhắm tới, nên KillComplete có thể quá chặt nếu dùng làm cổng.
+
+## Cổng 1 (đặc tả), một dạng: bỏ ca UT `khong_kiem_duoc` (02/12/2026, `cong1.md`)
+
+Quan sát sau khi xem số (`../thay-thuyanh/ut_vs_aplus.md`). Ở 7/45 instance A+ có ca `khong_kiem_duoc`, mọi ca được đưa đều là `khong_kiem_duoc`, nên lọc xong task trùng task A; kết quả sau cổng lấy từ A đã có, không sinh lại (không tốn hạn mức). Trên 7 instance: Pass 57,1% → 85,7%, KC 42,9% → 71,4% (bằng A). Trên 45 instance: Pass A+ 78,9% → 83,3% (A 81,1%), KC 46,7% → 51,1% (A 46,7%). Ước lượng lạc quan vì nhóm được chọn sau khi thấy A+ kém ở đó; 2 nhãn của nhóm chưa được Thuỳ Anh duyệt.
