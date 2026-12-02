@@ -1,0 +1,99 @@
+thi_nghiem,luot,nhanh,instance_id,dong_y,nhan_de_xuat,ly_do,de_xuat_boi,duyet_boi
+E1,1,A,algorand-sdk/features/unit/v2algodclient_paths.feature:58,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/blocks/123?format=msgpack""
+ but was: ""/v2/blocks/123?format=msgpack&header-only=false"". Nhóm: truyền giá trị mặc định (false/0) qua setter nên SDK thêm tham số kịch bản không có.",ai,
+E1,1,A,algorand-sdk/features/unit/v2indexerclient_paths.feature:100,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/accounts?online-only=true""
+ but was: ""/v2/accounts/v2/accounts?online-only=true"". Nhóm: dựng URL sai (path lặp: gọi getRequestUrl trước execute hoặc base URL thừa /v2).",ai,
+E1,1,A,algorand-sdk/features/unit/v2indexerclient_paths.feature:238,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/applications/1234/logs""
+ but was: ""/v2/applications/1234/logs/v2/applications/1234/logs"". Nhóm: dựng URL sai (path lặp: gọi getRequestUrl trước execute hoặc base URL thừa /v2).",ai,
+E1,1,A,algorand-sdk/features/unit/v2indexerclient_paths.feature:276,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/apps-local-state?application-id=123&inc. Nhóm: so chuỗi URL thô, thứ tự tham số do thứ tự gọi setter (cùng tập tham số).",ai,
+E1,1,A,python-docx/features/blk-add-table.feature:10,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute '_tbl'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/doc-add-table.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/doc-add-table.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-add-row-or-col.feature:15,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_column'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-add-row-or-col.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_row'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-cell-access.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-cell-access.feature:30,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-cell-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-cell-add-table.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-item-access.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-item-access.feature:21,co,goi_sai_api,"Bước trượt đầu: column belongs to a different table. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-item-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-merge-cells.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-merge-cells.feature:42,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-props.feature:19,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'alignment'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-props.feature:43,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'autofit'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-style.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,A,python-docx/features/tbl-style.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,B,python-docx/features/blk-add-table.feature:10,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute '_element'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,B,python-docx/features/doc-add-table.feature:7,co,goi_sai_api,"Bước trượt đầu: Document does not contain the added table. Nhóm: gán context.table (code có `context.table = ...`), bước sau so với context.table đã bị behave đặt lại; thông báo assert tự viết (đọc tay).",ai,
+E1,1,B,python-docx/features/tbl-add-row-or-col.feature:15,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_column'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,B,python-docx/features/tbl-cell-access.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,B,python-docx/features/tbl-item-access.feature:21,co,goi_sai_api,"Bước trượt đầu: each column should belong to the original table. Nhóm: gán context.table (code có `context.table = ...`), bước sau so với context.table đã bị behave đặt lại; thông báo assert tự viết (đọc tay).",ai,
+E1,1,B,python-docx/features/tbl-item-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,1,B,python-docx/features/tbl-style.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,algorand-sdk/features/unit/atomic_transaction_composer.feature:7,co,goi_sai_api,Bước trượt đầu: java.lang.IllegalArgumentException: cannot add method call in AtomicTransactionComposer: ForeignArray arg type not matching. Nhóm: SDK ném IllegalArgumentException 'ForeignArray arg type not matching': truyền sai kiểu tham số cho addMethodArgument (đọc tay).,ai,
+E1,2,A,algorand-sdk/features/unit/v2algodclient_paths.feature:58,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/blocks/123?format=msgpack""
+ but was: ""/v2/blocks/123?format=msgpack&header-only=false"". Nhóm: truyền giá trị mặc định (false/0) qua setter nên SDK thêm tham số kịch bản không có.",ai,
+E1,2,A,algorand-sdk/features/unit/v2indexerclient_paths.feature:100,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/accounts""
+ but was: ""/v2/accounts?online-only=false"". Nhóm: truyền giá trị mặc định (false/0) qua setter nên SDK thêm tham số kịch bản không có.",ai,
+E1,2,A,algorand-sdk/features/unit/v2indexerclient_paths.feature:262,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets?asset-id=123&include-all. Nhóm: so chuỗi URL thô, thứ tự tham số do thứ tự gọi setter (cùng tập tham số).",ai,
+E1,2,A,python-docx/features/blk-add-table.feature:10,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute '_element'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/doc-add-table.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/doc-add-table.feature:7,co,goi_sai_api,"Bước trượt đầu: The added table is missing from the document. Nhóm: gán context.table (code có `context.table = ...`), bước sau so với context.table đã bị behave đặt lại; thông báo assert tự viết (đọc tay).",ai,
+E1,2,A,python-docx/features/doc-coreprops.feature:7,co,sai_gia_tri_ky_vong,"Bước trượt đầu: created: expected datetime.datetime(2014, 12, 13, 22, 2), got datetime.datetime(2014, 12, 13, 22, 2, tzinfo=datetime.timezone.utc). Nhóm: đúng API, kỳ vọng datetime không có tzinfo trong khi giá trị thật có tzinfo UTC (cùng thời điểm): sai định dạng giá trị kỳ vọng (đọc tay).",ai,
+E1,2,A,python-docx/features/tbl-add-row-or-col.feature:15,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_column'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-add-row-or-col.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_row'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-cell-access.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-cell-access.feature:30,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-cell-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-item-access.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-item-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-merge-cells.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-merge-cells.feature:42,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-props.feature:19,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'alignment'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-props.feature:43,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'autofit'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-style.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,A,python-docx/features/tbl-style.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/blk-add-table.feature:10,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute '_tbl'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/doc-add-table.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/doc-add-table.feature:7,co,goi_sai_api,"Bước trượt đầu: The added table is missing from the document. Nhóm: gán context.table (code có `context.table = ...`), bước sau so với context.table đã bị behave đặt lại; thông báo assert tự viết (đọc tay).",ai,
+E1,2,B,python-docx/features/tbl-cell-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/tbl-item-access.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/tbl-props.feature:19,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'alignment'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/tbl-props.feature:43,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'autofit'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/tbl-style.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+E1,2,B,python-docx/features/tbl-style.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus,1,A+,algorand-sdk/features/unit/v2indexerclient_paths.feature:100,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  [""/v2/accounts/v2/accounts?online-only=true""]
+to contain exactly (and in same order):
+  [""/v2/accounts. Nhóm: gọi getRequestUrl trước execute nên path lặp hai lần (đọc tay).",ai,
+Aplus,1,A+,algorand-sdk/features/unit/v2indexerclient_paths.feature:262,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets""
+ but was: ""/v2/accounts. Nhóm: dựng URL sai (path lặp: gọi getRequestUrl trước execute hoặc base URL thừa /v2).",ai,
+Aplus,1,A+,algorand-sdk/features/unit/v2indexerclient_paths.feature:62,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+Expecting actual:
+  [""/v2/blocks/3/v2/blocks/3""]
+to contain exactly (and in same order):
+  [""/v2/blocks/3""]
+but some eleme. Nhóm: gọi getRequestUrl trước execute nên path lặp hai lần (đọc tay).",ai,
+Aplus,1,A+,python-docx/features/tbl-cell-access.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'columns'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus,1,A+,python-docx/features/tbl-cell-access.feature:30,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus,1,A+,python-docx/features/tbl-cell-access.feature:6,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'rows'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus2,1,A+,algorand-sdk/features/unit/v2algodclient_paths.feature:34,co,goi_sai_api,"Bước trượt đầu: org.opentest4j.AssertionFailedError: 
+expected: ""http://localhost:8080/v2/status/wait-for-block-after/0""
+ but was: ""http://localhost:8080/v2/status/wait-for-blo. Nhóm: gọi getRequestUrl trước execute nên path lặp hai lần (đọc tay).",ai,
+Aplus2,1,A+,algorand-sdk/features/unit/v2algodclient_paths.feature:58,co,goi_sai_api,"Bước trượt đầu: java.lang.AssertionError: Different number of parameters, /v2/blocks/123?format=msgpack&header-only=false != /v2/blocks/123?format=msgpack. Nhóm: truyền header-only=false qua setter nên SDK thêm tham số kịch bản không có (đọc tay).",ai,
+Aplus2,1,A+,python-docx/features/blk-add-table.feature:10,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute '_element'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus2,1,A+,python-docx/features/doc-add-table.feature:16,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'style'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus2,1,A+,python-docx/features/doc-add-table.feature:7,co,goi_sai_api,"Bước trượt đầu: The document does not contain the added table. Nhóm: gán context.table (code có `context.table = ...`), bước sau so với context.table đã bị behave đặt lại; thông báo assert tự viết (đọc tay).",ai,
+Aplus2,1,A+,python-docx/features/tbl-add-row-or-col.feature:15,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_column'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus2,1,A+,python-docx/features/tbl-add-row-or-col.feature:7,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'add_row'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
+Aplus2,1,A+,python-docx/features/tbl-merge-cells.feature:18,co,goi_sai_api,"Bước trượt đầu: 'NoneType' object has no attribute 'cell'. Nhóm: gán context.table (thuộc tính dành riêng của behave), bị đặt lại ở bước sau.",ai,
