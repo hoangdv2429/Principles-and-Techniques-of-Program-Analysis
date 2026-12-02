@@ -46,3 +46,13 @@ Phân tích sau khi xem số, ngoài mọi giao thức. Hoàng duyệt chạy 02
   2. RQ1: các lượt vẫn trượt sau sửa, bước trượt đầu tiên.
   3. RQ3: KillComplete trước/sau; trong các lượt chuyển từ trượt sang đạt, bao nhiêu lượt KillComplete. Với y1-mo-rong, thêm M1 (bắt lỗi cài) trước/sau theo nhánh.
 - **Cách đọc:** con số là trần lợi ích của một luật tĩnh kèm sửa tự động trên dữ liệu đã có; không suy ra agent sẽ đạt như vậy nếu được dặn trong prompt.
+
+### Kết quả (chấm xong 19:00 02/12; chi tiết `sua_context_table.md`)
+
+- 105 lượt sửa: Pass 2 → 100, KillComplete 1 → 64; 98 lượt chuyển trượt → đạt, 63 trong đó diệt hết mutant; 0 lượt đạt → trượt. 5 lượt vẫn trượt (4 ở `doc-add-table:7`, so bảng bằng `==`; 1 sai kỳ vọng ô gộp).
+- Pass python-docx cả nhóm: E1 89,6% → 99,2%; A+ 72,2% → 98,1%; y-kien-1-2 91,8% → 100%; y1-mo-rong 92,3% → 99,5%.
+- KillComplete python-docx cả nhóm: E1 52,2% → 57,9%; A+ 42,6% → 59,3%; y-kien-1-2 54,1% → 61,2%; y1-mo-rong 56,8% → 61,6%.
+- y1-mo-rong, M1 của 32 lượt sửa: E2o 0 → 14 (16 lượt), E2p 1 → 16 (16 lượt).
+- Đọc: trần lợi ích của một luật tĩnh kèm sửa tự động; Pass gần như hết trượt do khâu nối, nhưng chỉ 63/98 lượt được cứu diệt hết mutant, nên Pass tăng mạnh hơn KillComplete (RQ3).
+
+Chạy lại: `python3 -B work/WS1-hoang/quan_sat/sua_context_table.py tinh` (đọc `runs/`, chép từ `~/.req2test/runs/CT-*` sau khi chấm).
