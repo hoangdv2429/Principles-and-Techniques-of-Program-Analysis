@@ -85,3 +85,7 @@ Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đ�
 ## Cổng 1 (đặc tả), một dạng: bỏ ca UT `khong_kiem_duoc` (02/12/2026, `cong1.md`)
 
 Quan sát sau khi xem số (`../thay-thuyanh/ut_vs_aplus.md`). Ở 7/45 instance A+ có ca `khong_kiem_duoc`, mọi ca được đưa đều là `khong_kiem_duoc`, nên lọc xong task trùng task A; kết quả sau cổng lấy từ A đã có, không sinh lại (không tốn hạn mức). Trên 7 instance: Pass 57,1% → 85,7%, KC 42,9% → 71,4% (bằng A). Trên 45 instance: Pass A+ 78,9% → 83,3% (A 81,1%), KC 46,7% → 51,1% (A 46,7%). Ước lượng lạc quan vì nhóm được chọn sau khi thấy A+ kém ở đó; 2 nhãn của nhóm chưa được Thuỳ Anh duyệt.
+
+## RQ2 sau cổng 2 (`y1mr_sau_cong2.py`, độ nhạy sau khi xem số)
+
+Thay 32 lượt python-docx y1-mo-rong đã sửa `context.table` bằng kết quả chấm lại, tính lại đúng phép của `tinh.py`: M1 E2o 245 → 259/320, E2p 280 → 295/320; hiệu +10,9 → +11,2 điểm %, KTC 95% [+6,3; +16,4], p = 0,0001. Kết luận RQ2 không đổi khi có cổng 2. Kết quả chính vẫn là `../y1-mo-rong/ket_qua.txt`.
