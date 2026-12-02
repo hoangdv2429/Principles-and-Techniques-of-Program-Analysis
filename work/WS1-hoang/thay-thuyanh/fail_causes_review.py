@@ -71,6 +71,10 @@ TAY = {
         ("goi_sai_api", "truyền header-only=false qua setter nên SDK thêm tham số kịch bản không có"),
 }
 
+OLD = {}
+if (HERE / "fail_causes_review.csv").exists():  # giữ cột duyet_boi đã điền
+    for o in csv.DictReader(open(HERE / "fail_causes_review.csv", encoding="utf-8-sig")):
+        OLD[(o["thi_nghiem"], o["luot"], o["nhanh"], o["instance_id"])] = o["duyet_boi"]
 rows = list(csv.DictReader(open(ROOT / "work/WS2-hien/fail_causes.csv", encoding="utf-8-sig")))
 out, tay = [], []
 for r in rows:
@@ -85,7 +89,7 @@ for r in rows:
     else:
         dong_y = "co" if lab == r["nhan"] else "khong"
         ly = f"Bước trượt đầu: {err[:160]!s}. Nhóm: {why}."
-    out.append([r["thi_nghiem"], r["luot"], r["nhanh"], r["instance_id"], dong_y, lab or r["nhan"], ly, "ai", ""])
+    out.append([r["thi_nghiem"], r["luot"], r["nhanh"], r["instance_id"], dong_y, lab or r["nhan"], ly, "ai", OLD.get(k, "")])
 with open(HERE / "fail_causes_review.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["thi_nghiem", "luot", "nhanh", "instance_id", "dong_y", "nhan_de_xuat", "ly_do", "de_xuat_boi", "duyet_boi"])
