@@ -66,7 +66,7 @@ Phân tích sau khi xem số, ngoài giao thức; Hoàng duyệt chạy 02/12. C
 - Không viết luật cho lỗi thứ tự tham số (4 lượt) và lỗi khác (4 lượt); các lượt đó tính là không được phát hiện.
 - **Số sẽ báo (`cong2_algorand.py`), chỉ mô tả:** trong các lượt trượt, số lượt bị báo (theo luật và tổng); trong các lượt đạt, số lượt bị báo nhầm; tách theo nhóm thí nghiệm. Nhóm lỗi thật của lượt trượt lấy từ thông báo lỗi đầu tiên (giá trị mặc định thừa, path lặp, URL khác, khác).
 
-## Cổng 4: chấm mutation chọn lọc và báo mutant sống theo vùng code (ghi 03/12/2026, trước khi tính)
+## Cổng 4: chấm mutation chọn lọc và báo mutant sống theo vùng code (ghi 02/12/2026 23:57, trước khi tính)
 
 Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đạt trên code đúng** (E1, E1r2, A+ ba lượt, y-kien-1-2, y1-mo-rong; cả hai project; E2/E2ctrl bỏ vì là thí nghiệm có cài lỗi cũ). Mutant sống = bản ghi `outcome = passed`.
 
@@ -76,3 +76,8 @@ Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đ�
   2. Chi phí: số mutant chạy so với chạy hết (tỷ lệ %).
   3. Báo cáo vùng code: mutant sống gom theo file và theo loại phép biến đổi, theo project (top 10), từ chạy hết.
 - Danh mục mutant (file, dòng, loại) lấy từ manifest của benchmark trên máy chính, chép phần dùng tới vào `runs/mutant_catalog.json`.
+
+### Kết quả cổng 4 (`cong4.md`)
+
+- 1429 lượt đạt, 650 lượt không KillComplete. Chạy k mutant ngẫu nhiên mỗi instance: k = 10 bắt 50% lượt không KillComplete với 8% chi phí; k = 20 bắt 66% với 16% chi phí. Không báo nhầm (theo định nghĩa).
+- Mutant sống tập trung ở hạ tầng: python-docx `opc/` (đọc gói .docx) chiếm phần lớn; loại `ReturnValue` nhiều nhất ở cả hai project. Quan sát sau khi xem số: một phần "không KillComplete" có thể do mutant ở code mà kịch bản không nhắm tới, nên KillComplete có thể quá chặt nếu dùng làm cổng.
