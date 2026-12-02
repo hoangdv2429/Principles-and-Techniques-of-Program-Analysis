@@ -71,8 +71,8 @@ Feature: Open a document
   2. Check the identity and content of the opened document.
 - **expected:** The document opened for the developer is the specified .docx document, with its identifiable content.
 
-Nhãn: `________`
-
+Nhãn: `khong_kiem_duoc`
+Note: 'document is a Document object' is missing from the case. What is `its identifiable content` be ?
 
 ---
 
@@ -303,7 +303,8 @@ Feature: Atomic Transaction Composer
   3. Inspect the call added to the composer.
 - **expected:** The returned call is the call added to the composer, conforms to boolArgs(bool[])void, contains AAqswA== as its sole argument, and uses all six stated suggested parameter values.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: eventhough we can see six stated suggested parameter values in input. This can pass eventhough composer build it wrong, sign wrong or create transactions different from example.
 
 ### atomic_transaction_composer · TC-UT-0003
 
@@ -316,7 +317,8 @@ Nhãn: `________`
   4. Inspect the processing output.
 - **expected:** Validation receives the supplied signature and argument list before addition. The added call conforms to the signature, retains AAqswA== as its sole argument, and uses the stated suggested parameters. Processing outputs the added call.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: This one also doesn't mention the status of the composer at all.
 
 ### atomic_transaction_composer · TC-UT-0005
 
@@ -328,7 +330,8 @@ Nhãn: `________`
   3. Inspect the returned object.
 - **expected:** The collaborator receives signature empty()void and zero method arguments. The operation returns the collaborator's constructed call.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: this `expected` doesn't retain any details informations that we have like `Then I add a method call with the signing account, the current application, suggested params, on complete "noop", current transaction signer, current method arguments; any resulting exception has key "<none-or-exception-key>".` especially the key part.
 
 ### atomic_transaction_composer · TC-UT-0016
 
@@ -339,8 +342,8 @@ Nhãn: `________`
   2. Inspect the returned pair.
 - **expected:** The returned pair contains transaction T and signer S.
 
-Nhãn: `________`
-
+Nhãn: `khong_kiem_duoc`
+Note: Ca chỉ kiểm cặp kết quả giữ đúng T và S. Ghép transaction với signer là bước chuẩn bị trong kịch bản, còn kết quả được kiểm là trạng thái composer và giao dịch đã ký.
 
 ---
 
@@ -376,8 +379,8 @@ Feature: Add a table
   2. Inspect the table accessible through the processing output.
 - **expected:** The existing-table branch returns access to the table matching the supplied identification within the supplied document.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Scenario yêu cầu truy cập được bảng đã có trong tài liệu. Định danh của fixture giúp xác nhận đã truy cập đúng bảng đó.
 
 ---
 
@@ -458,7 +461,8 @@ Feature: Comment mutations
   1. Add a paragraph to the comment without specifying text or style.
 - **expected:** The newly added paragraph follows both existing paragraphs as the last paragraph, has empty text, and uses the CommentText style. The operation provides access to that newly added paragraph.
 
-Nhãn: `________`
+Nhãn: `ca_bien`
+Note: Ca bắt đầu với hai đoạn có sẵn thay vì comment mặc định có một đoạn. Nó kiểm đoạn mới vẫn đứng cuối, sau cả hai đoạn cũ, với nội dung rỗng và style CommentText.
 
 ### cmt-mutations · TC-UT-0011
 
@@ -468,8 +472,8 @@ Nhãn: `________`
   1. Add the supplied image within the text run.
 - **expected:** The run's content consists of exactly one picture drawing representing the supplied image.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Thêm ảnh vào run mới trong đoạn vừa tạo và quan sát đúng một Picture. Run trống cụ thể hóa trạng thái của run vừa tạo trong scenario.
 
 ---
 
@@ -511,8 +515,8 @@ Feature: Add a table
   1. Execute the specified-style table addition processing step with the supplied inputs.
 - **expected:** The registration step adds a table to the target document with exactly 2 rows and 2 columns and style 'Table Grid'.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Kịch bản đã có đúng bảng 2 × 2 và style Table Grid. Hai đặc điểm này đều xuất hiện trong expected của ca.
 
 ---
 
@@ -572,7 +576,8 @@ Feature: Document.settings
   1. Execute the odd and even page headers state determination processing.
 - **expected:** The setting-present, disabled branch returns disabled.
 
-Nhãn: `________`
+Nhãn: `ca_bien`
+Note: Có trường hợp đúng và có trường hợp sai. Đề xuất ca_bien. Đã thống nhất tách việc setting hiện diện khỏi giá trị của setting. Getter chưa nêu riêng trạng thái hiện diện và tắt.
 
 ### doc-settings · TC-UT-0013
 
@@ -582,8 +587,8 @@ Nhãn: `________`
   1. Invoke the odd and even page headers and footers disablement operation.
 - **expected:** The target document's odd and even page headers and footers setting becomes disabled.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Setter đã có dòng with + gán False → False. Ca bắt đầu từ trạng thái đang bật và kiểm trạng thái của chính setting sau yêu cầu tắt.
 
 ---
 
@@ -693,7 +698,8 @@ Feature: Header and footer behaviors
   1. Invoke the module's determine linkage operation.
 - **expected:** The operation returns independent.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Header có definition riêng tương ứng is_linked_to_previous == False. Kết quả independent diễn đạt đúng giá trị getter.
 
 ### hdr-header-footer · TC-UT-0011
 
@@ -703,7 +709,8 @@ Nhãn: `________`
   1. Execute the header linkage processing step with the disable request.
 - **expected:** The disable branch returns the disabled linkage state.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then kiểm thuộc tính của header sau khi gán False. Expected của ca chỉ nói nhánh xử lý trả về disabled. Một giá trị trả về cố định vẫn qua được phép kiểm này. Chờ chốt. Đọc header.is_linked_to_previous == False trên chính header sau yêu cầu disable là đủ cho dòng with a / False (lap_examples). Chỉ kiểm giá trị trả về của nhánh thì giữ khong_kiem_duoc. Scenario setter không yêu cầu đọc thêm thuộc tính khác.
 
 ### hdr-header-footer · TC-UT-0014
 
@@ -714,7 +721,8 @@ Nhãn: `________`
   2. Read the following header's first-paragraph text.
 - **expected:** The following header's first-paragraph text is exactly equal to the preceding header's first-paragraph text.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Header sau thiếu definition riêng. So sánh văn bản đoạn đầu của nó với header trước chính là một kết quả nêu rõ trong scenario kế thừa.
 
 ### hdr-header-footer · TC-UT-0015
 
@@ -724,8 +732,8 @@ Nhãn: `________`
   1. Invoke the module's apply first paragraph style operation.
 - **expected:** The resulting header's first paragraph has the Normal style.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Gán Normal cho đoạn đầu của header rồi kiểm style Normal đúng với scenario. Style ban đầu khác Normal giúp nhìn thấy tác dụng của phép gán.
 
 ---
 
@@ -782,7 +790,8 @@ Feature: Query or apply enumerated run property
   1. Invoke Read run underline property with the run.
 - **expected:** The operation returns the boolean False.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Getter đã có dòng no underline → False, phân biệt rõ với inherited → None.
 
 ### run-enum-props · TC-UT-0012
 
@@ -793,7 +802,8 @@ Nhãn: `________`
   2. Read the run using Read run underline property.
 - **expected:** The subsequent read returns the boolean True.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Setter có đúng dòng inherited + WD_UNDERLINE.SINGLE → True.
 
 ### run-enum-props · TC-UT-0018
 
@@ -804,8 +814,8 @@ Nhãn: `________`
   2. Read the run using Read run underline property.
 - **expected:** The subsequent read returns WD_UNDERLINE.DOUBLE.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Setter có đúng dòng single + WD_UNDERLINE.DOUBLE → WD_UNDERLINE.DOUBLE.
 
 ---
 
@@ -977,7 +987,8 @@ Feature: Access and change section properties
   1. Invoke read for the selected section.
 - **expected:** The reported setting is disabled.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Getter đã có trạng thái without a distinct first-page header → False. Ca đọc trạng thái tắt của cùng thuộc tính.
 
 ### sct-section · TC-UT-0007
 
@@ -987,7 +998,8 @@ Nhãn: `________`
   1. Invoke access for section B's even-page footer.
 - **expected:** The returned access targets section B's even-page footer.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then yêu cầu section.even_page_footer là một đối tượng _Footer. Ca kiểm truy cập trỏ đúng footer của B. Một handle trỏ đúng vẫn có thể không mang kiểu _Footer.
 
 ### sct-section · TC-UT-0014
 
@@ -997,7 +1009,8 @@ Nhãn: `________`
   1. Invoke access tables for section B.
 - **expected:** The returned access provides section B's tables B1 and B2 and excludes section A's table A1; table order is not evaluated.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: lap_examples vì không kiểm tra đầu vào. Đã thống nhất chấm theo kết quả nghiệp vụ. Ca cụ thể hóa cùng đầu vào là section trong tài liệu nhiều section, kiểm phần bảng thuộc section được chọn. Ca không đủ để xác nhận đã chạy trực tiếp iter_inner_content().
 
 ### sct-section · TC-UT-0018
 
@@ -1007,7 +1020,8 @@ Nhãn: `________`
   1. Invoke the start behavior read operation.
 - **expected:** The reported start behavior is starting on an even page.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: EVEN_PAGE xuất hiện trong Examples của getter start type. Ca đọc lại đúng giá trị đó.
 
 ### sct-section · TC-UT-0023
 
@@ -1017,8 +1031,8 @@ Nhãn: `________`
   1. Invoke the dimension read operation for page width.
 - **expected:** The reported page width is 8.5 inches.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Then có phép kiểm độc lập cho chiều rộng 8.5 inch. Ca kiểm đúng phép đó, còn chiều cao 11 inch nằm ngoài phạm vi ca.
 
 ---
 
@@ -1060,8 +1074,8 @@ Feature: Add a row or column to a table
   1. Invoke the Add-row processing step with the logical inputs.
 - **expected:** The step returns a resulting table with three rows and two cells in the added row.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Từ bảng 2 × 2, thêm một hàng được 3 hàng và hàng mới có 2 ô. Hai kỳ vọng khớp. Case chỉ bỏ phép kiểm độ rộng 3.0 inch.
 
 ---
 
@@ -1143,7 +1157,8 @@ Feature: Get and set table cell properties
   1. Execute Obtain table cell layout-grid span processing.
 - **expected:** The span-2 branch returns 2.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Getter grid_span có dòng count = 2 → 2.
 
 ### tbl-cell-props · TC-UT-0007
 
@@ -1154,7 +1169,8 @@ Nhãn: `________`
   2. Compare the cell with its captured state.
 - **expected:** The operation returns inherited without substituting an effective alignment and leaves the cell unchanged.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Đọc inherited tương ứng None trong Examples. Ca còn kiểm thao tác đọc giữ nguyên ô. Điều kiện phụ này không tạo trạng thái đầu vào mới.
 
 ### tbl-cell-props · TC-UT-0013
 
@@ -1165,8 +1181,8 @@ Nhãn: `________`
   2. Inspect the cell's vertical alignment.
 - **expected:** The supplied cell's vertical alignment is updated to bottom.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Setter có đúng dòng inherited + WD_ALIGN_VERTICAL.BOTTOM và Then yêu cầu thuộc tính sau gán có giá trị đó.
 
 ---
 
@@ -1242,7 +1258,8 @@ Feature: Merge table cells
   2. Invoke the module's merge operation with the table and specified pair.
 - **expected:** The module produces 2.0 inches as cell 1's width. No reported row cell text assertion is made for this operation.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Scenario chiều rộng có đúng dòng uniform, merge 1 → 5, ô 1 rộng 2.0 inch. Stub chỉ làm hẹp phần hành vi được kiểm trực tiếp.
 
 ### tbl-merge-cells · TC-UT-0008
 
@@ -1252,7 +1269,8 @@ Nhãn: `________`
   1. Execute the processing step with the fixture and specified pair.
 - **expected:** Cell 1's width is exactly 2.0 inches. No reported row cell text assertion is made for this operation.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Cùng dòng uniform, 1 → 5, ô 1 rộng 2.0 inch. Cần hoàn thiện fixture để chạy, nhưng cặp ô, ô được đo và giá trị kỳ vọng đều xác định.
 
 ### tbl-merge-cells · TC-UT-0019
 
@@ -1263,8 +1281,8 @@ Nhãn: `________`
   2. Invoke the module's merge operation with the table and specified pair.
 - **expected:** The module produces 2.0 inches as cell 5's width. No reported row cell text assertion is made for this operation.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Dòng vertical span, merge 5 → 7, ô 5 rộng 2.0 inch khớp cả hướng merge. Phép kiểm text ở scenario khác dùng cặp theo hướng 7 → 5.
 
 ---
 
@@ -1333,8 +1351,8 @@ Feature: Tealsign
   2. Compare the returned Base64 signature with the specified expected signature.
 - **expected:** The operation returns the Base64 signature lKvoxpnatNLbjJs5iGWwXK144AYlIpEVe+S7A8VcKVDMktGlhxJD2M0kz2cFTeN9xnna4DsSCPCS5hHmV2qXDA==.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Dữ liệu, contract address, dạng private key bytes và chữ ký Base64 kỳ vọng đều trùng dòng Examples của đúng biến thể Tealsign.
 
 ---
 
@@ -1621,7 +1639,8 @@ Feature: Algod REST API v2 Paths
   3. Execute the processing step with maximum M and M+1 available records.
 - **expected:** Each result contains pending transaction information from its fixture and has a count no greater than M for availability just below, at, and just above M.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then kiểm URL request có hoặc không có tham số max. Ca thay số bản ghi M−1/M/M+1 và đếm kết quả trả về. Kiểm số lượng không xác nhận URL đã gửi.
 
 ### v2algodclient_paths · TC-UT-0012
 
@@ -1632,7 +1651,8 @@ Nhãn: `________`
   2. Inspect the returned account association and created application parameters.
 - **expected:** The returned information corresponds to A, and created application parameters are absent.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then kiểm chuỗi query exclude=created-apps-params. Ca kiểm trường tương ứng vắng trong response của A, nên URL sai vẫn có thể lọt.
 
 ### v2algodclient_paths · TC-UT-0014
 
@@ -1643,7 +1663,8 @@ Nhãn: `________`
   2. Inspect the returned information for both sets of parameters.
 - **expected:** The returned information corresponds to A. Both created application parameters and created asset parameters are absent.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Tổ hợp hai exclude đã có nguyên một dòng Examples, với dấu phẩy mã hóa %2C. Ca kiểm hai trường vắng trong response, không quan sát chuỗi query.
 
 ### v2algodclient_paths · TC-UT-0030
 
@@ -1654,7 +1675,8 @@ Nhãn: `________`
   2. Compare the result with the controlled information for each pair.
 - **expected:** The result corresponds to both A and P, rather than either distractor pair.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then kiểm path chứa cả account và application ID. Ca dùng dữ liệu đối chứng để xác nhận response thuộc cặp (A,P), không quan sát path.
 
 ### v2algodclient_paths · TC-UT-0055
 
@@ -1666,7 +1688,8 @@ Nhãn: `________`
   3. Invoke retrieve for A with limit L and L+1 eligible assets.
 - **expected:** Every returned asset is associated with A. Each result count is no greater than L for availability just below, at, and just above L. No initial position or ordering is asserted.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then kiểm path và query limit/next. Ca kiểm các asset thuộc A và số bản ghi không vượt L trên ba fixture biên.
 
 ### v2algodclient_paths · TC-UT-0058
 
@@ -1677,7 +1700,8 @@ Nhãn: `________`
   2. Compare the returned assets with the continuation segment represented by P in the controlled source.
 - **expected:** The valid-token branch continues from T's represented position. Results contain only assets associated with A, exclude assets preceding that position, and have a count no greater than L.
 
-Nhãn: `________`
+Nhãn: `khong_kiem_duoc`
+Note: Then có dòng URL với limit=10&next=abc. Ca kiểm trang kết quả có đúng vị trí tiếp tục và giới hạn số lượng, không kiểm token được gửi trong URL.
 
 ### v2algodclient_paths · TC-UT-0064
 
@@ -1688,8 +1712,8 @@ Nhãn: `________`
   2. Check the block membership of the returned transaction IDs against the controlled source.
 - **expected:** The returned transaction IDs correspond to transactions in block round R; transaction IDs belonging only to S are absent.
 
-Nhãn: `________`
-
+Nhãn: `khong_kiem_duoc`
+Note: Then kiểm đường dẫn /v2/blocks/{round}/txids. Ca kiểm TXID thuộc block R và loại TXID chỉ thuộc S.
 
 ---
 
@@ -1839,7 +1863,8 @@ Feature: Algod REST API v2 Responses
   1. Invoke the module's public operation with the response.
 - **expected:** The returned last round equals 6222190.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Dùng đúng response Node Status và đối chiếu last round = 6222190, trùng Examples.
 
 ### v2algodclient_responses · TC-UT-0018
 
@@ -1849,7 +1874,8 @@ Nhãn: `________`
   1. Invoke the module's heartbeat address exposure operation with the JSON response.
 - **expected:** The returned heartbeat address equals ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE.
 
-Nhãn: `________`
+Nhãn: `lap_examples`
+Note: Dùng đúng fixture heartbeat JSON. Địa chỉ kỳ vọng trùng nguyên giá trị trong Examples. Feature còn có một fixture Base64 riêng.
 
 ### v2algodclient_responses · TC-UT-0020
 
@@ -1859,5 +1885,5 @@ Nhãn: `________`
   1. Execute the processing step for rewards pool exposure with the response.
 - **expected:** The exposed rewards pool equals //////////////////////////////////////////8=.
 
-Nhãn: `________`
-
+Nhãn: `lap_examples`
+Note: Giá trị rewards pool trùng dòng block.base64 của Get Block thường. Dòng block-header.base64 ở scenario header-only có giá trị khác.

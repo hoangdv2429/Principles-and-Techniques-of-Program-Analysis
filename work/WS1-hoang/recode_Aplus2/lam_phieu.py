@@ -58,7 +58,12 @@ for feat, rs in by_feat.items():
             else:
                 md.append(f"- **{k}:** {v}")
         md += ["", "Nhãn: `________`", ""]
-(HERE / "phieu.md").write_text("\n".join(md) + "\n")
+import sys
+ph = HERE / "phieu.md"
+if ph.exists() and "--ghi-de" not in sys.argv:
+    print("phieu.md đã có (có thể đã ghi nhãn tay), không ghi đè; thêm --ghi-de nếu chắc chắn")
+else:
+    ph.write_text("\n".join(md) + "\n")
 out = HERE / "ut_recode_Aplus2.csv"
 if not out.exists():
     with open(out, "w", newline="") as f:
