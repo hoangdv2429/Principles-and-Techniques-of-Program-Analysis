@@ -1,0 +1,25 @@
+# Ý kiến 1 mở rộng: E2p so với E2o (cùng máy, cùng đợt)
+Sinh bởi tinh.py. Không sửa tay.
+
+Đợt: thu, chinh, m2 · cặp đủ hai nhánh: 320 · bỏ vì thiếu một nhánh: 0
+
+## Chính: M1 bắt được lỗi cài
+
+| | E2p bắt | E2p bỏ sót |
+|---|---|---|
+| E2o bắt | 229 | 16 |
+| E2o bỏ sót | 51 | 24 |
+
+- M1: E2o 245/320 · E2p 280/320
+- Hiệu E2p − E2o: +10.9 điểm %, KTC 95% [+5.4; +16.6] (bootstrap 80 cụm feature)
+- p (hoán dấu theo cụm, hai phía): 0.0007
+- Độ nhạy, chỉ mutant_1 (173 cặp): lệch 29 về E2p, 5 về E2o, McNemar chính xác p = 0.0000
+
+## Phụ (mô tả, không kiểm định)
+
+- E2o: đạt trên code đúng 300/320; KillComplete 152/320; loại trượt trên code đúng (luật phan_loai.py, chưa duyệt): {'oracle': 2, 'noi': 18}
+- E2p: đạt trên code đúng 295/320; KillComplete 163/320; loại trượt trên code đúng (luật phan_loai.py, chưa duyệt): {'noi': 24, 'oracle': 1}
+- python-docx: M1 E2o 175/207 · E2p 188/207
+- algorand-sdk: M1 E2o 70/113 · E2p 92/113
+
+Nhãn chép lỗi (M2) do AI đề xuất, Hoàng duyệt, gán trên gói ẩn nhánh: chưa có trong file này.
