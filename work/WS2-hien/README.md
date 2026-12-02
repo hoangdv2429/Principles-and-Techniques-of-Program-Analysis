@@ -19,5 +19,6 @@ Việc chi tiết: `TASK.md`. Quy tắc: `AGENTS.md`.
 | `fail_causes.py` | 4 | 02/12/2026 | `instances.jsonl`, `predictions.norm.jsonl`, `exec.jsonl`, task file của E1/E1r2/Aplus/Aplus2 | `python work/WS2-hien/fail_causes.py` | AI viết và chạy | Xong |
 | `fail_causes.md` | 4 | 02/12/2026 | 73 ca `outcome != pass` của E1 (2 lượt), A+ pilot, A+ mẫu vừa | không cần chạy | AI soạn định nghĩa, bảng phân bố | Hiền đã duyệt 73/73; Thuỳ Anh chưa rà soát |
 | `fail_causes.csv` | 4 | 02/12/2026 | 73 ca `outcome != pass` | do `fail_causes.py` sinh; giữ cột `duyet_boi` khi nhãn không đổi | AI đề xuất nhãn; Hiền duyệt | Hiền đã duyệt 73/73; Thuỳ Anh chưa rà soát |
+| `ut_recode.csv` | 5 | 02/12/2026 | `work/WS3-thuyanh/recode_sample.csv` (10 dòng), `codebook.md`; đối chiếu `results/Aplus/intake/` | không cần chạy; 10 dòng, cột `nhan` | AI tạo file trống, Hiền điền nhãn | Xong |
 
 Các sản phẩm trước `e2_labels_final.csv` được làm khi chưa mở kết quả chấm E2 hay E2ctrl (quy tắc 7). Từ `e2_labels_final.csv` trở đi được làm sau khi E2 mở khoá (PR #9).
