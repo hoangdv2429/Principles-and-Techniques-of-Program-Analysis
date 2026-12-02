@@ -33,3 +33,26 @@ Phát hiện khi gán nhãn M2 của ý kiến 1 mở rộng (`../y1-mo-rong/nha
 ## Chạy lại
 
 `python3 -B work/WS1-hoang/quan_sat/context_table.py` từ gốc repo, chỉ cần Python 3.
+
+## Thử sửa tự động (ghi 02/12/2026, trước khi chấm lại)
+
+Phân tích sau khi xem số, ngoài mọi giao thức. Hoàng duyệt chạy 02/12. Mô phỏng một quality gate có sửa tự động, không phải agent tự tránh lỗi.
+
+- **Lượt được sửa:** 105 lượt python-docx (E1 50, y1-mo-rong 32, A+ 16, y-kien-1-2 7) có code gán `context.table = …`, kể cả 2 lượt đã đạt.
+- **Phép sửa:** thay mọi `context.table` (đúng từ) bằng `context.r2t_table` trong mọi file của lượt; không sửa gì khác. Nếu test còn đọc data table thật của behave qua `context.table`, phép sửa làm hỏng chỗ đó; lượt đó được tính như kết quả thật.
+- **Chấm lại:** `req2test evaluate --metrics all`, như mọi thí nghiệm, trên máy chính, run-id `CT-bNN` (lô không trùng instance). Prediction lấy từ `predictions.norm.jsonl` của lượt gốc.
+- **Số sẽ báo (`sua_context_table.py tinh`), chỉ mô tả, không kiểm định:**
+  1. RQ1: Pass trước/sau trên 105 lượt, theo nhóm; Pass của cả nhóm thí nghiệm nếu thay 105 lượt này bằng bản sửa.
+  2. RQ1: các lượt vẫn trượt sau sửa, bước trượt đầu tiên.
+  3. RQ3: KillComplete trước/sau; trong các lượt chuyển từ trượt sang đạt, bao nhiêu lượt KillComplete. Với y1-mo-rong, thêm M1 (bắt lỗi cài) trước/sau theo nhánh.
+- **Cách đọc:** con số là trần lợi ích của một luật tĩnh kèm sửa tự động trên dữ liệu đã có; không suy ra agent sẽ đạt như vậy nếu được dặn trong prompt.
+
+### Kết quả (chấm xong 19:00 02/12; chi tiết `sua_context_table.md`)
+
+- 105 lượt sửa: Pass 2 → 100, KillComplete 1 → 64; 98 lượt chuyển trượt → đạt, 63 trong đó diệt hết mutant; 0 lượt đạt → trượt. 5 lượt vẫn trượt (4 ở `doc-add-table:7`, so bảng bằng `==`; 1 sai kỳ vọng ô gộp).
+- Pass python-docx cả nhóm: E1 89,6% → 99,2%; A+ 72,2% → 98,1%; y-kien-1-2 91,8% → 100%; y1-mo-rong 92,3% → 99,5%.
+- KillComplete python-docx cả nhóm: E1 52,2% → 57,9%; A+ 42,6% → 59,3%; y-kien-1-2 54,1% → 61,2%; y1-mo-rong 56,8% → 61,6%.
+- y1-mo-rong, M1 của 32 lượt sửa: E2o 0 → 14 (16 lượt), E2p 1 → 16 (16 lượt).
+- Đọc: trần lợi ích của một luật tĩnh kèm sửa tự động; Pass gần như hết trượt do khâu nối, nhưng chỉ 63/98 lượt được cứu diệt hết mutant, nên Pass tăng mạnh hơn KillComplete (RQ3).
+
+Chạy lại: `python3 -B work/WS1-hoang/quan_sat/sua_context_table.py tinh` (đọc `runs/`, chép từ `~/.req2test/runs/CT-*` sau khi chấm).
