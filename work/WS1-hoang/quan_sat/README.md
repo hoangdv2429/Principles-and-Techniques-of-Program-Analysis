@@ -65,3 +65,14 @@ Phân tích sau khi xem số, ngoài giao thức; Hoàng duyệt chạy 02/12. C
 - **R2 `mac_dinh_setter`:** bảng Examples của scenario có cột mang giá trị `false` hoặc `0` ở một dòng mà cột `path` của dòng đó không chứa tham số tương ứng (`<cột>=`); và code gọi setter cùng tên (camelCase của cột) mà không có câu `if` nào nhắc tới biến truyền vào setter đó.
 - Không viết luật cho lỗi thứ tự tham số (4 lượt) và lỗi khác (4 lượt); các lượt đó tính là không được phát hiện.
 - **Số sẽ báo (`cong2_algorand.py`), chỉ mô tả:** trong các lượt trượt, số lượt bị báo (theo luật và tổng); trong các lượt đạt, số lượt bị báo nhầm; tách theo nhóm thí nghiệm. Nhóm lỗi thật của lượt trượt lấy từ thông báo lỗi đầu tiên (giá trị mặc định thừa, path lặp, URL khác, khác).
+
+## Cổng 4: chấm mutation chọn lọc và báo mutant sống theo vùng code (ghi 03/12/2026, trước khi tính)
+
+Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đạt trên code đúng** (E1, E1r2, A+ ba lượt, y-kien-1-2, y1-mo-rong; cả hai project; E2/E2ctrl bỏ vì là thí nghiệm có cài lỗi cũ). Mutant sống = bản ghi `outcome = passed`.
+
+- **Cổng mô phỏng:** với mỗi lượt đạt, chỉ chạy k mutant rút ngẫu nhiên trong các mutant đã chạy của instance đó (k = 3, 5, 10, 20; nếu instance có ít hơn k thì chạy hết); cổng **cảnh báo** nếu có mutant sống trong mẫu.
+- **Số sẽ báo (`cong4.py`), chỉ mô tả, 200 lần rút, seed 20261203:**
+  1. Độ nhạy: trong các lượt đạt mà không KillComplete, tỷ lệ bị cảnh báo (trung bình 200 lần rút). Lượt KillComplete không bao giờ bị cảnh báo (không báo nhầm, theo định nghĩa).
+  2. Chi phí: số mutant chạy so với chạy hết (tỷ lệ %).
+  3. Báo cáo vùng code: mutant sống gom theo file và theo loại phép biến đổi, theo project (top 10), từ chạy hết.
+- Danh mục mutant (file, dòng, loại) lấy từ manifest của benchmark trên máy chính, chép phần dùng tới vào `runs/mutant_catalog.json`.
