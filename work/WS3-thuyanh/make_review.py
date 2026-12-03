@@ -5,6 +5,7 @@ Chạy từ thư mục gốc repo:
     python3 work/WS3-thuyanh/make_review.py Aplus txt-parfmt-props
     python3 work/WS3-thuyanh/make_review.py Aplus v2indexerclient_paths
     python3 work/WS3-thuyanh/make_review.py Aplus2 --all     # một file cho cả thí nghiệm, ca ranh giới lên đầu
+    python3 work/WS3-thuyanh/make_review.py ALL --summary    # một file gộp đủ mọi ca của mọi thí nghiệm
 Ghi ra work/WS3-thuyanh/review_<feature>.md hoặc review_<thí nghiệm>.md
 """
 import csv
@@ -73,8 +74,46 @@ def main_all(exp):
     print(f"Đã ghi {out.relative_to(ROOT)}")
 
 
+def main_summary():
+    from collections import Counter
+    with open(HERE / "ut_codes.csv", encoding="utf-8", newline="") as f:
+        codes = list(csv.DictReader(f))
+    items = {}
+    for exp in sorted({r["thi_nghiem"] for r in codes}):
+        for p in sorted(glob.glob(str(ROOT / f"results/{exp}/masterba/*/json/test_ut/DOC-TEST_UT-*.json"))):
+            feat = Path(p).parts[-4]
+            for it in json.load(open(p, encoding="utf-8"))["content"]["items"]:
+                items[(exp, feat, it["test_id"])] = it
+    rev = sum(1 for r in codes if r["duyet_boi"])
+    md = [f"# Toàn bộ {len(codes)} ca UT đã mã hoá", "",
+          f"Đã duyệt {rev}/{len(codes)}. Sinh bởi `make_review.py ALL --summary` từ `ut_codes.csv`.", "",
+          "| Thí nghiệm | Số ca | " + " | ".join(["lap_examples", "khong_kiem_duoc", "ca_bien", "mau_thuan", "ca_loi"]) + " | Đã duyệt |",
+          "|---|---|---|---|---|---|---|---|"]
+    for exp in sorted({r["thi_nghiem"] for r in codes}) + ["Tổng"]:
+        sub = codes if exp == "Tổng" else [r for r in codes if r["thi_nghiem"] == exp]
+        c = Counter(r["nhan"] for r in sub)
+        md.append(f"| {exp} | {len(sub)} | " + " | ".join(str(c[k]) for k in ["lap_examples", "khong_kiem_duoc", "ca_bien", "mau_thuan", "ca_loi"])
+                  + f" | {sum(1 for r in sub if r['duyet_boi'])}/{len(sub)} |")
+    md.append("")
+    for exp in sorted({r["thi_nghiem"] for r in codes}):
+        for feat in sorted({r["feature"] for r in codes if r["thi_nghiem"] == exp}):
+            rows = [r for r in codes if r["thi_nghiem"] == exp and r["feature"] == feat]
+            md += [f"## {exp} · {feat} ({len(rows)} ca)", "",
+                   "| test_id | input | expected | Nhãn | Lý do | Duyệt |", "|---|---|---|---|---|---|"]
+            for r in rows:
+                it = items[(exp, feat, r["test_id"])]
+                md.append(f"| {r['test_id']} | {esc(it['input'])} | {esc(it['expected'])} | {r['nhan']} | {esc(r['ly_do'])} | "
+                          f"{'[x] ' + r['duyet_boi'] if r['duyet_boi'] else '[ ]'} |")
+            md.append("")
+    out = HERE / "review_tat_ca.md"
+    out.write_text("\n".join(md), encoding="utf-8")
+    print(f"Đã ghi {out.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
-    if sys.argv[2] == "--all":
+    if sys.argv[1:2] == ["ALL"]:
+        main_summary()
+    elif sys.argv[2] == "--all":
         main_all(sys.argv[1])
     else:
         main(sys.argv[1], sys.argv[2])
