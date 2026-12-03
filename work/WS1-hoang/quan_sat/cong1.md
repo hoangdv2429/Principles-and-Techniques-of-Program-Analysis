@@ -2,7 +2,7 @@
 
 Sinh bởi `cong1.py`. Quan sát sau khi xem số; không sinh lại vì task sau cổng trùng task A. A, A+ mỗi bên 2 lượt, trung bình theo instance.
 
-- Instance bị cổng chặn toàn bộ đặc tả UT: 7/45 (nhãn chưa được Thuỳ Anh duyệt trong số này: 2 ca).
+- Instance bị cổng chặn toàn bộ đặc tả UT: 7/45 (nhãn chưa được Thuỳ Anh duyệt trong số này: 0 ca).
 
 | Phạm vi | Pass A | Pass A+ | Pass A+ sau cổng 1 | KC A | KC A+ | KC A+ sau cổng 1 |
 |---|---|---|---|---|---|---|
