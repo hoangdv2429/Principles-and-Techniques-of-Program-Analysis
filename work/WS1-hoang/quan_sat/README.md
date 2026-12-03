@@ -56,3 +56,36 @@ Phân tích sau khi xem số, ngoài mọi giao thức. Hoàng duyệt chạy 02
 - Đọc: trần lợi ích của một luật tĩnh kèm sửa tự động; Pass gần như hết trượt do khâu nối, nhưng chỉ 63/98 lượt được cứu diệt hết mutant, nên Pass tăng mạnh hơn KillComplete (RQ3).
 
 Chạy lại: `python3 -B work/WS1-hoang/quan_sat/sua_context_table.py tinh` (đọc `runs/`, chép từ `~/.req2test/runs/CT-*` sau khi chấm).
+
+## Cổng 2 cho algorand-sdk: kiểm tĩnh chỉ phát hiện (ghi 02/12/2026, trước khi chạy)
+
+Phân tích sau khi xem số, ngoài giao thức; Hoàng duyệt chạy 02/12. Code Java khó sửa tự động an toàn (muốn sửa phải biết khi nào bỏ setter), nên cổng chỉ **báo**, không sửa; đo như một bộ phân loại trên mọi lượt algorand-sdk đã chấm (E1, E1r2, A+ ba lượt, E2, E2ctrl, y-kien-1-2, y1-mo-rong).
+
+- **R1 `lap_path`:** URL gốc của client chứa `/v2` (`new AlgodClient("…/v2", …)`, `new IndexerClient(…)`), hoặc code gọi `getRequestUrl(` ở vị trí trước `.execute(` trong cùng file.
+- **R2 `mac_dinh_setter`:** bảng Examples của scenario có cột mang giá trị `false` hoặc `0` ở một dòng mà cột `path` của dòng đó không chứa tham số tương ứng (`<cột>=`); và code gọi setter cùng tên (camelCase của cột) mà không có câu `if` nào nhắc tới biến truyền vào setter đó.
+- Không viết luật cho lỗi thứ tự tham số (4 lượt) và lỗi khác (4 lượt); các lượt đó tính là không được phát hiện.
+- **Số sẽ báo (`cong2_algorand.py`), chỉ mô tả:** trong các lượt trượt, số lượt bị báo (theo luật và tổng); trong các lượt đạt, số lượt bị báo nhầm; tách theo nhóm thí nghiệm. Nhóm lỗi thật của lượt trượt lấy từ thông báo lỗi đầu tiên (giá trị mặc định thừa, path lặp, URL khác, khác).
+
+## Cổng 4: chấm mutation chọn lọc và báo mutant sống theo vùng code (ghi 02/12/2026 23:57, trước khi tính)
+
+Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đạt trên code đúng** (E1, E1r2, A+ ba lượt, y-kien-1-2, y1-mo-rong; cả hai project; E2/E2ctrl bỏ vì là thí nghiệm có cài lỗi cũ). Mutant sống = bản ghi `outcome = passed`.
+
+- **Cổng mô phỏng:** với mỗi lượt đạt, chỉ chạy k mutant rút ngẫu nhiên trong các mutant đã chạy của instance đó (k = 3, 5, 10, 20; nếu instance có ít hơn k thì chạy hết); cổng **cảnh báo** nếu có mutant sống trong mẫu.
+- **Số sẽ báo (`cong4.py`), chỉ mô tả, 200 lần rút, seed 20261203:**
+  1. Độ nhạy: trong các lượt đạt mà không KillComplete, tỷ lệ bị cảnh báo (trung bình 200 lần rút). Lượt KillComplete không bao giờ bị cảnh báo (không báo nhầm, theo định nghĩa).
+  2. Chi phí: số mutant chạy so với chạy hết (tỷ lệ %).
+  3. Báo cáo vùng code: mutant sống gom theo file và theo loại phép biến đổi, theo project (top 10), từ chạy hết.
+- Danh mục mutant (file, dòng, loại) lấy từ manifest của benchmark trên máy chính, chép phần dùng tới vào `runs/mutant_catalog.json`.
+
+### Kết quả cổng 4 (`cong4.md`)
+
+- 1429 lượt đạt, 650 lượt không KillComplete. Chạy k mutant ngẫu nhiên mỗi instance: k = 10 bắt 50% lượt không KillComplete với 8% chi phí; k = 20 bắt 66% với 16% chi phí. Không báo nhầm (theo định nghĩa).
+- Mutant sống tập trung ở hạ tầng: python-docx `opc/` (đọc gói .docx) chiếm phần lớn; loại `ReturnValue` nhiều nhất ở cả hai project. Quan sát sau khi xem số: một phần "không KillComplete" có thể do mutant ở code mà kịch bản không nhắm tới, nên KillComplete có thể quá chặt nếu dùng làm cổng.
+
+## Cổng 1 (đặc tả), một dạng: bỏ ca UT `khong_kiem_duoc` (02/12/2026, `cong1.md`)
+
+Quan sát sau khi xem số (`../thay-thuyanh/ut_vs_aplus.md`). Ở 7/45 instance A+ có ca `khong_kiem_duoc`, mọi ca được đưa đều là `khong_kiem_duoc`, nên lọc xong task trùng task A; kết quả sau cổng lấy từ A đã có, không sinh lại (không tốn hạn mức). Trên 7 instance: Pass 57,1% → 85,7%, KC 42,9% → 71,4% (bằng A). Trên 45 instance: Pass A+ 78,9% → 83,3% (A 81,1%), KC 46,7% → 51,1% (A 46,7%). Ước lượng lạc quan vì nhóm được chọn sau khi thấy A+ kém ở đó; 2 nhãn của nhóm (hdr-header-footer) Thuỳ Anh đã duyệt 02/12, không đổi nhãn.
+
+## RQ2 sau cổng 2 (`y1mr_sau_cong2.py`, độ nhạy sau khi xem số)
+
+Thay 32 lượt python-docx y1-mo-rong đã sửa `context.table` bằng kết quả chấm lại, tính lại đúng phép của `tinh.py`: M1 E2o 245 → 259/320, E2p 280 → 295/320; hiệu +10,9 → +11,2 điểm %, KTC 95% [+6,3; +16,4], p = 0,0001. Kết luận RQ2 không đổi khi có cổng 2. Kết quả chính vẫn là `../y1-mo-rong/ket_qua.txt`.
