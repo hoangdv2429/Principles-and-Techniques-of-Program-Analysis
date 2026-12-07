@@ -1,0 +1,645 @@
+{
+  "rows": [
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:51",
+      "mutant_ids": [
+        "3b7446407a09ad51",
+        "cbcb09646f4163f1",
+        "4e4508fe1445a772",
+        "8bf0a37a36823b87",
+        "aca5705831fb6afe",
+        "ac0fc7aef56eb275",
+        "ca6b444e300a37cc",
+        "bd622924195781c2",
+        "23b0353473014b0e",
+        "af862f8740400fff"
+      ],
+      "pool_size": 114
+    },
+    {
+      "instance_id": "python-docx/features/tbl-row-props.feature:40",
+      "mutant_ids": [
+        "c7deb04188334986",
+        "59ef74e77e1166ff",
+        "8105264f8910ee34",
+        "23b0353473014b0e",
+        "90cba801ac9a1512",
+        "61170c4cc909ca91",
+        "0636ddd9bd7d63c0",
+        "2943e0627552898e",
+        "ede6cfa0eea5e3fc",
+        "90077bc7f7d386b3"
+      ],
+      "pool_size": 134
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:89",
+      "mutant_ids": [
+        "2225c8a694cd494b",
+        "68ba20eddfbdae63",
+        "75af6995fd964f1c",
+        "cbcb09646f4163f1",
+        "0258d3ff494dba3b",
+        "6f30c083ea79abfd",
+        "34df5cf50474f75e",
+        "556df2c75186dc52",
+        "d4773075577f93e4",
+        "23b0353473014b0e"
+      ],
+      "pool_size": 159
+    },
+    {
+      "instance_id": "python-docx/features/sct-section.feature:96",
+      "mutant_ids": [
+        "c4a5773435601b37",
+        "8bf0a37a36823b87",
+        "f8182eafc96c2bab",
+        "8b7e385c6f422d9e",
+        "194e9f09be77a87f",
+        "c79d61afa36234e7",
+        "f69e7515ecfcdd5a",
+        "235f5d0b63217923",
+        "2a7ad6831bd89ed8",
+        "cfc1023db5589aa5"
+      ],
+      "pool_size": 125
+    },
+    {
+      "instance_id": "python-docx/features/cmt-props.feature:7",
+      "mutant_ids": [
+        "c4436f16a0f09ccd",
+        "8c900da6c711ba1a",
+        "a23a24043d6a31c2",
+        "48d40b02a45de6e7",
+        "97a81b2112cb353d",
+        "33914517feec2cac",
+        "1f7fd42c80ce31a6",
+        "f69e7515ecfcdd5a",
+        "15b25fb39a7c130d",
+        "0fecd7dd1c435a2c"
+      ],
+      "pool_size": 113
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:7",
+      "mutant_ids": [
+        "ede6cfa0eea5e3fc",
+        "2d4a9e1326882199",
+        "0636ddd9bd7d63c0",
+        "48d40b02a45de6e7",
+        "f06a8919f443fa55",
+        "ed51932a65ddb8b8",
+        "287c133d2bb6827d",
+        "972486a9507c0ffe",
+        "a773209670539da6",
+        "9a9d75495bb8a55c"
+      ],
+      "pool_size": 102
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:74",
+      "mutant_ids": [
+        "14ff9fee7cdee6e6",
+        "e74f6e45e6caa3e9",
+        "68b5c8dcdb661a7d",
+        "969ed5ab16040b16",
+        "ebd5489a3330c0ba",
+        "2a7ad6831bd89ed8",
+        "28e96805bf0c0d27",
+        "e056e081686f3982",
+        "813cc31c5858c2e4",
+        "f8182eafc96c2bab"
+      ],
+      "pool_size": 163
+    },
+    {
+      "instance_id": "python-docx/features/sty-latent-props.feature:21",
+      "mutant_ids": [
+        "2846dc55da96bae1",
+        "43d68043189d46cc",
+        "33914517feec2cac",
+        "38d9126266eb1138",
+        "c4436f16a0f09ccd",
+        "205613ade464c68c",
+        "02e8835dd07b9a55",
+        "ed51932a65ddb8b8",
+        "8fb43876223c2dfc",
+        "80a78ccd5f80cbbe"
+      ],
+      "pool_size": 113
+    },
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:40",
+      "mutant_ids": [
+        "194e9f09be77a87f",
+        "15b25fb39a7c130d",
+        "facf92bf09e1da25",
+        "75af6995fd964f1c",
+        "556df2c75186dc52",
+        "2739f5f48a8f8528",
+        "52586ef0a8d941eb",
+        "969ed5ab16040b16",
+        "8fb43876223c2dfc",
+        "9bd3c352d46aa9ad"
+      ],
+      "pool_size": 129
+    },
+    {
+      "instance_id": "python-docx/features/cmt-mutations.feature:42",
+      "mutant_ids": [
+        "c4436f16a0f09ccd",
+        "28cfc12ae02fbdaa",
+        "84e9120a85795b43",
+        "cfc1023db5589aa5",
+        "6b1c7e0587482e65",
+        "82fcb5b47a4cd5d7",
+        "1ec838c6fbc06249",
+        "2846dc55da96bae1",
+        "9e098a1a66e7ab12",
+        "3b0edc2acfad0017"
+      ],
+      "pool_size": 238
+    },
+    {
+      "instance_id": "python-docx/features/sct-section.feature:65",
+      "mutant_ids": [
+        "7019c4d38d029f5f",
+        "8fb43876223c2dfc",
+        "61170c4cc909ca91",
+        "d53fae3e96a9baeb",
+        "0636ddd9bd7d63c0",
+        "e74f6e45e6caa3e9",
+        "157cf2f6100f12d1",
+        "b378aaf7df156bfb",
+        "f2b6b678605533eb",
+        "e1f4746b6b6d69ce"
+      ],
+      "pool_size": 107
+    },
+    {
+      "instance_id": "python-docx/features/txt-font-props.feature:62",
+      "mutant_ids": [
+        "70d52ee0c70bac4b",
+        "5e5b07c1e864f15d",
+        "f1b761df57dbd096",
+        "8105264f8910ee34",
+        "f233852c9b13c911",
+        "eb1b516e488f771e",
+        "84e63665a83c5452",
+        "c4436f16a0f09ccd",
+        "235f5d0b63217923",
+        "f8ffddfbe41adc1e"
+      ],
+      "pool_size": 153
+    },
+    {
+      "instance_id": "python-docx/features/hdr-header-footer.feature:43",
+      "mutant_ids": [
+        "bc06089d9395cf3c",
+        "6a9836badf56e819",
+        "f8182eafc96c2bab",
+        "2787baf0e997170e",
+        "1b6c99acfcab93e2",
+        "ae0446397096886a",
+        "7c4ba6d17d357050",
+        "354c89c93acdbd6a",
+        "205613ade464c68c",
+        "df74698ce04b9f4b"
+      ],
+      "pool_size": 227
+    },
+    {
+      "instance_id": "python-docx/features/par-access-inner-content.feature:47",
+      "mutant_ids": [
+        "c7deb04188334986",
+        "4c6852fd7063ee9b",
+        "be1e29a8a8f08230",
+        "4f92c1b90b6e7a0f",
+        "4c238f18fe227a95",
+        "a773209670539da6",
+        "0fecd7dd1c435a2c",
+        "cbcb09646f4163f1",
+        "ba60e55a8384e230",
+        "3b7446407a09ad51"
+      ],
+      "pool_size": 102
+    },
+    {
+      "instance_id": "python-docx/features/sct-section.feature:78",
+      "mutant_ids": [
+        "80a78ccd5f80cbbe",
+        "7019c4d38d029f5f",
+        "73329e8ffb47f1ca",
+        "f8182eafc96c2bab",
+        "3501e7365dd5b095",
+        "ca6b444e300a37cc",
+        "14ff9fee7cdee6e6",
+        "886cff4b40f09a73",
+        "aca5705831fb6afe",
+        "a4d3d880740805b0"
+      ],
+      "pool_size": 105
+    },
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:29",
+      "mutant_ids": [
+        "a23a24043d6a31c2",
+        "556df2c75186dc52",
+        "9041769ffab7147d",
+        "d3775bf667e8ef9b",
+        "ae739be9691d7065",
+        "3566398e42f51fd7",
+        "73640068b69555e7",
+        "14ff9fee7cdee6e6",
+        "61170c4cc909ca91",
+        "75af6995fd964f1c"
+      ],
+      "pool_size": 114
+    },
+    {
+      "instance_id": "python-docx/features/cmt-mutations.feature:7",
+      "mutant_ids": [
+        "a5713b3a68d95854",
+        "3ba98978a12899be",
+        "a773209670539da6",
+        "0fecd7dd1c435a2c",
+        "6b3a715de24518ce",
+        "33914517feec2cac",
+        "38d9126266eb1138",
+        "ac0fc7aef56eb275",
+        "d503e97e657d4af5",
+        "a2ca3e12d49d75ce"
+      ],
+      "pool_size": 134
+    },
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:151",
+      "mutant_ids": [
+        "d3775bf667e8ef9b",
+        "80a78ccd5f80cbbe",
+        "b378aaf7df156bfb",
+        "4c238f18fe227a95",
+        "facf92bf09e1da25",
+        "886cff4b40f09a73",
+        "4e4508fe1445a772",
+        "29fe911f28d123ef",
+        "0bf811ec5262835a",
+        "3501e7365dd5b095"
+      ],
+      "pool_size": 109
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+      "mutant_ids": [
+        "7acdbd37db3b3354",
+        "3facf315e9388680",
+        "57cf2746e14cc08b",
+        "23b0353473014b0e",
+        "8b7e385c6f422d9e",
+        "bc54548cde687671",
+        "6432c1a8421c2fdb",
+        "0636ddd9bd7d63c0",
+        "972486a9507c0ffe",
+        "d503e97e657d4af5"
+      ],
+      "pool_size": 156
+    },
+    {
+      "instance_id": "python-docx/features/sty-latent-props.feature:63",
+      "mutant_ids": [
+        "f233852c9b13c911",
+        "8a8608fb2ba40237",
+        "9bd3c352d46aa9ad",
+        "90077bc7f7d386b3",
+        "2739f5f48a8f8528",
+        "a773209670539da6",
+        "dcc44931edbf44ba",
+        "7a36d14d86591b57",
+        "b378aaf7df156bfb",
+        "893ee9cef26debd6"
+      ],
+      "pool_size": 118
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:25",
+      "mutant_ids": [
+        "0e34c83395155a30",
+        "01a8b07f3552e16a",
+        "0b4fca8f64ca1151",
+        "572b30ffcd542045",
+        "52411eda43951a91",
+        "859e39a552105da4",
+        "088d2cb03924086d",
+        "c910e638af310cf6",
+        "68a891af07497bd7",
+        "404a05b649d37c74"
+      ],
+      "pool_size": 37
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:45",
+      "mutant_ids": [
+        "b9069b25297a7ab7",
+        "8b4042f13ef7a8f4",
+        "9808a82ff769f7f5",
+        "dc4ef99652a7a92f",
+        "a7c61bcc9ce18279",
+        "a983923e899685cb",
+        "057f2ded21f04dd1",
+        "a94c3cceabd12efb",
+        "4c4c858add285570",
+        "c69e673717070688"
+      ],
+      "pool_size": 44
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:290",
+      "mutant_ids": [
+        "4169c0eac559d96d",
+        "a983923e899685cb",
+        "d0e4e51526d7cc05",
+        "a7c61bcc9ce18279",
+        "f9541918700c8029",
+        "893ce401bf8812d8",
+        "572b30ffcd542045",
+        "42bb608b5a4fcb8c",
+        "0b4fca8f64ca1151",
+        "7fcb65618485093b"
+      ],
+      "pool_size": 38
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:238",
+      "mutant_ids": [
+        "8b4042f13ef7a8f4",
+        "0e34c83395155a30",
+        "0518929117d8979b",
+        "a983923e899685cb",
+        "ef91e1c9739e618d",
+        "cb032356fba9a707",
+        "3e77205a4d007ea5",
+        "4890ea1c565bad8b",
+        "422d47ae794e1c47",
+        "42bb608b5a4fcb8c"
+      ],
+      "pool_size": 36
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:55",
+      "mutant_ids": [
+        "b9069b25297a7ab7",
+        "9a45ec5230bf9191",
+        "c69e673717070688",
+        "c8886019b9eabfcc",
+        "ae6c122bb46462f2",
+        "3ab3886db95d08d9",
+        "f3d101c891a91d6f",
+        "f38732601b56daa4",
+        "a94c3cceabd12efb",
+        "2e8d579e26714db3"
+      ],
+      "pool_size": 22
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+      "mutant_ids": [
+        "105257fc7391c87b",
+        "705e199cc7d11b5a",
+        "b8a804bce41fad7f",
+        "c8886019b9eabfcc",
+        "b9069b25297a7ab7",
+        "3ab3886db95d08d9",
+        "ae6c122bb46462f2",
+        "7c1cc02827f35181",
+        "f085dc1f27fc17ff",
+        "c69e673717070688"
+      ],
+      "pool_size": 26
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:219",
+      "mutant_ids": [
+        "8d4fabae2efc8843",
+        "859e39a552105da4",
+        "7e726d64fd4afed4",
+        "d76c910bbb069314",
+        "a05603e2d56cc91c",
+        "de5bf54e3f394f8b",
+        "893ce401bf8812d8",
+        "495091b3bfbda45a",
+        "eefe52aba15e46b4",
+        "a94c3cceabd12efb"
+      ],
+      "pool_size": 21
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:204",
+      "mutant_ids": [
+        "de5bf54e3f394f8b",
+        "eefe52aba15e46b4",
+        "8d4fabae2efc8843",
+        "0e34c83395155a30",
+        "21bf17b6b8f9daec",
+        "422d47ae794e1c47",
+        "42bb608b5a4fcb8c",
+        "a94c3cceabd12efb",
+        "bb9a2905ea7abf09",
+        "893ce401bf8812d8"
+      ],
+      "pool_size": 15
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:185",
+      "mutant_ids": [
+        "eefe52aba15e46b4",
+        "893ce401bf8812d8",
+        "422d47ae794e1c47",
+        "8d4fabae2efc8843",
+        "0e34c83395155a30",
+        "b7f9b5919b1afbe0",
+        "c578077f27d68f4b",
+        "0b4fca8f64ca1151",
+        "de5bf54e3f394f8b",
+        "2bcf1c7e0be67e5d"
+      ],
+      "pool_size": 16
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:15",
+      "mutant_ids": [
+        "705e199cc7d11b5a",
+        "5e7d867d46a53f47",
+        "289f4d413f3ff19a",
+        "a94c3cceabd12efb",
+        "b9069b25297a7ab7",
+        "ae6c122bb46462f2",
+        "21dc0f276b03cff6",
+        "dc4ef99652a7a92f",
+        "7c1cc02827f35181",
+        "b8a804bce41fad7f"
+      ],
+      "pool_size": 27
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+      "mutant_ids": [
+        "413fe58fcbb59b7f",
+        "7c1cc02827f35181",
+        "ae6c122bb46462f2",
+        "893ce401bf8812d8",
+        "cb032356fba9a707",
+        "ae6134b7ff54f34c",
+        "705e199cc7d11b5a",
+        "b8a804bce41fad7f",
+        "dc4ef99652a7a92f",
+        "21dc0f276b03cff6"
+      ],
+      "pool_size": 43
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_responses.feature:95",
+      "mutant_ids": [
+        "21dc0f276b03cff6",
+        "ae6c122bb46462f2",
+        "c69e673717070688",
+        "3ab3886db95d08d9",
+        "ae6134b7ff54f34c",
+        "a94c3cceabd12efb",
+        "52b3da3a88179b7d",
+        "b9069b25297a7ab7",
+        "413fe58fcbb59b7f",
+        "9a45ec5230bf9191"
+      ],
+      "pool_size": 26
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+      "mutant_ids": [
+        "0b4fca8f64ca1151",
+        "66dacf70e7295a17",
+        "0518929117d8979b",
+        "eefe52aba15e46b4",
+        "de5bf54e3f394f8b",
+        "2e7c6835c44edd68",
+        "0bc0544f774b0968",
+        "0e34c83395155a30",
+        "56469c76790a65e1",
+        "422d47ae794e1c47"
+      ],
+      "pool_size": 20
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+      "mutant_ids": [
+        "f9541918700c8029",
+        "68a891af07497bd7",
+        "42bb608b5a4fcb8c",
+        "83cc7230ba983881",
+        "de5bf54e3f394f8b",
+        "33cd86251c35c8b3",
+        "9d7dc48833d3aee2",
+        "422d47ae794e1c47",
+        "8d4fabae2efc8843",
+        "893ce401bf8812d8"
+      ],
+      "pool_size": 36
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:193",
+      "mutant_ids": [
+        "eefe52aba15e46b4",
+        "6de911b03d007db7",
+        "189a36657a79c2fa",
+        "7c1cc02827f35181",
+        "47f80d86b30be413",
+        "422d47ae794e1c47",
+        "8d4fabae2efc8843",
+        "893ce401bf8812d8",
+        "de5bf54e3f394f8b",
+        "8d6df90e026d04db"
+      ],
+      "pool_size": 19
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+      "mutant_ids": [
+        "d0e4e51526d7cc05",
+        "2a8b8ef1303bb203",
+        "de5bf54e3f394f8b",
+        "412b406ee6bdebf4",
+        "4890ea1c565bad8b",
+        "057f2ded21f04dd1",
+        "7fcb65618485093b",
+        "a983923e899685cb",
+        "f037667c49ca6013",
+        "572b30ffcd542045"
+      ],
+      "pool_size": 33
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+      "mutant_ids": [
+        "572b30ffcd542045",
+        "413fe58fcbb59b7f",
+        "70394bc3252c4a7f",
+        "dc4ef99652a7a92f",
+        "ae6134b7ff54f34c",
+        "2a8b8ef1303bb203",
+        "7c1cc02827f35181",
+        "c69e673717070688",
+        "0f4db1a21b4da121",
+        "d0e4e51526d7cc05"
+      ],
+      "pool_size": 42
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+      "mutant_ids": [
+        "a94c3cceabd12efb",
+        "91861f7e01352271",
+        "68a891af07497bd7",
+        "eefe52aba15e46b4",
+        "893ce401bf8812d8",
+        "7c1cc02827f35181",
+        "42bb608b5a4fcb8c",
+        "43b89ae38dc7eb77",
+        "422d47ae794e1c47",
+        "ddae16f857509636"
+      ],
+      "pool_size": 16
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+      "mutant_ids": [
+        "3078bdf94ea02c88",
+        "a45735b3b5b465e8",
+        "422d47ae794e1c47",
+        "0d3c2793a022f7f9",
+        "68a891af07497bd7",
+        "0518929117d8979b",
+        "72c5b7740384ed3f",
+        "893ce401bf8812d8",
+        "eefe52aba15e46b4",
+        "0b4fca8f64ca1151"
+      ],
+      "pool_size": 21
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:213",
+      "mutant_ids": [
+        "8e340dcdc433e1f9",
+        "859e39a552105da4",
+        "d143bface16d5595",
+        "f16b99bf46c4c5fc",
+        "a94c3cceabd12efb",
+        "5253da9014ce94df",
+        "68a891af07497bd7",
+        "0518929117d8979b",
+        "7cb4ff384832edb3",
+        "9037c0fdc9982ce9"
+      ],
+      "pool_size": 22
+    }
+  ],
+  "source_sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+}

@@ -1,0 +1,21 @@
+{
+  "instances": 40,
+  "nondeterministic_exclusions": "none for these two projects (benchmark metrics.md)",
+  "pairs": 3275,
+  "sources": [
+    {
+      "manifest_sha256": "b3d307c236b38708d718d94de6a9b364990bf24d0d0f63188631145bc24a5b8e",
+      "pool_sha256": "a67fc235fa8af4254a2a78a093618b672c3e8e6e4dcacb4a8801298e2a21799d",
+      "project": "python-docx",
+      "reference_excluded_sha256": "ea75d51be2ea0824fb01e5c8825e63ffcfb677af66b143e070ae52b91e574491",
+      "rules_sha256": "4323e9cd405d62133107fc410a83a4123fdeb367dd63bb7bf21d484fbd0e80aa"
+    },
+    {
+      "manifest_sha256": "2c51737f3e61a11e32f0bd5ca37c100a7548faad6a8a5c21ecb270e8a2411af8",
+      "pool_sha256": "048d5a891ad8f2ca10f58995d87a120119ae45fad26a8c0f0d1d2226c752cfb1",
+      "project": "algorand-sdk",
+      "reference_excluded_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rules_sha256": "4323e9cd405d62133107fc410a83a4123fdeb367dd63bb7bf21d484fbd0e80aa"
+    }
+  ]
+}
