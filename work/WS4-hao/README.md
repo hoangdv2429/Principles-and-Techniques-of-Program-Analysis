@@ -9,7 +9,7 @@ Người làm: Đoàn Chính Hào · Nhánh: `ws4-hao` · Việc chi tiết: [TA
 | 1 | [`prd_review.md`](prd_review.md): rà soát PRD 5 repo, thang và điểm độ rõ; [`prd_smells.py`](prd_smells.py) và [`prd_smells.csv`](prd_smells.csv): đếm smell (chỉ số C5) | 22/11/2026 | xong, Hào đã duyệt (22/11) |
 | 2 | [`chon_repo.md`](chon_repo.md): chọn `idcenter` và `java_heap` | 22/11/2026 | xong, Hào đã duyệt giữ 2 repo (22/11) |
 | 3 | [`intake/idcenter.md`](intake/idcenter.md), [`intake/java_heap.md`](intake/java_heap.md): đầu vào cho công cụ BA | 22/11/2026 | xong; Việt đã chạy công cụ BA (commit `e812718`) |
-| 4 | [`junit/idcenter/`](junit/idcenter/), [`junit/java_heap/`](junit/java_heap/), [`run.sh`](run.sh), [`parse_rq1.py`](parse_rq1.py), [`rq1_devbench.csv`](rq1_devbench.csv), [`do_phu.csv`](do_phu.csv) | 25/11/2026 | JUnit xong 2 repo; số hiện có là bản đối chiếu, chờ Lưu đo chính thức; `dac_ta_dung_prd` do AI đề xuất, Hào đã duyệt (26/11) |
+| 4 | [`junit/idcenter/`](junit/idcenter/), [`junit/java_heap/`](junit/java_heap/), [`run.sh`](run.sh), [`parse_rq1.py`](parse_rq1.py), [`rq1_devbench.csv`](rq1_devbench.csv), [`do_phu.csv`](do_phu.csv) | 25/11/2026 | JUnit xong 2 repo; Lưu đã đo chính thức (PR #19), khớp bản đối chiếu 52/52 ca và độ phủ; `dac_ta_dung_prd` do AI đề xuất, Hào đã duyệt (26/11) |
 | 5 | `m2/`: slide và lời nói M2 | | không làm (Hào quyết định) |
 
 ## Đầu vào
@@ -57,7 +57,8 @@ Phần PRD trong intake giống hệt bản gốc, chỉ thêm một ký tự xu
 **Phân công đo (Hào chốt 25/11/2026):**
 - Lưu (Việc 4 trong `work/WS5-luu/TASK.md`) chạy build và JaCoCo cho JUnit của Hào. **Số của Lưu là số chính thức.**
 - `run.sh` build và đo theo đúng cách của Lưu: dùng nguyên `work/WS5-luu/Dockerfile`, `run_in_container.sh`, `jacoco.init.gradle` (chỉ đọc, không sửa). Khác `build.sh` của Lưu ở 2 chỗ: chép thêm JUnit của WS4 vào lượt "sau", và ghi kết quả vào `work/WS4-hao/`.
-- Số dưới đây do AI của Hào chạy bằng `run.sh`, là **bản đối chiếu**. Khi Lưu có số, ghi chỗ khớp và chỗ khác ở đây.
+- Số dưới đây do AI của Hào chạy bằng `run.sh`, là **bản đối chiếu**.
+- So với số chính thức của Lưu ([`work/WS5-luu/junit_hao/`](../WS5-luu/junit_hao/), PR #19, 30/11/2026): khớp từng ca 52/52 và khớp độ phủ dòng, nhánh cả 4 lượt. Chỗ khác duy nhất là cách đếm số test lượt "sau" của java_heap: Lưu đếm 34 test (22 đạt, 12 bỏ qua do `@Disabled`), còn `do_phu.csv` ghi `so_test` = 22. Theo `DECISIONS.md` (01/12/2026), khi báo cáo ghi **tổng 34 ca, bỏ qua 12, 22 ca chạy và đạt**, không ghi gọn thành 22.
 
 **Chạy lại** (cần Docker và DevEval @ `bb593c1f`):
 
@@ -92,7 +93,7 @@ Mỗi repo chạy 2 lượt trên bản sao sạch lấy từ git của DevEval:
 - idcenter TC-UT-0015 đến 0018: bản đầu chỉ kiểm dòng có chữ "timestamp" và có một số bất kỳ. Đã sửa: kiểm từng dòng đúng dạng `IdWorkerK: <id>, timestamp: <t>` (hoặc `SidWorker: <id>`) với giá trị dương.
 - `run.sh`: `git archive` thêm `-c core.autocrlf=false` vì Git cho Windows đổi `gradlew` sang CRLF. Script của Lưu cũng bị CRLF trên bản checkout Windows, nên `run.sh` bỏ `\r` vào file tạm trong container trước khi chạy, không sửa file của Lưu.
 
-**Điểm yếu còn lại của JUnit (để Hào kiểm):**
+**Điểm yếu còn lại của JUnit (Hào đã kiểm 26/11/2026; giữ làm giới hạn khi báo cáo):**
 - java_heap TC-UT-0002, 0005: `Node` là private nên không dựng được cây có cấu trúc cho trước, phải dựng bằng `insert` 4, 7, 2, 9, 5. Kỳ vọng `[7, 4, 2, 9, 5]` ban đầu dò theo `merge()` của code. Đối chiếu 26/11: dò bằng thuật toán leftist heap chuẩn (merge vào nhánh phải, đổi nhánh khi npl trái < npl phải) cũng ra cây `2(4(7), 5(9))`, nên kỳ vọng suy ra được mà không cần code, chỉ phụ thuộc quy ước khi npl bằng nhau (không đổi nhánh). Nếu dùng hai ca này trong báo cáo thì nêu điều kiện này.
 - java_heap: Fibonacci Heap không có phép duyệt phần tử, nên tập phần tử đọc bằng `findMin` và `deleteMin` tới khi rỗng. Ca kiểm `insert` hay `meld` vì vậy cũng phụ thuộc `deleteMin` đúng.
 - java_heap TC-UT-0010, 0015: đặc tả đòi dựng heap có phần tử trùng mà không qua `insert`; code chỉ dựng được bằng `insert`.
