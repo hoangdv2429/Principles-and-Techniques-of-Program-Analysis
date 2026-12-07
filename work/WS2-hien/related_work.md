@@ -1,16 +1,87 @@
-# Dàn ý related work (TASK WS2, Việc 1)
+# Nghiên cứu liên quan (TASK WS2, Việc 1; BG-01)
 
-Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026. Trạng thái: **bản nháp do AI soạn, Hiền chưa duyệt**.
+Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01).
 
-## Cách đọc
+Trạng thái: **bản hợp nhất** — thay cho `related_work_draft.md` (đã bỏ ngày 07/12/2026). File gồm bản viết (mục 1–4), bảng đối chiếu RQ (mục 5) và danh mục bài kèm nguồn kiểm chứng (phụ lục A).
 
-- Mỗi bài: khoá trong `refs.bib`, DOI và/hoặc arXiv id, 1–2 câu về đóng góp, 1 câu về liên hệ với đề tài.
-- "Nguồn tóm tắt" ghi AI dựa vào đâu để viết câu đóng góp:
-  - `abstract arXiv`: AI đọc tóm tắt arXiv.
-  - `chỉ tên bài`: Crossref không có tóm tắt và bài không có arXiv. Câu đóng góp chỉ diễn lại tên bài, Hiền phải đọc bài rồi viết lại.
-- Metadata (tên bài, tác giả, tạp chí, tập, trang, năm) đã đối chiếu tự động với Crossref (11 DOI) và arXiv API (9 id) ngày 23/11/2026. Tất cả khớp với danh sách đầu vào. Riêng [15], Crossref không ghi tác giả và tập; tác giả lấy từ bản preprint (xem ghi chú ở bài đó).
-- Trích **bản đăng tạp chí**. Bản arXiv chỉ để đọc miễn phí và có thể khác bản đăng; ví dụ bản arXiv của A3Test ghi đang bình duyệt ở TOSEM, nhưng bài đăng ở IST.
+Thay đổi ngày 07/12/2026 theo BG-01 (`BAN_GIAO.md`): bỏ hẳn RQ4 cũ (lan truyền thay đổi yêu cầu, E3); nối khoảng trống của mảng đặc tả UT và triển khai trong công nghiệp với RQ4 mới đã được Hoàng duyệt 07/12/2026. Bộ RQ dùng trong file là bộ chốt ngày 07/12/2026.
+
+Quy ước:
+
+- Trích dẫn dùng khoá trong `refs.bib` (22 mục, đã đối chiếu Crossref và arXiv API ngày 23/11/2026).
+- "Nguồn tóm tắt" ở phụ lục A ghi AI dựa vào đâu để viết câu đóng góp: `abstract arXiv`, `paper` (toàn văn Hiền gửi), hoặc `chỉ tên bài` (chưa có tóm tắt, phải đọc rồi viết lại).
+- Trích bản đăng tạp chí; bản arXiv chỉ để đọc miễn phí và có thể khác bản đăng.
 - Theo `AGENTS.md` quy tắc 9: gọi đối tác là "công ty", gọi công cụ là "công cụ BA tạo sinh".
+
+---
+
+Phần này đi qua bốn mảng nghiên cứu mà đề tài dựa vào. Mảng thứ nhất là thông tin mà bộ sinh test được thấy. Mảng thứ hai là sinh test và đặc tả kiểm thử từ yêu cầu. Mảng thứ ba là cách đo chất lượng của test, kèm tín hiệu truy vết dùng cho chỉ số API F1. Mảng cuối là đặc tả UT và triển khai trong công nghiệp. Mỗi mảng kết thúc bằng khoảng trống mà một câu hỏi nghiên cứu (RQ) của đề tài nhắm tới.
+
+## 1. Bộ sinh test được thấy gì
+
+Tổng quan của Liang et al. \cite{liang2026llmtestgen} trên 95 nguồn xếp các nghiên cứu sinh test bằng mô hình ngôn ngữ lớn (LLM) theo bốn chiều: mục tiêu kiểm thử, thông tin mô hình được thấy khi sinh, cơ chế sinh, và bằng chứng chất lượng. Bài có hai nhận xét làm nền cho đề tài. Thứ nhất, các loại bằng chứng không thay thế được cho nhau: một test chạy được, phủ nhiều code hay khớp với bản cài đặt tham chiếu vẫn chưa chứng tỏ oracle của nó đúng với yêu cầu. Thứ hai, khi bộ sinh được xem code, nó có thể chép hành vi của code, kể cả hành vi sai, vào oracle. Đề tài lấy chiều "thông tin được thấy" làm biến thao tác duy nhất.
+
+Phần lớn nghiên cứu sinh unit test cho bộ sinh xem code. Walczak et al. \cite{walczak2026impact} thấy thêm docstring cải thiện rõ độ đủ của test, còn thêm toàn bộ cài đặt chỉ lợi ít hơn; cách nhắc chain-of-thought đạt tới 96,3% branch coverage nhưng mutation score trung bình chỉ 57%. MuTAP \cite{dakhel2024effective} đưa các mutant còn sống vào prompt để LLM sinh thêm test bắt được chúng. A3Test \cite{alagarsamy2024a3test} bổ sung kiến thức về assertion và kiểm tra chữ ký test, làm số test đúng tăng 147% so với AthenaTest. Cả ba bài đều coi code là đầu vào đương nhiên và code đó là đúng.
+
+Hai nghiên cứu gần đây bỏ giả định code đúng. Huang et al. \cite{huang2026incorrect} so năm kiểu prompt trên 11 LLM, từ chỉ có mô tả bài toán tới mô tả kèm code đúng hoặc code sai. So với mô tả kèm code sai, mô tả kèm code đúng làm độ chính xác của test cao hơn 57%, độ phủ cao hơn 12% và tỷ lệ phát hiện lỗi cao hơn 24%. Trên 41 ví dụ thực tế từ BugsInPy và SWE-Bench, test sinh từ code sai phát hiện lỗi kém hơn 47%. Chỉ có mô tả cũng nằm trong nhóm cho độ chính xác cao nhất, nên tác giả khuyên chỉ đưa mô tả khi không chắc code đúng.
+
+Zhao et al. \cite{zhao2026misguidance} chỉ ra rằng Huang et al. coi mọi test đạt trên bản lỗi là bị dẫn sai, trong khi hơn 90% số test đó cũng đạt trên bản đã sửa. Hai tác giả định nghĩa lại: test bị dẫn sai là test đạt trên bản lỗi nhưng hỏng trên bản đã sửa, tức oracle đã chép hành vi lỗi. Trên 318 phương thức lỗi của Defects4J, đưa code lỗi thay cho bản đã sửa làm số test bị dẫn sai tăng từ trung bình 16,46 lên 137,69, và số test phát hiện lỗi giảm từ 304,08 xuống 104,15. Cách khắc phục của bài là thay code bằng một docstring đặc tả do LLM sinh từ chính code đó: số test phát hiện lỗi tăng lên 186,77, trong khi đặt docstring cạnh code chỉ được 121,92.
+
+**Khoảng trống → RQ2, E1+.** Các bài trên đều sinh unit test cho từng hàm, với đầu vào là đề bài lập trình hoặc một phương thức kèm ngữ cảnh lớp. Chưa bài nào đo cùng hiện tượng khi agent làm việc trên cả kho mã, chạy được code trong lúc sinh, và kết quả mong đợi lẽ ra phải lấy từ kịch bản yêu cầu. RQ2 hỏi: cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao, kể cả khi code đã bị cài lỗi. Kết quả của Zhao et al. về đặc tả cũng gợi ra câu hỏi E1+: đặc tả UT do công cụ BA tạo sinh, vốn sinh từ yêu cầu chứ không từ code, có giúp test bắt lỗi tốt hơn không.
+
+## 2. Sinh test và đặc tả kiểm thử từ yêu cầu
+
+Sinh test từ yêu cầu ngôn ngữ tự nhiên là hướng nghiên cứu lâu đời. Ánh xạ hệ thống của Navarro và Ibarra \cite{navarro2026automatic} trên 61 nghiên cứu sơ cấp (2004–2024) cho thấy đầu vào chủ yếu là yêu cầu viết tự do và mức tự động hoá phần lớn chỉ trung bình. Chỉ số hay được báo nhất là precision, mà các bài định nghĩa là tỷ lệ test đúng cú pháp; mutation score chỉ xuất hiện ở 6 bài, và 9 trên 13 bài có dùng LLM chỉ được đánh giá trên dự án học thuật. Trước khi có LLM, CiRA \cite{fischbach2023automatic} trích các câu điều kiện trong yêu cầu để sinh tập test nghiệm thu tối thiểu, sinh được 71,8% trong 578 test viết tay ở ba đối tác công nghiệp và tìm thêm 80 test bị bỏ sót. Alagarsamy et al. \cite{alagarsamy2025enhancing} tinh chỉnh GPT-3.5 để sinh test từ văn bản yêu cầu, đạt 67,09% khớp yêu cầu và 61,7% code coverage, nhưng không đo khả năng diệt mutant.
+
+BDD đưa yêu cầu về dạng kịch bản Given–When–Then. Ánh xạ hệ thống 166 bài của Binamungu và Maro \cite{binamungu2023bdd} chỉ ra hai thiếu hụt: ít nghiên cứu có góc nhìn công nghiệp, và rất thiếu thước đo chất lượng cho đặc tả BDD. Hassani et al. \cite{hassani2026law} cho 10 người đánh giá 60 kịch bản Gherkin do LLM sinh từ quy định an toàn thực phẩm; điểm cao ở cả năm tiêu chí nhưng vẫn có thiếu sót, chi tiết bịa và ý định lẫn lộn. Ferreira et al. \cite{ferreira2025acceptance} làm trọn chuỗi trong công nghiệp: từ user story sinh kịch bản Gherkin, rồi từ kịch bản và HTML của trang sinh script Cypress. Trên 50 test case, 60% phản ánh đúng kịch bản ngay từ đầu và 92% sau khi thêm ngữ cảnh hoặc sửa nhỏ; phần còn lại hỏng vì thiếu ngữ cảnh, lỗi nhỏ hoặc lỗi phức tạp phải viết tay.
+
+Một hướng khác sinh đặc tả kiểm thử thay vì code test. Milchevski et al. \cite{milchevski2025multistep} xây trợ lý sinh đặc tả kiểm thử mức hệ thống trong ngành ô tô, đi qua các sản phẩm trung gian như kỹ sư test vẫn làm: thiết kế test, kịch bản, mục đích test, rồi đặc tả gồm tiền điều kiện, các bước và kết quả mong đợi. Thêm ví dụ đặc tả tương tự làm ROUGE-L tăng khoảng 30 điểm, nhưng BERTScore và điểm do LLM chấm tăng ít hơn nhiều; người dùng ước lượng tiết kiệm 30–40% thời gian. Đặc tả sinh ra được so với tài liệu lịch sử và được người dùng chấm, không được chạy thành test.
+
+Req2Test-Bench \cite{qi2026req2test} là bài duy nhất trong mảng này chấm test sinh từ yêu cầu bằng khả năng phát hiện lỗi. Benchmark có 5.086 instance lấy từ artefact BDD của 8 dự án mã nguồn mở. Agent nhận một kịch bản Gherkin cùng chữ ký các hàm cần kiểm (thân hàm bị che), phải sinh test hoàn chỉnh, và đạt kill-complete khi test diệt mọi mutant mà test gốc của lập trình viên diệt được. Cấu hình tốt nhất cho test chạy đạt ở 82,8% instance nhưng chỉ 33,8% đạt kill-complete. DevEval \cite{li2024deveval} mở rộng đánh giá ra cả vòng đời phát triển, từ thiết kế tới kiểm thử nghiệm thu và kiểm thử đơn vị, với chuỗi tài liệu gần với chuỗi tài liệu thiết kế của công ty.
+
+**Khoảng trống → RQ1, E1+.** Ngoài Req2Test-Bench, test và đặc tả sinh từ yêu cầu chỉ được đánh giá bằng độ đúng cú pháp, độ giống tài liệu có sẵn hoặc cảm nhận của người dùng; khi test hỏng, nguyên nhân mới được phân loại thô \cite{ferreira2025acceptance}. Req2Test-Bench thì chỉ có một chế độ thông tin. RQ1 hỏi: khi đặc tả được chuyển thành test chạy được, test đạt điều kiện nghiệm thu tới đâu, và hỏng ở bậc nào trên thang sinh → biên dịch → gắn bước → thực thi → assertion → đạt. E1+ đánh giá đặc tả UT do công cụ BA tạo sinh bằng kill-completeness thay vì độ giống tài liệu.
+
+## 3. Đo chất lượng của test
+
+Độ phủ cho biết code đã chạy qua, không cho biết kết quả đã được kiểm. Schwartz et al. \cite{schwartz2018investigating} chạy bộ test của lập trình viên có độ phủ câu lệnh từ 80% trở lên trên 163.919 mutant của 10 chương trình Java và thấy tỷ lệ diệt khác nhau rõ theo loại lỗi; các loại khó diệt chủ yếu làm sai trạng thái bên trong bằng một giá trị sai, nên muốn bắt được thì oracle phải đủ mạnh. Zhu et al. \cite{zhu2021kill} nhìn từ phía code sản phẩm: trên 6 dự án Java, các chỉ số về khả năng quan sát, nhất là việc test có gọi trực tiếp phương thức hay không, tương quan với mutation score mạnh hơn hẳn các chỉ số chất lượng code thông thường. Ba et al. \cite{ba2026metamorphic} chỉ ra cùng giới hạn của độ phủ trong kiểm thử biến hình và đề xuất Metamorphic Coverage, chỉ tính phần code mà một trong hai lần chạy của cặp đầu vào đi qua; chỉ số này nhạy hơn line coverage 4 lần, trùng chỗ sửa của 50 trên 64 lỗi thật và rẻ hơn mutation testing 359 lần.
+
+Với test do LLM sinh, Zhao et al. \cite{zhao2026coverage} lặp lại hai nghiên cứu kinh điển về quan hệ giữa độ phủ, mutation score và khả năng phát hiện lỗi thật, trên hơn 100.000 test do 11 LLM sinh cho Defects4J. Kết luận khác với test do người viết. Khi code đưa vào là bản đúng và so giữa các mô hình, độ phủ và raw mutation score tương quan vừa tới mạnh với tỷ lệ phát hiện lỗi thật. Trong cùng một mô hình, tương quan yếu. Khi code đưa vào đã có lỗi, độ phủ không còn cho biết test có bắt được lỗi đó hay không. Tác giả nêu bối cảnh sinh test từ đặc tả ngôn ngữ tự nhiên mà không thấy cài đặt là hướng cần kiểm tiếp.
+
+Về phương pháp, tổng quan của Papadakis et al. \cite{papadakis2019mutation} trên hơn 400 bài đưa ra bảy điểm thực hành tốt khi dùng mutation trong thí nghiệm có kiểm soát, trong đó có giải thích lựa chọn toán tử và bộ test, kiểm soát mutant dư thừa, và nói rõ có dựa vào giả định chương trình sạch hay không. Đề tài dựa vào giả định này, vì test được chấm trên code đúng trước khi chạy trên mutant.
+
+**Khoảng trống → RQ3.** Quan hệ giữa độ phủ và khả năng diệt mutant đã được nghiên cứu với test do người viết và với test do LLM sinh từ code, nhưng chưa với test do agent sinh từ kịch bản yêu cầu khi không thấy cài đặt. RQ3 hỏi: trong các test đã chạy đạt, Pass và độ phủ có dự báo được KillComplete không. E1 dùng một mô hình, nên kết quả tương quan yếu trong cùng mô hình của \cite{zhao2026coverage} là mốc để so. Đề tài dự kiến mượn ý so sánh cặp lần chạy của \cite{ba2026metamorphic}, đặt lần chạy trên mã gốc cạnh lần chạy trên mutant, để tách mutant sống sót vì test không chạy tới (ứng với \cite{zhu2021kill}) với mutant sống sót vì test chạy tới mà không kiểm (ứng với \cite{schwartz2018investigating}).
+
+### 3.1. Truy vết như tín hiệu phụ cho RQ1
+
+Truy vết cho biết test đang kiểm yêu cầu nào. REST-at \cite{leonquinstedt2026restat} dùng LLM khôi phục liên kết giữa yêu cầu và test thủ công mức hệ thống, so năm mô hình trên hai bộ dữ liệu có sẵn liên kết đúng. F1 đạt khoảng 93–98% trên bộ dữ liệu công nghiệp có quy chuẩn viết tài liệu, nhưng chỉ 57–79% trên bộ còn lại; cách viết prompt và độ mơ hồ của yêu cầu ảnh hưởng mạnh hơn kích thước mô hình. Liang et al. \cite{liang2026llmtestgen} cũng đề nghị truy vết trọn chuỗi từ yêu cầu tới assertion để quy được lỗi về đúng bước biến đổi.
+
+Ở chiều từ test tới code, NameRTS \cite{wang2026namerts} chọn test hồi quy cho Python bằng một đồ thị nối tên định danh với phần tử code: một test được chọn khi từ các tên nó dùng đi tới được phần tử bị sửa, không cần dựng call graph. Trên 500 commit của 10 dự án, công cụ bỏ qua 69,90% file test mà vẫn an toàn ở 99,6% commit. Đề tài không làm chọn test hồi quy nhưng kế thừa ý nối test với code qua tên: chỉ số API F1, so các hàm mà test sinh ra gọi với các hàm mà test gốc gọi, được đặt cạnh Coverage Jaccard vì tên được gọi phản ánh ý định của test sát hơn các dòng được chạy qua.
+
+Bài không dẫn tới một RQ riêng: liên kết sẵn có được dùng để tính API F1 cho RQ1. Hướng lan truyền thay đổi yêu cầu (E3 cũ) đã ra khỏi phạm vi đề tài.
+
+## 4. Đặc tả UT và triển khai trong công nghiệp
+
+Mảng này gồm những công cụ sinh đặc tả và test đã được dùng thật trong công ty: Milchevski et al. \cite{milchevski2025multistep}, Ferreira et al. \cite{ferreira2025acceptance} và CiRA \cite{fischbach2023automatic} (mô tả cách sinh ở mục 2). Điểm đáng chú ý là cách các bài đánh giá sản phẩm của mình. Milchevski et al. so đặc tả sinh ra với đặc tả lịch sử bằng ROUGE-L, BERTScore và điểm do LLM chấm, rồi hỏi 10 kỹ sư trong 87 lượt chạy; người dùng ước lượng tiết kiệm 30–40% thời gian, nhưng đó là ước lượng chủ quan chứ không phải thời gian đo. Ferreira et al. đối chiếu tay từng test case với kịch bản Gherkin, báo chi phí 0,12 € cho mỗi script, và hỏi 16 lập trình viên cùng Scrum Master; chỉ một test trượt tình cờ chỉ ra lỗi thật của ứng dụng. CiRA đánh giá bằng tỷ lệ sinh được trong bộ test viết tay và số test bổ sung.
+
+Các bài về đặc tả BDD cũng cho thấy cùng khoảng trống. Binamungu và Maro \cite{binamungu2023bdd} chỉ ra trong 166 bài rất thiếu thước đo chất lượng cho đặc tả BDD và ít nghiên cứu có góc nhìn công nghiệp. Hassani et al. \cite{hassani2026law} cho 10 người chấm 60 kịch bản Gherkin do LLM sinh; điểm cao ở cả năm tiêu chí nhưng vẫn có thiếu sót, chi tiết bịa và ý định lẫn lộn, nên vẫn cần người duyệt. Không bài nào trong mảng này chạy đặc tả thành test rồi đo khả năng bắt lỗi.
+
+**Khoảng trống → RQ4.** Các bài trong mảng này đánh giá đặc tả và test do LLM sinh bằng độ giống tài liệu lịch sử, điểm do LLM chấm, cảm nhận và ước lượng thời gian của người dùng, hoặc đối chiếu tay với kịch bản. Chưa bài nào chạy đặc tả UT thành test rồi chấm bằng khả năng diệt đúng tập mutant mà test gốc diệt được, cũng chưa bài nào đo chi phí của một chuỗi cổng kiểm chứng và hỏi ý kiến của chính những người phụ trách công cụ. RQ4 hỏi: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao.
+
+## 5. Tóm tắt: mỗi RQ đã có gì, còn thiếu gì
+
+| Câu hỏi | Đã có | Còn thiếu |
+|---|---|---|
+| RQ1 | Test và đặc tả sinh từ yêu cầu, chấm bằng cú pháp, độ giống tài liệu, cảm nhận người dùng \cite{navarro2026automatic, ferreira2025acceptance, milchevski2025multistep}; một benchmark chấm bằng kill-completeness \cite{qi2026req2test} | Hỏng ở bậc nào trên thang kết quả |
+| E1+ | Đặc tả sinh từ code giúp test bắt lỗi ở mức hàm \cite{zhao2026misguidance} | Đặc tả UT sinh từ yêu cầu, với agent trên cả kho mã |
+| RQ2 | Code sai làm oracle chép lỗi khi sinh unit test từ code \cite{huang2026incorrect, zhao2026misguidance} | Cùng hiện tượng khi đầu vào là kịch bản yêu cầu và agent chạy được code |
+| RQ3 | Quan hệ độ phủ, mutation, lỗi thật với test do người viết \cite{schwartz2018investigating, zhu2021kill} và test do LLM sinh từ code \cite{zhao2026coverage} | Test sinh từ yêu cầu khi không thấy cài đặt, đo bằng KillComplete |
+| RQ4 | Đặc tả và test do LLM sinh được đánh giá trong công nghiệp bằng độ giống tài liệu, người chấm, cảm nhận và ước lượng thời gian của người dùng \cite{milchevski2025multistep, ferreira2025acceptance, hassani2026law}; đặc tả BDD thiếu thước đo chất lượng \cite{binamungu2023bdd} | Đặc tả UT chạy thành test, chấm bằng KillComplete, kèm chi phí bộ kiểm chứng và đánh giá của người phụ trách công cụ |
+
+---
+
+## Phụ lục A. Danh mục bài, nguồn kiểm chứng
+
+Metadata (tên bài, tác giả, tạp chí, tập, trang, năm) đã đối chiếu tự động với Crossref (11 DOI) và arXiv API (9 id) ngày 23/11/2026; tất cả khớp với danh sách đầu vào. Riêng [15], Crossref không ghi tác giả và tập; tác giả lấy từ bản preprint (xem ghi chú ở bài đó). Nhóm 0–5 là nền phương pháp; nhóm 6 và 8 là nguồn cho mảng RQ4 ở mục 4; nhóm 7 dùng cho tín hiệu truy vết ở mục 3.1; nhóm 9 dùng cho RQ2, RQ3.
 
 ## Nhóm 0. Ba bài gốc nhóm đã đọc
 

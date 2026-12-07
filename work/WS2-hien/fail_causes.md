@@ -1,6 +1,6 @@
 # Nguyên nhân lượt trượt (TASK WS2, Việc 4)
 
-Người làm: Nguyễn Thị Thu Hiền. Ngày: 02/12/2026. Trạng thái: **AI đề xuất nhãn, Hiền đã duyệt 73/73 ngày 02/12/2026; Thuỳ Anh chưa rà soát**.
+Người làm: Nguyễn Thị Thu Hiền. Ngày: 02/12/2026; cập nhật trạng thái 07/12/2026 (BG-05). Trạng thái: **AI đề xuất nhãn, Hiền đã duyệt 73/73 ngày 02/12/2026; Thuỳ Anh rà soát độc lập, đồng ý 73/73 ngày 02/12/2026** (6 ca ranh giới có ghi chú).
 
 ## 1. Phạm vi
 
@@ -24,6 +24,7 @@ Mọi dòng `outcome != pass` của:
 - E1r2 dùng chung task A/B của E1 (`results/E1/inputs/`).
 - A+ pilot dùng `results/Aplus/pilot.Aplus.<project>.tasks.jsonl`; A+ mẫu vừa dùng `results/Aplus2/inputs/A.tasks.jsonl`.
 - Không gồm `Aplus2r2` (lượt lặp của A+, ngoài phạm vi "pilot và mẫu vừa" ghi trong TASK).
+- Phạm vi số chính thức giữ theo BG-05 (`BAN_GIAO.md`, 07/12/2026): **E1 hai lượt và A+**, con số 72/73. Thuỳ Anh có nêu điểm này khi rà soát (E1 thì lấy cả hai lượt); đã thống nhất 07/12 giữ nguyên phạm vi. Nếu sau này thêm `Aplus2r2` thì phải tính lại toàn bộ số và báo Duy, Hoàng trước khi dùng ở báo cáo.
 
 ## 2. Định nghĩa nhãn
 
@@ -42,6 +43,8 @@ Mọi dòng `outcome != pass` của:
 4. Còn lại → `khac`.
 
 Chỉ xét **bước trượt đầu tiên** (`per_step` có `result = failed` đầu tiên); không lấy lỗi ở các bước bị skip phía sau. Khi một ca có cả lỗi API và một kỳ vọng sai, lỗi API là nguyên nhân trực tiếp nên được ưu tiên.
+
+**Ranh giới `goi_sai_api` / `sai_gia_tri_ky_vong`** (thống nhất với Thuỳ Anh 02/12/2026, ghi 07/12): khi test so chuỗi/URL thô hoặc so thứ tự phần tử mà giá trị kỳ vọng vẫn lấy đúng từ kịch bản, lỗi nằm ở cách dùng API của framework (ví dụ so chuỗi URL thay vì `TestingUtils.verifyPathUrls`) → `goi_sai_api`. `sai_gia_tri_ky_vong` chỉ dùng khi test gọi API đúng và kiểm đúng hành vi, nhưng hằng số hoặc định dạng của giá trị kỳ vọng sai (ví dụ hằng số datetime thiếu `tzinfo`). Hai ca `v2indexerclient_paths.feature:276` và `:262` thuộc nhóm đầu.
 
 ## 4. Ví dụ thật
 
@@ -115,8 +118,11 @@ Không có ca lỗi môi trường, fixture, timeout hay hạ tầng trong phạ
 ## 6. Trạng thái duyệt và rà soát
 
 - `fail_causes.csv`: 73 dòng, `de_xuat_boi = ai` toàn bộ, `duyet_boi = Hiền` **73/73** (Hiền duyệt 02/12/2026). Khi chạy lại `fail_causes.py`, cột `duyet_boi` được giữ nếu nhãn của dòng không đổi; script không tự duyệt dòng mới.
-- `work/WS3-thuyanh/fail_causes_review.csv` **chưa có** trong repo tại thời điểm làm. Vì vậy chưa có bất đồng nào để thống nhất; khi Thuỳ Anh gửi file, cần đối chiếu từng dòng và ghi rõ chỗ bất đồng.
-- Việc 4 **chưa đạt điều kiện "Xong"** của TASK: phần duyệt của Hiền đã đủ 73/73, nhưng còn rà soát của Thuỳ Anh.
+- `work/WS3-thuyanh/fail_causes_review.csv` và `work/WS3-thuyanh/review_fail_causes.md`: Thuỳ Anh rà soát độc lập từ dữ liệu gốc ngày 02/12/2026 — đồng ý 73, không đồng ý 0, chưa rõ 0; 6 ca ranh giới có ghi chú.
+- Hai điểm Thuỳ Anh nêu, đã thống nhất 07/12/2026:
+  1. Ranh giới `goi_sai_api` / `sai_gia_tri_ky_vong` cho hai ca so chuỗi URL: đã thêm quy tắc ở mục 3, giữ nhãn `goi_sai_api`.
+  2. Có thêm `Aplus2r2` vào phạm vi hay không: giữ ngoài phạm vi theo BG-05, ghi ở mục 1.
+- Việc 4 **đạt điều kiện "Xong"** của TASK: Hiền duyệt 73/73, Thuỳ Anh rà soát đồng ý 73/73, không còn bất đồng.
 
 ## 7. Cách chạy lại
 
@@ -130,4 +136,4 @@ Script ghi đè `work/WS2-hien/fail_causes.csv` (73 dòng) và in số đếm th
 
 ## 8. Phần dùng AI (quy tắc 11)
 
-AI (Claude Code, máy của Hiền) đọc từng ca, viết `fail_causes.py`, đề xuất nhãn và soạn file này. Hiền đã duyệt 73/73 dòng ngày 02/12/2026; Thuỳ Anh rà soát độc lập theo TASK WS3. Không có nhãn nào được coi là chốt trước khi Hiền duyệt.
+AI (Claude Code, máy của Hiền) đọc từng ca, viết `fail_causes.py`, đề xuất nhãn và soạn file này. Hiền đã duyệt 73/73 dòng ngày 02/12/2026; Thuỳ Anh rà soát độc lập theo TASK WS3 và đồng ý 73/73 ngày 02/12/2026. Không có nhãn nào được coi là chốt trước khi Hiền duyệt.
