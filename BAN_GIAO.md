@@ -74,10 +74,10 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 
 | Mã | Mức | Việc | Người | Hạn | Cần có trước | Trạng thái |
 |---|---|---|---|---|---|---|
-| BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | Hoàng duyệt câu chữ RQ4 | |
+| BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | RQ4 Hoàng duyệt 07/12 |
 | BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | |
 | BG-03 | P0 | Mục triết lý và phương pháp luận | Hiền | 11/12 | – | |
-| BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02; Hoàng chốt | |
+| BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
 | BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn 2 người (07/12), chờ biên bản |
@@ -107,10 +107,11 @@ Dùng bộ RQ này ở `README.md`, `PLAN.md` mục 5, related work, báo cáo, 
 | RQ1 | Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? | Tỷ lệ theo khâu, Pass@1 | E1, A+, DevBench |
 | RQ2 | Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? | Pass, KC, M1, chép lỗi, báo động giả | E1 2 lượt, E2, y1-mo-rong |
 | RQ3 | Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? | P(KC \| pass), AUC, mutant sống theo vùng | E1, A+, cổng 4 |
-| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, người dùng ở bộ phận chấp nhận tới đâu? | KC A, A+, A+ sau cổng; token, thời gian; Likert | Aplus2, Aplus2r2, BG-09, BG-10 |
+| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | KC A, A+, A+ sau cổng; token, thời gian; Likert | Aplus2, Aplus2r2, BG-09, BG-10 |
 
 - Duy sửa `README.md`, `PLAN.md`. Hiền sửa related work (bỏ "Khoảng trống → RQ4" cũ, nối khoảng trống mảng công nghiệp với RQ4 mới).
-- **Xong khi:** `grep -rn "RQ4" --include=*.md .` chỉ còn RQ4 mới; Hoàng đã trả lời "OK" về câu chữ RQ4.
+- **Hoàng đã duyệt câu chữ RQ4 ngày 07/12** (bản trong bảng trên).
+- **Xong khi:** `grep -rn "RQ4" --include=*.md .` chỉ còn RQ4 mới.
 
 ### BG-02 · `EXPERIMENTS.md` (Duy)
 
@@ -134,7 +135,7 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 
 ### BG-04 · Đóng góp C1–C4 (Duy soạn, Hoàng chốt)
 
-Đầu ra: `work/WS7-duy/dong_gop.md`. Bản gợi ý của giảng viên:
+Đầu ra: `work/WS7-duy/dong_gop.md`. **Hoàng chốt 07/12** bốn đóng góp theo bản gợi ý của giảng viên dưới đây:
 
 | Mã | Đóng góp | RQ | Bằng chứng |
 |---|---|---|---|
@@ -143,9 +144,11 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 | C3 | Trên code có lỗi cài, chỉ dẫn "kịch bản là chuẩn" tăng tỷ lệ bắt lỗi 10,9 điểm mà không tăng chép lỗi | RQ2 | y1-mo-rong |
 | C4 | Đánh giá đặc tả UT của một công cụ BA công nghiệp bằng KillComplete và mức dao động giữa lượt, giải thích nguyên nhân, kèm bộ kiểm chứng 4 cổng | RQ4 | Aplus, Aplus2, Aplus2r2, 415 ca UT, BG-09 |
 
+- Ghi chú của Hoàng: **C1** nhấn mạnh điều quan trọng là agent phải được cho chạy test. **C2** là phần đang làm: luật tĩnh của cổng 2 được kiểm trên dữ liệu mới ở BG-09; khi có kết quả thì cập nhật phần "trần lợi ích" bằng số xác nhận.
+- Duy không đổi ý chính của C1–C4. Duy chỉ thêm số, nguồn số và loại bằng chứng, rồi gửi Hoàng xem lại câu chữ một lần.
 - Mỗi đóng góp ghi rõ phần nào là *theo giao thức*, phần nào là *sau khi xem số* (lấy từ BG-02).
 - Kèm **ma trận đo hai tầng** (tầng benchmark và tầng bộ phận) cho chương 4: chỉ số → định nghĩa → RQ → nguồn → phép phân tích. Dùng bảng mẫu ở Kịch bản 4 của bản đánh giá: Pass@1 và tỷ lệ theo khâu; KillComplete@1; M1, chép lỗi, báo động giả; P(KC \| pass) và AUC; mức dao động giữa lượt; độ nhạy và chi phí cổng (chỉ trên dữ liệu mới); chi phí vận hành; hiệu quả tại bộ phận (BG-10).
-- **Xong khi:** Hoàng trả lời "chốt"; sau đó không đổi câu chữ.
+- **Xong khi:** `dong_gop.md` có đủ số, nguồn và loại bằng chứng, Hoàng đã xem câu chữ; sau đó không đổi.
 
 ### BG-05 · Số RQ1 chính thức (Hiền)
 
