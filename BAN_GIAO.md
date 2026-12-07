@@ -80,10 +80,10 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02; Hoàng chốt | |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
-| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 09/12 câu hỏi, 13/12 xong | Hoàng giới thiệu người | |
+| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn 2 người (07/12), chờ biên bản |
 | BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
 | BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh 16/12, phân tích 20/12 | BG-08 gộp; máy chính chấm | |
-| BG-10 | P1 | Pilot tại bộ phận | Hào, Lưu, Việt | 21/12 | Hoàng xin phép bộ phận | |
+| BG-10 | P1 | Pilot tại bộ phận | Hào, Lưu, Việt | 21/12 | Hoàng chốt hình thức (NDA) | chờ Hoàng |
 | BG-11 | P0 | Viết các chương báo cáo | theo mục 5 | nháp 20/12 | BG-01 đến BG-05 | |
 | BG-12 | P0 | Rà soát cách viết số liệu từng chương | Duy | 22/12 | BG-11 | |
 | BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | 26/12 | BG-11 | |
@@ -94,7 +94,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | |
 | BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | khi có lịch | BG-11 | |
 | BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 15/12 | BG-06 | |
-| BG-21 | P2 | Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin | Hào | 18/12 | Hoàng xin tài liệu từ bộ phận | |
+| BG-21 | P2 | ~~Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin~~ | Hào | – | – | bỏ 07/12: RF, DD thuộc NDA |
 | BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | |
 | BG-23 | P0 | Ghi rõ công cụ BA là sản phẩm nội bộ của công ty hay dự án cá nhân | Hoàng | 10/12 | – | xong 07/12: sản phẩm của bộ phận (`DECISIONS.md`) |
 
@@ -173,12 +173,12 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 
 ### BG-07 · Khảo sát hiện trạng (Hào, Lưu)
 
-Hoàng giới thiệu 5–8 người của bộ phận (BA lead, trưởng nhóm, dev, QA) và hẹn lịch online. Hào và Lưu chuẩn bị phần còn lại.
+Cập nhật 07/12: công cụ là sản phẩm đang phát triển của bộ phận, nên chỉ phỏng vấn được **2 người** trực tiếp phụ trách công cụ. Hoàng đã phỏng vấn cả hai và sẽ bổ sung biên bản ẩn danh (gọi là P1, P2; không ghi tên). Hào và Lưu **không phỏng vấn thêm**, làm từ biên bản đó. Báo cáo ghi rõ chỉ có 2 người, không khái quát cho cả bộ phận.
 
-- **Hào:** bộ câu hỏi, phỏng vấn, mã hoá chủ đề, hình AS-IS và TO-BE. Đầu ra `work/WS4-hao/khao_sat/`.
-  - Câu hỏi gợi ý: ai viết đặc tả UT và mất bao lâu cho một màn hình hoặc module; tỷ lệ ca UT bị reviewer sửa; lỗi nào thường lọt qua UT; đặc tả UT do công cụ sinh đang được dùng thế nào; cần bằng chứng gì để tin test do agent sinh; chi phí chờ và token bao nhiêu là chấp nhận được.
+- **Hào:** mã hoá chủ đề từ biên bản của Hoàng, hình AS-IS và TO-BE. Đầu ra `work/WS4-hao/khao_sat/`.
+  - Câu hỏi giảng viên gợi ý (để đối chiếu biên bản có trả lời được chưa; câu nào chưa có thì ghi lại, Hoàng hỏi bổ sung nếu được): ai viết đặc tả UT và mất bao lâu cho một màn hình hoặc module; tỷ lệ ca UT bị reviewer sửa; lỗi nào thường lọt qua UT; đặc tả UT do công cụ sinh đang được dùng thế nào; cần bằng chứng gì để tin test do agent sinh; chi phí chờ và token bao nhiêu là chấp nhận được.
   - TO-BE: mỗi cổng ghi ai chạy, công cụ, ngưỡng chặn, kết quả đi đâu, xử lý ngoại lệ, cách bộ phận nghiệm thu.
-- **Lưu:** phiếu đồng ý tham gia (ẩn danh người và dự án) và bảng số liệu hiện trạng. Đầu ra `work/WS5-luu/hien_trang/`.
+- **Lưu:** bảng số liệu hiện trạng lấy từ biên bản. Số nào biên bản không có thì ghi "không có", không ước đoán. Đầu ra `work/WS5-luu/hien_trang/`.
   - Bốn chỉ số: số dự án hoặc module đang dùng công cụ; thời gian viết đặc tả UT và UT thủ công; tỷ lệ ca UT bị sửa khi review; lỗi lọt qua UT trong 3 tháng. Chỉ lấy số tổng hợp, không lấy dữ liệu khách hàng.
 - **Xong khi:** có biên bản phỏng vấn ẩn danh, bảng mã hoá chủ đề, bảng hiện trạng, hai hình quy trình. Không ghi tên công ty, tên người, tên dự án (quy tắc 9).
 
@@ -204,6 +204,8 @@ Giao thức phải có:
 - **Xong khi:** `work/WS6-viet/xac_nhan/ket_qua.md` có số chính, khoảng tin cậy, báo động giả, chi phí, và biên bản đối chiếu của Duy.
 
 ### BG-10 · Pilot tại bộ phận (Hào chủ trì, Lưu, Việt)
+
+**Cập nhật 07/12:** RF, DD và mã của bộ phận thuộc NDA, không đưa ra ngoài được. Nhóm chỉ chạy và kiểm tra quy trình trên repo mã nguồn mở (Req2Test-Bench, DevBench). Nên pilot trên module thật như dưới đây không làm được; hình thức thay thế chờ Hoàng chốt. Phần dưới giữ để tham khảo.
 
 Chỉ làm khi Hoàng báo bộ phận đồng ý. Nếu tới **15/12** chưa có đồng ý thì bỏ BG-10; báo cáo ghi rõ "đánh giá trên benchmark công khai, mô phỏng quy trình của công ty", không gọi là "triển khai tại doanh nghiệp".
 
@@ -260,7 +262,7 @@ Bố cục: Abstract (150–250 từ) · Introduction (RQ1–RQ4, C1–C4) · Ba
 ### BG-20 đến BG-23 · Việc để lên trên 9
 
 - **BG-20 (Hiền):** bảng "đề tài khác gì" so với 5 công trình gần nhất (gợi ý: Req2Test-Bench, Konstantinou và cộng sự, TestGen-LLM, ACH của Meta, SWT-Bench). Cột: đầu vào, oracle, cách đo, có đo trên code có lỗi không, có bối cảnh công nghiệp không. Đưa vào cuối chương 2.
-- **BG-21 (Hào):** lấy một tài liệu RF hoặc DD thật đã ẩn danh (Hoàng xin), viết lại một chức năng thành kịch bản Gherkin, ghi chỗ định dạng khác nhau và thông tin bị mất. Đầu ra `work/WS4-hao/rf_vs_gherkin.md`, thành phụ lục. Không có tài liệu tới 15/12 thì bỏ.
+- **BG-21 (bỏ 07/12, RF và DD thuộc NDA):** ~~lấy một tài liệu RF hoặc DD thật đã ẩn danh (Hoàng xin), viết lại một chức năng thành kịch bản Gherkin, ghi chỗ định dạng khác nhau và thông tin bị mất. Đầu ra `work/WS4-hao/rf_vs_gherkin.md`, thành phụ lục. Không có tài liệu tới 15/12 thì bỏ.~~ Threats to validity vẫn nêu khoảng cách Gherkin và RF, dựa trên mô tả của Hoàng.
 - **BG-22 (Việt):** một lượt với một model khác trên một phần nhỏ của E1 và y1-mo-rong, để xem C1 và C3 có giữ không. Tốn hạn mức, nên cần giao thức commit trước như BG-08 và Hoàng duyệt (mục 2). Chấm mutation trên máy chính, Duy gửi yêu cầu như BG-09. Chỉ làm khi BG-09 xong và còn hạn mức; kết quả ghi là *thăm dò*.
 - **BG-23 (Hoàng):** giảng viên hỏi công cụ BA là sản phẩm nội bộ của công ty hay dự án mã nguồn mở cá nhân. Câu trả lời đổi cách viết chương 1, chương 6 và chữ "triển khai tại doanh nghiệp". Hoàng ghi câu trả lời vào `DECISIONS.md` trước 10/12.
 
@@ -271,10 +273,10 @@ Bố cục: Abstract (150–250 từ) · Introduction (RQ1–RQ4, C1–C4) · Ba
 | Duy | Điều phối; BG-01, 02, 04, 08, 09 (kiểm chứng), 12, 14, 15, 18; chương 3, 4, 5.3, 7 |
 | Hiền | BG-01 (related work), 03, 05, 06, 16, 20; chương 2, 3 (triết lý), 5.1 |
 | Thuỳ Anh | BG-06 (đọc bài), 16, 17; chương 5.1, 6 (A+, đặc tả UT) |
-| Hào | BG-07 (phỏng vấn, AS-IS/TO-BE), 10 (chủ trì), 21; chương 1, 6 (DevBench, pilot) |
+| Hào | BG-07 (mã hoá biên bản, AS-IS/TO-BE), 10 (chủ trì); chương 1, 6 (DevBench, pilot) |
 | Lưu | BG-07 (phiếu, hiện trạng), 10, 14; chương 1; ghép báo cáo Word |
 | Việt | BG-08, 09, 10, 22; chương 5.2, 6 (lượt xác nhận) |
-| Hoàng | BG-23; biên bản ghi nhận của bộ phận; giới thiệu người phỏng vấn, xin phép pilot; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
+| Hoàng | BG-23; biên bản ghi nhận của bộ phận; biên bản phỏng vấn ẩn danh 2 người (BG-07); chốt hình thức pilot (BG-10); duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
 
 ## 6. Checklist viết số liệu (BG-12)
 
@@ -299,8 +301,10 @@ Giảng viên không thấy số bịa. Các lỗi nằm ở cách diễn giải
 - [ ] Chuyển repo sang private cho tới khi xong BG-14. Ngày 07/12 repo đang **công khai**; giảng viên vẫn xem được nếu đã được mời làm collaborator.
 - [ ] Bật bảo vệ nhánh `main`: bắt buộc qua PR, không cho push thẳng (07/12 chưa bật).
 - [ ] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
-- [ ] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md`.
-- [ ] Hẹn với bộ phận: danh sách người phỏng vấn (BG-07), câu trả lời về pilot (BG-10).
+- [x] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md` (`9f80033`).
+- [x] Phỏng vấn bộ phận: Hoàng đã phỏng vấn 2 người (07/12). Biên bản ẩn danh gửi Hào, Lưu sau.
+- [ ] Chốt hình thức pilot trong giới hạn NDA (BG-10).
+- [ ] Xin biên bản ghi nhận của bộ phận (Hoàng đi xin tối 07/12).
 - [x] Trả lời BG-23 trong `DECISIONS.md` (07/12).
 
 ## 8. Checklist "đủ để nộp" và mốc 9
@@ -322,6 +326,6 @@ Danh sách "đủ để nộp" của giảng viên, kèm mã việc. Duy đánh 
 
 - [ ] Mọi việc P1 xong: BG-10 có biên bản do trưởng bộ phận ký, BG-16, BG-17, BG-18.
 - [ ] Ma trận đo hai tầng trong chương 4 (BG-04).
-- [ ] Việc P2: BG-20, BG-21, BG-22 (làm được việc nào thì ghi việc đó).
+- [ ] Việc P2: BG-20, BG-22 (BG-21 bỏ vì NDA) (làm được việc nào thì ghi việc đó).
 - [ ] `make_tables.sh` dựng lại mọi bảng số mà không gọi model, người ngoài nhóm chạy thử được (BG-14).
 - [ ] Ý kiến 1 mở rộng và các phân tích cổng có mặt trong báo cáo và bản arXiv, đúng loại bằng chứng (BG-11, BG-12).

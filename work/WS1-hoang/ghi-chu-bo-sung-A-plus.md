@@ -2,6 +2,8 @@
 
 AI máy chính soạn ngày 22/11/2026 theo yêu cầu của Hoàng. **Chờ Hoàng thêm sau khi Duy và Hiền chạy xong.** Không chứa kết quả.
 
+**Đóng 07/12/2026:** không cần thêm. `work/WS2-hien/aplus_review.md` (mục giới hạn) đã ghi "khác máy, tài khoản, ngày" giữa A và A+; `work/WS7-duy/aplus_vs_noise.md` có bảng ghi máy chạy từng lượt. Khi viết báo cáo vẫn giữ câu này (`BAN_GIAO.md` mục 6).
+
 ## Khi nào, thêm vào đâu
 
 | Người | Đợi xong | Thêm vào |
