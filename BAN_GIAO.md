@@ -70,7 +70,7 @@ Bản đánh giá gốc: Hoàng gửi trong nhóm chat. **Không commit** vào r
 
 ## 4. Việc theo mã
 
-P0 = bắt buộc trước khi nộp. P1 = cần để lên A. Cột "Trạng thái" do Duy cập nhật.
+P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộng để lên trên 9 (mục 8). Cột "Trạng thái" do Duy cập nhật.
 
 | Mã | Mức | Việc | Người | Hạn | Cần có trước | Trạng thái |
 |---|---|---|---|---|---|---|
@@ -93,6 +93,10 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. Cột "Trạng th
 | BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 14/12 | – | |
 | BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | |
 | BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | khi có lịch | BG-11 | |
+| BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 15/12 | BG-06 | |
+| BG-21 | P2 | Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin | Hào | 18/12 | Hoàng xin tài liệu từ bộ phận | |
+| BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | |
+| BG-23 | P0 | Ghi rõ công cụ BA là sản phẩm nội bộ của công ty hay dự án cá nhân | Hoàng | 10/12 | – | |
 
 ### BG-01 · Chốt 4 RQ (Duy, Hiền)
 
@@ -140,6 +144,7 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 | C4 | Đánh giá đặc tả UT của một công cụ BA công nghiệp bằng KillComplete và mức dao động giữa lượt, giải thích nguyên nhân, kèm bộ kiểm chứng 4 cổng | RQ4 | Aplus, Aplus2, Aplus2r2, 415 ca UT, BG-09 |
 
 - Mỗi đóng góp ghi rõ phần nào là *theo giao thức*, phần nào là *sau khi xem số* (lấy từ BG-02).
+- Kèm **ma trận đo hai tầng** (tầng benchmark và tầng bộ phận) cho chương 4: chỉ số → định nghĩa → RQ → nguồn → phép phân tích. Dùng bảng mẫu ở Kịch bản 4 của bản đánh giá: Pass@1 và tỷ lệ theo khâu; KillComplete@1; M1, chép lỗi, báo động giả; P(KC \| pass) và AUC; mức dao động giữa lượt; độ nhạy và chi phí cổng (chỉ trên dữ liệu mới); chi phí vận hành; hiệu quả tại bộ phận (BG-10).
 - **Xong khi:** Hoàng trả lời "chốt"; sau đó không đổi câu chữ.
 
 ### BG-05 · Số RQ1 chính thức (Hiền)
@@ -221,7 +226,7 @@ Viết bằng markdown trong thư mục của mình, ở `work/WS<n>-<tên>/bao_
 | 5.2 | Kết quả RQ2 (E1, E2, y1-mo-rong) | Việt; Hoàng duyệt |
 | 5.3 | Kết quả RQ3 (P(KC \| pass), cổng 4) | Duy |
 | 6 | RQ4: đặc tả UT, bộ kiểm chứng 4 cổng, lượt xác nhận, pilot | Thuỳ Anh (A+, đặc tả UT), Việt (BG-09), Hào (DevBench, BG-10) |
-| 7 | Thảo luận và threats to validity | Duy |
+| 7 | Thảo luận và threats to validity; kể lại việc nhóm tự sửa kết luận RQ1 lần 1 ("khó ở oracle" → thực ra lỗi nối) như bài học về độ tin cậy của nhãn benchmark | Duy |
 | 8 | Kết luận: mỗi RQ một câu trả lời có số | Hoàng |
 
 - **Xong khi:** mỗi chương qua checklist ở mục 6 (Duy kiểm, BG-12).
@@ -252,17 +257,24 @@ Bố cục: Abstract (150–250 từ) · Introduction (RQ1–RQ4, C1–C4) · Ba
 - **BG-17 (Thuỳ Anh):** KC của nhóm là 47,8%, của GPT-6 Sol trong bài gốc là 31,3%. Đối chiếu với số theo từng dự án (python-docx, algorand-sdk) trong bài Req2Test, để người đọc không hiểu nhầm là cấu hình của nhóm tốt hơn. Đầu ra `work/WS3-thuyanh/doi_chieu_bai_goc.md`.
 - **BG-18 (Duy):** giảng viên ghi 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại; `DECISIONS.md` ngày 21/11 ghi 4 lượt. Kiểm lại từ `results/Aplus2r2/`, chốt một con số, ghi vào `EXPERIMENTS.md`.
 
+### BG-20 đến BG-23 · Việc để lên trên 9
+
+- **BG-20 (Hiền):** bảng "đề tài khác gì" so với 5 công trình gần nhất (gợi ý: Req2Test-Bench, Konstantinou và cộng sự, TestGen-LLM, ACH của Meta, SWT-Bench). Cột: đầu vào, oracle, cách đo, có đo trên code có lỗi không, có bối cảnh công nghiệp không. Đưa vào cuối chương 2.
+- **BG-21 (Hào):** lấy một tài liệu RF hoặc DD thật đã ẩn danh (Hoàng xin), viết lại một chức năng thành kịch bản Gherkin, ghi chỗ định dạng khác nhau và thông tin bị mất. Đầu ra `work/WS4-hao/rf_vs_gherkin.md`, thành phụ lục. Không có tài liệu tới 15/12 thì bỏ.
+- **BG-22 (Việt):** một lượt với một model khác trên một phần nhỏ của E1 và y1-mo-rong, để xem C1 và C3 có giữ không. Tốn hạn mức, nên cần giao thức commit trước như BG-08 và Hoàng duyệt (mục 2). Chấm mutation trên máy chính, Duy gửi yêu cầu như BG-09. Chỉ làm khi BG-09 xong và còn hạn mức; kết quả ghi là *thăm dò*.
+- **BG-23 (Hoàng):** giảng viên hỏi công cụ BA là sản phẩm nội bộ của công ty hay dự án mã nguồn mở cá nhân. Câu trả lời đổi cách viết chương 1, chương 6 và chữ "triển khai tại doanh nghiệp". Hoàng ghi câu trả lời vào `DECISIONS.md` trước 10/12.
+
 ## 5. Ai làm gì (tóm tắt theo người)
 
 | Người | Việc |
 |---|---|
 | Duy | Điều phối; BG-01, 02, 04, 08, 09 (kiểm chứng), 12, 14, 15, 18; chương 3, 4, 5.3, 7 |
-| Hiền | BG-01 (related work), 03, 05, 06, 16; chương 2, 3 (triết lý), 5.1 |
+| Hiền | BG-01 (related work), 03, 05, 06, 16, 20; chương 2, 3 (triết lý), 5.1 |
 | Thuỳ Anh | BG-06 (đọc bài), 16, 17; chương 5.1, 6 (A+, đặc tả UT) |
-| Hào | BG-07 (phỏng vấn, AS-IS/TO-BE), 10 (chủ trì); chương 1, 6 (DevBench, pilot) |
+| Hào | BG-07 (phỏng vấn, AS-IS/TO-BE), 10 (chủ trì), 21; chương 1, 6 (DevBench, pilot) |
 | Lưu | BG-07 (phiếu, hiện trạng), 10, 14; chương 1; ghép báo cáo Word |
-| Việt | BG-08, 09, 10; chương 5.2, 6 (lượt xác nhận) |
-| Hoàng | Biên bản ghi nhận của bộ phận; giới thiệu người phỏng vấn, xin phép pilot; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
+| Việt | BG-08, 09, 10, 22; chương 5.2, 6 (lượt xác nhận) |
+| Hoàng | BG-23; biên bản ghi nhận của bộ phận; giới thiệu người phỏng vấn, xin phép pilot; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
 
 ## 6. Checklist viết số liệu (BG-12)
 
@@ -283,9 +295,33 @@ Giảng viên không thấy số bịa. Các lỗi nằm ở cách diễn giải
 
 ## 7. Hoàng làm trước khi đi
 
-- [ ] Thêm Duy làm collaborator có quyền Write trên GitHub, để Duy gộp được PR.
-- [ ] Bật bảo vệ nhánh `main`: bắt buộc qua PR, không cho push thẳng.
-- [ ] Chuyển repo sang private cho tới khi xong BG-14.
+- [x] Duy là collaborator có quyền Write trên GitHub, gộp được PR (kiểm 07/12).
+- [ ] Chuyển repo sang private cho tới khi xong BG-14. Ngày 07/12 repo đang **công khai**; giảng viên vẫn xem được nếu đã được mời làm collaborator.
+- [ ] Bật bảo vệ nhánh `main`: bắt buộc qua PR, không cho push thẳng (07/12 chưa bật).
 - [ ] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
 - [ ] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md`.
 - [ ] Hẹn với bộ phận: danh sách người phỏng vấn (BG-07), câu trả lời về pilot (BG-10).
+- [ ] Trả lời BG-23 trong `DECISIONS.md`.
+
+## 8. Checklist "đủ để nộp" và mốc 9
+
+Danh sách "đủ để nộp" của giảng viên, kèm mã việc. Duy đánh dấu khi mã việc tương ứng xong.
+
+- [ ] Báo cáo tiểu luận theo mẫu và bản thảo arXiv 10–12 trang (BG-11, BG-13)
+- [ ] 4 RQ thống nhất ở mọi nơi, có RQ về triển khai tại công ty, mỗi RQ có câu trả lời có số (BG-01, chương 8)
+- [ ] Mục triết lý khoa học; đóng góp C1–C4 gắn RQ và bằng chứng (BG-03, BG-04)
+- [ ] Mỗi kết quả ghi loại bằng chứng; câu "KC tăng có ý nghĩa" đã sửa; số RQ1 thống nhất (BG-02, BG-05, BG-12)
+- [ ] Bảng từ khoá, chuỗi truy vấn, ≥ 8 bài bổ sung; `refs.bib` đủ (BG-06)
+- [ ] Số liệu hiện trạng tại bộ phận, hình AS-IS/TO-BE (BG-07)
+- [ ] Kết quả xác nhận bộ kiểm chứng trên dữ liệu chưa dùng (BG-08, BG-09)
+- [ ] Pilot tại bộ phận kèm biên bản xác nhận, hoặc ghi rõ phạm vi mô phỏng (BG-10, biên bản của Hoàng)
+- [ ] Repo đã làm sạch tên công ty và công cụ; có `EXPERIMENTS.md`, DOI dữ liệu, tag (BG-02, BG-14)
+- [ ] Bảng đóng góp CRediT đúng phần việc từng người, có khai báo AI (BG-15)
+
+Đủ 10 dòng trên với P0 thì vào mức B; có pilot và biên bản ký thì đủ điều kiện mức A (8,5–10). Để lên khoảng 9, theo nhận xét của giảng viên, cần thêm (ước tính của nhóm, giảng viên không hứa điểm):
+
+- [ ] Mọi việc P1 xong: BG-10 có biên bản do trưởng bộ phận ký, BG-16, BG-17, BG-18.
+- [ ] Ma trận đo hai tầng trong chương 4 (BG-04).
+- [ ] Việc P2: BG-20, BG-21, BG-22 (làm được việc nào thì ghi việc đó).
+- [ ] `make_tables.sh` dựng lại mọi bảng số mà không gọi model, người ngoài nhóm chạy thử được (BG-14).
+- [ ] Ý kiến 1 mở rộng và các phân tích cổng có mặt trong báo cáo và bản arXiv, đúng loại bằng chứng (BG-11, BG-12).
