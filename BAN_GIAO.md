@@ -83,7 +83,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn 2 người (07/12), chờ biên bản |
 | BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
 | BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh 16/12, phân tích 20/12 | BG-08 gộp; máy chính chấm | |
-| BG-10 | P1 | Pilot tại bộ phận | Hào, Lưu, Việt | 21/12 | Hoàng chốt hình thức (NDA) | chờ Hoàng |
+| BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | 23/12 | BG-09; Hoàng gửi gói và thu ý kiến | Hoàng chốt cách làm 07/12 |
 | BG-11 | P0 | Viết các chương báo cáo | theo mục 5 | nháp 20/12 | BG-01 đến BG-05 | |
 | BG-12 | P0 | Rà soát cách viết số liệu từng chương | Duy | 22/12 | BG-11 | |
 | BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | 26/12 | BG-11 | |
@@ -95,7 +95,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | khi có lịch | BG-11 | |
 | BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 15/12 | BG-06 | |
 | BG-21 | P2 | ~~Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin~~ | Hào | – | – | bỏ 07/12: RF, DD thuộc NDA |
-| BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | |
+| BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | Hoàng quyết sau BG-09 (khoảng 20/12) |
 | BG-23 | P0 | Ghi rõ công cụ BA là sản phẩm nội bộ của công ty hay dự án cá nhân | Hoàng | 10/12 | – | xong 07/12: sản phẩm của bộ phận (`DECISIONS.md`) |
 
 ### BG-01 · Chốt 4 RQ (Duy, Hiền)
@@ -205,7 +205,16 @@ Giao thức phải có:
 
 ### BG-10 · Pilot tại bộ phận (Hào chủ trì, Lưu, Việt)
 
-**Cập nhật 07/12:** RF, DD và mã của bộ phận thuộc NDA, không đưa ra ngoài được. Nhóm chỉ chạy và kiểm tra quy trình trên repo mã nguồn mở (Req2Test-Bench, DevBench). Nên pilot trên module thật như dưới đây không làm được; hình thức thay thế chờ Hoàng chốt. Phần dưới giữ để tham khảo.
+**Hoàng chốt 07/12:** RF, DD và mã của bộ phận thuộc NDA, nên không có pilot trên module thật. Thay bằng **đánh giá của người dùng bộ phận trên dữ liệu công khai**:
+
+- Sau BG-09, Hào chuẩn bị một gói từ kết quả lượt xác nhận trên repo mã nguồn mở: vài ca tiêu biểu gồm đặc tả UT, test sinh ra, báo cáo cổng 2 và cổng 4, kèm số tổng hợp (Pass, KC, cảnh báo, báo động giả, chi phí).
+- Hoàng gửi gói cho 2 người phụ trách công cụ ở bộ phận (P1, P2) và thu ý kiến. Thành viên khác không liên hệ bộ phận (mục 2).
+- Phiếu: Likert 5 mức (độ tin vào test có cổng, mức hữu ích của báo cáo cổng, chi phí chấp nhận được, khả năng đưa vào quy trình) và 3 câu hỏi mở (cổng nào nên giữ, ngưỡng chặn, cái gì còn thiếu để dùng thật).
+- Lưu tổng hợp phiếu; Việt trả lời câu hỏi kỹ thuật về lượt chạy. Đầu ra `work/WS4-hao/pilot/`.
+- Báo cáo gọi là "đánh giá của người dùng bộ phận trên benchmark công khai", không gọi là "triển khai tại doanh nghiệp". Ghi rõ chỉ có 2 người.
+- Ý kiến này được nêu trong biên bản ghi nhận Hoàng xin của bộ phận.
+
+Phần dưới là thiết kế pilot ban đầu, **không làm** vì NDA, giữ để tra cứu.
 
 Chỉ làm khi Hoàng báo bộ phận đồng ý. Nếu tới **15/12** chưa có đồng ý thì bỏ BG-10; báo cáo ghi rõ "đánh giá trên benchmark công khai, mô phỏng quy trình của công ty", không gọi là "triển khai tại doanh nghiệp".
 
@@ -276,7 +285,7 @@ Bố cục: Abstract (150–250 từ) · Introduction (RQ1–RQ4, C1–C4) · Ba
 | Hào | BG-07 (mã hoá biên bản, AS-IS/TO-BE), 10 (chủ trì); chương 1, 6 (DevBench, pilot) |
 | Lưu | BG-07 (phiếu, hiện trạng), 10, 14; chương 1; ghép báo cáo Word |
 | Việt | BG-08, 09, 10, 22; chương 5.2, 6 (lượt xác nhận) |
-| Hoàng | BG-23; biên bản ghi nhận của bộ phận; biên bản phỏng vấn ẩn danh 2 người (BG-07); chốt hình thức pilot (BG-10); duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
+| Hoàng | BG-23; biên bản ghi nhận của bộ phận; biên bản phỏng vấn ẩn danh 2 người (BG-07); gửi gói BG-10 cho bộ phận và thu ý kiến; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
 
 ## 6. Checklist viết số liệu (BG-12)
 
@@ -303,7 +312,7 @@ Giảng viên không thấy số bịa. Các lỗi nằm ở cách diễn giải
 - [ ] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
 - [x] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md` (`9f80033`).
 - [x] Phỏng vấn bộ phận: Hoàng đã phỏng vấn 2 người (07/12). Biên bản ẩn danh gửi Hào, Lưu sau.
-- [ ] Chốt hình thức pilot trong giới hạn NDA (BG-10).
+- [x] Chốt hình thức BG-10: người dùng bộ phận đánh giá kết quả BG-09 trên dữ liệu công khai (07/12).
 - [ ] Xin biên bản ghi nhận của bộ phận (Hoàng đi xin tối 07/12).
 - [x] Trả lời BG-23 trong `DECISIONS.md` (07/12).
 
