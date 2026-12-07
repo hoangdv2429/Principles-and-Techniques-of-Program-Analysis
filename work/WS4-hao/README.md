@@ -105,12 +105,33 @@ Mỗi repo chạy 2 lượt trên bản sao sạch lấy từ git của DevEval:
 - Cập nhật trạng thái Việc 3 và Việc 5.
 - Không đổi JUnit, giá trị kỳ vọng hay số biên dịch, chạy, đạt, độ phủ.
 
+## Giai đoạn cuối (`BAN_GIAO.md`, từ 08/12/2026)
+
+| Mã | Sản phẩm | Ngày | Trạng thái |
+|---|---|---|---|
+| BG-11 | [`bao_cao/ch6_devbench.md`](bao_cao/ch6_devbench.md): chương 6 phần DevBench; số ở [`bao_cao/so_lieu.md`](bao_cao/so_lieu.md), sinh bởi [`bao_cao/so_lieu.py`](bao_cao/so_lieu.py) | 07/12/2026 | nháp, chờ Hào duyệt; chờ Duy chốt đặt ở chương 5.1 (RQ1) hay 6 (RQ4) |
+| BG-11 | [`bao_cao/ch1_dan_y.md`](bao_cao/ch1_dan_y.md): dàn ý chương 1 | 07/12/2026 | dàn ý; chưa chia phần với Lưu; mục 1.3, 1.4 chờ biên bản |
+| BG-07 | [`khao_sat/ma_hoa_chu_de.md`](khao_sat/ma_hoa_chu_de.md): khung mã hoá chủ đề; [`khao_sat/to_be.md`](khao_sat/to_be.md): khung TO-BE 4 cổng | 07/12/2026 | khung; chờ biên bản phỏng vấn ẩn danh của Hoàng |
+| BG-15 | [`credit_hao.md`](credit_hao.md): vai trò CRediT và khai báo AI | 07/12/2026 | nháp, Hào sửa rồi gửi Duy |
+| BG-10 | `pilot/` | | chờ BG-09 (Việt) |
+
+**Chạy lại số của chương 6** (chỉ cần Python 3, từ gốc repo):
+
+```bash
+python work/WS4-hao/bao_cao/so_lieu.py
+```
+
+Script đọc `prd_review.md`, `rq1_devbench.csv`, `do_phu.csv`, số chính thức của Lưu (`work/WS5-luu/junit_hao/`) và kết quả lượt chạy công cụ BA trong `results/DevBench/` (đặc tả UT, log 4 giai đoạn, `timings.tsv`); ghi `bao_cao/so_lieu.md`. Script dừng nếu bản đối chiếu của Hào lệch số chính thức của Lưu.
+
+**Đính chính khi soạn chương 6 (07/12/2026):** trước đây nhóm hiểu là công cụ không hỏi lại về mâu thuẫn 100/200 dòng của PRD idcenter. Log bước SRS cho thấy công cụ **có** nêu câu hỏi mở đúng chỗ này (REQ-0017, REQ-0021, REQ-0022); câu hỏi không được trả lời trong lượt chạy, và đặc tả UT vẫn chốt "đúng N ID". Hai ca trượt TC-UT-0011, 0013 truy về đúng REQ-0017. Chi tiết ở `bao_cao/so_lieu.md` và chương 6.
+
 ## Phần dùng AI
 
 - Việc 1: AI tóm tắt PRD, tách yêu cầu, tìm chỗ mơ hồ, và **đề xuất thang và điểm độ rõ** theo yêu cầu của Hào. TASK.md quy định phần thang và điểm do Hào tự làm; Hào duyệt lại và chịu trách nhiệm cho điểm cuối.
 - Việc 2: AI soạn bản nháp lý do chọn và loại từ bảng của Lưu và `prd_review.md`. Hào duyệt quyết định.
 - Việc 3: AI viết dòng `Product:` và script chép PRD. Hào kiểm tra intake trước khi gửi Việt.
 - Việc 4: AI dịch 52 ca UT (idcenter 20, java_heap 32) sang JUnit, chọn mức `muc_anh_xa`, viết cột `ghi_chu`, `run.sh` và `parse_rq1.py`. AI đối chiếu từng JUnit với đặc tả và PRD, và **đề xuất cột `dac_ta_dung_prd`** theo yêu cầu của Hào (26/11/2026), khác với quy định "Hào tự làm" trong TASK.md; Hào đã duyệt nhãn và nghĩa từng JUnit (26/11/2026), chịu trách nhiệm cho nhãn cuối.
+- Giai đoạn cuối (07/12/2026): AI viết `bao_cao/so_lieu.py`, soạn nháp `bao_cao/ch6_devbench.md`, dàn ý `bao_cao/ch1_dan_y.md`, khung `khao_sat/ma_hoa_chu_de.md` và `khao_sat/to_be.md`, nháp `credit_hao.md`. AI phát hiện câu hỏi mở của công cụ trong log SRS khi kiểm lại dữ kiện cho chương 6. Hào duyệt từng câu trước khi nộp; mã hoá chủ đề ở BG-07 do Hào làm tay.
 - Đính chính 22/11/2026 sau review MR #3, do AI máy chính soạn theo yêu cầu của Hoàng, Hào đã duyệt (26/11/2026):
   - `chon_repo.md`: số phương thức công khai, quyền truy cập của `nextId()`, lưu ý Java 8, nguồn bảng của Lưu;
   - `prd_review.md`: điều kiện của Traverse ở C3(ii), kiểu trả về trong UML của image-similarity, một số dòng trích dẫn;
