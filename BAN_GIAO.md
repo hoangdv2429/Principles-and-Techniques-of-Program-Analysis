@@ -96,7 +96,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 15/12 | BG-06 | |
 | BG-21 | P2 | Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin | Hào | 18/12 | Hoàng xin tài liệu từ bộ phận | |
 | BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | |
-| BG-23 | P0 | Ghi rõ công cụ BA là sản phẩm nội bộ của công ty hay dự án cá nhân | Hoàng | 10/12 | – | |
+| BG-23 | P0 | Ghi rõ công cụ BA là sản phẩm nội bộ của công ty hay dự án cá nhân | Hoàng | 10/12 | – | xong 07/12: sản phẩm của bộ phận (`DECISIONS.md`) |
 
 ### BG-01 · Chốt 4 RQ (Duy, Hiền)
 
@@ -301,7 +301,7 @@ Giảng viên không thấy số bịa. Các lỗi nằm ở cách diễn giải
 - [ ] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
 - [ ] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md`.
 - [ ] Hẹn với bộ phận: danh sách người phỏng vấn (BG-07), câu trả lời về pilot (BG-10).
-- [ ] Trả lời BG-23 trong `DECISIONS.md`.
+- [x] Trả lời BG-23 trong `DECISIONS.md` (07/12).
 
 ## 8. Checklist "đủ để nộp" và mốc 9
 
