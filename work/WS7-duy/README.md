@@ -8,6 +8,28 @@
 | `m2/script.md`: lời nói cho slide 9, 13, 15, 21 và phụ lục 35–36 của deck M2 chung (việc 4) | 25/11/2026 | deck `bao-cao-tien-do-2-1TT-25-11-v4.pptx` (Hoàng dựng, số theo `main` `861025c` và `work/WS1-hoang/phan-tich-ca/ket_qua.md`); `stability.md`, `ops.md`, `aplus_vs_noise.md` | số trong lời nói kiểm bằng `--check` của ba script (bảng nguồn cuối `m2/script.md`) | xong. Duy đã đọc và dùng khi trình bày M2; M2 đã qua, đóng việc 4 |
 | `e2-seed.sha256`, `e2_pack.sha256`, `e2-goi/`: gói gán nhãn E2 mù lượt (việc 5) | 23/11/2026 | `results/E2/`, `results/E2ctrl/` (chỉ ca cần gán nhãn), `results/E2/inputs/{Bbuggy.tasks.jsonl,mutants.json,sample.tsv}`; danh sách ca từ `work/WS2-hien/e2_analysis.py` | sau khi nhãn được chốt: `python work/WS7-duy/e2_pack.py pack ...` với seed đã công bố (lệnh đầy đủ ở đầu `e2_pack.py`) | xong. Nhãn chốt ở `main` `3e1584b`; đã công bố `e2-seed.txt` (một dòng `<seed>:<salt>`), `e2_pack.py`, `e2-key.csv` (giao thức mục 4.1 bước 7) |
 
+## Giai đoạn cuối (`BAN_GIAO.md`, từ 08/12/2026)
+
+Trạng thái cập nhật 08/12/2026. Việc điều phối: gộp PR bằng merge commit sau 5 phép kiểm, báo Hoàng mỗi tối 3 dòng, họp 15 phút hai lần mỗi tuần (biên bản ở `hop/`, chưa có buổi nào).
+
+| Mã | Hạn | Việc của Duy | Trạng thái 08/12 | Còn phải làm |
+|---|---|---|---|---|
+| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | `README.md` gốc đã sửa (PR #31); phần related work của Hiền đã gộp (PR #28) | Sửa `PLAN.md` (dòng 48, 53 còn RQ4 cũ). Xong khi `grep -rn "RQ4" --include=*.md .` chỉ còn RQ4 mới; `work/WS1-hoang/m2/` là tài liệu M2 đã qua, cần quyết định giữ nguyên hay ghi chú |
+| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | chưa làm | Bảng mỗi thí nghiệm một dòng, loại bằng chứng chỉ có 3 giá trị; phủ E1, E1r2, E1rep, Aplus, Aplus2, Aplus2r2, E2, E2ctrl, DevBench, y-kien-1-2, y1-mo-rong, `work/WS1-hoang/quan_sat/` |
+| BG-18 | 10/12 | Chốt số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại | chưa chốt. `aplus_vs_noise.md` (Bảng 7) đếm 6 từ `quota_events.tsv`, khớp giảng viên; `DECISIONS.md` 21/11 ghi 4 | Kiểm lại từ `results/Aplus2r2/`, chốt một con số, ghi vào `EXPERIMENTS.md` |
+| BG-04 | 11/12 | `dong_gop.md` (C1–C4, ma trận đo hai tầng) | chưa làm; C1–C4 Hoàng đã chốt 07/12 | Làm sau BG-02; thêm số, nguồn, loại bằng chứng, gửi Hoàng xem câu chữ một lần |
+| BG-08 | 11/12 | Cùng Việt viết giao thức lượt xác nhận cổng 2 và 4 | Việt đã mở PR #29, chưa ai duyệt | Đọc `giao_thuc.md` và nêu ý kiến; nhắn máy chính xác nhận chấm được 40 instance và mẫu mutant k=10; Hoàng duyệt rồi mới gộp (Duy không gộp thay) |
+| BG-09 | sinh 16/12, phân tích 20/12 | Kiểm chứng độc lập số chính | chờ BG-08 gộp | Tự tính số chính từ dữ liệu gốc trước khi mở `ket_qua.md` của Việt; gửi yêu cầu chấm cho máy chính (nhánh, run-id, hạn) |
+| BG-11 | nháp 20/12 | Chương 3 (RQ, đóng góp), 4, 5.3, 7 | chưa làm | Duy tự viết, `work/WS7-duy/bao_cao/chX.md`; cần BG-01 đến BG-05 |
+| BG-12 | 22/12 | Rà soát cách viết số liệu từng chương theo checklist mục 6 | chờ BG-11 | |
+| BG-15 | 24/12 | Gom bảng CRediT và khai báo AI (`credit.md`) | chưa làm | Mỗi người tự ghi; cả nhóm xác nhận trong buổi họp |
+| BG-14 | 27/12 | Làm sạch repo, tag `v1.0-report` (cùng Lưu) | chưa làm | |
+| BG-13, BG-19 | 26/12, khi có lịch | Phần của Duy trong bản arXiv và slide bảo vệ | chưa làm | |
+
+Gộp PR từ 08/12: #28 (Hiền, BG-01 và BG-05, `597b67b`) và #30 (Thuỳ Anh, BG-16 và BG-17, `53748fe`). Số trong #30 kiểm lại: `agreement.py` và KC theo dự án của nhánh A khớp. Chưa kiểm: số theo dự án của bài gốc ở BG-17 (cần `pdfplumber` và PDF).
+
+Cột trạng thái trong `BAN_GIAO.md` chưa cập nhật (cần PR riêng).
+
 Chỉ cần Python 3 (thư viện chuẩn). Không chạy benchmark hay Codex.
 
 ## Phần dùng AI
