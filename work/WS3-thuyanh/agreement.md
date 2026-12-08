@@ -1,8 +1,10 @@
 # Đồng thuận mã hoá ca UT (Việc 3)
 
-Sinh bởi `agreement.py`. Nhãn của Thuỳ Anh: `ut_codes.csv` (mọi ca trong mẫu đều đã duyệt). Nhãn mã hoá lại: làm tay, độc lập, không xem `ut_codes.csv`. Pilot do Hiền làm; A+ mẫu vừa do anh Hoàng làm thay Hiền (ghi ở `DECISIONS.md`, 02/12).
+Sinh bởi `agreement.py`. Nhãn của Thuỳ Anh trước thống nhất: `ut_codes.csv`, riêng 9 ca đã đổi sau thống nhất lấy nhãn cũ ở cột `nhan_thuy_anh` của `agreement_thong_nhat.csv` (mọi ca trong mẫu đều đã duyệt). Nhãn mã hoá lại: làm tay, độc lập, không xem `ut_codes.csv`. Pilot do Hiền làm; A+ mẫu vừa do anh Hoàng làm thay Hiền (ghi ở `DECISIONS.md`, 02/12).
 
 Giới hạn: nhãn của Thuỳ Anh do AI đề xuất rồi Thuỳ Anh duyệt, nên kappa đo đồng thuận giữa (AI + người duyệt) và người mã hoá tay. Anh Hoàng đã góp ý codebook ngày 23/11, nên phần Aplus2 không hoàn toàn độc lập với người viết codebook.
+
+Cách đọc: kappa gộp ở mức **vừa phải** (phần Aplus2 0,4–0,6 là vừa phải theo Landis–Koch; số gộp chỉ vừa qua ngưỡng 0,6). Loại bằng chứng: mẫu chọn trước bằng `sample.py` (seed 20261118); kappa đo **trước** khi bàn các ca lệch và không tính lại sau khi thống nhất.
 
 | Phần | Người mã hoá lại | Số ca | Trùng | Tỷ lệ trùng | pe | Cohen's kappa | KTC 95% |
 |---|---|---|---|---|---|---|---|
@@ -96,3 +98,26 @@ Các ca lệch (9):
 | Aplus2 | doc-settings | TC-UT-0008 | lap_examples | ca_bien | anh Hoàng | Dòng with/without của scenario "Settings.odd_and_even_pages_header_footer getter" (dòng 22); mọi đầu vào và kỳ vọng đều có trong kịch bản, không thêm gì mới. |
 | Aplus2 | hdr-header-footer | TC-UT-0011 | lap_examples | khong_kiem_duoc | anh Hoàng | Một trong 4 dòng của scenario "_Header.is_linked_to_previous setter" (dòng 21); mọi đầu vào và kỳ vọng đều có trong kịch bản, không thêm gì mới. |
 | Aplus2 | sct-section | TC-UT-0007 | ca_bien | khong_kiem_duoc | anh Hoàng | [ranh giới] Thêm tài liệu 2 section A, B và kiểm lấy đúng của B; scenario "Section.even_page_footer" (dòng 34) chỉ có "a Section object" và kiểm kiểu đối tượng (phần tử gần giống để phân biệt, mục 4.2). |
+
+## Thống nhất các ca lệch (BG-16)
+
+Từ `agreement_thong_nhat.csv`. Kappa ở bảng đầu là số đo **trước** thống nhất và là số dùng trong báo cáo.
+
+| | Số ca lệch | Cohen's kappa (51 ca) |
+|---|---|---|
+| Trước thống nhất | 9 | 0.632 |
+| Sau thống nhất | 9 | 0.632 |
+
+Thuỳ Anh đã đề xuất nhãn chốt cho 9/9 ca (đổi nhãn 0 ca); người mã hoá lại đã đồng ý 0/9 ca. Ca chưa có đồng ý vẫn tính là lệch. Kappa sau thống nhất cao do cách tính (hai bên đã bàn với nhau), không phải độ tin cậy độc lập.
+
+| thi_nghiem | feature | test_id | Thuỳ Anh | Mã hoá lại | Nhãn chốt | Lý do | Chốt bởi | Người mã hoá lại đồng ý |
+|---|---|---|---|---|---|---|---|---|
+| Aplus | txt-parfmt-props | TC-UT-0002 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): kỳ vọng nói lại kết quả của Examples (trả về TabStops của đoạn văn), giá trị lấy từ Examples nên vẫn kiểm được. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | api-open-document | TC-UT-0001 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): kỳ vọng nói lại kết quả của scenario mở tài liệu chỉ định, vẫn kiểm được. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | atomic_transaction_composer | TC-UT-0001 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): chữ ký, tham số và giá trị đều có trong dòng boolArgs của Examples, vẫn kiểm được. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | atomic_transaction_composer | TC-UT-0003 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): như TC-UT-0001, giá trị lấy từ dòng boolArgs của Examples. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | atomic_transaction_composer | TC-UT-0005 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): như TC-UT-0001, giá trị lấy từ dòng empty()/boolArgs của Examples. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | atomic_transaction_composer | TC-UT-0016 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): "cặp trả về chứa T và S" nói lại bước create a transaction with signer của kịch bản, vẫn kiểm được. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | doc-settings | TC-UT-0008 | lap_examples | ca_bien | lap_examples | Luật 4.2: trạng thái có thiết lập nhưng tắt đã có trong kịch bản (scenario setter, dòng with / False), nên không phải ca biên. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | hdr-header-footer | TC-UT-0011 | lap_examples | khong_kiem_duoc | lap_examples | Luật 4.5 (02/12): "nhánh tắt trả về trạng thái tắt" nói lại một dòng Examples của scenario setter, vẫn kiểm được. | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
+| Aplus2 | sct-section | TC-UT-0007 | ca_bien | khong_kiem_duoc | ca_bien | Luật 4.5 (23/11): ca kiểm lấy đúng footer của section B, mạnh hơn và bao luôn điều kịch bản cần (là _Footer), nên không tính lệch; tài liệu 2 section là trạng thái mới (4.2). | Thuỳ Anh (02/12, giữ lại 07/12) | chờ |
