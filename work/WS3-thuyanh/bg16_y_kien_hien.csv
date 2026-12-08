@@ -1,0 +1,10 @@
+so,thi_nghiem,feature,test_id,nhan_thuy_anh,nhan_ma_hoa_lai,y_kien_hien,nhan_de_nghi,ly_do_hien
+1,Aplus,txt-parfmt-props,TC-UT-0002,lap_examples,khong_kiem_duoc,dong_y,,"Đồng ý: kỳ vọng mạnh hơn Then (kiểm đúng đối tượng TabStops được cấp) nên kiểm được, không thêm đầu vào; lý do nên sửa vì scenario Get tab stops không có Examples, giá trị lấy từ vật giả."
+2,Aplus2,api-open-document,TC-UT-0001,lap_examples,khong_kiem_duoc,dong_y,,"Đồng ý: Then chỉ đòi 'là Document object', ca kiểm mạnh hơn (đúng tài liệu chỉ định và nội dung) nên kiểm được, không thêm đầu vào; lý do nên sửa vì scenario không có Examples."
+3,Aplus2,atomic_transaction_composer,TC-UT-0001,lap_examples,khong_kiem_duoc,dong_y,,"Đồng ý: đầu vào trùng dòng boolArgs, ca kiểm một bước con của cùng kịch bản (method call dựng ra) chứ không phải đối tượng khác, nên kiểm được."
+4,Aplus2,atomic_transaction_composer,TC-UT-0003,lap_examples,khong_kiem_duoc,dong_y,,"Đồng ý: như TC-UT-0001, đầu vào trùng dòng boolArgs, kiểm bước con của cùng kịch bản."
+5,Aplus2,atomic_transaction_composer,TC-UT-0005,lap_examples,khong_kiem_duoc,dong_y,,"Đồng ý: đầu vào trùng dòng empty()void, kiểm bước con của cùng kịch bản, kỳ vọng cụ thể nên kiểm được."
+6,Aplus2,atomic_transaction_composer,TC-UT-0016,lap_examples,khong_kiem_duoc,dong_y,,"Đồng ý: nói lại bước create a transaction with signer, kỳ vọng cặp chứa T và S kiểm được bằng assertSame, không thêm đầu vào."
+7,Aplus2,doc-settings,TC-UT-0008,lap_examples,ca_bien,dong_y,,"Đồng ý: trạng thái có thiết lập nhưng tắt đã có ở Examples của scenario setter (dòng with | False), nên không phải ca biên."
+8,Aplus2,hdr-header-footer,TC-UT-0011,lap_examples,khong_kiem_duoc,dong_y,,Đồng ý: trùng dòng with a | False của scenario setter; 'có header trước' không làm hành vi khác đi nên không phải trạng thái mới.
+9,Aplus2,sct-section,TC-UT-0007,ca_bien,khong_kiem_duoc,dong_y,,"Đồng ý ca_bien: tài liệu hai section với header/footer phân biệt là trạng thái mới, kỳ vọng kiểm được đúng footer của section B."

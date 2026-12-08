@@ -11,6 +11,7 @@ Câu hỏi: instance được đưa nhiều ca biên, ca lỗi thì A+ có hơn 
 - Điểm của một nhánh trên một instance là trung bình các lượt của nhánh đó. KC = KillComplete, Pass = test chạy đạt trên code đúng.
 - Nhãn: 415 ca trong `ut_codes.csv`, chưa duyệt 0. Có 239 ca được đưa cho ít nhất một instance; số còn lại thuộc scenario không được chọn vào mẫu.
 - Chỉ mô tả: đếm và trung bình, không kiểm định.
+- Loại bằng chứng: **quan sát mô tả, sau khi xem số**. Phép nối không có giao thức viết trước; cách chia nhóm instance do Thuỳ Anh chốt ngày 02/12 sau khi đã xem bảng. Không dùng làm bằng chứng nhân quả.
 
 ## Ca UT được đưa cho instance, theo nhãn
 
