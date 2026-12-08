@@ -148,9 +148,10 @@ def main():
             k = (r["thi_nghiem"], r["feature"], r["test_id"])
             if r["nhan_chot"] != codes[k]["nhan"]:
                 sys.exit(f"DỪNG: {k} chốt {r['nhan_chot']} nhưng ut_codes.csv vẫn ghi {codes[k]['nhan']}.")
-        # Sau thống nhất: ca người mã hoá lại đồng ý nhãn chốt thì coi như hai bên trùng; ca "chờ"/"khong" vẫn lệch.
+        # Sau thống nhất (BG-16): Thuỳ Anh và Hiền bàn từng ca lệch. Ca Hiền đồng ý nhãn chốt thì coi như hai bên trùng;
+        # ca chưa đồng ý vẫn tính là lệch.
         agreed = {(r["thi_nghiem"], r["feature"], r["test_id"]) for r in rs
-                  if r.get("nguoi_ma_hoa_lai_dong_y", "").strip().lower() in ("co", "có")}
+                  if r.get("hien_dong_y", "").strip().lower() in ("co", "có")}
         after = [(codes[k]["nhan"], codes[k]["nhan"] if k in agreed else b) for k, b, _ in allitems]
         _, _, kap_after = kappa(after)
         con_lech = sum(a != b for a, b in after)
@@ -160,12 +161,15 @@ def main():
                  f"| Trước thống nhất | {len(lech)} | {summary[-1][6]:.3f} |",
                  f"| Sau thống nhất | {con_lech} | {kap_after:.3f} |", "",
                  f"Thuỳ Anh đã đề xuất nhãn chốt cho {len(rs)}/{len(lech)} ca (đổi nhãn {len(doi)} ca); "
-                 f"người mã hoá lại đã đồng ý {len(agreed)}/{len(rs)} ca. Ca chưa có đồng ý vẫn tính là lệch. "
+                 f"Hiền xét lại theo BG-16 (`bg16_gui_hien.md`, ý kiến ở `bg16_y_kien_hien.csv`) và đồng ý {len(agreed)}/{len(rs)} ca. "
+                 "Ca chưa có đồng ý vẫn tính là lệch. "
+                 "Với 8 ca Aplus2, người mã hoá lại là anh Hoàng; theo BAN_GIAO, Hiền là người thống nhất cùng Thuỳ Anh, "
+                 "nên đây là thống nhất giữa hai người, không phải người mã hoá lại đổi nhãn. "
                  "Kappa sau thống nhất cao do cách tính (hai bên đã bàn với nhau), không phải độ tin cậy độc lập.", "",
-                 "| thi_nghiem | feature | test_id | Thuỳ Anh | Mã hoá lại | Nhãn chốt | Lý do | Chốt bởi | Người mã hoá lại đồng ý |",
-                 "|---|---|---|---|---|---|---|---|---|"]
+                 "| thi_nghiem | feature | test_id | Thuỳ Anh | Mã hoá lại | Nhãn chốt | Lý do của Thuỳ Anh | Chốt bởi | Hiền đồng ý | Ý kiến của Hiền |",
+                 "|---|---|---|---|---|---|---|---|---|---|"]
         body += [f"| {r['thi_nghiem']} | {r['feature']} | {r['test_id']} | {r['nhan_thuy_anh']} | {r['nhan_ma_hoa_lai']} | "
-                 f"{r['nhan_chot']} | {r['ly_do'].replace('|', '/')} | {r['chot_boi']} | {r.get('nguoi_ma_hoa_lai_dong_y', '')} |" for r in rs]
+                 f"{r['nhan_chot']} | {r['ly_do'].replace('|', '/')} | {r['chot_boi']} | {r.get('hien_dong_y', '')} | {r.get('y_kien_hien', '').replace('|', '/')} |" for r in rs]
         body.append("")
     OUT.write_text("\n".join(head + [""] + body), encoding="utf-8")
     print(f"Đã ghi {OUT.relative_to(ROOT)}: " + "; ".join(f"{t} kappa {k:.3f} ({s}/{n})" for t, _, n, s, _, _, k, _, _ in summary))
