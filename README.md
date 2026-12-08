@@ -15,11 +15,14 @@ Thước đo chính: Pass@1 và KillComplete@1 của benchmark Req2Test-Bench (t
 
 ## Câu hỏi nghiên cứu
 
-| RQ | Câu hỏi | Thí nghiệm |
+| RQ | Câu hỏi | Dữ liệu |
 | --- | --- | --- |
-| RQ1 | Đặc tả UT chuyển thành test chạy được thì kiểm đúng điều kiện nghiệm thu tới đâu, hỏng ở khâu nào? | E1, A+, DevBench |
-| RQ2 | Cho agent thấy code thì khả năng bắt lỗi và tỷ lệ oracle sai đổi ra sao? | E1 (A so với B), E2 |
-| RQ3 | Pass và độ phủ có dự báo được KillComplete không? | E1 |
+| RQ1 | Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? | E1, A+, DevBench |
+| RQ2 | Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? | E1 2 lượt, E2, y1-mo-rong |
+| RQ3 | Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? | E1, A+, cổng 4 |
+| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Aplus2, Aplus2r2, BG-09, BG-10 |
+
+Giai đoạn cuối (08–28/12/2026): việc theo mã BG-01 đến BG-23 ở [`BAN_GIAO.md`](BAN_GIAO.md), cột trạng thái do Duy cập nhật.
 
 ## Tìm gì ở đâu
 
@@ -39,13 +42,13 @@ Bốn thư mục đầu là mục lục, trỏ tới file thật trong `results/
 
 | Thành viên | Phần |
 | --- | --- |
-| Đỗ Việt Hoàng | Điều phối, máy chính, chấm mutation (WS1) |
+| Đỗ Việt Hoàng | Điều phối đến 07/12, máy chính, chấm mutation (WS1) |
 | Nguyễn Thị Thu Hiền | Tài liệu, thống kê (WS2) |
 | Đinh Thuỳ Anh | Chất lượng đặc tả UT (WS3) |
 | Đoàn Chính Hào | Case study DevBench (WS4) |
 | Ngô Văn Tấn Lưu | Dữ liệu nền DevBench, mẫu báo cáo (WS5) |
 | Trần Tuấn Việt | Máy chạy thứ hai, thiết kế E2 (WS6) |
-| Lê Hoàng Duy | Số liệu vận hành, độ ổn định (WS7) |
+| Lê Hoàng Duy | Số liệu vận hành, độ ổn định (WS7); điều phối nhóm từ 08/12 |
 
 Phân công chi tiết: [`PHAN_CONG.md`](PHAN_CONG.md). Mọi quyết định có ghi ngày: [`DECISIONS.md`](DECISIONS.md).
 

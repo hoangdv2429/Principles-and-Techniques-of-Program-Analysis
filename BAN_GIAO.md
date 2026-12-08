@@ -74,11 +74,11 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 
 | Mã | Mức | Việc | Người | Hạn | Cần có trước | Trạng thái |
 |---|---|---|---|---|---|---|
-| BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | RQ4 Hoàng duyệt 07/12 |
-| BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | |
+| BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | RQ4 Hoàng duyệt 07/12. 08/12: related work của Hiền đã gộp (#28); `README.md` gốc và `PLAN.md` mục 5 sửa ở PR #31 (Duy điều phối). Còn 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` (tài liệu M2 đã trình bày, thư mục của Hoàng) |
+| BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | 08/12: có bản đầu, 28 dòng, `check_experiments.py` đạt; PR #31; Duy cần duyệt cột loại bằng chứng |
 | BG-03 | P0 | Mục triết lý và phương pháp luận | Hiền | 11/12 | – | |
 | BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
-| BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | |
+| BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
 | BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn 2 người (07/12), chờ biên bản |
 | BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
@@ -89,9 +89,9 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | 26/12 | BG-11 | |
 | BG-14 | P0 | Làm sạch repo, Zenodo, tag | Lưu, Duy; Hoàng đăng Zenodo | 27/12 | – | |
 | BG-15 | P0 | Bảng đóng góp CRediT và khai báo AI | mỗi người; Duy gom | 24/12 | – | |
-| BG-16 | P1 | Thống nhất 9 ca mã hoá lệch | Thuỳ Anh, Hiền | 12/12 | – | |
-| BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 14/12 | – | |
-| BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | |
+| BG-16 | P1 | Thống nhất 9 ca mã hoá lệch | Thuỳ Anh, Hiền | 12/12 | – | Xong 08/12, gộp #30. Kappa 0,632 trước, 1,000 sau thống nhất (cao do cách tính) |
+| BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 14/12 | – | Xong 08/12, gộp #30. Số nhóm khớp khi tính lại; số theo dự án của bài gốc (đọc từ Hình 3) chưa ai kiểm lại trên PDF |
+| BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | Xong 08/12: **6/45** (`work/WS7-duy/bg18_quota.py`, 3 nguồn khớp); dòng 21/11 của `DECISIONS.md` ghi 4 là sai, đã đính chính; ghi ở `EXPERIMENTS.md` |
 | BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | khi có lịch | BG-11 | |
 | BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 15/12 | BG-06 | |
 | BG-21 | P2 | ~~Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin~~ | Hào | – | – | bỏ 07/12: RF, DD thuộc NDA |
