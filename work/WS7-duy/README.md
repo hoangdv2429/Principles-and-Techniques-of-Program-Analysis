@@ -14,9 +14,9 @@ Trạng thái cập nhật 08/12/2026. Việc điều phối: gộp PR bằng me
 
 | Mã | Hạn | Việc của Duy | Trạng thái 08/12 | Còn phải làm |
 |---|---|---|---|---|
-| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | `README.md` gốc đã sửa (PR #31); phần related work của Hiền đã gộp (PR #28) | Sửa `PLAN.md` (dòng 48, 53 còn RQ4 cũ). Xong khi `grep -rn "RQ4" --include=*.md .` chỉ còn RQ4 mới; `work/WS1-hoang/m2/` là tài liệu M2 đã qua, cần quyết định giữ nguyên hay ghi chú |
-| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | chưa làm | Bảng mỗi thí nghiệm một dòng, loại bằng chứng chỉ có 3 giá trị; phủ E1, E1r2, E1rep, Aplus, Aplus2, Aplus2r2, E2, E2ctrl, DevBench, y-kien-1-2, y1-mo-rong, `work/WS1-hoang/quan_sat/` |
-| BG-18 | 10/12 | Chốt số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại | chưa chốt. `aplus_vs_noise.md` (Bảng 7) đếm 6 từ `quota_events.tsv`, khớp giảng viên; `DECISIONS.md` 21/11 ghi 4 | Kiểm lại từ `results/Aplus2r2/`, chốt một con số, ghi vào `EXPERIMENTS.md` |
+| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | xong 08/12 (PR #31): `README.md`, `PLAN.md` mục 5; related work của Hiền đã gộp (PR #28) | Còn 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/loi_noi.md`, `dan_y_m2.md` (tài liệu M2 đã trình bày, thư mục của Hoàng): hỏi Hoàng giữ nguyên hay ghi chú. Ghi ở `DECISIONS.md` 08/12 |
+| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | bản đầu 08/12: 28 dòng, `python3 -I work/WS7-duy/check_experiments.py` đạt (đường dẫn tồn tại, mọi dòng `quan_sat/` ghi *sau khi xem số*) | Duy duyệt cột loại bằng chứng của từng dòng (Aplus2, E2, y-kien-1-2 dựa vào mốc giờ commit so với giờ sinh). Khi BG-08, BG-09, BG-10 có thì cập nhật 3 dòng cuối |
+| BG-18 | 10/12 | Chốt số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại | xong 08/12: **6/45**, đều algorand-sdk. `bg18_quota.py` đối chiếu 3 nguồn (`quota_events.tsv`, `run_agent.log`, `gen_status.json`), khớp | `DECISIONS.md` 21/11 ghi 4 là sai: đã đính chính bằng dòng 08/12, dòng cũ giữ nguyên. Chạy lại: `python3 -I work/WS7-duy/bg18_quota.py` |
 | BG-04 | 11/12 | `dong_gop.md` (C1–C4, ma trận đo hai tầng) | chưa làm; C1–C4 Hoàng đã chốt 07/12 | Làm sau BG-02; thêm số, nguồn, loại bằng chứng, gửi Hoàng xem câu chữ một lần |
 | BG-08 | 11/12 | Cùng Việt viết giao thức lượt xác nhận cổng 2 và 4 | Việt đã mở PR #29, chưa ai duyệt | Đọc `giao_thuc.md` và nêu ý kiến; nhắn máy chính xác nhận chấm được 40 instance và mẫu mutant k=10; Hoàng duyệt rồi mới gộp (Duy không gộp thay) |
 | BG-09 | sinh 16/12, phân tích 20/12 | Kiểm chứng độc lập số chính | chờ BG-08 gộp | Tự tính số chính từ dữ liệu gốc trước khi mở `ket_qua.md` của Việt; gửi yêu cầu chấm cho máy chính (nhánh, run-id, hạn) |
@@ -28,7 +28,7 @@ Trạng thái cập nhật 08/12/2026. Việc điều phối: gộp PR bằng me
 
 Gộp PR từ 08/12: #28 (Hiền, BG-01 và BG-05, `597b67b`) và #30 (Thuỳ Anh, BG-16 và BG-17, `53748fe`). Số trong #30 kiểm lại: `agreement.py` và KC theo dự án của nhánh A khớp. Chưa kiểm: số theo dự án của bài gốc ở BG-17 (cần `pdfplumber` và PDF).
 
-Cột trạng thái trong `BAN_GIAO.md` chưa cập nhật (cần PR riêng).
+Cột trạng thái trong `BAN_GIAO.md` đã cập nhật 08/12 cho BG-01, 02, 05, 16, 17, 18 (PR #31).
 
 Chỉ cần Python 3 (thư viện chuẩn). Không chạy benchmark hay Codex.
 
@@ -41,3 +41,4 @@ Chỉ cần Python 3 (thư viện chuẩn). Không chạy benchmark hay Codex.
 - Việc 5, bước công bố (23/11, sau khi nhãn chốt ở `3e1584b`): AI kiểm hash của `e2_pack.py` khớp `e2_pack.sha256`, hash của `e2-seed.txt` khớp `e2-seed.sha256`, rồi dựng lại gói từ seed đã công bố: gói và `e2-key.csv` giống hệt bản đã giao và bản giữ ngoài repo. Kiểm lại: `python work/WS7-duy/e2_pack.py hash-file work/WS7-duy/e2_pack.py`, `python work/WS7-duy/e2_pack.py hash-secret work/WS7-duy/e2-seed.txt`.
 - Việc 4: Claude Code đọc deck chung, soạn lời nói cho slide 9, 13, 15, 21; đối chiếu các số do Duy tự làm với `stability.md`, `ops.md`, `aplus_vs_noise.md` (khớp), rồi soạn `m2/script.md`. Duy đã đọc và dùng bản này khi trình bày M2.
 - Việc 3: Claude Code chọn định nghĩa, viết `aplus_vs_noise.py`, chạy ra số, đối chiếu số đạt với `report.md` của benchmark (khớp) và soạn `aplus_vs_noise.md`. Phép độ nhạy bỏ instance bị chặn hạn mức rồi sinh lại là hậu kiểm, thêm sau khi xem số. Duy đã đọc và duyệt định nghĩa, các bảng và phần đọc kết quả (24/11/2026).
+- Giai đoạn cuối (08/12): Claude Code viết `bg18_quota.py` và `check_experiments.py`, dựng `EXPERIMENTS.md` từ README các thư mục thí nghiệm, mốc commit (`git log`) và giờ sinh (`run_agent.log`), sửa `PLAN.md` mục 5 theo bộ RQ đã duyệt, kiểm 5 phép cho PR #28 và #30 (chạy lại `fail_causes.py`, `agreement.py`, và tự tính KC theo dự án từ `instances.jsonl`). Duy cần tự xác nhận trước khi gộp: cột "Loại bằng chứng" trong `EXPERIMENTS.md`, và đối chiếu số 6/45 của BG-18 với `results/Aplus2r2/`.

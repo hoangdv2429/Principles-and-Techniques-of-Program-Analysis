@@ -44,17 +44,16 @@ Biến thao tác duy nhất: nguồn của "oracle" (cách hiểu yêu cầu).
 - Nhánh A+: như A cộng đặc tả unit test do master-ba sinh (thử trước trên 3 feature).
 - Nhánh B: view không giấu code, dựng từ `base.tar.zst`.
 - Nhánh C: test của lập trình viên, chỉ để tham chiếu, KHÔNG dùng như nhóm đối chứng nhân quả.
-- E1: A so với B. E1+: A so với A+. E2: B-buggy (~30 instance). E3: change request, chỉ ở DevBench.
-- RQ1 và RQ2 giữ nguyên. RQ3 sửa: dùng mutant của benchmark (không tiêm lỗi tay) và xem Pass/coverage có dự đoán được KillComplete không. RQ4 thu nhỏ hoặc cắt.
-- Nội dung 4 RQ (bổ sung 17/11/2026):
-  - RQ1: Đặc tả UT khi chuyển thành test chạy được thì kiểm đúng điều kiện nghiệm thu tới đâu, sai ở khâu nào. Trên Req2Test: thang kết quả theo từng nhánh (generation, compilation, binding, execution, assertion failure, pass; lấy từ instances.jsonl). Trên DevBench: tỷ lệ ca UT của master-ba chuyển được thành JUnit chạy qua.
-  - RQ2: Cấp thêm implementation thì khả năng phát hiện lỗi và tỷ lệ oracle sai đổi ra sao. Trả lời bằng E1 (A so với B) và E2 (B-buggy).
-  - RQ3: Trong các test đã chạy qua, Pass và coverage có dự báo được KillComplete không. Dùng mutant của benchmark, không chèn lỗi tay. E1 cũng cấp số liệu cho RQ3.
-  - RQ4: Lan truyền yêu cầu thay đổi. Chỉ làm trên DevBench (E3), thu nhỏ hoặc cắt; là thứ cắt đầu tiên khi chậm.
-  - E1+ (A so với A+) trả lời câu JES cần nhất: đặc tả UT của master-ba có giúp test bắt lỗi tốt hơn không.
+- E1: A so với B. E1+: A so với A+. E2: B-buggy (~30 instance). (E3, change request: đã bỏ 07/12/2026.)
+- **Bộ RQ chốt 07/12/2026 (Hoàng duyệt, theo `BAN_GIAO.md` BG-01; thay bộ RQ ngày 17/11/2026) (Duy điều phối).** E3 (change request) và RQ4 cũ (lan truyền yêu cầu thay đổi) đã bỏ hẳn.
+  - RQ1: Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? Chỉ số: tỷ lệ theo khâu, Pass@1. Dữ liệu: E1, A+, DevBench.
+  - RQ2: Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? Chỉ số: Pass, KC, M1, chép lỗi, báo động giả. Dữ liệu: E1 2 lượt, E2, y1-mo-rong.
+  - RQ3: Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? Chỉ số: P(KC | pass), AUC, mutant sống theo vùng. Dữ liệu: E1, A+, cổng 4. Dùng mutant của benchmark, không chèn lỗi tay.
+  - RQ4: Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? Chỉ số: KC của A, A+, A+ sau cổng; token, thời gian; Likert. Dữ liệu: Aplus2, Aplus2r2, BG-09, BG-10.
+  - E1+ (A so với A+) trả lời câu công ty cần nhất, nay thuộc RQ4: đặc tả UT của công cụ BA tạo sinh có giúp test bắt lỗi tốt hơn không.
 - Phân tích cặp: McNemar và cluster-bootstrap CI.
 - Quy mô: ~348 instance, ~1.700 lượt sinh. Ngân sách API: 270–410 USD nếu dùng model rẻ, ~1.180 USD nếu Sonnet 5.5. KHÔNG bắt đầu lượt chạy lớn khi anh chưa duyệt ngân sách và model.
-- Thứ tự cắt nếu thiếu thời gian: E3, mẫu Kapua, E2, số lần lặp 2→1, A+.
+- Thứ tự cắt nếu thiếu thời gian (kế hoạch ban đầu; E3 đã bỏ): E3, mẫu Kapua, E2, số lần lặp 2→1, A+.
 
 ## 6. Rủi ro cần kiểm sớm
 
