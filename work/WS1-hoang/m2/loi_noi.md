@@ -2,6 +2,8 @@
 
 Bản nháp do AI máy chính soạn, Hoàng sửa theo cách nói của mình. Số trong lời nói phải khớp `gen/data.tex`. Chạy lại `make_data.py` mà số đổi thì sửa lại ở đây.
 
+> **Ghi chú 09/12/2026 (Duy điều phối, theo ý Hoàng):** tài liệu M2 giữ nguyên bản đã trình bày. "RQ4" trong file này là **RQ4 cũ** (truy vết ảnh hưởng của thay đổi yêu cầu trong chuỗi tài liệu, E3), đã bỏ. RQ4 hiện hành (chốt 07/12/2026) lấy kết quả E1+: so sánh test sinh ra khi có đặc tả UT (A+) và khi không có (A), trước và sau bộ kiểm chứng, kèm chi phí và đánh giá của 2 người phụ trách công cụ ở bộ phận. Xem `BAN_GIAO.md` BG-01.
+
 ## Mở đầu (khoảng 3 phút)
 
 **Slide 1, trang tên (10 giây).** Nhóm M3 báo cáo tiến độ M2 của đề tài 1TT: đánh giá triển khai thực tế việc sinh test bằng LLM từ yêu cầu.

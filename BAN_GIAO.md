@@ -74,8 +74,8 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 
 | Mã | Mức | Việc | Người | Hạn | Cần có trước | Trạng thái |
 |---|---|---|---|---|---|---|
-| BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | RQ4 Hoàng duyệt 07/12. 08/12: related work của Hiền đã gộp (#28); `README.md` gốc và `PLAN.md` mục 5 sửa ở PR #31 (Duy điều phối). Còn 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` (tài liệu M2 đã trình bày, thư mục của Hoàng) |
-| BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | 08/12: có bản đầu, 28 dòng, `check_experiments.py` đạt; PR #31; Duy cần duyệt cột loại bằng chứng |
+| BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | **Xong 09/12.** RQ4 Hoàng duyệt 07/12; related work (#28), `README.md` gốc và `PLAN.md` mục 5 (#31) đã sửa; 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` ghi chú là bản cũ theo ý Hoàng (giữ nguyên bản đã trình bày) |
+| BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | **Xong 09/12.** `EXPERIMENTS.md` 28 dòng, `check_experiments.py` đạt; Duy đã đọc lại cột loại bằng chứng. Cập nhật 3 dòng BG-08, 09, 10 khi có kết quả |
 | BG-03 | P0 | Mục triết lý và phương pháp luận | Hiền | 11/12 | – | |
 | BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |

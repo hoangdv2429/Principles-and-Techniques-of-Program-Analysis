@@ -14,8 +14,8 @@ Trạng thái cập nhật 08/12/2026. Việc điều phối: gộp PR bằng me
 
 | Mã | Hạn | Việc của Duy | Trạng thái 08/12 | Còn phải làm |
 |---|---|---|---|---|
-| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | xong 08/12 (PR #31): `README.md`, `PLAN.md` mục 5; related work của Hiền đã gộp (PR #28) | Còn 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/loi_noi.md`, `dan_y_m2.md` (tài liệu M2 đã trình bày, thư mục của Hoàng): hỏi Hoàng giữ nguyên hay ghi chú. Ghi ở `DECISIONS.md` 08/12 |
-| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | bản đầu 08/12: 28 dòng, `python3 -I work/WS7-duy/check_experiments.py` đạt (đường dẫn tồn tại, mọi dòng `quan_sat/` ghi *sau khi xem số*) | Duy duyệt cột loại bằng chứng của từng dòng (Aplus2, E2, y-kien-1-2 dựa vào mốc giờ commit so với giờ sinh). Khi BG-08, BG-09, BG-10 có thì cập nhật 3 dòng cuối |
+| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | **xong 09/12.** `README.md`, `PLAN.md` (#31); related work của Hiền (#28); 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` thêm ghi chú "bản cũ" theo ý Hoàng | – |
+| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | **xong 09/12.** 28 dòng, `python3 -I work/WS7-duy/check_experiments.py` đạt; Duy đã đọc lại cột loại bằng chứng | Khi BG-08, BG-09, BG-10 có kết quả thì cập nhật 3 dòng cuối |
 | BG-18 | 10/12 | Chốt số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại | xong 08/12: **6/45**, đều algorand-sdk. `bg18_quota.py` đối chiếu 3 nguồn (`quota_events.tsv`, `run_agent.log`, `gen_status.json`), khớp | `DECISIONS.md` 21/11 ghi 4 là sai: đã đính chính bằng dòng 08/12, dòng cũ giữ nguyên. Chạy lại: `python3 -I work/WS7-duy/bg18_quota.py` |
 | BG-04 | 11/12 | `dong_gop.md` (C1–C4, ma trận đo hai tầng) | chưa làm; C1–C4 Hoàng đã chốt 07/12 | Làm sau BG-02; thêm số, nguồn, loại bằng chứng, gửi Hoàng xem câu chữ một lần |
 | BG-08 | 11/12 | Cùng Việt viết giao thức lượt xác nhận cổng 2 và 4 | Việt đã mở PR #29, chưa ai duyệt | Đọc `giao_thuc.md` và nêu ý kiến; nhắn máy chính xác nhận chấm được 40 instance và mẫu mutant k=10; Hoàng duyệt rồi mới gộp (Duy không gộp thay) |
