@@ -20,10 +20,11 @@ Script chỉ ghi vào thư mục xac_nhan. Mỗi lệnh phải exit 0; không ch
 
 ## B. Cửa mở BG-09 — chỉ sau Hoàng duyệt và merge main
 
-1. Việt tự rà giao thức, 40 ID, ngân sách và code; mở PR nhánh ws6-viet vào main. Duy kiểm phạm vi, thông tin đăng nhập, cấu hình, nguồn số và README. Hoàng duyệt giao thức, ngân sách và giới hạn held-out theo ID. Người điều phối merge bằng merge commit. Không coi việc tạo PR, lời đồng ý của Duy hay merge riêng giao thức cũ là duyệt chạy.
+1. Việt tự rà giao thức, 40 ID, ngân sách và code; mở PR nhánh ws6-viet vào main. Duy kiểm phạm vi, thông tin đăng nhập, cấu hình, nguồn số và README. Hoàng đã duyệt có điều kiện ngày 09/12 tại PR #29; Duy kiểm bản sửa chỉ số chính và threats rồi merge bằng merge commit. Không coi việc tạo PR, lời đồng ý của Duy hay merge riêng giao thức cũ là duyệt chạy.
 2. Copy approval.example.json thành approval.json trong WS6. Điền người duyệt **Đỗ Việt Hoàng**, thời điểm duyệt và tham chiếu bằng chứng duyệt; `decision=approved`, commit đầy đủ chứa giao thức đã merge và SHA256 từng file mà preflight.FILES yêu cầu. Người vận hành ghi theo quyết định thật, không để AI tự ký. Đây là bản ghi duyệt, không phải chữ ký xác thực tự động.
 3. Chạy `python3 -B work/WS6-viet/xac_nhan/preflight.py work/WS6-viet/xac_nhan/approval.json`. Script kiểm commit thuộc main, nội dung hiện tại giống commit, hash và cấu hình. Nó không sinh test hoặc chứng thực người điền JSON; phải đối chiếu approval với review thật.
 4. Kiểm runtime hiện có: Codex 0.161.0, benchmark c0d7138, model high, Plus của Việt, máy/CPU/RAM/kernel, kit/runtime hashes. Không lấy cấu hình máy hiện tại làm cấu hình lịch sử. Không in auth/token. Không dựng lại Docker/bwrap/venv; thiếu môi trường báo người điều phối.
+5. Trước mọi BA/sinh/sửa BG-09, máy chính phải chạy thử trọn 1 instance (sandbox cổng 2 và chấm chính xác 10 mutant trong mẫu khóa), có receipt gồm command, run-id, ID và outcome từng mutant, hash slice. Duy gom yêu cầu theo lô 5 instance, riêng lượt smoke một instance là điều kiện mở chạy. Chưa có receipt đạt thì báo Hoàng và dừng; không tự đổi thiết kế.
 
 ## C. Luồng tác nghiệp sau cửa duyệt
 
@@ -31,7 +32,7 @@ Các bước dưới là hợp đồng vận hành, cần người chạy và m�
 
 | Bước | Ai | Đầu vào → đầu ra | Điều kiện tiếp tục |
 |---|---|---|---|
-| 0 | Việt | approval + nguồn → preflight đạt, RUNINFO mới | Duyệt thật, merge main, khớp hash |
+| 0 | Việt | approval + nguồn → preflight đạt, RUNINFO mới | Duyệt thật, merge main, khớp hash, receipt thử máy chính đạt |
 | 1 | Việt | heldout.jsonl + feature gốc → intake, BA UT, traceability | Một UT/feature dùng chung hai nhánh; medium; lưu mọi llm_calls/timings |
 | 2 | Việt | task TH cho đúng heldout.ids + UT → common.Aplus.tasks.jsonl | Đúng ID; task A chỉ thêm một fact; Gherkin/Examples giữ nguyên |
 | 3 | Việt | schedule + common tasks → initial prediction hai nhánh | Sinh độc lập; một worker; log phiên/model/quota; không cherry-pick |
@@ -59,7 +60,7 @@ Chấm full cuối dùng CLI hiện có trên máy chính: `req2test evaluate --
 
 Tất cả sản phẩm mới trong `work/WS6-viet/xac_nhan/bg09/`: inputs/, intake/, specs/, predictions/{initial,g2,g4,final}/, logs/, requests/, receipts/, runs/, RUNINFO.md. Mỗi bản ghi nối `instance_id, arm, batch, stage, attempt, task_sha256, prediction_sha256, session_id, timestamp, run_id`. Lưu command, exit code, log và chi phí; không chỉ lưu cờ done. Chi phí token từ phiên cuối đã nối đúng ID, thiếu để null. Dữ liệu gốc máy chính khi giao chép vào WS6, ghi hash và đường dẫn nguồn.
 
-`final_rows.jsonl`: đúng một dòng mỗi ID/arm (80 dòng), trường `instance_id, arm, passed, kill_complete, mutation_status, infrastructure_excluded, tokens, generation_seconds, gate_seconds, scoring_seconds`. Boolean JSON thật; token/time thiếu là null. Lỗi sinh có passed=false, KC=false và mutation_status=not_run; pass cần mutation_status=scored. Chi phí mỗi dòng gồm mọi lần sinh/sửa/retry của chính nhánh đó, gate time gồm tĩnh+sandbox+sample, scoring time là full reference cuối; ghi thời gian chờ và BA chung riêng, không cộng hai lần. Export từ score thô và receipts, không tự gõ kết quả đã suy ra.
+`final_rows.jsonl`: đúng một dòng mỗi ID/arm (80 dòng), trường `instance_id, arm, passed, kill_complete, mutant_outcomes, mutation_status, infrastructure_excluded, tokens, generation_seconds, gate_seconds, scoring_seconds`. `kill_complete` là KC toàn bộ G_i; `mutant_outcomes` là object ánh xạ chính xác từng mutant ID của effective G_i sang `failed` (diệt) hoặc `passed` (sống), từ score thô, không có ID ngoài pool. Không gộp/ghi đè ID trùng khi chuẩn hóa. Boolean JSON thật; token/time thiếu là null. Lỗi sinh hoặc test không pass có passed=false, KC=false, mutation_status=not_run và mutant_outcomes={}; pass cần mutation_status=scored và đủ outcome toàn G_i, không timeout/unknown. Hạ tầng chưa giải quyết không được chuẩn hóa thành lỗi test. Script tính KC_ngoài từ G_i trừ S_i cho cả hai nhánh, kiểm hash pool, mẫu khóa và đối chiếu KC toàn bộ; không nhập tay KC_ngoài. Chi phí mỗi dòng gồm mọi lần sinh/sửa/retry của chính nhánh đó, gate time gồm tĩnh+sandbox+sample, scoring time là full reference cuối; ghi thời gian chờ và BA chung riêng, không cộng hai lần. Export từ score thô và receipts, không tự gõ kết quả đã suy ra.
 
 `g4_reference.jsonl`: candidate **trước sửa**, chỉ test đã pass, schema của secondary.py. `full_KC` tham chiếu full chấm cùng candidate hash; mọi sampled outcome đúng sample đã khóa, không lấy bản sau sửa để gán nhãn bản trước. Xuất thêm nhãn hợp đồng và người duyệt; script không thay người duyệt. Dòng chưa review hoặc sample thiếu có unknown riêng.
 
@@ -68,4 +69,4 @@ python3 -B work/WS6-viet/xac_nhan/pipeline.py analyze work/WS6-viet/xac_nhan/bg0
 python3 -B work/WS6-viet/xac_nhan/secondary.py work/WS6-viet/xac_nhan/bg09/g4_reference.jsonl
 ```
 
-Không chạy hai lệnh phân tích trên dữ liệu giả rồi gọi là kết quả BG-09. `analysis.json` chưa có trong gói BG-08. Duy đọc score/receipts thô và tự viết phép tính trước xem file này. Kết quả chỉ được ghi ket_qua.md sau đủ số chính, CI, false alarms, cost, deviations và biên bản đối chiếu của Duy.
+Không chạy hai lệnh phân tích trên dữ liệu giả rồi gọi là kết quả BG-09. `analysis.json` chưa có trong gói BG-08. `analysis.json` phân biệt `delta_KC_outside_sample` (chính, kèm p/KTC/quyết định) với `delta_KC_full_descriptive` (phụ, không kiểm định); `arms` báo KC ngoài mẫu, KC toàn bộ và recall ngoài mẫu trung bình trên test pass, kèm mẫu số. Duy đọc score/receipts thô và tự viết phép tính trước xem file này. Kết quả chỉ được ghi ket_qua.md sau đủ số chính, CI, false alarms, cost, deviations và biên bản đối chiếu của Duy.
