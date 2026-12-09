@@ -1,0 +1,94 @@
+{
+  "eval_by_project": {
+    "algorand-sdk": 111,
+    "python-docx": 237
+  },
+  "eval_rows_all": 2051,
+  "eval_sha256": "8fa69a4d953baac58aad0dbc3e79fd8c0d80ac4f38712d1810f4cad1f0e2548e",
+  "historical_eval_ids": 203,
+  "historical_scopes": {
+    "results/Aplus": {
+      "eval_ids": 13,
+      "files": 151,
+      "unique_ids": 13
+    },
+    "results/Aplus2": {
+      "eval_ids": 45,
+      "files": 401,
+      "unique_ids": 45
+    },
+    "results/Aplus2r2": {
+      "eval_ids": 45,
+      "files": 50,
+      "unique_ids": 45
+    },
+    "results/E1": {
+      "eval_ids": 180,
+      "files": 626,
+      "unique_ids": 180
+    },
+    "results/E1r2": {
+      "eval_ids": 180,
+      "files": 561,
+      "unique_ids": 180
+    },
+    "results/E1rep": {
+      "eval_ids": 0,
+      "files": 1,
+      "unique_ids": 0
+    },
+    "results/E2": {
+      "eval_ids": 30,
+      "files": 52,
+      "unique_ids": 30
+    },
+    "results/E2ctrl": {
+      "eval_ids": 30,
+      "files": 49,
+      "unique_ids": 30
+    },
+    "results/overnight": {
+      "eval_ids": 25,
+      "files": 118,
+      "unique_ids": 25
+    },
+    "results/smoke": {
+      "eval_ids": 46,
+      "files": 115,
+      "unique_ids": 46
+    },
+    "work/WS1-hoang/quan_sat": {
+      "eval_ids": 18,
+      "files": 81,
+      "unique_ids": 18
+    },
+    "work/WS1-hoang/y-kien-1-2": {
+      "eval_ids": 69,
+      "files": 37,
+      "unique_ids": 69
+    },
+    "work/WS1-hoang/y1-mo-rong": {
+      "eval_ids": 173,
+      "files": 118,
+      "unique_ids": 173
+    },
+    "work/WS6-viet/y1mr-m2": {
+      "eval_ids": 56,
+      "files": 26,
+      "unique_ids": 56
+    }
+  },
+  "historical_unique_ids": 203,
+  "note": "ID held-out only; source/feature exposure is possible. No new outcomes examined.",
+  "ready_sample": true,
+  "remaining_by_project": {
+    "algorand-sdk": 42,
+    "python-docx": 103
+  },
+  "remaining_feature_disjoint_by_project": {},
+  "selected_by_project": {
+    "algorand-sdk": 20,
+    "python-docx": 20
+  },
+  "selected_overlap": []
+}
