@@ -3,6 +3,8 @@
 Người làm: Đỗ Việt Hoàng (WS1) · Ngày: 25/11/2026 · Trạng thái: AI soạn theo trao đổi với Hoàng, Hoàng đã duyệt mạch.
 Deck dựng theo dàn ý này: `bao-cao-tien-do-2-1TT-25-11-v4.pptx` (ngoài repo; v3, v4 sửa theo hai vòng góp ý giả lập giáo sư; bản cuối 25/11 thêm phần kiểm hậu thực nghiệm của Việt và sửa theo một bản đánh giá: thống nhất mức chắc chắn, RQ3/RQ4, ví dụ `*_paths`, đưa đối chiếu M2 vào luồng chính). Số trên slide lấy từ các file nguồn ghi ở cuối mỗi mục.
 
+> **Ghi chú 09/12/2026 (Duy điều phối, theo ý Hoàng):** tài liệu M2 giữ nguyên bản đã trình bày. "RQ4" trong file này là **RQ4 cũ** (lan truyền yêu cầu thay đổi, E3), đã bỏ. RQ4 hiện hành (chốt 07/12/2026): đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và đánh giá của 2 người phụ trách công cụ ở bộ phận. "E1+" (A so với A+) nay thuộc RQ4 mới. Xem `BAN_GIAO.md` BG-01.
+
 ## Thông điệp xuyên suốt
 
 Đi tiếp từ lần 1: đọc từng ca thì thấy test của agent chủ yếu hỏng ở chỗ **nối vào code**, không ở oracle;
