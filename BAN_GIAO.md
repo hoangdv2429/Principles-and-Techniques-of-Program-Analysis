@@ -80,7 +80,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
-| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ), chờ biên bản |
+| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12) |
 | BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
 | BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh 16/12, phân tích 20/12 | BG-08 gộp; máy chính chấm | |
 | BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | 23/12 | BG-09; Hoàng gửi gói và thu ý kiến | Hoàng chốt cách làm 07/12 |
@@ -176,7 +176,7 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 
 ### BG-07 · Khảo sát hiện trạng (Hào, Lưu)
 
-Cập nhật 09/12: công cụ là sản phẩm đang phát triển của bộ phận. Hoàng phỏng vấn **một buổi chung** ngày 09/12 với 2 người (gọi là P1, P2; không ghi tên): P1 là người phát triển công cụ và trả lời phần lớn câu hỏi; P2 tập trung vào kiểm thử giao diện và đề nghị nhóm làm việc với P1 về công cụ. Biên bản ẩn danh ở `work/WS1-hoang/phong_van/` sau khi P1 đồng ý cho dùng. Hào và Lưu **không phỏng vấn thêm**, làm từ biên bản đó. Báo cáo ghi rõ chỉ có 1 buổi và nội dung về công cụ chủ yếu từ 1 người, không khái quát cho cả bộ phận.
+Cập nhật 09/12: công cụ là sản phẩm đang phát triển của bộ phận. Hoàng phỏng vấn **một buổi chung** ngày 09/12 với 2 người (gọi là P1, P2; không ghi tên): P1 là người phát triển công cụ và trả lời phần lớn câu hỏi; P2 tập trung vào kiểm thử giao diện và đề nghị nhóm làm việc với P1 về công cụ. Biên bản ẩn danh ở `work/WS1-hoang/phong_van/bien_ban_phong_van.md`; P1 đã đồng ý cho dùng (09/12). Hào và Lưu **không phỏng vấn thêm**, làm từ biên bản đó. Báo cáo ghi rõ chỉ có 1 buổi và nội dung về công cụ chủ yếu từ 1 người, không khái quát cho cả bộ phận.
 
 - **Hào:** mã hoá chủ đề từ biên bản của Hoàng, hình AS-IS và TO-BE. Đầu ra `work/WS4-hao/khao_sat/`.
   - Câu hỏi giảng viên gợi ý (để đối chiếu biên bản có trả lời được chưa; câu nào chưa có thì ghi lại, Hoàng hỏi bổ sung nếu được): ai viết đặc tả UT và mất bao lâu cho một màn hình hoặc module; tỷ lệ ca UT bị reviewer sửa; lỗi nào thường lọt qua UT; đặc tả UT do công cụ sinh đang được dùng thế nào; cần bằng chứng gì để tin test do agent sinh; chi phí chờ và token bao nhiêu là chấp nhận được.
@@ -314,9 +314,9 @@ Giảng viên không thấy số bịa. Các lỗi nằm ở cách diễn giải
 - [ ] Bật bảo vệ nhánh `main`: bắt buộc qua PR, không cho push thẳng (07/12 chưa bật).
 - [x] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
 - [x] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md` (`9f80033`).
-- [x] Phỏng vấn bộ phận: Hoàng đã phỏng vấn (09/12, một buổi chung). Biên bản ẩn danh gửi Hào, Lưu sau khi P1 đồng ý cho dùng.
+- [x] Phỏng vấn bộ phận: Hoàng đã phỏng vấn (09/12, một buổi chung). Biên bản ẩn danh đã có (`work/WS1-hoang/phong_van/`, P1 đồng ý 09/12).
 - [x] Chốt hình thức BG-10: người dùng bộ phận đánh giá kết quả BG-09 trên dữ liệu công khai (07/12).
-- [ ] Xin biên bản ghi nhận của bộ phận (Hoàng đi xin tối 07/12).
+- [x] Xin biên bản ghi nhận của bộ phận: Hoàng đã có (09/12). Bản gốc giữ ngoài repo, không commit.
 - [x] Trả lời BG-23 trong `DECISIONS.md` (07/12).
 
 ## 8. Checklist "đủ để nộp" và mốc 9
