@@ -72,3 +72,11 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
 - Kèm `report.txt` là output của `req2test report --run-id <run-id>` theo `report_command` trong request.
 - 10/12: `BG09-python-docx-b01-gates-final-20261210` và `BG09-python-docx-b01-control-final-20261210`, theo `requests/python-docx-b01-{gates,control}-full.json` (commit `109f41a` của `ws6-viet`, worktree tạm như trên), chạy tuần tự. Trước khi chạy đã kiểm: hash 6 đầu vào và `final_lock` khớp; bản cuối gates gồm 3 instance sau sửa (trùng bản đã qua G2/G4 sau sửa) và 2 instance bản đầu; control khác bản gates đầu ở cả 5 instance (độ giống dòng 0,47–0,74). Mỗi lượt rc=0, khoảng 210 giây, 645 cặp. Outcome 50 cặp S_i của gates trong lượt full khớp 50/50 với các receipt cổng 4 (không có mâu thuẫn sample/full).
 - Script lặp gọi nhầm `g2_receipt.py` sau lượt full (KeyError `static_input`, không ghi file). Receipt full lập lại bằng `full_receipt.py`.
+
+### Chạy request từ nhánh chưa gộp
+
+- `run_requests.sh`: với `WT` là git worktree tại commit chứa request (`git worktree add --detach <WT> <commit>`, symlink `.venv` của máy chính vào WT), chạy nguyên trường `command` của từng request, ghi start/end/seconds/rc/evaluate.log vào `runs/<run-id>/`, rồi lập receipt theo trường `stage` (`g2` → `g2_receipt.py`, `g4` → chép `receipt_g4.json` và `g4_survivors.py`, `full` → `full_receipt.py` và `report_command`). Bản đầu chọn loại receipt theo tên request nên hai request `*-g2-after-g4` bị lập nhầm sang nhánh G4 (lệnh chấm đã chạy đúng, chỉ bước receipt sai); đã lập lại receipt G2 cho hai run đó và sửa script chọn theo `stage`.
+- 10/12, ba request cổng 2 kiểm lại (commit `44b7e97` của `ws6-viet`), hash khớp, rc=0:
+  - `BG09-python-docx-b02-gates-after-g4-g2-20261210`: 3/3 pass, 57 giây.
+  - `BG09-python-docx-b03-gates-after-g4-g2-20261210`: 1/1 pass, 52 giây.
+  - `BG09-python-docx-b04-gates-after-g2-g2-20261210`: 1/1 pass (`cmt-mutations.feature:7` sau sửa G2), 51 giây.
