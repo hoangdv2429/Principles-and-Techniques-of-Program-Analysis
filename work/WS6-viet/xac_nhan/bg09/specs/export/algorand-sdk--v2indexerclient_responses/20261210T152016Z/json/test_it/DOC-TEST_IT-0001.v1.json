@@ -1,0 +1,238 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "LookupAssetBalances returns round 6222956 and 22 balances. The balance at index 1 has address B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ, amount 4900000 and frozen state false.",
+        "input": "lookupAssetBalances_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The LookupAssetBalances integration is available with lookupAssetBalances_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of lookupAssetBalances_0.json to LookupAssetBalances in design item 1.",
+          "Inspect the parsed response returned by LookupAssetBalances to its caller."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "LookupAssetTransactions returns round 6222957 and 39 transactions. The transaction at index 0 has sender ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY.",
+        "input": "lookupAssetTransactions_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The LookupAssetTransactions integration is available with lookupAssetTransactions_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of lookupAssetTransactions_0.json to LookupAssetTransactions in design item 2.",
+          "Inspect the parsed response returned by LookupAssetTransactions to its caller."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "LookupAccountTransactions returns round 6222956 and an empty transactions array.",
+        "input": "lookupAccountTransactions_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The LookupAccountTransactions integration is available with lookupAccountTransactions_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of lookupAccountTransactions_0.json to LookupAccountTransactions in design item 3.",
+          "Inspect the parsed response returned by LookupAccountTransactions to its caller."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "LookupBlock exposes previous block hash jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw=.",
+        "input": "lookupBlock_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The LookupBlock integration is available with lookupBlock_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of lookupBlock_0.json to LookupBlock in design item 4.",
+          "Inspect the parsed response returned by LookupBlock to its caller."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "LookupAccountByID exposes address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE.",
+        "input": "lookupAccountByID_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The LookupAccountByID integration is available with lookupAccountByID_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of lookupAccountByID_0.json to LookupAccountByID in design item 5.",
+          "Inspect the parsed response returned by LookupAccountByID to its caller."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "LookupAssetByID exposes asset index 163650.",
+        "input": "lookupAssetByID_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The LookupAssetByID integration is available with lookupAssetByID_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of lookupAssetByID_0.json to LookupAssetByID in design item 6.",
+          "Inspect the parsed response returned by LookupAssetByID to its caller."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "SearchAccounts returns round 6222956 and one account. The account at index 0 has address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE.",
+        "input": "searchForAccounts_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchAccounts integration is available with searchForAccounts_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForAccounts_0.json to SearchAccounts in design item 7.",
+          "Inspect the parsed response returned by SearchAccounts to its caller."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "SearchAccounts returns round 6222956 and one account. The account at index 0 has authorizing address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA.",
+        "input": "searchForAccounts_1.json",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchAccounts integration is available with searchForAccounts_1.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForAccounts_1.json to SearchAccounts in design item 7.",
+          "Inspect the parsed response returned by SearchAccounts to its caller."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "SearchForTransactions returns round 6222958 and 10 transactions. The transaction at index 0 has sender I3345FUQQ2GRBHFZQPLYQQX5HJMMRZMABCHRLWV6RCJYC6OO4MOLEUBEGU.",
+        "input": "searchForTransactions_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchForTransactions integration is available with searchForTransactions_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForTransactions_0.json to SearchForTransactions in design item 8.",
+          "Inspect the parsed response returned by SearchForTransactions to its caller."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "SearchForTransactions returns round 6222958 and 10 transactions. The transaction at index 1 has rekey-to address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA.",
+        "input": "searchForTransactions_1.json",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchForTransactions integration is available with searchForTransactions_1.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForTransactions_1.json to SearchForTransactions in design item 8.",
+          "Inspect the parsed response returned by SearchForTransactions to its caller."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "SearchForTransactions returns round 100 and one transaction. The transaction at index 0 has hbaddress RI53WA75QRYLN64GMKBALH35SDFPEJDW5QMTYU3H2F36DBVAHPDN3FF4YA.",
+        "input": "searchForTransactions_2.json",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchForTransactions integration is available with searchForTransactions_2.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForTransactions_2.json to SearchForTransactions in design item 8.",
+          "Inspect the parsed response returned by SearchForTransactions to its caller."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "SearchForBlockHeaders returns a block array containing six elements. The block at index 1 has round 41000001.",
+        "input": "searchForBlockHeaders_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchForBlockHeaders integration is available with searchForBlockHeaders_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForBlockHeaders_0.json to SearchForBlockHeaders in design item 9.",
+          "Inspect the parsed response returned by SearchForBlockHeaders to its caller."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "SearchForAssets returns round 6222956 and three assets. The asset at index 0 has asset index 5.",
+        "input": "searchForAssets_0.json",
+        "item_id": "DOC-TEST_IT-0001#item.13",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The SearchForAssets integration is available with searchForAssets_0.json.",
+        "status": "active",
+        "steps": [
+          "Pass the contents of searchForAssets_0.json to SearchForAssets in design item 10.",
+          "Inspect the parsed response returned by SearchForAssets to its caller."
+        ],
+        "test_id": "TC-IT-0013",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

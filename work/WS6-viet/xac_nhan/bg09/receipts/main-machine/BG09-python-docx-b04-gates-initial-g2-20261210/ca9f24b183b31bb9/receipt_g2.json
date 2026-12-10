@@ -1,0 +1,166 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b04-g2.json",
+    "sha256": "f50d4290fe86cd707f6b1d6bee3072f6cdf2e94ad6e9e8df554c2455c5eab52b"
+  },
+  "run_id": "BG09-python-docx-b04-gates-initial-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b04",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-initial.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b04-g2.ids",
+    "--run-id",
+    "BG09-python-docx-b04-gates-initial-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "d7ea33948ceb0b922f8bae20092feb10ba4d69d55c91694ba0eeea867766c74b",
+      "actual": "d7ea33948ceb0b922f8bae20092feb10ba4d69d55c91694ba0eeea867766c74b"
+    },
+    "ids": {
+      "expected": "638c8a1b45f43ad080ebc6e4ddc3f5401c114788f34b71e39a1eb5b218d98abf",
+      "actual": "638c8a1b45f43ad080ebc6e4ddc3f5401c114788f34b71e39a1eb5b218d98abf"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "626fafa922fa0f97267fa3085c5dc099f6ad4fe30860d9b48a31986c1988f28b",
+      "actual": "626fafa922fa0f97267fa3085c5dc099f6ad4fe30860d9b48a31986c1988f28b"
+    },
+    "static_output": {
+      "expected": "858f102d0f6bcff336253508dfd9ec9adfbc62249ed574ba42fc7942219de1d0",
+      "actual": "858f102d0f6bcff336253508dfd9ec9adfbc62249ed574ba42fc7942219de1d0"
+    }
+  },
+  "start_utc": "2026-12-10T15:01:53Z",
+  "end_utc": "2026-12-10T15:02:46Z",
+  "seconds": 53.1,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 4,
+    "test_failure": 1,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:29",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.73,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/style_hidden.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get and set style properties # features/_bench_item.feature:1\n  In order to adjust a style to suit my needs\n  As a developer using python-docx\n  I need a set of read/write style properties\n  Scenario Outline: Get hidden value -- @1.1 Style hidden values  # features/_bench_item.feature:12\n    Given a style having hidden set on                            # features/steps/style_hidden.py:8\n    Then style.hidden is True                                     # features/steps/style_hidden.py:23\n\n  Scenario Outline: Get hidden value -- @1.2 Style hidden values  # features/_bench_item.feature:13\n    Given a style having hidden set off                           # features/steps/style_hidden.py:8\n    Then style.hidden is False                                    # features/steps/style_hidden.py:23\n\n  Scenario Outline: Get hidden value -- @1.3 Style hidden values  # features/_bench_item.feature:14\n    Given a style having hidden set no setting                    # features/steps/style_hidden.py:8\n    Then style.hidden is False                                    # features/steps/style_hidden.py:23\n\n1 feature passed, 0 failed, 0 skipped\n3 scenarios passed, 0 failed, 0 skipped\n6 steps passed, 0 failed, 0 skipped\nTook 0min 0.018s\n"
+    },
+    {
+      "instance_id": "python-docx/features/cmt-mutations.feature:7",
+      "outcome": "failed",
+      "outcomes_all_runs": [
+        "failed"
+      ],
+      "classification": "test_failure",
+      "execution_seconds": 0.68,
+      "exit_codes": [
+        1
+      ],
+      "written_files": [
+        "features/steps/comment_mutations.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [
+        {
+          "text": "comments.get(0) == comment",
+          "result": "failed",
+          "error": "comments.get(0) did not return the added comment"
+        }
+      ],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Comment mutations # features/_bench_item.feature:1\n  In order to add and modify the content of a comment\n  As a developer using python-docx\n  I need mutation methods on Comment objects\n  Scenario: Comments.add_comment()                        # features/_bench_item.feature:6\n    Given a Comments object with 0 comments               # features/steps/comment_mutations.py:9\n    When I assign comment = comments.add_comment()        # features/steps/comment_mutations.py:19\n    Then comment.comment_id == 0                          # features/steps/comment_mutations.py:24\n    And len(comment.paragraphs) == 1                      # features/steps/comment_mutations.py:30\n    And comment.paragraphs[0].style.name == \"CommentText\" # features/steps/comment_mutations.py:36\n    And len(comments) == 1                                # features/steps/comment_mutations.py:43\n    And comments.get(0) == comment                        # features/steps/comment_mutations.py:49\n      ASSERT FAILED: comments.get(0) did not return the added comment\n\n\n\nFailing scenarios:\n  features/_bench_item.feature:6  Comments.add_comment()\n\n0 features passed, 1 failed, 0 skipped\n0 scenarios passed, 1 failed, 0 skipped\n6 steps passed, 1 failed, 0 skipped\nTook 0min 0.059s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:151",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.7,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/style_id.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get and set style properties # features/_bench_item.feature:1\n  In order to adjust a style to suit my needs\n  As a developer using python-docx\n  I need a set of read/write style properties\n  Scenario: Get style id                      # features/_bench_item.feature:6\n    Given a style having a known style id     # features/steps/style_id.py:9\n    Then style.style_id is the known style id # features/steps/style_id.py:17\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n2 steps passed, 0 failed, 0 skipped\nTook 0min 0.023s\n"
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 1.0,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/paragraph_indents.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "hen I assign None to paragraph_format.left_indent                                        # features/steps/paragraph_indents.py:29\n    Then paragraph_format.left_indent is None                                                 # features/steps/paragraph_indents.py:34\n\n  Scenario Outline: Set paragraph indents -- @1.7 paragraph_format indent assignment results  # features/_bench_item.feature:19\n    Given a paragraph format having right indent of inherit                                   # features/steps/paragraph_indents.py:18\n    When I assign 24 pt to paragraph_format.right_indent                                      # features/steps/paragraph_indents.py:29\n    Then paragraph_format.right_indent is 304800                                              # features/steps/paragraph_indents.py:34\n\n  Scenario Outline: Set paragraph indents -- @1.8 paragraph_format indent assignment results  # features/_bench_item.feature:20\n    Given a paragraph format having right indent of 17.3 pt                                   # features/steps/paragraph_indents.py:18\n    When I assign -6 pt to paragraph_format.right_indent                                      # features/steps/paragraph_indents.py:29\n    Then paragraph_format.right_indent is -76200                                              # features/steps/paragraph_indents.py:34\n\n  Scenario Outline: Set paragraph indents -- @1.9 paragraph_format indent assignment results  # features/_bench_item.feature:21\n    Given a paragraph format having right indent of 17.3 pt                                   # features/steps/paragraph_indents.py:18\n    When I assign None to paragraph_format.right_indent                                       # features/steps/paragraph_indents.py:29\n    Then paragraph_format.right_indent is None                                                # features/steps/paragraph_indents.py:34\n\n1 feature passed, 0 failed, 0 skipped\n9 scenarios passed, 0 failed, 0 skipped\n27 steps passed, 0 failed, 0 skipped\nTook 0min 0.233s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sty-latent-props.feature:63",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.79,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/latent_style_props.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "_bench_item.feature:19\n    Given a latent style having quick_style set off                                        # features/steps/latent_style_props.py:16\n    Then latent_style.quick_style is False                                                 # features/steps/latent_style_props.py:27\n\n  Scenario Outline: Get on/off latent style properties -- @1.9 Latent style hidden values  # features/_bench_item.feature:20\n    Given a latent style having quick_style set no setting                                 # features/steps/latent_style_props.py:16\n    Then latent_style.quick_style is None                                                  # features/steps/latent_style_props.py:27\n\n  Scenario Outline: Get on/off latent style properties -- @1.10 Latent style hidden values  # features/_bench_item.feature:21\n    Given a latent style having unhide_when_used set on                                     # features/steps/latent_style_props.py:16\n    Then latent_style.unhide_when_used is True                                              # features/steps/latent_style_props.py:27\n\n  Scenario Outline: Get on/off latent style properties -- @1.11 Latent style hidden values  # features/_bench_item.feature:22\n    Given a latent style having unhide_when_used set off                                    # features/steps/latent_style_props.py:16\n    Then latent_style.unhide_when_used is False                                             # features/steps/latent_style_props.py:27\n\n  Scenario Outline: Get on/off latent style properties -- @1.12 Latent style hidden values  # features/_bench_item.feature:23\n    Given a latent style having unhide_when_used set no setting                             # features/steps/latent_style_props.py:16\n    Then latent_style.unhide_when_used is None                                              # features/steps/latent_style_props.py:27\n\n1 feature passed, 0 failed, 0 skipped\n12 scenarios passed, 0 failed, 0 skipped\n24 steps passed, 0 failed, 0 skipped\nTook 0min 0.041s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}

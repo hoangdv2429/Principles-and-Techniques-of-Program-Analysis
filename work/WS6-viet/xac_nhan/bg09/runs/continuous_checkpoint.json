@@ -1,16 +1,7 @@
 {
-  "status": "running_BA",
-  "timestamp": "2026-12-10T14:57:19.012865+00:00",
+  "status": "blocked",
+  "timestamp": "2026-12-10T14:57:41.585631+00:00",
   "pid": 2840604,
-  "feature": "algorand-sdk--v2indexerclient_paths",
-  "batches": {
-    "python-docx-b01": "waiting_G4_recheck",
-    "python-docx-b02": "waiting_G4",
-    "python-docx-b03": "waiting_G2",
-    "python-docx-b04": "waiting_G2",
-    "algorand-sdk-b01": "waiting_BA",
-    "algorand-sdk-b02": "waiting_BA",
-    "algorand-sdk-b03": "waiting_BA",
-    "algorand-sdk-b04": "waiting_BA"
-  }
+  "error": "Previously archived raw logs missing; restore first: ['ba/algorand-sdk--v2indexerclient_responses/halt.json']",
+  "pid_exited": true
 }

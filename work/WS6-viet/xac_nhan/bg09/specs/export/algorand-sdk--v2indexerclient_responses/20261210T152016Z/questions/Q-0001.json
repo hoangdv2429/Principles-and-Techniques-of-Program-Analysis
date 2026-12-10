@@ -1,0 +1,17 @@
+{
+  "answer": null,
+  "answered_by": null,
+  "answered_on": null,
+  "asked_on": "2026-12-10",
+  "dr_id": null,
+  "id": "Q-0001",
+  "origin": "agent",
+  "refs": [
+    "intake/algorand-sdk--v2indexerclient_responses.md#L33-L36"
+  ],
+  "run_id": "RUN-0001",
+  "source": null,
+  "stage": "BRD",
+  "status": "open",
+  "text": "For lookupAccountTransactions_0.json, should the sender assertion be skipped because the expected transactions array is empty, despite the example specifying index 0 and sender N/A?"
+}
