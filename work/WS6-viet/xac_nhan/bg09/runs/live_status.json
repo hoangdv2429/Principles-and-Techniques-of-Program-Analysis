@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T14:49:11.795396+00:00",
+  "timestamp": "2026-12-10T14:53:10.235980+00:00",
   "BA_complete": 11,
   "BA_total": 14,
   "features": {
@@ -177,7 +177,7 @@
       }
     }
   },
-  "initial_complete": 10,
+  "initial_complete": 15,
   "initial_total": 76,
   "original_initial_total": 80,
   "BA_active_total": 13,
@@ -192,21 +192,21 @@
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2_after_G4"
+      "status": "waiting_G4_recheck"
     },
     "python-docx-b02": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2"
+      "status": "waiting_G4"
     },
     "python-docx-b03": {
       "initial": {
-        "gates": 0,
+        "gates": 5,
         "control": 0
       },
-      "status": "ready_initial"
+      "status": "waiting_G2"
     },
     "python-docx-b04": {
       "initial": {
@@ -245,18 +245,18 @@
     }
   },
   "quota": {
-    "timestamp": "2026-12-10T14:48:52.199Z",
-    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T14-48-12-01a2606d-1b7a-7e21-8da5-4294762fd54e.jsonl",
+    "timestamp": "2026-12-10T14:52:43.285Z",
+    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T14-51-57-01a26070-89a8-74a2-9d9b-5b9d8acd2c91.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 9.0,
+        "used_percent": 14.0,
         "window_minutes": 300,
         "resets_at": 1796931784
       },
       "secondary": {
-        "used_percent": 81.0,
+        "used_percent": 82.0,
         "window_minutes": 10080,
         "resets_at": 1797255038
       },
