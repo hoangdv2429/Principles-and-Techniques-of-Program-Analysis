@@ -1,0 +1,42 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-python-docx-b04-gates-after-g4-g4-20261210",
+ "receipt_sha256": "ad7f76b1ddf73a064f96b2d1d2f4d597d5f760513be35e6383aa96b01bd0ab46",
+ "manifest_digest": "0fb0ae453e006b5302be6b338707a00ff6712cb273438d873a6de22467a8f18c",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:29",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+   "warning": true,
+   "survived": 1,
+   "survivors": [
+    {
+     "mutant_id": "57cf2746e14cc08b",
+     "file": "src/docx/enum/base.py",
+     "start": [
+      66,
+      9
+     ],
+     "end": [
+      66,
+      21
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/enum/base.py:66\n+++ b/src/docx/enum/base.py:66\n-return member\n+return None\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-props.feature:63",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  }
+ ]
+}
