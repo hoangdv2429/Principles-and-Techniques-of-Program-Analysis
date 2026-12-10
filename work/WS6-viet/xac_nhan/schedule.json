@@ -1,0 +1,114 @@
+[
+  {
+    "batch": "python-docx-b01",
+    "instances": [
+      "python-docx/features/sty-style-props.feature:51",
+      "python-docx/features/tbl-row-props.feature:40",
+      "python-docx/features/txt-parfmt-props.feature:89",
+      "python-docx/features/sct-section.feature:96",
+      "python-docx/features/cmt-props.feature:7"
+    ],
+    "order": [
+      "gates",
+      "control"
+    ]
+  },
+  {
+    "batch": "python-docx-b02",
+    "instances": [
+      "python-docx/features/txt-parfmt-props.feature:7",
+      "python-docx/features/txt-parfmt-props.feature:74",
+      "python-docx/features/sty-latent-props.feature:21",
+      "python-docx/features/sty-style-props.feature:40",
+      "python-docx/features/cmt-mutations.feature:42"
+    ],
+    "order": [
+      "gates",
+      "control"
+    ]
+  },
+  {
+    "batch": "python-docx-b03",
+    "instances": [
+      "python-docx/features/sct-section.feature:65",
+      "python-docx/features/txt-font-props.feature:62",
+      "python-docx/features/hdr-header-footer.feature:43",
+      "python-docx/features/par-access-inner-content.feature:47",
+      "python-docx/features/sct-section.feature:78"
+    ],
+    "order": [
+      "gates",
+      "control"
+    ]
+  },
+  {
+    "batch": "python-docx-b04",
+    "instances": [
+      "python-docx/features/sty-style-props.feature:29",
+      "python-docx/features/cmt-mutations.feature:7",
+      "python-docx/features/sty-style-props.feature:151",
+      "python-docx/features/txt-parfmt-props.feature:118",
+      "python-docx/features/sty-latent-props.feature:63"
+    ],
+    "order": [
+      "gates",
+      "control"
+    ]
+  },
+  {
+    "batch": "algorand-sdk-b01",
+    "instances": [
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:25",
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:45",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:290",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:238",
+      "algorand-sdk/features/unit/v2algodclient_responses.feature:55"
+    ],
+    "order": [
+      "control",
+      "gates"
+    ]
+  },
+  {
+    "batch": "algorand-sdk-b02",
+    "instances": [
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:219",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:204",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:185",
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:15"
+    ],
+    "order": [
+      "control",
+      "gates"
+    ]
+  },
+  {
+    "batch": "algorand-sdk-b03",
+    "instances": [
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+      "algorand-sdk/features/unit/v2algodclient_responses.feature:95",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:193"
+    ],
+    "order": [
+      "gates",
+      "control"
+    ]
+  },
+  {
+    "batch": "algorand-sdk-b04",
+    "instances": [
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:213"
+    ],
+    "order": [
+      "gates",
+      "control"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+ "label": "BG09-python-docx-b01-gates-initial",
+ "branch": "Aplus",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "n": 5,
+ "predicted": 4,
+ "missing": [
+  "python-docx/features/sct-section.feature:96"
+ ],
+ "rounds": 1,
+ "resets_waited": 0,
+ "nonquota_retries": 1,
+ "stopped_reason": "lỗi không do hạn mức, còn thiếu 1 instance sau 1 lượt chạy lại"
+}

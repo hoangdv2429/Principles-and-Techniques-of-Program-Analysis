@@ -19,3 +19,9 @@
 - Không mở kết quả chấm E2, prediction hay log sinh/chấm E2; không chạy E2; không sửa thiết kế hoặc dữ liệu đầu vào. Workspace lịch sử không còn source nên báo cáo chỉ xác minh tĩnh đường chèn và byte gói nguồn.
 
 Danh mục này chỉ ghi sản phẩm của lượt rà soát hiện tại, không xác nhận hoàn tất các việc WS6 khác.
+
+## BG-08 · Giao thức xác nhận cổng 2 và cổng 4 — 07/12/2026
+
+- Bộ sản phẩm, nguồn dữ liệu, cách chạy lại và khai báo AI: [xac_nhan/README.md](xac_nhan/README.md).
+- [Giao thức chờ Hoàng duyệt](xac_nhan/giao_thuc.md), [pipeline và tái lập](xac_nhan/HUONG_DAN.md).
+- Đã kiểm dữ liệu cũ, chọn 40 instance chưa dùng theo ID và khóa mẫu mutant từ metadata kit. Chỉ kiểm ngoại tuyến, chưa sinh test hay tiêu hạn mức model thí nghiệm. Chưa thực hiện BG-09; cần Hoàng duyệt và merge main.

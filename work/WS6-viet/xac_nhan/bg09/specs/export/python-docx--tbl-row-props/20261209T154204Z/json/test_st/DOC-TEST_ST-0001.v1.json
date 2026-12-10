@@ -1,0 +1,345 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned value is 0.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A table row has no trailing empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_after through the public interface."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned value is 1.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A table row has one trailing empty grid column.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_after through the public interface."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned value is 2.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A table row has two trailing empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_after through the public interface."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned value is 0.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A table row has no leading empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_before through the public interface."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned value is 1.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A table row has one leading empty grid column.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_before through the public interface."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned value is 3.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A table row has three leading empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_before through the public interface."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned value is AUTO.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has an automatic height rule.",
+        "status": "active",
+        "steps": [
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned value is AT_LEAST.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has an at-least height rule.",
+        "status": "active",
+        "steps": [
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned value is AUTO.",
+        "input": "AUTO.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Assign AUTO to Row.height_rule through the public interface.",
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned value is AT_LEAST.",
+        "input": "AT_LEAST.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has an automatic height rule.",
+        "status": "active",
+        "steps": [
+          "Assign AT_LEAST to Row.height_rule through the public interface.",
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has an at-least height rule.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height_rule through the public interface.",
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height_rule through the public interface.",
+          "Read Row.height_rule through the public interface."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The returned value is 1828800.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has a height of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The returned value is 2743200.",
+        "input": "The prepared row.",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has a height of 3 inches.",
+        "status": "active",
+        "steps": [
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned value is 1828800.",
+        "input": "1828800.",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Assign 1828800 to Row.height through the public interface.",
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned value is 2743200.",
+        "input": "2743200.",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has a height of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Assign 2743200 to Row.height through the public interface.",
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has a height of 3 inches.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height through the public interface.",
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height through the public interface.",
+          "Read Row.height through the public interface."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.20"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

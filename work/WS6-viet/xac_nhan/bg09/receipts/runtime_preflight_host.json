@@ -1,0 +1,36 @@
+[
+  {
+    "project": "python-docx",
+    "timestamp": "2026-12-09T15:21:51.432649+00:00",
+    "argv": [
+      ".venv/bin/req2test",
+      "runtime",
+      "preflight",
+      "--project",
+      "python-docx",
+      "--workspace-root",
+      "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/runs/runtime-probes"
+    ],
+    "rc": 0,
+    "seconds": 0.1591417510062456,
+    "execution_context": "outside tool sandbox",
+    "log": "work/WS6-viet/xac_nhan/bg09/logs/runtime-preflight-python-docx-host.log"
+  },
+  {
+    "project": "algorand-sdk",
+    "timestamp": "2026-12-09T15:21:51.689786+00:00",
+    "argv": [
+      ".venv/bin/req2test",
+      "runtime",
+      "preflight",
+      "--project",
+      "algorand-sdk",
+      "--workspace-root",
+      "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/runs/runtime-probes"
+    ],
+    "rc": 0,
+    "seconds": 0.25704356795176864,
+    "execution_context": "outside tool sandbox",
+    "log": "work/WS6-viet/xac_nhan/bg09/logs/runtime-preflight-algorand-sdk-host.log"
+  }
+]

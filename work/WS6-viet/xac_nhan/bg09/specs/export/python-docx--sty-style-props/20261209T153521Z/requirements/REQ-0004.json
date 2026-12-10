@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0004",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-style-props.md#L45-L52",
+  "status": "active",
+  "text": "Assigning True to style.hidden when no setting exists shall return True on subsequent access. Assigning False when hidden is on shall return False."
+}

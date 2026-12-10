@@ -1,0 +1,119 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The caller receives an identifier equal to the fixture's recorded identifier.",
+        "input": "The comment fixture and its independently recorded identifier.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A comment fixture has a populated identifier with a known value.",
+        "status": "active",
+        "steps": [
+          "Pass the comment fixture from the developer-facing caller to the identifier access function in DOC-BASIC_DESIGN-0001#item.1.",
+          "Capture the identifier returned to the caller."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The caller receives an author matching the fixture's recorded author.",
+        "input": "The comment fixture and its independently recorded author.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A comment fixture has a populated author with a known value.",
+        "status": "active",
+        "steps": [
+          "Pass the comment fixture from the developer-facing caller to the author access function in DOC-BASIC_DESIGN-0001#item.2.",
+          "Capture the author returned to the caller."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The caller receives initials equal to the author's recorded initials.",
+        "input": "The comment fixture and the author's recorded initials.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A comment fixture has an author whose initials are populated and independently known.",
+        "status": "active",
+        "steps": [
+          "Pass the comment fixture from the developer-facing caller to the initials access function in DOC-BASIC_DESIGN-0001#item.3.",
+          "Capture the initials returned to the caller."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The caller receives a date and time matching the fixture's recorded authorship date and time.",
+        "input": "The comment fixture and its recorded authorship date and time.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A comment fixture has a populated authorship date and time with an independently known value.",
+        "status": "active",
+        "steps": [
+          "Pass the comment fixture from the developer-facing caller to the authorship date and time access function in DOC-BASIC_DESIGN-0001#item.4.",
+          "Capture the authorship date and time returned to the caller."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The caller receives text equal to the recorded text of the fixture's sole paragraph.",
+        "input": "The comment fixture and the recorded text of its sole paragraph.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A comment fixture contains one explicitly identified paragraph whose text is independently known.",
+        "status": "active",
+        "steps": [
+          "Pass the comment fixture from the developer-facing caller to the first paragraph text access function in DOC-BASIC_DESIGN-0001#item.5.",
+          "Capture the paragraph text returned to the caller."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The caller receives an extracted image matching the fixture's reference embedded image.",
+        "input": "The comment fixture and its reference embedded image.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A comment fixture contains exactly one embedded image whose content is independently available for comparison.",
+        "status": "active",
+        "steps": [
+          "Pass the comment fixture from the developer-facing caller to the image extraction function in DOC-BASIC_DESIGN-0001#item.6.",
+          "Capture the extracted image returned to the caller."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

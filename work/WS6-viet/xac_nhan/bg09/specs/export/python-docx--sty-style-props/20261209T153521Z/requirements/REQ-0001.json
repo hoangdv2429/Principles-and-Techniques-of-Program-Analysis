@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0001",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-style-props.md#L12-L18",
+  "status": "active",
+  "text": "Reading style.base_style shall return None when the style has no base style and styles['Normal'] when it is based on Normal."
+}

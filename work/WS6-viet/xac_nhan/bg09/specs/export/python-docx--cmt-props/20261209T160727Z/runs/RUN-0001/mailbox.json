@@ -1,0 +1,42 @@
+[
+  {
+    "body": "[BRD-02] DOC-BRD-0001#item.1: The requirement prescribes the API member comment.comment_id. Express the business need as developer access to a comment's identifier without specifying the API.",
+    "ref": "DOC-BRD-0001#item.1",
+    "round": 1,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-02] DOC-BRD-0001#item.2: The requirement prescribes the API member comment.author. Express the business need as developer access to a comment's author without specifying the API.",
+    "ref": "DOC-BRD-0001#item.2",
+    "round": 1,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-02] DOC-BRD-0001#item.3: The requirement prescribes the API member comment.initials. Express the business need as developer access to the comment author's initials without specifying the API.",
+    "ref": "DOC-BRD-0001#item.3",
+    "round": 1,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-02] DOC-BRD-0001#item.4: The requirement prescribes the API member comment.timestamp. Express the business need as developer access to the date and time a comment was authored without specifying the API.",
+    "ref": "DOC-BRD-0001#item.4",
+    "round": 1,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-02] DOC-BRD-0001#item.5: The requirement prescribes the API expression comment.paragraphs[0].text. Express the business need as developer access to the text of a comment's first paragraph without specifying the API.",
+    "ref": "DOC-BRD-0001#item.5",
+    "round": 1,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  }
+]

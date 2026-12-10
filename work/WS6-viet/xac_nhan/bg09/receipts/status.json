@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-10T01:07:14.978152+00:00",
+  "features": [
+    {
+      "key": "python-docx--cmt-props",
+      "started": 14,
+      "ended": 14,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "7ba3abe71fb79e9907b8ff167f910ce991d5439c1805fe07755af37f96fdcda6"
+    },
+    {
+      "key": "python-docx--sct-section",
+      "started": 14,
+      "ended": 14,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "9fcc6b8cd8254f16b8df112d75fde3a97e113f40de5d3f924b80b46cb7177bf6"
+    },
+    {
+      "key": "python-docx--sty-style-props",
+      "started": 12,
+      "ended": 12,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "18b2b464b8fab829021bab9fff52d13a14208da5880fdea6da3d6a71983c54e2"
+    },
+    {
+      "key": "python-docx--tbl-row-props",
+      "started": 12,
+      "ended": 12,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "6ef8bf6cbb73bc552ea2a577b750d09645c6de52ed795e7194c37d1fcaf7736c"
+    },
+    {
+      "key": "python-docx--txt-parfmt-props",
+      "started": 12,
+      "ended": 12,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "51814aa2f8af8a2367ccf0052741ee2ad612ca97092feff806c4462dfe42b739"
+    }
+  ],
+  "ba_calls_started": 64,
+  "ba_calls_ended": 64,
+  "initial_predictions": 5,
+  "note": "Operational counts only; no final rows or KC estimates."
+}

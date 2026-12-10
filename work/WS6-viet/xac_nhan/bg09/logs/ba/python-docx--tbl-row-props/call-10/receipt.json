@@ -1,0 +1,23 @@
+{
+  "feature": "python-docx--tbl-row-props",
+  "stage": "detail",
+  "attempt": 10,
+  "timestamp": "2026-12-09T15:41:04.148330+00:00",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "task_sha256": "1d5df47c052d94ee7f6dab01c471feb1eb077ac91c3eef989b2289c23f1e889c",
+  "guard_sha256": "893a05852d2eab72b758a656f899305d8d2bb7ed7828081862dead79772a4618",
+  "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+  "event": "end",
+  "seconds": 47.56725096702576,
+  "error": null,
+  "sessions": [
+    {
+      "session_id": "01a25b77-23a9-7980-95d2-aac2aed5a561",
+      "source": "codex-home/sessions/2026/12/09/rollout-2026-12-09T22-41-04-01a25b77-23a9-7980-95d2-aac2aed5a561.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--tbl-row-props/call-10/rollout-2026-12-09T22-41-04-01a25b77-23a9-7980-95d2-aac2aed5a561.jsonl",
+      "sha256": "2a9909383f2ba178dbc966562ea4c3109119919843fddde60c4d4a0136f04488"
+    }
+  ],
+  "prediction_sha256": "81bd8bf7585b515938604f6db09a4c46eb41e588a0551d70c53eeb899500fa35"
+}

@@ -1,0 +1,888 @@
+{
+  "ut_cases": [
+    {
+      "precondition": "A paragraph format is available.",
+      "input": "Read paragraph_format.tab_stops.",
+      "steps": [
+        "Invoke the public read operation with the paragraph format and property name tab_stops."
+      ],
+      "expected": "The operation returns a TabStops object for the supplied paragraph format.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.1",
+        "DOC-DETAIL_DESIGN-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited alignment.",
+      "input": "Read paragraph_format.alignment.",
+      "steps": [
+        "Invoke the public read operation with the paragraph format and property name alignment."
+      ],
+      "expected": "The operation returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.1",
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has center alignment.",
+      "input": "Read paragraph_format.alignment.",
+      "steps": [
+        "Read paragraph_format.alignment."
+      ],
+      "expected": "The read returns WD_ALIGN_PARAGRAPH.CENTER.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has right alignment.",
+      "input": "Read paragraph_format.alignment.",
+      "steps": [
+        "Read paragraph_format.alignment."
+      ],
+      "expected": "The read returns WD_ALIGN_PARAGRAPH.RIGHT.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited alignment.",
+      "input": "Assign WD_ALIGN_PARAGRAPH.CENTER to alignment.",
+      "steps": [
+        "Invoke the public assignment operation with the paragraph format, property name alignment, and value WD_ALIGN_PARAGRAPH.CENTER.",
+        "Invoke the public read operation with the paragraph format and property name alignment."
+      ],
+      "expected": "The subsequent read returns WD_ALIGN_PARAGRAPH.CENTER.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.1",
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has center alignment.",
+      "input": "Assign WD_ALIGN_PARAGRAPH.RIGHT to alignment.",
+      "steps": [
+        "Assign WD_ALIGN_PARAGRAPH.RIGHT to paragraph_format.alignment.",
+        "Read paragraph_format.alignment."
+      ],
+      "expected": "The subsequent read returns WD_ALIGN_PARAGRAPH.RIGHT.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has right alignment.",
+      "input": "Assign None to alignment.",
+      "steps": [
+        "Assign None to paragraph_format.alignment.",
+        "Read paragraph_format.alignment."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited space_before.",
+      "input": "Read paragraph_format.space_before.",
+      "steps": [
+        "Read paragraph_format.space_before."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has space_before of 24 pt.",
+      "input": "Read paragraph_format.space_before.",
+      "steps": [
+        "Read paragraph_format.space_before."
+      ],
+      "expected": "The read returns 304800.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited space_before.",
+      "input": "Assign Pt(12) to space_before.",
+      "steps": [
+        "Assign Pt(12) to paragraph_format.space_before.",
+        "Read paragraph_format.space_before."
+      ],
+      "expected": "The subsequent read returns 152400.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has space_before of 24 pt.",
+      "input": "Assign Pt(18) to space_before.",
+      "steps": [
+        "Assign Pt(18) to paragraph_format.space_before.",
+        "Read paragraph_format.space_before."
+      ],
+      "expected": "The subsequent read returns 228600.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has space_before of 24 pt.",
+      "input": "Assign None to space_before.",
+      "steps": [
+        "Assign None to paragraph_format.space_before.",
+        "Read paragraph_format.space_before."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited space_after.",
+      "input": "Read paragraph_format.space_after.",
+      "steps": [
+        "Read paragraph_format.space_after."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has space_after of 42 pt.",
+      "input": "Read paragraph_format.space_after.",
+      "steps": [
+        "Read paragraph_format.space_after."
+      ],
+      "expected": "The read returns 533400.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited space_after.",
+      "input": "Assign Pt(12) to space_after.",
+      "steps": [
+        "Assign Pt(12) to paragraph_format.space_after.",
+        "Read paragraph_format.space_after."
+      ],
+      "expected": "The subsequent read returns 152400.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has space_after of 42 pt.",
+      "input": "Assign Pt(18) to space_after.",
+      "steps": [
+        "Assign Pt(18) to paragraph_format.space_after.",
+        "Read paragraph_format.space_after."
+      ],
+      "expected": "The subsequent read returns 228600.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has space_after of 42 pt.",
+      "input": "Assign None to space_after.",
+      "steps": [
+        "Assign None to paragraph_format.space_after.",
+        "Read paragraph_format.space_after."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited line spacing.",
+      "input": "Read line_spacing and line_spacing_rule.",
+      "steps": [
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns None and line_spacing_rule returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has 14 pt line spacing.",
+      "input": "Read line_spacing and line_spacing_rule.",
+      "steps": [
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 177800 and line_spacing_rule returns WD_LINE_SPACING.EXACTLY.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has double line spacing.",
+      "input": "Read line_spacing and line_spacing_rule.",
+      "steps": [
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 2.0 and line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited line spacing.",
+      "input": "Assign Pt(14) to line_spacing.",
+      "steps": [
+        "Assign Pt(14) to paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 177800 and line_spacing_rule returns WD_LINE_SPACING.EXACTLY.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited line spacing.",
+      "input": "Assign 1.0 to line_spacing.",
+      "steps": [
+        "Assign 1.0 to paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 1.0 and line_spacing_rule returns WD_LINE_SPACING.SINGLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has 14 pt line spacing.",
+      "input": "Assign 2 to line_spacing.",
+      "steps": [
+        "Assign 2 to paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 2.0 and line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has 14 pt line spacing.",
+      "input": "Assign 1.5 to line_spacing.",
+      "steps": [
+        "Assign 1.5 to paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 1.5 and line_spacing_rule returns WD_LINE_SPACING.ONE_POINT_FIVE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has double line spacing.",
+      "input": "Assign 1.75 to line_spacing.",
+      "steps": [
+        "Assign 1.75 to paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 1.75 and line_spacing_rule returns WD_LINE_SPACING.MULTIPLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has 14 pt line spacing.",
+      "input": "Assign WD_LINE_SPACING.DOUBLE to line_spacing_rule.",
+      "steps": [
+        "Assign WD_LINE_SPACING.DOUBLE to paragraph_format.line_spacing_rule.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 2.0 and line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has double line spacing.",
+      "input": "Assign WD_LINE_SPACING.SINGLE to line_spacing_rule.",
+      "steps": [
+        "Assign WD_LINE_SPACING.SINGLE to paragraph_format.line_spacing_rule.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 1.0 and line_spacing_rule returns WD_LINE_SPACING.SINGLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has 14 pt line spacing.",
+      "input": "Assign WD_LINE_SPACING.AT_LEAST to line_spacing_rule.",
+      "steps": [
+        "Assign WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing retains 177800 and line_spacing_rule returns WD_LINE_SPACING.AT_LEAST.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has 14 pt line spacing.",
+      "input": "Assign None to line_spacing_rule.",
+      "steps": [
+        "Assign None to paragraph_format.line_spacing_rule.",
+        "Read paragraph_format.line_spacing.",
+        "Read paragraph_format.line_spacing_rule."
+      ],
+      "expected": "line_spacing returns 1.1666 and line_spacing_rule returns WD_LINE_SPACING.MULTIPLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited first_line_indent.",
+      "input": "Read paragraph_format.first_line_indent.",
+      "steps": [
+        "Read paragraph_format.first_line_indent."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has first_line_indent of 18 pt.",
+      "input": "Read paragraph_format.first_line_indent.",
+      "steps": [
+        "Read paragraph_format.first_line_indent."
+      ],
+      "expected": "The read returns 228600.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has first_line_indent of -17.3 pt.",
+      "input": "Read paragraph_format.first_line_indent.",
+      "steps": [
+        "Read paragraph_format.first_line_indent."
+      ],
+      "expected": "The read returns -219710.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited first_line_indent.",
+      "input": "Set first_line_indent to 18 pt.",
+      "steps": [
+        "Set paragraph_format.first_line_indent to 18 pt.",
+        "Read paragraph_format.first_line_indent."
+      ],
+      "expected": "The subsequent read returns 228600.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has first_line_indent of 18 pt.",
+      "input": "Set first_line_indent to -18 pt.",
+      "steps": [
+        "Set paragraph_format.first_line_indent to -18 pt.",
+        "Read paragraph_format.first_line_indent."
+      ],
+      "expected": "The subsequent read returns -228600.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has first_line_indent of -17.3 pt.",
+      "input": "Assign None to first_line_indent.",
+      "steps": [
+        "Assign None to paragraph_format.first_line_indent.",
+        "Read paragraph_format.first_line_indent."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited left_indent.",
+      "input": "Read paragraph_format.left_indent.",
+      "steps": [
+        "Read paragraph_format.left_indent."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has left_indent of 46.1 pt.",
+      "input": "Read paragraph_format.left_indent.",
+      "steps": [
+        "Read paragraph_format.left_indent."
+      ],
+      "expected": "The read returns 585470.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited left_indent.",
+      "input": "Set left_indent to 36 pt.",
+      "steps": [
+        "Set paragraph_format.left_indent to 36 pt.",
+        "Read paragraph_format.left_indent."
+      ],
+      "expected": "The subsequent read returns 457200.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has left_indent of 46.1 pt.",
+      "input": "Set left_indent to -12 pt.",
+      "steps": [
+        "Set paragraph_format.left_indent to -12 pt.",
+        "Read paragraph_format.left_indent."
+      ],
+      "expected": "The subsequent read returns -152400.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has left_indent of 46.1 pt.",
+      "input": "Assign None to left_indent.",
+      "steps": [
+        "Assign None to paragraph_format.left_indent.",
+        "Read paragraph_format.left_indent."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited right_indent.",
+      "input": "Read paragraph_format.right_indent.",
+      "steps": [
+        "Read paragraph_format.right_indent."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has right_indent of 17.3 pt.",
+      "input": "Read paragraph_format.right_indent.",
+      "steps": [
+        "Read paragraph_format.right_indent."
+      ],
+      "expected": "The read returns 219710.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited right_indent.",
+      "input": "Set right_indent to 24 pt.",
+      "steps": [
+        "Set paragraph_format.right_indent to 24 pt.",
+        "Read paragraph_format.right_indent."
+      ],
+      "expected": "The subsequent read returns 304800.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has right_indent of 17.3 pt.",
+      "input": "Set right_indent to -6 pt.",
+      "steps": [
+        "Set paragraph_format.right_indent to -6 pt.",
+        "Read paragraph_format.right_indent."
+      ],
+      "expected": "The subsequent read returns -76200.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has right_indent of 17.3 pt.",
+      "input": "Assign None to right_indent.",
+      "steps": [
+        "Assign None to paragraph_format.right_indent.",
+        "Read paragraph_format.right_indent."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited keep_together.",
+      "input": "Read paragraph_format.keep_together.",
+      "steps": [
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_together On.",
+      "input": "Read paragraph_format.keep_together.",
+      "steps": [
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_together Off.",
+      "input": "Read paragraph_format.keep_together.",
+      "steps": [
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited keep_together.",
+      "input": "Assign True to keep_together.",
+      "steps": [
+        "Assign True to paragraph_format.keep_together.",
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The subsequent read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_together On.",
+      "input": "Assign False to keep_together.",
+      "steps": [
+        "Assign False to paragraph_format.keep_together.",
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The subsequent read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_together Off.",
+      "input": "Assign None to keep_together.",
+      "steps": [
+        "Assign None to paragraph_format.keep_together.",
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited keep_with_next.",
+      "input": "Read paragraph_format.keep_with_next.",
+      "steps": [
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_with_next On.",
+      "input": "Read paragraph_format.keep_with_next.",
+      "steps": [
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_with_next Off.",
+      "input": "Read paragraph_format.keep_with_next.",
+      "steps": [
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited keep_with_next.",
+      "input": "Assign False to keep_with_next.",
+      "steps": [
+        "Assign False to paragraph_format.keep_with_next.",
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The subsequent read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_with_next Off.",
+      "input": "Assign True to keep_with_next.",
+      "steps": [
+        "Assign True to paragraph_format.keep_with_next.",
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The subsequent read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has keep_with_next On.",
+      "input": "Assign None to keep_with_next.",
+      "steps": [
+        "Assign None to paragraph_format.keep_with_next.",
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited page_break_before.",
+      "input": "Read paragraph_format.page_break_before.",
+      "steps": [
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has page_break_before On.",
+      "input": "Read paragraph_format.page_break_before.",
+      "steps": [
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has page_break_before Off.",
+      "input": "Read paragraph_format.page_break_before.",
+      "steps": [
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited page_break_before.",
+      "input": "Assign True to page_break_before.",
+      "steps": [
+        "Assign True to paragraph_format.page_break_before.",
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The subsequent read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has page_break_before On.",
+      "input": "Assign False to page_break_before.",
+      "steps": [
+        "Assign False to paragraph_format.page_break_before.",
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The subsequent read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has page_break_before Off.",
+      "input": "Assign None to page_break_before.",
+      "steps": [
+        "Assign None to paragraph_format.page_break_before.",
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited widow_control.",
+      "input": "Read paragraph_format.widow_control.",
+      "steps": [
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has widow_control On.",
+      "input": "Read paragraph_format.widow_control.",
+      "steps": [
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has widow_control Off.",
+      "input": "Read paragraph_format.widow_control.",
+      "steps": [
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has inherited widow_control.",
+      "input": "Assign False to widow_control.",
+      "steps": [
+        "Assign False to paragraph_format.widow_control.",
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The subsequent read returns False.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has widow_control Off.",
+      "input": "Assign True to widow_control.",
+      "steps": [
+        "Assign True to paragraph_format.widow_control.",
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The subsequent read returns True.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The paragraph format has widow_control On.",
+      "input": "Assign None to widow_control.",
+      "steps": [
+        "Assign None to paragraph_format.widow_control.",
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The subsequent read returns None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

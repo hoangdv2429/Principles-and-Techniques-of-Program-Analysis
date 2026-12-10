@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "kind": "function",
+      "name": "Access comment identifier",
+      "description": "Given a comment, allow a developer to access its identifier. The returned identifier must match that comment's identifier. Identifier format and length limits, handling of an absent identifier, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Access comment author",
+      "description": "Given a comment, allow a developer to access its author. The returned author must match that comment's author. Author representation and length limits, handling of an absent author, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Access comment author's initials",
+      "description": "Given a comment, allow a developer to access its author's initials. The returned initials must match the author's initials. Initials format and length limits, handling of absent initials, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Access comment authorship date and time",
+      "description": "Given a comment, allow a developer to access the date and time it was authored. The returned date and time must match the comment's authorship date and time. Representation, time zone, precision, supported range, handling of an absent date and time, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Access comment first paragraph text",
+      "description": "Given a comment, allow a developer to access the text of its first paragraph. The returned text must match that paragraph's text. Paragraph boundary rules, text length limits, handling of a comment without a first paragraph, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Extract embedded comment image",
+      "description": "Given a comment containing an embedded image, allow a developer to extract that image. The extracted image must match the embedded image. Image representation, supported formats, size limits, selection when multiple images are embedded, handling of a comment without an embedded image, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.6"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "answers": []
+}

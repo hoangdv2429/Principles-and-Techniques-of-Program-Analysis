@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0017",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L122-L131",
+  "status": "active",
+  "text": "Setting inherited paragraph_format.first_line_indent to 18 pt must yield 228600, and changing 18 pt to -18 pt must yield -228600. Assigning None to an indent of -17.3 pt must yield None."
+}

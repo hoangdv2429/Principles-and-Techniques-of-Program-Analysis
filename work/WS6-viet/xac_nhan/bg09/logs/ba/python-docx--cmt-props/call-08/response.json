@@ -1,0 +1,164 @@
+{
+  "it_cases": [
+    {
+      "precondition": "A comment fixture has a populated identifier with a known value.",
+      "input": "The comment fixture and its independently recorded identifier.",
+      "steps": [
+        "Pass the comment fixture from the developer-facing caller to the identifier access function in DOC-BASIC_DESIGN-0001#item.1.",
+        "Capture the identifier returned to the caller."
+      ],
+      "expected": "The caller receives an identifier equal to the fixture's recorded identifier.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A comment fixture has a populated author with a known value.",
+      "input": "The comment fixture and its independently recorded author.",
+      "steps": [
+        "Pass the comment fixture from the developer-facing caller to the author access function in DOC-BASIC_DESIGN-0001#item.2.",
+        "Capture the author returned to the caller."
+      ],
+      "expected": "The caller receives an author matching the fixture's recorded author.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A comment fixture has an author whose initials are populated and independently known.",
+      "input": "The comment fixture and the author's recorded initials.",
+      "steps": [
+        "Pass the comment fixture from the developer-facing caller to the initials access function in DOC-BASIC_DESIGN-0001#item.3.",
+        "Capture the initials returned to the caller."
+      ],
+      "expected": "The caller receives initials equal to the author's recorded initials.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A comment fixture has a populated authorship date and time with an independently known value.",
+      "input": "The comment fixture and its recorded authorship date and time.",
+      "steps": [
+        "Pass the comment fixture from the developer-facing caller to the authorship date and time access function in DOC-BASIC_DESIGN-0001#item.4.",
+        "Capture the authorship date and time returned to the caller."
+      ],
+      "expected": "The caller receives a date and time matching the fixture's recorded authorship date and time.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A comment fixture contains one explicitly identified paragraph whose text is independently known.",
+      "input": "The comment fixture and the recorded text of its sole paragraph.",
+      "steps": [
+        "Pass the comment fixture from the developer-facing caller to the first paragraph text access function in DOC-BASIC_DESIGN-0001#item.5.",
+        "Capture the paragraph text returned to the caller."
+      ],
+      "expected": "The caller receives text equal to the recorded text of the fixture's sole paragraph.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A comment fixture contains exactly one embedded image whose content is independently available for comparison.",
+      "input": "The comment fixture and its reference embedded image.",
+      "steps": [
+        "Pass the comment fixture from the developer-facing caller to the image extraction function in DOC-BASIC_DESIGN-0001#item.6.",
+        "Capture the extracted image returned to the caller."
+      ],
+      "expected": "The caller receives an extracted image matching the fixture's reference embedded image.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "st_cases": [
+    {
+      "precondition": "A developer has a comment with an independently known, populated identifier.",
+      "input": "The comment and its recorded identifier.",
+      "steps": [
+        "Access the comment's identifier through the system's developer interface.",
+        "Compare the returned identifier with the recorded identifier."
+      ],
+      "expected": "The developer can obtain the identifier, and it equals the comment's recorded identifier.",
+      "verifies": [
+        "DOC-SRS-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A developer has a comment with an independently known, populated author.",
+      "input": "The comment and its recorded author.",
+      "steps": [
+        "Access the comment's author through the system's developer interface.",
+        "Compare the returned author with the recorded author."
+      ],
+      "expected": "The developer can obtain the author, and it matches the comment's recorded author.",
+      "verifies": [
+        "DOC-SRS-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A developer has a comment whose author has independently known, populated initials.",
+      "input": "The comment and the author's recorded initials.",
+      "steps": [
+        "Access the comment author's initials through the system's developer interface.",
+        "Compare the returned initials with the recorded initials."
+      ],
+      "expected": "The developer can obtain the initials, and they equal the author's recorded initials.",
+      "verifies": [
+        "DOC-SRS-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A developer has a comment with an independently known, populated authorship date and time.",
+      "input": "The comment and its recorded authorship date and time.",
+      "steps": [
+        "Access the comment's authorship date and time through the system's developer interface.",
+        "Compare the returned date and time with the recorded authorship date and time."
+      ],
+      "expected": "The developer can obtain the authorship date and time, and they match the comment's recorded authorship date and time.",
+      "verifies": [
+        "DOC-SRS-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A developer has a comment containing one explicitly identified paragraph with independently known text.",
+      "input": "The comment and the recorded text of its sole paragraph.",
+      "steps": [
+        "Access the comment's first paragraph text through the system's developer interface.",
+        "Compare the returned text with the recorded paragraph text."
+      ],
+      "expected": "The developer can obtain the first paragraph's text, and it equals the recorded text of the comment's sole paragraph.",
+      "verifies": [
+        "DOC-SRS-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A developer has a comment containing exactly one embedded image and an independent reference copy of that image.",
+      "input": "The comment and the reference embedded image.",
+      "steps": [
+        "Extract the embedded image through the system's developer interface.",
+        "Compare the extracted image with the reference embedded image."
+      ],
+      "expected": "The developer can extract an image, and it matches the reference image embedded in the comment.",
+      "verifies": [
+        "DOC-SRS-0001#item.6"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

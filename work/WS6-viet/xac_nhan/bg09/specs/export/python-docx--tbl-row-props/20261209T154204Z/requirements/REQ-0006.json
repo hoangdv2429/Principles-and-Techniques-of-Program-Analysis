@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0006",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--tbl-row-props.md#L69-L78",
+  "status": "active",
+  "text": "Assigning a value to Row.height must make the property return that value. Supported cases are assigning 1828800 with no explicit setting, 2743200 from 2 inches, and None from either 3 inches or no explicit setting."
+}

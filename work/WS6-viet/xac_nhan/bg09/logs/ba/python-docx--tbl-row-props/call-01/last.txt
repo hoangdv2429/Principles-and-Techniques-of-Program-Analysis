@@ -1,0 +1,59 @@
+{
+  "requirements": [
+    {
+      "title": "Read trailing empty grid column count",
+      "description": "Row.grid_cols_after must return the number of empty grid columns at the end of a table row, including the specified cases of 0, 1, and 2.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 19,
+      "evidence_quote": "Given a table row ending with <count> empty grid columns\nThen row.grid_cols_after is <count>"
+    },
+    {
+      "title": "Read leading empty grid column count",
+      "description": "Row.grid_cols_before must return the number of empty grid columns at the start of a table row, including the specified cases of 0, 1, and 3.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 23,
+      "end_line": 30,
+      "evidence_quote": "Given a table row starting with <count> empty grid columns\nThen row.grid_cols_before is <count>"
+    },
+    {
+      "title": "Read row height rule",
+      "description": "Row.height_rule must return None when no height rule is explicitly set, AUTO for an automatic height rule, and AT_LEAST for an at-least height rule.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 34,
+      "end_line": 41,
+      "evidence_quote": "Given a table row having height rule <state>\nThen row.height_rule is <value>"
+    },
+    {
+      "title": "Set row height rule",
+      "description": "Assigning a value to Row.height_rule must make the property return that value. Supported cases are assigning AUTO with no explicit setting, AT_LEAST from automatic, and None from either at least or no explicit setting.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 45,
+      "end_line": 54,
+      "evidence_quote": "Given a table row having height rule <state>\nWhen I assign <value> to row.height_rule\nThen row.height_rule is <value>"
+    },
+    {
+      "title": "Read row height",
+      "description": "Row.height must return None when no height is explicitly set, 1828800 for a height of 2 inches, and 2743200 for a height of 3 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 58,
+      "end_line": 65,
+      "evidence_quote": "Given a table row having height of <state>\nThen row.height is <value>"
+    },
+    {
+      "title": "Set row height",
+      "description": "Assigning a value to Row.height must make the property return that value. Supported cases are assigning 1828800 with no explicit setting, 2743200 from 2 inches, and None from either 3 inches or no explicit setting.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 69,
+      "end_line": 78,
+      "evidence_quote": "Given a table row having height of <state>\nWhen I assign <value> to row.height\nThen row.height is <value>"
+    }
+  ],
+  "open_questions": []
+}

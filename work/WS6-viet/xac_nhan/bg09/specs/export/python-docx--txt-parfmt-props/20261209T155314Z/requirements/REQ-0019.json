@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0019",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L122-L137",
+  "status": "active",
+  "text": "Setting inherited paragraph_format.right_indent to 24 pt must yield 304800. Starting from 17.3 pt, assigning -6 pt must yield -76200 and assigning None must yield None."
+}

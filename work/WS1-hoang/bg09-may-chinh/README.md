@@ -1,0 +1,51 @@
+# BG-09 · Phần việc của máy chính
+
+Người làm: Đỗ Việt Hoàng (máy chính). AI máy chính (Claude Code) viết script và chạy thử theo yêu cầu của Hoàng, 09/12/2026. Căn cứ: comment duyệt BG-08 của Hoàng trên PR #29, mục 4: BG-09 chỉ bắt đầu sau khi máy chính chạy thử trọn 1 instance (chạy thử cổng 2 và chấm đúng 10 mutant mẫu).
+
+Thư mục này chỉ có công cụ chấm của máy chính. Không sinh test, không gọi model, không sửa harness, kit hay pool.
+
+## Vì sao cần `slice_eval.py`
+
+`req2test evaluate` chỉ lọc được theo instance (`--instances`), không chọn được tập mutant. Cổng 4 cần chấm đúng S_i (10 mutant đã khoá trong `work/WS6-viet/xac_nhan/mutant_sample.json`), không chấm toàn bộ G_i.
+
+`slice_eval.py` chạy đúng lệnh `req2test evaluate --metrics all`, nhưng trong tiến trình của nó thay hai hàm đọc G_i (`mutate.kill_sets`, `score.reference`) để G_i thành G_i ∩ S_i. Harness, kit và pool trên đĩa không đổi.
+
+- Trước khi chạy, script kiểm: mỗi instance có mẫu; mọi mutant mẫu thuộc G_i. Sai thì dừng.
+- KC trong `instances.jsonl` của run này nghĩa là "diệt hết S_i", **không phải KC chính thức**. KC chính thức (trên mutant ngoài mẫu) tính từ lượt chấm full cuối.
+
+## Hai lệnh cho mỗi lô (Duy gửi yêu cầu: nhánh hoặc commit, file predictions, danh sách ID, run-id)
+
+```sh
+cd ~/work && source ~/work/env.sh   # PATH tới Docker rootless, bwrap, venv như các script chấm cũ
+# Cổng 2, chạy thử trên code đúng (harness có sẵn)
+.venv/bin/req2test evaluate --predictions <preds.jsonl> --project <project> \
+    --instances <ids.txt> --run-id <BG09-...-g2> --metrics exec
+# Cổng 4, chấm đúng mẫu S_i, chỉ cho instance đã qua cổng 2
+.venv/bin/python -I work/WS1-hoang/bg09-may-chinh/slice_eval.py \
+    --predictions <preds.jsonl> --project <project> --instances <ids_pass.txt> \
+    --sample work/WS6-viet/xac_nhan/mutant_sample.json \
+    --run-id <BG09-...-g4> --receipt <receipt.json>
+```
+
+Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng cặp (kill, survived, dropped, missing), `warning` (có mutant sống), `status` (complete, incomplete, not_passed). Prediction phải ở định dạng đầu vào của `req2test evaluate` (khoá `instance_id`, `files`, ...), không phải `predictions.norm.jsonl`.
+
+## Chạy thử 09/12 (`dryrun/`)
+
+- Instance cũ, không thuộc mẫu BG-09: `python-docx/features/hlk-props.feature:27`, prediction của E1 lượt 1 nhánh A (`results/E1/predictions/A-python-docx-c06.jsonl`). Không tốn hạn mức, không chạm 40 instance held-out.
+- Mẫu 10 mutant rút bằng cùng quy tắc của `pipeline.py sample` (seed 20261207) từ G_i có 98 mutant: `dryrun/sample.json`.
+- Kết quả mong đợi lấy từ lượt chấm full của E1 trên đúng 10 cặp đó: `dryrun/expected_E1.json`.
+- Log: `dryrun/dryrun.log`; receipt: `dryrun/receipt_g4.json`; kết quả so sánh: mục dưới.
+
+- Chạy thêm 1 instance algorand-sdk (Java, engine mutation khác): `algorand-sdk/features/unit/v2indexerclient_responses.feature:55`, prediction E1 lượt 1 nhánh A c06; đầu vào và kết quả ở `dryrun/algorand/`.
+
+### Kết quả (09/12/2026)
+
+| Instance | Cổng 2 (exec) | Cổng 4 (10 mutant mẫu) | Khớp chấm full E1 từng cặp | Thời gian cổng 2 / cổng 4 |
+|---|---|---|---|---|
+| python-docx `hlk-props.feature:27` | pass | 9 diệt, 1 sống → cảnh báo | 10/10 | 54 giây / 78 giây |
+| algorand-sdk `v2indexerclient_responses.feature:55` | pass | 9 diệt, 1 sống → cảnh báo | 10/10 | 3 phút 21 giây / 8 phút 44 giây |
+
+- `slice_eval.py` chỉ chạy đúng 10 cặp đã khoá (`mutate: ... 10 G pairs`), receipt `status: complete`.
+- Thời gian là của 1 instance, gồm cả dựng môi trường mỗi lần; lô 5 instance dùng chung một lần dựng.
+- Hai lần chạy hỏng trước đó đã ghi trong `dryrun/dryrun.log`: dùng nhầm `predictions.norm.jsonl` (sai định dạng), và quên nạp `env.sh`. Lỗi đọc `exec.jsonl` (khoá `item_id`) của script đã sửa trước khi lấy kết quả trên.
+- Kết luận: máy chính chạy được cổng 2 và cổng 4 theo giao thức BG-08 cho cả hai project. Điều kiện mục 4 trong comment duyệt PR #29 đã đạt.

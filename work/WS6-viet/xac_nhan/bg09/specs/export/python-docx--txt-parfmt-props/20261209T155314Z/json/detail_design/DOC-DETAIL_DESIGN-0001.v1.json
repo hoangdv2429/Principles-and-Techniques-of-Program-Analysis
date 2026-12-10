@@ -1,0 +1,170 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Paragraph format property access",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3",
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.7",
+          "DOC-BASIC_DESIGN-0001#item.8",
+          "DOC-BASIC_DESIGN-0001#item.9",
+          "DOC-BASIC_DESIGN-0001#item.10",
+          "DOC-BASIC_DESIGN-0001#item.11",
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "Responsibility: provide reading of paragraph_format.tab_stops and coordinated reading and assignment of the other listed paragraph_format properties. Public read operations take the paragraph format and property name and return the property value specified in the corresponding processing step. Public assignment operations take the paragraph format, property name and assigned value; their specified output is the value obtained on subsequent reading. An assignment operation's direct return value remains open. Supported assignments are limited to the input and starting-state combinations stated in the processing steps. Collaborators are the paragraph format being accessed and, for tab_stops reading, its TabStops object; internal collaborator interfaces remain open. Rules: preserve the stated distinction between inherited None and explicit values, the stated numeric representations, and the coordinated line_spacing and line_spacing_rule results. No general conversion formula, additional transition, validation rule or error outcome is specified. Errors and timing limits remain open for every operation. Tab stop operations and count limits also remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read paragraph_format.tab_stops",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Input: a read of paragraph_format.tab_stops for a paragraph format. 2. Obtain a TabStops object for that paragraph format. 3. Output: return that TabStops object. Object identity across repeated reads is unspecified. Tab stop operations, count limits, timing limits, validation and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.alignment",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.alignment. 2. Read branch: return None for inherited alignment, WD_ALIGN_PARAGRAPH.CENTER for center alignment, or WD_ALIGN_PARAGRAPH.RIGHT for right alignment. 3. Assignment branches: from inherited alignment, assigning WD_ALIGN_PARAGRAPH.CENTER changes the subsequent read to WD_ALIGN_PARAGRAPH.CENTER; from center alignment, assigning WD_ALIGN_PARAGRAPH.RIGHT changes it to WD_ALIGN_PARAGRAPH.RIGHT; from right alignment, assigning None changes it to None. 4. Output: subsequent reads return the result of the selected stated transition. Other values and transitions, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.space_before",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.space_before. 2. Read branches: inherited spacing returns None; spacing of 24 pt returns 304800. 3. Assignment branches: assigning Pt(12) from inherited spacing changes the subsequent read to 152400; assigning Pt(18) from 24 pt changes it to 228600; assigning None from 24 pt changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other values, transitions and supported ranges, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.space_after",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.space_after. 2. Read branches: inherited spacing returns None; spacing of 42 pt returns 533400. 3. Assignment branches: assigning Pt(12) from inherited spacing changes the subsequent read to 152400; assigning Pt(18) from 42 pt changes it to 228600; assigning None from 42 pt changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other values, transitions and supported ranges, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.line_spacing and paragraph_format.line_spacing_rule",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Input: a read of either property or an assignment to paragraph_format.line_spacing or paragraph_format.line_spacing_rule. 2. Read branches, with each pair ordered as (line_spacing, line_spacing_rule): inherited spacing returns (None, None); 14 pt spacing returns (177800, WD_LINE_SPACING.EXACTLY); double spacing returns (2.0, WD_LINE_SPACING.DOUBLE). 3. Assignment branches for line_spacing: assigning Pt(14) from inherited spacing produces (177800, WD_LINE_SPACING.EXACTLY); assigning 1.0 from inherited spacing produces (1.0, WD_LINE_SPACING.SINGLE); assigning 2 from 14 pt produces (2.0, WD_LINE_SPACING.DOUBLE); assigning 1.5 from 14 pt produces (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); assigning 1.75 from double spacing produces (1.75, WD_LINE_SPACING.MULTIPLE). 4. Assignment branches for line_spacing_rule: assigning WD_LINE_SPACING.DOUBLE from 14 pt produces (2.0, WD_LINE_SPACING.DOUBLE); assigning WD_LINE_SPACING.SINGLE from double spacing produces (1.0, WD_LINE_SPACING.SINGLE); assigning WD_LINE_SPACING.AT_LEAST from 14 pt produces (177800, WD_LINE_SPACING.AT_LEAST), retaining the line_spacing value; assigning None from 14 pt produces (1.1666, WD_LINE_SPACING.MULTIPLE). 5. Output: subsequent reads of the two properties return the corresponding members of the stated pair. Other values and transitions, numeric ranges, precision rules beyond these stated results, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.first_line_indent",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.first_line_indent. 2. Read branches: inherited indentation returns None; 18 pt returns 228600; -17.3 pt returns -219710. 3. Assignment branches: setting inherited indentation to 18 pt changes the subsequent read to 228600; changing 18 pt to -18 pt changes it to -228600; assigning None from -17.3 pt changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other values, transitions and supported ranges, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.left_indent",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.left_indent. 2. Read branches: inherited indentation returns None; 46.1 pt returns 585470. 3. Assignment branches: setting inherited indentation to 36 pt changes the subsequent read to 457200; assigning -12 pt from 46.1 pt changes it to -152400; assigning None from 46.1 pt changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other values, transitions and supported ranges, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.right_indent",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.right_indent. 2. Read branches: inherited indentation returns None; 17.3 pt returns 219710. 3. Assignment branches: setting inherited indentation to 24 pt changes the subsequent read to 304800; assigning -6 pt from 17.3 pt changes it to -76200; assigning None from 17.3 pt changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other values, transitions and supported ranges, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.keep_together",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.keep_together. 2. Read branches: inheritance returns None; On returns True; Off returns False. 3. Assignment branches: assigning True from inheritance changes the subsequent read to True; assigning False when On changes it to False; assigning None when Off changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other inputs and transitions, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.keep_with_next",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.keep_with_next. 2. Read branches: inheritance returns None; On returns True; Off returns False. 3. Assignment branches: assigning False from inheritance changes the subsequent read to False; assigning True when Off changes it to True; assigning None when On changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other inputs and transitions, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.page_break_before",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.page_break_before. 2. Read branches: inheritance returns None; On returns True; Off returns False. 3. Assignment branches: assigning True from inheritance changes the subsequent read to True; assigning False when On changes it to False; assigning None when Off changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other inputs and transitions, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Read and assign paragraph_format.widow_control",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "1. Input: a read or assignment of paragraph_format.widow_control. 2. Read branches: inheritance returns None; On returns True; Off returns False. 3. Assignment branches: assigning False from inheritance changes the subsequent read to False; assigning True when Off changes it to True; assigning None when On changes it to None. 4. Output: subsequent reads return the stated value for the selected transition. Other inputs and transitions, validation, assignment return values, timing limits and error handling, including error exits, remain open.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

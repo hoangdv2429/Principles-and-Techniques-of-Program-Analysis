@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0014",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-style-props.md#L145-L152",
+  "status": "active",
+  "text": "Assigning True to style.quick_style when no setting exists shall return True on subsequent access. Assigning False when quick-style is on shall return False."
+}

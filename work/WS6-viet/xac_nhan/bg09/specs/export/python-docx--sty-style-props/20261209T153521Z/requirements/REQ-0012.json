@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0012",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-style-props.md#L122-L130",
+  "status": "active",
+  "text": "Assigning 42 to style.priority when no setting exists shall make it return 42. When the priority is 42, assigning 24 shall make it return 24, and assigning None shall make it return None."
+}

@@ -49,7 +49,7 @@ Biến thao tác duy nhất: nguồn của "oracle" (cách hiểu yêu cầu).
   - RQ1: Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? Chỉ số: tỷ lệ theo khâu, Pass@1. Dữ liệu: E1, A+, DevBench.
   - RQ2: Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? Chỉ số: Pass, KC, M1, chép lỗi, báo động giả. Dữ liệu: E1 2 lượt, E2, y1-mo-rong.
   - RQ3: Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? Chỉ số: P(KC | pass), AUC, mutant sống theo vùng. Dữ liệu: E1, A+, cổng 4. Dùng mutant của benchmark, không chèn lỗi tay.
-  - RQ4: Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? Chỉ số: KC của A, A+, A+ sau cổng; token, thời gian; Likert. Dữ liệu: Aplus2, Aplus2r2, BG-09, BG-10.
+  - RQ4: Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? Chỉ số: KC của A, A+, A+ sau cổng; token, thời gian; Likert. Dữ liệu: Aplus2, Aplus2r2, BG-09, BG-10.
   - E1+ (A so với A+) trả lời câu công ty cần nhất, nay thuộc RQ4: đặc tả UT của công cụ BA tạo sinh có giúp test bắt lỗi tốt hơn không.
 - Phân tích cặp: McNemar và cluster-bootstrap CI.
 - Quy mô: ~348 instance, ~1.700 lượt sinh. Ngân sách API: 270–410 USD nếu dùng model rẻ, ~1.180 USD nếu Sonnet 5.5. KHÔNG bắt đầu lượt chạy lớn khi anh chưa duyệt ngân sách và model.

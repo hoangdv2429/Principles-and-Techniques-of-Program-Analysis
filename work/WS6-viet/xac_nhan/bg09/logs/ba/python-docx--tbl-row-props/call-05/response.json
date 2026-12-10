@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "kind": "function",
+      "name": "Row.grid_cols_after",
+      "description": "Read the table row's trailing empty grid column count. Return 0 for no trailing empty grid columns, 1 for one, and 2 for two. Behavior for other counts and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.1",
+        "DOC-SRS-0001#item.2",
+        "DOC-SRS-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Row.grid_cols_before",
+      "description": "Read the table row's leading empty grid column count. Return 0 for no leading empty grid columns, 1 for one, and 3 for three. Behavior for other counts and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.4",
+        "DOC-SRS-0001#item.5",
+        "DOC-SRS-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read Row.height_rule",
+      "description": "Read the row's explicitly set height rule. Return None when no height rule is explicitly set, AUTO for an automatic height rule, and AT_LEAST for an at-least height rule. Behavior for other height rules and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.7",
+        "DOC-SRS-0001#item.8",
+        "DOC-SRS-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Assign Row.height_rule",
+      "description": "Accept an assignment to Row.height_rule and make the resulting value available through Read Row.height_rule. Assigning AUTO when no height rule is explicitly set makes the read return AUTO. Assigning AT_LEAST when the height rule is automatic makes the read return AT_LEAST. Assigning None when the height rule is at least clears the explicit height rule and makes the read return None. Assigning None when no height rule is explicitly set leaves the read returning None. Other assignments, transitions, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.10",
+        "DOC-SRS-0001#item.11",
+        "DOC-SRS-0001#item.12",
+        "DOC-SRS-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read Row.height",
+      "description": "Read the row's explicitly set height. Return None when no height is explicitly set, 1828800 for a height of 2 inches, and 2743200 for a height of 3 inches. Behavior for other heights, supported height limits, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.14",
+        "DOC-SRS-0001#item.15",
+        "DOC-SRS-0001#item.16"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Assign Row.height",
+      "description": "Accept an assignment to Row.height and make the resulting value available through Read Row.height. Assigning 1828800 when no height is explicitly set makes the read return 1828800. Assigning 2743200 when the height is 2 inches makes the read return 2743200. Assigning None when the height is 3 inches clears the explicit height and makes the read return None. Assigning None when no height is explicitly set leaves the read returning None. Other assignments, transitions, supported height limits, and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.17",
+        "DOC-SRS-0001#item.18",
+        "DOC-SRS-0001#item.19",
+        "DOC-SRS-0001#item.20"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "answers": []
+}
