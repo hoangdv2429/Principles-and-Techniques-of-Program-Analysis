@@ -36,7 +36,12 @@ def report(batch_states):
             if len(rr)!=len({r['instance_id'] for r in rr}):raise RuntimeError('Duplicate initial prediction')
             arms[arm]=len(rr)
         counts[b['batch']]=dict(initial=arms,status=batch_states.get(b['batch'],'not_advanced'))
-    data=dict(timestamp=now(),BA_complete=sum(ba.completed(f['key']) for f in features),BA_total=len(features),
+    feature_status={}
+    for f in features:
+        folder=HERE/'logs/ba'/f['key'];ledger=rows(folder/'attempts.jsonl');halt=folder/'halt.json'
+        feature_status[f['key']]=dict(complete=ba.completed(f['key']),calls=sum(r.get('event')=='start' for r in ledger),
+            stages={s:(folder/(s+'.ok')).exists() for s in ba.STAGES},halt=ba.read(halt) if halt.exists() else None)
+    data=dict(timestamp=now(),BA_complete=sum(ba.completed(f['key']) for f in features),BA_total=len(features),features=feature_status,
         initial_complete=sum(sum(v['initial'].values()) for v in counts.values()),initial_total=80,
         batches=counts,quota=quota(),repairs={s:sum(len(rows(p)) for p in (HERE/'predictions/jobs').glob('*-gates-'+s+'/predictions.jsonl')) for s in ('g2','g4')})
     write_json(HERE/'runs/live_status.json',data)
@@ -165,8 +170,25 @@ def main(once=False):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--detach',action='store_true');p.add_argument('--once',action='store_true');p.add_argument('--status',action='store_true');a=p.parse_args()
-    if a.status:
+    p=argparse.ArgumentParser();p.add_argument('--detach',action='store_true');p.add_argument('--once',action='store_true');p.add_argument('--status',action='store_true');p.add_argument('--publish-checkpoint',action='store_true');a=p.parse_args()
+    if a.publish_checkpoint:
+        from operations import natural_wait_until
+        require_activation()
+        cp=HERE/'runs/continuous_checkpoint.json';d=ba.read(cp) if cp.exists() else {}
+        if d.get('status') not in ('blocked','waiting_receipts','no_remaining_legal_model_job') and not natural_wait_until(quota()):
+            raise RuntimeError('Publication requested while worker can advance; let its normal checkpoint publish')
+        for ledger in (HERE/'logs/ba').glob('*/attempts.jsonl'):
+            rr=rows(ledger)
+            if {r['attempt'] for r in rr if r['event']=='start'}!={r['attempt'] for r in rr if r['event']=='end'}:
+                raise RuntimeError('Active BA call; defer publication to safe checkpoint')
+        if any(ba.read(p).get('status')=='running' for p in (HERE/'predictions/jobs').glob('*/checkpoint.json')):
+            raise RuntimeError('Active or unresolved generation job; use its checkpoint first')
+        report(d.get('batches',{}))
+        log=HERE/'logs/unattended/continuous.log'
+        if log.exists():
+            target=HERE/'logs/unattended'/('continuous-snapshot-'+str(time.time_ns())+'.log');target.write_bytes(log.read_bytes())
+        print(commit_push('publish paused worker checkpoint and logs'))
+    elif a.status:
         checkpoint=HERE/'runs/continuous_checkpoint.json'
         print(checkpoint.read_text() if checkpoint.exists() else 'No continuous checkpoint')
         processes=subprocess.check_output(['ps','-eo','pid,ppid,etime,args'],text=True)

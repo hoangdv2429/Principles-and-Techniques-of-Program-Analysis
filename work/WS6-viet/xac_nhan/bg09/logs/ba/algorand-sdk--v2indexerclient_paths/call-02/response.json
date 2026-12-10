@@ -1,0 +1,13 @@
+{
+  "issues": [
+    {
+      "checklist_id": "BRD-02",
+      "severity": "blocking",
+      "ref": null,
+      "message": "Items 1–125 specify technology choices, REST paths, query parameters, serialization or encoding rather than business needs. Rewrite the BRD around the supported lookup and search capabilities, and move the platform and request-format specifications to downstream requirements or design documents.",
+      "action_required": "Rewrite items 1–125 as business capability requirements and relocate their technology, endpoint and serialization details to downstream specifications.",
+      "customer_question": false,
+      "chunk_refs": []
+    }
+  ]
+}

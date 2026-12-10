@@ -1,7 +1,182 @@
 {
-  "timestamp": "2026-12-10T07:52:39.740455+00:00",
+  "timestamp": "2026-12-10T08:18:33.147209+00:00",
   "BA_complete": 11,
   "BA_total": 14,
+  "features": {
+    "python-docx--cmt-mutations": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--cmt-props": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--hdr-header-footer": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--par-access-inner-content": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sct-section": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sty-latent-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sty-style-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--tbl-row-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--txt-font-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--txt-parfmt-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2algodclient_paths": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2algodclient_responses": {
+      "complete": false,
+      "calls": 20,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": false
+      },
+      "halt": {
+        "reason": "BA feature cap reached",
+        "attempts": 20,
+        "stage": "detail"
+      }
+    },
+    "algorand-sdk--v2indexerclient_paths": {
+      "complete": false,
+      "calls": 3,
+      "stages": {
+        "brd": false,
+        "srs": false,
+        "basic": false,
+        "detail": false
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2indexerclient_responses": {
+      "complete": false,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": false
+      },
+      "halt": {
+        "feature": "algorand-sdk--v2indexerclient_responses",
+        "stage": "detail",
+        "attempt": 14,
+        "timestamp": "2026-12-10T07:00:29.108856+00:00",
+        "model": "gpt-6.1-sol",
+        "reasoning": "medium",
+        "task_sha256": "44841fd9dd1971546e780a667c6a311554558ec4996083c79ccc9619b4eeb41d",
+        "guard_sha256": "1d6e5f8d8d865f7326a40ad96d96eab6040db4866243aa45792249890cf306be",
+        "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+        "reason": "model_call_failed",
+        "error": {
+          "type": "LLMError",
+          "message": "codex exec failed (rc=1): "
+        }
+      }
+    }
+  },
   "initial_complete": 5,
   "initial_total": 80,
   "batches": {
@@ -63,18 +238,18 @@
     }
   },
   "quota": {
-    "timestamp": "2026-12-10T07:52:24.637Z",
-    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T14-52-20-01a25ef0-5c9b-7da0-8a9f-5bfb615f52d3.jsonl",
+    "timestamp": "2026-12-10T08:15:45.387Z",
+    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T15-12-04-01a25f02-6eeb-7fe1-99de-34f9add0e278.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 73.0,
+        "used_percent": 90.0,
         "window_minutes": 300,
         "resets_at": 1796900526
       },
       "secondary": {
-        "used_percent": 76.0,
+        "used_percent": 78.0,
         "window_minutes": 10080,
         "resets_at": 1797255038
       },

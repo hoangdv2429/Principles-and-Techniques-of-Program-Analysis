@@ -1,0 +1,1266 @@
+{
+  "requirements": [
+    {
+      "title": "Java SDK platform",
+      "description": "The product shall be a Maven-based Java client library targeting JDK 11 for the Algorand blockchain.",
+      "category": "non_functional",
+      "scope": "in",
+      "start_line": 1,
+      "end_line": 1,
+      "evidence_quote": "the Algorand Java SDK (Maven, JDK 11)",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset balances endpoint",
+      "description": "LookupAssetBalances shall use /v2/assets/{index}/balances and include currency-greater-than=0 when the supplied currencyGreaterThan is zero.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 16,
+      "end_line": 16,
+      "evidence_quote": "/v2/assets/100/balances?currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset balances limit",
+      "description": "LookupAssetBalances shall omit limit when it is zero and append limit=1 when it is one.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 16,
+      "end_line": 17,
+      "evidence_quote": "/v2/assets/100/balances?currency-greater-than=0&limit=1",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset balances lower currency bound",
+      "description": "LookupAssetBalances shall serialize currencyGreaterThan=3 as currency-greater-than=3.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 18,
+      "end_line": 18,
+      "evidence_quote": "/v2/assets/100/balances?currency-greater-than=3",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset balances upper currency bound",
+      "description": "LookupAssetBalances shall omit currency-less-than when currencyLessThan is zero and include currency-less-than=4 when it is four.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 18,
+      "end_line": 19,
+      "evidence_quote": "/v2/assets/100/balances?currency-greater-than=0&currency-less-than=4",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions endpoint",
+      "description": "LookupAssetTransactions shall use /v2/assets/{index}/transactions, including asset indices zero and 100, with currency-greater-than=0 for the illustrated default inputs.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 27,
+      "end_line": 28,
+      "evidence_quote": "/v2/assets/0/transactions?currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions address",
+      "description": "LookupAssetTransactions shall serialize a supplied address as address before currency-greater-than in the query.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 29,
+      "end_line": 29,
+      "evidence_quote": "/v2/assets/100/transactions?address=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions address role",
+      "description": "LookupAssetTransactions shall serialize addressRole=sender as address-role=sender before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 30,
+      "end_line": 30,
+      "evidence_quote": "/v2/assets/100/transactions?address-role=sender&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions after time",
+      "description": "LookupAssetTransactions shall serialize afterTime as after-time before currency-greater-than, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 31,
+      "end_line": 31,
+      "evidence_quote": "/v2/assets/100/transactions?after-time=2019-10-13T07%3A20%3A50.52Z&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions before time",
+      "description": "LookupAssetTransactions shall serialize beforeTime as before-time before currency-greater-than, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 32,
+      "end_line": 32,
+      "evidence_quote": "/v2/assets/100/transactions?before-time=2019-10-12T07%3A20%3A50.52Z&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions lower currency bound",
+      "description": "LookupAssetTransactions shall serialize currencyGreaterThan=12 as currency-greater-than=12.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 33,
+      "end_line": 33,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=12",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions upper currency bound",
+      "description": "LookupAssetTransactions shall append currency-less-than=10000000 for currencyLessThan=10000000.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 34,
+      "end_line": 34,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&currency-less-than=10000000",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions limit",
+      "description": "LookupAssetTransactions shall append limit=60 for limit=60.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 35,
+      "end_line": 35,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&limit=60",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions maximum round",
+      "description": "LookupAssetTransactions shall append max-round=52 for maxRound=52.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 36,
+      "end_line": 36,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&max-round=52",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions minimum round",
+      "description": "LookupAssetTransactions shall append min-round=51 for minRound=51.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 37,
+      "end_line": 37,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions note prefix",
+      "description": "LookupAssetTransactions shall serialize the supplied Base64 note prefix as note-prefix, encoding the trailing equals sign as %3D.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 38,
+      "end_line": 38,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&note-prefix=6gAVR0Nsv5Y%3D",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions exact round",
+      "description": "LookupAssetTransactions shall append round=102 for round=102.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 39,
+      "end_line": 39,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&round=102",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions signature type",
+      "description": "LookupAssetTransactions shall append sig-type=sig for sigType=sig.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 40,
+      "end_line": 40,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&sig-type=sig",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions transaction ID",
+      "description": "LookupAssetTransactions shall append the supplied transaction identifier as txid.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 41,
+      "end_line": 41,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&txid=TDIO6RJWJIVDDJZELMSX5CPJW7MUNM3QR4YAHYAKHF3W2CFRTI7A",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions transaction type",
+      "description": "LookupAssetTransactions shall append tx-type=acfg for txType=acfg.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 42,
+      "end_line": 42,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&tx-type=acfg",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions endpoint",
+      "description": "LookupAccountTransactions shall use /v2/accounts/{account}/transactions with currency-greater-than=0 for the illustrated default inputs. Other zero-valued numeric inputs and empty string inputs shall be omitted from this default query.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 49,
+      "end_line": 50,
+      "evidence_quote": "/v2/accounts/PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI/transactions?currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions after time",
+      "description": "LookupAccountTransactions shall serialize afterTime as after-time before currency-greater-than, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 51,
+      "end_line": 51,
+      "evidence_quote": "after-time=2019-10-13T07%3A20%3A50.52Z&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions asset filter",
+      "description": "LookupAccountTransactions shall serialize assetIndex=100 as asset-id=100 before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 52,
+      "end_line": 52,
+      "evidence_quote": "asset-id=100&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions before time",
+      "description": "LookupAccountTransactions shall serialize beforeTime as before-time before currency-greater-than, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 53,
+      "end_line": 53,
+      "evidence_quote": "before-time=2019-10-12T07%3A20%3A50.52Z&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions lower currency bound",
+      "description": "LookupAccountTransactions shall serialize currencyGreaterThan=12 as currency-greater-than=12.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 54,
+      "end_line": 54,
+      "evidence_quote": "/v2/accounts/PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI/transactions?currency-greater-than=12",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions upper currency bound",
+      "description": "LookupAccountTransactions shall append currency-less-than=10000000 for currencyLessThan=10000000.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 55,
+      "end_line": 55,
+      "evidence_quote": "currency-greater-than=0&currency-less-than=10000000",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions limit",
+      "description": "LookupAccountTransactions shall append limit=60 for limit=60.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 56,
+      "end_line": 56,
+      "evidence_quote": "currency-greater-than=0&limit=60",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions maximum round",
+      "description": "LookupAccountTransactions shall append max-round=52 for maxRound=52.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 57,
+      "end_line": 57,
+      "evidence_quote": "currency-greater-than=0&max-round=52",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions minimum round",
+      "description": "LookupAccountTransactions shall append min-round=51 for minRound=51.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 58,
+      "end_line": 58,
+      "evidence_quote": "currency-greater-than=0&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions note prefix",
+      "description": "LookupAccountTransactions shall serialize the supplied Base64 note prefix as note-prefix, encoding the trailing equals sign as %3D.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 59,
+      "end_line": 59,
+      "evidence_quote": "currency-greater-than=0&note-prefix=6gAVR0Nsv5Y%3D",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions exact round",
+      "description": "LookupAccountTransactions shall append round=102 for round=102.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 60,
+      "end_line": 60,
+      "evidence_quote": "currency-greater-than=0&round=102",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions signature type",
+      "description": "LookupAccountTransactions shall append sig-type=sig for sigType=sig.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 61,
+      "end_line": 61,
+      "evidence_quote": "currency-greater-than=0&sig-type=sig",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions transaction ID",
+      "description": "LookupAccountTransactions shall append the supplied transaction identifier as txid.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 62,
+      "end_line": 62,
+      "evidence_quote": "currency-greater-than=0&txid=TDIO6RJWJIVDDJZELMSX5CPJW7MUNM3QR4YAHYAKHF3W2CFRTI7A",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions transaction type",
+      "description": "LookupAccountTransactions shall append tx-type=acfg for txType=acfg.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 63,
+      "end_line": 63,
+      "evidence_quote": "currency-greater-than=0&tx-type=acfg",
+      "kb_citations": []
+    },
+    {
+      "title": "Block lookup endpoint",
+      "description": "LookupBlock shall use /v2/blocks/{round}, producing /v2/blocks/3 for round three.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 70,
+      "end_line": 71,
+      "evidence_quote": "| /v2/blocks/3 | 3     |",
+      "kb_citations": []
+    },
+    {
+      "title": "Account lookup endpoint",
+      "description": "LookupAccountByID shall use /v2/accounts/{account} and omit round when it is zero.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 78,
+      "end_line": 79,
+      "evidence_quote": "/v2/accounts/PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI",
+      "kb_citations": []
+    },
+    {
+      "title": "Account lookup historical round",
+      "description": "LookupAccountByID shall append round=15 when the supplied round is 15.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 80,
+      "end_line": 80,
+      "evidence_quote": "/v2/accounts/PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI?round=15",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset lookup endpoint",
+      "description": "LookupAssetByID shall use /v2/assets/{index}, producing /v2/assets/15 for asset index 15.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 87,
+      "end_line": 88,
+      "evidence_quote": "| /v2/assets/15 | 15    |",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search default query",
+      "description": "SearchAccounts shall produce /v2/accounts?currency-greater-than=0 for the illustrated all-zero numeric inputs, omitting the other zero-valued parameters.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 95,
+      "end_line": 96,
+      "evidence_quote": "/v2/accounts?currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search asset filter",
+      "description": "SearchAccounts shall serialize assetID=23 as asset-id=23 before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 97,
+      "end_line": 97,
+      "evidence_quote": "/v2/accounts?asset-id=23&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search lower currency bound",
+      "description": "SearchAccounts shall serialize currencyGreaterThan=1000 as currency-greater-than=1000.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 98,
+      "end_line": 98,
+      "evidence_quote": "/v2/accounts?currency-greater-than=1000",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search upper currency bound",
+      "description": "SearchAccounts shall append currency-less-than=100000000 for currencyLessThan=100000000.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 99,
+      "end_line": 99,
+      "evidence_quote": "/v2/accounts?currency-greater-than=0&currency-less-than=100000000",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search limit",
+      "description": "SearchAccounts shall append limit=50 for limit=50.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 100,
+      "end_line": 100,
+      "evidence_quote": "/v2/accounts?currency-greater-than=0&limit=50",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search round",
+      "description": "SearchAccounts shall append round=15 for round=15.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 101,
+      "end_line": 101,
+      "evidence_quote": "/v2/accounts?currency-greater-than=0&round=15",
+      "kb_citations": []
+    },
+    {
+      "title": "Online-only account search",
+      "description": "For the onlineOnly-only call, SearchAccounts shall produce /v2/accounts?online-only=true when onlineOnly is true and /v2/accounts when it is false.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 108,
+      "end_line": 110,
+      "evidence_quote": "| /v2/accounts?online-only=true  | true       |\n| /v2/accounts                   | false      |",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search default query",
+      "description": "SearchForTransactions shall produce /v2/transactions?currency-greater-than=0 for the illustrated default inputs. Other zero-valued numeric inputs and empty string inputs shall be omitted from this query.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 117,
+      "end_line": 118,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search address",
+      "description": "SearchForTransactions shall serialize the supplied account as address before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 119,
+      "end_line": 119,
+      "evidence_quote": "/v2/transactions?address=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search address role",
+      "description": "SearchForTransactions shall serialize addressRole=sender as address-role=sender before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 120,
+      "end_line": 120,
+      "evidence_quote": "/v2/transactions?address-role=sender&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search after time",
+      "description": "SearchForTransactions shall serialize afterTime as after-time before currency-greater-than, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 121,
+      "end_line": 121,
+      "evidence_quote": "/v2/transactions?after-time=2019-10-13T07%3A20%3A50.52Z&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search asset filter",
+      "description": "SearchForTransactions shall serialize assetIndex=100 as asset-id=100 before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 122,
+      "end_line": 122,
+      "evidence_quote": "/v2/transactions?asset-id=100&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search before time",
+      "description": "SearchForTransactions shall serialize beforeTime as before-time before currency-greater-than, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 123,
+      "end_line": 123,
+      "evidence_quote": "/v2/transactions?before-time=2019-10-12T07%3A20%3A50.52Z&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search lower currency bound",
+      "description": "SearchForTransactions shall serialize currencyGreaterThan=12 as currency-greater-than=12.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 124,
+      "end_line": 124,
+      "evidence_quote": "/v2/transactions?currency-greater-than=12",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search upper currency bound",
+      "description": "SearchForTransactions shall append currency-less-than=10000000 for currencyLessThan=10000000.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 125,
+      "end_line": 125,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&currency-less-than=10000000",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search close-to exclusion",
+      "description": "SearchForTransactions shall append exclude-close-to=true when excludeCloseTo is true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 126,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&exclude-close-to=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search limit",
+      "description": "SearchForTransactions shall append limit=60 for limit=60.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 127,
+      "end_line": 127,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&limit=60",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search maximum round",
+      "description": "SearchForTransactions shall append max-round=52 for maxRound=52.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 128,
+      "end_line": 128,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&max-round=52",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search minimum round",
+      "description": "SearchForTransactions shall append min-round=51 for minRound=51.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 129,
+      "end_line": 129,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search note prefix",
+      "description": "SearchForTransactions shall serialize the supplied Base64 note prefix as note-prefix, encoding the trailing equals sign as %3D.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 130,
+      "end_line": 130,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&note-prefix=6gAVR0Nsv5Y%3D",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search exact round",
+      "description": "SearchForTransactions shall append round=102 for round=102.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 131,
+      "end_line": 131,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&round=102",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search signature type",
+      "description": "SearchForTransactions shall append sig-type=sig for sigType=sig.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 132,
+      "end_line": 132,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&sig-type=sig",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search transaction type",
+      "description": "SearchForTransactions shall append tx-type=acfg for txType=acfg.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 133,
+      "end_line": 133,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&tx-type=acfg",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search transaction ID",
+      "description": "SearchForTransactions shall append the supplied transaction identifier as txid.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 134,
+      "end_line": 134,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&txid=TDIO6RJWJIVDDJZELMSX5CPJW7MUNM3QR4YAHYAKHF3W2CFRTI7A",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search group ID",
+      "description": "SearchForTransactions shall serialize groupid as group-id, encoding plus, slash and equals characters as %2B, %2F and %3D respectively.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 135,
+      "end_line": 135,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&group-id=A62qVigWtWo0laUzcE1iZY8%2BKXWzK1vSkgwN%2FeKgvjc%3D",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header search minimum round",
+      "description": "SearchForBlockHeaders shall use /v2/block-headers and serialize minRound=51 as min-round=51, omitting the other illustrated zero-valued and empty inputs.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 142,
+      "end_line": 143,
+      "evidence_quote": "/v2/block-headers?min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header search maximum round",
+      "description": "SearchForBlockHeaders shall serialize maxRound=55 before minRound=51 as max-round=55&min-round=51.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 144,
+      "end_line": 144,
+      "evidence_quote": "/v2/block-headers?max-round=55&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header search limit",
+      "description": "SearchForBlockHeaders shall serialize limit=10 before minRound=51 as limit=10&min-round=51.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 145,
+      "end_line": 145,
+      "evidence_quote": "/v2/block-headers?limit=10&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header search pagination",
+      "description": "SearchForBlockHeaders shall serialize nextToken=token as next=token after min-round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 146,
+      "end_line": 146,
+      "evidence_quote": "/v2/block-headers?min-round=51&next=token",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header search before time",
+      "description": "SearchForBlockHeaders shall serialize beforeTime as before-time before min-round, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 147,
+      "end_line": 147,
+      "evidence_quote": "/v2/block-headers?before-time=2019-10-12T07%3A20%3A50.52Z&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header search after time",
+      "description": "SearchForBlockHeaders shall serialize afterTime as after-time before min-round, encoding timestamp colons as %3A.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 148,
+      "end_line": 148,
+      "evidence_quote": "/v2/block-headers?after-time=2019-10-13T07%3A20%3A50.52Z&min-round=51",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header proposer filter",
+      "description": "SearchForBlockHeaders shall serialize the supplied comma-separated proposer addresses as proposers, encoding the comma as %2C.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 149,
+      "end_line": 149,
+      "evidence_quote": "/v2/block-headers?proposers=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI%2C7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header expired filter",
+      "description": "SearchForBlockHeaders shall serialize the supplied comma-separated expired addresses as expired, encoding the comma as %2C.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 150,
+      "end_line": 150,
+      "evidence_quote": "/v2/block-headers?expired=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI%2C7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header absent filter",
+      "description": "SearchForBlockHeaders shall serialize the supplied comma-separated absent addresses as absent, encoding the comma as %2C.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 151,
+      "end_line": 151,
+      "evidence_quote": "/v2/block-headers?absent=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI%2C7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset search endpoint",
+      "description": "SearchForAssets shall produce /v2/assets without a query when limit and index are zero and creator, name and unit are empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 158,
+      "end_line": 159,
+      "evidence_quote": "| /v2/assets                                                                    | 0     | 0     |                                                            |           |          |",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset search identifier",
+      "description": "SearchForAssets shall serialize index=22 as asset-id=22.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 160,
+      "end_line": 160,
+      "evidence_quote": "/v2/assets?asset-id=22",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset search creator",
+      "description": "SearchForAssets shall serialize the supplied creator address as creator.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 161,
+      "end_line": 161,
+      "evidence_quote": "/v2/assets?creator=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset search limit",
+      "description": "SearchForAssets shall serialize limit=30 as limit=30.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 162,
+      "end_line": 162,
+      "evidence_quote": "/v2/assets?limit=30",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset search name",
+      "description": "SearchForAssets shall serialize name=assetname as name=assetname.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 163,
+      "end_line": 163,
+      "evidence_quote": "/v2/assets?name=assetname",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset search unit",
+      "description": "SearchForAssets shall serialize unit=unitname as unit=unitname.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 164,
+      "end_line": 164,
+      "evidence_quote": "/v2/assets?unit=unitname",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions rekey filter",
+      "description": "LookupAssetTransactions shall append rekey-to=true when rekeyTo is true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 172,
+      "end_line": 172,
+      "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&rekey-to=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Account transactions rekey filter",
+      "description": "LookupAccountTransactions shall append rekey-to=true when rekeyTo is true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 180,
+      "end_line": 180,
+      "evidence_quote": "/v2/accounts/PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI/transactions?currency-greater-than=0&rekey-to=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search authenticating address",
+      "description": "SearchAccounts shall serialize the authenticating address as auth-addr before currency-greater-than.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 188,
+      "end_line": 188,
+      "evidence_quote": "/v2/accounts?auth-addr=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI&currency-greater-than=0",
+      "kb_citations": []
+    },
+    {
+      "title": "Transaction search rekey filter",
+      "description": "SearchForTransactions shall append rekey-to=true when rekeyTo is true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 196,
+      "end_line": 196,
+      "evidence_quote": "/v2/transactions?currency-greater-than=0&rekey-to=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Application search identifier",
+      "description": "SearchForApplications shall produce /v2/applications?application-id=1234 for applicationID=1234.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 204,
+      "end_line": 205,
+      "evidence_quote": "| /v2/applications?application-id=1234 | 1234           |",
+      "kb_citations": []
+    },
+    {
+      "title": "Application lookup endpoint",
+      "description": "LookupApplications shall produce /v2/applications/1234 for applicationID=1234.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 213,
+      "end_line": 214,
+      "evidence_quote": "| /v2/applications/1234 | 1234           |",
+      "kb_citations": []
+    },
+    {
+      "title": "Application box lookup encoding",
+      "description": "LookupApplicationBoxByIDandName shall use /v2/applications/{application-id}/box with the supplied encoded box name as name. It shall encode colon, slash, plus and equals characters as %3A, %2F, %2B and %3D, preserving the supplied Base64 representation.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 222,
+      "end_line": 226,
+      "evidence_quote": "| /v2/applications/1234/box?name=b64%3AaGVsbG8%3D     | 1234           | b64:aGVsbG8=         |\n| /v2/applications/1234/box?name=b64%3A%2Fw%3D%3D     | 1234           | b64:/w==             |\n| /v2/applications/1234/box?name=b64%3A8J%2BSqQ%3D%3D | 1234           | b64:8J+SqQ==         |\n| /v2/applications/1234/box?name=b64%3AYS96           | 1234           | b64:YS96             |",
+      "kb_citations": []
+    },
+    {
+      "title": "Application boxes search endpoint",
+      "description": "SearchForApplicationBoxes shall use /v2/applications/{application-id}/boxes, omitting the query when max is zero and nextToken is empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 234,
+      "end_line": 235,
+      "evidence_quote": "| /v2/applications/1234/boxes                                     | 1234           | 0   |                  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Application boxes search limit",
+      "description": "SearchForApplicationBoxes shall serialize max=2 as limit=2.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 236,
+      "end_line": 236,
+      "evidence_quote": "/v2/applications/1234/boxes?limit=2",
+      "kb_citations": []
+    },
+    {
+      "title": "Application boxes pagination",
+      "description": "SearchForApplicationBoxes shall serialize nextToken as next after limit. Tokens containing colon or equals characters shall encode them as %3A or %3D respectively.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 237,
+      "end_line": 239,
+      "evidence_quote": "/v2/applications/1234/boxes?limit=2&next=b64%3AZ29vZEJveA%3D%3D",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs endpoint",
+      "description": "LookupApplicationLogsByID shall use /v2/applications/{application-id}/logs and omit the query when the illustrated numeric inputs are zero and string inputs are empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 247,
+      "end_line": 248,
+      "evidence_quote": "/v2/applications/1234/logs",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs limit",
+      "description": "LookupApplicationLogsByID shall serialize limit=4 as limit=4.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "limit=4",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs maximum round",
+      "description": "LookupApplicationLogsByID shall serialize maxRound=120 as max-round=120.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "max-round=120",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs minimum round",
+      "description": "LookupApplicationLogsByID shall serialize minRound=100 as min-round=100.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "min-round=100",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs pagination",
+      "description": "LookupApplicationLogsByID shall serialize nextToken=TOKEN as next=TOKEN.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "next=TOKEN",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs sender",
+      "description": "LookupApplicationLogsByID shall serialize the supplied sender address as sender-address.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "sender-address=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs transaction ID",
+      "description": "LookupApplicationLogsByID shall serialize the supplied transaction identifier as txid.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "txid=TDIO6RJWJIVDDJZELMSX5CPJW7MUNM3QR4YAHYAKHF3W2CFRTI7A",
+      "kb_citations": []
+    },
+    {
+      "title": "Application logs query order",
+      "description": "When all illustrated application log filters are supplied, their query order shall be limit, max-round, min-round, next, sender-address and txid.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 249,
+      "end_line": 249,
+      "evidence_quote": "/v2/applications/1234/logs?limit=4&max-round=120&min-round=100&next=TOKEN&sender-address=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI&txid=TDIO6RJWJIVDDJZELMSX5CPJW7MUNM3QR4YAHYAKHF3W2CFRTI7A",
+      "kb_citations": []
+    },
+    {
+      "title": "Account assets endpoint",
+      "description": "LookupAccountAssets shall use /v2/accounts/{account-id}/assets without a query when assetID and limit are zero, includeAll is false and next is empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 257,
+      "end_line": 258,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/assets",
+      "kb_citations": []
+    },
+    {
+      "title": "Account assets identifier filter",
+      "description": "LookupAccountAssets shall serialize assetID=123 as asset-id=123.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 259,
+      "end_line": 259,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/assets?asset-id=123",
+      "kb_citations": []
+    },
+    {
+      "title": "Account assets include-all",
+      "description": "LookupAccountAssets shall serialize includeAll=true as include-all=true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 260,
+      "end_line": 260,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/assets?include-all=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Account assets limit",
+      "description": "LookupAccountAssets shall serialize a supplied nonzero limit as limit, including the illustrated values 123 and 456.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 261,
+      "end_line": 263,
+      "evidence_quote": "asset-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account assets pagination",
+      "description": "LookupAccountAssets shall serialize next=def as next=def.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 262,
+      "end_line": 262,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/assets?next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account assets combined query",
+      "description": "LookupAccountAssets shall support the illustrated simultaneous filters in the order asset-id, include-all, limit and next.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 263,
+      "end_line": 263,
+      "evidence_quote": "asset-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created assets endpoint",
+      "description": "LookupAccountCreatedAssets shall use /v2/accounts/{account-id}/created-assets without a query when assetID and limit are zero, includeAll is false and next is empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 271,
+      "end_line": 272,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created assets identifier",
+      "description": "LookupAccountCreatedAssets shall serialize assetID=123 as asset-id=123.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 273,
+      "end_line": 273,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets?asset-id=123",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created assets include-all",
+      "description": "LookupAccountCreatedAssets shall serialize includeAll=true as include-all=true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 274,
+      "end_line": 274,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets?include-all=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created assets limit",
+      "description": "LookupAccountCreatedAssets shall serialize a supplied nonzero limit as limit, including the illustrated values 123 and 456.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 275,
+      "end_line": 277,
+      "evidence_quote": "asset-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created assets pagination",
+      "description": "LookupAccountCreatedAssets shall serialize next=def as next=def.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 276,
+      "end_line": 276,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets?next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created assets combined query",
+      "description": "LookupAccountCreatedAssets shall support the illustrated simultaneous filters in the order asset-id, include-all, limit and next.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 277,
+      "end_line": 277,
+      "evidence_quote": "asset-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account application local states endpoint",
+      "description": "LookupAccountAppLocalStates shall use /v2/accounts/{account-id}/apps-local-state without a query when applicationID and limit are zero, includeAll is false and next is empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 285,
+      "end_line": 286,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/apps-local-state",
+      "kb_citations": []
+    },
+    {
+      "title": "Account local states application filter",
+      "description": "LookupAccountAppLocalStates shall serialize applicationID=123 as application-id=123.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 287,
+      "end_line": 287,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/apps-local-state?application-id=123",
+      "kb_citations": []
+    },
+    {
+      "title": "Account local states include-all",
+      "description": "LookupAccountAppLocalStates shall serialize includeAll=true as include-all=true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 288,
+      "end_line": 288,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/apps-local-state?include-all=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Account local states limit",
+      "description": "LookupAccountAppLocalStates shall serialize a supplied nonzero limit as limit, including the illustrated values 123 and 456.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 289,
+      "end_line": 291,
+      "evidence_quote": "application-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account local states pagination",
+      "description": "LookupAccountAppLocalStates shall serialize next=def as next=def.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 290,
+      "end_line": 290,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/apps-local-state?next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account local states combined query",
+      "description": "LookupAccountAppLocalStates shall support the illustrated simultaneous filters in the order application-id, include-all, limit and next.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 291,
+      "end_line": 291,
+      "evidence_quote": "application-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created applications endpoint",
+      "description": "LookupAccountCreatedApplications shall use /v2/accounts/{account-id}/created-applications without a query when applicationID and limit are zero, includeAll is false and next is empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 299,
+      "end_line": 300,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-applications",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created applications identifier",
+      "description": "LookupAccountCreatedApplications shall serialize applicationID=123 as application-id=123.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 301,
+      "end_line": 301,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-applications?application-id=123",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created applications include-all",
+      "description": "LookupAccountCreatedApplications shall serialize includeAll=true as include-all=true.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 302,
+      "end_line": 302,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-applications?include-all=true",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created applications limit",
+      "description": "LookupAccountCreatedApplications shall serialize a supplied nonzero limit as limit, including the illustrated values 123 and 456.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 303,
+      "end_line": 305,
+      "evidence_quote": "application-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created applications pagination",
+      "description": "LookupAccountCreatedApplications shall serialize next=def as next=def.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 304,
+      "end_line": 304,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-applications?next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account created applications combined query",
+      "description": "LookupAccountCreatedApplications shall support the illustrated simultaneous filters in the order application-id, include-all, limit and next.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 305,
+      "end_line": 305,
+      "evidence_quote": "application-id=123&include-all=true&limit=456&next=def",
+      "kb_citations": []
+    },
+    {
+      "title": "Account search exclusion encoding",
+      "description": "For the exclude-only call, SearchAccounts shall serialize exclude as the sole query parameter, encoding commas as %2C. It shall support the illustrated values assets; assets,created-assets; and assets,created-assets,apps-local-state,created-apps.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 312,
+      "end_line": 315,
+      "evidence_quote": "/v2/accounts?exclude=assets%2Ccreated-assets%2Capps-local-state%2Ccreated-apps",
+      "kb_citations": []
+    },
+    {
+      "title": "Account lookup exclusion encoding",
+      "description": "LookupAccountByID shall serialize exclude as a query parameter, encoding commas as %2C. It shall support the illustrated values assets; assets,created-assets; and assets,created-assets,apps-local-state,created-apps.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 322,
+      "end_line": 325,
+      "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q?exclude=assets%2Ccreated-assets%2Capps-local-state%2Ccreated-apps",
+      "kb_citations": []
+    },
+    {
+      "title": "Application search creator",
+      "description": "SearchForApplications shall serialize the supplied creator address as creator in the /v2/applications query.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 334,
+      "end_line": 334,
+      "evidence_quote": "/v2/applications?creator=7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+      "kb_citations": []
+    },
+    {
+      "title": "Block header-only lookup",
+      "description": "LookupBlock shall append header-only=true when header is true and omit the parameter when header is empty.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 341,
+      "end_line": 343,
+      "evidence_quote": "| /v2/blocks/3                   | 3     |        |\n| /v2/blocks/3?header-only=true  | 3     | true   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Asset transactions default parameter omission",
+      "description": "LookupAssetTransactions shall omit the illustrated empty string inputs and zero-valued numeric inputs other than currencyGreaterThan from its default query.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 27,
+      "evidence_quote": "/v2/assets/0/transactions?currency-greater-than=0",
+      "kb_citations": []
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What query parameter and encoding should LookupAssetBalances use for a nonempty afterAddress? All supplied examples leave this input empty.",
+      "start_line": 12,
+      "end_line": 19
+    },
+    {
+      "question": "What path should LookupAssetTransactions produce when excludeCloseTo is true or false? The scenario declares this input, but all supplied asset transaction examples leave it empty.",
+      "start_line": 23,
+      "end_line": 42
+    }
+  ]
+}
