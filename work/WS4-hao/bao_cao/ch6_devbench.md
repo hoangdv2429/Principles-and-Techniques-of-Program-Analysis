@@ -1,10 +1,10 @@
 # Chương 6 (phần DevBench): đặc tả UT của công cụ BA tạo sinh trên tài liệu yêu cầu dạng PRD
 
-Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026 · AI (Claude Code) soạn nháp theo yêu cầu của Hào; Hào duyệt từng câu và chịu trách nhiệm bản cuối.
+Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026, rà soát dữ kiện 09/12/2026 · AI (Claude Code) soạn nháp theo yêu cầu của Hào; Hào duyệt từng câu và chịu trách nhiệm bản cuối.
 
 > **Ghi chú cho người điều phối (xoá khi ghép):**
-> 1. `BAN_GIAO.md` BG-01 xếp DevBench vào dữ liệu của **RQ1**, còn bảng chương (BG-11) giao phần DevBench cho **chương 6 (RQ4)**. Bản nháp viết để dùng được cho cả hai: mục 6.D.4 trả lời phần RQ4; mục 6.D.3 có tô đoạn trên thang RQ1, chương 5.1 có thể trích. Cần Duy chốt chỗ đặt.
-> 2. Loại bằng chứng ghi tạm là *mô tả*. Khi `EXPERIMENTS.md` (BG-02) có dòng DevBench thì sửa theo.
+> 1. `PLAN.md` mục 5 (BG-01) và `EXPERIMENTS.md` (dòng DevBench) xếp DevBench vào **RQ1**, là case study bổ sung; bảng chương (BAN_GIAO BG-11) vẫn giao phần DevBench cho **chương 6**. Bản nháp viết để dùng được cả hai chỗ: mục 6.D.3 có tô đoạn trên thang RQ1, chương 5.1 trích được; mục 6.D.4 nối sang RQ4. Cần Duy chốt đặt ở chương 5.1 hay giữ ở chương 6.
+> 2. Loại bằng chứng: *mô tả*, khớp `EXPERIMENTS.md` (08/12). Riêng gợi ý luật ở mục 6.D.4 là *sau khi xem số*. Đề nghị Duy thêm `work/WS4-hao/bao_cao/so_lieu.md` vào cột đầu ra của dòng DevBench.
 > 3. Mọi con số lấy từ [`so_lieu.md`](so_lieu.md), sinh bởi [`so_lieu.py`](so_lieu.py). Đánh số mục, bảng ở đây là tạm (6.D = phần DevBench).
 
 ## 6.D.1 Mục đích
@@ -65,7 +65,7 @@ Lượt *sau* của java_heap, theo cách đếm của JUnit: tổng 34 test, 22
 
 **Trên thang kết quả** (sinh → biên dịch → nối → thực thi → oracle): 52 ca được sinh; 12 ca dừng ở khâu **nối**, vì đặc tả gắn với thành phần code không có; 40 ca thực thi; 2 ca trượt ở khâu **oracle**; 38 ca đạt (95,0% số ca chạy).
 
-**Kết quả 1. Khâu hỏng chính là nối, không phải oracle.** Cả 12 ca không ánh xạ được đều thuộc java_heap. Đặc tả đòi các thành phần mà code không có: cấu trúc bên trong bước đo hiệu năng (TC-UT-0017, 0018), kho bản ghi thời gian và ràng buộc của bản ghi (0021 đến 0024), module so sánh hiệu năng và công cụ phân tích (0025 đến 0028), module mô tả và so sánh khả năng thao tác (0029, 0030). Code chỉ có hai heap và một lớp đo thời gian trả về bảng tên → thời gian. PRD có đòi đo và so sánh hiệu năng (ví dụ dòng 35: "Implement measurement methods to record the time of insert, delete, and meld operations"), nhưng công cụ biến các mục tiêu đó thành module chức năng có giao diện riêng, trong khi bản cài đặt tham chiếu không làm vậy. Trong 12 ca này, 7 ca vẫn đúng PRD (`co`), 3 ca thêm ràng buộc không có trong PRD (`khong`: bản ghi thiếu trường, thao tác "traversal", cấu trúc "Binary Search Tree"), 2 ca rơi vào chỗ PRD mơ hồ (`khong_ro`).
+**Kết quả 1. Khâu hỏng chính là nối, không phải oracle.** Cả 12 ca không ánh xạ được đều thuộc java_heap. Đặc tả đòi các thành phần mà code không có: cấu trúc bên trong bước đo hiệu năng (TC-UT-0017, 0018), kho bản ghi thời gian và ràng buộc của bản ghi (0021 đến 0024), module so sánh hiệu năng và công cụ phân tích (0025 đến 0028), module mô tả và so sánh khả năng thao tác (0029, 0030). Code chỉ có hai heap và một lớp đo thời gian trả về bảng tên → thời gian. PRD có đòi đo và so sánh hiệu năng (ví dụ dòng 35: "Implement measurement methods to record the time of insert, delete, and meld operations"), nhưng công cụ biến các mục tiêu đó thành module chức năng có giao diện riêng, trong khi bản cài đặt tham chiếu không làm vậy. Trong 12 ca này, 7 ca vẫn đúng PRD (`co`), 3 ca thêm ràng buộc không có trong PRD (`khong`, TC-UT-0022 đến 0024: kho bản ghi phải loại bản ghi thiếu trường, bản ghi có thao tác "traversal" và bản ghi có cấu trúc "Binary Search Tree"), 2 ca rơi vào chỗ PRD mơ hồ (`khong_ro`).
 
 **Kết quả 2. Hai ca trượt nằm đúng ở mâu thuẫn của PRD mà công cụ đã phát hiện.** TC-UT-0011 và TC-UT-0013 của idcenter kỳ vọng lệnh `idworker` với số lượng N sinh *đúng N ID*. Code sinh 2N (mỗi lượt ghi hai dòng `IdWorker1`, `IdWorker2`), nên test báo `expected: <100> but was: <200>`. PRD tự mâu thuẫn ở chỗ này: dòng 45 nói "generates a specified number of IDs", dòng 72 nói lệnh với 100 phải cho file 200 dòng. Truy vết trong kết quả của công cụ (`verifies` → `refines` → `realizes` → `derives_from`) đưa cả hai ca về đúng yêu cầu REQ-0017, và ở bước SRS công cụ đã nêu đúng mâu thuẫn này thành câu hỏi mở:
 
@@ -73,7 +73,7 @@ Lượt *sau* của java_heap, theo cách đếm của JUnit: tổng 34 test, 22
 
 Câu hỏi không được trả lời trong lượt chạy, nhưng đặc tả UT ở bước sau vẫn chọn một cách hiểu ("exactly N IDs") và để hai ca ở trạng thái `active`, không đánh dấu phụ thuộc câu hỏi mở. Vì PRD không phân xử được, hai ca này được gán `khong_ro`: trượt không chứng minh đặc tả sai, mà cho thấy đặc tả đã chốt một phía của mâu thuẫn.
 
-java_heap cho trường hợp ngược lại. Công cụ cũng hỏi PRD muốn thao tác xoá nào của Leftist Tree (câu hỏi mở số 1, ứng với PRD dòng 61 "Extract minimal and delete"), và lần này đặc tả UT giữ chỗ mở đó: TC-UT-0019, 0020 đo 5 tổ hợp thao tác, bỏ tổ hợp xoá của Leftist Tree; TC-UT-0029, 0030 ghi xoá của Leftist Tree là "unresolved". Cùng một công cụ, cùng một lượt chạy, câu hỏi mở lúc được mang xuống đặc tả UT, lúc bị chốt ngầm.
+java_heap cho trường hợp ngược lại. Công cụ cũng hỏi PRD muốn thao tác xoá nào của Leftist Tree (câu hỏi mở số 1, ứng với PRD dòng 61 "Extract minimal and delete"), và lần này đặc tả UT giữ chỗ mở đó: TC-UT-0019, 0020 đo 5 tổ hợp thao tác, bỏ tổ hợp xoá của Leftist Tree; TC-UT-0029 ghi xoá của Leftist Tree là "unresolved", TC-UT-0030 ghi là "remains open". Cùng một công cụ, cùng một lượt chạy, câu hỏi mở lúc được mang xuống đặc tả UT, lúc bị chốt ngầm.
 
 **Kết quả 3. "Đạt" gộp nhiều mức kiểm.** Trong 38 ca đạt, 16 ca dịch thẳng (`du`), 12 ca phải diễn giải (`dien_giai`), 10 ca chỉ kiểm được một phần kỳ vọng (`mot_phan`: 6 ở idcenter, 4 ở java_heap). Ở idcenter, các ca này kiểm lệnh dòng lệnh: test không quan sát được thành phần nào được gọi bên trong, và code không nhận ID cho trước, nên chỉ kiểm được tiền tố và dạng của từng dòng đầu ra. Ca `mot_phan` đạt là bằng chứng yếu hơn ca `du` đạt.
 
@@ -93,8 +93,8 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 - **Bước dịch do AI làm, một người kiểm.** Mức ánh xạ và nhãn `dac_ta_dung_prd` do AI đề xuất, Hào duyệt; không có người thứ hai gán nhãn độc lập, nên không có số đồng thuận. Người dịch khác có thể xếp một số ca `mot_phan` thành `khong_anh_xa` hoặc ngược lại.
 - **Quy ước đếm.** Ca `khong_anh_xa` được tính là không biên dịch, dù thực tế biên dịch được. Lượt *sau* của java_heap phải ghi đủ "tổng 34, bỏ qua 12, 22 chạy và đạt" (`DECISIONS.md`, 01/12/2026).
 - **Chưa có mutation.** Chỉ có độ phủ JaCoCo; không so được với KillComplete ở Req2Test-Bench.
-- **Kỳ vọng phụ thuộc quy ước.** Với java_heap TC-UT-0002 và 0005, lớp `Node` là private nên cây được dựng bằng chuỗi `insert`; kỳ vọng `[7, 4, 2, 9, 5]` suy ra được từ thuật toán leftist heap chuẩn, nhưng phụ thuộc quy ước không đổi nhánh khi npl bằng nhau.
-- **Phụ thuộc thời gian.** ID của idcenter phụ thuộc đồng hồ; TC-UT-0003, 0004 được sửa để chờ sang mili giây kế tiếp trước khi tạo instance mới (sửa lỗi dịch, không đổi kỳ vọng).
+- **Kỳ vọng phụ thuộc quy ước.** Với java_heap TC-UT-0002 và 0005, lớp `Node` là private nên cây được dựng bằng chuỗi `insert`; kỳ vọng `[7, 4, 2, 9, 5]` ban đầu được dò theo `merge()` của chính code. Khi đối chiếu (26/11/2026), dò bằng thuật toán leftist heap chuẩn cũng ra cùng cây, nên kỳ vọng suy ra được mà không cần code, nhưng vẫn phụ thuộc quy ước không đổi nhánh khi npl bằng nhau (`junit/java_heap/ghi_chu.csv`).
+- **Phụ thuộc thời gian.** ID của idcenter phụ thuộc đồng hồ; bản dịch đầu của TC-UT-0003, 0004 tạo instance mới ngay, nên kết quả phụ thuộc thời điểm chạy. Ngày 25/11/2026 hai ca được sửa để chờ sang mili giây kế tiếp trước khi tạo instance mới, vì một lần khởi động lại thật không xong trong cùng mili giây; kỳ vọng không đổi, và hai ca chuyển từ trượt sang đạt. Số trong chương là sau khi sửa (`junit/idcenter/ghi_chu.csv`).
 - **Đo không mù.** Lưu đã đọc README của Hào trước khi đo; số của Lưu do script riêng đọc thẳng JUnit XML và báo cáo JaCoCo.
 - **Benchmark công khai.** DevEval công khai, nên model có thể đã thấy các repo này khi huấn luyện. Công cụ chỉ nhận PRD, không nhận code, nên ảnh hưởng nếu có là lên cách hiểu PRD.
 
