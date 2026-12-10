@@ -12,6 +12,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from operations import before_call, DEADLINE
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parents[2]
@@ -42,11 +43,17 @@ def append(record):
 
 class GuardedLLM(adapter.CodexLLM):
     def generate(self, *, system, user, output, tool_name):
+        before_call()
         if time.time() > datetime.fromisoformat('2026-12-16T23:59:00+07:00').timestamp():
             raise adapter.LLMError('BG09 generation cutoff reached; do not extend without Hoàng')
         if HALT.exists():
             raise adapter.LLMError('BG09 feature halted; inspect halt.json before resume')
-        count = sum(1 for line in LEDGER.read_text().splitlines() if json.loads(line)['event']=='start') if LEDGER.exists() else 0
+        previous = [json.loads(line) for line in LEDGER.read_text().splitlines()] if LEDGER.exists() else []
+        starts = {r['attempt'] for r in previous if r['event']=='start'}
+        ends = {r['attempt'] for r in previous if r['event']=='end'}
+        if starts-ends:
+            raise adapter.LLMError('Incomplete prior BA call needs reconciliation; no new model call')
+        count = len(starts)
         if count >= 20:
             HALT.write_text(json.dumps(dict(reason='BA feature cap reached',attempts=count,stage=STAGE),indent=2)+'\n')
             raise adapter.LLMError('BG09 frozen BA cap: 20 calls per feature; stop and report Hoàng')
@@ -66,7 +73,16 @@ class GuardedLLM(adapter.CodexLLM):
         original_run = adapter.subprocess.run
 
         def capture(argv, *args, **kwargs):
-            p = original_run(argv,*args,**kwargs)
+            if argv[0] == adapter.CX:
+                if '--dangerously-bypass-approvals-and-sandbox' in argv or argv[argv.index('--sandbox')+1]!='read-only':
+                    raise RuntimeError('BA requires the existing read-only sandbox')
+                kwargs['timeout'] = min(kwargs.get('timeout',1800),max(1,DEADLINE-time.time()))
+            try:
+                p = original_run(argv,*args,**kwargs)
+            except adapter.subprocess.TimeoutExpired as exc:
+                for name,value in [('codex.stdout.partial',exc.stdout),('codex.stderr.partial',exc.stderr)]:
+                    (target/name).write_bytes(value if isinstance(value,bytes) else (value or '').encode())
+                raise
             if argv[0] == adapter.CX and 'exec' in argv:
                 (target/'codex.stdout.jsonl').write_text(p.stdout or '')
                 (target/'codex.stderr.log').write_text(p.stderr or '')
@@ -100,7 +116,12 @@ class GuardedLLM(adapter.CodexLLM):
                 if first.get('type') != 'session_meta' or '/mbcx-' not in meta.get('cwd',''):
                     continue
                 data = p.read_bytes()
-                events = [json.loads(l) for l in data.decode().splitlines() if l.strip()]
+                events = []
+                for line in data.decode().splitlines():
+                    try:
+                        events.append(json.loads(line))
+                    except ValueError:
+                        pass  # Keep the raw incomplete session; never fabricate its missing event.
                 if not any(e.get('type') == 'response_item' and e.get('payload',{}).get('role') == 'user'
                            and any(c.get('text') == prompt for c in e['payload'].get('content',[])) for e in events):
                     continue

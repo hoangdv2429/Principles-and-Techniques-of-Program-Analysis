@@ -1,5 +1,24 @@
 # BG-09 · Hồ sơ vận hành WS6
 
+**Tiếp tục 10/12 lúc 11 giờ:** đã fetch `origin/main` tới `2eaaf89` và kiểm các
+nhánh máy chính/PR #35; chưa thấy receipt G2 mới được công bố. Chỉ dẫn Hoàng lúc
+11:04 do Việt truyền đạt đã ghi nguồn trong `receipts/resume_20261210.json`.
+Đề xuất gối đầu ở `van_hanh_song_song_de_xuat.md` và patch chưa áp
+`operations_order.patch`; chưa tự coi là amendment đã được duyệt.
+
+Phần BA/task preparation vẫn hợp lệ theo bước 1–2 gốc và chạy độc lập receipt:
+`python3 -B work/WS6-viet/xac_nhan/bg09/unattended_prepare.py --detach`.
+Worker tmux `bg09-ws6-prepare`, lock chống chạy trùng, chỉ xử lý feature chưa done,
+resume stage dở từ checkpoint mà không tăng round/call cap, giữ sandbox read-only.
+Quota chỉ chờ cửa sổ tự nhiên theo metadata; không reset. Feature cần quyết định
+QA/ngân sách được giữ pending, các feature độc lập khác vẫn được chuẩn bị.
+Lỗi provider/hạ tầng chưa giải quyết hoặc quota không rõ reset thì dừng an toàn.
+Log: `logs/unattended/worker.log`, journal: `logs/unattended/events.jsonl`,
+checkpoint: `runs/prepare_checkpoint.json`. `runs/STOP` dừng trước model call tiếp.
+
+Lệnh sinh cũ hiện fail closed vì có flag bypass sandbox. Chưa sinh thêm nhánh/lô
+cho tới khi cấu hình an toàn và thứ tự gối đầu được kiểm, duyệt và ghi receipt.
+
 Người phụ trách: Trần Tuấn Việt (git viettt). Bắt đầu 09/12/2026, nhánh ws6-viet.
 AI ChatGPT hỗ trợ kiểm tra, viết script vận hành và lưu bằng chứng; BA sinh đặc tả
 theo cấu hình đóng băng. Việt chịu trách nhiệm review. Phân tích cuối và kiểm chứng

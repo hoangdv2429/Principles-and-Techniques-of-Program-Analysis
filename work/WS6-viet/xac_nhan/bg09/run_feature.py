@@ -56,10 +56,28 @@ def main(key):
         args = ['run',stage,'--project','PRJ-001']
         if stage=='brd':
             args += ['--input',str(ROOT/feature['intake'])]
+        stage_name = {'brd':'BRD','srs':'SRS','basic':'BASIC_DESIGN','detail':'DETAIL_DESIGN'}[stage]
+        paths = sorted((root/'projects/PRJ-001/runs').glob('*/team-summary.json'))
+        prior = [(p,json.loads(p.read_text())) for p in paths if json.loads(p.read_text())['stage']==stage_name]
+        if prior:
+            path, summary = prior[-1]
+            if summary['status']=='done':
+                (logs/(stage+'.ok')).write_text('Recovered completed '+summary['run_id']+'; no model call\n')
+                continue
+            if summary['status']!='escalated' or not any('model request failed' in str(e) for e in summary.get('escalations',[])):
+                print('BLOCK: BA business/QA checkpoint needs human decision',flush=True)
+                return 1
+            if (path.parent/'checkpoint.json').exists():
+                remaining = 3-summary['rounds']
+                if remaining<1:
+                    print('BLOCK: cannot expand the original BA round limit',flush=True)
+                    return 1
+                args += ['--resume',summary['run_id'],'--rounds',str(remaining)]
+            elif stage=='brd':
+                args += ['--reuse-intake']  # No valid draft exists; preserve intake, use remaining feature call budget.
         rc = command(stage,args)
         if rc:
             return rc
-        stage_name = {'brd':'BRD','srs':'SRS','basic':'BASIC_DESIGN','detail':'DETAIL_DESIGN'}[stage]
         summaries = [json.loads(p.read_text()) for p in sorted((root/'projects/PRJ-001/runs').glob('*/team-summary.json'))]
         matching = [r for r in summaries if r['stage']==stage_name]
         if not matching or matching[-1]['status']!='done':

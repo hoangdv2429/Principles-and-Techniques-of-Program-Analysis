@@ -1,5 +1,13 @@
 # BG-09 · Lượt xác nhận trên máy Việt
 
+Cập nhật phiên tiếp tục 10/12 sau 11:04: `origin/main` mới `2eaaf89` có đối chiếu
+kit máy chính, không có receipt sandbox mới cho lô đầu ở các nguồn đã kiểm.
+PR #35 chưa merge. Lưu căn cứ lời Hoàng do Việt truyền đạt, chưa coi là approval
+sửa giao thức. Đang đề nghị Hoàng duyệt gối đầu giữa lô và cấu hình sandbox an toàn.
+Phần chuẩn bị BA/task còn lại được chạy bằng worker checkpoint riêng; không sinh
+lại năm feature đã done, không sửa năm prediction gates hiện có. Xem checkpoint,
+journal và status.py để biết tiến độ thực, không suy từ dòng mô tả đầu phiên này.
+
 - Người chạy: Trần Tuấn Việt (git viettt), nhánh ws6-viet.
 - Khởi động kiểm tra 09/12/2026; phiên BA đầu từ 22:27:40 +07.
 - Protocol merge: `2e0602f2355704bf9ff83ddfbaa8d83fdef13a61` (PR #29).

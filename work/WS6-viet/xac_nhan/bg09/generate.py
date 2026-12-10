@@ -22,6 +22,8 @@ import gen
 
 
 def main(batch_name, arm, retry_missing=None):
+    if '--dangerously-bypass-approvals-and-sandbox' in gen.CODEX_ARGS:
+        raise RuntimeError('Legacy generation flags are blocked by the 10/12 security instruction; safe driver and operational amendment must be verified first. Existing predictions remain valid and must not be regenerated.')
     assert retry_missing in (None,'--retry-capacity-once')
     batch = next(b for b in json.loads((FROZEN/'schedule.json').read_text()) if b['batch']==batch_name)
     assert arm in batch['order']
