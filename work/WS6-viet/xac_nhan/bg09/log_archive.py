@@ -69,7 +69,8 @@ def validate_rows(rows):
             raise RuntimeError("Invalid archive path: "+n)
         seen.add(n)
 
-def verify(rows, directory=LOGS):
+def verify(rows, directory=None):
+    directory = LOGS if directory is None else directory
     validate_rows(rows)
     for group in GROUPS:
         name = group+"_logs.zip"
@@ -105,15 +106,41 @@ def restore():
                 count += 1
     print("Restored missing log files:", count)
 
+def reconcile_missing(old, items):
+    """Allow only the exact BA halt -> resumed marker transition, byte-for-byte.
+
+    The live halt marker must not be resurrected. All other disappeared paths
+    remain hard errors; a renamed marker must be in the same feature folder.
+    """
+    current = dict(items)
+    missing = []
+    for row in old:
+        name = row["path"]
+        if name in current:
+            continue
+        p = Path(name)
+        if len(p.parts)==3 and p.parts[0]=="ba" and p.name=="halt.json":
+            for n, path in current.items():
+                q = Path(n)
+                if q.parent != p.parent or not re.fullmatch(r"halt\.(quota|infrastructure)-resumed-\d+\.json", q.name):
+                    continue
+                data = checked(path,n)
+                if len(data)==row["bytes"] and sha(data)==row["sha256"]:
+                    print("Preserved renamed BA halt:",name,"->",n)
+                    break
+            else:
+                missing.append(name)
+        else:
+            missing.append(name)
+    if missing:
+        raise RuntimeError("Previously archived raw logs missing without verified rename: "+str(sorted(missing)[:5]))
+
 def refresh():
     old = load_manifest()
     if old:
         verify(old)
     items = sorted(raw())
-    names = {n for n,_ in items}
-    missing = {r["path"] for r in old} - names
-    if missing:
-        raise RuntimeError("Previously archived raw logs missing; restore first: "+str(sorted(missing)[:5]))
+    reconcile_missing(old, items)
     rows = []
     with tempfile.TemporaryDirectory(prefix="bg09-archives-", dir=HERE/"runs") as tmp:
         tmp = Path(tmp)
@@ -205,9 +232,16 @@ if __name__=="__main__":
     a.add_argument("--install",action="store_true")
     a.add_argument("--restore",action="store_true")
     a.add_argument("--verify",action="store_true")
+    a.add_argument("--refresh",action="store_true",help="Repack local logs offline; worker must be stopped")
     args=p.parse_args()
     if args.install: install()
     elif args.restore: restore()
+    elif args.refresh:
+        with contextlib.ExitStack() as stack:
+            for n in ("continuous.lock","unattended_prepare.lock"):
+                fp=stack.enter_context((HERE/"runs"/n).open("a"))
+                fcntl.flock(fp,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            refresh()
     else:
         rows=load_manifest()
         verify(rows)
