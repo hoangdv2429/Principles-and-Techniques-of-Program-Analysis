@@ -64,3 +64,4 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
   - `BG09-python-docx-b02-gates-initial-g4-20261210`: rc=0, 76 giây, 50/50 cặp xác định, cảnh báo 3/5 instance; survivor ở `survivors_g4.json`.
   - `BG09-python-docx-b03-gates-initial-g2-20261210`: rc=0, 52 giây, 5/5 pass.
   - `BG09-python-docx-b04-gates-initial-g2-20261210`: rc=0, 53 giây, 4/5 pass; `cmt-mutations.feature:7` là lỗi test (bước assert thất bại), không phải lỗi hạ tầng.
+  - `BG09-python-docx-b03-gates-initial-g4-20261210` (request gửi 22:20, commit `3f596dd`): rc=0, 79 giây, 50/50 cặp xác định, cảnh báo 1/5 instance (`txt-font-props.feature:62`, 8 mutant sống); dùng đúng bản đã qua cổng 2.
