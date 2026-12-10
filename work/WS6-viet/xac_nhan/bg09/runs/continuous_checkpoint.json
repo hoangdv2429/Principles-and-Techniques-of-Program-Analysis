@@ -1,28 +1,13 @@
 {
-  "status": "running_model_job",
-  "timestamp": "2026-12-10T14:53:10.241394+00:00",
+  "status": "running_BA",
+  "timestamp": "2026-12-10T14:57:19.012865+00:00",
   "pid": 2840604,
-  "job": {
-    "job_id": "python-docx-b04-gates-initial",
-    "batch": "python-docx-b04",
-    "arm": "gates",
-    "stage": "initial",
-    "ids": [
-      "python-docx/features/sty-style-props.feature:29",
-      "python-docx/features/cmt-mutations.feature:7",
-      "python-docx/features/sty-style-props.feature:151",
-      "python-docx/features/txt-parfmt-props.feature:118",
-      "python-docx/features/sty-latent-props.feature:63"
-    ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-gates-initial.tasks.jsonl",
-    "task_sha256": "5a3c02ff291f35861233489fa4ca63ee25fbb2727b4e66b7937f06dda43bcfd8",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-initial"
-  },
+  "feature": "algorand-sdk--v2indexerclient_paths",
   "batches": {
     "python-docx-b01": "waiting_G4_recheck",
     "python-docx-b02": "waiting_G4",
     "python-docx-b03": "waiting_G2",
-    "python-docx-b04": "ready_initial",
+    "python-docx-b04": "waiting_G2",
     "algorand-sdk-b01": "waiting_BA",
     "algorand-sdk-b02": "waiting_BA",
     "algorand-sdk-b03": "waiting_BA",
