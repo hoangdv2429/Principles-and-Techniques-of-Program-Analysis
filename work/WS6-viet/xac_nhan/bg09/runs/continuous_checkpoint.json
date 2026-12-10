@@ -1,8 +1,7 @@
 {
-  "status": "running_BA",
-  "timestamp": "2026-12-10T15:31:06.294333+00:00",
+  "status": "waiting_receipts",
+  "timestamp": "2026-12-10T15:31:13.792160+00:00",
   "pid": 2860144,
-  "feature": "algorand-sdk--v2indexerclient_paths",
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "waiting_G2_after_G4",
@@ -12,5 +11,9 @@
     "algorand-sdk-b02": "waiting_BA",
     "algorand-sdk-b03": "waiting_BA",
     "algorand-sdk-b04": "waiting_BA"
-  }
+  },
+  "feature_errors": {
+    "algorand-sdk--v2indexerclient_paths": "BA QA/round checkpoint requires owner review: algorand-sdk--v2indexerclient_paths"
+  },
+  "batch_errors": {}
 }
