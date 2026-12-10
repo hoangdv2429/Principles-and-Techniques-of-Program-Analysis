@@ -30,3 +30,7 @@ python3 -B work/WS6-viet/xac_nhan/preflight.py work/WS6-viet/xac_nhan/approval.j
 ```
 
 Các số trong test pipeline là dữ liệu kiểm mã, không phải kết quả BG-09. `test_operations.py` kiểm receipt thực b01 không sinh lại/gửi trùng, cùng các trường hợp sample sai, hash sai, survivor thiếu warning và dropped không được thành kill.
+
+## Compact log publication
+
+Fresh checkout: run `python3 -B work/WS6-viet/xac_nhan/bg09/log_archive.py --restore` before preflight/resume. Original raw paths remain local; publisher refreshes three archives at checkpoints. See logs/README.md. Do not remove STOP until offline checks pass.

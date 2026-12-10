@@ -36,6 +36,8 @@ def commit_push(label):
         raise RuntimeError('Publication only on ws6-viet')
     if git('diff','--cached','--name-only').stdout.strip():
         raise RuntimeError('Existing staged changes must be preserved')
+    from log_archive import refresh
+    refresh()
     paths=git('ls-files','--cached','--others','--exclude-standard','-z','--',str(HERE.relative_to(ROOT))).stdout.split('\0')
     forbidden={'auth.json','codex-home','.env','.git','.masterba'}
     patterns=[rb'\bsk-[A-Za-z0-9_-]{30,}',rb'\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}',rb'-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----']
