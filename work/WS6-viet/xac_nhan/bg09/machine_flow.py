@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 from operations import HERE, ROOT, now, write_json
 from publish import sha
+from effective_schedule import input_path
 
 FROZEN=HERE.parent
 
@@ -129,6 +130,8 @@ def request(batch,stage,point,pred,ids,project):
         r['command']=['.venv/bin/req2test','evaluate','--predictions',r['predictions']['path'],'--project',project,'--instances',r['ids']['path'],'--run-id',r['run_id'],'--metrics','exec']
     else:
         r['command']=['.venv/bin/python','-I','work/WS1-hoang/bg09-may-chinh/slice_eval.py','--predictions',r['predictions']['path'],'--project',project,'--instances',r['ids']['path'],'--sample',r['sample']['path'],'--run-id',r['run_id'],'--receipt','work/WS1-hoang/bg09-may-chinh/runs/'+r['run_id']+'/receipt_g4.json']
+        sample={v['instance_id']:v['mutant_ids'] for v in json.loads((FROZEN/'mutant_sample.json').read_text())['rows']}
+        r['sampled_mutant_ids']={i:sample[i] for i in ids}
         r['note']='Exactly frozen S_i, not full mutation. Return outcome per pair and survivor location/diff if warning.'
     fixed_file(p,r);r=dict(r,_request_name=p.name);return r,p
 
@@ -174,7 +177,7 @@ def full_requests(batch):
     name=batch['batch'];project=name.rsplit('-b',1)[0];out=[]
     locks={arm:HERE/'predictions/final'/name/arm/'lock.json' for arm in batch['order']}
     if not all(p.exists() for p in locks.values()):return out
-    ids=HERE/'inputs'/(name+'.ids')
+    ids=input_path(batch,'.ids')
     if ids.read_text().splitlines()!=batch['instances']:raise RuntimeError('Final IDs changed')
     for arm,p in locks.items():
         d=json.loads(p.read_text());pred=ROOT/d['predictions_path']
@@ -200,6 +203,7 @@ def advance(batch):
     name=batch['batch'];project=name.rsplit('-b',1)[0];base=HERE/'inputs'/(name+'.Aplus.tasks.jsonl');pending=[]
     if not base.exists():return None,pending,'waiting_BA'
     tasks=rows(base)
+    if [r['instance_id'] for r in tasks]!=batch['instances']:raise RuntimeError('Effective task IDs mismatch')
     for arm in batch['order']:
         final=HERE/'predictions/final'/name/arm/'lock.json'
         if final.exists():
@@ -231,7 +235,7 @@ def advance(batch):
             passed-=needs;passed|={r['instance_id'] for r in checked[1]['instances'] if r['classification']=='pass'}
         if not passed:lock(name,'gates',candidates,'G2 failed after bounded repair');continue
         point='after-g2' if needs else 'initial'
-        sample_pred=pred if not needs and len(passed)==5 else candidate_file(name,'g4-'+point,[candidates[i] for i in batch['instances'] if i in passed])
+        sample_pred=pred if not needs and len(passed)==len(batch['instances']) else candidate_file(name,'g4-'+point,[candidates[i] for i in batch['instances'] if i in passed])
         sample,p=request(name,'g4',point,sample_pred,[i for i in batch['instances'] if i in passed],project);pending.append(p);g4=receipt(sample)
         if not g4:return None,pending,'waiting_G4'
         warned={r['instance_id']:r for r in g4[1]['instances'] if r['warning']}

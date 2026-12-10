@@ -34,3 +34,7 @@ Các số trong test pipeline là dữ liệu kiểm mã, không phải kết qu
 ## Compact log publication
 
 Fresh checkout: run `python3 -B work/WS6-viet/xac_nhan/bg09/log_archive.py --restore` before preflight/resume. Original raw paths remain local; publisher refreshes three archives at checkpoints. See logs/README.md. Do not remove STOP until offline checks pass.
+
+## 10/12 evening: direct unattended resume
+
+Start from the human operator's terminal, not an interactive Codex chat. After checking the stopped worker and offline tests, remove STOP intentionally and launch the existing tmux command. No model, sandbox, worker count, cutoff, prompt or repair limit change. Ready executable jobs in frozen batch order take priority, then BA. Poll independent receipts despite blocked features. Record quota wait separately; use STOP-aware natural 90%/97% guard at each BA call and executable-job launch. The original one-worker batch driver can process multiple instances in a launch: proactive quota control is job-boundary, not per-instance. Actual quota errors are quarantined/reconciled as before; natural resume only with reliable metadata. Unknown failure stays blocked. Two IDs excluded by explicit Hoang decision PR #38 comment 7582074200; original 40 IDs and schedule unchanged, operational target 38 pairs / 76 initial predictions. Restore raw logs before fresh-checkout resume. Offline tests must pass before launch.

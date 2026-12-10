@@ -17,6 +17,7 @@ from collect_receipts import collect
 from machine_flow import advance,rows,lock,full_requests
 from model_jobs import execute
 import unattended_prepare as ba
+from effective_schedule import schedule as effective_schedule, active_features, EXCLUDED, FEATURE
 
 
 def state(status,**kwargs):
@@ -24,7 +25,7 @@ def state(status,**kwargs):
 
 
 def report(batch_states):
-    schedule=ba.read(HERE.parent/'schedule.json');features=ba.read(HERE/'inputs/provenance.json')
+    schedule=effective_schedule();features=ba.read(HERE/'inputs/provenance.json')
     counts={}
     for b in schedule:
         arms={}
@@ -42,7 +43,8 @@ def report(batch_states):
         feature_status[f['key']]=dict(complete=ba.completed(f['key']),calls=sum(r.get('event')=='start' for r in ledger),
             stages={s:(folder/(s+'.ok')).exists() for s in ba.STAGES},halt=ba.read(halt) if halt.exists() else None)
     data=dict(timestamp=now(),BA_complete=sum(ba.completed(f['key']) for f in features),BA_total=len(features),features=feature_status,
-        initial_complete=sum(sum(v['initial'].values()) for v in counts.values()),initial_total=80,
+        initial_complete=sum(sum(v['initial'].values()) for v in counts.values()),initial_total=76,original_initial_total=80,
+        BA_active_total=len(active_features(features)),excluded_instances=EXCLUDED,excluded_feature=FEATURE,
         batches=counts,quota=quota(),repairs={s:sum(len(rows(p)) for p in (HERE/'predictions/jobs').glob('*-gates-'+s+'/predictions.jsonl')) for s in ('g2','g4')})
     write_json(HERE/'runs/live_status.json',data)
     return data
@@ -56,9 +58,11 @@ def publish_pending(requests,label):
         # The original G2 handoff predates the delivery ledger. A valid receipt proves delivery.
         if r['stage'] in ('g2','g4') and receipt(dict(r,_request_name=p.name)):continue
         if not (HERE/'receipts/deliveries'/(p.stem+'.json')).exists():pending.append(p)
-    if not pending:return
+    if not pending:return False
     commit=commit_push(label)
-    for p in pending:deliver(p,commit)
+    delivered=[deliver(p,commit) for p in pending]
+    if any(delivered):commit_push('record request delivery receipts')
+    return not all(delivered)
 
 
 def main(once=False):
@@ -86,7 +90,7 @@ def main(once=False):
                 probes.append(dict(project=project,timestamp=now(),argv=argv,rc=p.returncode,seconds=time.time()-start,log=str(log.relative_to(ROOT))))
                 if p.returncode:raise RuntimeError('Existing runtime probe failed: '+project)
             write_json(HERE/'receipts'/('runtime_resume_'+str(time.time_ns())+'.json'),probes)
-        schedule=ba.read(HERE.parent/'schedule.json');features=ba.read(HERE/'inputs/provenance.json')
+        schedule=effective_schedule();features=active_features(ba.read(HERE/'inputs/provenance.json'))
         feature_errors={};batch_errors={};last_fetch=0;last_wait=None
         try:
             while time.time()<DEADLINE:
@@ -119,10 +123,19 @@ def main(once=False):
                     except Exception as exc:
                         batch_errors[b['batch']]=str(exc);statuses[b['batch']]='blocked: '+str(exc)
                         event('batch_blocked',batch=b['batch'],error=str(exc))
-                publish_pending(pending,'handoff ready gate requests')
+                delivery_pending=publish_pending(pending,'handoff ready gate requests')
                 report(statuses)
                 if once:
                     state('offline_plan_only',batches=statuses,model_jobs=jobs,feature_errors=feature_errors,batch_errors=batch_errors);return
+                # Ready executable jobs take priority, in effective schedule order.
+                if jobs:
+                    j=jobs[0];state('running_model_job',job=j,batches=statuses)
+                    result=execute(j)
+                    commit_push('checkpoint '+j['job_id']+' '+result['status'])
+                    if result['status']=='blocked':batch_errors[j['batch']]=str(result.get('errors') or result.get('error'))
+                    if result['status']=='quota' and not result.get('natural_resume_at'):
+                        raise RuntimeError('Provider quota; checkpoint saved, natural reset time unavailable')
+                    continue
                 # Resume interrupted BA before new features; no completed stage is repeated.
                 remaining=[f for f in features if not ba.completed(f['key']) and f['key'] not in feature_errors]
                 remaining.sort(key=lambda f:not (HERE/'logs/ba'/f['key']/'attempts.jsonl').exists())
@@ -131,7 +144,8 @@ def main(once=False):
                     try:
                         ba.handle_halt(key)
                         rc=ba.run('run_feature.py',key)
-                        if rc and ba.handle_halt(key):rc=ba.run('run_feature.py',key)
+                        while rc and ba.handle_halt(key):
+                            rc=ba.run('run_feature.py',key)
                         if rc or not ba.completed(key):
                             if (HERE/'logs/ba'/key/'halt.json').exists():ba.handle_halt(key)
                             raise ba.FeatureDecision('BA QA/round checkpoint requires owner review: '+key)
@@ -142,23 +156,14 @@ def main(once=False):
                         raise RuntimeError('BA '+key+': '+str(exc)) from exc
                     commit_push('checkpoint BA '+key)
                     continue
-                if jobs:
-                    j=jobs[0];state('running_model_job',job=j,batches=statuses)
-                    result=execute(j)
-                    commit_push('checkpoint '+j['job_id']+' '+result['status'])
-                    if result['status']=='blocked':batch_errors[j['batch']]=str(result.get('errors') or result.get('error'))
-                    if result['status']=='quota' and not result.get('natural_resume_at'):
-                        raise RuntimeError('Provider quota; checkpoint saved, natural reset time unavailable')
-                    continue
-                state('waiting_receipts' if pending else 'no_remaining_legal_model_job',batches=statuses,
+                waiting = delivery_pending or any(s.startswith('waiting_G') for s in statuses.values())
+                state('waiting_receipts' if waiting else 'no_remaining_legal_model_job',batches=statuses,
                       feature_errors=feature_errors,batch_errors=batch_errors)
-                signature=json.dumps([statuses,feature_errors,batch_errors],sort_keys=True)
+                signature=json.dumps([statuses,feature_errors,batch_errors,delivery_pending],sort_keys=True)
                 if signature!=last_wait:
                     commit_push('save waiting checkpoint');last_wait=signature
-                if all(s=='both_arms_locked' for s in statuses.values()):return
-                if feature_errors or batch_errors:
-                    # All independent legal work was attempted before reporting these blockers.
-                    return
+                if all(s=='both_arms_locked' for s in statuses.values()) and not delivery_pending:return
+                if not waiting:return
                 time.sleep(30)
             raise RuntimeError('Frozen generation cutoff reached')
         except Exception as exc:
@@ -191,6 +196,8 @@ if __name__=='__main__':
     elif a.status:
         checkpoint=HERE/'runs/continuous_checkpoint.json'
         print(checkpoint.read_text() if checkpoint.exists() else 'No continuous checkpoint')
+        wait=HERE/'runs/quota_wait.json'
+        if wait.exists():print(wait.read_text())
         processes=subprocess.check_output(['ps','-eo','pid,ppid,etime,args'],text=True)
         for line in processes.splitlines():
             if any(s in line for s in ('bg09/continuous.py','bg09/run_feature.py','bg09/ba_guard.py','tools/overnight/drive.py')):
@@ -198,6 +205,7 @@ if __name__=='__main__':
         print(subprocess.run(['tmux','list-sessions'],capture_output=True,text=True).stdout)
     elif a.detach:
         name='bg09-ws6-continuous'
+        if (HERE/'runs/STOP').exists():raise RuntimeError('Operator STOP is set; remove only when intentionally resuming')
         if subprocess.run(['tmux','has-session','-t',name],capture_output=True).returncode==0:print('Already running: '+name)
         else:
             (HERE/'logs/unattended').mkdir(exist_ok=True)

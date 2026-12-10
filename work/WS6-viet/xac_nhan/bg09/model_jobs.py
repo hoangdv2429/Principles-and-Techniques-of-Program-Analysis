@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 from operations import HERE, ROOT, DEADLINE, now, write_json, event, before_call
 from async_activation import require_activation
+from effective_schedule import schedule as effective_schedule
 
 sys.path.insert(0,str(ROOT/'tools/overnight'))
 import gen
@@ -46,11 +47,12 @@ def execute(job):
             return dict(state,status='blocked',error='Predictions without completed quota/provenance processing: reconcile, do not rerun')
         return state
     if state['status']=='quota':
-        from operations import quota, natural_wait_until, wait_naturally
-        until=state.get('natural_resume_at') or natural_wait_until(quota())
+        from operations import quota, quota_failure_resume_at, wait_naturally
+        until=state.get('natural_resume_at') or quota_failure_resume_at(quota(), state.get('started_at'))
         if until is None:
             return dict(state,status='blocked',error='Quota: no trustworthy natural reset time; preserve checkpoint')
         wait_naturally(until,'resume interrupted generation after natural quota window')
+        state.pop('natural_resume_at',None)
     before_call()
     if state['rounds']:
         snapshot=out/'attempts'/f'round-{state["rounds"]:02d}'
@@ -78,7 +80,7 @@ def execute(job):
         except (ValueError,KeyError):pass
     # The frozen 80+80 design slots exclude documented quota/infra retry calls.
     # Do not silently consume a repair slot for an allowed failed-provider retry.
-    schedule=json.loads((HERE.parent/'schedule.json').read_text())
+    schedule=effective_schedule()
     batch=next(b for b in schedule if b['batch']==job['batch'])
     if not set(expected)<=set(batch['instances']) or job['arm'] not in ('control','gates'):
         raise RuntimeError('Job outside frozen sample')
@@ -90,30 +92,35 @@ def execute(job):
         slots[kind].update((i,d['arm'],d['stage']) for i in d['ids'])
     if any(len(s)>80 for s in slots.values()):raise RuntimeError('Frozen 80 initial / 80 repair slots exceeded')
     state['rounds']+=1
-    write_json(cp,dict(state,status='running',started_at=now(),pid=os.getpid()))
+    attempt_started=now()
+    state['started_at']=attempt_started
     logdir=HERE/'logs/jobs'/job['job_id'];logdir.mkdir(parents=True,exist_ok=True)
     label='BG09-'+job['job_id']
     os.environ['CODEX_HOME']=str(ROOT/'codex-home')
     gen.CODEX_HOME=ROOT/'codex-home'
     gen.MAX_NONQUOTA_RETRIES=0
-    original=subprocess.call;launches=[]
+    original=subprocess.call;original_throttle=gen.throttle;launches=[]
 
     def call(argv,**kwargs):
         argv=list(argv)
         if str(ROOT/'tools/overnight/drive.py') not in argv:
             raise RuntimeError('Only the frozen original TH driver is allowed')
+        before_call()
+        write_json(cp,dict(state,status='running',started_at=attempt_started,pid=os.getpid()))
         index=argv.index('--');argv[index:index]=['--timeout',str(min(1800,max(1,int(DEADLINE-time.time()))))]
         launches.append(dict(timestamp=now(),argv=argv))
         return original(argv,**kwargs)
 
     gen.subprocess.call=call
+    # Preserve the driver and its sandbox; use the BG09 STOP-aware natural throttle.
+    gen.throttle=lambda *args: before_call()
     gen_args=[str(ROOT/'tools/overnight/gen.py'),'--branch','Aplus','--tasks',str(task),'--out',str(out),
               '--workers','1','--label',label,'--logdir',str(logdir),'--max-resets','0']
     old_argv=sys.argv;sys.argv=gen_args;started=time.time()
     try:
         rc=gen.main()
     finally:
-        sys.argv=old_argv;gen.subprocess.call=original
+        sys.argv=old_argv;gen.subprocess.call=original;gen.throttle=original_throttle
     mapping=gen.ws_map(logdir/(label+'.run_agent.log'))
     captured=[]
     for src in (ROOT/'codex-home/sessions').rglob('*.jsonl'):
@@ -152,7 +159,7 @@ def execute(job):
         state.update(status='quota' if quota_failure else ('retry_ready' if retryable else 'blocked'),
                      missing=sorted(missing),errors=errors,pid=None)
         if quota_failure:
-            from operations import quota,natural_wait_until
-            state['natural_resume_at']=natural_wait_until(quota())
+            from operations import quota,quota_failure_resume_at
+            state['natural_resume_at']=quota_failure_resume_at(quota(),attempt_started)
     write_json(cp,state);event('model_job_checkpoint',job_id=job['job_id'],status=state['status'])
     return state

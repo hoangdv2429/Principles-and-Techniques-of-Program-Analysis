@@ -70,8 +70,9 @@ def handle_halt(key):
         raise FeatureDecision('BA feature reached frozen 20-call cap: '+key)
     if 'TimeoutExpired' in message:
         raise FeatureDecision('BA timeout: preserve partial artefact; do not regenerate: '+key)
-    if 'quota' in message.lower() or 'usage_limit' in message.lower():
-        until = natural_wait_until(quota())
+    if any(s in message.lower() for s in ('quota','usage_limit','usage limit','hit your usage','429 too many')):
+        from operations import quota_failure_resume_at
+        until = quota_failure_resume_at(quota(), halt.get('timestamp'))
         if until is None:
             raise RuntimeError('Quota failure without trustworthy natural reset time: '+key)
         wait_naturally(until, 'BA provider quota; preserve original stopped run')

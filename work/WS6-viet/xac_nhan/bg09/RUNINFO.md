@@ -1,5 +1,7 @@
 # BG-09 · Lượt xác nhận trên máy Việt
 
+**Cập nhật 10/12 tối (chưa chạy model):** Hoàng xác nhận G4 b01 có 50/50 outcome xác định, 3/5 cảnh báo; sửa G4 tối đa một lần cho đúng ba ID, rồi G2 và đúng S_i. Nguồn [PR #38 comment 7582074200](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7582074200), receipt nguồn commit ff6940b trên WS1 (runner nhập và kiểm hash). Hoàng giữ cap BA 20 cho v2algodclient_responses; hai ID :55 (b01), :95 (b03) ghi BA không hoàn tất trong trần, không sinh cả hai nhánh, không chọn thay. Mẫu gốc 40 giữ nguyên; 38 cặp vận hành / 76 prediction ban đầu; hai lô còn 4 ID. Chi phí BA vẫn tính và báo riêng, không coi hai ID là pass hoặc kill. Ledger adapter snapshot 20 dòng: 336492 input và 31816 output token (chưa đối chiếu token_count cuối phiên, không dùng làm số chính thức). Quyết định nguyên văn trong receipts/owner_ba_cap_decision_20261210.json. Sửa runner điều phối, không chạy thực nghiệm, không sửa giao thức đóng băng hay cấu hình quyền. AI hỗ trợ code; Việt kiểm thử và tự khởi chạy.
+
 **Runner liên tục từ 14:48 ngày 10/12:** tmux `bg09-ws6-continuous`; hướng dẫn
 và lệnh resume ở `VAN_HANH_RESUME.md`. `runs/continuous_checkpoint.json` và
 `runs/live_status.json` là trạng thái cập nhật, các số bên dưới là snapshot có
