@@ -1,7 +1,29 @@
 {
-  "status": "blocked",
-  "timestamp": "2026-12-10T08:40:22.107152+00:00",
-  "pid": 2764728,
-  "error": "Operator STOP; checkpoint preserved",
-  "pid_exited": true
+  "status": "running_model_job",
+  "timestamp": "2026-12-10T14:42:55.742693+00:00",
+  "pid": 2840604,
+  "job": {
+    "job_id": "python-docx-b01-gates-g4",
+    "batch": "python-docx-b01",
+    "arm": "gates",
+    "stage": "g4",
+    "ids": [
+      "python-docx/features/sty-style-props.feature:51",
+      "python-docx/features/tbl-row-props.feature:40",
+      "python-docx/features/cmt-props.feature:7"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b01-gates-g4.tasks.jsonl",
+    "task_sha256": "978782b029f8a3dc3b92043f7cbe0300d4411afb6c2f6c8e32b2cdaa23994e33",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b01-gates-g4"
+  },
+  "batches": {
+    "python-docx-b01": "ready_G4_repair",
+    "python-docx-b02": "ready_initial",
+    "python-docx-b03": "ready_initial",
+    "python-docx-b04": "ready_initial",
+    "algorand-sdk-b01": "waiting_BA",
+    "algorand-sdk-b02": "waiting_BA",
+    "algorand-sdk-b03": "waiting_BA",
+    "algorand-sdk-b04": "waiting_BA"
+  }
 }
