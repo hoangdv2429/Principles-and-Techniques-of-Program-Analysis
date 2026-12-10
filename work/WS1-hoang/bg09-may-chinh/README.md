@@ -65,3 +65,10 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
   - `BG09-python-docx-b03-gates-initial-g2-20261210`: rc=0, 52 giây, 5/5 pass.
   - `BG09-python-docx-b04-gates-initial-g2-20261210`: rc=0, 53 giây, 4/5 pass; `cmt-mutations.feature:7` là lỗi test (bước assert thất bại), không phải lỗi hạ tầng.
   - `BG09-python-docx-b03-gates-initial-g4-20261210` (request gửi 22:20, commit `3f596dd`): rc=0, 79 giây, 50/50 cặp xác định, cảnh báo 1/5 instance (`txt-font-props.feature:62`, 8 mutant sống); dùng đúng bản đã qua cổng 2.
+
+### Chấm full pool (KC chính thức)
+
+- `full_receipt.py <request.json> <run_dir_th> <log_dir> <out_dir>`: chép nguyên `instances.jsonl`, `exec.jsonl`, `mutation.baseline.jsonl`, `summary.json` của harness, gộp outcome từng cặp (instance, mutant) vào `mutation.jsonl`, ghi `receipt_full.json` (lệnh, rc, thời gian, hash đầu vào kiểm lại, tóm tắt từng instance, chi phí máy các lượt cổng cùng lô và nhánh tách khỏi lượt full). Không tính chỉ số chính (G_i trừ S_i): việc của Việt, Duy kiểm độc lập.
+- Kèm `report.txt` là output của `req2test report --run-id <run-id>` theo `report_command` trong request.
+- 10/12: `BG09-python-docx-b01-gates-final-20261210` và `BG09-python-docx-b01-control-final-20261210`, theo `requests/python-docx-b01-{gates,control}-full.json` (commit `109f41a` của `ws6-viet`, worktree tạm như trên), chạy tuần tự. Trước khi chạy đã kiểm: hash 6 đầu vào và `final_lock` khớp; bản cuối gates gồm 3 instance sau sửa (trùng bản đã qua G2/G4 sau sửa) và 2 instance bản đầu; control khác bản gates đầu ở cả 5 instance (độ giống dòng 0,47–0,74). Mỗi lượt rc=0, khoảng 210 giây, 645 cặp. Outcome 50 cặp S_i của gates trong lượt full khớp 50/50 với các receipt cổng 4 (không có mâu thuẫn sample/full).
+- Script lặp gọi nhầm `g2_receipt.py` sau lượt full (KeyError `static_input`, không ghi file). Receipt full lập lại bằng `full_receipt.py`.
