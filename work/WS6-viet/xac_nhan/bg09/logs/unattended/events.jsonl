@@ -22,3 +22,4 @@
 {"timestamp": "2026-12-10T08:07:08.516773+00:00", "kind": "receipt_refresh", "refs": ["origin/main", "origin/ws1-hoang", "origin/ws1-hoang-bg09", "origin/ws1-hoang-bg09-b01", "origin/ws1-hoang-rq4"], "imported": []}
 {"timestamp": "2026-12-10T08:15:46.028156+00:00", "kind": "quota_wait_start", "until": 1796900646, "reason": "existing 90%/97% throttle; natural window only", "manual_resets": 0}
 {"timestamp": "2026-12-10T08:40:16.211770+00:00", "kind": "feature_decision_required", "feature": "algorand-sdk--v2indexerclient_paths", "error": "BA QA/round checkpoint requires owner review: algorand-sdk--v2indexerclient_paths"}
+{"timestamp": "2026-12-10T08:40:19.211480+00:00", "kind": "continuous_blocked", "error": "Operator STOP; checkpoint preserved"}
