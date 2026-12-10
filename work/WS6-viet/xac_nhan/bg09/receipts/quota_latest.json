@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-09T15:33:12.650Z",
+  "session": "rollout-2026-12-09T22-32-25-01a25b6f-37d5-7952-a762-9c1652c53b6c.jsonl",
+  "rate_limits": {
+    "limit_id": "codex",
+    "limit_name": null,
+    "primary": {
+      "used_percent": 34.0,
+      "window_minutes": 300,
+      "resets_at": 1796830710
+    },
+    "secondary": {
+      "used_percent": 40.0,
+      "window_minutes": 10080,
+      "resets_at": 1797255038
+    },
+    "credits": {
+      "has_credits": false,
+      "unlimited": false,
+      "balance": "0"
+    },
+    "individual_limit": null,
+    "spend_control_reached": null,
+    "plan_type": "plus",
+    "rate_limit_reached_type": null
+  }
+}

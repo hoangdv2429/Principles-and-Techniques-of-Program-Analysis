@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "kind": "functional",
+      "statement": "The system shall allow developers to access a comment's identifier.",
+      "acceptance_hint": "A tester shall confirm that a developer can access a comment's identifier and that it matches the comment's identifier.",
+      "derives_from": [
+        "REQ-0001"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "functional",
+      "statement": "The system shall allow developers to access the author of a comment.",
+      "acceptance_hint": "A tester shall confirm that a developer can access the author of a comment and that it matches the comment's author.",
+      "derives_from": [
+        "REQ-0002"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "functional",
+      "statement": "The system shall allow developers to access the initials of a comment's author.",
+      "acceptance_hint": "A tester shall confirm that a developer can access the initials of a comment's author and that they match the author's initials.",
+      "derives_from": [
+        "REQ-0003"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "functional",
+      "statement": "The system shall allow developers to access the date and time a comment was authored.",
+      "acceptance_hint": "A tester shall confirm that a developer can access a comment's authorship date and time and that they match the date and time the comment was authored.",
+      "derives_from": [
+        "REQ-0004"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "functional",
+      "statement": "The system shall allow developers to access the text of a comment's first paragraph.",
+      "acceptance_hint": "A tester shall confirm that a developer can access the text of a comment's first paragraph and that it matches that paragraph's text.",
+      "derives_from": [
+        "REQ-0005"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "functional",
+      "statement": "The system shall allow developers to extract an embedded image from a comment containing one.",
+      "acceptance_hint": "A tester shall confirm that a developer can extract an embedded image from a comment containing one and that the extracted image matches the embedded image.",
+      "derives_from": [
+        "REQ-0006"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "open_questions": []
+}

@@ -1,0 +1,365 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns integer 0.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no trailing empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_after for the target row."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 1.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has one trailing empty grid column.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_after for the target row."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 2.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has two trailing empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_after for the target row."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 0.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no leading empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_before for the target row."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 1.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has one leading empty grid column.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_before for the target row."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 3.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has three leading empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Read Row.grid_cols_before for the target row."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The operation returns None.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The operation returns AUTO.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set automatic height rule.",
+        "status": "active",
+        "steps": [
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The operation returns AT_LEAST.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set at-least height rule.",
+        "status": "active",
+        "steps": [
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns AUTO.",
+        "input": "The target row and assigned value AUTO.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Assign AUTO to Row.height_rule for the target row.",
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns AT_LEAST.",
+        "input": "The target row and assigned value AT_LEAST.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set automatic height rule.",
+        "status": "active",
+        "steps": [
+          "Assign AT_LEAST to Row.height_rule for the target row.",
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The explicit height rule is cleared and the subsequent read returns None.",
+        "input": "The target row and assigned value None.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set at-least height rule.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height_rule for the target row.",
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The explicit height rule remains unset and the subsequent read returns None.",
+        "input": "The target row and assigned value None.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height_rule for the target row.",
+          "Read Row.height_rule for the target row."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The operation returns None.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 1828800.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set height of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The operation returns integer 2743200.",
+        "input": "The target row.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set height of 3 inches.",
+        "status": "active",
+        "steps": [
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns integer 1828800.",
+        "input": "The target row and assigned integer value 1828800.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Assign 1828800 to Row.height for the target row.",
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns integer 2743200.",
+        "input": "The target row and assigned integer value 2743200.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set height of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Assign 2743200 to Row.height for the target row.",
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The explicit height is cleared and the subsequent read returns None.",
+        "input": "The target row and assigned value None.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has an explicitly set height of 3 inches.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height for the target row.",
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The explicit height remains unset and the subsequent read returns None.",
+        "input": "The target row and assigned value None.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Assign None to Row.height for the target row.",
+          "Read Row.height for the target row."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

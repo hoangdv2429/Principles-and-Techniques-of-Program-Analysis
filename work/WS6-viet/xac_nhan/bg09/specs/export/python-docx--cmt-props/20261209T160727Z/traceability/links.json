@@ -1,0 +1,272 @@
+[
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.1",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.1",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.2"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-IT-0001"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.2",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.2",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.3"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.2",
+    "link_type": "tests",
+    "to_id": "TC-IT-0002"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.3",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.3",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.4"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.3",
+    "link_type": "tests",
+    "to_id": "TC-IT-0003"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.4",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.4",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.5"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.4",
+    "link_type": "tests",
+    "to_id": "TC-IT-0004"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.5",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.5",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.6"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.5",
+    "link_type": "tests",
+    "to_id": "TC-IT-0005"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.6",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.6",
+    "link_type": "realizes",
+    "to_id": "DOC-DETAIL_DESIGN-0001#item.7"
+  },
+  {
+    "from_id": "DOC-BASIC_DESIGN-0001#item.6",
+    "link_type": "tests",
+    "to_id": "TC-IT-0006"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-UT-0001"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-UT-0002"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-UT-0003"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-UT-0004"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-UT-0005"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-UT-0006"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.2",
+    "link_type": "tests",
+    "to_id": "TC-UT-0001"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.3",
+    "link_type": "tests",
+    "to_id": "TC-UT-0002"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.4",
+    "link_type": "tests",
+    "to_id": "TC-UT-0003"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.5",
+    "link_type": "tests",
+    "to_id": "TC-UT-0004"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.6",
+    "link_type": "tests",
+    "to_id": "TC-UT-0005"
+  },
+  {
+    "from_id": "DOC-DETAIL_DESIGN-0001#item.7",
+    "link_type": "tests",
+    "to_id": "TC-UT-0006"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.1",
+    "link_type": "realizes",
+    "to_id": "DOC-BASIC_DESIGN-0001#item.1"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.1",
+    "link_type": "tests",
+    "to_id": "TC-ST-0001"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.2",
+    "link_type": "realizes",
+    "to_id": "DOC-BASIC_DESIGN-0001#item.2"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.2",
+    "link_type": "tests",
+    "to_id": "TC-ST-0002"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.3",
+    "link_type": "realizes",
+    "to_id": "DOC-BASIC_DESIGN-0001#item.3"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.3",
+    "link_type": "tests",
+    "to_id": "TC-ST-0003"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.4",
+    "link_type": "realizes",
+    "to_id": "DOC-BASIC_DESIGN-0001#item.4"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.4",
+    "link_type": "tests",
+    "to_id": "TC-ST-0004"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.5",
+    "link_type": "realizes",
+    "to_id": "DOC-BASIC_DESIGN-0001#item.5"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.5",
+    "link_type": "tests",
+    "to_id": "TC-ST-0005"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.6",
+    "link_type": "realizes",
+    "to_id": "DOC-BASIC_DESIGN-0001#item.6"
+  },
+  {
+    "from_id": "DOC-SRS-0001#item.6",
+    "link_type": "tests",
+    "to_id": "TC-ST-0006"
+  },
+  {
+    "from_id": "REQ-0001",
+    "link_type": "realizes",
+    "to_id": "DOC-BRD-0001#item.1"
+  },
+  {
+    "from_id": "REQ-0001",
+    "link_type": "realizes",
+    "to_id": "DOC-SRS-0001#item.1"
+  },
+  {
+    "from_id": "REQ-0002",
+    "link_type": "realizes",
+    "to_id": "DOC-BRD-0001#item.2"
+  },
+  {
+    "from_id": "REQ-0002",
+    "link_type": "realizes",
+    "to_id": "DOC-SRS-0001#item.2"
+  },
+  {
+    "from_id": "REQ-0003",
+    "link_type": "realizes",
+    "to_id": "DOC-BRD-0001#item.3"
+  },
+  {
+    "from_id": "REQ-0003",
+    "link_type": "realizes",
+    "to_id": "DOC-SRS-0001#item.3"
+  },
+  {
+    "from_id": "REQ-0004",
+    "link_type": "realizes",
+    "to_id": "DOC-BRD-0001#item.4"
+  },
+  {
+    "from_id": "REQ-0004",
+    "link_type": "realizes",
+    "to_id": "DOC-SRS-0001#item.4"
+  },
+  {
+    "from_id": "REQ-0005",
+    "link_type": "realizes",
+    "to_id": "DOC-BRD-0001#item.5"
+  },
+  {
+    "from_id": "REQ-0005",
+    "link_type": "realizes",
+    "to_id": "DOC-SRS-0001#item.5"
+  },
+  {
+    "from_id": "REQ-0006",
+    "link_type": "realizes",
+    "to_id": "DOC-BRD-0001#item.6"
+  },
+  {
+    "from_id": "REQ-0006",
+    "link_type": "realizes",
+    "to_id": "DOC-SRS-0001#item.6"
+  }
+]

@@ -1,0 +1,271 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The initial read reports the fixture's initial setting. The receiving read operation reports enabled for both enable operations and disabled for both disable operations.",
+        "input": "Initial setting and operation pairs: disabled/enable, enabled/enable, enabled/disable, disabled/disable.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Valid sections exist with the distinct first-page header and footer setting enabled and disabled.",
+        "status": "active",
+        "steps": [
+          "For each pair, pass the selected section to the read operation in design item 1.",
+          "Pass the selected section and specified operation to the change operation in design item 1.",
+          "Pass the same section from the change operation to the subsequent read operation in design item 1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "For every pair, design item 2 returns access to the requested header or footer belonging to the selected section.",
+        "input": "Each section paired with each of these requests: even-page footer, even-page header, first-page footer, first-page header, standard footer, standard header.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two sections each contain independently identifiable even-page, first-page, and standard headers and footers.",
+        "status": "active",
+        "steps": [
+          "For each pair, pass the section selection and requested header or footer type to the access operation in design item 2.",
+          "Pass the returned access result to the test harness for comparison with the fixture's section and header or footer identity."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The traversal output contains all paragraphs belonging to the selected section and no paragraphs belonging to either other section, without asserting traversal order.",
+        "input": "Each of the three sections as the selected section.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has three sections with independently identifiable paragraphs in each section.",
+        "status": "active",
+        "steps": [
+          "For each selected section, pass its selection to the paragraph traversal operation in design item 3.",
+          "Pass all yielded paragraphs from design item 3 to the test harness for comparison with the fixture's paragraph membership."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The traversal output contains all tables belonging to the selected section and no tables belonging to either other section, without asserting traversal order.",
+        "input": "Each of the three sections as the selected section.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A document has three sections with independently identifiable tables in each section.",
+        "status": "active",
+        "steps": [
+          "For each selected section, pass its selection to the table traversal operation in design item 4.",
+          "Pass all yielded tables from design item 4 to the test harness for comparison with the fixture's table membership."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Initial reads report the five corresponding start behaviors. The receiving retrieval operation reports new page, odd page, and new page respectively for the three changes. The clear operation removes the explicit start setting.",
+        "input": "Read each of the five start behaviors. Change pairs: continuous/set new page, new page/set odd page, explicit new column/clear explicit setting.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Sections exist with continuous, new-column, new-page, even-page, and odd-page starts. Fresh fixtures are available for each change.",
+        "status": "active",
+        "steps": [
+          "Pass each unchanged section to the read operation in design item 5.",
+          "For each change pair, pass the section and specified change to the change operation in design item 5.",
+          "Pass the changed section to the subsequent retrieval operation in design item 5.",
+          "Inspect the explicit start setting after the clear operation."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Initial reads return width 8.5 inches and height 11 inches. The receiving retrieval operations return width 11 inches after the width change and height 8.5 inches after the height change.",
+        "input": "Width assignment: 11 inches. Height assignment: 8.5 inches.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has width 8.5 inches and height 11 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the acceptance scenario section to the width read operation in design item 6.",
+          "Pass the section to the height read operation in design item 6.",
+          "Pass the section and width 11 inches to the width change operation in design item 6.",
+          "Pass the changed section to the width retrieval operation in design item 6.",
+          "Pass the section and height 8.5 inches to the height change operation in design item 6.",
+          "Pass the changed section to the height retrieval operation in design item 6."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Initial reads report the corresponding fixture orientations. The receiving retrieval operation reports landscape, portrait, and portrait respectively. The clear operation removes the explicit orientation setting.",
+        "input": "Initial orientation and operation pairs: portrait/set landscape, landscape/set portrait, explicit landscape/clear explicit orientation.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Portrait and landscape sections exist. A landscape section with an explicit orientation setting is available for clearing.",
+        "status": "active",
+        "steps": [
+          "For each pair, pass the section to the orientation read operation in design item 7.",
+          "Pass the section and specified operation to the orientation change operation in design item 7.",
+          "Pass the changed section to the subsequent orientation retrieval operation in design item 7.",
+          "Inspect the explicit orientation setting after the clear operation."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The initial read returns 1.0 inches. The receiving retrieval operation returns 1.0 inches for the section changed from 1.25 inches.",
+        "input": "Read the acceptance scenario left margin; assign 1.0 inches to the separate section.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a left margin of 1.0 inches. A separate section has a left margin of 1.25 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the acceptance scenario section to the left-margin read operation in design item 8.",
+          "Pass the separate section and 1.0 inches to the left-margin change operation in design item 8.",
+          "Pass the changed section to the left-margin retrieval operation in design item 8."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The initial read returns 1.25 inches. The receiving retrieval operation returns 1.25 inches for the section changed from 1.0 inches.",
+        "input": "Read the acceptance scenario right margin; assign 1.25 inches to the separate section.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a right margin of 1.25 inches. A separate section has a right margin of 1.0 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the acceptance scenario section to the right-margin read operation in design item 9.",
+          "Pass the separate section and 1.25 inches to the right-margin change operation in design item 9.",
+          "Pass the changed section to the right-margin retrieval operation in design item 9."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The initial read returns 1.5 inches. The receiving retrieval operation returns 0.75 inches after the change.",
+        "input": "Top margin assignment: 0.75 inches.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a top margin of 1.5 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the section to the top-margin read operation in design item 10.",
+          "Pass the section and 0.75 inches to the top-margin change operation in design item 10.",
+          "Pass the changed section to the top-margin retrieval operation in design item 10."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The initial read returns 1.75 inches. The receiving retrieval operation returns 1.5 inches after the change.",
+        "input": "Bottom margin assignment: 1.5 inches.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a bottom margin of 1.75 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the section to the bottom-margin read operation in design item 11.",
+          "Pass the section and 1.5 inches to the bottom-margin change operation in design item 11.",
+          "Pass the changed section to the bottom-margin retrieval operation in design item 11."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The initial read returns 0.25 inches. The receiving retrieval operation returns 0.25 inches for the section changed from 0.5 inches.",
+        "input": "Read the acceptance scenario gutter margin; assign 0.25 inches to the separate section.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a gutter margin of 0.25 inches. A separate section has a gutter margin of 0.5 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the acceptance scenario section to the gutter-margin read operation in design item 12.",
+          "Pass the separate section and 0.25 inches to the gutter-margin change operation in design item 12.",
+          "Pass the changed section to the gutter-margin retrieval operation in design item 12."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The initial read returns 0.5 inches. The receiving retrieval operation returns 0.25 inches after the change.",
+        "input": "Header margin assignment: 0.25 inches.",
+        "item_id": "DOC-TEST_IT-0001#item.13",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a header margin of 0.5 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the section to the header-margin read operation in design item 13.",
+          "Pass the section and 0.25 inches to the header-margin change operation in design item 13.",
+          "Pass the changed section to the header-margin retrieval operation in design item 13."
+        ],
+        "test_id": "TC-IT-0013",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The initial read returns 0.75 inches. The receiving retrieval operation returns 0.5 inches after the change.",
+        "input": "Footer margin assignment: 0.5 inches.",
+        "item_id": "DOC-TEST_IT-0001#item.14",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The acceptance scenario section has a footer margin of 0.75 inches.",
+        "status": "active",
+        "steps": [
+          "Pass the section to the footer-margin read operation in design item 14.",
+          "Pass the section and 0.5 inches to the footer-margin change operation in design item 14.",
+          "Pass the changed section to the footer-margin retrieval operation in design item 14."
+        ],
+        "test_id": "TC-IT-0014",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

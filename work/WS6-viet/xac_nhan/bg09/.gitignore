@@ -1,0 +1,7 @@
+# Local BA work trees have their own Git history; publish only exported artefacts.
+specs/python-docx--*/
+specs/algorand-sdk--*/
+runs/tmp/
+# Keep any failed view/runtime locally; predictions and sibling *.log/*.runs.jsonl are published.
+predictions/**/workspaces/*/
+__pycache__/

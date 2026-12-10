@@ -1,0 +1,67 @@
+{
+  "schema": "bg09-machine-request/1",
+  "timestamp": "2026-12-10T01:07:14.955618+00:00",
+  "recipient": "Duy (leeduy0403), chuyển máy chính sau khi merge PR WS6",
+  "branch": "ws6-viet",
+  "stage": "g2",
+  "arm": "gates",
+  "batch": "python-docx-b01",
+  "project": "python-docx",
+  "run_id": "BG09-python-docx-b01-gates-initial-g2-20261210",
+  "instances": [
+    "python-docx/features/sty-style-props.feature:51",
+    "python-docx/features/tbl-row-props.feature:40",
+    "python-docx/features/txt-parfmt-props.feature:89",
+    "python-docx/features/sct-section.feature:96",
+    "python-docx/features/cmt-props.feature:7"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl",
+    "sha256": "b04e3c294480fa713e76ea475ced39b8b42fc45da91068b171feb74f89077be7"
+  },
+  "control_locked": null,
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.ids",
+    "sha256": "5e39ca7e6fb0bab4babb2c777b052fab0374e22f4b7d5a7e5af3c7c35df924a3"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01-gates-initial-static.jsonl",
+    "sha256": "8f14574f9b991a175c932f429cc65a8ed8ade67d4356c65cf8acf8d9e9c612b5"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx-b01-gates-initial-static.jsonl",
+    "sha256": "9f8530db6093e3e791cab3dad2091acb27f6cbecf45edf330725558007221c40"
+  },
+  "static_command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/gates.py",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01-gates-initial-static.jsonl"
+  ],
+  "sandbox_timeout_seconds": 600,
+  "metrics": "exec",
+  "requested_receipt": [
+    "command",
+    "run_id",
+    "input_sha256",
+    "start/end",
+    "seconds",
+    "rc",
+    "instance outcome",
+    "stage/compile/binding/runtime logs",
+    "infrastructure vs test failure"
+  ],
+  "next_step": "Return G2 receipts first. Việt applies at most one G2 repair; only passing candidates go to frozen S_i slice. No full mutation or control feedback now."
+}

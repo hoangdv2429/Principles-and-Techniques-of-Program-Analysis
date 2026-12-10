@@ -1,0 +1,233 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Row.grid_cols_after receives each row's trailing empty grid column count and returns 0, 1, and 2 respectively.",
+        "input": "The three prepared table rows.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Three table rows have respectively zero, one, and two trailing empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Pass the row with zero trailing empty grid columns to Row.grid_cols_after (design item 1).",
+          "Pass the row with one trailing empty grid column to Row.grid_cols_after (design item 1).",
+          "Pass the row with two trailing empty grid columns to Row.grid_cols_after (design item 1)."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Row.grid_cols_before receives each row's leading empty grid column count and returns 0, 1, and 3 respectively.",
+        "input": "The three prepared table rows.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Three table rows have respectively zero, one, and three leading empty grid columns.",
+        "status": "active",
+        "steps": [
+          "Pass the row with zero leading empty grid columns to Row.grid_cols_before (design item 2).",
+          "Pass the row with one leading empty grid column to Row.grid_cols_before (design item 2).",
+          "Pass the row with three leading empty grid columns to Row.grid_cols_before (design item 2)."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Read Row.height_rule receives each row's explicit height-rule state and returns None, AUTO, and AT_LEAST respectively.",
+        "input": "The three prepared rows.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Three rows respectively have no explicitly set height rule, an automatic height rule, and an at-least height rule.",
+        "status": "active",
+        "steps": [
+          "Supply the row with no explicit height rule to Read Row.height_rule (design item 3).",
+          "Supply the row with an automatic height rule to Read Row.height_rule (design item 3).",
+          "Supply the row with an at-least height rule to Read Row.height_rule (design item 3)."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Read Row.height_rule returns AUTO for the state made available by Assign Row.height_rule.",
+        "input": "AUTO.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Pass AUTO to Assign Row.height_rule (design item 4).",
+          "Read the resulting row state from item 4 through Read Row.height_rule (design item 3)."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Read Row.height_rule returns AT_LEAST for the state made available by Assign Row.height_rule.",
+        "input": "AT_LEAST.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has an automatic height rule.",
+        "status": "active",
+        "steps": [
+          "Pass AT_LEAST to Assign Row.height_rule (design item 4).",
+          "Read the resulting row state from item 4 through Read Row.height_rule (design item 3)."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Assign Row.height_rule clears the explicit height rule, and Read Row.height_rule returns None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has an at-least height rule.",
+        "status": "active",
+        "steps": [
+          "Pass None to Assign Row.height_rule (design item 4).",
+          "Read the resulting row state from item 4 through Read Row.height_rule (design item 3)."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Read Row.height_rule returns None for the state made available by Assign Row.height_rule.",
+        "input": "None.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has no explicitly set height rule.",
+        "status": "active",
+        "steps": [
+          "Pass None to Assign Row.height_rule (design item 4).",
+          "Read the resulting row state from item 4 through Read Row.height_rule (design item 3)."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "Read Row.height receives each row's explicit height state and returns None, 1828800, and 2743200 respectively.",
+        "input": "The three prepared rows.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Three rows respectively have no explicitly set height, a height of 2 inches, and a height of 3 inches.",
+        "status": "active",
+        "steps": [
+          "Supply the row with no explicit height to Read Row.height (design item 5).",
+          "Supply the row with a height of 2 inches to Read Row.height (design item 5).",
+          "Supply the row with a height of 3 inches to Read Row.height (design item 5)."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Read Row.height returns 1828800 for the state made available by Assign Row.height.",
+        "input": "1828800.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Pass 1828800 to Assign Row.height (design item 6).",
+          "Read the resulting row state from item 6 through Read Row.height (design item 5)."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Read Row.height returns 2743200 for the state made available by Assign Row.height.",
+        "input": "2743200.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has a height of 2 inches.",
+        "status": "active",
+        "steps": [
+          "Pass 2743200 to Assign Row.height (design item 6).",
+          "Read the resulting row state from item 6 through Read Row.height (design item 5)."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Assign Row.height clears the explicit height, and Read Row.height returns None.",
+        "input": "None.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has a height of 3 inches.",
+        "status": "active",
+        "steps": [
+          "Pass None to Assign Row.height (design item 6).",
+          "Read the resulting row state from item 6 through Read Row.height (design item 5)."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Read Row.height returns None for the state made available by Assign Row.height.",
+        "input": "None.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "The row has no explicitly set height.",
+        "status": "active",
+        "steps": [
+          "Pass None to Assign Row.height (design item 6).",
+          "Read the resulting row state from item 6 through Read Row.height (design item 5)."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6",
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Reading style.base_style shall return None when the style has no base style and styles['Normal'] when it is based on Normal.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L12-L18",
+        "status": "active",
+        "title": "Read base style"
+      },
+      {
+        "description": "Assigning styles['Normal'] to style.base_style shall set it on a style with no base style. Assigning styles['Base'] shall replace Normal, and assigning None shall clear Base.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L22-L30",
+        "status": "active",
+        "title": "Set base style"
+      },
+      {
+        "description": "Reading style.hidden shall return True for on and False for off or no setting.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L34-L41",
+        "status": "active",
+        "title": "Read hidden value"
+      },
+      {
+        "description": "Assigning True to style.hidden when no setting exists shall return True on subsequent access. Assigning False when hidden is on shall return False.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L45-L52",
+        "status": "active",
+        "title": "Set hidden value"
+      },
+      {
+        "description": "Reading style.locked shall return True for on and False for off or no setting.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L56-L63",
+        "status": "active",
+        "title": "Read locked value"
+      },
+      {
+        "description": "Assigning True to style.locked when no setting exists shall return True on subsequent access. Assigning False when locked is on shall return False.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L67-L74",
+        "status": "active",
+        "title": "Set locked value"
+      },
+      {
+        "description": "Reading style.name shall return the style's known name.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L78-L79",
+        "status": "active",
+        "title": "Read style name"
+      },
+      {
+        "description": "Assigning a new name to a style shall make style.name return the new name.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L83-L85",
+        "status": "active",
+        "title": "Set style name"
+      },
+      {
+        "description": "Reading style.next_paragraph_style shall return Base when no setting exists, Sub Normal when the setting is Sub Normal, and Sub Normal when the setting is Foobar.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L89-L96",
+        "status": "active",
+        "title": "Read next paragraph style"
+      },
+      {
+        "description": "Assigning Citation to style.next_paragraph_style when no setting exists shall make it return Citation, and assigning Base when the setting is Sub Normal shall make it return Base. Assigning None when the setting is Base shall make it return Foo.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L100-L108",
+        "status": "active",
+        "title": "Set next paragraph style"
+      },
+      {
+        "description": "Reading style.priority shall return None when no priority is set and 42 when the priority is 42.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L112-L118",
+        "status": "active",
+        "title": "Read style display sort order"
+      },
+      {
+        "description": "Assigning 42 to style.priority when no setting exists shall make it return 42. When the priority is 42, assigning 24 shall make it return 24, and assigning None shall make it return None.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L122-L130",
+        "status": "active",
+        "title": "Set style display sort order"
+      },
+      {
+        "description": "Reading style.quick_style shall return True for on and False for off or no setting.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L134-L141",
+        "status": "active",
+        "title": "Read quick-style value"
+      },
+      {
+        "description": "Assigning True to style.quick_style when no setting exists shall return True on subsequent access. Assigning False when quick-style is on shall return False.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L145-L152",
+        "status": "active",
+        "title": "Set quick-style value"
+      },
+      {
+        "description": "Reading style.style_id shall return the style's known identifier.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L156-L157",
+        "status": "active",
+        "title": "Read style identifier"
+      },
+      {
+        "description": "Assigning a new value to style.style_id shall make it return the new style identifier.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L161-L163",
+        "status": "active",
+        "title": "Set style identifier"
+      },
+      {
+        "description": "Reading style.type shall return the style's known type.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L167-L168",
+        "status": "active",
+        "title": "Read style type"
+      },
+      {
+        "description": "Reading style.unhide_when_used shall return True for on and False for off or no setting.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L172-L179",
+        "status": "active",
+        "title": "Read unhide-when-used value"
+      },
+      {
+        "description": "Assigning True to style.unhide_when_used when no setting exists shall return True on subsequent access. Assigning False when unhide-when-used is on shall return False.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-style-props.md#L183-L190",
+        "status": "active",
+        "title": "Set unhide-when-used value"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

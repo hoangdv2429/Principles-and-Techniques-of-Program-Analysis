@@ -1,0 +1,339 @@
+{
+  "schema": "bg09-generation/1",
+  "timestamp": "2026-12-10T01:03:35.564885+00:00",
+  "batch": "python-docx-b01",
+  "arm": "gates",
+  "stage": "initial",
+  "rc": 3,
+  "seconds": 224.2178018093109,
+  "task": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.Aplus.tasks.jsonl",
+  "task_sha256": "f74c4e1db1cc3c1146bc1d1794f70cbc79cd8aa2278b871ed0c257e63d372eac",
+  "prediction_sha256": "dcc675edf3c08e1dda06437ca915cd17a73cc01debdedfc467137d84bbd2745a",
+  "launches": [
+    {
+      "argv": [
+        "/home/recollector/work/.venv/bin/python",
+        "/home/recollector/work/tools/overnight/drive.py",
+        "Aplus",
+        "--tasks",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.Aplus.tasks.jsonl",
+        "-o",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates",
+        "--workers",
+        "1",
+        "--model-name",
+        "codex-0.161.0_gpt-6.1-sol_high_plus_Aplus",
+        "--env",
+        "CODEX_HOME",
+        "--bind",
+        "/home/recollector/work/codex-home",
+        "--allow",
+        "chatgpt.com",
+        "--allow",
+        "auth.openai.com",
+        "--allow",
+        "api.openai.com",
+        "--timeout",
+        "1800",
+        "--",
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--model",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "web_search=disabled",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.hooks=false",
+        "--dangerously-bypass-approvals-and-sandbox",
+        "--skip-git-repo-check",
+        "-"
+      ],
+      "timestamp": "2026-12-10T00:59:51.350683+00:00"
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "01a25d76-b9eb-7a40-8829-b7bc2a11333a",
+      "instance_id": "python-docx/features/sty-style-props.feature:51",
+      "arm": "gates",
+      "batch": "python-docx-b01",
+      "stage": "initial",
+      "timestamp": "2026-12-10T00:59:53.204Z",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T00-59-53-01a25d76-b9eb-7a40-8829-b7bc2a11333a.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/generation/python-docx-b01/gates/sessions/rollout-2026-12-10T00-59-53-01a25d76-b9eb-7a40-8829-b7bc2a11333a.jsonl",
+      "sha256": "7978f3f6a166f16d73401e03aacbbaebd811b7cdb8bf2a7541f3f5048a1eaca2",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "final_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 118143,
+            "cached_input_tokens": 87552,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1398,
+            "reasoning_output_tokens": 138,
+            "total_tokens": 119541
+          },
+          "last_token_usage": {
+            "input_tokens": 31020,
+            "cached_input_tokens": 30720,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 246,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 31266
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 1.0,
+            "window_minutes": 300,
+            "resets_at": 1796882399
+          },
+          "secondary": {
+            "used_percent": 49.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "session_id": "01a25d79-7153-7ce1-80ad-a6dd41efc26b",
+      "instance_id": "python-docx/features/cmt-props.feature:7",
+      "arm": "gates",
+      "batch": "python-docx-b01",
+      "stage": "initial",
+      "timestamp": "2026-12-10T01:02:49.685Z",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T01-02-49-01a25d79-7153-7ce1-80ad-a6dd41efc26b.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/generation/python-docx-b01/gates/sessions/rollout-2026-12-10T01-02-49-01a25d79-7153-7ce1-80ad-a6dd41efc26b.jsonl",
+      "sha256": "55c4be667b484955603baa74427fa34732e9d4becfb85e89056571b7cb9ebc6f",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "final_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 72261,
+            "cached_input_tokens": 48640,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1472,
+            "reasoning_output_tokens": 486,
+            "total_tokens": 73733
+          },
+          "last_token_usage": {
+            "input_tokens": 24480,
+            "cached_input_tokens": 24192,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 95,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 24575
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 7.0,
+            "window_minutes": 300,
+            "resets_at": 1796882400
+          },
+          "secondary": {
+            "used_percent": 50.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "session_id": "01a25d78-5696-7b62-adad-c04981bfe806",
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:89",
+      "arm": "gates",
+      "batch": "python-docx-b01",
+      "stage": "initial",
+      "timestamp": "2026-12-10T01:01:37.304Z",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T01-01-37-01a25d78-5696-7b62-adad-c04981bfe806.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/generation/python-docx-b01/gates/sessions/rollout-2026-12-10T01-01-37-01a25d78-5696-7b62-adad-c04981bfe806.jsonl",
+      "sha256": "35ad79721f98cba0071637dbf0ea7270d612bd45ed33efa9a59aba97d0e14f54",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "final_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 133291,
+            "cached_input_tokens": 105728,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1899,
+            "reasoning_output_tokens": 371,
+            "total_tokens": 135190
+          },
+          "last_token_usage": {
+            "input_tokens": 28459,
+            "cached_input_tokens": 28160,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 59,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 28518
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 5.0,
+            "window_minutes": 300,
+            "resets_at": 1796882400
+          },
+          "secondary": {
+            "used_percent": 49.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "session_id": "01a25d79-58c3-7f83-8e88-8bf7d86de237",
+      "instance_id": "python-docx/features/sct-section.feature:96",
+      "arm": "gates",
+      "batch": "python-docx-b01",
+      "stage": "initial",
+      "timestamp": "2026-12-10T01:02:43.397Z",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T01-02-43-01a25d79-58c3-7f83-8e88-8bf7d86de237.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/generation/python-docx-b01/gates/sessions/rollout-2026-12-10T01-02-43-01a25d79-58c3-7f83-8e88-8bf7d86de237.jsonl",
+      "sha256": "cd5807c7ac4e18115719c26bef98b54ef4b5bf29ec36df902123b40f6a9303df",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "final_token_count": {
+        "type": "token_count",
+        "info": null,
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 5.0,
+            "window_minutes": 300,
+            "resets_at": 1796882400
+          },
+          "secondary": {
+            "used_percent": 49.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "session_id": "01a25d77-77aa-7cf2-9e90-86d1356502ac",
+      "instance_id": "python-docx/features/tbl-row-props.feature:40",
+      "arm": "gates",
+      "batch": "python-docx-b01",
+      "stage": "initial",
+      "timestamp": "2026-12-10T01:00:40.236Z",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T01-00-40-01a25d77-77aa-7cf2-9e90-86d1356502ac.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/generation/python-docx-b01/gates/sessions/rollout-2026-12-10T01-00-40-01a25d77-77aa-7cf2-9e90-86d1356502ac.jsonl",
+      "sha256": "bf2c88417d7cc96ac101d2ab4a605fe0cb94810d3f16008fd5b7ced20938a906",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "final_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 102225,
+            "cached_input_tokens": 75648,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1557,
+            "reasoning_output_tokens": 276,
+            "total_tokens": 103782
+          },
+          "last_token_usage": {
+            "input_tokens": 27373,
+            "cached_input_tokens": 27136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 49,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 27422
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 3.0,
+            "window_minutes": 300,
+            "resets_at": 1796882400
+          },
+          "secondary": {
+            "used_percent": 49.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    }
+  ],
+  "note": "Error pauses for diagnosis. No automatic nonquota retry; quota resets=0."
+}

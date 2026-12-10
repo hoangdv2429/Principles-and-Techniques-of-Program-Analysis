@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-09T15:19:08.745Z",
+  "approval": {
+    "url": "https://api.github.com/repos/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/comments/7555114985",
+    "html_url": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/29#issuecomment-7555114985",
+    "issue_url": "https://api.github.com/repos/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/29",
+    "id": 7555114985,
+    "node_id": "IC_kwDOVyf8_c8AAAABwlHn6Q",
+    "user": {
+      "login": "hoangdv2429",
+      "id": 63839106,
+      "node_id": "MDQ6VXNlcjYzODM5MTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/63839106?u=7837aff3273ff9cacee135dde7feb3671ec30332&v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hoangdv2429",
+      "html_url": "https://github.com/hoangdv2429",
+      "followers_url": "https://api.github.com/users/hoangdv2429/followers",
+      "following_url": "https://api.github.com/users/hoangdv2429/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hoangdv2429/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hoangdv2429/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hoangdv2429/subscriptions",
+      "organizations_url": "https://api.github.com/users/hoangdv2429/orgs",
+      "repos_url": "https://api.github.com/users/hoangdv2429/repos",
+      "events_url": "https://api.github.com/users/hoangdv2429/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hoangdv2429/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-09T14:55:58Z",
+    "updated_at": "2026-12-09T14:55:58Z",
+    "author_association": "OWNER",
+    "body": "## Hoàng: bản sửa `49aecee` đạt, 09/12/2026\n\n- **Mục 3 đạt:** chỉ số chính là KC ngoài mẫu (G_i \\ S_i), KC toàn bộ G_i chỉ mô tả; kiểm định, CI, quy tắc quyết định giữ nguyên. Threats đã ghi. Các file đã khoá (`heldout.ids`, `mutant_sample.json`, `schedule.json`, `effective_pools.jsonl`, `gates.py`) không đổi. `test_pipeline.py` chạy OK trên bản sao.\n- **Mục 4 đạt:** máy chính đã chạy thử cổng 2 và đúng 10 mutant mẫu trên 1 instance cũ mỗi project, khớp chấm full E1 10/10 cặp. Script và receipt ở PR #33 (`work/WS1-hoang/bg09-may-chinh/`).\n\n@leeduy0403 nhờ Duy kiểm và gộp **#29** và **#33** bằng merge commit. Sau đó Việt điền `approval.json` (bằng chứng: comment duyệt hôm nay; `protocol_commit`: merge commit của #29), chạy `preflight.py`, rồi bắt đầu BG-09. Yêu cầu chấm gửi máy chính theo README của #33, theo lô 5 instance.\n\n_Nội dung do Hoàng quyết; AI máy chính soạn văn bản comment._\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/comments/7555114985/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null,
+    "pin": null
+  },
+  "pull_requests": [
+    {
+      "number": 29,
+      "url": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/29",
+      "merged": true,
+      "merged_at": "2026-12-09T14:59:57Z",
+      "merge_commit_sha": "2e0602f2355704bf9ff83ddfbaa8d83fdef13a61",
+      "head_sha": "49aecee459d9cd3eb947c41cfc786bf5d9bdac6a",
+      "merged_by": "leeduy0403"
+    },
+    {
+      "number": 33,
+      "url": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/33",
+      "merged": true,
+      "merged_at": "2026-12-09T15:00:04Z",
+      "merge_commit_sha": "3c5665235f113431e332a12b48d57affe78853a1",
+      "head_sha": "b80abf72a75fcfeae3b237bbdfcc4784920bd5dc",
+      "merged_by": "leeduy0403"
+    }
+  ]
+}

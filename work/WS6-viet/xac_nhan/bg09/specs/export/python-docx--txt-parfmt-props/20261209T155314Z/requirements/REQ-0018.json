@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0018",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L122-L134",
+  "status": "active",
+  "text": "Setting inherited paragraph_format.left_indent to 36 pt must yield 457200. Starting from 46.1 pt, assigning -12 pt must yield -152400 and assigning None must yield None."
+}

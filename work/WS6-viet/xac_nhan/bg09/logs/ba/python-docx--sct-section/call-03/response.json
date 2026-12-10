@@ -1,0 +1,355 @@
+{
+  "requirements": [
+    {
+      "title": "Read first-page header and footer setting",
+      "description": "Developers must be able to determine whether a section uses a distinct first-page header and footer.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 18,
+      "evidence_quote": "Given a Section object <with-or-without> a distinct first-page header as section",
+      "kb_citations": []
+    },
+    {
+      "title": "Change first-page header and footer setting",
+      "description": "Developers must be able to enable or disable a distinct first-page header and footer, regardless of the section's existing setting.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 22,
+      "end_line": 31,
+      "evidence_quote": "When I assign <value> to section.different_first_page_header_footer",
+      "kb_citations": []
+    },
+    {
+      "title": "Access even-page footer",
+      "description": "Developers must be able to access a section's even-page footer.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 36,
+      "end_line": 36,
+      "evidence_quote": "Then section.even_page_footer is a _Footer object",
+      "kb_citations": []
+    },
+    {
+      "title": "Access even-page header",
+      "description": "Developers must be able to access a section's even-page header.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 41,
+      "end_line": 41,
+      "evidence_quote": "Then section.even_page_header is a _Header object",
+      "kb_citations": []
+    },
+    {
+      "title": "Access first-page footer",
+      "description": "Developers must be able to access a section's first-page footer.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 46,
+      "end_line": 46,
+      "evidence_quote": "Then section.first_page_footer is a _Footer object",
+      "kb_citations": []
+    },
+    {
+      "title": "Access first-page header",
+      "description": "Developers must be able to access a section's first-page header.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 51,
+      "end_line": 51,
+      "evidence_quote": "Then section.first_page_header is a _Header object",
+      "kb_citations": []
+    },
+    {
+      "title": "Access section footer",
+      "description": "Developers must be able to access a section's standard footer.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 56,
+      "end_line": 56,
+      "evidence_quote": "Then section.footer is a _Footer object",
+      "kb_citations": []
+    },
+    {
+      "title": "Access section header",
+      "description": "Developers must be able to access a section's standard header.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 61,
+      "end_line": 61,
+      "evidence_quote": "Then section.header is a _Header object",
+      "kb_citations": []
+    },
+    {
+      "title": "Access section content",
+      "description": "Developers must be able to traverse the paragraphs and tables belonging to a particular section in a document containing multiple sections.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 65,
+      "end_line": 66,
+      "evidence_quote": "Given a Section object of a multi-section document as section\nThen section.iter_inner_content() produces the paragraphs and tables in section",
+      "kb_citations": []
+    },
+    {
+      "title": "Read section start behavior",
+      "description": "Developers must be able to determine whether a section starts continuously, in a new column, on a new page, on an even page, or on an odd page.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 70,
+      "end_line": 79,
+      "evidence_quote": "Given a section having start type <start-type>\nThen the reported section start type is <start-type>",
+      "kb_citations": []
+    },
+    {
+      "title": "Change continuous section to a new page",
+      "description": "Developers must be able to change a section that starts continuously to start on a new page and retrieve the updated setting.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 83,
+      "end_line": 89,
+      "evidence_quote": "| CONTINUOUS         | NEW_PAGE       | NEW_PAGE            |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change new-page section to an odd page",
+      "description": "Developers must be able to change a section that starts on a new page to start on an odd page and retrieve the updated setting.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 83,
+      "end_line": 90,
+      "evidence_quote": "| NEW_PAGE           | ODD_PAGE       | ODD_PAGE            |",
+      "kb_citations": []
+    },
+    {
+      "title": "Reset section start behavior",
+      "description": "Developers must be able to clear the explicit start setting of a section that starts in a new column, after which its reported start behavior must be a new page.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 83,
+      "end_line": 91,
+      "evidence_quote": "| NEW_COLUMN         | None           | NEW_PAGE            |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read page width",
+      "description": "Developers must be able to read a section's page width. For the section in the acceptance scenario, the reported width must be 8.5 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 95,
+      "end_line": 96,
+      "evidence_quote": "Given a section having known page dimension\nThen the reported page width is 8.5 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read page height",
+      "description": "Developers must be able to read a section's page height. For the section in the acceptance scenario, the reported height must be 11 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 95,
+      "end_line": 97,
+      "evidence_quote": "And the reported page height is 11 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Change page width",
+      "description": "Developers must be able to set a section's page width to 11 inches and retrieve that width.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 102,
+      "end_line": 104,
+      "evidence_quote": "When I set the section page width to 11 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Change page height",
+      "description": "Developers must be able to set a section's page height to 8.5 inches and retrieve that height.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 103,
+      "end_line": 105,
+      "evidence_quote": "And I set the section page height to 8.5 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read page orientation",
+      "description": "Developers must be able to determine whether a section's page orientation is landscape or portrait.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 109,
+      "end_line": 115,
+      "evidence_quote": "Given a section known to have <orientation> orientation\nThen the reported page orientation is <reported-orientation>",
+      "kb_citations": []
+    },
+    {
+      "title": "Change portrait orientation to landscape",
+      "description": "Developers must be able to change a portrait section to landscape and retrieve the updated orientation.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 119,
+      "end_line": 125,
+      "evidence_quote": "| portrait            | WD_ORIENT.LANDSCAPE  |  WD_ORIENT.LANDSCAPE  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change landscape orientation to portrait",
+      "description": "Developers must be able to change a landscape section to portrait and retrieve the updated orientation.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 119,
+      "end_line": 126,
+      "evidence_quote": "| landscape           | WD_ORIENT.PORTRAIT   |  WD_ORIENT.PORTRAIT   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Reset page orientation",
+      "description": "Developers must be able to clear the explicit orientation setting of a landscape section, after which its reported orientation must be portrait.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 119,
+      "end_line": 127,
+      "evidence_quote": "| landscape           | None                 |  WD_ORIENT.PORTRAIT   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read left margin",
+      "description": "Developers must be able to read a section's left margin. For the section in the acceptance scenario, it must be 1.0 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 131,
+      "end_line": 132,
+      "evidence_quote": "Given a section having known page margins\nThen the reported left margin is 1.0 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read right margin",
+      "description": "Developers must be able to read a section's right margin. For the section in the acceptance scenario, it must be 1.25 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 133,
+      "end_line": 133,
+      "evidence_quote": "And the reported right margin is 1.25 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read top margin",
+      "description": "Developers must be able to read a section's top margin. For the section in the acceptance scenario, it must be 1.5 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 134,
+      "end_line": 134,
+      "evidence_quote": "And the reported top margin is 1.5 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read bottom margin",
+      "description": "Developers must be able to read a section's bottom margin. For the section in the acceptance scenario, it must be 1.75 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 135,
+      "end_line": 135,
+      "evidence_quote": "And the reported bottom margin is 1.75 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read gutter margin",
+      "description": "Developers must be able to read a section's gutter margin. For the section in the acceptance scenario, it must be 0.25 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 136,
+      "end_line": 136,
+      "evidence_quote": "And the reported gutter margin is 0.25 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read header margin",
+      "description": "Developers must be able to read a section's header margin. For the section in the acceptance scenario, it must be 0.5 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 137,
+      "end_line": 137,
+      "evidence_quote": "And the reported header margin is 0.5 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Read footer margin",
+      "description": "Developers must be able to read a section's footer margin. For the section in the acceptance scenario, it must be 0.75 inches.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 138,
+      "end_line": 138,
+      "evidence_quote": "And the reported footer margin is 0.75 inches",
+      "kb_citations": []
+    },
+    {
+      "title": "Change left margin",
+      "description": "Developers must be able to set a section's left margin to 1.0 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 148,
+      "evidence_quote": "When I set the <margin-type> margin to <length> inches\nThen the reported <margin-type> margin is <length> inches\n\nExamples: Section margin settings\n| margin-type | length |\n| left        |  1.0   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change right margin",
+      "description": "Developers must be able to set a section's right margin to 1.25 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 149,
+      "evidence_quote": "| right       |  1.25  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change top margin",
+      "description": "Developers must be able to set a section's top margin to 0.75 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 150,
+      "evidence_quote": "| top         |  0.75  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change bottom margin",
+      "description": "Developers must be able to set a section's bottom margin to 1.5 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 151,
+      "evidence_quote": "| bottom      |  1.5   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change header margin",
+      "description": "Developers must be able to set a section's header margin to 0.25 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 152,
+      "evidence_quote": "| header      |  0.25  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change footer margin",
+      "description": "Developers must be able to set a section's footer margin to 0.5 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 153,
+      "evidence_quote": "| footer      |  0.5   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Change gutter margin",
+      "description": "Developers must be able to set a section's gutter margin to 0.25 inches and retrieve that margin.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 143,
+      "end_line": 154,
+      "evidence_quote": "| gutter      |  0.25  |",
+      "kb_citations": []
+    }
+  ],
+  "open_questions": []
+}

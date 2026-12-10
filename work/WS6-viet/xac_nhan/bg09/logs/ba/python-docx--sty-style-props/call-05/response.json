@@ -1,0 +1,122 @@
+{
+  "items": [
+    {
+      "kind": "function",
+      "name": "Read and assign style.base_style",
+      "description": "Read the base style of the supplied style: return None when no base style exists and styles['Normal'] when the style is based on Normal. Assigning styles['Normal'] when no base style exists sets the base style to Normal; subsequent access returns styles['Normal']. Assigning styles['Base'] when the base style is Normal replaces it with Base; subsequent access returns styles['Base']. Assigning None when the base style is Base clears the base style; subsequent access returns None. Other assignment values, limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.1",
+        "DOC-SRS-0001#item.2",
+        "DOC-SRS-0001#item.3",
+        "DOC-SRS-0001#item.4",
+        "DOC-SRS-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.hidden",
+      "description": "Read the hidden setting of the supplied style: return True when hidden is on and False when hidden is off or no setting exists. Assigning True when no setting exists makes subsequent access return True. Assigning False when hidden is on makes subsequent access return False. Other assignment values, limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.6",
+        "DOC-SRS-0001#item.7",
+        "DOC-SRS-0001#item.8",
+        "DOC-SRS-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.locked",
+      "description": "Read the locked setting of the supplied style: return True when locked is on and False when locked is off or no setting exists. Assigning True when no setting exists makes subsequent access return True. Assigning False when locked is on makes subsequent access return False. Other assignment values, limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.10",
+        "DOC-SRS-0001#item.11",
+        "DOC-SRS-0001#item.12",
+        "DOC-SRS-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.name",
+      "description": "Read the supplied style's known name through style.name and return that name. Accept assignment of a new name and return the new name on subsequent access to style.name. Permitted name lengths, formats, duplicate-name behavior and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.14",
+        "DOC-SRS-0001#item.15"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.next_paragraph_style",
+      "description": "Read style.next_paragraph_style for the supplied style: return Base when no setting exists, Sub Normal when the setting is Sub Normal, and Sub Normal when the setting is Foobar. Assigning Citation when no setting exists makes subsequent access return Citation. Assigning Base when the setting is Sub Normal makes subsequent access return Base. Assigning None when the setting is Base makes subsequent access return Foo. These outcomes apply to the specified cases; behavior for other settings or assignments, limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.16",
+        "DOC-SRS-0001#item.17",
+        "DOC-SRS-0001#item.18",
+        "DOC-SRS-0001#item.19",
+        "DOC-SRS-0001#item.20",
+        "DOC-SRS-0001#item.21"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.priority",
+      "description": "Read the supplied style's priority: return None when no priority is set and 42 when the priority is 42. Assigning 42 when no setting exists makes subsequent access return 42. Assigning 24 when the priority is 42 makes subsequent access return 24. Assigning None when the priority is 42 makes subsequent access return None. The supported numeric range, other assignment cases and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.22",
+        "DOC-SRS-0001#item.23",
+        "DOC-SRS-0001#item.24",
+        "DOC-SRS-0001#item.25",
+        "DOC-SRS-0001#item.26"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.quick_style",
+      "description": "Read the quick-style setting of the supplied style through style.quick_style: return True when quick-style is on and False when quick-style is off or no setting exists. Assigning True when no setting exists makes subsequent access return True. Assigning False when quick-style is on makes subsequent access return False. Other assignment values, limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.27",
+        "DOC-SRS-0001#item.28",
+        "DOC-SRS-0001#item.29",
+        "DOC-SRS-0001#item.30"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.style_id",
+      "description": "Read the supplied style's known identifier through style.style_id and return that identifier. Accept assignment of a new style identifier and return the assigned value on subsequent access. Identifier lengths, formats, uniqueness constraints and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.31",
+        "DOC-SRS-0001#item.32"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read style.type",
+      "description": "Read style.type for a supplied style with a known type and return that type. The supported set of types, behavior when the type is unknown, applicable limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.33"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign style.unhide_when_used",
+      "description": "Read the unhide-when-used setting of the supplied style through style.unhide_when_used: return True when unhide-when-used is on and False when unhide-when-used is off or no setting exists. Assigning True when no setting exists makes subsequent access return True. Assigning False when unhide-when-used is on makes subsequent access return False. Other assignment values, limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.34",
+        "DOC-SRS-0001#item.35",
+        "DOC-SRS-0001#item.36",
+        "DOC-SRS-0001#item.37"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "answers": []
+}

@@ -1,0 +1,76 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Row.grid_cols_after must return the number of empty grid columns at the end of a table row, including the specified cases of 0, 1, and 2.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--tbl-row-props.md#L12-L19",
+        "status": "active",
+        "title": "Read trailing empty grid column count"
+      },
+      {
+        "description": "Row.grid_cols_before must return the number of empty grid columns at the start of a table row, including the specified cases of 0, 1, and 3.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--tbl-row-props.md#L23-L30",
+        "status": "active",
+        "title": "Read leading empty grid column count"
+      },
+      {
+        "description": "Row.height_rule must return None when no height rule is explicitly set, AUTO for an automatic height rule, and AT_LEAST for an at-least height rule.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--tbl-row-props.md#L34-L41",
+        "status": "active",
+        "title": "Read row height rule"
+      },
+      {
+        "description": "Assigning a value to Row.height_rule must make the property return that value. Supported cases are assigning AUTO with no explicit setting, AT_LEAST from automatic, and None from either at least or no explicit setting.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--tbl-row-props.md#L45-L54",
+        "status": "active",
+        "title": "Set row height rule"
+      },
+      {
+        "description": "Row.height must return None when no height is explicitly set, 1828800 for a height of 2 inches, and 2743200 for a height of 3 inches.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--tbl-row-props.md#L58-L65",
+        "status": "active",
+        "title": "Read row height"
+      },
+      {
+        "description": "Assigning a value to Row.height must make the property return that value. Supported cases are assigning 1828800 with no explicit setting, 2743200 from 2 inches, and None from either 3 inches or no explicit setting.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--tbl-row-props.md#L69-L78",
+        "status": "active",
+        "title": "Set row height"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

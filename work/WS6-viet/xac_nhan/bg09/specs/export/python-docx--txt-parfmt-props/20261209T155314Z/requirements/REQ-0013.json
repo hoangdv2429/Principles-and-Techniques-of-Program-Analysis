@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0013",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L93-L104",
+  "status": "active",
+  "text": "Assigning WD_LINE_SPACING.DOUBLE to the rule for 14 pt spacing must make line_spacing return 2.0, and assigning WD_LINE_SPACING.SINGLE to the rule for double spacing must make it return 1.0. Starting from 14 pt spacing, assigning WD_LINE_SPACING.AT_LEAST must retain 177800, while assigning None must yield 1.1666."
+}

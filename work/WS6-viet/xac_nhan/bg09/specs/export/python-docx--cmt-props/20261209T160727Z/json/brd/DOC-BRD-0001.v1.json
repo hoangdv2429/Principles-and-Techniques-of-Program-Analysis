@@ -1,0 +1,76 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Developers must be able to access a comment's identifier.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-props.md#L13-L13",
+        "status": "active",
+        "title": "Access comment identifier"
+      },
+      {
+        "description": "Developers must be able to access the author of a comment.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-props.md#L18-L18",
+        "status": "active",
+        "title": "Access comment author"
+      },
+      {
+        "description": "Developers must be able to access the initials of a comment's author.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-props.md#L23-L23",
+        "status": "active",
+        "title": "Access author initials"
+      },
+      {
+        "description": "Developers must be able to access the date and time a comment was authored.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-props.md#L28-L28",
+        "status": "active",
+        "title": "Access comment authorship date and time"
+      },
+      {
+        "description": "Developers must be able to access the text of a comment's first paragraph.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-props.md#L34-L34",
+        "status": "active",
+        "title": "Access first paragraph text"
+      },
+      {
+        "description": "Developers must be able to extract an embedded image from a comment containing one.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-props.md#L38-L39",
+        "status": "active",
+        "title": "Extract embedded comment image"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

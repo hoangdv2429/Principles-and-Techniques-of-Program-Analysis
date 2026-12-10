@@ -1,0 +1,733 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The read returns None.",
+        "input": "Read style.base_style.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no base style.",
+        "status": "active",
+        "steps": [
+          "Read style.base_style."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The read returns styles['Normal'].",
+        "input": "Read style.base_style.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style is based on Normal, available as styles['Normal'].",
+        "status": "active",
+        "steps": [
+          "Read style.base_style."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns styles['Normal'].",
+        "input": "Assign styles['Normal'] to style.base_style.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no base style; styles['Normal'] is available.",
+        "status": "active",
+        "steps": [
+          "Assign styles['Normal'] to style.base_style.",
+          "Read style.base_style."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns styles['Base'].",
+        "input": "Assign styles['Base'] to style.base_style.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style is based on Normal; styles['Base'] is available.",
+        "status": "active",
+        "steps": [
+          "Assign styles['Base'] to style.base_style.",
+          "Read style.base_style."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to style.base_style.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style is based on Base.",
+        "status": "active",
+        "steps": [
+          "Assign None to style.base_style.",
+          "Read style.base_style."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read style.hidden.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has hidden on.",
+        "status": "active",
+        "steps": [
+          "Read style.hidden."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.hidden.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has hidden explicitly off.",
+        "status": "active",
+        "steps": [
+          "Read style.hidden."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.hidden.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no hidden setting.",
+        "status": "active",
+        "steps": [
+          "Read style.hidden."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to style.hidden.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no hidden setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.hidden.",
+          "Read style.hidden."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to style.hidden.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has hidden on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.hidden.",
+          "Read style.hidden."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read style.locked.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has locked on.",
+        "status": "active",
+        "steps": [
+          "Read style.locked."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.locked.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has locked explicitly off.",
+        "status": "active",
+        "steps": [
+          "Read style.locked."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.locked.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no locked setting.",
+        "status": "active",
+        "steps": [
+          "Read style.locked."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to style.locked.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no locked setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.locked.",
+          "Read style.locked."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to style.locked.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has locked on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.locked.",
+          "Read style.locked."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read returns exactly N.",
+        "input": "Read style.name.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has a known name N recorded in the fixture.",
+        "status": "active",
+        "steps": [
+          "Read style.name."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns exactly M.",
+        "input": "Assign M to style.name.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has a known name N; a distinct new name M is supplied for the specified assignment case.",
+        "status": "active",
+        "steps": [
+          "Assign M to style.name.",
+          "Read style.name."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The read returns Base.",
+        "input": "Read style.next_paragraph_style.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no next-paragraph-style setting.",
+        "status": "active",
+        "steps": [
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The read returns Sub Normal.",
+        "input": "Read style.next_paragraph_style.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has next-paragraph-style setting Sub Normal.",
+        "status": "active",
+        "steps": [
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The read returns Sub Normal.",
+        "input": "Read style.next_paragraph_style.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has next-paragraph-style setting Foobar.",
+        "status": "active",
+        "steps": [
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns Citation.",
+        "input": "Assign Citation to style.next_paragraph_style.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no next-paragraph-style setting; Citation is available.",
+        "status": "active",
+        "steps": [
+          "Assign Citation to style.next_paragraph_style.",
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns Base.",
+        "input": "Assign Base to style.next_paragraph_style.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has next-paragraph-style setting Sub Normal; Base is available.",
+        "status": "active",
+        "steps": [
+          "Assign Base to style.next_paragraph_style.",
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns Foo.",
+        "input": "Assign None to style.next_paragraph_style.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has next-paragraph-style setting Base.",
+        "status": "active",
+        "steps": [
+          "Assign None to style.next_paragraph_style.",
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read style.priority.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no priority setting.",
+        "status": "active",
+        "steps": [
+          "Read style.priority."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The read returns 42.",
+        "input": "Read style.priority.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has priority 42.",
+        "status": "active",
+        "steps": [
+          "Read style.priority."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 42.",
+        "input": "Assign 42 to style.priority.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no priority setting.",
+        "status": "active",
+        "steps": [
+          "Assign 42 to style.priority.",
+          "Read style.priority."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 24.",
+        "input": "Assign 24 to style.priority.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has priority 42.",
+        "status": "active",
+        "steps": [
+          "Assign 24 to style.priority.",
+          "Read style.priority."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to style.priority.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has priority 42.",
+        "status": "active",
+        "steps": [
+          "Assign None to style.priority.",
+          "Read style.priority."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read style.quick_style.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has quick-style on.",
+        "status": "active",
+        "steps": [
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.quick_style.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has quick-style explicitly off.",
+        "status": "active",
+        "steps": [
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.quick_style.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no quick-style setting.",
+        "status": "active",
+        "steps": [
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to style.quick_style.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no quick-style setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.quick_style.",
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to style.quick_style.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has quick-style on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.quick_style.",
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The read returns exactly I.",
+        "input": "Read style.style_id.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has a known identifier I recorded in the fixture.",
+        "status": "active",
+        "steps": [
+          "Read style.style_id."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns exactly J.",
+        "input": "Assign J to style.style_id.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has identifier I; a distinct new identifier J is supplied for the specified assignment case.",
+        "status": "active",
+        "steps": [
+          "Assign J to style.style_id.",
+          "Read style.style_id."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The read returns exactly T.",
+        "input": "Read style.type.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has a known type T recorded in the fixture.",
+        "status": "active",
+        "steps": [
+          "Read style.type."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read style.unhide_when_used.",
+        "item_id": "DOC-TEST_UT-0001#item.37",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has unhide-when-used on.",
+        "status": "active",
+        "steps": [
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0037",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.unhide_when_used.",
+        "item_id": "DOC-TEST_UT-0001#item.38",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has unhide-when-used explicitly off.",
+        "status": "active",
+        "steps": [
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0038",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read style.unhide_when_used.",
+        "item_id": "DOC-TEST_UT-0001#item.39",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no unhide-when-used setting.",
+        "status": "active",
+        "steps": [
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0039",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to style.unhide_when_used.",
+        "item_id": "DOC-TEST_UT-0001#item.40",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has no unhide-when-used setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.unhide_when_used.",
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0040",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to style.unhide_when_used.",
+        "item_id": "DOC-TEST_UT-0001#item.41",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The supplied style has unhide-when-used on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.unhide_when_used.",
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0041",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

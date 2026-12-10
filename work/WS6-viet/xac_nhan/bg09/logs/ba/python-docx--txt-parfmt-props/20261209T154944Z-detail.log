@@ -1,0 +1,27 @@
+{
+  "stage": "DETAIL_DESIGN",
+  "status": "done",
+  "run_id": "RUN-0004",
+  "rounds": 1,
+  "issues_raised": 0,
+  "issues_resolved": 0,
+  "advisory_issues": [
+    "[DD-05] DOC-DETAIL_DESIGN-0001#item.4: The assignment branches use library-call notation Pt(12) and Pt(18). Describe these inputs as spacing values of 12 pt and 18 pt to keep the design at the behaviour level.",
+    "[DD-05] DOC-DETAIL_DESIGN-0001#item.5: The assignment branches use library-call notation Pt(12) and Pt(18). Describe these inputs as spacing values of 12 pt and 18 pt to keep the design at the behaviour level.",
+    "[DD-05] DOC-DETAIL_DESIGN-0001#item.6: The line_spacing assignment branch uses library-call notation Pt(14). Describe the input as an absolute spacing value of 14 pt to keep the design at the behaviour level."
+  ],
+  "escalations": [],
+  "tokens_used": 84563,
+  "document_id": "DOC-DETAIL_DESIGN-0001",
+  "document_ids": [
+    "DOC-DETAIL_DESIGN-0001",
+    "DOC-TEST_UT-0001"
+  ],
+  "exchanges": 0,
+  "requirement_ids": [],
+  "xlsx": "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/python-docx--txt-parfmt-props/projects/PRJ-001/xlsx/detail_design/DOC-DETAIL_DESIGN-0001.v1.xlsx",
+  "open_questions": [],
+  "uncovered_lines": [],
+  "question_ids": [],
+  "reasked": 0
+}

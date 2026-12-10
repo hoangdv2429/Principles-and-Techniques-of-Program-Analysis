@@ -1,0 +1,31 @@
+{
+  "approved_by": "Đỗ Việt Hoàng",
+  "approved_at": "2026-12-09T14:55:58Z",
+  "decision": "approved",
+  "protocol_commit": "2e0602f2355704bf9ff83ddfbaa8d83fdef13a61",
+  "codex": "0.161.0",
+  "model": "gpt-6.1-sol",
+  "reasoning": "high",
+  "account": "Plus của Việt",
+  "max_resets": 0,
+  "sha256": {
+    "giao_thuc.md": "58a8abf51ae2ecc580e2f253319bc7f86d9045781dbe55a6e872ef13142f448d",
+    "audit_data.py": "7420c58246c353455bec7dd4d336e27cc24863b2b31ffecb637bf3414892fffd",
+    "pipeline.py": "c07625c785dc46bcc842b91023b33748b880158c7b31f70078dadde1ce11133a",
+    "gates.py": "5ca6a19e44473e53465a627b45844b9f5d2219e1521599ead246d23132cd5fdc",
+    "heldout.ids": "7a289a912b94c8d7b99700d63837c70daa5a19c3f76ebae3ddd9214f9a25a037",
+    "heldout.jsonl": "cf7b85501ae1c52d177119a5117da6fed4e28648ad79d41627cc382ac6cd0f42",
+    "schedule.json": "d78c0073f50412fe1956b601978505b7a0e5c3fc71bbf58fb065f61071e773c8",
+    "export_pools.py": "1c6075c2bfec857648ce130d5cad6e064aad3eb1b91dda29cc058005f6571665",
+    "effective_pools.jsonl": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+    "mutant_sample.json": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+    "pool_sources.json": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+    "HUONG_DAN.md": "f46ad884f1ad1ca461224aaea6751a16292616a1951fcd3d557d167b4835e9e9",
+    "preflight.py": "83c74a8646b715e6b92d06f1b0249c60c25179e9b53bd04483c8d253a8ee4e0b",
+    "secondary.py": "b37616c99d08ae20603793727d9f2a894b102584e89977a606e3812d5b4899b9",
+    "history.py": "499be392eb9d9f3c8b8115f9be2c5b946bc7d2576a8183d164ae4b4df0dae56c",
+    "README.md": "45aa50700a662d1b72d1ff02d4841586e357b4a38340d36dd94118d586b3be9a",
+    "test_pipeline.py": "2ae8417139782dddf6bbfb2a54028bc935ed1ae153a1d7139f70c846048d7ad3"
+  },
+  "approval_evidence": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/29#issuecomment-7555114985"
+}

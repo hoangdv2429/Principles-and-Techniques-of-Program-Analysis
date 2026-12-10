@@ -1,0 +1,95 @@
+# BG-09 · Hồ sơ vận hành WS6
+
+Người phụ trách: Trần Tuấn Việt (git viettt). Bắt đầu 09/12/2026, nhánh ws6-viet.
+AI ChatGPT hỗ trợ kiểm tra, viết script vận hành và lưu bằng chứng; BA sinh đặc tả
+theo cấu hình đóng băng. Việt chịu trách nhiệm review. Phân tích cuối và kiểm chứng
+độc lập của Duy chưa thực hiện.
+
+**Trạng thái 10/12: chờ máy chính chạy sandbox cổng 2.** Lô `python-docx-b01`
+đã có năm prediction gates và báo cáo tĩnh. Yêu cầu: `requests/python-docx-b01-g2.json`.
+Chưa sinh control, chưa sửa theo cổng, chưa chấm mutation hoặc phân tích kết quả.
+
+Giao thức giữ nguyên tại `../giao_thuc.md`, commit merge
+`2e0602f2355704bf9ff83ddfbaa8d83fdef13a61`. Bản ghi `../approval.json` chép quyết định
+thật của Hoàng từ [comment duyệt](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/29#issuecomment-7555114985),
+không phải AI tự ký. Bằng chứng GitHub và hai merge commit nằm ở
+`receipts/github_approval.json`; bản chép receipt/log dry-run có nguồn ở
+`receipts/release-*/dryrun/`.
+
+Tái kiểm không gọi model (từ gốc repo):
+
+```sh
+python3 -B work/WS6-viet/xac_nhan/test_pipeline.py
+python3 -B work/WS6-viet/xac_nhan/preflight.py work/WS6-viet/xac_nhan/approval.json
+python3 -B work/WS6-viet/xac_nhan/bg09/verify_release.py
+python3 -B work/WS6-viet/xac_nhan/bg09/status.py
+python3 -B work/WS6-viet/xac_nhan/bg09/verify_handoff.py
+```
+
+`verify_release.py` đọc toàn bộ file BG-08 và mọi hash trong inventory, đối chiếu
+eval/mẫu/lịch, pool kit thực tế, receipt dry-run và phiên bản binary mà runner dùng.
+Mỗi lần ghi thư mục receipt mới, kèm command, rc, thời gian và log; không ghi đè
+file đóng băng. Script này không chạy runtime probe, model hoặc test benchmark.
+Runtime probe riêng đã lưu command/rc ở `receipts/runtime_preflight*.json`, log ở
+`logs/runtime-preflight-*.log`. Probe ban đầu bị sandbox công cụ chặn NETLINK_ROUTE;
+chạy lại ngoài sandbox đạt cho cả hai project, không dựng môi trường mới.
+
+`prepare_inputs.py` lấy task TH đúng ID từ catalog smoke, kiểm requirement bằng
+eval đã khóa; chỉ đọc feature gốc trong archive view, không đọc gold body.
+`inputs/provenance.json` ghi archive member, nguồn catalog, hash feature và intake.
+Intake giữ format cũ, bốn dòng header; task A nguyên vẹn, UT sẽ chỉ thêm một fact
+bằng bộ truy vết có sẵn. Không tái chạy prepare_inputs để ghi đè sau khi có provenance.
+
+`run_feature.py <key>` là lệnh **tốn quota**. Chỉ chạy sau cửa duyệt và runtime đạt.
+Nó chạy tuần tự BRD → SRS → basic → detail bằng `ba_guard.py`, dùng nguyên adapter,
+schema và prompt BA cũ, model gpt-6.1-sol medium, timeout 1800 giây/lượt. Guard ghi
+start trước mọi lần gọi, không cho vượt 20 lượt/feature; lỗi model/hạn mức tạo
+`halt.json`, dừng, không tự retry hay reset. Phản hồi sai schema vẫn đi qua gate BA
+trong cùng trần đã khóa. Prompt, response, session gốc và receipt mỗi lần ở
+`logs/ba/<feature>/call-NN/`, chi phí adapter ở `logs/llm_calls.tsv`.
+Các worktree BA cục bộ ở `specs/<key>/` được ignore vì có Git riêng; artefact cần
+bàn giao phải xuất ra `specs/export/` trước commit, bỏ `.git` và `.masterba`.
+
+`export_ba.py <key>` chép project BA vào snapshot có timestamp, ghi hash từng
+file, nối session theo đúng prompt và giữ nguyên các bản chép/log gốc.
+`build_tasks.py <batch>` chỉ chạy khi mọi feature của lô đã hoàn tất và xuất;
+nó gọi nguyên bộ truy vết cũ, không sửa nội dung UT, lưu fallback-all và hash.
+Mỗi task A+ được dùng chung cho hai nhánh.
+
+Lệnh sinh test **tốn quota** là
+`.venv/bin/python -B work/WS6-viet/xac_nhan/bg09/generate.py <batch> <arm>`.
+`generate.py` dùng nguyên `tools/overnight/gen.py` trên đĩa, chèn timeout 1800 giây
+vào command driver, workers=1, max-resets=0. Lỗi dừng để chẩn đoán trước khi
+quyết định retry hạ tầng; không tự retry timeout. Run receipt ghi command thực,
+task/prediction hash, session và token_count cuối; giữ raw log, quarantine và
+artefact dở. Chạy hai nhánh theo đúng thứ tự schedule; không chạy lô sau trước
+khi gates của lô hiện tại hoàn tất.
+
+Đã dùng một retry hạ tầng được giao thức cho phép cho `sct-section.feature:96`
+do lỗi provider "Selected model is at capacity", không có prediction ở lần đầu.
+Lệnh có cờ `--retry-capacity-once`, chỉ nhận đúng một ID thiếu và log capacity;
+không chạy lại bốn prediction hợp lệ. Đầu ra retry ở `gates-infra-retry01/`;
+`gates/resolved.predictions.jsonl` chỉ ghép nguyên các bản ghi thô theo lịch.
+Receipt `resolved.provenance.json` nối hai lượt. Counter `nonquota_retries=1`
+trong gen_status lần đầu là counter quyết định sau lỗi; `launches=1` và session
+gốc chứng minh lần đầu không có retry tự động. Lượt retry riêng thành công,
+không đổi model, không reset; tính cả lượt lỗi vào chi phí, thiếu token giữ null.
+
+`request_g2.py <batch>` cần đủ prediction gates của năm instance, chạy cổng tĩnh
+đóng băng cho gates và tạo request năm instance. Script không gửi tin hoặc chấm.
+Yêu cầu thật được gửi qua Duy sau khi commit/push/PR; receipt giao nhận ghi riêng.
+Không lấy kết quả gates để thay prediction control.
+Lô đầu có gates trước: gửi G2 ngay sau năm prediction gates, đợi receipt và hoàn
+tất quy trình gates trước khi bắt đầu control. Guard kiểm final lock của gates
+để giữ đúng câu "chạy đủ nhánh đầu rồi nhánh sau"; không đợi sinh control mới gửi G2.
+
+`receipts/quota_before.json` chỉ là metadata phiên cũ, có timestamp; không coi là
+quota hiện tại. Quota thực tế lấy từ session mới; không dùng reset thủ công hoặc
+API trả tiền. Bản Codex trên PATH khác phiên bản runner, vì vậy chỉ dùng binary
+đã ghim `tools/codex/.../bin/codex` 0.161.0.
+
+Chưa yêu cầu máy chính chấm khi chưa có prediction. Khi có đủ lô theo schedule,
+Việt khóa hash đầu vào, commit/push/PR, gửi yêu cầu qua Duy theo lô năm instance;
+cổng 2 và slice cổng 4 do máy chính chạy theo README PR #33. Chưa có receipt thì
+không tiến sang sửa/cổng tiếp theo hoặc lô kế. Không tự chấm trên máy Việt và
+không tự viết biên bản kiểm chứng của Duy.

@@ -1,0 +1,17 @@
+{
+  "original": {
+    "kind": "capacity_without_prediction",
+    "attempt": 2,
+    "instance_ids": [
+      "python-docx/features/sct-section.feature:96"
+    ],
+    "failure_log": "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/workspaces/0003.log",
+    "failure_log_sha256": "85e8ffea6685313ff0f0ef25c1975be63820b2b52112e67248628a1708feaa9b",
+    "original_receipt": "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/provenance.json",
+    "original_predictions_sha256": "dcc675edf3c08e1dda06437ca915cd17a73cc01debdedfc467137d84bbd2745a",
+    "note": "Original gen_status nonquota_retries=1 is a failure-decision counter; launches=1 proves no retry was launched. Keep all four valid predictions unchanged."
+  },
+  "retry_receipt": "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates-infra-retry01/provenance.json",
+  "prediction_sha256": "b04e3c294480fa713e76ea475ced39b8b42fc45da91068b171feb74f89077be7",
+  "note": "Reorder raw records to frozen batch order; no test content changed and no valid candidate regenerated."
+}

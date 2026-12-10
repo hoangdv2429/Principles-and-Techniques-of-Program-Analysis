@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0011",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L78-L90",
+  "status": "active",
+  "text": "Assigning Pt(14) or 1.0 to inherited paragraph_format.line_spacing must set line_spacing_rule to WD_LINE_SPACING.EXACTLY or WD_LINE_SPACING.SINGLE respectively. Assigning 2 or 1.5 to 14 pt spacing must set the rule to WD_LINE_SPACING.DOUBLE or WD_LINE_SPACING.ONE_POINT_FIVE respectively, and assigning 1.75 to double spacing must set it to WD_LINE_SPACING.MULTIPLE."
+}
