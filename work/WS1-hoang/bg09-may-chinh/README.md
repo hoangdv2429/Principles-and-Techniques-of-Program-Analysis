@@ -85,3 +85,4 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
   - `BG09-python-docx-b03-gates-after-g4-g4-20261210`: chấm lại cùng S_i 1 instance sau sửa, 10/10 diệt, hết cảnh báo.
   - `BG09-python-docx-b04-gates-after-g2-g4-20261210`: cổng 4 lần đầu của b04 (sau sửa G2), cảnh báo 3/5 instance; survivor ở `survivors_g4.json`.
 - 10/12: full pool lô b02 và b03, hai nhánh (commit `46e005e` của `ws6-viet`), chạy tuần tự bằng `run_requests.sh`. Trước khi chạy đã kiểm: hash và `final_lock` khớp; bản cuối gates ở từng instance trùng bản đã qua cổng 4 gần nhất; control khác bản gates cuối ở mọi instance. Bốn run rc=0, 227–245 giây; b02 745 cặp, b03 694 cặp mỗi nhánh. Outcome 50 cặp S_i của gates trong lượt full khớp 50/50 với receipt cổng 4 ở cả hai lô.
+- 10/12: `BG09-python-docx-b04-gates-after-g4-g2-20261210` (commit `3b0a3e2`), cổng 2 kiểm lại 3 instance b04 sau sửa G4: hash khớp, rc=0, 50 giây, 3/3 pass.
