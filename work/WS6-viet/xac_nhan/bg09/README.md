@@ -8,6 +8,13 @@ theo cấu hình đóng băng. Việt chịu trách nhiệm review. Phân tích 
 **Trạng thái 10/12: chờ máy chính chạy sandbox cổng 2.** Lô `python-docx-b01`
 đã có năm prediction gates và báo cáo tĩnh. Yêu cầu: `requests/python-docx-b01-g2.json`.
 Chưa sinh control, chưa sửa theo cổng, chưa chấm mutation hoặc phân tích kết quả.
+Yêu cầu đã đăng trong [PR #35](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/35),
+có mention Duy; receipt giao gửi ở `receipts/request_delivery.json`. Chưa có xác nhận
+Duy chuyển máy chính hoặc receipt G2. GitGuardian có cảnh báo Generic High Entropy
+Secret ở trường Examples `authAddr` của feature Algorand. Đã đối chiếu nguyên tệp
+với upstream công khai tại commit gốc, khớp hoàn toàn và checksum địa chỉ Algorand
+hợp lệ; bằng chứng ở `receipts/gitguardian_fixture_review.json`. Duy cần xử lý
+finding qua quyền maintainer trước merge; không sửa fixture, bypass check hay lịch sử git.
 
 Giao thức giữ nguyên tại `../giao_thuc.md`, commit merge
 `2e0602f2355704bf9ff83ddfbaa8d83fdef13a61`. Bản ghi `../approval.json` chép quyết định

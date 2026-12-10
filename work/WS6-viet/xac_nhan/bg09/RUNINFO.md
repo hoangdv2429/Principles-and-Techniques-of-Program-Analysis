@@ -32,6 +32,11 @@
 - Cổng tĩnh hoàn tất; request sandbox năm instance ở `requests/python-docx-b01-g2.json`,
   kèm hash thực tế và run-id. Tạm dừng tại cổng 2 chờ máy chính qua Duy. Control,
   sửa G2/G4, sample/full mutation, các lô sau và phân tích chưa chạy.
+- Yêu cầu G2 đã đăng trong PR #35, mention Duy lúc 10/12 08:16:21 +07, artefact
+  commit `3ca9784306a9b2494e2e11412c19bcc418d42956`. Receipt giao gửi giữ URL và hash.
+  GitGuardian báo một giá trị `authAddr` là Generic High Entropy Secret; đối chiếu
+  upstream xác nhận fixture địa chỉ công khai khớp nguyên tệp và checksum hợp lệ.
+  Bằng chứng đã lưu; chờ Duy xử lý finding và merge, rồi chuyển máy chính chạy G2.
 - Cổng 2 sandbox, slice mutation và full scoring: máy chính làm sau yêu cầu qua
   Duy. Chưa có dữ liệu chấm BG-09; chưa phân tích chính, chưa có `ket_qua.md`.
 
