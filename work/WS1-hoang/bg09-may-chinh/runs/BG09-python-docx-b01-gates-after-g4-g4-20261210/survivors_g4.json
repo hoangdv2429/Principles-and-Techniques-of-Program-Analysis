@@ -1,0 +1,27 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-python-docx-b01-gates-after-g4-g4-20261210",
+ "receipt_sha256": "be3ae7db90c932883dbe87e568003ce3a8cb3ee66073ef4fcaa424b007d908ee",
+ "manifest_digest": "0fb0ae453e006b5302be6b338707a00ff6712cb273438d873a6de22467a8f18c",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:51",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/tbl-row-props.feature:40",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/cmt-props.feature:7",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  }
+ ]
+}
