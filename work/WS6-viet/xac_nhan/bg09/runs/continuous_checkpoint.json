@@ -1,29 +1,19 @@
 {
-  "status": "running_model_job",
-  "timestamp": "2026-12-10T16:00:03.087726+00:00",
+  "status": "waiting_receipts",
+  "timestamp": "2026-12-10T16:03:16.436239+00:00",
   "pid": 2860144,
-  "job": {
-    "job_id": "python-docx-b04-gates-g4",
-    "batch": "python-docx-b04",
-    "arm": "gates",
-    "stage": "g4",
-    "ids": [
-      "python-docx/features/sty-style-props.feature:29",
-      "python-docx/features/txt-parfmt-props.feature:118",
-      "python-docx/features/sty-latent-props.feature:63"
-    ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-gates-g4.tasks.jsonl",
-    "task_sha256": "f73293ac6f90fc914018e8a5cd67915f10b1a6925303285eea7d637093cd8341",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-g4"
-  },
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
     "python-docx-b03": "both_arms_locked",
-    "python-docx-b04": "ready_G4_repair",
+    "python-docx-b04": "waiting_G2_after_G4",
     "algorand-sdk-b01": "waiting_BA",
     "algorand-sdk-b02": "waiting_BA",
     "algorand-sdk-b03": "waiting_BA",
     "algorand-sdk-b04": "waiting_BA"
-  }
+  },
+  "feature_errors": {
+    "algorand-sdk--v2indexerclient_paths": "BA QA/round checkpoint requires owner review: algorand-sdk--v2indexerclient_paths"
+  },
+  "batch_errors": {}
 }
