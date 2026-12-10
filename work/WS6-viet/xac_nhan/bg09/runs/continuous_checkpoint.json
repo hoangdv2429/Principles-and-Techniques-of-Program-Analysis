@@ -1,24 +1,22 @@
 {
   "status": "running_model_job",
-  "timestamp": "2026-12-10T15:24:34.513806+00:00",
+  "timestamp": "2026-12-10T15:28:31.763886+00:00",
   "pid": 2860144,
   "job": {
-    "job_id": "python-docx-b02-gates-g4",
-    "batch": "python-docx-b02",
+    "job_id": "python-docx-b03-gates-g4",
+    "batch": "python-docx-b03",
     "arm": "gates",
     "stage": "g4",
     "ids": [
-      "python-docx/features/txt-parfmt-props.feature:74",
-      "python-docx/features/sty-style-props.feature:40",
-      "python-docx/features/cmt-mutations.feature:42"
+      "python-docx/features/txt-font-props.feature:62"
     ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b02-gates-g4.tasks.jsonl",
-    "task_sha256": "01b7bbf2e19c8516ee893f7ed97708a02dbab61a2ea533b18c83547d316b3bf8",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b02-gates-g4"
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b03-gates-g4.tasks.jsonl",
+    "task_sha256": "b277d3c0e268e449ee7211bda7c211ded6e703eb537bc7de7fb5409defb09fab",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b03-gates-g4"
   },
   "batches": {
     "python-docx-b01": "both_arms_locked",
-    "python-docx-b02": "ready_G4_repair",
+    "python-docx-b02": "waiting_G2_after_G4",
     "python-docx-b03": "ready_G4_repair",
     "python-docx-b04": "ready_G2_repair",
     "algorand-sdk-b01": "waiting_BA",
