@@ -65,7 +65,7 @@ Mảng này gồm những công cụ sinh đặc tả và test đã được dù
 
 Các bài về đặc tả BDD cũng cho thấy cùng khoảng trống. Binamungu và Maro \cite{binamungu2023bdd} chỉ ra trong 166 bài rất thiếu thước đo chất lượng cho đặc tả BDD và ít nghiên cứu có góc nhìn công nghiệp. Hassani et al. \cite{hassani2026law} cho 10 người chấm 60 kịch bản Gherkin do LLM sinh; điểm cao ở cả năm tiêu chí nhưng vẫn có thiếu sót, chi tiết bịa và ý định lẫn lộn, nên vẫn cần người duyệt.
 
-**Khoảng trống → RQ4.** Các bài trong mảng này đánh giá đặc tả và test do LLM sinh bằng độ giống tài liệu lịch sử, điểm do LLM chấm, cảm nhận và ước lượng thời gian của người dùng, hoặc đối chiếu tay với kịch bản. Chưa bài nào chạy đặc tả UT thành test rồi chấm bằng khả năng diệt đúng tập mutant mà test gốc diệt được, cũng chưa bài nào đo chi phí của một chuỗi cổng kiểm chứng và hỏi ý kiến của chính những người phụ trách công cụ. RQ4 hỏi: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao.
+**Khoảng trống → RQ4.** Các bài trong mảng này đánh giá đặc tả và test do LLM sinh bằng độ giống tài liệu lịch sử, điểm do LLM chấm, cảm nhận và ước lượng thời gian của người dùng, hoặc đối chiếu tay với kịch bản. Chưa bài nào chạy đặc tả UT thành test rồi chấm bằng khả năng diệt đúng tập mutant mà test gốc diệt được, cũng chưa bài nào đo chi phí của một chuỗi cổng kiểm chứng và hỏi ý kiến của chính những người phụ trách công cụ. RQ4 hỏi: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao.
 
 ## 5. Tóm tắt: mỗi RQ đã có gì, còn thiếu gì
 

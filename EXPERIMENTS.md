@@ -45,9 +45,9 @@ Khi một dòng gộp nhiều phép mà loại khác nhau, cột "Ghi chú" nói
 | Cổng 4: chấm mutation chọn lọc | RQ3, RQ4 | `work/WS1-hoang/quan_sat/` | cách đo ghi ở README trước, commit `c2f4451` | `work/WS1-hoang/quan_sat/cong4.md` | *sau khi xem số* | xong | Chỉ mô tả, chạy trên dữ liệu cũ |
 | Thử sửa tự động `context.table` | RQ3 | `work/WS1-hoang/quan_sat/` | cách làm ghi trước ở README, commit `9648801` (02/12 17:55) | `work/WS1-hoang/quan_sat/sua_context_table.md` | *sau khi xem số* | xong | Mô phỏng quality gate, ngoài mọi giao thức |
 | y1-mo-rong sau cổng 2 | RQ2, RQ3 | `work/WS1-hoang/quan_sat/` | không có | `work/WS1-hoang/quan_sat/y1mr_sau_cong2.md` | *sau khi xem số* | xong | Kết quả chính vẫn là `ket_qua.txt` của y1-mo-rong |
-| BG-08, giao thức lượt xác nhận cổng 2 và 4 | RQ3, RQ4 | `work/WS6-viet/xac_nhan/` | `work/WS6-viet/xac_nhan/giao_thuc.md` (PR #29, chưa gộp, chưa được Hoàng duyệt) | chưa có | chưa có | chờ Hoàng duyệt | Gộp vào `main` là mốc "viết trước". Chưa gộp thì không sinh test |
+| BG-08, giao thức lượt xác nhận cổng 2 và 4 | RQ3, RQ4 | `work/WS6-viet/xac_nhan/` | `work/WS6-viet/xac_nhan/giao_thuc.md`, gộp 09/12 ở `main` `2e0602f` (PR #29; Hoàng duyệt có điều kiện và sửa chỉ số chính thành KC ngoài mẫu) | chưa có | chưa có | đã gộp, chờ sinh | Mốc "viết trước" là commit `2e0602f`. Sinh test chỉ bắt đầu sau `approval.json` và `preflight.py` |
 | BG-09, lượt xác nhận | RQ3, RQ4 | `work/WS6-viet/xac_nhan/` | giao thức BG-08 | `work/WS6-viet/xac_nhan/ket_qua.md` (chưa có) | chưa có | chưa bắt đầu | Sinh 16/12, phân tích 20/12. Sẽ là *theo giao thức* nếu BG-08 gộp trước khi sinh |
-| BG-10, đánh giá của người dùng bộ phận | RQ4 | `work/WS4-hao/pilot/` (chưa có) | chưa có | chưa có | chưa có | chưa bắt đầu | Chỉ 2 người, không khái quát cho cả bộ phận |
+| BG-10, đánh giá của người dùng bộ phận | RQ4 | `work/WS4-hao/pilot/` (chưa có) | chưa có | chưa có | chưa có | chưa bắt đầu | Chỉ 1 người đánh giá (người phát triển công cụ, theo #34), không khái quát cho cả bộ phận |
 
 ## BG-18: số instance A+ lượt 2 bị chặn hạn mức
 
