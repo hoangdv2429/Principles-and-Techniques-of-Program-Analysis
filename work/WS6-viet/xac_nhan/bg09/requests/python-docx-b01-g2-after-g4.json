@@ -1,0 +1,59 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g2",
+  "point": "after-g4",
+  "batch": "python-docx-b01",
+  "project": "python-docx",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b01-gates-after-g4-g2-20261210",
+  "instances": [
+    "python-docx/features/sty-style-props.feature:51",
+    "python-docx/features/tbl-row-props.feature:40",
+    "python-docx/features/cmt-props.feature:7"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b01-g4-repair-check.jsonl",
+    "sha256": "9c72f59266069d2fc8b74ac852b7c10098c3d6936a3075c2f47269a65f04049c"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b01-g2-after-g4.ids",
+    "sha256": "82a43b9355716de6b038b6e6413ebd901aefc3e05dc4626602bcd2471fc52b6b"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01-static-after-g4.jsonl",
+    "sha256": "6243e2c068d0a067b1c8e6ea5d7c90442cf86f42b6618238dd53ec90f94ed4e4"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx-b01-static-after-g4.jsonl",
+    "sha256": "bad2e756f3126d345d0c80134333ae801b63b9cfbeddabbea68745a4c828b856"
+  },
+  "metrics": "exec",
+  "sandbox_timeout_seconds": 600,
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b01-g4-repair-check.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b01-g2-after-g4.ids",
+    "--run-id",
+    "BG09-python-docx-b01-gates-after-g4-g2-20261210",
+    "--metrics",
+    "exec"
+  ]
+}
