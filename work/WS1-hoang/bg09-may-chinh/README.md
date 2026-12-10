@@ -80,3 +80,7 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
   - `BG09-python-docx-b02-gates-after-g4-g2-20261210`: 3/3 pass, 57 giây.
   - `BG09-python-docx-b03-gates-after-g4-g2-20261210`: 1/1 pass, 52 giây.
   - `BG09-python-docx-b04-gates-after-g2-g2-20261210`: 1/1 pass (`cmt-mutations.feature:7` sau sửa G2), 51 giây.
+- 10/12, ba request cổng 4 (commit `89fe68b` của `ws6-viet`), chạy bằng `run_requests.sh`. Hash và `sampled_mutant_ids` khớp; bản chấm ở từng instance trùng nội dung `files` của bản đã qua cổng 2 gần nhất. rc=0, 74–76 giây mỗi run, mọi cặp xác định.
+  - `BG09-python-docx-b02-gates-after-g4-g4-20261210`: chấm lại cùng S_i 3 instance sau sửa, 30/30 diệt, hết cảnh báo.
+  - `BG09-python-docx-b03-gates-after-g4-g4-20261210`: chấm lại cùng S_i 1 instance sau sửa, 10/10 diệt, hết cảnh báo.
+  - `BG09-python-docx-b04-gates-after-g2-g4-20261210`: cổng 4 lần đầu của b04 (sau sửa G2), cảnh báo 3/5 instance; survivor ở `survivors_g4.json`.
