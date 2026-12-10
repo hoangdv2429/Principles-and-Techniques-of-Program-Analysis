@@ -1,23 +1,25 @@
 {
   "status": "running_model_job",
-  "timestamp": "2026-12-10T14:42:55.742693+00:00",
+  "timestamp": "2026-12-10T14:45:26.629440+00:00",
   "pid": 2840604,
   "job": {
-    "job_id": "python-docx-b01-gates-g4",
-    "batch": "python-docx-b01",
+    "job_id": "python-docx-b02-gates-initial",
+    "batch": "python-docx-b02",
     "arm": "gates",
-    "stage": "g4",
+    "stage": "initial",
     "ids": [
-      "python-docx/features/sty-style-props.feature:51",
-      "python-docx/features/tbl-row-props.feature:40",
-      "python-docx/features/cmt-props.feature:7"
+      "python-docx/features/txt-parfmt-props.feature:7",
+      "python-docx/features/txt-parfmt-props.feature:74",
+      "python-docx/features/sty-latent-props.feature:21",
+      "python-docx/features/sty-style-props.feature:40",
+      "python-docx/features/cmt-mutations.feature:42"
     ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b01-gates-g4.tasks.jsonl",
-    "task_sha256": "978782b029f8a3dc3b92043f7cbe0300d4411afb6c2f6c8e32b2cdaa23994e33",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b01-gates-g4"
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b02-gates-initial.tasks.jsonl",
+    "task_sha256": "5be8c7a304e853094471ac76780a19aca1e5e5efb849c9e6477392d42da609c2",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b02-gates-initial"
   },
   "batches": {
-    "python-docx-b01": "ready_G4_repair",
+    "python-docx-b01": "waiting_G2_after_G4",
     "python-docx-b02": "ready_initial",
     "python-docx-b03": "ready_initial",
     "python-docx-b04": "ready_initial",

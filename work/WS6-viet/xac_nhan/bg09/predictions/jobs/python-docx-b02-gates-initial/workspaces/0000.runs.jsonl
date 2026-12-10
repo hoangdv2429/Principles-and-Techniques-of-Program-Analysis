@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; p = Path('features/steps/paragraph_format.py'); ast.parse(p.read_text()); print('Syntax check passed')"],"cwd":"/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b02-gates-initial/workspaces/0000/repo","start":1796913946,"seconds":0.082,"exit":0}
