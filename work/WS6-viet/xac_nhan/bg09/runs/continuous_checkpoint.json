@@ -1,19 +1,31 @@
 {
-  "status": "waiting_receipts",
-  "timestamp": "2026-12-10T16:19:46.099927+00:00",
+  "status": "running_model_job",
+  "timestamp": "2026-12-10T16:25:54.938000+00:00",
   "pid": 2860144,
+  "job": {
+    "job_id": "python-docx-b04-control-initial",
+    "batch": "python-docx-b04",
+    "arm": "control",
+    "stage": "initial",
+    "ids": [
+      "python-docx/features/sty-style-props.feature:29",
+      "python-docx/features/cmt-mutations.feature:7",
+      "python-docx/features/sty-style-props.feature:151",
+      "python-docx/features/txt-parfmt-props.feature:118",
+      "python-docx/features/sty-latent-props.feature:63"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-control-initial.tasks.jsonl",
+    "task_sha256": "5a3c02ff291f35861233489fa4ca63ee25fbb2727b4e66b7937f06dda43bcfd8",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-control-initial"
+  },
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
     "python-docx-b03": "both_arms_locked",
-    "python-docx-b04": "waiting_G4_recheck",
+    "python-docx-b04": "ready_initial",
     "algorand-sdk-b01": "waiting_BA",
     "algorand-sdk-b02": "waiting_BA",
     "algorand-sdk-b03": "waiting_BA",
     "algorand-sdk-b04": "waiting_BA"
-  },
-  "feature_errors": {
-    "algorand-sdk--v2indexerclient_paths": "BA QA/round checkpoint requires owner review: algorand-sdk--v2indexerclient_paths"
-  },
-  "batch_errors": {}
+  }
 }
