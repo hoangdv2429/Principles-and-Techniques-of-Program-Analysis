@@ -1,0 +1,21 @@
+{
+  "stage": "brd",
+  "feature": "algorand-sdk/features/unit/v2algodclient_responses.feature",
+  "timestamp": "20261210T074851Z",
+  "argv": [
+    "/home/recollector/work/tools/aplus/.venv/bin/python",
+    "-B",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/ba_guard.py",
+    "--root",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/algorand-sdk--v2algodclient_responses",
+    "run",
+    "brd",
+    "--project",
+    "PRJ-001",
+    "--input",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/intake/algorand-sdk--v2algodclient_responses.md"
+  ],
+  "rc": 0,
+  "seconds": 134.3823914527893,
+  "log": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_responses/20261210T074851Z-brd.log"
+}

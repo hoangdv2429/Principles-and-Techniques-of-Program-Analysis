@@ -1,0 +1,167 @@
+{
+  "requirements": [
+    {
+      "title": "Pending transaction sender",
+      "description": "The parsed Pending Transaction Information response must expose sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 13,
+      "end_line": 16,
+      "evidence_quote": "And the parsed Pending Transaction Information response should have sender \"<sender>\""
+    },
+    {
+      "title": "Pending transactions array length",
+      "description": "The parsed Pending Transactions Information response must contain an array of length 3 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 23,
+      "end_line": 26,
+      "evidence_quote": "And the parsed Pending Transactions Information response should contain an array of len <len> and element number <idx> should have sender \"<sender>\""
+    },
+    {
+      "title": "Pending transactions sender",
+      "description": "Element 0 of the parsed Pending Transactions Information response array must expose sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 23,
+      "end_line": 26,
+      "evidence_quote": "And the parsed Pending Transactions Information response should contain an array of len <len> and element number <idx> should have sender \"<sender>\""
+    },
+    {
+      "title": "Raw transaction identifier",
+      "description": "The parsed Send Raw Transaction response must expose transaction ID ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 33,
+      "end_line": 36,
+      "evidence_quote": "And the parsed Send Raw Transaction response should have txid \"<txid>\""
+    },
+    {
+      "title": "Pending transactions by address array length",
+      "description": "The parsed Pending Transactions By Address response must contain an array of length 3 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 43,
+      "end_line": 46,
+      "evidence_quote": "And the parsed Pending Transactions By Address response should contain an array of len <len> and element number <idx> should have sender \"<sender>\""
+    },
+    {
+      "title": "Pending transactions by address sender",
+      "description": "Element 0 of the parsed Pending Transactions By Address response array must expose sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 43,
+      "end_line": 46,
+      "evidence_quote": "And the parsed Pending Transactions By Address response should contain an array of len <len> and element number <idx> should have sender \"<sender>\""
+    },
+    {
+      "title": "Node status last round",
+      "description": "The parsed Node Status response must report last round 6222190 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 53,
+      "end_line": 56,
+      "evidence_quote": "And the parsed Node Status response should have a last round of <roundNum>"
+    },
+    {
+      "title": "Ledger supply total money",
+      "description": "The parsed Ledger Supply response must report totalMoney 3093025985939942 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 63,
+      "end_line": 66,
+      "evidence_quote": "And the parsed Ledger Supply response should have totalMoney <tot> onlineMoney <online> on round <roundNum>"
+    },
+    {
+      "title": "Ledger supply online money",
+      "description": "The parsed Ledger Supply response must report onlineMoney 2189181532333805 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 63,
+      "end_line": 66,
+      "evidence_quote": "And the parsed Ledger Supply response should have totalMoney <tot> onlineMoney <online> on round <roundNum>"
+    },
+    {
+      "title": "Ledger supply round",
+      "description": "The parsed Ledger Supply response must report round 6222141 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 63,
+      "end_line": 66,
+      "evidence_quote": "And the parsed Ledger Supply response should have totalMoney <tot> onlineMoney <online> on round <roundNum>"
+    },
+    {
+      "title": "Status after block last round",
+      "description": "The parsed Status After Block response must report last round 6222190 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 73,
+      "end_line": 76,
+      "evidence_quote": "And the parsed Status After Block response should have a last round of <roundNum>"
+    },
+    {
+      "title": "Account information address",
+      "description": "The parsed Account Information response must expose address ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 83,
+      "end_line": 86,
+      "evidence_quote": "And the parsed Account Information response should have address \"<address>\""
+    },
+    {
+      "title": "Block rewards pool",
+      "description": "The parsed Get Block response must expose rewards pool \"//////////////////////////////////////////8=\" for the supplied full-block acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 93,
+      "end_line": 96,
+      "evidence_quote": "And the parsed Get Block response should have rewards pool \"<pool>\""
+    },
+    {
+      "title": "Block heartbeat address",
+      "description": "The parsed Get Block response must expose heartbeat address ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE for both supplied heartbeat acceptance examples.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 103,
+      "end_line": 112,
+      "evidence_quote": "And the parsed Get Block response should have heartbeat address \"<hbaddress>\""
+    },
+    {
+      "title": "Header-only block rewards pool",
+      "description": "The parsed header-only Get Block response must expose rewards pool \"/v////////////////////////////////////////8=\" for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 119,
+      "end_line": 122,
+      "evidence_quote": "And the parsed Get Block response should have rewards pool \"<pool>\" and no certificate or payset"
+    },
+    {
+      "title": "Header-only block certificate absence",
+      "description": "The parsed header-only Get Block response must have no certificate.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 115,
+      "end_line": 119,
+      "evidence_quote": "And the parsed Get Block response should have rewards pool \"<pool>\" and no certificate or payset"
+    },
+    {
+      "title": "Header-only block payset absence",
+      "description": "The parsed header-only Get Block response must have no payset.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 115,
+      "end_line": 119,
+      "evidence_quote": "And the parsed Get Block response should have rewards pool \"<pool>\" and no certificate or payset"
+    },
+    {
+      "title": "Suggested transaction first valid round",
+      "description": "The parsed Suggested Transaction Parameters response must report first valid round 6222155 for the supplied acceptance example.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 129,
+      "end_line": 132,
+      "evidence_quote": "And the parsed Suggested Transaction Parameters response should have first round valid of <roundNum>"
+    }
+  ],
+  "open_questions": []
+}

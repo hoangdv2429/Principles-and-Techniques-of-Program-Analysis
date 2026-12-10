@@ -1,0 +1,32 @@
+# BG-09 resume trên máy Việt
+
+Người làm: Trần Tuấn Việt · 10/12/2026. AI hỗ trợ kiểm checkpoint, đối chiếu receipt và viết runner; Việt chịu trách nhiệm vận hành. Đầu vào: giao thức/hash gốc, approval BG-08, quyết định Hoàng tại PR #35, schedule và artefact đã có. Không thay thiết kế thí nghiệm.
+
+PR #35 merge `961c77f6c21ac1be521be72bc4d501e879bd742f`. Comment `7578243997` phê duyệt gối đầu giữa lô, đồng thời yêu cầu **giữ cấu hình cũ trong bwrap**. Token `APPROVE_BG09_ASYNC 2dbe23b893f34b2316c579bbb22317fd34f2bdaf5c72bf7c42e45379e122a8c1` được ghi trong `async_approval.json`, liên kết byte/hash bản ghi API thật. Không áp `operations_order.patch`; không dùng `safe_drive.py`; bản đề xuất cấu hình không được chấp nhận được bảo toàn ở archive. Giao thức gốc và hash không sửa.
+
+```sh
+cd /home/recollector/work
+python3 -B work/WS6-viet/xac_nhan/bg09/continuous.py --detach
+```
+
+Runner dùng tmux `bg09-ws6-continuous`, log riêng `logs/unattended/continuous.log`, checkpoint `runs/continuous_checkpoint.json`, số thực tế `runs/live_status.json`. Chạy lại command chỉ nối tiếp; không tạo worker thứ hai. Không chạy đồng thời launcher BA cũ. Dừng có kiểm soát bằng tạo `runs/STOP`; bỏ marker chỉ khi người vận hành thực sự muốn resume. Không đổi quyền/sandbox để vượt lỗi; nếu cơ chế approval từ chối cấu hình cũ thì Việt tự chạy command trên, giữ nguyên cấu hình được duyệt.
+
+Một flock chung giữ tối đa một worker BA/sinh/sửa. Trước model: kiểm approval bổ sung, `preflight.py`, `verify_release.py` (gồm `test_pipeline.py` và kit/runtime/hash), probe runtime đã có. Không cài hay dựng môi trường. BA bỏ qua stage `.ok`, xác minh export, dùng checkpoint native với số round còn lại; 20 call/feature. Lỗi capacity được đọc từ JSON stdout, chỉ một retry hạ tầng không có prediction; quota chờ cửa sổ tự nhiên có timestamp tin cậy, không reset. Không có timestamp thì lưu checkpoint và dừng.
+
+`machine_flow.py` giữ dependency nội bộ mỗi lô: nhánh trước hoàn tất theo schedule rồi nhánh sau; G2 trước G4; tối đa một phiên sửa mỗi cổng. `model_jobs.py` dùng nguyên driver TH/bwrap và `gen.CODEX_ARGS`, high, 1 worker, 1800 giây/instance, `--max-resets 0`, không tự retry lỗi thường. Task sinh đầu chỉ là task A+ đã khóa của lô, không thêm feedback lô khác. Mỗi task sửa riêng thêm candidate/feedback đúng cổng và prompt cố định. Mọi prediction hợp lệ được giữ; trước retry bảo toàn log/state/workspace lỗi. Job gián đoạn đang `running` mà chưa đủ prediction phải đối chiếu tiến trình/session trước khi chạy lại.
+
+`collect_receipts.py` fetch origin, chỉ nhập receipt G2/G4 cho run-id đã yêu cầu từ main/nhánh WS1; không checkout hoặc sửa thư mục WS1. Giữ byte gốc, hash, source commit và log kèm. Receipt G2 phải đúng request/input hashes/ID, không hạ tầng; receipt G4 phải đúng prediction, ID, mẫu, đủ 10 outcome xác định/instance, verdict nhất quán. Không chọn receipt thuận lợi khi kết quả mâu thuẫn. Incomplete/drop/timeout giữ unknown.
+
+Đầu ra sẵn sàng được commit/push `ws6-viet`, request chuyển Duy/Hoàng qua PR đang mở, marker SHA chống gửi trùng. Receipt/delivery đã có không gửi lại. Publisher dùng credential helper Git hiện có trong bộ nhớ, không ghi/in token, không xin thêm scope; nếu không dùng được thì lưu `requests/outbox/` cho connector GitHub xử lý. Chỉ stage WS6, dừng nếu index có việc khác hoặc phát hiện pattern đăng nhập. Không push main/force/cherry-pick.
+
+Lô chờ receipt không chặn lô khác. Sau khi hai nhánh mỗi lô khóa final hash, runner bàn giao full scoring riêng; không lấy full feedback sửa prediction. Khi chỉ còn chờ receipt, runner poll mỗi 120 giây; log/checkpoint giữ rõ trạng thái. Các lỗi feature/candidate riêng được ghi và thử phần độc lập còn lại; lỗi provider toàn cục phải dừng. Chưa tự phân tích chính hoặc nhận thay việc kiểm chứng độc lập của Duy.
+
+Kiểm không gọi model:
+
+```sh
+.venv/bin/python -B work/WS6-viet/xac_nhan/bg09/test_operations.py
+python3 -B work/WS6-viet/xac_nhan/test_pipeline.py
+python3 -B work/WS6-viet/xac_nhan/preflight.py work/WS6-viet/xac_nhan/approval.json
+```
+
+Các số trong test pipeline là dữ liệu kiểm mã, không phải kết quả BG-09. `test_operations.py` kiểm receipt thực b01 không sinh lại/gửi trùng, cùng các trường hợp sample sai, hash sai, survivor thiếu warning và dropped không được thành kill.

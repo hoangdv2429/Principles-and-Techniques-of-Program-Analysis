@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-12-10T07:52:39.740455+00:00",
+  "BA_complete": 11,
+  "BA_total": 14,
+  "initial_complete": 5,
+  "initial_total": 80,
+  "batches": {
+    "python-docx-b01": {
+      "initial": {
+        "gates": 5,
+        "control": 0
+      },
+      "status": "waiting_G4"
+    },
+    "python-docx-b02": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "ready_initial"
+    },
+    "python-docx-b03": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "ready_initial"
+    },
+    "python-docx-b04": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "ready_initial"
+    },
+    "algorand-sdk-b01": {
+      "initial": {
+        "control": 0,
+        "gates": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b02": {
+      "initial": {
+        "control": 0,
+        "gates": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b03": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b04": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "waiting_BA"
+    }
+  },
+  "quota": {
+    "timestamp": "2026-12-10T07:52:24.637Z",
+    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T14-52-20-01a25ef0-5c9b-7da0-8a9f-5bfb615f52d3.jsonl",
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 73.0,
+        "window_minutes": 300,
+        "resets_at": 1796900526
+      },
+      "secondary": {
+        "used_percent": 76.0,
+        "window_minutes": 10080,
+        "resets_at": 1797255038
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "repairs": {
+    "g2": 0,
+    "g4": 0
+  }
+}

@@ -16,3 +16,6 @@
 {"timestamp": "2026-12-10T06:35:40.558532+00:00", "kind": "tasks_ready", "batch": "python-docx-b03"}
 {"timestamp": "2026-12-10T06:50:27.168151+00:00", "kind": "ba_feature_complete", "feature": "algorand-sdk--v2algodclient_paths"}
 {"timestamp": "2026-12-10T07:00:34.296911+00:00", "kind": "prepare_blocked", "error": "Unclassified BA failure requires diagnosis: algorand-sdk--v2indexerclient_responses"}
+{"timestamp": "2026-12-10T07:48:48.843079+00:00", "kind": "receipt_refresh", "refs": ["origin/main", "origin/ws1-hoang", "origin/ws1-hoang-bg09", "origin/ws1-hoang-bg09-b01", "origin/ws1-hoang-rq4"], "imported": []}
+{"timestamp": "2026-12-10T07:52:25.260732+00:00", "kind": "ba_resume_allowed", "feature": "algorand-sdk--v2algodclient_responses", "reason": "infrastructure", "original_halt": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_responses/halt.infrastructure-resumed-1796889145260604374.json"}
+{"timestamp": "2026-12-10T08:07:03.662803+00:00", "kind": "feature_decision_required", "feature": "algorand-sdk--v2algodclient_responses", "error": "BA feature reached frozen 20-call cap: algorand-sdk--v2algodclient_responses"}

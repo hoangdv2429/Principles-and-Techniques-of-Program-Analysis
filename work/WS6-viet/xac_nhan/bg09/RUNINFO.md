@@ -1,5 +1,16 @@
 # BG-09 · Lượt xác nhận trên máy Việt
 
+**Runner liên tục từ 14:48 ngày 10/12:** tmux `bg09-ws6-continuous`; hướng dẫn
+và lệnh resume ở `VAN_HANH_RESUME.md`. `runs/continuous_checkpoint.json` và
+`runs/live_status.json` là trạng thái cập nhật, các số bên dưới là snapshot có
+thời điểm. Kiểm môi trường lần resume đạt (release-20261210T074844Z), gồm
+test_pipeline/preflight, Codex 0.161.0, kit/pool, bwrap và hai runtime có sẵn.
+Không dựng môi trường. Request G4 b01 đã bàn giao PR #38, SHA request
+`3471176b0973ae3f22e92df131224953b50f054030fdcb6c2045a2662643b410`;
+delivery ledger ngăn gửi lại. G2 5/5 không sửa. Một worker BA/sinh/sửa;
+giữ thứ tự/dependency mỗi lô và task sinh đầu riêng khỏi feedback lô khác.
+
+
 **Resume 10/12 sau 14:20 — trạng thái mới thay phần mô tả lịch sử bên dưới:**
 PR #35 đã merge `961c77f6c21ac1be521be72bc4d501e879bd742f`. Hoàng duyệt gối đầu
 tại comment `7578243997`, nhưng bác chuyển sandbox: giữ nguyên cấu hình thực

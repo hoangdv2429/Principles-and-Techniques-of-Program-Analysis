@@ -79,7 +79,7 @@ def handle_halt(key):
     elif any(s in message.lower() for s in ('capacity','connection','timed out connecting','network','http 502','http 503')):
         prior = list(path.parent.glob('halt.infrastructure-resumed-*.json'))
         if prior:
-            raise RuntimeError('One infrastructure retry already used: '+key)
+            raise FeatureDecision('One infrastructure retry already used; keep feature pending: '+key)
         kind = 'infrastructure'
     else:
         raise RuntimeError('Unclassified BA failure requires diagnosis: '+key)
@@ -151,7 +151,7 @@ def main():
                 run('status.py')
             write_json(state,dict(status='all_BA_and_tasks_prepared' if not feature_blockers else 'independent_preparation_complete_with_feature_blockers',
                                   feature_blockers=feature_blockers,timestamp=now(),pid=None,
-                                  next_gate='asynchronous amendment approval and main-machine G2 receipt'))
+                                  next_gate='approved continuous.py; per-batch G2/G4 receipts'))
             event('prepare_complete',features=len(ordered),batches=len(schedule))
         except Exception as exc:
             write_json(state,dict(status='blocked',timestamp=now(),error=str(exc),pid=None))

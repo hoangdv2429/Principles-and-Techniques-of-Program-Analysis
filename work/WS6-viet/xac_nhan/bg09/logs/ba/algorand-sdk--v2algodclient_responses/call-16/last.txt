@@ -1,0 +1,125 @@
+{
+  "items": [
+    {
+      "kind": "module",
+      "name": "Pending Transaction Information response parser",
+      "spec": "Responsibility: parse the supplied Pending Transaction Information response and expose its sender. Public operation: Parse Pending Transaction Information response; input: the supplied response; output: a parsed result exposing sender. Collaborator: the Pending Transaction Information response parsing processing step. Rule: for the supplied acceptance example, sender is MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. Input representation, input size limits, sender validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.1"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Pending Transaction Information response parsing",
+      "spec": "1. Receive the supplied Pending Transaction Information response. 2. Parse the response and obtain its sender. Validation rules remain open. 3. Expose sender in the parsed result; for the supplied acceptance example, it is MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. The specified path is successful parsing. Branches and error exits for invalid input, missing sender or parsing failure remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.1"]
+    },
+    {
+      "kind": "module",
+      "name": "Pending Transactions Information response parser",
+      "spec": "Responsibility: parse the supplied Pending Transactions Information response into an array that preserves element order and exposes each sender. Public operation: Parse Pending Transactions Information response; input: the supplied response; output: an ordered array of parsed elements exposing sender. Collaborator: the Pending Transactions Information response parsing processing step. Rules: preserve response element order; the supplied acceptance example yields exactly 3 elements, and element 0 exposes sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. Senders for the other example elements are not stated. Array length limits for other inputs, input representation, input size limits, validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.2"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Pending Transactions Information response parsing",
+      "spec": "1. Receive the supplied Pending Transactions Information response. 2. Parse its elements in their supplied order; validation rules remain open. 3. Obtain and expose each element's sender while preserving its array position. 4. Return the ordered array. For the supplied acceptance example, its length is exactly 3 and element 0 exposes sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. The specified path is successful array parsing; empty-array handling and branches and error exits for invalid input, missing sender or element parsing failure remain open. Array length limits for other inputs and input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.2"]
+    },
+    {
+      "kind": "module",
+      "name": "Send Raw Transaction response parser",
+      "spec": "Responsibility: parse the supplied Send Raw Transaction response and expose its transaction ID. Public operation: Parse Send Raw Transaction response; input: the supplied response; output: a parsed result exposing transaction ID. Collaborator: the Send Raw Transaction response parsing processing step. Rule: for the supplied acceptance example, transaction ID is ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ. Input representation, input size limits, transaction ID validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.3"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Send Raw Transaction response parsing",
+      "spec": "1. Receive the supplied Send Raw Transaction response. 2. Parse the response and obtain its transaction ID; validation rules remain open. 3. Expose transaction ID in the parsed result. For the supplied acceptance example, it is ITRPGGAIHEAADRU2W535P5UUEJHYHRN6LZRBJ7E56XSUKJRMZRSQ. The specified path is successful parsing. Branches and error exits for invalid input, missing transaction ID or parsing failure remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.3"]
+    },
+    {
+      "kind": "module",
+      "name": "Pending Transactions By Address response parser",
+      "spec": "Responsibility: parse the supplied Pending Transactions By Address response into an array that preserves element order and exposes each sender. Public operation: Parse Pending Transactions By Address response; input: the supplied response; output: an ordered array of parsed elements exposing sender. Collaborator: the Pending Transactions By Address response parsing processing step. Rules: preserve response element order; the supplied acceptance example yields exactly 3 elements, and element 0 exposes sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. Senders for the other example elements are not stated. Array length limits for other inputs, input representation, input size limits, validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.4"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Pending Transactions By Address response parsing",
+      "spec": "1. Receive the supplied Pending Transactions By Address response. 2. Parse its elements in their supplied order; validation rules remain open. 3. Obtain and expose each element's sender while preserving its array position. 4. Return the ordered array. For the supplied acceptance example, its length is exactly 3 and element 0 exposes sender MUDNR6GODUNBSJDHTSB2L6MRZLYEKMO2ZDBJRE3BALB6YSM55UU6KFGKYQ. The specified path is successful array parsing; empty-array handling and branches and error exits for invalid input, missing sender or element parsing failure remain open. Array length limits for other inputs and input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.4"]
+    },
+    {
+      "kind": "module",
+      "name": "Node Status response parser",
+      "spec": "Responsibility: parse the supplied Node Status response and expose last round. Public operation: Parse Node Status response; input: the supplied response; output: a parsed result exposing last round as a numeric value. Collaborator: the Node Status response parsing processing step. Rule: for the supplied acceptance example, last round is 6222190. Numeric representation and ranges, input representation, input size limits, validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.5"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Node Status response parsing",
+      "spec": "1. Receive the supplied Node Status response. 2. Parse the response and obtain last round; validation rules and numeric ranges remain open. 3. Expose last round in the parsed result. For the supplied acceptance example, it is 6222190. The specified path is successful parsing. Branches and error exits for invalid input, missing last round, invalid numeric values or parsing failure remain open. Input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.5"]
+    },
+    {
+      "kind": "module",
+      "name": "Ledger Supply response parser",
+      "spec": "Responsibility: parse the supplied Ledger Supply response and expose totalMoney, onlineMoney and round, preserving their numeric values exactly. Public operation: Parse Ledger Supply response; input: the supplied response; output: a parsed result exposing those three numeric values. Collaborator: the Ledger Supply response parsing processing step. Rules: parsing and output must preserve each numeric value without rounding or truncation; for the supplied acceptance example, totalMoney is 3093025985939942, onlineMoney is 2189181532333805 and round is 6222141. The numeric representation must support these example values exactly; its concrete type and supported numeric ranges remain open. Input representation, input size limits, validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.6"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Ledger Supply response parsing",
+      "spec": "1. Receive the supplied Ledger Supply response. 2. Parse totalMoney, onlineMoney and round while preserving each numeric value exactly; validation rules and numeric ranges remain open. 3. Expose all three values without rounding or truncation. For the supplied acceptance example, totalMoney is 3093025985939942, onlineMoney is 2189181532333805 and round is 6222141. The specified path is successful parsing with exact numeric preservation. Branches and error exits for invalid input, missing values, invalid numeric values, inability to preserve a numeric value exactly or parsing failure remain open. Input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.6"]
+    },
+    {
+      "kind": "module",
+      "name": "Status After Block response parser",
+      "spec": "Responsibility: parse the supplied Status After Block response and expose last round. Public operation: Parse Status After Block response; input: the supplied response; output: a parsed result exposing last round as a numeric value. Collaborator: the Status After Block response parsing processing step. Rule: for the supplied acceptance example, last round is 6222190. Numeric representation and ranges, input representation, input size limits, validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.7"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Status After Block response parsing",
+      "spec": "1. Receive the supplied Status After Block response. 2. Parse the response and obtain last round; validation rules and numeric ranges remain open. 3. Expose last round in the parsed result. For the supplied acceptance example, it is 6222190. The specified path is successful parsing. Branches and error exits for invalid input, missing last round, invalid numeric values or parsing failure remain open. Input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.7"]
+    },
+    {
+      "kind": "module",
+      "name": "Account Information response parser",
+      "spec": "Responsibility: parse the supplied Account Information response and expose its address. Public operation: Parse Account Information response; input: the supplied response; output: a parsed result exposing address. Collaborator: the Account Information response parsing processing step. Rule: for the supplied acceptance example, address is ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU. Input representation, input size limits, address validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.8"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Account Information response parsing",
+      "spec": "1. Receive the supplied Account Information response. 2. Parse the response and obtain its address; validation rules remain open. 3. Expose address in the parsed result. For the supplied acceptance example, it is ALGORANDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIN5DNAU. The specified path is successful parsing. Branches and error exits for invalid input, missing address or parsing failure remain open. Input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.8"]
+    },
+    {
+      "kind": "module",
+      "name": "Get Block response parser",
+      "spec": "Responsibility: parse the supplied Get Block response and expose rewards pool and heartbeat address where required by the supplied examples. Public operation: Parse Get Block response; input: the supplied response; output: the parsed Get Block result. Collaborator: the Get Block response parsing processing step. Rules: the supplied full-block example exposes rewards pool as \"//////////////////////////////////////////8=\"; each of the two supplied heartbeat examples exposes heartbeat address as ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE; the supplied header-only example exposes rewards pool as \"/v////////////////////////////////////////8=\". A parsed header-only response has no certificate and no payset. The concrete representation of that absence, response variant identification, input representation, input size limits, field validation rules and error outcomes remain open. Requirements for other fields or examples are not stated.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.9"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Get Block response parsing",
+      "spec": "1. Receive the supplied Get Block response. 2. Parse the response according to its supplied example form; the mechanism for identifying response variants and validation rules remain open. 3. Full-block example branch: expose rewards pool as \"//////////////////////////////////////////8=\". Heartbeat example branches: for each of the two supplied heartbeat examples, expose heartbeat address as ZOPWIFBHKDPKQZA4ROC74GEDCZTTKKSDSN5HR3RDT2DTYP4EXGIG3QX7NE. Header-only example branch: expose rewards pool as \"/v////////////////////////////////////////8=\" and produce a parsed result with no certificate and no payset. These example conditions do not establish mutually exclusive response variants. 4. Return the parsed result exposing the fields required by the supplied example. Behavior for other response forms, invalid input, missing required example fields and parsing failure, including all error exits, remains open. Input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.9"]
+    },
+    {
+      "kind": "module",
+      "name": "Suggested Transaction Parameters response parser",
+      "spec": "Responsibility: parse the supplied Suggested Transaction Parameters response and expose first valid round. Public operation: Parse Suggested Transaction Parameters response; input: the supplied response; output: a parsed result exposing first valid round as a numeric value. Collaborator: the Suggested Transaction Parameters response parsing processing step. Rule: for the supplied acceptance example, first valid round is 6222155. Numeric representation and ranges, input representation, input size limits, validation rules and error outcomes remain open.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.10"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "Suggested Transaction Parameters response parsing",
+      "spec": "1. Receive the supplied Suggested Transaction Parameters response. 2. Parse the response and obtain first valid round; validation rules and numeric ranges remain open. 3. Expose first valid round in the parsed result. For the supplied acceptance example, it is 6222155. The specified path is successful parsing. Branches and error exits for invalid input, missing first valid round, invalid numeric values or parsing failure remain open. Input size limits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.10"]
+    }
+  ],
+  "answers": []
+}

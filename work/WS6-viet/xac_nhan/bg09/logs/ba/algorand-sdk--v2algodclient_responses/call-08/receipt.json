@@ -1,0 +1,26 @@
+{
+  "feature": "algorand-sdk--v2algodclient_responses",
+  "stage": "basic",
+  "attempt": 8,
+  "timestamp": "2026-12-10T07:52:20.220581+00:00",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "task_sha256": "6df43a4b34f9be8cd2b1ceb936bd5b60e3089fd399548467cbad8b1ae493b326",
+  "guard_sha256": "38f8afc656b24f158ef1d718d27bdc8f139eab97a8dfd617c71c1d95dd6cf517",
+  "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+  "event": "end",
+  "seconds": 4.7830305099487305,
+  "error": {
+    "type": "LLMError",
+    "message": "codex exec failed (rc=1): "
+  },
+  "sessions": [
+    {
+      "session_id": "01a25ef0-5c9b-7da0-8a9f-5bfb615f52d3",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T14-52-20-01a25ef0-5c9b-7da0-8a9f-5bfb615f52d3.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_responses/call-08/rollout-2026-12-10T14-52-20-01a25ef0-5c9b-7da0-8a9f-5bfb615f52d3.jsonl",
+      "sha256": "8a9a9e3b77ba61509ae2affecc1dee674a45b1cf61a1a1ced16bc4b42bde66c7"
+    }
+  ],
+  "prediction_sha256": null
+}

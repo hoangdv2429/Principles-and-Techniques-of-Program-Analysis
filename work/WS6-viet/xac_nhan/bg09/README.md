@@ -1,5 +1,11 @@
 # BG-09 · Hồ sơ vận hành WS6
 
+Runner resume hiện tại: xem [VAN_HANH_RESUME.md](VAN_HANH_RESUME.md),
+`runs/continuous_checkpoint.json`, `runs/live_status.json` và log
+`logs/unattended/continuous.log`. Các đoạn tiến độ dưới đây là snapshot lịch sử;
+đối chiếu checkpoint/ledger/prediction thực tế trước mỗi resume. PR #38 đã gửi
+yêu cầu G4 b01, không gửi trùng.
+
 **Trạng thái mới của lần resume sau 14:20 ngày 10/12:** PR #35 đã merge; gối đầu
 đã được Hoàng duyệt tại comment `7578243997`, không cần xin lại. Quyết định cũng
 yêu cầu giữ cấu hình cũ trong bwrap, không chuyển workspace-write. Các mô tả

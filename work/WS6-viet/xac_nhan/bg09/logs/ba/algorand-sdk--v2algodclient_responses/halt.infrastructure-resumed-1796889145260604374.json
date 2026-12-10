@@ -1,0 +1,16 @@
+{
+  "feature": "algorand-sdk--v2algodclient_responses",
+  "stage": "basic",
+  "attempt": 8,
+  "timestamp": "2026-12-10T07:52:20.220581+00:00",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "task_sha256": "6df43a4b34f9be8cd2b1ceb936bd5b60e3089fd399548467cbad8b1ae493b326",
+  "guard_sha256": "38f8afc656b24f158ef1d718d27bdc8f139eab97a8dfd617c71c1d95dd6cf517",
+  "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+  "reason": "model_call_failed",
+  "error": {
+    "type": "LLMError",
+    "message": "codex exec failed (rc=1): "
+  }
+}
