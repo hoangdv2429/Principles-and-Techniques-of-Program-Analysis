@@ -1,0 +1,124 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b01-g2-after-g4.json",
+    "sha256": "e889449906e34a39b7af5bf7f995801bf002dfc25819e5edb80a5c16714996af"
+  },
+  "run_id": "BG09-python-docx-b01-gates-after-g4-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b01",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b01-g4-repair-check.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b01-g2-after-g4.ids",
+    "--run-id",
+    "BG09-python-docx-b01-gates-after-g4-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "9c72f59266069d2fc8b74ac852b7c10098c3d6936a3075c2f47269a65f04049c",
+      "actual": "9c72f59266069d2fc8b74ac852b7c10098c3d6936a3075c2f47269a65f04049c"
+    },
+    "ids": {
+      "expected": "82a43b9355716de6b038b6e6413ebd901aefc3e05dc4626602bcd2471fc52b6b",
+      "actual": "82a43b9355716de6b038b6e6413ebd901aefc3e05dc4626602bcd2471fc52b6b"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "6243e2c068d0a067b1c8e6ea5d7c90442cf86f42b6618238dd53ec90f94ed4e4",
+      "actual": "6243e2c068d0a067b1c8e6ea5d7c90442cf86f42b6618238dd53ec90f94ed4e4"
+    },
+    "static_output": {
+      "expected": "bad2e756f3126d345d0c80134333ae801b63b9cfbeddabbea68745a4c828b856",
+      "actual": "bad2e756f3126d345d0c80134333ae801b63b9cfbeddabbea68745a4c828b856"
+    }
+  },
+  "start_utc": "2026-12-10T14:49:46Z",
+  "end_utc": "2026-12-10T14:50:49Z",
+  "seconds": 63.68,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 3,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:51",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.62,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/style_locked.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get and set style properties # features/_bench_item.feature:1\n  In order to adjust a style to suit my needs\n  As a developer using python-docx\n  I need a set of read/write style properties\n  Scenario Outline: Get locked value -- @1.1 Style locked values  # features/_bench_item.feature:12\n    Given a style having locked set on                            # features/steps/style_locked.py:10\n    Then style.locked is True                                     # features/steps/style_locked.py:18\n\n  Scenario Outline: Get locked value -- @1.2 Style locked values  # features/_bench_item.feature:13\n    Given a style having locked set off                           # features/steps/style_locked.py:10\n    Then style.locked is False                                    # features/steps/style_locked.py:18\n\n  Scenario Outline: Get locked value -- @1.3 Style locked values  # features/_bench_item.feature:14\n    Given a style having locked set no setting                    # features/steps/style_locked.py:10\n    Then style.locked is False                                    # features/steps/style_locked.py:18\n\n1 feature passed, 0 failed, 0 skipped\n3 scenarios passed, 0 failed, 0 skipped\n6 steps passed, 0 failed, 0 skipped\nTook 0min 0.035s\n"
+    },
+    {
+      "instance_id": "python-docx/features/tbl-row-props.feature:40",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.71,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/tbl_row_props.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "height_rule -- @1.1 Row.height_rule assignment cases  # features/_bench_item.feature:13\n    Given a table row having height rule no explicit setting                      # features/steps/tbl_row_props.py:18\n    When I assign AUTO to row.height_rule                                         # features/steps/tbl_row_props.py:41\n    Then row.height_rule is AUTO                                                  # features/steps/tbl_row_props.py:46\n\n  Scenario Outline: Set Row.height_rule -- @1.2 Row.height_rule assignment cases  # features/_bench_item.feature:14\n    Given a table row having height rule automatic                                # features/steps/tbl_row_props.py:18\n    When I assign AT_LEAST to row.height_rule                                     # features/steps/tbl_row_props.py:41\n    Then row.height_rule is AT_LEAST                                              # features/steps/tbl_row_props.py:46\n\n  Scenario Outline: Set Row.height_rule -- @1.3 Row.height_rule assignment cases  # features/_bench_item.feature:15\n    Given a table row having height rule at least                                 # features/steps/tbl_row_props.py:18\n    When I assign None to row.height_rule                                         # features/steps/tbl_row_props.py:41\n    Then row.height_rule is None                                                  # features/steps/tbl_row_props.py:46\n\n  Scenario Outline: Set Row.height_rule -- @1.4 Row.height_rule assignment cases  # features/_bench_item.feature:16\n    Given a table row having height rule no explicit setting                      # features/steps/tbl_row_props.py:18\n    When I assign None to row.height_rule                                         # features/steps/tbl_row_props.py:41\n    Then row.height_rule is None                                                  # features/steps/tbl_row_props.py:46\n\n1 feature passed, 0 failed, 0 skipped\n4 scenarios passed, 0 failed, 0 skipped\n12 steps passed, 0 failed, 0 skipped\nTook 0min 0.104s\n"
+    },
+    {
+      "instance_id": "python-docx/features/cmt-props.feature:7",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.54,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/comment_properties.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get comment properties # features/_bench_item.feature:1\n  In order to characterize comments by their metadata\n  As a developer using python-docx\n  I need methods to access comment metadata properties\n  Scenario: Comment.id                                # features/_bench_item.feature:6\n    Given a Comment object                            # features/steps/comment_properties.py:9\n    Then comment.comment_id is the comment identifier # features/steps/comment_properties.py:19\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n2 steps passed, 0 failed, 0 skipped\nTook 0min 0.015s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}

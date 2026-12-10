@@ -1,0 +1,160 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b02-g2.json",
+    "sha256": "32ba7dc3b427bb4d381b0a75c3f4c979edbb3b70d1968f32ca612cd26aba3db9"
+  },
+  "run_id": "BG09-python-docx-b02-gates-initial-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b02",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b02-initial.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b02-g2.ids",
+    "--run-id",
+    "BG09-python-docx-b02-gates-initial-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "90f8d3a164dc12ea23889bef67f8d186a4effdcdec20b019730bd46d21f6a058",
+      "actual": "90f8d3a164dc12ea23889bef67f8d186a4effdcdec20b019730bd46d21f6a058"
+    },
+    "ids": {
+      "expected": "3f9401df995d3590ccc8997b4401b8e2c01801c7cefb08104b865a97e5cf2783",
+      "actual": "3f9401df995d3590ccc8997b4401b8e2c01801c7cefb08104b865a97e5cf2783"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "fbae8b8dc8b364562a9b036271c46702651515ae04c2cb33cb53773c499ec2af",
+      "actual": "fbae8b8dc8b364562a9b036271c46702651515ae04c2cb33cb53773c499ec2af"
+    },
+    "static_output": {
+      "expected": "80c9d347393b5c1b2c7c7ab91c7e4780c8915e536cf735f2d31265a3d8487ee4",
+      "actual": "80c9d347393b5c1b2c7c7ab91c7e4780c8915e536cf735f2d31265a3d8487ee4"
+    }
+  },
+  "start_utc": "2026-12-10T14:51:51Z",
+  "end_utc": "2026-12-10T14:52:35Z",
+  "seconds": 44.13,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 5,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:7",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.54,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/paragraph_format.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get or set paragraph formatting properties # features/_bench_item.feature:1\n  In order to customize the formatting of paragraphs in a document\n  As a python-docx developer\n  I need a ParagraphFormat object with read/write formatting properties\n  Scenario: Get tab stops                                # features/_bench_item.feature:6\n    Given a paragraph format                             # features/steps/paragraph_format.py:7\n    Then paragraph_format.tab_stops is a TabStops object # features/steps/paragraph_format.py:13\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n2 steps passed, 0 failed, 0 skipped\nTook 0min 0.020s\n"
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:74",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.74,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/paragraph_line_spacing.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "          # features/steps/paragraph_line_spacing.py:12\n    When I assign 1.75 to paragraph_format.line_spacing                                        # features/steps/paragraph_line_spacing.py:24\n    Then paragraph_format.line_spacing is 1.75                                                 # features/steps/paragraph_line_spacing.py:33\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.MULTIPLE                        # features/steps/paragraph_line_spacing.py:40\n\n  Scenario Outline: Set line spacing -- @1.4 paragraph_format.line_spacing assignment results  # features/_bench_item.feature:17\n    Given a paragraph format having inherited line spacing                                     # features/steps/paragraph_line_spacing.py:12\n    When I assign 1.0 to paragraph_format.line_spacing                                         # features/steps/paragraph_line_spacing.py:24\n    Then paragraph_format.line_spacing is 1.0                                                  # features/steps/paragraph_line_spacing.py:33\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.SINGLE                          # features/steps/paragraph_line_spacing.py:40\n\n  Scenario Outline: Set line spacing -- @1.5 paragraph_format.line_spacing assignment results  # features/_bench_item.feature:18\n    Given a paragraph format having 14 pt line spacing                                         # features/steps/paragraph_line_spacing.py:12\n    When I assign 1.5 to paragraph_format.line_spacing                                         # features/steps/paragraph_line_spacing.py:24\n    Then paragraph_format.line_spacing is 1.5                                                  # features/steps/paragraph_line_spacing.py:33\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.ONE_POINT_FIVE                  # features/steps/paragraph_line_spacing.py:40\n\n1 feature passed, 0 failed, 0 skipped\n5 scenarios passed, 0 failed, 0 skipped\n20 steps passed, 0 failed, 0 skipped\nTook 0min 0.107s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sty-latent-props.feature:21",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.69,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/latent_style_defaults.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "   Then latent_styles.default_to_hidden is False                                                    # features/steps/latent_style_defaults.py:47\n\n  Scenario Outline: Set default latent style properties -- @1.4 known latent_styles property values  # features/_bench_item.feature:16\n    Given a latent styles object with known defaults                                                 # features/steps/latent_style_defaults.py:29\n    When I assign True to latent_styles.default_to_locked                                            # features/steps/latent_style_defaults.py:41\n    Then latent_styles.default_to_locked is True                                                     # features/steps/latent_style_defaults.py:47\n\n  Scenario Outline: Set default latent style properties -- @1.5 known latent_styles property values  # features/_bench_item.feature:17\n    Given a latent styles object with known defaults                                                 # features/steps/latent_style_defaults.py:29\n    When I assign True to latent_styles.default_to_quick_style                                       # features/steps/latent_style_defaults.py:41\n    Then latent_styles.default_to_quick_style is True                                                # features/steps/latent_style_defaults.py:47\n\n  Scenario Outline: Set default latent style properties -- @1.6 known latent_styles property values  # features/_bench_item.feature:18\n    Given a latent styles object with known defaults                                                 # features/steps/latent_style_defaults.py:29\n    When I assign False to latent_styles.default_to_unhide_when_used                                 # features/steps/latent_style_defaults.py:41\n    Then latent_styles.default_to_unhide_when_used is False                                          # features/steps/latent_style_defaults.py:47\n\n1 feature passed, 0 failed, 0 skipped\n6 scenarios passed, 0 failed, 0 skipped\n18 steps passed, 0 failed, 0 skipped\nTook 0min 0.067s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:40",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.62,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/style_hidden.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get and set style properties # features/_bench_item.feature:1\n  In order to adjust a style to suit my needs\n  As a developer using python-docx\n  I need a set of read/write style properties\n  Scenario Outline: Set hidden value -- @1.1 Style hidden values  # features/_bench_item.feature:13\n    Given a style having hidden set no setting                    # features/steps/style_hidden.py:15\n    When I assign True to style.hidden                            # features/steps/style_hidden.py:29\n    Then style.hidden is True                                     # features/steps/style_hidden.py:34\n\n  Scenario Outline: Set hidden value -- @1.2 Style hidden values  # features/_bench_item.feature:14\n    Given a style having hidden set on                            # features/steps/style_hidden.py:15\n    When I assign False to style.hidden                           # features/steps/style_hidden.py:29\n    Then style.hidden is False                                    # features/steps/style_hidden.py:34\n\n1 feature passed, 0 failed, 0 skipped\n2 scenarios passed, 0 failed, 0 skipped\n6 steps passed, 0 failed, 0 skipped\nTook 0min 0.009s\n"
+    },
+    {
+      "instance_id": "python-docx/features/cmt-mutations.feature:42",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.58,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/cmt_mutations.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Comment mutations # features/_bench_item.feature:1\n  In order to add and modify the content of a comment\n  As a developer using python-docx\n  I need mutation methods on Comment objects\n  Scenario: Add image to comment                                  # features/_bench_item.feature:6\n    Given a default Comment object                                # features/steps/cmt_mutations.py:10\n    When I assign paragraph = comment.add_paragraph()             # features/steps/cmt_mutations.py:16\n    And I assign run = paragraph.add_run()                        # features/steps/cmt_mutations.py:21\n    And I call run.add_picture()                                  # features/steps/cmt_mutations.py:26\n    Then run.iter_inner_content() yields a single Picture drawing # features/steps/cmt_mutations.py:32\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n5 steps passed, 0 failed, 0 skipped\nTook 0min 0.041s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}
