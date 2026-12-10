@@ -1,0 +1,69 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "full",
+  "batch": "python-docx-b03",
+  "arm": "gates",
+  "project": "python-docx",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b03-gates-final-20261210",
+  "instances": [
+    "python-docx/features/sct-section.feature:65",
+    "python-docx/features/txt-font-props.feature:62",
+    "python-docx/features/hdr-header-footer.feature:43",
+    "python-docx/features/par-access-inner-content.feature:47",
+    "python-docx/features/sct-section.feature:78"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-final-gates.jsonl",
+    "sha256": "fa5003b456c4cead16bde834d6d14ef9ece60f4aca3a855223051934acb25793"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b03.ids",
+    "sha256": "c2eb6a9f9fd0d89aa36cb3f503550a1098fdecd0f2ee7382ffb279e00dfbb252"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "final_lock": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/final/python-docx-b03/gates/lock.json",
+    "sha256": "7fd9904795177a2c19385150d5134a2acb36f03c42858083866c38e8b3c1a79c"
+  },
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-final-gates.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b03.ids",
+    "--run-id",
+    "BG09-python-docx-b03-gates-final-20261210",
+    "--workers",
+    "3",
+    "--metrics",
+    "all"
+  ],
+  "report_command": [
+    ".venv/bin/req2test",
+    "report",
+    "--run-id",
+    "BG09-python-docx-b03-gates-final-20261210"
+  ],
+  "requested_receipt": [
+    "command/rc/time",
+    "all input/runtime hashes",
+    "raw instances/exec/mutation outcomes with IDs",
+    "gate and full costs separately"
+  ],
+  "note": "Final candidate locked before full scoring. Return raw score; no feedback to initial generation or control. Duy computes independently."
+}
