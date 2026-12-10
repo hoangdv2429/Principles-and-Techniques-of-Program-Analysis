@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25b89-4ba9-7470-9651-a4610d148419"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"issues\":[{\"checklist_id\":\"TS-04\",\"severity\":\"advisory\",\"ref\":null,\"message\":\"The IT cases each exercise a single Basic Design item rather than interactions between design items. Passing results to a test harness or reading back a changed value does not establish such an interaction. Reclassify these cases as functional tests, or identify supported interactions between design items for IT coverage without inventing dependencies.\",\"customer_question\":false}]}"}}
+{"type":"turn.completed","usage":{"input_tokens":24135,"cached_input_tokens":8832,"cache_write_input_tokens":0,"output_tokens":342,"reasoning_output_tokens":246}}

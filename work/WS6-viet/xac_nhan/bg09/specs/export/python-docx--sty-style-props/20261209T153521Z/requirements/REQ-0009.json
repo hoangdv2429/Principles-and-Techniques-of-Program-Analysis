@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0009",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-style-props.md#L89-L96",
+  "status": "active",
+  "text": "Reading style.next_paragraph_style shall return Base when no setting exists, Sub Normal when the setting is Sub Normal, and Sub Normal when the setting is Foobar."
+}

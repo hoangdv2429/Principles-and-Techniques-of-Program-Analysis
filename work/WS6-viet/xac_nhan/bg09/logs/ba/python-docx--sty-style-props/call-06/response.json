@@ -1,0 +1,635 @@
+{
+  "it_cases": [
+    {
+      "precondition": "Styles Normal and Base exist. Separate supplied styles have no base style, Normal as their base style, or Base as their base style.",
+      "input": "Base-style reads; assignments of styles['Normal'], styles['Base'], and None.",
+      "steps": [
+        "Pass the style with no base style to the base-style read operation in design item 1.",
+        "Pass the style based on Normal to the base-style read operation in design item 1.",
+        "Pass styles['Normal'] and a style with no base style to the assignment operation in design item 1.",
+        "Pass that updated style from the assignment operation to the read operation in design item 1.",
+        "Pass styles['Base'] and a style based on Normal to the assignment operation in design item 1.",
+        "Pass that updated style from the assignment operation to the read operation in design item 1.",
+        "Pass None and a style based on Base to the assignment operation in design item 1.",
+        "Pass that updated style from the assignment operation to the read operation in design item 1."
+      ],
+      "expected": "The initial read operations return None and styles['Normal'], respectively. The read operation receiving each updated style returns styles['Normal'], styles['Base'], and None, respectively.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Separate supplied styles have hidden on, hidden off, or no hidden setting.",
+      "input": "Hidden-setting reads; True for an unset setting; False for an on setting.",
+      "steps": [
+        "Pass each supplied style to the hidden read operation in design item 2.",
+        "Pass True and the style with no hidden setting to the assignment operation in design item 2.",
+        "Pass the updated style from the assignment operation to the hidden read operation in design item 2.",
+        "Pass False and the style with hidden on to the assignment operation in design item 2.",
+        "Pass the updated style from the assignment operation to the hidden read operation in design item 2."
+      ],
+      "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Separate supplied styles have locked on, locked off, or no locked setting.",
+      "input": "Locked-setting reads; True for an unset setting; False for an on setting.",
+      "steps": [
+        "Pass each supplied style to the locked read operation in design item 3.",
+        "Pass True and the style with no locked setting to the assignment operation in design item 3.",
+        "Pass the updated style from the assignment operation to the locked read operation in design item 3.",
+        "Pass False and the style with locked on to the assignment operation in design item 3.",
+        "Pass the updated style from the assignment operation to the locked read operation in design item 3."
+      ],
+      "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A supplied style has the known name Original.",
+      "input": "A name read and assignment of Updated.",
+      "steps": [
+        "Pass the supplied style to the name read operation in design item 4.",
+        "Pass Updated and the supplied style to the name assignment operation in design item 4.",
+        "Pass the updated style from the assignment operation to the name read operation in design item 4."
+      ],
+      "expected": "The initial read returns Original. The read operation receiving the updated style returns Updated.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Styles Base, Sub Normal, Citation, and Foo exist. Separate supplied styles have no next-paragraph setting or have settings Sub Normal, Foobar, or Base.",
+      "input": "Next-paragraph-style reads; assignments of Citation, Base, and None.",
+      "steps": [
+        "Pass the styles with absent, Sub Normal, and Foobar settings to the next-paragraph-style read operation in design item 5.",
+        "Pass Citation and a style with no setting to the assignment operation in design item 5.",
+        "Pass that updated style from the assignment operation to the read operation in design item 5.",
+        "Pass Base and a style with setting Sub Normal to the assignment operation in design item 5.",
+        "Pass that updated style from the assignment operation to the read operation in design item 5.",
+        "Pass None and a style with setting Base to the assignment operation in design item 5.",
+        "Pass that updated style from the assignment operation to the read operation in design item 5."
+      ],
+      "expected": "Initial reads for absent, Sub Normal, and Foobar settings return Base, Sub Normal, and Sub Normal, respectively. The receiving read operation returns Citation, Base, and Foo after the respective assignments.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Separate supplied styles have no priority setting or priority 42.",
+      "input": "Priority reads; assignments of 42, 24, and None.",
+      "steps": [
+        "Pass styles with absent priority and priority 42 to the priority read operation in design item 6.",
+        "Pass 42 and a style with no priority setting to the assignment operation in design item 6.",
+        "Pass that updated style from the assignment operation to the priority read operation in design item 6.",
+        "Pass 24 and a style with priority 42 to the assignment operation in design item 6.",
+        "Pass that updated style from the assignment operation to the priority read operation in design item 6.",
+        "Pass None and a separate style with priority 42 to the assignment operation in design item 6.",
+        "Pass that updated style from the assignment operation to the priority read operation in design item 6."
+      ],
+      "expected": "Initial reads return None and 42, respectively. The receiving read operation returns 42, 24, and None after the respective assignments.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Separate supplied styles have quick-style on, quick-style off, or no quick-style setting.",
+      "input": "Quick-style reads; True for an unset setting; False for an on setting.",
+      "steps": [
+        "Pass each supplied style to the quick-style read operation in design item 7.",
+        "Pass True and the style with no quick-style setting to the assignment operation in design item 7.",
+        "Pass the updated style from the assignment operation to the quick-style read operation in design item 7.",
+        "Pass False and the style with quick-style on to the assignment operation in design item 7.",
+        "Pass the updated style from the assignment operation to the quick-style read operation in design item 7."
+      ],
+      "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A supplied style has the known identifier OriginalId.",
+      "input": "An identifier read and assignment of UpdatedId.",
+      "steps": [
+        "Pass the supplied style to the identifier read operation in design item 8.",
+        "Pass UpdatedId and the supplied style to the identifier assignment operation in design item 8.",
+        "Pass the updated style from the assignment operation to the identifier read operation in design item 8."
+      ],
+      "expected": "The initial read returns OriginalId. The read operation receiving the updated style returns UpdatedId.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A supplied style has a known type recorded in the fixture.",
+      "input": "The supplied style.",
+      "steps": [
+        "Pass the supplied style from the test caller to the type read operation in design item 9.",
+        "Receive the returned type in the test caller."
+      ],
+      "expected": "The receiving type read operation returns the fixture's known type to the caller.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Separate supplied styles have unhide-when-used on, unhide-when-used off, or no unhide-when-used setting.",
+      "input": "Unhide-when-used reads; True for an unset setting; False for an on setting.",
+      "steps": [
+        "Pass each supplied style to the unhide-when-used read operation in design item 10.",
+        "Pass True and the style with no setting to the assignment operation in design item 10.",
+        "Pass the updated style from the assignment operation to the unhide-when-used read operation in design item 10.",
+        "Pass False and the style with unhide-when-used on to the assignment operation in design item 10.",
+        "Pass the updated style from the assignment operation to the unhide-when-used read operation in design item 10."
+      ],
+      "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "st_cases": [
+    {
+      "precondition": "The API user has a style with no base style.",
+      "input": "style.base_style",
+      "steps": [
+        "Read style.base_style."
+      ],
+      "expected": "The returned value is None.",
+      "verifies": [
+        "DOC-SRS-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style based on Normal and access to styles['Normal'].",
+      "input": "style.base_style",
+      "steps": [
+        "Read style.base_style."
+      ],
+      "expected": "The returned value is styles['Normal'].",
+      "verifies": [
+        "DOC-SRS-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no base style and access to styles['Normal'].",
+      "input": "styles['Normal']",
+      "steps": [
+        "Assign styles['Normal'] to style.base_style.",
+        "Read style.base_style."
+      ],
+      "expected": "The returned base style is styles['Normal'].",
+      "verifies": [
+        "DOC-SRS-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style based on Normal and access to styles['Base'].",
+      "input": "styles['Base']",
+      "steps": [
+        "Assign styles['Base'] to style.base_style.",
+        "Read style.base_style."
+      ],
+      "expected": "The returned base style is styles['Base'].",
+      "verifies": [
+        "DOC-SRS-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style based on Base.",
+      "input": "None",
+      "steps": [
+        "Assign None to style.base_style.",
+        "Read style.base_style."
+      ],
+      "expected": "The returned value is None.",
+      "verifies": [
+        "DOC-SRS-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with hidden on.",
+      "input": "style.hidden",
+      "steps": [
+        "Read style.hidden."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has one style with hidden off and another with no hidden setting.",
+      "input": "style.hidden for each style",
+      "steps": [
+        "Read style.hidden on the style with hidden off.",
+        "Read style.hidden on the style with no hidden setting."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": [
+        "DOC-SRS-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no hidden setting.",
+      "input": "True",
+      "steps": [
+        "Assign True to style.hidden.",
+        "Read style.hidden."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with hidden on.",
+      "input": "False",
+      "steps": [
+        "Assign False to style.hidden.",
+        "Read style.hidden."
+      ],
+      "expected": "The returned value is False.",
+      "verifies": [
+        "DOC-SRS-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with locked on.",
+      "input": "style.locked",
+      "steps": [
+        "Read style.locked."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has one style with locked off and another with no locked setting.",
+      "input": "style.locked for each style",
+      "steps": [
+        "Read style.locked on the style with locked off.",
+        "Read style.locked on the style with no locked setting."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": [
+        "DOC-SRS-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no locked setting.",
+      "input": "True",
+      "steps": [
+        "Assign True to style.locked.",
+        "Read style.locked."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with locked on.",
+      "input": "False",
+      "steps": [
+        "Assign False to style.locked.",
+        "Read style.locked."
+      ],
+      "expected": "The returned value is False.",
+      "verifies": [
+        "DOC-SRS-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose known name is Original.",
+      "input": "style.name",
+      "steps": [
+        "Read style.name."
+      ],
+      "expected": "The returned name is Original.",
+      "verifies": [
+        "DOC-SRS-0001#item.14"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style named Original.",
+      "input": "Updated",
+      "steps": [
+        "Assign Updated to style.name.",
+        "Read style.name."
+      ],
+      "expected": "The returned name is Updated.",
+      "verifies": [
+        "DOC-SRS-0001#item.15"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no next-paragraph-style setting and access to style Base.",
+      "input": "style.next_paragraph_style",
+      "steps": [
+        "Read style.next_paragraph_style."
+      ],
+      "expected": "The returned style is Base.",
+      "verifies": [
+        "DOC-SRS-0001#item.16"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose next-paragraph-style setting is Sub Normal.",
+      "input": "style.next_paragraph_style",
+      "steps": [
+        "Read style.next_paragraph_style."
+      ],
+      "expected": "The returned style is Sub Normal.",
+      "verifies": [
+        "DOC-SRS-0001#item.17"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose next-paragraph-style setting is Foobar and access to style Sub Normal.",
+      "input": "style.next_paragraph_style",
+      "steps": [
+        "Read style.next_paragraph_style."
+      ],
+      "expected": "The returned style is Sub Normal.",
+      "verifies": [
+        "DOC-SRS-0001#item.18"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no next-paragraph-style setting and access to style Citation.",
+      "input": "Citation",
+      "steps": [
+        "Assign Citation to style.next_paragraph_style.",
+        "Read style.next_paragraph_style."
+      ],
+      "expected": "The returned style is Citation.",
+      "verifies": [
+        "DOC-SRS-0001#item.19"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose next-paragraph-style setting is Sub Normal and access to style Base.",
+      "input": "Base",
+      "steps": [
+        "Assign Base to style.next_paragraph_style.",
+        "Read style.next_paragraph_style."
+      ],
+      "expected": "The returned style is Base.",
+      "verifies": [
+        "DOC-SRS-0001#item.20"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose next-paragraph-style setting is Base and access to style Foo.",
+      "input": "None",
+      "steps": [
+        "Assign None to style.next_paragraph_style.",
+        "Read style.next_paragraph_style."
+      ],
+      "expected": "The returned style is Foo.",
+      "verifies": [
+        "DOC-SRS-0001#item.21"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no priority setting.",
+      "input": "style.priority",
+      "steps": [
+        "Read style.priority."
+      ],
+      "expected": "The returned value is None.",
+      "verifies": [
+        "DOC-SRS-0001#item.22"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with priority 42.",
+      "input": "style.priority",
+      "steps": [
+        "Read style.priority."
+      ],
+      "expected": "The returned value is 42.",
+      "verifies": [
+        "DOC-SRS-0001#item.23"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no priority setting.",
+      "input": "42",
+      "steps": [
+        "Assign 42 to style.priority.",
+        "Read style.priority."
+      ],
+      "expected": "The returned value is 42.",
+      "verifies": [
+        "DOC-SRS-0001#item.24"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with priority 42.",
+      "input": "24",
+      "steps": [
+        "Assign 24 to style.priority.",
+        "Read style.priority."
+      ],
+      "expected": "The returned value is 24.",
+      "verifies": [
+        "DOC-SRS-0001#item.25"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with priority 42.",
+      "input": "None",
+      "steps": [
+        "Assign None to style.priority.",
+        "Read style.priority."
+      ],
+      "expected": "The returned value is None.",
+      "verifies": [
+        "DOC-SRS-0001#item.26"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with quick-style on.",
+      "input": "style.quick_style",
+      "steps": [
+        "Read style.quick_style."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.27"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has one style with quick-style off and another with no quick-style setting.",
+      "input": "style.quick_style for each style",
+      "steps": [
+        "Read style.quick_style on the style with quick-style off.",
+        "Read style.quick_style on the style with no quick-style setting."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": [
+        "DOC-SRS-0001#item.28"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no quick-style setting.",
+      "input": "True",
+      "steps": [
+        "Assign True to style.quick_style.",
+        "Read style.quick_style."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.29"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with quick-style on.",
+      "input": "False",
+      "steps": [
+        "Assign False to style.quick_style.",
+        "Read style.quick_style."
+      ],
+      "expected": "The returned value is False.",
+      "verifies": [
+        "DOC-SRS-0001#item.30"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose known identifier is OriginalId.",
+      "input": "style.style_id",
+      "steps": [
+        "Read style.style_id."
+      ],
+      "expected": "The returned identifier is OriginalId.",
+      "verifies": [
+        "DOC-SRS-0001#item.31"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose identifier is OriginalId.",
+      "input": "UpdatedId",
+      "steps": [
+        "Assign UpdatedId to style.style_id.",
+        "Read style.style_id."
+      ],
+      "expected": "The returned identifier is UpdatedId.",
+      "verifies": [
+        "DOC-SRS-0001#item.32"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style whose known type is recorded in the fixture.",
+      "input": "style.type",
+      "steps": [
+        "Read style.type."
+      ],
+      "expected": "The returned type equals the fixture's known type.",
+      "verifies": [
+        "DOC-SRS-0001#item.33"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with unhide-when-used on.",
+      "input": "style.unhide_when_used",
+      "steps": [
+        "Read style.unhide_when_used."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.34"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has one style with unhide-when-used off and another with no unhide-when-used setting.",
+      "input": "style.unhide_when_used for each style",
+      "steps": [
+        "Read style.unhide_when_used on the style with unhide-when-used off.",
+        "Read style.unhide_when_used on the style with no unhide-when-used setting."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": [
+        "DOC-SRS-0001#item.35"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with no unhide-when-used setting.",
+      "input": "True",
+      "steps": [
+        "Assign True to style.unhide_when_used.",
+        "Read style.unhide_when_used."
+      ],
+      "expected": "The returned value is True.",
+      "verifies": [
+        "DOC-SRS-0001#item.36"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The API user has a style with unhide-when-used on.",
+      "input": "False",
+      "steps": [
+        "Assign False to style.unhide_when_used.",
+        "Read style.unhide_when_used."
+      ],
+      "expected": "The returned value is False.",
+      "verifies": [
+        "DOC-SRS-0001#item.37"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

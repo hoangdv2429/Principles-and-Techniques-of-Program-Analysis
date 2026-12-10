@@ -1,0 +1,119 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The developer can obtain the identifier, and it equals the comment's recorded identifier.",
+        "input": "The comment and its recorded identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a comment with an independently known, populated identifier.",
+        "status": "active",
+        "steps": [
+          "Access the comment's identifier through the system's developer interface.",
+          "Compare the returned identifier with the recorded identifier."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The developer can obtain the author, and it matches the comment's recorded author.",
+        "input": "The comment and its recorded author.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a comment with an independently known, populated author.",
+        "status": "active",
+        "steps": [
+          "Access the comment's author through the system's developer interface.",
+          "Compare the returned author with the recorded author."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The developer can obtain the initials, and they equal the author's recorded initials.",
+        "input": "The comment and the author's recorded initials.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a comment whose author has independently known, populated initials.",
+        "status": "active",
+        "steps": [
+          "Access the comment author's initials through the system's developer interface.",
+          "Compare the returned initials with the recorded initials."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The developer can obtain the authorship date and time, and they match the comment's recorded authorship date and time.",
+        "input": "The comment and its recorded authorship date and time.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a comment with an independently known, populated authorship date and time.",
+        "status": "active",
+        "steps": [
+          "Access the comment's authorship date and time through the system's developer interface.",
+          "Compare the returned date and time with the recorded authorship date and time."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The developer can obtain the first paragraph's text, and it equals the recorded text of the comment's sole paragraph.",
+        "input": "The comment and the recorded text of its sole paragraph.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a comment containing one explicitly identified paragraph with independently known text.",
+        "status": "active",
+        "steps": [
+          "Access the comment's first paragraph text through the system's developer interface.",
+          "Compare the returned text with the recorded paragraph text."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The developer can extract an image, and it matches the reference image embedded in the comment.",
+        "input": "The comment and the reference embedded image.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a comment containing exactly one embedded image and an independent reference copy of that image.",
+        "status": "active",
+        "steps": [
+          "Extract the embedded image through the system's developer interface.",
+          "Compare the extracted image with the reference embedded image."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

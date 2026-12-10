@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0025",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L160-L172",
+  "status": "active",
+  "text": "Assigning False to inherited paragraph_format.keep_with_next must yield False, assigning True when Off must yield True, and assigning None when On must yield None."
+}

@@ -1,0 +1,1175 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The operation returns a TabStops object for the supplied paragraph format.",
+        "input": "Read paragraph_format.tab_stops.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph format is available.",
+        "status": "active",
+        "steps": [
+          "Invoke the public read operation with the paragraph format and property name tab_stops."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns None.",
+        "input": "Read paragraph_format.alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited alignment.",
+        "status": "active",
+        "steps": [
+          "Invoke the public read operation with the paragraph format and property name alignment."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read returns WD_ALIGN_PARAGRAPH.CENTER.",
+        "input": "Read paragraph_format.alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has center alignment.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.alignment."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read returns WD_ALIGN_PARAGRAPH.RIGHT.",
+        "input": "Read paragraph_format.alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has right alignment.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.alignment."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns WD_ALIGN_PARAGRAPH.CENTER.",
+        "input": "Assign WD_ALIGN_PARAGRAPH.CENTER to alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited alignment.",
+        "status": "active",
+        "steps": [
+          "Invoke the public assignment operation with the paragraph format, property name alignment, and value WD_ALIGN_PARAGRAPH.CENTER.",
+          "Invoke the public read operation with the paragraph format and property name alignment."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns WD_ALIGN_PARAGRAPH.RIGHT.",
+        "input": "Assign WD_ALIGN_PARAGRAPH.RIGHT to alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has center alignment.",
+        "status": "active",
+        "steps": [
+          "Assign WD_ALIGN_PARAGRAPH.RIGHT to paragraph_format.alignment.",
+          "Read paragraph_format.alignment."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to alignment.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has right alignment.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.alignment.",
+          "Read paragraph_format.alignment."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.space_before.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited space_before.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.space_before."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read returns 304800.",
+        "input": "Read paragraph_format.space_before.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has space_before of 24 pt.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.space_before."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 152400.",
+        "input": "Assign Pt(12) to space_before.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited space_before.",
+        "status": "active",
+        "steps": [
+          "Assign Pt(12) to paragraph_format.space_before.",
+          "Read paragraph_format.space_before."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 228600.",
+        "input": "Assign Pt(18) to space_before.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has space_before of 24 pt.",
+        "status": "active",
+        "steps": [
+          "Assign Pt(18) to paragraph_format.space_before.",
+          "Read paragraph_format.space_before."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to space_before.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has space_before of 24 pt.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.space_before.",
+          "Read paragraph_format.space_before."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.space_after.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited space_after.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.space_after."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The read returns 533400.",
+        "input": "Read paragraph_format.space_after.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has space_after of 42 pt.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.space_after."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 152400.",
+        "input": "Assign Pt(12) to space_after.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited space_after.",
+        "status": "active",
+        "steps": [
+          "Assign Pt(12) to paragraph_format.space_after.",
+          "Read paragraph_format.space_after."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 228600.",
+        "input": "Assign Pt(18) to space_after.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has space_after of 42 pt.",
+        "status": "active",
+        "steps": [
+          "Assign Pt(18) to paragraph_format.space_after.",
+          "Read paragraph_format.space_after."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to space_after.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has space_after of 42 pt.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.space_after.",
+          "Read paragraph_format.space_after."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "line_spacing returns None and line_spacing_rule returns None.",
+        "input": "Read line_spacing and line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited line spacing.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 177800 and line_spacing_rule returns WD_LINE_SPACING.EXACTLY.",
+        "input": "Read line_spacing and line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has 14 pt line spacing.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 2.0 and line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+        "input": "Read line_spacing and line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has double line spacing.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 177800 and line_spacing_rule returns WD_LINE_SPACING.EXACTLY.",
+        "input": "Assign Pt(14) to line_spacing.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign Pt(14) to paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 1.0 and line_spacing_rule returns WD_LINE_SPACING.SINGLE.",
+        "input": "Assign 1.0 to line_spacing.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign 1.0 to paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 2.0 and line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+        "input": "Assign 2 to line_spacing.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has 14 pt line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign 2 to paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 1.5 and line_spacing_rule returns WD_LINE_SPACING.ONE_POINT_FIVE.",
+        "input": "Assign 1.5 to line_spacing.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has 14 pt line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign 1.5 to paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 1.75 and line_spacing_rule returns WD_LINE_SPACING.MULTIPLE.",
+        "input": "Assign 1.75 to line_spacing.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has double line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign 1.75 to paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 2.0 and line_spacing_rule returns WD_LINE_SPACING.DOUBLE.",
+        "input": "Assign WD_LINE_SPACING.DOUBLE to line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has 14 pt line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign WD_LINE_SPACING.DOUBLE to paragraph_format.line_spacing_rule.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 1.0 and line_spacing_rule returns WD_LINE_SPACING.SINGLE.",
+        "input": "Assign WD_LINE_SPACING.SINGLE to line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has double line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign WD_LINE_SPACING.SINGLE to paragraph_format.line_spacing_rule.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing retains 177800 and line_spacing_rule returns WD_LINE_SPACING.AT_LEAST.",
+        "input": "Assign WD_LINE_SPACING.AT_LEAST to line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has 14 pt line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "line_spacing returns 1.1666 and line_spacing_rule returns WD_LINE_SPACING.MULTIPLE.",
+        "input": "Assign None to line_spacing_rule.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has 14 pt line spacing.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.line_spacing_rule.",
+          "Read paragraph_format.line_spacing.",
+          "Read paragraph_format.line_spacing_rule."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.first_line_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited first_line_indent.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The read returns 228600.",
+        "input": "Read paragraph_format.first_line_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has first_line_indent of 18 pt.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The read returns -219710.",
+        "input": "Read paragraph_format.first_line_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has first_line_indent of -17.3 pt.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 228600.",
+        "input": "Set first_line_indent to 18 pt.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited first_line_indent.",
+        "status": "active",
+        "steps": [
+          "Set paragraph_format.first_line_indent to 18 pt.",
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns -228600.",
+        "input": "Set first_line_indent to -18 pt.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has first_line_indent of 18 pt.",
+        "status": "active",
+        "steps": [
+          "Set paragraph_format.first_line_indent to -18 pt.",
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to first_line_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has first_line_indent of -17.3 pt.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.first_line_indent.",
+          "Read paragraph_format.first_line_indent."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.left_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited left_indent.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.left_indent."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The read returns 585470.",
+        "input": "Read paragraph_format.left_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.37",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has left_indent of 46.1 pt.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.left_indent."
+        ],
+        "test_id": "TC-UT-0037",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 457200.",
+        "input": "Set left_indent to 36 pt.",
+        "item_id": "DOC-TEST_UT-0001#item.38",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited left_indent.",
+        "status": "active",
+        "steps": [
+          "Set paragraph_format.left_indent to 36 pt.",
+          "Read paragraph_format.left_indent."
+        ],
+        "test_id": "TC-UT-0038",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns -152400.",
+        "input": "Set left_indent to -12 pt.",
+        "item_id": "DOC-TEST_UT-0001#item.39",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has left_indent of 46.1 pt.",
+        "status": "active",
+        "steps": [
+          "Set paragraph_format.left_indent to -12 pt.",
+          "Read paragraph_format.left_indent."
+        ],
+        "test_id": "TC-UT-0039",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to left_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.40",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has left_indent of 46.1 pt.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.left_indent.",
+          "Read paragraph_format.left_indent."
+        ],
+        "test_id": "TC-UT-0040",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.right_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.41",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited right_indent.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.right_indent."
+        ],
+        "test_id": "TC-UT-0041",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The read returns 219710.",
+        "input": "Read paragraph_format.right_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.42",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has right_indent of 17.3 pt.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.right_indent."
+        ],
+        "test_id": "TC-UT-0042",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns 304800.",
+        "input": "Set right_indent to 24 pt.",
+        "item_id": "DOC-TEST_UT-0001#item.43",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited right_indent.",
+        "status": "active",
+        "steps": [
+          "Set paragraph_format.right_indent to 24 pt.",
+          "Read paragraph_format.right_indent."
+        ],
+        "test_id": "TC-UT-0043",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns -76200.",
+        "input": "Set right_indent to -6 pt.",
+        "item_id": "DOC-TEST_UT-0001#item.44",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has right_indent of 17.3 pt.",
+        "status": "active",
+        "steps": [
+          "Set paragraph_format.right_indent to -6 pt.",
+          "Read paragraph_format.right_indent."
+        ],
+        "test_id": "TC-UT-0044",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to right_indent.",
+        "item_id": "DOC-TEST_UT-0001#item.45",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has right_indent of 17.3 pt.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.right_indent.",
+          "Read paragraph_format.right_indent."
+        ],
+        "test_id": "TC-UT-0045",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.keep_together.",
+        "item_id": "DOC-TEST_UT-0001#item.46",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited keep_together.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0046",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read paragraph_format.keep_together.",
+        "item_id": "DOC-TEST_UT-0001#item.47",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_together On.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0047",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read paragraph_format.keep_together.",
+        "item_id": "DOC-TEST_UT-0001#item.48",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_together Off.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0048",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to keep_together.",
+        "item_id": "DOC-TEST_UT-0001#item.49",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited keep_together.",
+        "status": "active",
+        "steps": [
+          "Assign True to paragraph_format.keep_together.",
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0049",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to keep_together.",
+        "item_id": "DOC-TEST_UT-0001#item.50",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_together On.",
+        "status": "active",
+        "steps": [
+          "Assign False to paragraph_format.keep_together.",
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0050",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to keep_together.",
+        "item_id": "DOC-TEST_UT-0001#item.51",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_together Off.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.keep_together.",
+          "Read paragraph_format.keep_together."
+        ],
+        "test_id": "TC-UT-0051",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.keep_with_next.",
+        "item_id": "DOC-TEST_UT-0001#item.52",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited keep_with_next.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0052",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read paragraph_format.keep_with_next.",
+        "item_id": "DOC-TEST_UT-0001#item.53",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_with_next On.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0053",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read paragraph_format.keep_with_next.",
+        "item_id": "DOC-TEST_UT-0001#item.54",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_with_next Off.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0054",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to keep_with_next.",
+        "item_id": "DOC-TEST_UT-0001#item.55",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited keep_with_next.",
+        "status": "active",
+        "steps": [
+          "Assign False to paragraph_format.keep_with_next.",
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0055",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to keep_with_next.",
+        "item_id": "DOC-TEST_UT-0001#item.56",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_with_next Off.",
+        "status": "active",
+        "steps": [
+          "Assign True to paragraph_format.keep_with_next.",
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0056",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to keep_with_next.",
+        "item_id": "DOC-TEST_UT-0001#item.57",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has keep_with_next On.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.keep_with_next.",
+          "Read paragraph_format.keep_with_next."
+        ],
+        "test_id": "TC-UT-0057",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.page_break_before.",
+        "item_id": "DOC-TEST_UT-0001#item.58",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited page_break_before.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0058",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read paragraph_format.page_break_before.",
+        "item_id": "DOC-TEST_UT-0001#item.59",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has page_break_before On.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0059",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read paragraph_format.page_break_before.",
+        "item_id": "DOC-TEST_UT-0001#item.60",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has page_break_before Off.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0060",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to page_break_before.",
+        "item_id": "DOC-TEST_UT-0001#item.61",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited page_break_before.",
+        "status": "active",
+        "steps": [
+          "Assign True to paragraph_format.page_break_before.",
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0061",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to page_break_before.",
+        "item_id": "DOC-TEST_UT-0001#item.62",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has page_break_before On.",
+        "status": "active",
+        "steps": [
+          "Assign False to paragraph_format.page_break_before.",
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0062",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to page_break_before.",
+        "item_id": "DOC-TEST_UT-0001#item.63",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has page_break_before Off.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.page_break_before.",
+          "Read paragraph_format.page_break_before."
+        ],
+        "test_id": "TC-UT-0063",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The read returns None.",
+        "input": "Read paragraph_format.widow_control.",
+        "item_id": "DOC-TEST_UT-0001#item.64",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited widow_control.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0064",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The read returns True.",
+        "input": "Read paragraph_format.widow_control.",
+        "item_id": "DOC-TEST_UT-0001#item.65",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has widow_control On.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0065",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The read returns False.",
+        "input": "Read paragraph_format.widow_control.",
+        "item_id": "DOC-TEST_UT-0001#item.66",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has widow_control Off.",
+        "status": "active",
+        "steps": [
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0066",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns False.",
+        "input": "Assign False to widow_control.",
+        "item_id": "DOC-TEST_UT-0001#item.67",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has inherited widow_control.",
+        "status": "active",
+        "steps": [
+          "Assign False to paragraph_format.widow_control.",
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0067",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns True.",
+        "input": "Assign True to widow_control.",
+        "item_id": "DOC-TEST_UT-0001#item.68",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has widow_control Off.",
+        "status": "active",
+        "steps": [
+          "Assign True to paragraph_format.widow_control.",
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0068",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns None.",
+        "input": "Assign None to widow_control.",
+        "item_id": "DOC-TEST_UT-0001#item.69",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph format has widow_control On.",
+        "status": "active",
+        "steps": [
+          "Assign None to paragraph_format.widow_control.",
+          "Read paragraph_format.widow_control."
+        ],
+        "test_id": "TC-UT-0069",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

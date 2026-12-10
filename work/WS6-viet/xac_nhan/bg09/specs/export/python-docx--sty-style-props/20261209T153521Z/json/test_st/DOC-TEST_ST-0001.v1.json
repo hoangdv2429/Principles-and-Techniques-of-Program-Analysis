@@ -1,0 +1,632 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned value is None.",
+        "input": "style.base_style",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no base style.",
+        "status": "active",
+        "steps": [
+          "Read style.base_style."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned value is styles['Normal'].",
+        "input": "style.base_style",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style based on Normal and access to styles['Normal'].",
+        "status": "active",
+        "steps": [
+          "Read style.base_style."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned base style is styles['Normal'].",
+        "input": "styles['Normal']",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no base style and access to styles['Normal'].",
+        "status": "active",
+        "steps": [
+          "Assign styles['Normal'] to style.base_style.",
+          "Read style.base_style."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned base style is styles['Base'].",
+        "input": "styles['Base']",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style based on Normal and access to styles['Base'].",
+        "status": "active",
+        "steps": [
+          "Assign styles['Base'] to style.base_style.",
+          "Read style.base_style."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style based on Base.",
+        "status": "active",
+        "steps": [
+          "Assign None to style.base_style.",
+          "Read style.base_style."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "style.hidden",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with hidden on.",
+        "status": "active",
+        "steps": [
+          "Read style.hidden."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "style.hidden for each style",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has one style with hidden off and another with no hidden setting.",
+        "status": "active",
+        "steps": [
+          "Read style.hidden on the style with hidden off.",
+          "Read style.hidden on the style with no hidden setting."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "True",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no hidden setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.hidden.",
+          "Read style.hidden."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned value is False.",
+        "input": "False",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with hidden on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.hidden.",
+          "Read style.hidden."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "style.locked",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with locked on.",
+        "status": "active",
+        "steps": [
+          "Read style.locked."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "style.locked for each style",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has one style with locked off and another with no locked setting.",
+        "status": "active",
+        "steps": [
+          "Read style.locked on the style with locked off.",
+          "Read style.locked on the style with no locked setting."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "True",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no locked setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.locked.",
+          "Read style.locked."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned value is False.",
+        "input": "False",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with locked on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.locked.",
+          "Read style.locked."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The returned name is Original.",
+        "input": "style.name",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose known name is Original.",
+        "status": "active",
+        "steps": [
+          "Read style.name."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The returned name is Updated.",
+        "input": "Updated",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style named Original.",
+        "status": "active",
+        "steps": [
+          "Assign Updated to style.name.",
+          "Read style.name."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The returned style is Base.",
+        "input": "style.next_paragraph_style",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no next-paragraph-style setting and access to style Base.",
+        "status": "active",
+        "steps": [
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned style is Sub Normal.",
+        "input": "style.next_paragraph_style",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose next-paragraph-style setting is Sub Normal.",
+        "status": "active",
+        "steps": [
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned style is Sub Normal.",
+        "input": "style.next_paragraph_style",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose next-paragraph-style setting is Foobar and access to style Sub Normal.",
+        "status": "active",
+        "steps": [
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The returned style is Citation.",
+        "input": "Citation",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no next-paragraph-style setting and access to style Citation.",
+        "status": "active",
+        "steps": [
+          "Assign Citation to style.next_paragraph_style.",
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The returned style is Base.",
+        "input": "Base",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose next-paragraph-style setting is Sub Normal and access to style Base.",
+        "status": "active",
+        "steps": [
+          "Assign Base to style.next_paragraph_style.",
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The returned style is Foo.",
+        "input": "None",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose next-paragraph-style setting is Base and access to style Foo.",
+        "status": "active",
+        "steps": [
+          "Assign None to style.next_paragraph_style.",
+          "Read style.next_paragraph_style."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "style.priority",
+        "item_id": "DOC-TEST_ST-0001#item.22",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no priority setting.",
+        "status": "active",
+        "steps": [
+          "Read style.priority."
+        ],
+        "test_id": "TC-ST-0022",
+        "verifies": [
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The returned value is 42.",
+        "input": "style.priority",
+        "item_id": "DOC-TEST_ST-0001#item.23",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with priority 42.",
+        "status": "active",
+        "steps": [
+          "Read style.priority."
+        ],
+        "test_id": "TC-ST-0023",
+        "verifies": [
+          "DOC-SRS-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The returned value is 42.",
+        "input": "42",
+        "item_id": "DOC-TEST_ST-0001#item.24",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no priority setting.",
+        "status": "active",
+        "steps": [
+          "Assign 42 to style.priority.",
+          "Read style.priority."
+        ],
+        "test_id": "TC-ST-0024",
+        "verifies": [
+          "DOC-SRS-0001#item.24"
+        ]
+      },
+      {
+        "expected": "The returned value is 24.",
+        "input": "24",
+        "item_id": "DOC-TEST_ST-0001#item.25",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with priority 42.",
+        "status": "active",
+        "steps": [
+          "Assign 24 to style.priority.",
+          "Read style.priority."
+        ],
+        "test_id": "TC-ST-0025",
+        "verifies": [
+          "DOC-SRS-0001#item.25"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None",
+        "item_id": "DOC-TEST_ST-0001#item.26",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with priority 42.",
+        "status": "active",
+        "steps": [
+          "Assign None to style.priority.",
+          "Read style.priority."
+        ],
+        "test_id": "TC-ST-0026",
+        "verifies": [
+          "DOC-SRS-0001#item.26"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "style.quick_style",
+        "item_id": "DOC-TEST_ST-0001#item.27",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with quick-style on.",
+        "status": "active",
+        "steps": [
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-ST-0027",
+        "verifies": [
+          "DOC-SRS-0001#item.27"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "style.quick_style for each style",
+        "item_id": "DOC-TEST_ST-0001#item.28",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has one style with quick-style off and another with no quick-style setting.",
+        "status": "active",
+        "steps": [
+          "Read style.quick_style on the style with quick-style off.",
+          "Read style.quick_style on the style with no quick-style setting."
+        ],
+        "test_id": "TC-ST-0028",
+        "verifies": [
+          "DOC-SRS-0001#item.28"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "True",
+        "item_id": "DOC-TEST_ST-0001#item.29",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no quick-style setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.quick_style.",
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-ST-0029",
+        "verifies": [
+          "DOC-SRS-0001#item.29"
+        ]
+      },
+      {
+        "expected": "The returned value is False.",
+        "input": "False",
+        "item_id": "DOC-TEST_ST-0001#item.30",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with quick-style on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.quick_style.",
+          "Read style.quick_style."
+        ],
+        "test_id": "TC-ST-0030",
+        "verifies": [
+          "DOC-SRS-0001#item.30"
+        ]
+      },
+      {
+        "expected": "The returned identifier is OriginalId.",
+        "input": "style.style_id",
+        "item_id": "DOC-TEST_ST-0001#item.31",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose known identifier is OriginalId.",
+        "status": "active",
+        "steps": [
+          "Read style.style_id."
+        ],
+        "test_id": "TC-ST-0031",
+        "verifies": [
+          "DOC-SRS-0001#item.31"
+        ]
+      },
+      {
+        "expected": "The returned identifier is UpdatedId.",
+        "input": "UpdatedId",
+        "item_id": "DOC-TEST_ST-0001#item.32",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose identifier is OriginalId.",
+        "status": "active",
+        "steps": [
+          "Assign UpdatedId to style.style_id.",
+          "Read style.style_id."
+        ],
+        "test_id": "TC-ST-0032",
+        "verifies": [
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "The returned type equals the fixture's known type.",
+        "input": "style.type",
+        "item_id": "DOC-TEST_ST-0001#item.33",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style whose known type is recorded in the fixture.",
+        "status": "active",
+        "steps": [
+          "Read style.type."
+        ],
+        "test_id": "TC-ST-0033",
+        "verifies": [
+          "DOC-SRS-0001#item.33"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "style.unhide_when_used",
+        "item_id": "DOC-TEST_ST-0001#item.34",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with unhide-when-used on.",
+        "status": "active",
+        "steps": [
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-ST-0034",
+        "verifies": [
+          "DOC-SRS-0001#item.34"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "style.unhide_when_used for each style",
+        "item_id": "DOC-TEST_ST-0001#item.35",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has one style with unhide-when-used off and another with no unhide-when-used setting.",
+        "status": "active",
+        "steps": [
+          "Read style.unhide_when_used on the style with unhide-when-used off.",
+          "Read style.unhide_when_used on the style with no unhide-when-used setting."
+        ],
+        "test_id": "TC-ST-0035",
+        "verifies": [
+          "DOC-SRS-0001#item.35"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "True",
+        "item_id": "DOC-TEST_ST-0001#item.36",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with no unhide-when-used setting.",
+        "status": "active",
+        "steps": [
+          "Assign True to style.unhide_when_used.",
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-ST-0036",
+        "verifies": [
+          "DOC-SRS-0001#item.36"
+        ]
+      },
+      {
+        "expected": "The returned value is False.",
+        "input": "False",
+        "item_id": "DOC-TEST_ST-0001#item.37",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a style with unhide-when-used on.",
+        "status": "active",
+        "steps": [
+          "Assign False to style.unhide_when_used.",
+          "Read style.unhide_when_used."
+        ],
+        "test_id": "TC-ST-0037",
+        "verifies": [
+          "DOC-SRS-0001#item.37"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

@@ -1,0 +1,57 @@
+# BG-09 · Lượt xác nhận trên máy Việt
+
+Cập nhật phiên tiếp tục 10/12 sau 11:04: `origin/main` mới `2eaaf89` có đối chiếu
+kit máy chính, không có receipt sandbox mới cho lô đầu ở các nguồn đã kiểm.
+PR #35 chưa merge. Lưu căn cứ lời Hoàng do Việt truyền đạt, chưa coi là approval
+sửa giao thức. Đang đề nghị Hoàng duyệt gối đầu giữa lô và cấu hình sandbox an toàn.
+Phần chuẩn bị BA/task còn lại được chạy bằng worker checkpoint riêng; không sinh
+lại năm feature đã done, không sửa năm prediction gates hiện có. Xem checkpoint,
+journal và status.py để biết tiến độ thực, không suy từ dòng mô tả đầu phiên này.
+
+- Người chạy: Trần Tuấn Việt (git viettt), nhánh ws6-viet.
+- Khởi động kiểm tra 09/12/2026; phiên BA đầu từ 22:27:40 +07.
+- Protocol merge: `2e0602f2355704bf9ff83ddfbaa8d83fdef13a61` (PR #29).
+- Máy chính dry-run merge: `3c5665235f113431e332a12b48d57affe78853a1` (PR #33).
+- Approval: `../approval.json`; bằng chứng GitHub nguyên văn và metadata merge ở
+  `receipts/github_approval.json`.
+- Runner Codex 0.161.0; gpt-6.1-sol medium cho BA, high cho sinh/sửa test;
+  Plus của Việt, không reset hạn mức. Plan Plus và model/effort xác minh thêm
+  từ session BA mới; `receipts/quota_latest.json` ghi timestamp số quota.
+- Benchmark `c0d7138f408bb7935d2c82e0fed82884f519b199`, checkout sạch.
+- Máy, kernel, RAM và đĩa: `receipts/release-20261209T152032Z/host.json`;
+  SHA binary và các nguồn: summary, frozen_manifest và runtime_hashes cùng thư mục.
+- `test_pipeline.py` và `preflight.py` exit 0, log gốc trong receipt release.
+- Runtime Python/Java probe exit 0 ngoài sandbox công cụ; các lần thử trong và
+  ngoài sandbox đều giữ log. Không cài lại, nâng cấp hoặc dựng môi trường chấm.
+- `receipts/dryrun_comparison.json` đối chiếu từng cặp và mẫu dry-run máy chính.
+- Mẫu/lịch/pool/cổng/chỉ số/kiểm định giữ nguyên; receipt release chứng minh byte
+  hiện tại trùng commit đóng băng và hash kit khớp pool_sources.
+- Đầu vào mới: `inputs/`, `intake/`, provenance và script tái lập; feature gốc
+  lấy từ archive view, task TH chỉ lọc ID, không dùng prediction smoke.
+- Tiến độ thực tế: chạy `python3 -B work/WS6-viet/xac_nhan/bg09/status.py` từ gốc
+  repo; output lưu vào `receipts/status.json`. Không coi tiến độ này là kết quả KC.
+- Cập nhật 10/12: năm feature BA của lô đầu hoàn tất, tổng 64 lượt gọi, từng
+  feature dưới trần 20. Nguồn: attempts.jsonl và status.py. Task builder đã kiểm
+  task A+ giữ nguyên requirement, chỉ thêm một fact UT; hai nhánh dùng chung task.
+- Sinh gates bắt đầu 10/12 07:59:51 +07. Lần đầu có bốn prediction, một lỗi
+  provider capacity không có prediction. Một retry hạ tầng riêng, cùng task và
+  model, thành công; năm bản cuối ở `predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl`.
+  Bốn bản hợp lệ lần đầu không bị thay; log/session/lượt lỗi đều giữ lại.
+- Cổng tĩnh hoàn tất; request sandbox năm instance ở `requests/python-docx-b01-g2.json`,
+  kèm hash thực tế và run-id. Tạm dừng tại cổng 2 chờ máy chính qua Duy. Control,
+  sửa G2/G4, sample/full mutation, các lô sau và phân tích chưa chạy.
+- Yêu cầu G2 đã đăng trong PR #35, mention Duy lúc 10/12 08:16:21 +07, artefact
+  commit `3ca9784306a9b2494e2e11412c19bcc418d42956`. Receipt giao gửi giữ URL và hash.
+  GitGuardian báo một giá trị `authAddr` là Generic High Entropy Secret; đối chiếu
+  upstream xác nhận fixture địa chỉ công khai khớp nguyên tệp và checksum hợp lệ.
+  Bằng chứng đã lưu; chờ Duy xử lý finding và merge, rồi chuyển máy chính chạy G2.
+- Cổng 2 sandbox, slice mutation và full scoring: máy chính làm sau yêu cầu qua
+  Duy. Chưa có dữ liệu chấm BG-09; chưa phân tích chính, chưa có `ket_qua.md`.
+
+Ghi chú vận hành: script chuẩn bị ban đầu dừng khi kiểm source_view như một enum
+và khi chưa ánh xạ đường dẫn feature Java trong archive. Đã sửa cách đọc cấu trúc
+đầu vào; không có phiên model nào ở hai bước lỗi đó. Header intake Algorand đã
+đối chiếu lại đúng mẫu Aplus2 trước khi dùng; receipt riêng ghi hash trước/sau.
+Các bản chép session đầu lấy thêm session lân cận theo mtime; khi xuất BA,
+`export_ba.py` nối đúng một session bằng nội dung prompt và không cộng các bản
+chép lặp vào chi phí. Không thay đổi prompt, phản hồi hay artefact gốc.

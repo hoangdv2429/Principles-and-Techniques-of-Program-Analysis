@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0004",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--tbl-row-props.md#L45-L54",
+  "status": "active",
+  "text": "Assigning a value to Row.height_rule must make the property return that value. Supported cases are assigning AUTO with no explicit setting, AT_LEAST from automatic, and None from either at least or no explicit setting."
+}

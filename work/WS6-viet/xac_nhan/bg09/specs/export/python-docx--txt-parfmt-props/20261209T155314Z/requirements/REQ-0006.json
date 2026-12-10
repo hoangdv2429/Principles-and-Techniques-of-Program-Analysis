@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0006",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L51-L60",
+  "status": "active",
+  "text": "Assigning Pt(12) to inherited paragraph_format.space_before must return 152400. Starting from 24 pt, assigning Pt(18) must return 228600 and assigning None must return None."
+}

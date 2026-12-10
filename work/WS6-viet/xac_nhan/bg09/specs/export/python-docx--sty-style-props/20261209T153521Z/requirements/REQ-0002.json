@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0002",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-style-props.md#L22-L30",
+  "status": "active",
+  "text": "Assigning styles['Normal'] to style.base_style shall set it on a style with no base style. Assigning styles['Base'] shall replace Normal, and assigning None shall clear Base."
+}

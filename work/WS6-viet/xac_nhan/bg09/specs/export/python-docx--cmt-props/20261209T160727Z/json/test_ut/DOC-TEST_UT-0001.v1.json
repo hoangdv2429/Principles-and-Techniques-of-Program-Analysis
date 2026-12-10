@@ -1,0 +1,125 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned identifier equals the supplied comment's identifier.",
+        "input": "The comment with its identifier present.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A supplied comment has an identifier whose source value is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Invoke Access comment identifier with the supplied comment.",
+          "Compare the returned identifier with the source identifier."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned author matches the supplied comment's author.",
+        "input": "The comment with its author present.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A supplied comment has an author whose source value is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Invoke Access comment author with the supplied comment.",
+          "Compare the returned author with the source author."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned initials equal the supplied comment author's initials.",
+        "input": "The comment with its author's initials present.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A supplied comment's author has initials whose source value is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Invoke Access comment author's initials with the supplied comment.",
+          "Compare the returned initials with the author's source initials."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned date and time match the supplied comment's authorship date and time.",
+        "input": "The comment with its authorship date and time present.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A supplied comment has an authorship date and time whose source value is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Invoke Access comment authorship date and time with the supplied comment.",
+          "Compare the returned date and time with the source authorship date and time."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned text equals the supplied comment's first paragraph text.",
+        "input": "The comment with its first paragraph present.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A supplied comment has an explicitly identified first paragraph whose source text is available for comparison, without requiring unresolved paragraph boundary rules.",
+        "status": "active",
+        "steps": [
+          "Invoke Access comment first paragraph text with the supplied comment.",
+          "Compare the returned text with the source text of the first paragraph."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned image matches the single image embedded in the supplied comment.",
+        "input": "The comment containing the single embedded image.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A supplied comment contains exactly one embedded image whose source content is available for comparison.",
+        "status": "active",
+        "steps": [
+          "Invoke Extract embedded comment image with the supplied comment.",
+          "Compare the returned image content with the source embedded image content."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

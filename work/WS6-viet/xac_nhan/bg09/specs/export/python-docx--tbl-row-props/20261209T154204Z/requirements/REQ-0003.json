@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0003",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--tbl-row-props.md#L34-L41",
+  "status": "active",
+  "text": "Row.height_rule must return None when no height rule is explicitly set, AUTO for an automatic height rule, and AT_LEAST for an at-least height rule."
+}

@@ -1,0 +1,168 @@
+{
+  "items": [
+    {
+      "kind": "function",
+      "name": "Read paragraph_format.tab_stops",
+      "description": "On reading paragraph_format.tab_stops, return a TabStops object for the paragraph format. Tab stop operations, count limits, timing limits and error handling remain open.",
+      "realizes": ["DOC-SRS-0001#item.1"]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.alignment",
+      "description": "Read paragraph_format.alignment as None for inherited alignment, WD_ALIGN_PARAGRAPH.CENTER for center alignment, and WD_ALIGN_PARAGRAPH.RIGHT for right alignment. Assigning WD_ALIGN_PARAGRAPH.CENTER from inherited alignment returns WD_ALIGN_PARAGRAPH.CENTER on subsequent reading; assigning WD_ALIGN_PARAGRAPH.RIGHT from center alignment returns WD_ALIGN_PARAGRAPH.RIGHT; assigning None from right alignment returns None. Other values, transitions, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.2",
+        "DOC-SRS-0001#item.3",
+        "DOC-SRS-0001#item.4",
+        "DOC-SRS-0001#item.5",
+        "DOC-SRS-0001#item.6",
+        "DOC-SRS-0001#item.7"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.space_before",
+      "description": "Read paragraph_format.space_before as None for inherited spacing and 304800 for spacing of 24 pt. Assigning Pt(12) from inherited spacing makes the property return 152400. Assigning Pt(18) from 24 pt makes it return 228600. Assigning None from 24 pt makes it return None. Supported ranges beyond these cases, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.8",
+        "DOC-SRS-0001#item.9",
+        "DOC-SRS-0001#item.12",
+        "DOC-SRS-0001#item.13",
+        "DOC-SRS-0001#item.14"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.space_after",
+      "description": "Read paragraph_format.space_after as None for inherited spacing and 533400 for spacing of 42 pt. Assigning Pt(12) from inherited spacing makes the property return 152400. Assigning Pt(18) from 42 pt makes it return 228600. Assigning None from 42 pt makes it return None. Supported ranges beyond these cases, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.10",
+        "DOC-SRS-0001#item.11",
+        "DOC-SRS-0001#item.15",
+        "DOC-SRS-0001#item.16",
+        "DOC-SRS-0001#item.17"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.line_spacing and paragraph_format.line_spacing_rule",
+      "description": "Provide coordinated reading and assignment of paragraph_format.line_spacing and paragraph_format.line_spacing_rule. For inherited spacing, both properties return None. For 14 pt spacing, line_spacing returns 177800 and line_spacing_rule returns WD_LINE_SPACING.EXACTLY. For double spacing, they return 2.0 and WD_LINE_SPACING.DOUBLE. Assigning Pt(14) to inherited line_spacing produces 177800 and WD_LINE_SPACING.EXACTLY. Assigning 1.0 to inherited line_spacing produces 1.0 and WD_LINE_SPACING.SINGLE. Assigning 2 to line_spacing from 14 pt produces 2.0 and WD_LINE_SPACING.DOUBLE. Assigning 1.5 from 14 pt produces 1.5 and WD_LINE_SPACING.ONE_POINT_FIVE. Assigning 1.75 from double spacing produces 1.75 and WD_LINE_SPACING.MULTIPLE. Assigning WD_LINE_SPACING.DOUBLE to line_spacing_rule from 14 pt produces WD_LINE_SPACING.DOUBLE and line_spacing of 2.0. Assigning WD_LINE_SPACING.SINGLE from double spacing produces WD_LINE_SPACING.SINGLE and line_spacing of 1.0. Assigning WD_LINE_SPACING.AT_LEAST from 14 pt produces WD_LINE_SPACING.AT_LEAST and retains line_spacing of 177800. Assigning None to line_spacing_rule from 14 pt produces WD_LINE_SPACING.MULTIPLE and line_spacing of 1.1666. Other values, transitions, numeric ranges, precision rules beyond the stated results, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.18",
+        "DOC-SRS-0001#item.19",
+        "DOC-SRS-0001#item.20",
+        "DOC-SRS-0001#item.21",
+        "DOC-SRS-0001#item.22",
+        "DOC-SRS-0001#item.23",
+        "DOC-SRS-0001#item.24",
+        "DOC-SRS-0001#item.25",
+        "DOC-SRS-0001#item.26",
+        "DOC-SRS-0001#item.27",
+        "DOC-SRS-0001#item.28",
+        "DOC-SRS-0001#item.29",
+        "DOC-SRS-0001#item.30",
+        "DOC-SRS-0001#item.31",
+        "DOC-SRS-0001#item.32",
+        "DOC-SRS-0001#item.33",
+        "DOC-SRS-0001#item.34",
+        "DOC-SRS-0001#item.35",
+        "DOC-SRS-0001#item.36",
+        "DOC-SRS-0001#item.37",
+        "DOC-SRS-0001#item.38",
+        "DOC-SRS-0001#item.39",
+        "DOC-SRS-0001#item.40",
+        "DOC-SRS-0001#item.41"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.first_line_indent",
+      "description": "Read paragraph_format.first_line_indent as None for inherited indentation, 228600 for 18 pt, and -219710 for -17.3 pt. Setting inherited indentation to 18 pt makes the property return 228600. Changing 18 pt to -18 pt makes it return -228600. Assigning None from -17.3 pt makes it return None. Other values, supported ranges, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.42",
+        "DOC-SRS-0001#item.43",
+        "DOC-SRS-0001#item.44",
+        "DOC-SRS-0001#item.49",
+        "DOC-SRS-0001#item.50",
+        "DOC-SRS-0001#item.51"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.left_indent",
+      "description": "Read paragraph_format.left_indent as None for inherited indentation and 585470 for 46.1 pt. Setting inherited indentation to 36 pt makes the property return 457200. Assigning -12 pt from 46.1 pt makes it return -152400. Assigning None from 46.1 pt makes it return None. Other values, supported ranges, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.45",
+        "DOC-SRS-0001#item.46",
+        "DOC-SRS-0001#item.52",
+        "DOC-SRS-0001#item.53",
+        "DOC-SRS-0001#item.54"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.right_indent",
+      "description": "Read paragraph_format.right_indent as None for inherited indentation and 219710 for 17.3 pt. Setting inherited indentation to 24 pt makes the property return 304800. Assigning -6 pt from 17.3 pt makes it return -76200. Assigning None from 17.3 pt makes it return None. Other values, supported ranges, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.47",
+        "DOC-SRS-0001#item.48",
+        "DOC-SRS-0001#item.55",
+        "DOC-SRS-0001#item.56",
+        "DOC-SRS-0001#item.57"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.keep_together",
+      "description": "Read paragraph_format.keep_together as None for inheritance, True for On, and False for Off. Assigning True from inheritance makes the property return True. Assigning False when On makes it return False. Assigning None when Off makes it return None. Other inputs and transitions, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.58",
+        "DOC-SRS-0001#item.59",
+        "DOC-SRS-0001#item.60",
+        "DOC-SRS-0001#item.70",
+        "DOC-SRS-0001#item.71",
+        "DOC-SRS-0001#item.72"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.keep_with_next",
+      "description": "Read paragraph_format.keep_with_next as None for inheritance, True for On, and False for Off. Assigning False from inheritance makes the property return False. Assigning True when Off makes it return True. Assigning None when On makes it return None. Other inputs and transitions, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.61",
+        "DOC-SRS-0001#item.62",
+        "DOC-SRS-0001#item.63",
+        "DOC-SRS-0001#item.73",
+        "DOC-SRS-0001#item.74",
+        "DOC-SRS-0001#item.75"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.page_break_before",
+      "description": "Read paragraph_format.page_break_before as None for inheritance, True for On, and False for Off. Assigning True from inheritance makes the property return True. Assigning False when On makes it return False. Assigning None when Off makes it return None. Other inputs and transitions, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.64",
+        "DOC-SRS-0001#item.65",
+        "DOC-SRS-0001#item.66",
+        "DOC-SRS-0001#item.76",
+        "DOC-SRS-0001#item.77",
+        "DOC-SRS-0001#item.78"
+      ]
+    },
+    {
+      "kind": "function",
+      "name": "Read and assign paragraph_format.widow_control",
+      "description": "Read paragraph_format.widow_control as None for inheritance, True for On, and False for Off. Assigning False from inheritance makes the property return False. Assigning True when Off makes it return True. Assigning None when On makes it return None. Other inputs and transitions, timing limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.67",
+        "DOC-SRS-0001#item.68",
+        "DOC-SRS-0001#item.69",
+        "DOC-SRS-0001#item.79",
+        "DOC-SRS-0001#item.80",
+        "DOC-SRS-0001#item.81"
+      ]
+    }
+  ],
+  "answers": []
+}

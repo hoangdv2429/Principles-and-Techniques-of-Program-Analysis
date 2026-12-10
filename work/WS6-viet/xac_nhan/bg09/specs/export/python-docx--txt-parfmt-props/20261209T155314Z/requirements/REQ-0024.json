@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0024",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L160-L169",
+  "status": "active",
+  "text": "Assigning True to inherited paragraph_format.keep_together must yield True, assigning False when On must yield False, and assigning None when Off must yield None."
+}

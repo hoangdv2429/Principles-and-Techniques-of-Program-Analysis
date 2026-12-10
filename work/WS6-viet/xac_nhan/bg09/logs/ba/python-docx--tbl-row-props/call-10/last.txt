@@ -1,0 +1,170 @@
+{
+  "ut_cases": [
+    {
+      "precondition": "The target row has no trailing empty grid columns.",
+      "input": "The target row.",
+      "steps": ["Read Row.grid_cols_after for the target row."],
+      "expected": "The operation returns integer 0.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.1", "DOC-DETAIL_DESIGN-0001#item.2"]
+    },
+    {
+      "precondition": "The target row has one trailing empty grid column.",
+      "input": "The target row.",
+      "steps": ["Read Row.grid_cols_after for the target row."],
+      "expected": "The operation returns integer 1.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.1", "DOC-DETAIL_DESIGN-0001#item.2"]
+    },
+    {
+      "precondition": "The target row has two trailing empty grid columns.",
+      "input": "The target row.",
+      "steps": ["Read Row.grid_cols_after for the target row."],
+      "expected": "The operation returns integer 2.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.1", "DOC-DETAIL_DESIGN-0001#item.2"]
+    },
+    {
+      "precondition": "The target row has no leading empty grid columns.",
+      "input": "The target row.",
+      "steps": ["Read Row.grid_cols_before for the target row."],
+      "expected": "The operation returns integer 0.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.3", "DOC-DETAIL_DESIGN-0001#item.4"]
+    },
+    {
+      "precondition": "The target row has one leading empty grid column.",
+      "input": "The target row.",
+      "steps": ["Read Row.grid_cols_before for the target row."],
+      "expected": "The operation returns integer 1.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.3", "DOC-DETAIL_DESIGN-0001#item.4"]
+    },
+    {
+      "precondition": "The target row has three leading empty grid columns.",
+      "input": "The target row.",
+      "steps": ["Read Row.grid_cols_before for the target row."],
+      "expected": "The operation returns integer 3.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.3", "DOC-DETAIL_DESIGN-0001#item.4"]
+    },
+    {
+      "precondition": "The target row has no explicitly set height rule.",
+      "input": "The target row.",
+      "steps": ["Read Row.height_rule for the target row."],
+      "expected": "The operation returns None.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.6"]
+    },
+    {
+      "precondition": "The target row has an explicitly set automatic height rule.",
+      "input": "The target row.",
+      "steps": ["Read Row.height_rule for the target row."],
+      "expected": "The operation returns AUTO.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.6"]
+    },
+    {
+      "precondition": "The target row has an explicitly set at-least height rule.",
+      "input": "The target row.",
+      "steps": ["Read Row.height_rule for the target row."],
+      "expected": "The operation returns AT_LEAST.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.6"]
+    },
+    {
+      "precondition": "The target row has no explicitly set height rule.",
+      "input": "The target row and assigned value AUTO.",
+      "steps": [
+        "Assign AUTO to Row.height_rule for the target row.",
+        "Read Row.height_rule for the target row."
+      ],
+      "expected": "The subsequent read returns AUTO.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.7"]
+    },
+    {
+      "precondition": "The target row has an explicitly set automatic height rule.",
+      "input": "The target row and assigned value AT_LEAST.",
+      "steps": [
+        "Assign AT_LEAST to Row.height_rule for the target row.",
+        "Read Row.height_rule for the target row."
+      ],
+      "expected": "The subsequent read returns AT_LEAST.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.7"]
+    },
+    {
+      "precondition": "The target row has an explicitly set at-least height rule.",
+      "input": "The target row and assigned value None.",
+      "steps": [
+        "Assign None to Row.height_rule for the target row.",
+        "Read Row.height_rule for the target row."
+      ],
+      "expected": "The explicit height rule is cleared and the subsequent read returns None.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.7"]
+    },
+    {
+      "precondition": "The target row has no explicitly set height rule.",
+      "input": "The target row and assigned value None.",
+      "steps": [
+        "Assign None to Row.height_rule for the target row.",
+        "Read Row.height_rule for the target row."
+      ],
+      "expected": "The explicit height rule remains unset and the subsequent read returns None.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.5", "DOC-DETAIL_DESIGN-0001#item.7"]
+    },
+    {
+      "precondition": "The target row has no explicitly set height.",
+      "input": "The target row.",
+      "steps": ["Read Row.height for the target row."],
+      "expected": "The operation returns None.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.9"]
+    },
+    {
+      "precondition": "The target row has an explicitly set height of 2 inches.",
+      "input": "The target row.",
+      "steps": ["Read Row.height for the target row."],
+      "expected": "The operation returns integer 1828800.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.9"]
+    },
+    {
+      "precondition": "The target row has an explicitly set height of 3 inches.",
+      "input": "The target row.",
+      "steps": ["Read Row.height for the target row."],
+      "expected": "The operation returns integer 2743200.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.9"]
+    },
+    {
+      "precondition": "The target row has no explicitly set height.",
+      "input": "The target row and assigned integer value 1828800.",
+      "steps": [
+        "Assign 1828800 to Row.height for the target row.",
+        "Read Row.height for the target row."
+      ],
+      "expected": "The subsequent read returns integer 1828800.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.10"]
+    },
+    {
+      "precondition": "The target row has an explicitly set height of 2 inches.",
+      "input": "The target row and assigned integer value 2743200.",
+      "steps": [
+        "Assign 2743200 to Row.height for the target row.",
+        "Read Row.height for the target row."
+      ],
+      "expected": "The subsequent read returns integer 2743200.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.10"]
+    },
+    {
+      "precondition": "The target row has an explicitly set height of 3 inches.",
+      "input": "The target row and assigned value None.",
+      "steps": [
+        "Assign None to Row.height for the target row.",
+        "Read Row.height for the target row."
+      ],
+      "expected": "The explicit height is cleared and the subsequent read returns None.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.10"]
+    },
+    {
+      "precondition": "The target row has no explicitly set height.",
+      "input": "The target row and assigned value None.",
+      "steps": [
+        "Assign None to Row.height for the target row.",
+        "Read Row.height for the target row."
+      ],
+      "expected": "The explicit height remains unset and the subsequent read returns None.",
+      "verifies": ["DOC-DETAIL_DESIGN-0001#item.8", "DOC-DETAIL_DESIGN-0001#item.10"]
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0002",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L16-L24",
+  "status": "active",
+  "text": "The paragraph_format.alignment property must return None for inherited alignment, WD_ALIGN_PARAGRAPH.CENTER for center alignment, and WD_ALIGN_PARAGRAPH.RIGHT for right alignment."
+}

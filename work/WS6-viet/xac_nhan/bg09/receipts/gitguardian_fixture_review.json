@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-10T01:19:01.709Z",
+  "finding": "GitGuardian incident 42956921 / Generic High Entropy Secret",
+  "local_path": "work/WS6-viet/xac_nhan/bg09/inputs/features/algorand-sdk--v2indexerclient_paths.feature",
+  "line": 184,
+  "field": "authAddr",
+  "local_sha256": "49fd5914d869e377e0a6302ffdfd1c913d828db29268d642534438d196234127",
+  "upstream_url": "https://github.com/algorand/algorand-sdk-testing/blob/7c67284b52675257e66c017cc3606bcd4803f4c6/features/unit/v2indexerclient_paths.feature",
+  "upstream_commit": "7c67284b52675257e66c017cc3606bcd4803f4c6",
+  "exact_text_match": true,
+  "address_length": 58,
+  "valid_algorand_public_address_checksum": true,
+  "interpretation": "Public Algorand account-address fixture in unchanged upstream Gherkin, not a login credential. Maintainer must review the GitGuardian finding; no check bypass, value change or history rewrite performed."
+}

@@ -1,0 +1,27 @@
+{
+  "feature": "python-docx--sty-style-props",
+  "stage": "srs",
+  "attempt": 4,
+  "timestamp": "2026-12-09T15:29:30.157622+00:00",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "task_sha256": "aeedfba84d9ca7f6d07e03fe82a5bc66a915a862dab1703eb3fb067ef6a028e1",
+  "event": "end",
+  "seconds": 6.256192922592163,
+  "error": null,
+  "sessions": [
+    {
+      "session_id": "01a25b6c-8cbd-7271-b4b0-915df80029a4",
+      "source": "codex-home/sessions/2026/12/09/rollout-2026-12-09T22-29-30-01a25b6c-8cbd-7271-b4b0-915df80029a4.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--sty-style-props/call-04/rollout-2026-12-09T22-29-30-01a25b6c-8cbd-7271-b4b0-915df80029a4.jsonl",
+      "sha256": "4c5ab1351d24a49767caed4e6538d1795b3ff30e58c3d031deca486dc61513d1"
+    },
+    {
+      "session_id": "01a25b6b-cb5a-7422-900b-c3792dc47aee",
+      "source": "codex-home/sessions/2026/12/09/rollout-2026-12-09T22-28-40-01a25b6b-cb5a-7422-900b-c3792dc47aee.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--sty-style-props/call-04/rollout-2026-12-09T22-28-40-01a25b6b-cb5a-7422-900b-c3792dc47aee.jsonl",
+      "sha256": "99941f08313969b2e38a28458eb229f0dfc3a71657f2489fd42564d5874cf9ac"
+    }
+  ],
+  "prediction_sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+}

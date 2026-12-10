@@ -1,0 +1,585 @@
+{
+  "it_cases": [
+    {
+      "precondition": "A paragraph format is available.",
+      "input": "A request to read paragraph_format.tab_stops.",
+      "steps": [
+        "Pass the tab_stops read request to the access function in design item.1."
+      ],
+      "expected": "The access function returns a TabStops object for the paragraph format.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have inherited, center and right alignment.",
+      "input": "Read rows: inherited -> None; center -> WD_ALIGN_PARAGRAPH.CENTER; right -> WD_ALIGN_PARAGRAPH.RIGHT. Assignment rows: inherited + WD_ALIGN_PARAGRAPH.CENTER -> WD_ALIGN_PARAGRAPH.CENTER; center + WD_ALIGN_PARAGRAPH.RIGHT -> WD_ALIGN_PARAGRAPH.RIGHT; right + None -> None.",
+      "steps": [
+        "Pass each read row to the alignment read path in design item.2.",
+        "Pass each assignment row's value to the alignment assignment path in design item.2 on a fresh paragraph format with the specified initial alignment.",
+        "Pass the resulting paragraph format from each assignment path to the alignment read path in design item.2."
+      ],
+      "expected": "The alignment read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have inherited space_before or space_before of 24 pt.",
+      "input": "Read rows: inherited -> None; 24 pt -> 304800. Assignment rows: inherited + Pt(12) -> 152400; 24 pt + Pt(18) -> 228600; 24 pt + None -> None.",
+      "steps": [
+        "Pass each read row to the space_before read path in design item.3.",
+        "Pass each assignment row's value to the space_before assignment path in design item.3 on a fresh paragraph format with the specified initial spacing.",
+        "Pass the resulting paragraph format from each assignment path to the space_before read path in design item.3."
+      ],
+      "expected": "The space_before read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have inherited space_after or space_after of 42 pt.",
+      "input": "Read rows: inherited -> None; 42 pt -> 533400. Assignment rows: inherited + Pt(12) -> 152400; 42 pt + Pt(18) -> 228600; 42 pt + None -> None.",
+      "steps": [
+        "Pass each read row to the space_after read path in design item.4.",
+        "Pass each assignment row's value to the space_after assignment path in design item.4 on a fresh paragraph format with the specified initial spacing.",
+        "Pass the resulting paragraph format from each assignment path to the space_after read path in design item.4."
+      ],
+      "expected": "The space_after read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have inherited spacing, 14 pt spacing or double spacing.",
+      "input": "Read rows, expressed as initial spacing -> (line_spacing, line_spacing_rule): inherited -> (None, None); 14 pt -> (177800, WD_LINE_SPACING.EXACTLY); double -> (2.0, WD_LINE_SPACING.DOUBLE).",
+      "steps": [
+        "Pass each row's paragraph format to the line_spacing read path in design item.5.",
+        "Pass the same paragraph format to the line_spacing_rule read path in design item.5."
+      ],
+      "expected": "The two read paths return the stated pair for each row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A fresh paragraph format with the specified initial spacing is available for each row.",
+      "input": "Assignments to line_spacing, expressed as initial spacing + value -> (line_spacing, line_spacing_rule): inherited + Pt(14) -> (177800, WD_LINE_SPACING.EXACTLY); inherited + 1.0 -> (1.0, WD_LINE_SPACING.SINGLE); 14 pt + 2 -> (2.0, WD_LINE_SPACING.DOUBLE); 14 pt + 1.5 -> (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); double + 1.75 -> (1.75, WD_LINE_SPACING.MULTIPLE).",
+      "steps": [
+        "Pass each row's value to the line_spacing assignment path in design item.5.",
+        "Pass the resulting paragraph format to the line_spacing read path in design item.5.",
+        "Pass the resulting paragraph format to the line_spacing_rule read path in design item.5."
+      ],
+      "expected": "The line_spacing and line_spacing_rule read paths return the stated pair for every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "A fresh paragraph format with the specified initial spacing is available for each row.",
+      "input": "Assignments to line_spacing_rule, expressed as initial spacing + value -> (line_spacing_rule, line_spacing): 14 pt + WD_LINE_SPACING.DOUBLE -> (WD_LINE_SPACING.DOUBLE, 2.0); double + WD_LINE_SPACING.SINGLE -> (WD_LINE_SPACING.SINGLE, 1.0); 14 pt + WD_LINE_SPACING.AT_LEAST -> (WD_LINE_SPACING.AT_LEAST, 177800); 14 pt + None -> (WD_LINE_SPACING.MULTIPLE, 1.1666).",
+      "steps": [
+        "Pass each row's value to the line_spacing_rule assignment path in design item.5.",
+        "Pass the resulting paragraph format to the line_spacing_rule read path in design item.5.",
+        "Pass the resulting paragraph format to the line_spacing read path in design item.5."
+      ],
+      "expected": "The line_spacing_rule and line_spacing read paths return the stated pair for every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have the first-line indentation specified in each row.",
+      "input": "Read rows: inherited -> None; 18 pt -> 228600; -17.3 pt -> -219710. Assignment rows: inherited + Pt(18) -> 228600; 18 pt + Pt(-18) -> -228600; -17.3 pt + None -> None.",
+      "steps": [
+        "Pass each read row to the first_line_indent read path in design item.6.",
+        "Pass each assignment row's value to the first_line_indent assignment path in design item.6 on a fresh paragraph format with the specified initial indentation.",
+        "Pass the resulting paragraph format from each assignment path to the first_line_indent read path in design item.6."
+      ],
+      "expected": "The first_line_indent read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have inherited left indentation or left indentation of 46.1 pt.",
+      "input": "Read rows: inherited -> None; 46.1 pt -> 585470. Assignment rows: inherited + Pt(36) -> 457200; 46.1 pt + Pt(-12) -> -152400; 46.1 pt + None -> None.",
+      "steps": [
+        "Pass each read row to the left_indent read path in design item.7.",
+        "Pass each assignment row's value to the left_indent assignment path in design item.7 on a fresh paragraph format with the specified initial indentation.",
+        "Pass the resulting paragraph format from each assignment path to the left_indent read path in design item.7."
+      ],
+      "expected": "The left_indent read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have inherited right indentation or right indentation of 17.3 pt.",
+      "input": "Read rows: inherited -> None; 17.3 pt -> 219710. Assignment rows: inherited + Pt(24) -> 304800; 17.3 pt + Pt(-6) -> -76200; 17.3 pt + None -> None.",
+      "steps": [
+        "Pass each read row to the right_indent read path in design item.8.",
+        "Pass each assignment row's value to the right_indent assignment path in design item.8 on a fresh paragraph format with the specified initial indentation.",
+        "Pass the resulting paragraph format from each assignment path to the right_indent read path in design item.8."
+      ],
+      "expected": "The right_indent read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have keep_together set to inheritance, On or Off.",
+      "input": "Read rows: inheritance -> None; On -> True; Off -> False. Assignment rows: inheritance + True -> True; On + False -> False; Off + None -> None.",
+      "steps": [
+        "Pass each read row to the keep_together read path in design item.9.",
+        "Pass each assignment row's value to the keep_together assignment path in design item.9 on a fresh paragraph format with the specified initial state.",
+        "Pass the resulting paragraph format from each assignment path to the keep_together read path in design item.9."
+      ],
+      "expected": "The keep_together read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have keep_with_next set to inheritance, On or Off.",
+      "input": "Read rows: inheritance -> None; On -> True; Off -> False. Assignment rows: inheritance + False -> False; Off + True -> True; On + None -> None.",
+      "steps": [
+        "Pass each read row to the keep_with_next read path in design item.10.",
+        "Pass each assignment row's value to the keep_with_next assignment path in design item.10 on a fresh paragraph format with the specified initial state.",
+        "Pass the resulting paragraph format from each assignment path to the keep_with_next read path in design item.10."
+      ],
+      "expected": "The keep_with_next read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have page_break_before set to inheritance, On or Off.",
+      "input": "Read rows: inheritance -> None; On -> True; Off -> False. Assignment rows: inheritance + True -> True; On + False -> False; Off + None -> None.",
+      "steps": [
+        "Pass each read row to the page_break_before read path in design item.11.",
+        "Pass each assignment row's value to the page_break_before assignment path in design item.11 on a fresh paragraph format with the specified initial state.",
+        "Pass the resulting paragraph format from each assignment path to the page_break_before read path in design item.11."
+      ],
+      "expected": "The page_break_before read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Independent paragraph formats have widow_control set to inheritance, On or Off.",
+      "input": "Read rows: inheritance -> None; On -> True; Off -> False. Assignment rows: inheritance + False -> False; Off + True -> True; On + None -> None.",
+      "steps": [
+        "Pass each read row to the widow_control read path in design item.12.",
+        "Pass each assignment row's value to the widow_control assignment path in design item.12 on a fresh paragraph format with the specified initial state.",
+        "Pass the resulting paragraph format from each assignment path to the widow_control read path in design item.12."
+      ],
+      "expected": "The widow_control read path returns the stated value for every read row and every assignment row.",
+      "verifies": [
+        "DOC-BASIC_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "st_cases": [
+    {
+      "precondition": "An API user has a paragraph_format object.",
+      "input": "paragraph_format.tab_stops",
+      "steps": [
+        "Read paragraph_format.tab_stops through the public API."
+      ],
+      "expected": "The returned object is a TabStops object.",
+      "verifies": [
+        "DOC-SRS-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited, center and right alignment.",
+      "input": "Alignment states: inherited, center, right.",
+      "steps": [
+        "Read paragraph_format.alignment for the inherited-alignment paragraph.",
+        "Read paragraph_format.alignment for the center-aligned paragraph.",
+        "Read paragraph_format.alignment for the right-aligned paragraph."
+      ],
+      "expected": "The respective reads return None, WD_ALIGN_PARAGRAPH.CENTER and WD_ALIGN_PARAGRAPH.RIGHT.",
+      "verifies": [
+        "DOC-SRS-0001#item.2",
+        "DOC-SRS-0001#item.3",
+        "DOC-SRS-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a paragraph with inherited alignment.",
+      "input": "Successive assignments: WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT, None.",
+      "steps": [
+        "Assign WD_ALIGN_PARAGRAPH.CENTER to paragraph_format.alignment.",
+        "Read paragraph_format.alignment.",
+        "Assign WD_ALIGN_PARAGRAPH.RIGHT to paragraph_format.alignment.",
+        "Read paragraph_format.alignment.",
+        "Assign None to paragraph_format.alignment.",
+        "Read paragraph_format.alignment."
+      ],
+      "expected": "The reads after the successive assignments return WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.RIGHT and None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.5",
+        "DOC-SRS-0001#item.6",
+        "DOC-SRS-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited space_before and space_before of 24 pt.",
+      "input": "space_before states: inherited and 24 pt.",
+      "steps": [
+        "Read paragraph_format.space_before for the inherited-spacing paragraph.",
+        "Read paragraph_format.space_before for the 24 pt paragraph."
+      ],
+      "expected": "The respective reads return None and 304800.",
+      "verifies": [
+        "DOC-SRS-0001#item.8",
+        "DOC-SRS-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial space_before for each row.",
+      "input": "Initial space_before + assigned value -> expected read: inherited + Pt(12) -> 152400; 24 pt + Pt(18) -> 228600; 24 pt + None -> None.",
+      "steps": [
+        "Assign each row's value to paragraph_format.space_before on that row's paragraph.",
+        "Read paragraph_format.space_before for each paragraph."
+      ],
+      "expected": "Each read equals its row's expected value: 152400, 228600 or None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.12",
+        "DOC-SRS-0001#item.13",
+        "DOC-SRS-0001#item.14"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited space_after and space_after of 42 pt.",
+      "input": "space_after states: inherited and 42 pt.",
+      "steps": [
+        "Read paragraph_format.space_after for the inherited-spacing paragraph.",
+        "Read paragraph_format.space_after for the 42 pt paragraph."
+      ],
+      "expected": "The respective reads return None and 533400.",
+      "verifies": [
+        "DOC-SRS-0001#item.10",
+        "DOC-SRS-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial space_after for each row.",
+      "input": "Initial space_after + assigned value -> expected read: inherited + Pt(12) -> 152400; 42 pt + Pt(18) -> 228600; 42 pt + None -> None.",
+      "steps": [
+        "Assign each row's value to paragraph_format.space_after on that row's paragraph.",
+        "Read paragraph_format.space_after for each paragraph."
+      ],
+      "expected": "Each read equals its row's expected value: 152400, 228600 or None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.15",
+        "DOC-SRS-0001#item.16",
+        "DOC-SRS-0001#item.17"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited spacing, 14 pt spacing and double spacing.",
+      "input": "Initial spacing -> expected (line_spacing, line_spacing_rule): inherited -> (None, None); 14 pt -> (177800, WD_LINE_SPACING.EXACTLY); double -> (2.0, WD_LINE_SPACING.DOUBLE).",
+      "steps": [
+        "Read paragraph_format.line_spacing for each paragraph.",
+        "Read paragraph_format.line_spacing_rule for each paragraph."
+      ],
+      "expected": "Each paragraph returns the pair specified for its initial spacing.",
+      "verifies": [
+        "DOC-SRS-0001#item.18",
+        "DOC-SRS-0001#item.19",
+        "DOC-SRS-0001#item.20",
+        "DOC-SRS-0001#item.21",
+        "DOC-SRS-0001#item.22",
+        "DOC-SRS-0001#item.23"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial spacing for each row.",
+      "input": "Initial spacing + assigned line_spacing -> expected (line_spacing, line_spacing_rule): inherited + Pt(14) -> (177800, WD_LINE_SPACING.EXACTLY); inherited + 1.0 -> (1.0, WD_LINE_SPACING.SINGLE); 14 pt + 2 -> (2.0, WD_LINE_SPACING.DOUBLE); 14 pt + 1.5 -> (1.5, WD_LINE_SPACING.ONE_POINT_FIVE); double + 1.75 -> (1.75, WD_LINE_SPACING.MULTIPLE).",
+      "steps": [
+        "Assign each row's value to paragraph_format.line_spacing on that row's paragraph.",
+        "Read paragraph_format.line_spacing for each paragraph.",
+        "Read paragraph_format.line_spacing_rule for each paragraph."
+      ],
+      "expected": "Each paragraph returns exactly the pair specified for its assignment row.",
+      "verifies": [
+        "DOC-SRS-0001#item.24",
+        "DOC-SRS-0001#item.25",
+        "DOC-SRS-0001#item.26",
+        "DOC-SRS-0001#item.27",
+        "DOC-SRS-0001#item.28",
+        "DOC-SRS-0001#item.29",
+        "DOC-SRS-0001#item.30",
+        "DOC-SRS-0001#item.31",
+        "DOC-SRS-0001#item.32",
+        "DOC-SRS-0001#item.33"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial spacing for each row.",
+      "input": "Initial spacing + assigned line_spacing_rule -> expected (line_spacing_rule, line_spacing): 14 pt + WD_LINE_SPACING.DOUBLE -> (WD_LINE_SPACING.DOUBLE, 2.0); double + WD_LINE_SPACING.SINGLE -> (WD_LINE_SPACING.SINGLE, 1.0); 14 pt + WD_LINE_SPACING.AT_LEAST -> (WD_LINE_SPACING.AT_LEAST, 177800); 14 pt + None -> (WD_LINE_SPACING.MULTIPLE, 1.1666).",
+      "steps": [
+        "Assign each row's value to paragraph_format.line_spacing_rule on that row's paragraph.",
+        "Read paragraph_format.line_spacing_rule for each paragraph.",
+        "Read paragraph_format.line_spacing for each paragraph."
+      ],
+      "expected": "Each paragraph returns exactly the pair specified for its assignment row, including retained line_spacing of 177800 for AT_LEAST and line_spacing of 1.1666 for None.",
+      "verifies": [
+        "DOC-SRS-0001#item.34",
+        "DOC-SRS-0001#item.35",
+        "DOC-SRS-0001#item.36",
+        "DOC-SRS-0001#item.37",
+        "DOC-SRS-0001#item.38",
+        "DOC-SRS-0001#item.39",
+        "DOC-SRS-0001#item.40",
+        "DOC-SRS-0001#item.41"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited first-line indentation, 18 pt first-line indentation and -17.3 pt first-line indentation.",
+      "input": "Initial first_line_indent -> expected read: inherited -> None; 18 pt -> 228600; -17.3 pt -> -219710.",
+      "steps": [
+        "Read paragraph_format.first_line_indent for each paragraph."
+      ],
+      "expected": "The reads return None, 228600 and -219710 for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.42",
+        "DOC-SRS-0001#item.43",
+        "DOC-SRS-0001#item.44"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial first-line indentation for each row.",
+      "input": "Initial first_line_indent + assigned value -> expected read: inherited + Pt(18) -> 228600; 18 pt + Pt(-18) -> -228600; -17.3 pt + None -> None.",
+      "steps": [
+        "Assign each row's value to paragraph_format.first_line_indent on that row's paragraph.",
+        "Read paragraph_format.first_line_indent for each paragraph."
+      ],
+      "expected": "Each read equals its row's expected value: 228600, -228600 or None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.49",
+        "DOC-SRS-0001#item.50",
+        "DOC-SRS-0001#item.51"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited left indentation and left indentation of 46.1 pt.",
+      "input": "Initial left_indent -> expected read: inherited -> None; 46.1 pt -> 585470.",
+      "steps": [
+        "Read paragraph_format.left_indent for each paragraph."
+      ],
+      "expected": "The reads return None and 585470 for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.45",
+        "DOC-SRS-0001#item.46"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial left indentation for each row.",
+      "input": "Initial left_indent + assigned value -> expected read: inherited + Pt(36) -> 457200; 46.1 pt + Pt(-12) -> -152400; 46.1 pt + None -> None.",
+      "steps": [
+        "Assign each row's value to paragraph_format.left_indent on that row's paragraph.",
+        "Read paragraph_format.left_indent for each paragraph."
+      ],
+      "expected": "Each read equals its row's expected value: 457200, -152400 or None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.52",
+        "DOC-SRS-0001#item.53",
+        "DOC-SRS-0001#item.54"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with inherited right indentation and right indentation of 17.3 pt.",
+      "input": "Initial right_indent -> expected read: inherited -> None; 17.3 pt -> 219710.",
+      "steps": [
+        "Read paragraph_format.right_indent for each paragraph."
+      ],
+      "expected": "The reads return None and 219710 for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.47",
+        "DOC-SRS-0001#item.48"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a fresh paragraph with the specified initial right indentation for each row.",
+      "input": "Initial right_indent + assigned value -> expected read: inherited + Pt(24) -> 304800; 17.3 pt + Pt(-6) -> -76200; 17.3 pt + None -> None.",
+      "steps": [
+        "Assign each row's value to paragraph_format.right_indent on that row's paragraph.",
+        "Read paragraph_format.right_indent for each paragraph."
+      ],
+      "expected": "Each read equals its row's expected value: 304800, -76200 or None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.55",
+        "DOC-SRS-0001#item.56",
+        "DOC-SRS-0001#item.57"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with keep_together set to inheritance, On and Off.",
+      "input": "Initial keep_together -> expected read: inheritance -> None; On -> True; Off -> False.",
+      "steps": [
+        "Read paragraph_format.keep_together for each paragraph."
+      ],
+      "expected": "The reads return None, True and False for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.58",
+        "DOC-SRS-0001#item.59",
+        "DOC-SRS-0001#item.60"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a paragraph with inherited keep_together.",
+      "input": "Successive keep_together assignments: True, False, None.",
+      "steps": [
+        "Assign True to paragraph_format.keep_together.",
+        "Read paragraph_format.keep_together.",
+        "Assign False to paragraph_format.keep_together.",
+        "Read paragraph_format.keep_together.",
+        "Assign None to paragraph_format.keep_together.",
+        "Read paragraph_format.keep_together."
+      ],
+      "expected": "The reads after the successive assignments return True, False and None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.70",
+        "DOC-SRS-0001#item.71",
+        "DOC-SRS-0001#item.72"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with keep_with_next set to inheritance, On and Off.",
+      "input": "Initial keep_with_next -> expected read: inheritance -> None; On -> True; Off -> False.",
+      "steps": [
+        "Read paragraph_format.keep_with_next for each paragraph."
+      ],
+      "expected": "The reads return None, True and False for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.61",
+        "DOC-SRS-0001#item.62",
+        "DOC-SRS-0001#item.63"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a paragraph with inherited keep_with_next.",
+      "input": "Successive keep_with_next assignments: False, True, None.",
+      "steps": [
+        "Assign False to paragraph_format.keep_with_next.",
+        "Read paragraph_format.keep_with_next.",
+        "Assign True to paragraph_format.keep_with_next.",
+        "Read paragraph_format.keep_with_next.",
+        "Assign None to paragraph_format.keep_with_next.",
+        "Read paragraph_format.keep_with_next."
+      ],
+      "expected": "The reads after the successive assignments return False, True and None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.73",
+        "DOC-SRS-0001#item.74",
+        "DOC-SRS-0001#item.75"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with page_break_before set to inheritance, On and Off.",
+      "input": "Initial page_break_before -> expected read: inheritance -> None; On -> True; Off -> False.",
+      "steps": [
+        "Read paragraph_format.page_break_before for each paragraph."
+      ],
+      "expected": "The reads return None, True and False for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.64",
+        "DOC-SRS-0001#item.65",
+        "DOC-SRS-0001#item.66"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a paragraph with inherited page_break_before.",
+      "input": "Successive page_break_before assignments: True, False, None.",
+      "steps": [
+        "Assign True to paragraph_format.page_break_before.",
+        "Read paragraph_format.page_break_before.",
+        "Assign False to paragraph_format.page_break_before.",
+        "Read paragraph_format.page_break_before.",
+        "Assign None to paragraph_format.page_break_before.",
+        "Read paragraph_format.page_break_before."
+      ],
+      "expected": "The reads after the successive assignments return True, False and None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.76",
+        "DOC-SRS-0001#item.77",
+        "DOC-SRS-0001#item.78"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has separate paragraphs with widow_control set to inheritance, On and Off.",
+      "input": "Initial widow_control -> expected read: inheritance -> None; On -> True; Off -> False.",
+      "steps": [
+        "Read paragraph_format.widow_control for each paragraph."
+      ],
+      "expected": "The reads return None, True and False for the respective paragraphs.",
+      "verifies": [
+        "DOC-SRS-0001#item.67",
+        "DOC-SRS-0001#item.68",
+        "DOC-SRS-0001#item.69"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "An API user has a paragraph with inherited widow_control.",
+      "input": "Successive widow_control assignments: False, True, None.",
+      "steps": [
+        "Assign False to paragraph_format.widow_control.",
+        "Read paragraph_format.widow_control.",
+        "Assign True to paragraph_format.widow_control.",
+        "Read paragraph_format.widow_control.",
+        "Assign None to paragraph_format.widow_control.",
+        "Read paragraph_format.widow_control."
+      ],
+      "expected": "The reads after the successive assignments return False, True and None, respectively.",
+      "verifies": [
+        "DOC-SRS-0001#item.79",
+        "DOC-SRS-0001#item.80",
+        "DOC-SRS-0001#item.81"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

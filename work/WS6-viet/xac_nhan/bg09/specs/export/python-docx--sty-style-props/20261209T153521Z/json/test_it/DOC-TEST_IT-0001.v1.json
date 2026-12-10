@@ -1,0 +1,217 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The initial read operations return None and styles['Normal'], respectively. The read operation receiving each updated style returns styles['Normal'], styles['Base'], and None, respectively.",
+        "input": "Base-style reads; assignments of styles['Normal'], styles['Base'], and None.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Styles Normal and Base exist. Separate supplied styles have no base style, Normal as their base style, or Base as their base style.",
+        "status": "active",
+        "steps": [
+          "Pass the style with no base style to the base-style read operation in design item 1.",
+          "Pass the style based on Normal to the base-style read operation in design item 1.",
+          "Pass styles['Normal'] and a style with no base style to the assignment operation in design item 1.",
+          "Pass that updated style from the assignment operation to the read operation in design item 1.",
+          "Pass styles['Base'] and a style based on Normal to the assignment operation in design item 1.",
+          "Pass that updated style from the assignment operation to the read operation in design item 1.",
+          "Pass None and a style based on Base to the assignment operation in design item 1.",
+          "Pass that updated style from the assignment operation to the read operation in design item 1."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+        "input": "Hidden-setting reads; True for an unset setting; False for an on setting.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Separate supplied styles have hidden on, hidden off, or no hidden setting.",
+        "status": "active",
+        "steps": [
+          "Pass each supplied style to the hidden read operation in design item 2.",
+          "Pass True and the style with no hidden setting to the assignment operation in design item 2.",
+          "Pass the updated style from the assignment operation to the hidden read operation in design item 2.",
+          "Pass False and the style with hidden on to the assignment operation in design item 2.",
+          "Pass the updated style from the assignment operation to the hidden read operation in design item 2."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+        "input": "Locked-setting reads; True for an unset setting; False for an on setting.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Separate supplied styles have locked on, locked off, or no locked setting.",
+        "status": "active",
+        "steps": [
+          "Pass each supplied style to the locked read operation in design item 3.",
+          "Pass True and the style with no locked setting to the assignment operation in design item 3.",
+          "Pass the updated style from the assignment operation to the locked read operation in design item 3.",
+          "Pass False and the style with locked on to the assignment operation in design item 3.",
+          "Pass the updated style from the assignment operation to the locked read operation in design item 3."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The initial read returns Original. The read operation receiving the updated style returns Updated.",
+        "input": "A name read and assignment of Updated.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supplied style has the known name Original.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied style to the name read operation in design item 4.",
+          "Pass Updated and the supplied style to the name assignment operation in design item 4.",
+          "Pass the updated style from the assignment operation to the name read operation in design item 4."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "Initial reads for absent, Sub Normal, and Foobar settings return Base, Sub Normal, and Sub Normal, respectively. The receiving read operation returns Citation, Base, and Foo after the respective assignments.",
+        "input": "Next-paragraph-style reads; assignments of Citation, Base, and None.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Styles Base, Sub Normal, Citation, and Foo exist. Separate supplied styles have no next-paragraph setting or have settings Sub Normal, Foobar, or Base.",
+        "status": "active",
+        "steps": [
+          "Pass the styles with absent, Sub Normal, and Foobar settings to the next-paragraph-style read operation in design item 5.",
+          "Pass Citation and a style with no setting to the assignment operation in design item 5.",
+          "Pass that updated style from the assignment operation to the read operation in design item 5.",
+          "Pass Base and a style with setting Sub Normal to the assignment operation in design item 5.",
+          "Pass that updated style from the assignment operation to the read operation in design item 5.",
+          "Pass None and a style with setting Base to the assignment operation in design item 5.",
+          "Pass that updated style from the assignment operation to the read operation in design item 5."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "Initial reads return None and 42, respectively. The receiving read operation returns 42, 24, and None after the respective assignments.",
+        "input": "Priority reads; assignments of 42, 24, and None.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Separate supplied styles have no priority setting or priority 42.",
+        "status": "active",
+        "steps": [
+          "Pass styles with absent priority and priority 42 to the priority read operation in design item 6.",
+          "Pass 42 and a style with no priority setting to the assignment operation in design item 6.",
+          "Pass that updated style from the assignment operation to the priority read operation in design item 6.",
+          "Pass 24 and a style with priority 42 to the assignment operation in design item 6.",
+          "Pass that updated style from the assignment operation to the priority read operation in design item 6.",
+          "Pass None and a separate style with priority 42 to the assignment operation in design item 6.",
+          "Pass that updated style from the assignment operation to the priority read operation in design item 6."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+        "input": "Quick-style reads; True for an unset setting; False for an on setting.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Separate supplied styles have quick-style on, quick-style off, or no quick-style setting.",
+        "status": "active",
+        "steps": [
+          "Pass each supplied style to the quick-style read operation in design item 7.",
+          "Pass True and the style with no quick-style setting to the assignment operation in design item 7.",
+          "Pass the updated style from the assignment operation to the quick-style read operation in design item 7.",
+          "Pass False and the style with quick-style on to the assignment operation in design item 7.",
+          "Pass the updated style from the assignment operation to the quick-style read operation in design item 7."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The initial read returns OriginalId. The read operation receiving the updated style returns UpdatedId.",
+        "input": "An identifier read and assignment of UpdatedId.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supplied style has the known identifier OriginalId.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied style to the identifier read operation in design item 8.",
+          "Pass UpdatedId and the supplied style to the identifier assignment operation in design item 8.",
+          "Pass the updated style from the assignment operation to the identifier read operation in design item 8."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The receiving type read operation returns the fixture's known type to the caller.",
+        "input": "The supplied style.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A supplied style has a known type recorded in the fixture.",
+        "status": "active",
+        "steps": [
+          "Pass the supplied style from the test caller to the type read operation in design item 9.",
+          "Receive the returned type in the test caller."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Initial reads for on, off, and absent settings return True, False, and False, respectively. The receiving read operation returns True after the True assignment and False after the False assignment.",
+        "input": "Unhide-when-used reads; True for an unset setting; False for an on setting.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Separate supplied styles have unhide-when-used on, unhide-when-used off, or no unhide-when-used setting.",
+        "status": "active",
+        "steps": [
+          "Pass each supplied style to the unhide-when-used read operation in design item 10.",
+          "Pass True and the style with no setting to the assignment operation in design item 10.",
+          "Pass the updated style from the assignment operation to the unhide-when-used read operation in design item 10.",
+          "Pass False and the style with unhide-when-used on to the assignment operation in design item 10.",
+          "Pass the updated style from the assignment operation to the unhide-when-used read operation in design item 10."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

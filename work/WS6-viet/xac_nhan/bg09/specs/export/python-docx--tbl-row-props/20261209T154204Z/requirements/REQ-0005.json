@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0005",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--tbl-row-props.md#L58-L65",
+  "status": "active",
+  "text": "Row.height must return None when no height is explicitly set, 1828800 for a height of 2 inches, and 2743200 for a height of 3 inches."
+}

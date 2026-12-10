@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0014",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-parfmt-props.md#L107-L115",
+  "status": "active",
+  "text": "The paragraph_format.first_line_indent property must return None for inherited indentation, 228600 for 18 pt, and -219710 for -17.3 pt."
+}

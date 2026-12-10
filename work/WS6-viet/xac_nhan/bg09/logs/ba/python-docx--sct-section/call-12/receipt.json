@@ -1,0 +1,23 @@
+{
+  "feature": "python-docx--sct-section",
+  "stage": "detail",
+  "attempt": 12,
+  "timestamp": "2026-12-09T16:02:24.736150+00:00",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "task_sha256": "36b35e379b73280c0749b15efc69af8c5594f757879bd2862f24c12de9edf7e1",
+  "guard_sha256": "893a05852d2eab72b758a656f899305d8d2bb7ed7828081862dead79772a4618",
+  "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+  "event": "end",
+  "seconds": 85.57019972801208,
+  "error": null,
+  "sessions": [
+    {
+      "session_id": "01a25b8a-adef-79c2-8e81-cab00afcd112",
+      "source": "codex-home/sessions/2026/12/09/rollout-2026-12-09T23-02-24-01a25b8a-adef-79c2-8e81-cab00afcd112.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--sct-section/call-12/rollout-2026-12-09T23-02-24-01a25b8a-adef-79c2-8e81-cab00afcd112.jsonl",
+      "sha256": "8692b8fb5eda15e2f97850087734f727ceeb43bc44f823e0b73fc6fb24fdbd29"
+    }
+  ],
+  "prediction_sha256": "bd0a049407347846e3a42cd4031d65d101750a49e3a58ba97f5082f3da9a4441"
+}

@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-10T04:29:42.632316+00:00",
+  "completed_features_verified": [
+    "python-docx--cmt-props",
+    "python-docx--sct-section",
+    "python-docx--sty-style-props",
+    "python-docx--tbl-row-props",
+    "python-docx--txt-parfmt-props"
+  ],
+  "remaining_features": 9,
+  "checks": [
+    "Python AST parse",
+    "existing completed features are skipped",
+    "existing exported file hashes unchanged",
+    "quota 90/97 thresholds and expired window handling (temporary offline checks)",
+    "preflight passed"
+  ],
+  "new_model_calls_in_check": 0,
+  "quota_snapshot": {
+    "timestamp": "2026-12-10T01:06:59.985Z",
+    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T01-06-14-01a25d7c-90b2-7b93-ac20-d134f283662d.jsonl",
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 10.0,
+        "window_minutes": 300,
+        "resets_at": 1796882400
+      },
+      "secondary": {
+        "used_percent": 50.0,
+        "window_minutes": 10080,
+        "resets_at": 1797255038
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "generation_activation": "blocked until schedule/sandbox amendment is reviewed"
+}
