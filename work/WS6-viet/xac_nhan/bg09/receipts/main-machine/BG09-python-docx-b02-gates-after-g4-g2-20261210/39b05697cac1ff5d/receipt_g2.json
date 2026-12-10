@@ -1,0 +1,124 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b02-g2-after-g4.json",
+    "sha256": "c62bcb713606bd281713a6c4422215330a5abb93923dcd4c3e85391d8da9e6ce"
+  },
+  "run_id": "BG09-python-docx-b02-gates-after-g4-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b02",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b02-g4-repair-check.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b02-g2-after-g4.ids",
+    "--run-id",
+    "BG09-python-docx-b02-gates-after-g4-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "71a985553b0efa691595485b601195a93fe0b70ab8a3115a73e5452d7eef2340",
+      "actual": "71a985553b0efa691595485b601195a93fe0b70ab8a3115a73e5452d7eef2340"
+    },
+    "ids": {
+      "expected": "1a5ab29d9d6c4fa116fe5f464948009f86c23a2ebc60c11a056c2db8dd0cb372",
+      "actual": "1a5ab29d9d6c4fa116fe5f464948009f86c23a2ebc60c11a056c2db8dd0cb372"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "50c2823ef8fb3d44f787a6c26903181c3c510d2d79437ec49032012c6424a079",
+      "actual": "50c2823ef8fb3d44f787a6c26903181c3c510d2d79437ec49032012c6424a079"
+    },
+    "static_output": {
+      "expected": "ea4b08c918d39e332a702d4697b63a9ac07d9aa9c993b0bad20ebcf837e6c9b2",
+      "actual": "ea4b08c918d39e332a702d4697b63a9ac07d9aa9c993b0bad20ebcf837e6c9b2"
+    }
+  },
+  "start_utc": "2026-12-10T15:37:15Z",
+  "end_utc": "2026-12-10T15:38:12Z",
+  "seconds": 57.38,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 3,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:74",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.96,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/paragraph_line_spacing.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "          # features/steps/paragraph_line_spacing.py:20\n    When I assign 1.75 to paragraph_format.line_spacing                                        # features/steps/paragraph_line_spacing.py:52\n    Then paragraph_format.line_spacing is 1.75                                                 # features/steps/paragraph_line_spacing.py:59\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.MULTIPLE                        # features/steps/paragraph_line_spacing.py:69\n\n  Scenario Outline: Set line spacing -- @1.4 paragraph_format.line_spacing assignment results  # features/_bench_item.feature:17\n    Given a paragraph format having inherited line spacing                                     # features/steps/paragraph_line_spacing.py:20\n    When I assign 1.0 to paragraph_format.line_spacing                                         # features/steps/paragraph_line_spacing.py:52\n    Then paragraph_format.line_spacing is 1.0                                                  # features/steps/paragraph_line_spacing.py:59\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.SINGLE                          # features/steps/paragraph_line_spacing.py:69\n\n  Scenario Outline: Set line spacing -- @1.5 paragraph_format.line_spacing assignment results  # features/_bench_item.feature:18\n    Given a paragraph format having 14 pt line spacing                                         # features/steps/paragraph_line_spacing.py:20\n    When I assign 1.5 to paragraph_format.line_spacing                                         # features/steps/paragraph_line_spacing.py:52\n    Then paragraph_format.line_spacing is 1.5                                                  # features/steps/paragraph_line_spacing.py:59\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.ONE_POINT_FIVE                  # features/steps/paragraph_line_spacing.py:69\n\n1 feature passed, 0 failed, 0 skipped\n5 scenarios passed, 0 failed, 0 skipped\n20 steps passed, 0 failed, 0 skipped\nTook 0min 0.274s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:40",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.66,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/style_hidden.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get and set style properties # features/_bench_item.feature:1\n  In order to adjust a style to suit my needs\n  As a developer using python-docx\n  I need a set of read/write style properties\n  Scenario Outline: Set hidden value -- @1.1 Style hidden values  # features/_bench_item.feature:13\n    Given a style having hidden set no setting                    # features/steps/style_hidden.py:16\n    When I assign True to style.hidden                            # features/steps/style_hidden.py:42\n    Then style.hidden is True                                     # features/steps/style_hidden.py:47\n\n  Scenario Outline: Set hidden value -- @1.2 Style hidden values  # features/_bench_item.feature:14\n    Given a style having hidden set on                            # features/steps/style_hidden.py:16\n    When I assign False to style.hidden                           # features/steps/style_hidden.py:42\n    Then style.hidden is False                                    # features/steps/style_hidden.py:47\n\n1 feature passed, 0 failed, 0 skipped\n2 scenarios passed, 0 failed, 0 skipped\n6 steps passed, 0 failed, 0 skipped\nTook 0min 0.040s\n"
+    },
+    {
+      "instance_id": "python-docx/features/cmt-mutations.feature:42",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.66,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/cmt_mutations.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Comment mutations # features/_bench_item.feature:1\n  In order to add and modify the content of a comment\n  As a developer using python-docx\n  I need mutation methods on Comment objects\n  Scenario: Add image to comment                                  # features/_bench_item.feature:6\n    Given a default Comment object                                # features/steps/cmt_mutations.py:13\n    When I assign paragraph = comment.add_paragraph()             # features/steps/cmt_mutations.py:19\n    And I assign run = paragraph.add_run()                        # features/steps/cmt_mutations.py:24\n    And I call run.add_picture()                                  # features/steps/cmt_mutations.py:29\n    Then run.iter_inner_content() yields a single Picture drawing # features/steps/cmt_mutations.py:51\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n5 steps passed, 0 failed, 0 skipped\nTook 0min 0.068s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}
