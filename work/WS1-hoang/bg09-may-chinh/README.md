@@ -49,3 +49,9 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
 - Thời gian là của 1 instance, gồm cả dựng môi trường mỗi lần; lô 5 instance dùng chung một lần dựng.
 - Hai lần chạy hỏng trước đó đã ghi trong `dryrun/dryrun.log`: dùng nhầm `predictions.norm.jsonl` (sai định dạng), và quên nạp `env.sh`. Lỗi đọc `exec.jsonl` (khoá `item_id`) của script đã sửa trước khi lấy kết quả trên.
 - Kết luận: máy chính chạy được cổng 2 và cổng 4 theo giao thức BG-08 cho cả hai project. Điều kiện mục 4 trong comment duyệt PR #29 đã đạt.
+
+## Lô thật BG-09
+
+- `g2_receipt.py <request.json> <run_dir> <log_dir> <out.json>`: đọc `exec.jsonl` của harness, ghi receipt cổng 2 theo các trường Việt yêu cầu trong request (lệnh, hash đầu vào kiểm lại, thời điểm, rc, outcome và log từng instance, phân loại lỗi test hay lỗi hạ tầng). Không chấm lại.
+- Mỗi lô một thư mục `runs/<run-id>/`: `start.txt`, `end.txt`, `seconds.txt`, `rc.txt`, `evaluate.log`, `receipt_g2.json` (hoặc `receipt_g4.json`).
+- 10/12: `BG09-python-docx-b01-gates-initial-g2-20261210`, theo `work/WS6-viet/xac_nhan/bg09/requests/python-docx-b01-g2.json` (Hoàng gộp #35 thay Duy đang bận). Hash 7 đầu vào khớp request.
