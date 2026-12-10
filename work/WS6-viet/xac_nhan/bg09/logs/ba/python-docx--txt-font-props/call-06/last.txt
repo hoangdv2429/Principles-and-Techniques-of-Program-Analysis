@@ -1,0 +1,409 @@
+{
+  "it_cases": [],
+  "st_cases": [
+    {
+      "precondition": "A font has no highlighting.",
+      "input": "Font.highlight_color",
+      "steps": ["Read Font.highlight_color."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.1"]
+    },
+    {
+      "precondition": "A font has yellow highlighting.",
+      "input": "Font.highlight_color",
+      "steps": ["Read Font.highlight_color."],
+      "expected": "The returned value is YELLOW.",
+      "verifies": ["DOC-SRS-0001#item.2"]
+    },
+    {
+      "precondition": "A font has bright green highlighting.",
+      "input": "Font.highlight_color",
+      "steps": ["Read Font.highlight_color."],
+      "expected": "The returned value is BRIGHT_GREEN.",
+      "verifies": ["DOC-SRS-0001#item.3"]
+    },
+    {
+      "precondition": "A font has no highlighting.",
+      "input": "YELLOW",
+      "steps": ["Assign YELLOW to Font.highlight_color.", "Read Font.highlight_color."],
+      "expected": "The returned value is YELLOW.",
+      "verifies": ["DOC-SRS-0001#item.4"]
+    },
+    {
+      "precondition": "A font has yellow highlighting.",
+      "input": "None",
+      "steps": ["Assign None to Font.highlight_color.", "Read Font.highlight_color."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.5"]
+    },
+    {
+      "precondition": "A font has bright green highlighting.",
+      "input": "BRIGHT_GREEN",
+      "steps": ["Assign BRIGHT_GREEN to Font.highlight_color.", "Read Font.highlight_color."],
+      "expected": "The returned value is BRIGHT_GREEN.",
+      "verifies": ["DOC-SRS-0001#item.6"]
+    },
+    {
+      "precondition": "A font has an unspecified typeface name.",
+      "input": "Font.name",
+      "steps": ["Read Font.name."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.7"]
+    },
+    {
+      "precondition": "A font has the typeface name 'Avenir Black'.",
+      "input": "Font.name",
+      "steps": ["Read Font.name."],
+      "expected": "The returned value is 'Avenir Black'.",
+      "verifies": ["DOC-SRS-0001#item.8"]
+    },
+    {
+      "precondition": "A font has an unspecified typeface name.",
+      "input": "'Avenir Black'",
+      "steps": ["Assign 'Avenir Black' to Font.name.", "Read Font.name."],
+      "expected": "The returned value is 'Avenir Black'.",
+      "verifies": ["DOC-SRS-0001#item.9"]
+    },
+    {
+      "precondition": "A font has the typeface name 'Avenir Black'.",
+      "input": "'Calibri'",
+      "steps": ["Assign 'Calibri' to Font.name.", "Read Font.name."],
+      "expected": "The returned value is 'Calibri'.",
+      "verifies": ["DOC-SRS-0001#item.10"]
+    },
+    {
+      "precondition": "A font has the typeface name 'Avenir Black'.",
+      "input": "None",
+      "steps": ["Assign None to Font.name.", "Read Font.name."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.11"]
+    },
+    {
+      "precondition": "A font has an unspecified size.",
+      "input": "Font.size",
+      "steps": ["Read Font.size."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.12"]
+    },
+    {
+      "precondition": "A font has a size of 14 pt.",
+      "input": "Font.size",
+      "steps": ["Read Font.size."],
+      "expected": "The returned value is 177800.",
+      "verifies": ["DOC-SRS-0001#item.13"]
+    },
+    {
+      "precondition": "A font has an unspecified size.",
+      "input": "177800",
+      "steps": ["Assign 177800 to Font.size.", "Read Font.size."],
+      "expected": "The returned value is 177800.",
+      "verifies": ["DOC-SRS-0001#item.14"]
+    },
+    {
+      "precondition": "A font has a size of 14 pt.",
+      "input": "228600",
+      "steps": ["Assign 228600 to Font.size.", "Read Font.size."],
+      "expected": "The returned value is 228600.",
+      "verifies": ["DOC-SRS-0001#item.15"]
+    },
+    {
+      "precondition": "A font has a size of 18 pt.",
+      "input": "None",
+      "steps": ["Assign None to Font.size.", "Read Font.size."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.16"]
+    },
+    {
+      "precondition": "A font is available through the public API.",
+      "input": "Font.color",
+      "steps": ["Access Font.color.", "Inspect the type of the returned object."],
+      "expected": "The returned object is a ColorFormat object.",
+      "verifies": ["DOC-SRS-0001#item.17"]
+    },
+    {
+      "precondition": "A font has inherited underline.",
+      "input": "Font.underline",
+      "steps": ["Read Font.underline."],
+      "expected": "The returned value is None.",
+      "verifies": ["DOC-SRS-0001#item.18"]
+    },
+    {
+      "precondition": "A font has no underline.",
+      "input": "Font.underline",
+      "steps": ["Read Font.underline."],
+      "expected": "The returned value is False.",
+      "verifies": ["DOC-SRS-0001#item.19"]
+    },
+    {
+      "precondition": "A font has single underline.",
+      "input": "Font.underline",
+      "steps": ["Read Font.underline."],
+      "expected": "The returned value is True.",
+      "verifies": ["DOC-SRS-0001#item.20"]
+    },
+    {
+      "precondition": "A font has double underline.",
+      "input": "Font.underline",
+      "steps": ["Read Font.underline."],
+      "expected": "The returned value is WD_UNDERLINE.DOUBLE.",
+      "verifies": ["DOC-SRS-0001#item.21"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+      "input": "True for each font",
+      "steps": [
+        "Assign True to Font.underline on the font with inherited underline.",
+        "Read that font's Font.underline.",
+        "Assign True to Font.underline on the font with single underline.",
+        "Read that font's Font.underline."
+      ],
+      "expected": "Both reads return True.",
+      "verifies": ["DOC-SRS-0001#item.22"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+      "input": "False for each font",
+      "steps": [
+        "Assign False to Font.underline on the font with inherited underline.",
+        "Read that font's Font.underline.",
+        "Assign False to Font.underline on the font with single underline.",
+        "Read that font's Font.underline."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": ["DOC-SRS-0001#item.23"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+      "input": "None for each font",
+      "steps": [
+        "Assign None to Font.underline on the font with inherited underline.",
+        "Read that font's Font.underline.",
+        "Assign None to Font.underline on the font with single underline.",
+        "Read that font's Font.underline."
+      ],
+      "expected": "Both reads return None.",
+      "verifies": ["DOC-SRS-0001#item.24"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+      "input": "WD_UNDERLINE.DOUBLE for each font",
+      "steps": [
+        "Assign WD_UNDERLINE.DOUBLE to Font.underline on the font with inherited underline.",
+        "Read that font's Font.underline.",
+        "Assign WD_UNDERLINE.DOUBLE to Font.underline on the font with single underline.",
+        "Read that font's Font.underline."
+      ],
+      "expected": "Both reads return WD_UNDERLINE.DOUBLE.",
+      "verifies": ["DOC-SRS-0001#item.25"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+      "input": "WD_UNDERLINE.SINGLE for each font",
+      "steps": [
+        "Assign WD_UNDERLINE.SINGLE to Font.underline on the font with inherited underline.",
+        "Read that font's Font.underline.",
+        "Assign WD_UNDERLINE.SINGLE to Font.underline on the font with single underline.",
+        "Read that font's Font.underline."
+      ],
+      "expected": "Both reads return True.",
+      "verifies": ["DOC-SRS-0001#item.26"]
+    },
+    {
+      "precondition": "A font has inherited vertical alignment.",
+      "input": "Font.subscript and Font.superscript",
+      "steps": ["Read Font.subscript.", "Read Font.superscript."],
+      "expected": "Both properties return None.",
+      "verifies": ["DOC-SRS-0001#item.27", "DOC-SRS-0001#item.30"]
+    },
+    {
+      "precondition": "A font has subscript vertical alignment.",
+      "input": "Font.subscript and Font.superscript",
+      "steps": ["Read Font.subscript.", "Read Font.superscript."],
+      "expected": "Font.subscript returns True and Font.superscript returns False.",
+      "verifies": ["DOC-SRS-0001#item.28", "DOC-SRS-0001#item.31"]
+    },
+    {
+      "precondition": "A font has superscript vertical alignment.",
+      "input": "Font.subscript and Font.superscript",
+      "steps": ["Read Font.subscript.", "Read Font.superscript."],
+      "expected": "Font.subscript returns False and Font.superscript returns True.",
+      "verifies": ["DOC-SRS-0001#item.29", "DOC-SRS-0001#item.32"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with subscript alignment.",
+      "input": "True assigned to Font.subscript on each font",
+      "steps": [
+        "Assign True to Font.subscript on the font with inherited alignment.",
+        "Read that font's Font.subscript.",
+        "Assign True to Font.subscript on the font with subscript alignment.",
+        "Read that font's Font.subscript."
+      ],
+      "expected": "Both reads return True.",
+      "verifies": ["DOC-SRS-0001#item.33"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with superscript alignment.",
+      "input": "True assigned to Font.subscript on each font",
+      "steps": [
+        "Assign True to Font.subscript on the font with inherited alignment.",
+        "Read that font's Font.superscript.",
+        "Assign True to Font.subscript on the font with superscript alignment.",
+        "Read that font's Font.superscript."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": ["DOC-SRS-0001#item.34"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with superscript alignment.",
+      "input": "True assigned to Font.superscript on each font",
+      "steps": [
+        "Assign True to Font.superscript on the font with inherited alignment.",
+        "Read that font's Font.superscript.",
+        "Assign True to Font.superscript on the font with superscript alignment.",
+        "Read that font's Font.superscript."
+      ],
+      "expected": "Both reads return True.",
+      "verifies": ["DOC-SRS-0001#item.35"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with subscript alignment.",
+      "input": "True assigned to Font.superscript on each font",
+      "steps": [
+        "Assign True to Font.superscript on the font with inherited alignment.",
+        "Read that font's Font.subscript.",
+        "Assign True to Font.superscript on the font with subscript alignment.",
+        "Read that font's Font.subscript."
+      ],
+      "expected": "Both reads return False.",
+      "verifies": ["DOC-SRS-0001#item.36"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with subscript alignment.",
+      "input": "False assigned to Font.subscript on each font",
+      "steps": [
+        "Assign False to Font.subscript on the font with inherited alignment.",
+        "Read that font's Font.subscript.",
+        "Assign False to Font.subscript on the font with subscript alignment.",
+        "Read that font's Font.subscript."
+      ],
+      "expected": "Both reads return None.",
+      "verifies": ["DOC-SRS-0001#item.37"]
+    },
+    {
+      "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with superscript alignment.",
+      "input": "False assigned to Font.superscript on each font",
+      "steps": [
+        "Assign False to Font.superscript on the font with inherited alignment.",
+        "Read that font's Font.superscript.",
+        "Assign False to Font.superscript on the font with superscript alignment.",
+        "Read that font's Font.superscript."
+      ],
+      "expected": "Both reads return None.",
+      "verifies": ["DOC-SRS-0001#item.38"]
+    },
+    {
+      "precondition": "A font has subscript vertical alignment.",
+      "input": "False assigned to Font.superscript",
+      "steps": ["Assign False to Font.superscript.", "Read Font.subscript."],
+      "expected": "Font.subscript remains True.",
+      "verifies": ["DOC-SRS-0001#item.39"]
+    },
+    {
+      "precondition": "A font has superscript vertical alignment.",
+      "input": "False assigned to Font.subscript",
+      "steps": ["Assign False to Font.subscript.", "Read Font.superscript."],
+      "expected": "Font.superscript remains True.",
+      "verifies": ["DOC-SRS-0001#item.40"]
+    },
+    {
+      "precondition": "A font has subscript vertical alignment.",
+      "input": "None assigned to Font.subscript",
+      "steps": ["Assign None to Font.subscript.", "Read Font.subscript."],
+      "expected": "Font.subscript returns None.",
+      "verifies": ["DOC-SRS-0001#item.41"]
+    },
+    {
+      "precondition": "A font has subscript vertical alignment.",
+      "input": "None assigned to Font.superscript",
+      "steps": ["Assign None to Font.superscript.", "Read Font.subscript."],
+      "expected": "Font.subscript returns None.",
+      "verifies": ["DOC-SRS-0001#item.42"]
+    },
+    {
+      "precondition": "A font has superscript vertical alignment.",
+      "input": "None assigned to Font.superscript",
+      "steps": ["Assign None to Font.superscript.", "Read Font.superscript."],
+      "expected": "Font.superscript returns None.",
+      "verifies": ["DOC-SRS-0001#item.43"]
+    },
+    {
+      "precondition": "A font has superscript vertical alignment.",
+      "input": "None assigned to Font.subscript",
+      "steps": ["Assign None to Font.subscript.", "Read Font.superscript."],
+      "expected": "Font.superscript returns None.",
+      "verifies": ["DOC-SRS-0001#item.44"]
+    },
+    {
+      "precondition": "For each listed property, independent runs are available with inherited settings of enabled and disabled.",
+      "input": "True for each property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+      "steps": [
+        "For each property and each inherited setting, assign True to the selected run property.",
+        "For each resulting run, inspect whether the selected property is applied through its public behavior."
+      ],
+      "expected": "Every listed property is applied in both inherited-setting conditions.",
+      "verifies": ["DOC-SRS-0001#item.45"]
+    },
+    {
+      "precondition": "For each listed property, independent runs are available with inherited settings of enabled and disabled.",
+      "input": "False for each property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+      "steps": [
+        "For each property and each inherited setting, assign False to the selected run property.",
+        "For each resulting run, inspect whether the selected property is disabled through its public behavior."
+      ],
+      "expected": "Every listed property is disabled in both inherited-setting conditions.",
+      "verifies": ["DOC-SRS-0001#item.46"]
+    },
+    {
+      "precondition": "For each listed property, independent runs are available with inherited settings of enabled and disabled.",
+      "input": "True followed by None for each property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+      "steps": [
+        "For each property and each inherited setting, assign True to the selected run property.",
+        "For each run, assign None to the selected property.",
+        "For each resulting run, inspect the selected property's effective behavior."
+      ],
+      "expected": "Every listed property is enabled where its inherited setting is enabled and disabled where its inherited setting is disabled.",
+      "verifies": ["DOC-SRS-0001#item.47"]
+    }
+  ],
+  "exclusions": [
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.1",
+      "reason": "The item specifies a standalone highlight property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+    },
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.2",
+      "reason": "The item specifies a standalone typeface property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+    },
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.3",
+      "reason": "The item specifies a standalone size property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+    },
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.4",
+      "reason": "The item specifies the type returned by Font.color but does not specify a handoff to another design item. ColorFormat has no separate design item or receiving behavior to verify. The public return-type contract is covered by a system test."
+    },
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.5",
+      "reason": "The item specifies a standalone underline property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+    },
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.6",
+      "reason": "The item specifies interactions between two properties within this single design item, but no handoff between distinct design items or receiving-item behavior. All stated property interactions are covered by system tests; the integration structure is unspecified."
+    },
+    {
+      "item_ref": "DOC-BASIC_DESIGN-0001#item.7",
+      "reason": "The item specifies boolean assignment and inheritance behavior but identifies no other design item that supplies or resolves inherited settings. System tests cover the stated effective behavior; an integration test would require inventing the inheritance collaborator and its interface."
+    }
+  ],
+  "questions": []
+}

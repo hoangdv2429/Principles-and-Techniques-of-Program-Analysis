@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "exec",
+    "--ignore-user-config",
+    "--model",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=medium",
+    "-c",
+    "web_search=disabled",
+    "-c",
+    "features.multi_agent=false",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.memories=false",
+    "-c",
+    "features.hooks=false",
+    "--sandbox",
+    "read-only",
+    "--skip-git-repo-check",
+    "--json",
+    "--output-last-message",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/runs/tmp/mbcx-38f7ar2m/last.txt",
+    "-C",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/runs/tmp/mbcx-38f7ar2m",
+    "-"
+  ],
+  "rc": 0
+}

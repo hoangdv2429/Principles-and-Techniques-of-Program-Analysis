@@ -1,0 +1,191 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The getter returns False for the header with a definition and True for the header without a definition.",
+        "input": "Each header fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two header fixtures exist: one with a header definition and one without a header definition.",
+        "status": "active",
+        "steps": [
+          "Pass the header with a definition to the header linkage getter.",
+          "Pass the header without a definition to the header linkage getter."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "For both initial definition states, the getter returns True after assignment of True and False after assignment of False.",
+        "input": "Initial definition present or absent; assigned value True or False.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Four independent header fixtures exist, covering each combination of initial definition presence and assigned Boolean value.",
+        "status": "active",
+        "steps": [
+          "Pass the assigned Boolean value to each fixture's header linkage setter.",
+          "Read each fixture's linkage getter after its setter completes."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The linkage getter returns True. The paragraph interface returns first-paragraph text 'Header sample', identical to the preceding header's first-paragraph text.",
+        "input": "The following header.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A header with a definition has first-paragraph text 'Header sample'; the following header has no definition.",
+        "status": "active",
+        "steps": [
+          "Pass the following header to its linkage getter.",
+          "Request the first paragraph from the following header's paragraph access interface.",
+          "Read the text returned by the paragraph interface."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The paragraph's style interface returns the style name 'Normal'.",
+        "input": "Style value 'Normal'.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A header with a header definition has a first paragraph.",
+        "status": "active",
+        "steps": [
+          "Request the first paragraph from the header's paragraph access interface.",
+          "Pass 'Normal' to the returned paragraph's style setter.",
+          "Read the style name through the paragraph's style interface."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The run's picture addition operation completes without raising an exception.",
+        "input": "The header's _Run object.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A _Run object obtained from a header is available.",
+        "status": "active",
+        "steps": [
+          "Invoke the header run's picture addition operation by calling run.add_picture()."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The getter returns False for the footer with a definition and True for the footer without a definition.",
+        "input": "Each footer fixture.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Two footer fixtures exist: one with a footer definition and one without a footer definition.",
+        "status": "active",
+        "steps": [
+          "Pass the footer with a definition to the footer linkage getter.",
+          "Pass the footer without a definition to the footer linkage getter."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "For both initial definition states, the getter returns True after assignment of True and False after assignment of False.",
+        "input": "Initial definition present or absent; assigned value True or False.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Four independent footer fixtures exist, covering each combination of initial definition presence and assigned Boolean value.",
+        "status": "active",
+        "steps": [
+          "Pass the assigned Boolean value to each fixture's footer linkage setter.",
+          "Read each fixture's linkage getter after its setter completes."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The linkage getter returns True. The paragraph interface returns first-paragraph text 'Footer sample', identical to the preceding footer's first-paragraph text.",
+        "input": "The following footer.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A footer with a definition has first-paragraph text 'Footer sample'; the following footer has no definition.",
+        "status": "active",
+        "steps": [
+          "Pass the following footer to its linkage getter.",
+          "Request the first paragraph from the following footer's paragraph access interface.",
+          "Read the text returned by the paragraph interface."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5",
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The paragraph's style interface returns the style name 'Normal'.",
+        "input": "Style value 'Normal'.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A footer with a footer definition has a first paragraph.",
+        "status": "active",
+        "steps": [
+          "Request the first paragraph from the footer's paragraph access interface.",
+          "Pass 'Normal' to the returned paragraph's style setter.",
+          "Read the style name through the paragraph's style interface."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The run's picture addition operation completes without raising an exception.",
+        "input": "The footer's _Run object.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A _Run object obtained from a footer is available.",
+        "status": "active",
+        "steps": [
+          "Invoke the footer run's picture addition operation by calling run.add_picture()."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "items": [
+    {
+      "kind": "module",
+      "name": "LookupAssetBalances",
+      "spec": "Responsibility: parse lookupAssetBalances_0.json and expose its reported round and balances array. Public operation: LookupAssetBalances takes the JSON content of that input and returns reported round 6222956 and 22 balances in input order. The balance at zero-based index 1 exposes address B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ as a string, amount 4900000 as a number, and frozen state false as a boolean. Collaborator: the LookupAssetBalances processing step. These values describe the supplied input, not general limits. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.1"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "LookupAssetBalances processing",
+      "spec": "1. Receive the JSON content of lookupAssetBalances_0.json. 2. Parse the content and read its reported round and balances array, preserving array order. 3. For the stated input branch, return reported round 6222956 and 22 balances; expose address B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ, amount 4900000 and frozen state false at zero-based index 1. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.1"]
+    },
+    {
+      "kind": "module",
+      "name": "LookupAssetTransactions",
+      "spec": "Responsibility: parse lookupAssetTransactions_0.json and expose its reported round and transactions array. Public operation: LookupAssetTransactions takes the JSON content of that input and returns reported round 6222957 and 39 transactions in input order. The transaction at zero-based index 0 exposes sender ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY as a string. Collaborator: the LookupAssetTransactions processing step. These values describe the supplied input, not general limits. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.2"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "LookupAssetTransactions processing",
+      "spec": "1. Receive the JSON content of lookupAssetTransactions_0.json. 2. Parse the content and read its reported round and transactions array, preserving array order. 3. For the stated input branch, return reported round 6222957 and 39 transactions; expose sender ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY at zero-based index 0. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.2"]
+    },
+    {
+      "kind": "module",
+      "name": "LookupAccountTransactions",
+      "spec": "Responsibility: parse lookupAccountTransactions_0.json and expose its reported round and transactions array. Public operation: LookupAccountTransactions takes the JSON content of that input and returns reported round 6222956 and an empty transactions array. Collaborator: the LookupAccountTransactions processing step. The sender assertion remains open under Q-0001; no sender assertion decision is specified. These values describe the supplied input, not general limits. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.3"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "LookupAccountTransactions processing",
+      "spec": "1. Receive the JSON content of lookupAccountTransactions_0.json. 2. Parse the content and read its reported round and transactions array. 3. For the stated input branch, return reported round 6222956 and an empty transactions array. The sender assertion remains unresolved under Q-0001. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.3"]
+    },
+    {
+      "kind": "module",
+      "name": "LookupBlock",
+      "spec": "Responsibility: parse lookupBlock_0.json and expose its previous block hash. Public operation: LookupBlock takes the JSON content of that input and returns a result exposing previous block hash jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw= as a string. Preserve that string exactly. Collaborator: the LookupBlock processing step. The stated hash describes the supplied input; general hash length and format constraints remain open. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.4"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "LookupBlock processing",
+      "spec": "1. Receive the JSON content of lookupBlock_0.json. 2. Parse the content and read its previous block hash. 3. For the stated input branch, expose previous block hash jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw= exactly. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.4"]
+    },
+    {
+      "kind": "module",
+      "name": "LookupAccountByID",
+      "spec": "Responsibility: parse lookupAccountByID_0.json and expose its account address. Public operation: LookupAccountByID takes the JSON content of that input and returns a result exposing address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE as a string. Preserve that string exactly. Collaborator: the LookupAccountByID processing step. The stated address describes the supplied input; general address length and format constraints remain open. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.5"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "LookupAccountByID processing",
+      "spec": "1. Receive the JSON content of lookupAccountByID_0.json. 2. Parse the content and read its account address. 3. For the stated input branch, expose address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE exactly. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.5"]
+    },
+    {
+      "kind": "module",
+      "name": "LookupAssetByID",
+      "spec": "Responsibility: parse lookupAssetByID_0.json and expose its asset index. Public operation: LookupAssetByID takes the JSON content of that input and returns a result exposing asset index 163650 as an integer. Collaborator: the LookupAssetByID processing step. The stated asset index describes the supplied input; general asset index ranges remain open. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.6"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "LookupAssetByID processing",
+      "spec": "1. Receive the JSON content of lookupAssetByID_0.json. 2. Parse the content and read its asset index. 3. For the stated input branch, expose asset index 163650. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.6"]
+    },
+    {
+      "kind": "module",
+      "name": "SearchAccounts",
+      "spec": "Responsibility: parse either searchForAccounts_0.json or searchForAccounts_1.json and expose the corresponding reported round and accounts array. Public operation: SearchAccounts takes the JSON content of one stated input and returns reported round 6222956 and an accounts array containing one element. For searchForAccounts_0.json, the account at zero-based index 0 exposes address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE. For searchForAccounts_1.json, the account at zero-based index 0 exposes authorizing address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA. Both addresses are strings preserved exactly. Collaborator: the SearchAccounts processing step. These values describe the supplied inputs, not general limits. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.7"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "SearchAccounts processing",
+      "spec": "1. Receive the JSON content of one stated input. 2. Parse the content and read its reported round and accounts array, preserving array order. 3. Branch searchForAccounts_0.json: return reported round 6222956 and one account, exposing address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE at zero-based index 0. Branch searchForAccounts_1.json: return reported round 6222956 and one account, exposing authorizing address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA at zero-based index 0. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.7"]
+    },
+    {
+      "kind": "module",
+      "name": "SearchForTransactions",
+      "spec": "Responsibility: parse one of searchForTransactions_0.json, searchForTransactions_1.json or searchForTransactions_2.json and expose its reported round and transactions array in input order. Public operation: SearchForTransactions takes the JSON content of one stated input. For searchForTransactions_0.json, return reported round 6222958 and 10 transactions; the transaction at zero-based index 0 exposes sender I3345FUQQ2GRBHFZQPLYQQX5HJMMRZMABCHRLWV6RCJYC6OO4MOLEUBEGU. For searchForTransactions_1.json, return reported round 6222958 and 10 transactions; the transaction at zero-based index 1 exposes rekey-to address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA. For searchForTransactions_2.json, return reported round 100 and one transaction; the transaction at zero-based index 0 exposes hbaddress RI53WA75QRYLN64GMKBALH35SDFPEJDW5QMTYU3H2F36DBVAHPDN3FF4YA. The exposed addresses are strings preserved exactly. Collaborator: the SearchForTransactions processing step. These values describe the supplied inputs, not general limits. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.8"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "SearchForTransactions processing",
+      "spec": "1. Receive the JSON content of one stated input. 2. Parse the content and read its reported round and transactions array, preserving array order. 3. Branch searchForTransactions_0.json: return reported round 6222958 and 10 transactions, exposing sender I3345FUQQ2GRBHFZQPLYQQX5HJMMRZMABCHRLWV6RCJYC6OO4MOLEUBEGU at zero-based index 0. Branch searchForTransactions_1.json: return reported round 6222958 and 10 transactions, exposing rekey-to address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA at zero-based index 1. Branch searchForTransactions_2.json: return reported round 100 and one transaction, exposing hbaddress RI53WA75QRYLN64GMKBALH35SDFPEJDW5QMTYU3H2F36DBVAHPDN3FF4YA at zero-based index 0. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.8"]
+    },
+    {
+      "kind": "module",
+      "name": "SearchForBlockHeaders",
+      "spec": "Responsibility: parse searchForBlockHeaders_0.json and expose its block array. Public operation: SearchForBlockHeaders takes the JSON content of that input and returns a block array containing six elements in input order. The block at zero-based index 1 exposes round 41000001 as an integer. Collaborator: the SearchForBlockHeaders processing step. These values describe the supplied input; general array limits and round ranges remain open. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.9"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "SearchForBlockHeaders processing",
+      "spec": "1. Receive the JSON content of searchForBlockHeaders_0.json. 2. Parse the content and read its block array, preserving array order. 3. For the stated input branch, return six blocks and expose round 41000001 on the block at zero-based index 1. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.9"]
+    },
+    {
+      "kind": "module",
+      "name": "SearchForAssets",
+      "spec": "Responsibility: parse searchForAssets_0.json and expose its reported round and assets array. Public operation: SearchForAssets takes the JSON content of that input and returns reported round 6222956 and three assets in input order. The asset at zero-based index 0 exposes asset index 5 as an integer. Collaborator: the SearchForAssets processing step. These values describe the supplied input; general array limits and asset index ranges remain open. Other input limits, validation requirements, errors and error outcomes remain open; whether a blank err requires success remains unresolved under Q-0002.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.10"]
+    },
+    {
+      "kind": "processing_step",
+      "name": "SearchForAssets processing",
+      "spec": "1. Receive the JSON content of searchForAssets_0.json. 2. Parse the content and read its reported round and assets array, preserving array order. 3. For the stated input branch, return reported round 6222956 and three assets; expose asset index 5 at zero-based index 0. Validation rules, other input branches, parse-error exits and other error exits remain open. Duplicate checking, registration, update and notification are not specified.",
+      "refines": ["DOC-BASIC_DESIGN-0001#item.10"]
+    }
+  ],
+  "answers": []
+}

@@ -1,0 +1,77 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a paragraph and provide developers access to its differentiated content in document order, including access to runs and hyperlinks when both occur in the paragraph. Content count and length limits and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access differentiated paragraph content",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a paragraph and indicate whether it contains rendered page breaks. Indicate absence for zero rendered page breaks and presence for one or more, including paragraphs containing one or two rendered page breaks. Paragraph size limits and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Indicate rendered page-break presence",
+        "realizes": [
+          "DOC-SRS-0001#item.2"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a paragraph and provide developers a collection containing every hyperlink in that paragraph, with exactly one entry per hyperlink and only hyperlinks as entries. Paragraphs containing zero, one, or three hyperlinks yield zero, one, or three entries respectively. The maximum collection size, collection ordering and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access paragraph hyperlink collection",
+        "realizes": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.6"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a paragraph and provide developers a collection containing every rendered page break in that paragraph, with exactly one entry per rendered page break and only rendered page breaks as entries. Paragraphs containing zero, one, or two rendered page breaks yield zero, one, or two entries respectively. The maximum collection size, collection ordering and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Access paragraph rendered page-break collection",
+        "realizes": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a paragraph and provide paragraph text that includes the text of every run and every hyperlink in the paragraph. Text length limits and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Provide paragraph text",
+        "realizes": [
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

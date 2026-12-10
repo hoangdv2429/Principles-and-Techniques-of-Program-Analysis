@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0003",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--hdr-header-footer.md#L21-L31",
+  "status": "active",
+  "text": "Assigning True or False to _Header.is_linked_to_previous must make the property return the assigned value, whether the header initially has a header definition or has none."
+}

@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0024",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L182-L208",
+  "status": "active",
+  "text": "Assigning False to a run's boolean property must disable that property unconditionally. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden."
+}

@@ -1,0 +1,23 @@
+{
+  "feature": "python-docx--cmt-mutations",
+  "stage": "srs",
+  "attempt": 5,
+  "timestamp": "2026-12-10T06:06:57.725187+00:00",
+  "model": "gpt-6.1-sol",
+  "reasoning": "medium",
+  "task_sha256": "6cf5ad2a1a9ef8663ea13f3036efefcccfa43152382a27b2a40defa9642834ae",
+  "guard_sha256": "1d6e5f8d8d865f7326a40ad96d96eab6040db4866243aa45792249890cf306be",
+  "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+  "event": "end",
+  "seconds": 27.990397930145264,
+  "error": null,
+  "sessions": [
+    {
+      "session_id": "01a25e8f-e33f-70c2-9378-3dfc51b457de",
+      "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T13-06-57-01a25e8f-e33f-70c2-9378-3dfc51b457de.jsonl",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--cmt-mutations/call-05/rollout-2026-12-10T13-06-57-01a25e8f-e33f-70c2-9378-3dfc51b457de.jsonl",
+      "sha256": "2b61cf0e139f7ca3148882bc4102d1c66ac1bc188ba947c910bdfdda6264082a"
+    }
+  ],
+  "prediction_sha256": "8f3697b1bb1cf83e039e77d25fd92faa9ac1fb81d762ffb38b612d430f7344d2"
+}

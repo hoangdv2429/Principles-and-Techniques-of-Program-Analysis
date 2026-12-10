@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0012",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--cmt-mutations.md#L39-L41",
+  "status": "active",
+  "text": "Calling comment.add_paragraph() without text or style arguments must return a paragraph with empty text."
+}

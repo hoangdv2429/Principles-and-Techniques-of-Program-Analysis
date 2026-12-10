@@ -1,0 +1,149 @@
+{
+  "requirements": [
+    {
+      "title": "Initial comment identifier",
+      "description": "Calling comments.add_comment() on a Comments object with zero comments must return a comment whose comment_id is 0.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 14,
+      "evidence_quote": "Given a Comments object with 0 comments\nWhen I assign comment = comments.add_comment()\nThen comment.comment_id == 0"
+    },
+    {
+      "title": "Initial comment paragraph",
+      "description": "A comment created by comments.add_comment() must contain exactly one paragraph.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 13,
+      "end_line": 15,
+      "evidence_quote": "When I assign comment = comments.add_comment()\nThen comment.comment_id == 0\nAnd len(comment.paragraphs) == 1"
+    },
+    {
+      "title": "Initial paragraph style",
+      "description": "The initial paragraph of a comment created by comments.add_comment() must have the style name \"CommentText\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 13,
+      "end_line": 16,
+      "evidence_quote": "When I assign comment = comments.add_comment()\nThen comment.comment_id == 0\nAnd len(comment.paragraphs) == 1\nAnd comment.paragraphs[0].style.name == \"CommentText\""
+    },
+    {
+      "title": "Comment collection insertion",
+      "description": "Calling comments.add_comment() on an empty Comments object must increase its comment count to one.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 17,
+      "evidence_quote": "Given a Comments object with 0 comments\nWhen I assign comment = comments.add_comment()\nThen comment.comment_id == 0\nAnd len(comment.paragraphs) == 1\nAnd comment.paragraphs[0].style.name == \"CommentText\"\nAnd len(comments) == 1"
+    },
+    {
+      "title": "Comment retrieval by identifier",
+      "description": "After adding the first comment to an empty Comments object, comments.get(0) must return the newly created comment.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 18,
+      "evidence_quote": "Given a Comments object with 0 comments\nWhen I assign comment = comments.add_comment()\nThen comment.comment_id == 0\nAnd len(comment.paragraphs) == 1\nAnd comment.paragraphs[0].style.name == \"CommentText\"\nAnd len(comments) == 1\nAnd comments.get(0) == comment"
+    },
+    {
+      "title": "Author specified during creation",
+      "description": "Calling comments.add_comment(author=\"John Doe\", initials=\"JD\") must create a comment whose author is \"John Doe\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 23,
+      "end_line": 24,
+      "evidence_quote": "When I assign comment = comments.add_comment(author=\"John Doe\", initials=\"JD\")\nThen comment.author == \"John Doe\""
+    },
+    {
+      "title": "Initials specified during creation",
+      "description": "Calling comments.add_comment(author=\"John Doe\", initials=\"JD\") must create a comment whose initials are \"JD\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 23,
+      "end_line": 25,
+      "evidence_quote": "When I assign comment = comments.add_comment(author=\"John Doe\", initials=\"JD\")\nThen comment.author == \"John Doe\"\nAnd comment.initials == \"JD\""
+    },
+    {
+      "title": "Return appended comment paragraph",
+      "description": "Comment.add_paragraph() must return the newly appended final paragraph of the comment, whether called with text and style arguments or without them.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 30,
+      "end_line": 43,
+      "evidence_quote": "When I assign paragraph = comment.add_paragraph(text, style)\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == text\nAnd paragraph.style == style\nAnd comment.paragraphs[-1] == paragraph\n\n\nScenario: Comment.add_paragraph() not specifying text or style\nGiven a default Comment object\nWhen I assign paragraph = comment.add_paragraph()\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == \"\"\nAnd paragraph.style == \"CommentText\"\nAnd comment.paragraphs[-1] == paragraph"
+    },
+    {
+      "title": "Paragraph count after addition",
+      "description": "Calling comment.add_paragraph() on a default Comment object, with or without text and style arguments, must result in two paragraphs.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 29,
+      "end_line": 40,
+      "evidence_quote": "Given a default Comment object\nWhen I assign paragraph = comment.add_paragraph(text, style)\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == text\nAnd paragraph.style == style\nAnd comment.paragraphs[-1] == paragraph\n\n\nScenario: Comment.add_paragraph() not specifying text or style\nGiven a default Comment object\nWhen I assign paragraph = comment.add_paragraph()\nThen len(comment.paragraphs) == 2"
+    },
+    {
+      "title": "Specified paragraph text",
+      "description": "Calling comment.add_paragraph(text, style) must set the returned paragraph's text to the supplied text.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 30,
+      "end_line": 32,
+      "evidence_quote": "When I assign paragraph = comment.add_paragraph(text, style)\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == text"
+    },
+    {
+      "title": "Specified paragraph style",
+      "description": "Calling comment.add_paragraph(text, style) must set the returned paragraph's style to the supplied style.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 30,
+      "end_line": 33,
+      "evidence_quote": "When I assign paragraph = comment.add_paragraph(text, style)\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == text\nAnd paragraph.style == style"
+    },
+    {
+      "title": "Default paragraph text",
+      "description": "Calling comment.add_paragraph() without text or style arguments must return a paragraph with empty text.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 39,
+      "end_line": 41,
+      "evidence_quote": "When I assign paragraph = comment.add_paragraph()\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == \"\""
+    },
+    {
+      "title": "Default paragraph style",
+      "description": "Calling comment.add_paragraph() without text or style arguments must return a paragraph with the \"CommentText\" style.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 39,
+      "end_line": 42,
+      "evidence_quote": "When I assign paragraph = comment.add_paragraph()\nThen len(comment.paragraphs) == 2\nAnd paragraph.text == \"\"\nAnd paragraph.style == \"CommentText\""
+    },
+    {
+      "title": "Image insertion into a comment",
+      "description": "Calling run.add_picture() on a run created in a newly added comment paragraph must cause run.iter_inner_content() to yield a single Picture drawing.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 47,
+      "end_line": 51,
+      "evidence_quote": "Given a default Comment object\nWhen I assign paragraph = comment.add_paragraph()\nAnd I assign run = paragraph.add_run()\nAnd I call run.add_picture()\nThen run.iter_inner_content() yields a single Picture drawing"
+    },
+    {
+      "title": "Update comment author",
+      "description": "Assigning \"Jane Smith\" to comment.author must update the property so that reading it returns \"Jane Smith\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 56,
+      "end_line": 57,
+      "evidence_quote": "When I assign \"Jane Smith\" to comment.author\nThen comment.author == \"Jane Smith\""
+    },
+    {
+      "title": "Update comment initials",
+      "description": "Assigning \"JS\" to comment.initials must update the property so that reading it returns \"JS\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 62,
+      "end_line": 63,
+      "evidence_quote": "When I assign \"JS\" to comment.initials\nThen comment.initials == \"JS\""
+    }
+  ],
+  "open_questions": []
+}

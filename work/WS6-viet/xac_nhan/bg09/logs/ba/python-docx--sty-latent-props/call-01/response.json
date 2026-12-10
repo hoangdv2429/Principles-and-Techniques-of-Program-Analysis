@@ -1,0 +1,235 @@
+{
+  "requirements": [
+    {
+      "title": "Read default priority",
+      "description": "For the latent styles object with known defaults, reading default_priority shall return 99.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 17,
+      "evidence_quote": "| default_priority            | 99    |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read load count",
+      "description": "For the latent styles object with known defaults, reading load_count shall return 276.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 18,
+      "evidence_quote": "| load_count                  | 276   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read default hidden setting",
+      "description": "For the latent styles object with known defaults, reading default_to_hidden shall return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 19,
+      "evidence_quote": "| default_to_hidden           | True  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read default locked setting",
+      "description": "For the latent styles object with known defaults, reading default_to_locked shall return False.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 20,
+      "evidence_quote": "| default_to_locked           | False |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read default quick style setting",
+      "description": "For the latent styles object with known defaults, reading default_to_quick_style shall return False.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 21,
+      "evidence_quote": "| default_to_quick_style      | False |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read default unhide setting",
+      "description": "For the latent styles object with known defaults, reading default_to_unhide_when_used shall return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 22,
+      "evidence_quote": "| default_to_unhide_when_used | True  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set default priority",
+      "description": "Assigning 42 to latent_styles.default_priority shall make the property return 42.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 32,
+      "evidence_quote": "| default_priority            |   42      | 42    |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set load count",
+      "description": "Assigning 240 to latent_styles.load_count shall make the property return 240.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 33,
+      "evidence_quote": "| load_count                  |   240     | 240   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set default hidden setting",
+      "description": "Assigning False to latent_styles.default_to_hidden shall make the property return False.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 34,
+      "evidence_quote": "| default_to_hidden           |   False   | False |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set default locked setting",
+      "description": "Assigning True to latent_styles.default_to_locked shall make the property return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 35,
+      "evidence_quote": "| default_to_locked           |   True    | True  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set default quick style setting",
+      "description": "Assigning True to latent_styles.default_to_quick_style shall make the property return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 36,
+      "evidence_quote": "| default_to_quick_style      |   True    | True  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set default unhide setting",
+      "description": "Assigning False to latent_styles.default_to_unhide_when_used shall make the property return False.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 26,
+      "end_line": 37,
+      "evidence_quote": "| default_to_unhide_when_used |   False   | False |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read latent style name",
+      "description": "The latent_style.name property shall return the latent style's known name.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 41,
+      "end_line": 42,
+      "evidence_quote": "Given a latent style having a known name\nThen latent_style.name is the known name",
+      "kb_citations": []
+    },
+    {
+      "title": "Read latent style priority",
+      "description": "Reading latent_style.priority shall return None when no priority is set and 42 when the priority is set to 42.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 46,
+      "end_line": 52,
+      "evidence_quote": "| setting    | value |\n| no setting | None  |\n| 42         | 42    |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set latent style priority",
+      "description": "The latent_style.priority property shall support assignment of 42 when unset, replacement of 42 with 24, and clearing of 42 by assigning None. Reading the property after each assignment shall return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 56,
+      "end_line": 64,
+      "evidence_quote": "| setting    | new-value | value |\n| no setting | 42        | 42    |\n| 42         | 24        | 24    |\n| 42         | None      | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read latent style hidden setting",
+      "description": "Reading latent_style.hidden shall return True for an on setting, False for an off setting, and None when no setting exists.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 68,
+      "end_line": 75,
+      "evidence_quote": "| hidden           | on         | True  |\n| hidden           | off        | False |\n| hidden           | no setting | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read latent style locked setting",
+      "description": "Reading latent_style.locked shall return True for an on setting, False for an off setting, and None when no setting exists.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 68,
+      "end_line": 78,
+      "evidence_quote": "| locked           | on         | True  |\n| locked           | off        | False |\n| locked           | no setting | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read latent style quick style setting",
+      "description": "Reading latent_style.quick_style shall return True for an on setting, False for an off setting, and None when no setting exists.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 68,
+      "end_line": 81,
+      "evidence_quote": "| quick_style      | on         | True  |\n| quick_style      | off        | False |\n| quick_style      | no setting | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Read latent style unhide setting",
+      "description": "Reading latent_style.unhide_when_used shall return True for an on setting, False for an off setting, and None when no setting exists.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 68,
+      "end_line": 84,
+      "evidence_quote": "| unhide_when_used | on         | True  |\n| unhide_when_used | off        | False |\n| unhide_when_used | no setting | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set latent style hidden setting",
+      "description": "The latent_style.hidden property shall support assignment of True when unset, False when on, and None when off. Reading the property after each assignment shall return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 88,
+      "end_line": 96,
+      "evidence_quote": "| hidden           | no setting | True      | True  |\n| hidden           | on         | False     | False |\n| hidden           | off        | None      | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set latent style locked setting",
+      "description": "The latent_style.locked property shall support assignment of False when unset, True when off, and None when on. Reading the property after each assignment shall return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 88,
+      "end_line": 99,
+      "evidence_quote": "| locked           | no setting | False     | False |\n| locked           | off        | True      | True  |\n| locked           | on         | None      | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set latent style quick style setting",
+      "description": "The latent_style.quick_style property shall support assignment of True when unset, False when on, and None when off. Reading the property after each assignment shall return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 88,
+      "end_line": 102,
+      "evidence_quote": "| quick_style      | no setting | True      | True  |\n| quick_style      | on         | False     | False |\n| quick_style      | off        | None      | None  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Set latent style unhide setting",
+      "description": "The latent_style.unhide_when_used property shall support assignment of False when unset, True when off, and False when on. Reading the property after each assignment shall return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 88,
+      "end_line": 105,
+      "evidence_quote": "| unhide_when_used | no setting | False     | False |\n| unhide_when_used | off        | True      | True  |\n| unhide_when_used | on         | False     | False |",
+      "kb_citations": []
+    }
+  ],
+  "open_questions": []
+}

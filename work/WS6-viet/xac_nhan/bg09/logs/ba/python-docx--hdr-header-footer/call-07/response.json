@@ -1,0 +1,40 @@
+{
+  "issues": [
+    {
+      "checklist_id": "BD-03",
+      "severity": "blocking",
+      "ref": "DOC-BASIC_DESIGN-0001#item.1",
+      "message": "The description uses the class/property identifier _Header.is_linked_to_previous and getter/setter terminology. Express the header linkage behavior at function level while retaining the Boolean conditions and SRS references.",
+      "action_required": "Replace the class/property and getter/setter wording with a functional description of reading and assigning the header linkage state.",
+      "customer_question": false,
+      "chunk_refs": []
+    },
+    {
+      "checklist_id": "BD-03",
+      "severity": "blocking",
+      "ref": "DOC-BASIC_DESIGN-0001#item.4",
+      "message": "The description includes the method call run.add_picture() and class name _Run. Describe the header picture-addition function and its exception-free completion at function level.",
+      "action_required": "Replace run.add_picture() and _Run with a functional description of adding a picture to a header run.",
+      "customer_question": false,
+      "chunk_refs": []
+    },
+    {
+      "checklist_id": "BD-03",
+      "severity": "blocking",
+      "ref": "DOC-BASIC_DESIGN-0001#item.5",
+      "message": "The description uses the class/property identifier _Footer.is_linked_to_previous and getter/setter terminology. Express the footer linkage behavior at function level while retaining the Boolean conditions and SRS references.",
+      "action_required": "Replace the class/property and getter/setter wording with a functional description of reading and assigning the footer linkage state.",
+      "customer_question": false,
+      "chunk_refs": []
+    },
+    {
+      "checklist_id": "BD-03",
+      "severity": "blocking",
+      "ref": "DOC-BASIC_DESIGN-0001#item.8",
+      "message": "The description includes the method call run.add_picture() and class name _Run. Describe the footer picture-addition function and its exception-free completion at function level.",
+      "action_required": "Replace run.add_picture() and _Run with a functional description of adding a picture to a footer run.",
+      "customer_question": false,
+      "chunk_refs": []
+    }
+  ]
+}

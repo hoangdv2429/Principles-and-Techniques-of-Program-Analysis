@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0006",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L66-L75",
+  "status": "active",
+  "text": "Font.size must accept 177800 when the size is unspecified, 228600 when the size is 14 pt, and None when the size is 18 pt. The property must return the assigned value."
+}

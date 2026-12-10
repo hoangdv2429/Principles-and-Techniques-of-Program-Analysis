@@ -1,0 +1,96 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Developers must be able to access differentiated paragraph content in document order.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L8-L8",
+        "status": "active",
+        "title": "Paragraph content in document order"
+      },
+      {
+        "description": "Developers must be able to determine whether a paragraph contains rendered page breaks. A paragraph with no rendered page breaks must indicate absence, and a paragraph with one or two rendered page breaks must indicate presence.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L12-L19",
+        "status": "active",
+        "title": "Rendered page-break presence"
+      },
+      {
+        "description": "Developers must be able to access every hyperlink in a paragraph, with one entry per hyperlink. Paragraphs containing zero, one, or three hyperlinks must provide zero, one, or three entries, respectively.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L22-L31",
+        "status": "active",
+        "title": "Access to every paragraph hyperlink"
+      },
+      {
+        "description": "The paragraph's hyperlink collection must contain only hyperlinks.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L25-L25",
+        "status": "active",
+        "title": "Hyperlink-only content"
+      },
+      {
+        "description": "Developers must be able to access both the runs and the hyperlinks within a paragraph.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L36-L36",
+        "status": "active",
+        "title": "Access to paragraph runs and hyperlinks"
+      },
+      {
+        "description": "Developers must be able to access the rendered page breaks in a paragraph. Paragraphs containing zero, one, or two rendered page breaks must provide zero, one, or two entries, respectively.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L40-L48",
+        "status": "active",
+        "title": "Access to rendered page breaks"
+      },
+      {
+        "description": "The paragraph's rendered page-break collection must contain only rendered page breaks.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L42-L42",
+        "status": "active",
+        "title": "Rendered page-break-only content"
+      },
+      {
+        "description": "Paragraph text must include the text of both its runs and its hyperlinks.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/python-docx--par-access-inner-content.md#L53-L53",
+        "status": "active",
+        "title": "Paragraph text includes run and hyperlink text"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

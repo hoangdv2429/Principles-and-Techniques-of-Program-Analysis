@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0034",
+  "parent_id": null,
+  "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L9-L9",
+  "status": "active",
+  "text": "This acceptance feature excludes path checks for SendRaw, Status, Supply, SuggestedParams, and PendingTransactionsInformation because their paths are constant."
+}

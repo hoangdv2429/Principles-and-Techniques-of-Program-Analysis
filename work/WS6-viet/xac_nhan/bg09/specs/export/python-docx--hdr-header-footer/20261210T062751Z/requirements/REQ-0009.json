@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0009",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--hdr-header-footer.md#L63-L73",
+  "status": "active",
+  "text": "Assigning True or False to _Footer.is_linked_to_previous must make the property return the assigned value, whether the footer initially has a footer definition or has none."
+}

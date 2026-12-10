@@ -53,6 +53,18 @@ def handle_halt(key):
         return False
     halt = read(path)
     message = json.dumps(halt)
+    call=path.parent/('call-'+str(halt.get('attempt',0)).zfill(2))
+    stdout=call/'codex.stdout.jsonl'
+    if stdout.exists():
+        errors=[]
+        for line in stdout.read_text().splitlines():
+            try:
+                row=json.loads(line)
+            except ValueError:
+                continue
+            if row.get('type') in ('error','turn.failed'):
+                errors.append(row.get('message') or (row.get('error') or {}).get('message',''))
+        message+=' '.join(errors)
     count = sum(json.loads(l).get('event')=='start' for l in (path.parent/'attempts.jsonl').read_text().splitlines())
     if count>=20 or halt.get('reason')=='BA feature cap reached':
         raise FeatureDecision('BA feature reached frozen 20-call cap: '+key)

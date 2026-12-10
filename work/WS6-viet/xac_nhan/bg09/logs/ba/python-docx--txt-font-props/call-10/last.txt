@@ -1,0 +1,232 @@
+{
+  "ut_cases": [
+    {
+      "precondition": "Independent font fixtures have absent, yellow, and bright green highlighting respectively.",
+      "input": "Read requests for Font.highlight_color on each fixture.",
+      "steps": [
+        "Read Font.highlight_color on the fixture with absent highlighting.",
+        "Read Font.highlight_color on the fixture with yellow highlighting.",
+        "Read Font.highlight_color on the fixture with bright green highlighting."
+      ],
+      "expected": "The respective results are None, YELLOW, and BRIGHT_GREEN.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.1",
+        "DOC-DETAIL_DESIGN-0001#item.2"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font initialized to the stated highlighting state.",
+      "input": "Rows (initial highlighting, assigned value, expected subsequent read): (absent, YELLOW, YELLOW); (yellow, None, None); (bright green, BRIGHT_GREEN, BRIGHT_GREEN).",
+      "steps": [
+        "For each row, assign the specified value to the fixture's Font.highlight_color.",
+        "For each row, read the fixture's Font.highlight_color."
+      ],
+      "expected": "Every subsequent read equals the expected value in its row: YELLOW, None, or BRIGHT_GREEN respectively.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.1",
+        "DOC-DETAIL_DESIGN-0001#item.2"
+      ]
+    },
+    {
+      "precondition": "One font has an unspecified typeface name; another has the specified typeface 'Avenir Black'.",
+      "input": "Read requests for Font.name on both fixtures.",
+      "steps": [
+        "Read Font.name on the fixture with an unspecified typeface name.",
+        "Read Font.name on the fixture with typeface 'Avenir Black'."
+      ],
+      "expected": "The first result is None. The second result is the exact string 'Avenir Black'.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3",
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font initialized to the stated typeface name.",
+      "input": "Rows (initial name, assigned value, expected subsequent read): (unspecified, 'Avenir Black', 'Avenir Black'); ('Avenir Black', 'Calibri', 'Calibri'); ('Avenir Black', None, None).",
+      "steps": [
+        "For each row, assign the specified value to the fixture's Font.name.",
+        "For each row, read the fixture's Font.name."
+      ],
+      "expected": "Every subsequent read equals its row's expected value. Assigning None to the 'Avenir Black' fixture clears the name and the subsequent read is None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3",
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ]
+    },
+    {
+      "precondition": "One font has an unspecified size; another has a size of 14 pt.",
+      "input": "Read requests for Font.size on both fixtures.",
+      "steps": [
+        "Read Font.size on the fixture with an unspecified size.",
+        "Read Font.size on the fixture with a size of 14 pt."
+      ],
+      "expected": "The respective results are None and 177800.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5",
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font initialized to the stated size.",
+      "input": "Rows (initial size, assigned value, expected subsequent read): (unspecified, 177800, 177800); (14 pt, 228600, 228600); (18 pt, None, None).",
+      "steps": [
+        "For each row, assign the specified value to the fixture's Font.size.",
+        "For each row, read the fixture's Font.size."
+      ],
+      "expected": "Every subsequent read equals its row's expected value. Assigning None to the 18 pt fixture clears the size and the subsequent read is None.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5",
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ]
+    },
+    {
+      "precondition": "A font fixture is available.",
+      "input": "Two successive accesses to Font.color on the same font.",
+      "steps": [
+        "Access Font.color and retain the first result.",
+        "Access Font.color and retain the second result."
+      ],
+      "expected": "Both results are objects of type ColorFormat. Object identity across the accesses is not an acceptance criterion.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7",
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ]
+    },
+    {
+      "precondition": "Independent font fixtures have inherited underline, no underline, single underline, and double underline respectively.",
+      "input": "Read requests for Font.underline on each fixture.",
+      "steps": [
+        "Read Font.underline on the fixture with inherited underline.",
+        "Read Font.underline on the fixture with no underline.",
+        "Read Font.underline on the fixture with single underline.",
+        "Read Font.underline on the fixture with double underline."
+      ],
+      "expected": "The respective results are None, the boolean False, the boolean True, and WD_UNDERLINE.DOUBLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9",
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font with inherited underline.",
+      "input": "Rows (assigned value, expected subsequent read): (True, True); (False, False); (None, None); (WD_UNDERLINE.DOUBLE, WD_UNDERLINE.DOUBLE); (WD_UNDERLINE.SINGLE, True).",
+      "steps": [
+        "For each row, assign the specified value to the fixture's Font.underline.",
+        "For each row, read the fixture's Font.underline."
+      ],
+      "expected": "Every subsequent read equals its row's expected value. The True and False results are booleans, including the boolean True after assigning WD_UNDERLINE.SINGLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9",
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font with single underline.",
+      "input": "Rows (assigned value, expected subsequent read): (True, True); (False, False); (None, None); (WD_UNDERLINE.DOUBLE, WD_UNDERLINE.DOUBLE); (WD_UNDERLINE.SINGLE, True).",
+      "steps": [
+        "For each row, assign the specified value to the fixture's Font.underline.",
+        "For each row, read the fixture's Font.underline."
+      ],
+      "expected": "Every subsequent read equals its row's expected value. The True and False results are booleans, including the boolean True after assigning WD_UNDERLINE.SINGLE.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9",
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ]
+    },
+    {
+      "precondition": "Independent font fixtures have inherited, subscript, and superscript vertical alignment respectively.",
+      "input": "Read requests for Font.subscript and Font.superscript on each fixture.",
+      "steps": [
+        "For each fixture, read Font.subscript.",
+        "For each fixture, read Font.superscript."
+      ],
+      "expected": "The ordered results (Font.subscript, Font.superscript) are (None, None) for inherited alignment, (True, False) for subscript alignment, and (False, True) for superscript alignment. True and False are booleans.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11",
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font initialized to the stated vertical alignment.",
+      "input": "Rows (initial alignment, assigned property, required subsequent observations): (inherited, Font.subscript, Font.subscript=True and Font.superscript=False); (subscript, Font.subscript, Font.subscript=True); (superscript, Font.subscript, Font.superscript=False); (inherited, Font.superscript, Font.superscript=True and Font.subscript=False); (superscript, Font.superscript, Font.superscript=True); (subscript, Font.superscript, Font.subscript=False). The assigned value is True in every row.",
+      "steps": [
+        "For each row, assign True to the selected property on its fixture.",
+        "For each row, read the first property named in its required observations.",
+        "For each inherited-alignment row, read the second property named in its required observations."
+      ],
+      "expected": "Every specified subsequent observation matches its row exactly, with boolean True or False as stated. Unlisted post-assignment observations are outside the acceptance criteria.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11",
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font initialized to the stated vertical alignment.",
+      "input": "Rows (initial alignment, assigned property, observed property, expected subsequent read): (inherited, Font.subscript, Font.subscript, None); (subscript, Font.subscript, Font.subscript, None); (superscript, Font.subscript, Font.superscript, True); (inherited, Font.superscript, Font.superscript, None); (superscript, Font.superscript, Font.superscript, None); (subscript, Font.superscript, Font.subscript, True). The assigned value is False in every row.",
+      "steps": [
+        "For each row, assign False to the selected property on its fixture.",
+        "For each row, read the specified observed property."
+      ],
+      "expected": "Every subsequent read equals its row's expected result: None for the four clearing rows and boolean True for the two rows retaining the opposite alignment.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11",
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ]
+    },
+    {
+      "precondition": "Each parameter row uses an independent font initialized to the stated vertical alignment.",
+      "input": "Rows (initial alignment, assigned property, observed property): (subscript, Font.subscript, Font.subscript); (subscript, Font.superscript, Font.subscript); (superscript, Font.subscript, Font.superscript); (superscript, Font.superscript, Font.superscript). The assigned value is None in every row.",
+      "steps": [
+        "For each row, assign None to the selected property on its fixture.",
+        "For each row, read the specified observed property."
+      ],
+      "expected": "The observed property returns None in all four rows.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11",
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ]
+    },
+    {
+      "precondition": "Independent run fixtures cover every combination of the listed selected properties, inherited setting on or off, and initial local state on, off, or inherited. A fixture inspection mechanism can determine the effective property effect without assuming a public getter return contract.",
+      "input": "Assign True to each selected property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+      "steps": [
+        "For every fixture combination, assign True to its selected run property.",
+        "For every fixture combination, inspect the effective effect of the selected property."
+      ],
+      "expected": "The selected property is applied in every combination, including fixtures with an inherited setting of off, regardless of the initial local state.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13",
+        "DOC-DETAIL_DESIGN-0001#item.14"
+      ]
+    },
+    {
+      "precondition": "Independent run fixtures cover every combination of the listed selected properties, inherited setting on or off, and initial local state on, off, or inherited. A fixture inspection mechanism can determine the effective property effect without assuming a public getter return contract.",
+      "input": "Assign False to each selected property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+      "steps": [
+        "For every fixture combination, assign False to its selected run property.",
+        "For every fixture combination, inspect the effective effect of the selected property."
+      ],
+      "expected": "The selected property is disabled in every combination, including fixtures with an inherited setting of on, regardless of the initial local state.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13",
+        "DOC-DETAIL_DESIGN-0001#item.14"
+      ]
+    },
+    {
+      "precondition": "Independent run fixtures cover each listed selected property with inherited setting on and with inherited setting off. The selected property is initially explicitly set on in every fixture. A fixture inspection mechanism can determine whether inheritance governs the property and determine the effective property effect without assuming a public getter return contract.",
+      "input": "Assign None to each selected property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+      "steps": [
+        "For every fixture combination, assign None to its selected run property.",
+        "For every fixture combination, inspect whether the inherited setting governs the selected property.",
+        "For every fixture combination, inspect the effective effect of the selected property."
+      ],
+      "expected": "Inheritance governs the selected property in every fixture. The property is applied where its inherited setting is on and disabled where its inherited setting is off.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13",
+        "DOC-DETAIL_DESIGN-0001#item.14"
+      ]
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

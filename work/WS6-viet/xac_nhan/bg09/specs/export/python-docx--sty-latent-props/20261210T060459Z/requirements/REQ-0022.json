@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0022",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-latent-props.md#L88-L102",
+  "status": "active",
+  "text": "The latent_style.quick_style property shall support assignment of True when unset, False when on, and None when off. Reading the property after each assignment shall return the assigned value."
+}

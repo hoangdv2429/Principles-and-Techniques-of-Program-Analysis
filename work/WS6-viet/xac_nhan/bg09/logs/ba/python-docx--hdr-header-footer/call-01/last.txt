@@ -1,0 +1,113 @@
+{
+  "requirements": [
+    {
+      "title": "Header linkage with a definition",
+      "description": "The _Header.is_linked_to_previous getter must return False when the header has a header definition.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 11,
+      "end_line": 18,
+      "evidence_quote": "Scenario Outline: _Header.is_linked_to_previous getter\nGiven a _Header object <with-or-no> header definition as header\nThen header.is_linked_to_previous is <value>\n\nExamples: _Header.is_linked_to_previous states\n| with-or-no | value |\n| with a     | False |"
+    },
+    {
+      "title": "Header linkage without a definition",
+      "description": "The _Header.is_linked_to_previous getter must return True when the header has no header definition.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 11,
+      "end_line": 18,
+      "evidence_quote": "| with no    | True  |"
+    },
+    {
+      "title": "Header linkage assignment",
+      "description": "Assigning True or False to _Header.is_linked_to_previous must make the property return the assigned value, whether the header initially has a header definition or has none.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 21,
+      "end_line": 31,
+      "evidence_quote": "When I assign <value> to header.is_linked_to_previous\nThen header.is_linked_to_previous is <value>"
+    },
+    {
+      "title": "Header content inheritance",
+      "description": "When a header with a header definition is followed by a header without a definition, the following header's first paragraph must have the same text as the preceding header's first paragraph.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 35,
+      "end_line": 37,
+      "evidence_quote": "Given a _Header object with a header definition as header\nAnd the next _Header object with no header definition as header_2\nThen header_2.paragraphs[0].text == header.paragraphs[0].text"
+    },
+    {
+      "title": "Header paragraph style assignment",
+      "description": "For a header with a header definition, assigning \"Normal\" to the first paragraph's style must make that paragraph's style name equal \"Normal\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 42,
+      "end_line": 44,
+      "evidence_quote": "Given a _Header object with a header definition as header\nWhen I assign \"Normal\" to header.paragraphs[0].style\nThen header.paragraphs[0].style.name == \"Normal\""
+    },
+    {
+      "title": "Header image insertion call",
+      "description": "Calling run.add_picture() on a _Run object from a header must not raise an exception.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 48,
+      "end_line": 50,
+      "evidence_quote": "Given a _Run object from a header as run\nWhen I call run.add_picture()\nThen I can't detect the image but no exception is raised"
+    },
+    {
+      "title": "Footer linkage with a definition",
+      "description": "The _Footer.is_linked_to_previous getter must return False when the footer has a footer definition.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 53,
+      "end_line": 59,
+      "evidence_quote": "Scenario Outline: _Footer.is_linked_to_previous getter\nGiven a _Footer object <with-or-no> footer definition as footer\nThen footer.is_linked_to_previous is <value>\n\nExamples: _Footer.is_linked_to_previous states\n| with-or-no | value |\n| with a     | False |"
+    },
+    {
+      "title": "Footer linkage without a definition",
+      "description": "The _Footer.is_linked_to_previous getter must return True when the footer has no footer definition.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 53,
+      "end_line": 60,
+      "evidence_quote": "| with no    | True  |"
+    },
+    {
+      "title": "Footer linkage assignment",
+      "description": "Assigning True or False to _Footer.is_linked_to_previous must make the property return the assigned value, whether the footer initially has a footer definition or has none.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 63,
+      "end_line": 73,
+      "evidence_quote": "When I assign <value> to footer.is_linked_to_previous\nThen footer.is_linked_to_previous is <value>"
+    },
+    {
+      "title": "Footer content inheritance",
+      "description": "When a footer with a footer definition is followed by a footer without a definition, the following footer's first paragraph must have the same text as the preceding footer's first paragraph.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 77,
+      "end_line": 79,
+      "evidence_quote": "Given a _Footer object with a footer definition as footer\nAnd the next _Footer object with no footer definition as footer_2\nThen footer_2.paragraphs[0].text == footer.paragraphs[0].text"
+    },
+    {
+      "title": "Footer paragraph style assignment",
+      "description": "For a footer with a footer definition, assigning \"Normal\" to the first paragraph's style must make that paragraph's style name equal \"Normal\".",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 84,
+      "end_line": 86,
+      "evidence_quote": "Given a _Footer object with a footer definition as footer\nWhen I assign \"Normal\" to footer.paragraphs[0].style\nThen footer.paragraphs[0].style.name == \"Normal\""
+    },
+    {
+      "title": "Footer image insertion call",
+      "description": "Calling run.add_picture() on a _Run object from a footer must not raise an exception.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 90,
+      "end_line": 92,
+      "evidence_quote": "Given a _Run object from a footer as run\nWhen I call run.add_picture()\nThen I can't detect the image but no exception is raised"
+    }
+  ],
+  "open_questions": []
+}

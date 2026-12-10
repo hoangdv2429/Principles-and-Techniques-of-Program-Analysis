@@ -1,0 +1,266 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The Font.highlight_color property must return None for no highlighting, YELLOW for yellow highlighting, and BRIGHT_GREEN for bright green highlighting.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L11-L19",
+        "status": "active",
+        "title": "Read highlight color"
+      },
+      {
+        "description": "Assigning YELLOW to Font.highlight_color when highlighting is absent, None when highlighting is yellow, or BRIGHT_GREEN when highlighting is bright green must make the property return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L22-L31",
+        "status": "active",
+        "title": "Set highlight color"
+      },
+      {
+        "description": "The Font.name property must return None when the typeface name is unspecified and 'Avenir Black' when that typeface is specified.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L34-L41",
+        "status": "active",
+        "title": "Read typeface name"
+      },
+      {
+        "description": "Font.name must support setting an unspecified typeface to 'Avenir Black', changing 'Avenir Black' to 'Calibri', and clearing 'Avenir Black' by assigning None. The property must return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L44-L53",
+        "status": "active",
+        "title": "Set typeface name"
+      },
+      {
+        "description": "The Font.size property must return None for an unspecified size and 177800 for a size of 14 pt.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L56-L63",
+        "status": "active",
+        "title": "Read font size"
+      },
+      {
+        "description": "Font.size must accept 177800 when the size is unspecified, 228600 when the size is 14 pt, and None when the size is 18 pt. The property must return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L66-L75",
+        "status": "active",
+        "title": "Set font size"
+      },
+      {
+        "description": "The Font.color property must return a ColorFormat object.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L78-L80",
+        "status": "active",
+        "title": "Access font color object"
+      },
+      {
+        "description": "Font.underline must return None for inherited underline, False for no underline, True for single underline, and WD_UNDERLINE.DOUBLE for double underline.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L83-L92",
+        "status": "active",
+        "title": "Read underline value"
+      },
+      {
+        "description": "For fonts with inherited or single underline, assigning True, False, None, or WD_UNDERLINE.DOUBLE to Font.underline must make the property return that value.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L95-L111",
+        "status": "active",
+        "title": "Set underline value"
+      },
+      {
+        "description": "Assigning WD_UNDERLINE.SINGLE to Font.underline for a font with inherited or single underline must make the property return True.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L95-L110",
+        "status": "active",
+        "title": "Normalize single underline assignment"
+      },
+      {
+        "description": "Font.subscript must return None for inherited vertical alignment, True for subscript alignment, and False for superscript alignment.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L114-L123",
+        "status": "active",
+        "title": "Read subscript value"
+      },
+      {
+        "description": "Font.superscript must return None for inherited vertical alignment, False for subscript alignment, and True for superscript alignment.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L114-L123",
+        "status": "active",
+        "title": "Read superscript value"
+      },
+      {
+        "description": "Assigning True to Font.subscript for inherited or subscript vertical alignment must make Font.subscript return True.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L139",
+        "status": "active",
+        "title": "Enable subscript"
+      },
+      {
+        "description": "Assigning True to Font.subscript for inherited or superscript vertical alignment must make Font.superscript return False.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L148",
+        "status": "active",
+        "title": "Disable superscript when enabling subscript"
+      },
+      {
+        "description": "Assigning True to Font.superscript for inherited or superscript vertical alignment must make Font.superscript return True.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L145",
+        "status": "active",
+        "title": "Enable superscript"
+      },
+      {
+        "description": "Assigning True to Font.superscript for inherited or subscript vertical alignment must make Font.subscript return False.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L142",
+        "status": "active",
+        "title": "Disable subscript when enabling superscript"
+      },
+      {
+        "description": "Assigning False to Font.subscript for inherited or subscript vertical alignment must make Font.subscript return None.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L140",
+        "status": "active",
+        "title": "Clear subscript with False"
+      },
+      {
+        "description": "Assigning False to Font.superscript for inherited or superscript vertical alignment must make Font.superscript return None.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L146",
+        "status": "active",
+        "title": "Clear superscript with False"
+      },
+      {
+        "description": "Assigning False to Font.superscript for a font with subscript vertical alignment must leave Font.subscript True.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L143",
+        "status": "active",
+        "title": "Preserve subscript when disabling superscript"
+      },
+      {
+        "description": "Assigning False to Font.subscript for a font with superscript vertical alignment must leave Font.superscript True.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L149",
+        "status": "active",
+        "title": "Preserve superscript when disabling subscript"
+      },
+      {
+        "description": "For a font with subscript vertical alignment, assigning None to either Font.subscript or Font.superscript must make Font.subscript return None.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L144",
+        "status": "active",
+        "title": "Clear subscript alignment with None"
+      },
+      {
+        "description": "For a font with superscript vertical alignment, assigning None to either Font.superscript or Font.subscript must make Font.superscript return None.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L126-L150",
+        "status": "active",
+        "title": "Clear superscript alignment with None"
+      },
+      {
+        "description": "Assigning True to a run's boolean property must apply that property unconditionally. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L153-L179",
+        "status": "active",
+        "title": "Enable boolean run properties unconditionally"
+      },
+      {
+        "description": "Assigning False to a run's boolean property must disable that property unconditionally. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L182-L208",
+        "status": "active",
+        "title": "Disable boolean run properties unconditionally"
+      },
+      {
+        "description": "Assigning None to a run's boolean property that is set on must restore its inherited setting. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/python-docx--txt-font-props.md#L211-L237",
+        "status": "active",
+        "title": "Restore inherited boolean run properties"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

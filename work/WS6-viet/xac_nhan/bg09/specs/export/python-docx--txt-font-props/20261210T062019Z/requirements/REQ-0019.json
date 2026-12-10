@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0019",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L126-L143",
+  "status": "active",
+  "text": "Assigning False to Font.superscript for a font with subscript vertical alignment must leave Font.subscript True."
+}

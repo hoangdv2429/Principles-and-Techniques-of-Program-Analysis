@@ -1,0 +1,317 @@
+{
+  "requirements": [
+    {
+      "title": "Pending transaction lookup",
+      "description": "The SDK must support retrieving pending transaction information by transaction ID.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 13,
+      "end_line": 13,
+      "evidence_quote": "When we make a Pending Transaction Information against txid \"<txid>\" with format \"<format>\""
+    },
+    {
+      "title": "Pending transaction listing",
+      "description": "The SDK must support retrieving pending transactions with a specified maximum number of results.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 21,
+      "end_line": 21,
+      "evidence_quote": "When we make a Pending Transaction Information with max <max> and format \"<format>\""
+    },
+    {
+      "title": "Pending transactions by account",
+      "description": "The SDK must support retrieving pending transactions for a specified account with a specified maximum number of results.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 30,
+      "end_line": 30,
+      "evidence_quote": "When we make a Pending Transactions By Address call against account \"<account>\" and max <max> and format \"<format>\""
+    },
+    {
+      "title": "Status after a block round",
+      "description": "The SDK must support requesting blockchain status after a specified block round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 39,
+      "end_line": 39,
+      "evidence_quote": "When we make a Status after Block call with round <round>"
+    },
+    {
+      "title": "Account information retrieval",
+      "description": "The SDK must support retrieving information for a specified account.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 47,
+      "end_line": 47,
+      "evidence_quote": "When we make an Account Information call against account \"<account>\""
+    },
+    {
+      "title": "Block retrieval",
+      "description": "The SDK must support retrieving a block by its round number.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 55,
+      "end_line": 55,
+      "evidence_quote": "When we make a Get Block call against block number <round> with format \"<format>\""
+    },
+    {
+      "title": "Block header retrieval",
+      "description": "The SDK must allow callers to request only the header of a specified block.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 63,
+      "end_line": 63,
+      "evidence_quote": "When we make a Get Block call for round <round> with format \"<format>\" and header-only \"<header-only>\""
+    },
+    {
+      "title": "Asset lookup",
+      "description": "The SDK must support retrieving an asset by its identifier.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 72,
+      "end_line": 72,
+      "evidence_quote": "When we make a GetAssetByID call for assetID <asset-id>"
+    },
+    {
+      "title": "Application lookup",
+      "description": "The SDK must support retrieving an application by its identifier.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 80,
+      "end_line": 80,
+      "evidence_quote": "When we make a GetApplicationByID call for applicationID <application-id>"
+    },
+    {
+      "title": "Application box lookup",
+      "description": "The SDK must support retrieving a named box belonging to a specified application.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 88,
+      "end_line": 88,
+      "evidence_quote": "When we make a GetApplicationBoxByName call for applicationID <application-id> with encoded box name \"<encoded-box-name>\""
+    },
+    {
+      "title": "Application box listing",
+      "description": "The SDK must support listing boxes belonging to a specified application with a specified maximum number of results.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 99,
+      "end_line": 99,
+      "evidence_quote": "When we make a GetApplicationBoxes call for applicationID <application-id> with max <max>"
+    },
+    {
+      "title": "Account information exclusions",
+      "description": "The SDK must allow callers to specify information to exclude when retrieving account information.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 108,
+      "end_line": 108,
+      "evidence_quote": "When we make an Account Information call against account \"<account>\" with exclude \"<exclude>\""
+    },
+    {
+      "title": "Created application parameter exclusion",
+      "description": "The SDK must allow callers to exclude created application parameters from account information.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 237,
+      "end_line": 237,
+      "evidence_quote": "created-apps-params"
+    },
+    {
+      "title": "Created asset parameter exclusion",
+      "description": "The SDK must allow callers to exclude created asset parameters from account information.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 238,
+      "end_line": 238,
+      "evidence_quote": "created-assets-params"
+    },
+    {
+      "title": "Combined account information exclusions",
+      "description": "The SDK must allow callers to exclude created application parameters and created asset parameters together when retrieving account information.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 239,
+      "end_line": 239,
+      "evidence_quote": "created-apps-params,created-assets-params"
+    },
+    {
+      "title": "Account asset lookup",
+      "description": "The SDK must support retrieving information about a specified asset for a specified account.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 117,
+      "end_line": 117,
+      "evidence_quote": "When we make an Account Asset Information call against account \"<account>\" assetID <asset-id>"
+    },
+    {
+      "title": "Account application lookup",
+      "description": "The SDK must support retrieving information about a specified application for a specified account.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 125,
+      "end_line": 125,
+      "evidence_quote": "When we make an Account Application Information call against account \"<account>\" applicationID <application-id>"
+    },
+    {
+      "title": "Transaction proof retrieval",
+      "description": "The SDK must support retrieving a transaction proof for a specified round and transaction ID, with an optional hash type selection.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 133,
+      "end_line": 138,
+      "evidence_quote": "When we make a GetTransactionProof call for round <round> txid \"<txid>\" and hashtype \"<hashtype>\""
+    },
+    {
+      "title": "Light block header proof retrieval",
+      "description": "The SDK must support retrieving a light block header proof for a specified round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 142,
+      "end_line": 142,
+      "evidence_quote": "When we make a GetLightBlockHeaderProof call for round <round>"
+    },
+    {
+      "title": "State proof retrieval",
+      "description": "The SDK must support retrieving a state proof for a specified round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 150,
+      "end_line": 150,
+      "evidence_quote": "When we make a GetStateProof call for round <round>"
+    },
+    {
+      "title": "Block hash lookup",
+      "description": "The SDK must support retrieving the block hash for a specified round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 158,
+      "end_line": 158,
+      "evidence_quote": "When we make a Lookup Block Hash call against round <round>"
+    },
+    {
+      "title": "Ledger state delta retrieval",
+      "description": "The SDK must support retrieving the ledger state delta for a specified round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 166,
+      "end_line": 166,
+      "evidence_quote": "When we make a GetLedgerStateDelta call against round <round>"
+    },
+    {
+      "title": "Synchronization round setting",
+      "description": "The SDK must support setting the synchronization round to a specified round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 174,
+      "end_line": 174,
+      "evidence_quote": "When we make a SetSyncRound call against round <round>"
+    },
+    {
+      "title": "Synchronization round retrieval",
+      "description": "The SDK must support retrieving the synchronization round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 182,
+      "end_line": 182,
+      "evidence_quote": "When we make a GetSyncRound call"
+    },
+    {
+      "title": "Synchronization round removal",
+      "description": "The SDK must support unsetting the synchronization round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 190,
+      "end_line": 190,
+      "evidence_quote": "When we make a UnsetSyncRound call"
+    },
+    {
+      "title": "Block timestamp offset setting",
+      "description": "The SDK must support setting a specified block timestamp offset.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 198,
+      "end_line": 198,
+      "evidence_quote": "When we make a SetBlockTimeStampOffset call against offset <offset>"
+    },
+    {
+      "title": "Block timestamp offset retrieval",
+      "description": "The SDK must support retrieving the block timestamp offset.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 206,
+      "end_line": 206,
+      "evidence_quote": "When we make a GetBlockTimeStampOffset call"
+    },
+    {
+      "title": "Transaction group ledger state delta lookup",
+      "description": "The SDK must support retrieving a transaction group's ledger state delta by identifier.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 214,
+      "end_line": 214,
+      "evidence_quote": "When we make a LedgerStateDeltaForTransactionGroupResponse call for ID \"<id>\""
+    },
+    {
+      "title": "Transaction group ledger state deltas by round",
+      "description": "The SDK must support retrieving transaction group ledger state deltas for a specified round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 224,
+      "end_line": 224,
+      "evidence_quote": "When we make a TransactionGroupLedgerStateDeltaForRoundResponse call for round <round>"
+    },
+    {
+      "title": "Account asset listing",
+      "description": "The SDK must support retrieving account asset information with a result limit and continuation token for pagination.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 243,
+      "end_line": 243,
+      "evidence_quote": "When we make an Account Assets Information call against account \"<account>\" with limit <limit> and next \"<next>\""
+    },
+    {
+      "title": "Account application listing",
+      "description": "The SDK must support retrieving account application information with a result limit and continuation token for pagination.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 253,
+      "end_line": 253,
+      "evidence_quote": "When we make an Account Applications Information call against account \"<account>\" with limit <limit> next \"<next>\" and include \"<include>\""
+    },
+    {
+      "title": "Application parameters in account application listings",
+      "description": "The SDK must allow callers to include application parameters when retrieving account application information.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 258,
+      "end_line": 258,
+      "evidence_quote": "params"
+    },
+    {
+      "title": "Block transaction identifier retrieval",
+      "description": "The SDK must support retrieving transaction identifiers for a specified block round.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 263,
+      "end_line": 263,
+      "evidence_quote": "When we make a GetBlockTxids call against block number <round>"
+    },
+    {
+      "title": "Constant-path acceptance coverage exclusion",
+      "description": "This acceptance feature excludes path checks for SendRaw, Status, Supply, SuggestedParams, and PendingTransactionsInformation because their paths are constant.",
+      "category": "functional",
+      "scope": "out",
+      "start_line": 9,
+      "end_line": 9,
+      "evidence_quote": "# SendRaw, Status, Supply, SuggestedParams, and PendingTransactionsInformation omitted - the path never mutates, they're constant"
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What business objectives and user workflows should the listed SDK capabilities support, and what outcomes will define their success?",
+      "start_line": 1,
+      "end_line": 2
+    }
+  ]
+}

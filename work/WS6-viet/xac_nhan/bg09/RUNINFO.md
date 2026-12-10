@@ -1,5 +1,25 @@
 # BG-09 · Lượt xác nhận trên máy Việt
 
+**Resume 10/12 sau 14:20 — trạng thái mới thay phần mô tả lịch sử bên dưới:**
+PR #35 đã merge `961c77f6c21ac1be521be72bc4d501e879bd742f`. Hoàng duyệt gối đầu
+tại comment `7578243997`, nhưng bác chuyển sandbox: giữ nguyên cấu hình thực
+nghiệm cũ trong bwrap. `async_approval.json` ghi đúng hai phạm vi này; giao thức
+và approval gốc không sửa. Các thử nghiệm cấu hình chưa áp đã được lưu archive,
+không dùng cho sinh/sửa. Nếu execution review không cho chạy cấu hình cũ, cung
+cấp lệnh runner đầy đủ để Việt chạy, không đổi cờ để né.
+
+Đã kiểm 11 feature BA done và một feature dở detail. Log thực tế của
+`algorand-sdk--v2indexerclient_responses`, call-14 là provider capacity (stderr
+rỗng, lỗi nằm trong JSON stdout), không phải quota; worker cũ phân loại thiếu.
+Chỉ resume detail từ checkpoint và dùng một retry hạ tầng trong cap 20, không
+chạy lại BRD/SRS/basic hoặc feature đã done. Quota cuối quan sát 14:00 là
+primary 45%, secondary 71%; ghi timestamp, không coi đó là truy vấn quota trực tiếp.
+
+G2 `python-docx-b01` đạt 5/5, bảy input hash/ID khớp. Receipt PR #37 chưa merge
+khi nhập nhưng có xác nhận Hoàng; nguồn commit `6036010d6bd204e451d25ba2cd6eb578d8dd8d59`
+đã lưu cùng byte/hash. Không dùng phiên sửa G2. Request G4 đã chuẩn bị cho đúng
+50 cặp của S_i, giữ nguyên prediction hash; tiếp tục các lô khác khi chờ máy chính.
+
 Cập nhật phiên tiếp tục 10/12 sau 11:04: `origin/main` mới `2eaaf89` có đối chiếu
 kit máy chính, không có receipt sandbox mới cho lô đầu ở các nguồn đã kiểm.
 PR #35 chưa merge. Lưu căn cứ lời Hoàng do Việt truyền đạt, chưa coi là approval

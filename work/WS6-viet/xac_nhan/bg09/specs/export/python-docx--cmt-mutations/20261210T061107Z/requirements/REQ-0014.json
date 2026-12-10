@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0014",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--cmt-mutations.md#L47-L51",
+  "status": "active",
+  "text": "Calling run.add_picture() on a run created in a newly added comment paragraph must cause run.iter_inner_content() to yield a single Picture drawing."
+}

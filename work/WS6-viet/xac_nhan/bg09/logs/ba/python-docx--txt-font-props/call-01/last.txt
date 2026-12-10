@@ -1,0 +1,230 @@
+{
+  "requirements": [
+    {
+      "title": "Read highlight color",
+      "description": "The Font.highlight_color property must return None for no highlighting, YELLOW for yellow highlighting, and BRIGHT_GREEN for bright green highlighting.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 11,
+      "end_line": 19,
+      "evidence_quote": "Scenario Outline: Get highlight color\nGiven a font having <color> highlighting\nThen font.highlight_color is <value>\n\nExamples: font.highlight_color values\n| color           | value        |\n| no              | None         |\n| yellow          | YELLOW       |\n| bright green    | BRIGHT_GREEN |"
+    },
+    {
+      "title": "Set highlight color",
+      "description": "Assigning YELLOW to Font.highlight_color when highlighting is absent, None when highlighting is yellow, or BRIGHT_GREEN when highlighting is bright green must make the property return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 22,
+      "end_line": 31,
+      "evidence_quote": "Scenario Outline: Set highlight color\nGiven a font having <color> highlighting\nWhen I assign <value> to font.highlight_color\nThen font.highlight_color is <value>\n\nExamples: font.highlight_color values\n| color           | value        |\n| no              | YELLOW       |\n| yellow          | None         |\n| bright green    | BRIGHT_GREEN |"
+    },
+    {
+      "title": "Read typeface name",
+      "description": "The Font.name property must return None when the typeface name is unspecified and 'Avenir Black' when that typeface is specified.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 34,
+      "end_line": 41,
+      "evidence_quote": "Scenario Outline: Get typeface name\nGiven a font having typeface name <name>\nThen font.name is <value>\n\nExamples: font.name values\n| name          | value        |\n| not specified | None         |\n| Avenir Black  | Avenir Black |"
+    },
+    {
+      "title": "Set typeface name",
+      "description": "Font.name must support setting an unspecified typeface to 'Avenir Black', changing 'Avenir Black' to 'Calibri', and clearing 'Avenir Black' by assigning None. The property must return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 44,
+      "end_line": 53,
+      "evidence_quote": "Scenario Outline: Set typeface name\nGiven a font having typeface name <name>\nWhen I assign <value> to font.name\nThen font.name is <value>\n\nExamples: font.name values\n| name          | value        |\n| not specified | Avenir Black |\n| Avenir Black  | Calibri      |\n| Avenir Black  | None         |"
+    },
+    {
+      "title": "Read font size",
+      "description": "The Font.size property must return None for an unspecified size and 177800 for a size of 14 pt.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 56,
+      "end_line": 63,
+      "evidence_quote": "Scenario Outline: Get font size\nGiven a font of size <size>\nThen font.size is <value>\n\nExamples: font.size values\n| size        | value  |\n| unspecified | None   |\n| 14 pt       | 177800 |"
+    },
+    {
+      "title": "Set font size",
+      "description": "Font.size must accept 177800 when the size is unspecified, 228600 when the size is 14 pt, and None when the size is 18 pt. The property must return the assigned value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 66,
+      "end_line": 75,
+      "evidence_quote": "Scenario Outline: Set font size\nGiven a font of size <size>\nWhen I assign <value> to font.size\nThen font.size is <value>\n\nExamples: font.size post-assignment values\n| size        | value  |\n| unspecified | 177800 |\n| 14 pt       | 228600 |\n| 18 pt       | None   |"
+    },
+    {
+      "title": "Access font color object",
+      "description": "The Font.color property must return a ColorFormat object.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 78,
+      "end_line": 80,
+      "evidence_quote": "Scenario: Get font color object\nGiven a font\nThen font.color is a ColorFormat object"
+    },
+    {
+      "title": "Read underline value",
+      "description": "Font.underline must return None for inherited underline, False for no underline, True for single underline, and WD_UNDERLINE.DOUBLE for double underline.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 83,
+      "end_line": 92,
+      "evidence_quote": "Scenario Outline: Get font underline value\nGiven a font having <underline-type> underline\nThen font.underline is <value>\n\nExamples: font underline values\n| underline-type | value               |\n| inherited      | None                |\n| no             | False               |\n| single         | True                |\n| double         | WD_UNDERLINE.DOUBLE |"
+    },
+    {
+      "title": "Set underline value",
+      "description": "For fonts with inherited or single underline, assigning True, False, None, or WD_UNDERLINE.DOUBLE to Font.underline must make the property return that value.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 95,
+      "end_line": 111,
+      "evidence_quote": "Scenario Outline: Change font underline\nGiven a font having <underline-type> underline\nWhen I assign <new-value> to font.underline\nThen font.underline is <expected-value>\n\nExamples: underline property values\n| underline-type | new-value           | expected-value      |\n| inherited      | True                | True                |\n| inherited      | False               | False               |\n| inherited      | None                | None                |\n| inherited      | WD_UNDERLINE.SINGLE | True                |\n| inherited      | WD_UNDERLINE.DOUBLE | WD_UNDERLINE.DOUBLE |\n| single         | None                | None                |\n| single         | True                | True                |\n| single         | False               | False               |\n| single         | WD_UNDERLINE.SINGLE | True                |\n| single         | WD_UNDERLINE.DOUBLE | WD_UNDERLINE.DOUBLE |"
+    },
+    {
+      "title": "Normalize single underline assignment",
+      "description": "Assigning WD_UNDERLINE.SINGLE to Font.underline for a font with inherited or single underline must make the property return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 95,
+      "end_line": 110,
+      "evidence_quote": "| inherited      | WD_UNDERLINE.SINGLE | True                |\n| inherited      | WD_UNDERLINE.DOUBLE | WD_UNDERLINE.DOUBLE |\n| single         | None                | None                |\n| single         | True                | True                |\n| single         | False               | False               |\n| single         | WD_UNDERLINE.SINGLE | True                |"
+    },
+    {
+      "title": "Read subscript value",
+      "description": "Font.subscript must return None for inherited vertical alignment, True for subscript alignment, and False for superscript alignment.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 114,
+      "end_line": 123,
+      "evidence_quote": "Scenario Outline: Get font sub/superscript value\nGiven a font having <vertAlign-state> vertical alignment\nThen font.subscript is <sub-value>\nAnd font.superscript is <super-value>\n\nExamples: font sub/superscript values\n| vertAlign-state | sub-value | super-value |\n| inherited       | None      | None        |\n| subscript       | True      | False       |\n| superscript     | False     | True        |"
+    },
+    {
+      "title": "Read superscript value",
+      "description": "Font.superscript must return None for inherited vertical alignment, False for subscript alignment, and True for superscript alignment.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 114,
+      "end_line": 123,
+      "evidence_quote": "Scenario Outline: Get font sub/superscript value\nGiven a font having <vertAlign-state> vertical alignment\nThen font.subscript is <sub-value>\nAnd font.superscript is <super-value>\n\nExamples: font sub/superscript values\n| vertAlign-state | sub-value | super-value |\n| inherited       | None      | None        |\n| subscript       | True      | False       |\n| superscript     | False     | True        |"
+    },
+    {
+      "title": "Enable subscript",
+      "description": "Assigning True to Font.subscript for inherited or subscript vertical alignment must make Font.subscript return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 139,
+      "evidence_quote": "| inherited       | sub   | True  |  sub    | True           |"
+    },
+    {
+      "title": "Disable superscript when enabling subscript",
+      "description": "Assigning True to Font.subscript for inherited or superscript vertical alignment must make Font.superscript return False.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 148,
+      "evidence_quote": "| inherited       | sub   | True  |  super  | False          |"
+    },
+    {
+      "title": "Enable superscript",
+      "description": "Assigning True to Font.superscript for inherited or superscript vertical alignment must make Font.superscript return True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 145,
+      "evidence_quote": "| inherited       | super | True  |  super  | True           |"
+    },
+    {
+      "title": "Disable subscript when enabling superscript",
+      "description": "Assigning True to Font.superscript for inherited or subscript vertical alignment must make Font.subscript return False.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 142,
+      "evidence_quote": "| inherited       | super | True  |  sub    | False          |"
+    },
+    {
+      "title": "Clear subscript with False",
+      "description": "Assigning False to Font.subscript for inherited or subscript vertical alignment must make Font.subscript return None.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 140,
+      "evidence_quote": "| subscript       | sub   | False |  sub    | None           |"
+    },
+    {
+      "title": "Clear superscript with False",
+      "description": "Assigning False to Font.superscript for inherited or superscript vertical alignment must make Font.superscript return None.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 146,
+      "evidence_quote": "| superscript     | super | False |  super  | None           |"
+    },
+    {
+      "title": "Preserve subscript when disabling superscript",
+      "description": "Assigning False to Font.superscript for a font with subscript vertical alignment must leave Font.subscript True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 143,
+      "evidence_quote": "| subscript       | super | False |  sub    | True           |"
+    },
+    {
+      "title": "Preserve superscript when disabling subscript",
+      "description": "Assigning False to Font.subscript for a font with superscript vertical alignment must leave Font.superscript True.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 149,
+      "evidence_quote": "| superscript     | sub   | False |  super  | True           |"
+    },
+    {
+      "title": "Clear subscript alignment with None",
+      "description": "For a font with subscript vertical alignment, assigning None to either Font.subscript or Font.superscript must make Font.subscript return None.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 144,
+      "evidence_quote": "| subscript       | sub   | None  |  sub    | None           |\n| subscript       | super | True  |  sub    | False          |\n| subscript       | super | False |  sub    | True           |\n| subscript       | super | None  |  sub    | None           |"
+    },
+    {
+      "title": "Clear superscript alignment with None",
+      "description": "For a font with superscript vertical alignment, assigning None to either Font.superscript or Font.subscript must make Font.superscript return None.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 126,
+      "end_line": 150,
+      "evidence_quote": "| superscript     | super | None  |  super  | None           |\n| superscript     | sub   | True  |  super  | False          |\n| superscript     | sub   | False |  super  | True           |\n| superscript     | sub   | None  |  super  | None           |"
+    },
+    {
+      "title": "Enable boolean run properties unconditionally",
+      "description": "Assigning True to a run's boolean property must apply that property unconditionally. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 153,
+      "end_line": 179,
+      "evidence_quote": "Scenario Outline: Apply boolean property to a run\nGiven a run\nWhen I assign True to its <boolean_prop_name> property\nThen the run appears in <boolean_prop_name> unconditionally\n\nExamples: Boolean run properties\n| boolean_prop_name |\n| all_caps          |\n| bold              |\n| complex_script    |\n| cs_bold           |\n| cs_italic         |\n| double_strike     |\n| emboss            |\n| hidden            |\n| italic            |\n| imprint           |\n| math              |\n| no_proof          |\n| outline           |\n| rtl               |\n| shadow            |\n| small_caps        |\n| snap_to_grid      |\n| spec_vanish       |\n| strike            |\n| web_hidden        |"
+    },
+    {
+      "title": "Disable boolean run properties unconditionally",
+      "description": "Assigning False to a run's boolean property must disable that property unconditionally. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 182,
+      "end_line": 208,
+      "evidence_quote": "Scenario Outline: Set <boolean_prop_name> off unconditionally\nGiven a run\nWhen I assign False to its <boolean_prop_name> property\nThen the run appears without <boolean_prop_name> unconditionally\n\nExamples: Boolean run properties\n| boolean_prop_name |\n| all_caps          |\n| bold              |\n| complex_script    |\n| cs_bold           |\n| cs_italic         |\n| double_strike     |\n| emboss            |\n| hidden            |\n| italic            |\n| imprint           |\n| math              |\n| no_proof          |\n| outline           |\n| rtl               |\n| shadow            |\n| small_caps        |\n| snap_to_grid      |\n| spec_vanish       |\n| strike            |\n| web_hidden        |"
+    },
+    {
+      "title": "Restore inherited boolean run properties",
+      "description": "Assigning None to a run's boolean property that is set on must restore its inherited setting. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 211,
+      "end_line": 237,
+      "evidence_quote": "Scenario Outline: Remove boolean property from a run\nGiven a run having <boolean_prop_name> set on\nWhen I assign None to its <boolean_prop_name> property\nThen the run appears with its inherited <boolean_prop_name> setting\n\nExamples: Boolean run properties\n| boolean_prop_name |\n| all_caps          |\n| bold              |\n| complex_script    |\n| cs_bold           |\n| cs_italic         |\n| double_strike     |\n| emboss            |\n| hidden            |\n| italic            |\n| imprint           |\n| math              |\n| no_proof          |\n| outline           |\n| rtl               |\n| shadow            |\n| small_caps        |\n| snap_to_grid      |\n| spec_vanish       |\n| strike            |\n| web_hidden        |"
+    }
+  ],
+  "open_questions": []
+}

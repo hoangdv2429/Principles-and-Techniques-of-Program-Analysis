@@ -19,11 +19,11 @@ ROOT = FROZEN.parents[2]
 os.environ.update(CODEX_HOME=str(ROOT/'codex-home'),PYTHONDONTWRITEBYTECODE='1')
 sys.path.insert(0,str(ROOT/'tools/overnight'))
 import gen
+from async_activation import require_activation
 
 
 def main(batch_name, arm, retry_missing=None):
-    if '--dangerously-bypass-approvals-and-sandbox' in gen.CODEX_ARGS:
-        raise RuntimeError('Legacy generation flags are blocked by the 10/12 security instruction; safe driver and operational amendment must be verified first. Existing predictions remain valid and must not be regenerated.')
+    activation=require_activation()
     assert retry_missing in (None,'--retry-capacity-once')
     batch = next(b for b in json.loads((FROZEN/'schedule.json').read_text()) if b['batch']==batch_name)
     assert arm in batch['order']
@@ -132,7 +132,7 @@ def main(batch_name, arm, retry_missing=None):
             batch=batch_name,arm=arm,stage='initial',rc=rc,seconds=time.time()-started,
             task=str(task.relative_to(ROOT)),task_sha256=hashlib.sha256(task.read_bytes()).hexdigest(),
             prediction_sha256=hashlib.sha256(pred.read_bytes()).hexdigest() if pred.exists() else None,
-            launches=launches,sessions=sessions,retry_parent=retry_parent,
+            launches=launches,sessions=sessions,retry_parent=retry_parent,async_approval=activation,
             note='Error pauses for diagnosis. No automatic nonquota retry; quota resets=0.')
         (out/'provenance.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
     if retry_missing and rc==0:

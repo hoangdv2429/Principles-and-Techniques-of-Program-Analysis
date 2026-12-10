@@ -1,0 +1,160 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b01-g2.json",
+    "sha256": "0c7ba0880f929e28900ec6b0aef63b816e4c3bd9d95e7f6a32545facc0562ef7"
+  },
+  "run_id": "BG09-python-docx-b01-gates-initial-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b01",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.ids",
+    "--run-id",
+    "BG09-python-docx-b01-gates-initial-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "b04e3c294480fa713e76ea475ced39b8b42fc45da91068b171feb74f89077be7",
+      "actual": "b04e3c294480fa713e76ea475ced39b8b42fc45da91068b171feb74f89077be7"
+    },
+    "ids": {
+      "expected": "5e39ca7e6fb0bab4babb2c777b052fab0374e22f4b7d5a7e5af3c7c35df924a3",
+      "actual": "5e39ca7e6fb0bab4babb2c777b052fab0374e22f4b7d5a7e5af3c7c35df924a3"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "8f14574f9b991a175c932f429cc65a8ed8ade67d4356c65cf8acf8d9e9c612b5",
+      "actual": "8f14574f9b991a175c932f429cc65a8ed8ade67d4356c65cf8acf8d9e9c612b5"
+    },
+    "static_output": {
+      "expected": "9f8530db6093e3e791cab3dad2091acb27f6cbecf45edf330725558007221c40",
+      "actual": "9f8530db6093e3e791cab3dad2091acb27f6cbecf45edf330725558007221c40"
+    }
+  },
+  "start_utc": "2026-12-10T07:11:28Z",
+  "end_utc": "2026-12-10T07:12:32Z",
+  "seconds": 63.82,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 5,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:51",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.33,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/style_locked.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get and set style properties # features/_bench_item.feature:1\n  In order to adjust a style to suit my needs\n  As a developer using python-docx\n  I need a set of read/write style properties\n  Scenario Outline: Get locked value -- @1.1 Style locked values  # features/_bench_item.feature:12\n    Given a style having locked set on                            # features/steps/style_locked.py:10\n    Then style.locked is True                                     # features/steps/style_locked.py:25\n\n  Scenario Outline: Get locked value -- @1.2 Style locked values  # features/_bench_item.feature:13\n    Given a style having locked set off                           # features/steps/style_locked.py:10\n    Then style.locked is False                                    # features/steps/style_locked.py:25\n\n  Scenario Outline: Get locked value -- @1.3 Style locked values  # features/_bench_item.feature:14\n    Given a style having locked set no setting                    # features/steps/style_locked.py:10\n    Then style.locked is False                                    # features/steps/style_locked.py:25\n\n1 feature passed, 0 failed, 0 skipped\n3 scenarios passed, 0 failed, 0 skipped\n6 steps passed, 0 failed, 0 skipped\nTook 0min 0.015s\n"
+    },
+    {
+      "instance_id": "python-docx/features/tbl-row-props.feature:40",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.47,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/tbl_row_props.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "eight_rule -- @1.1 Row.height_rule assignment cases  # features/_bench_item.feature:13\n    Given a table row having height rule no explicit setting                      # features/steps/tbl_row_props.py:18\n    When I assign AUTO to row.height_rule                                         # features/steps/tbl_row_props.py:40\n    Then row.height_rule is AUTO                                                  # features/steps/tbl_row_props.py:45\n\n  Scenario Outline: Set Row.height_rule -- @1.2 Row.height_rule assignment cases  # features/_bench_item.feature:14\n    Given a table row having height rule automatic                                # features/steps/tbl_row_props.py:18\n    When I assign AT_LEAST to row.height_rule                                     # features/steps/tbl_row_props.py:40\n    Then row.height_rule is AT_LEAST                                              # features/steps/tbl_row_props.py:45\n\n  Scenario Outline: Set Row.height_rule -- @1.3 Row.height_rule assignment cases  # features/_bench_item.feature:15\n    Given a table row having height rule at least                                 # features/steps/tbl_row_props.py:18\n    When I assign None to row.height_rule                                         # features/steps/tbl_row_props.py:40\n    Then row.height_rule is None                                                  # features/steps/tbl_row_props.py:45\n\n  Scenario Outline: Set Row.height_rule -- @1.4 Row.height_rule assignment cases  # features/_bench_item.feature:16\n    Given a table row having height rule no explicit setting                      # features/steps/tbl_row_props.py:18\n    When I assign None to row.height_rule                                         # features/steps/tbl_row_props.py:40\n    Then row.height_rule is None                                                  # features/steps/tbl_row_props.py:45\n\n1 feature passed, 0 failed, 0 skipped\n4 scenarios passed, 0 failed, 0 skipped\n12 steps passed, 0 failed, 0 skipped\nTook 0min 53.001s\n"
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:89",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.42,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/paragraph_line_spacing_rule.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "h_line_spacing_rule.py:31\n    Then paragraph_format.line_spacing is 1.0                                                            # features/steps/paragraph_line_spacing_rule.py:36\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.SINGLE                                    # features/steps/paragraph_line_spacing_rule.py:51\n\n  Scenario Outline: Set line spacing rule -- @1.3 paragraph_format.line_spacing_rule assignment results  # features/_bench_item.feature:16\n    Given a paragraph format having 14 pt line spacing                                                   # features/steps/paragraph_line_spacing_rule.py:23\n    When I assign WD_LINE_SPACING.AT_LEAST to paragraph_format.line_spacing_rule                         # features/steps/paragraph_line_spacing_rule.py:31\n    Then paragraph_format.line_spacing is 177800                                                         # features/steps/paragraph_line_spacing_rule.py:36\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.AT_LEAST                                  # features/steps/paragraph_line_spacing_rule.py:51\n\n  Scenario Outline: Set line spacing rule -- @1.4 paragraph_format.line_spacing_rule assignment results  # features/_bench_item.feature:17\n    Given a paragraph format having 14 pt line spacing                                                   # features/steps/paragraph_line_spacing_rule.py:23\n    When I assign None to paragraph_format.line_spacing_rule                                             # features/steps/paragraph_line_spacing_rule.py:31\n    Then paragraph_format.line_spacing is 1.1666                                                         # features/steps/paragraph_line_spacing_rule.py:36\n    Then paragraph_format.line_spacing_rule is WD_LINE_SPACING.MULTIPLE                                  # features/steps/paragraph_line_spacing_rule.py:51\n\n1 feature passed, 0 failed, 0 skipped\n4 scenarios passed, 0 failed, 0 skipped\n16 steps passed, 0 failed, 0 skipped\nTook 0min 52.972s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sct-section.feature:96",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 7.42,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/section_page_size.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Access and change section properties # features/_bench_item.feature:1\n  In order to discover and modify document section behaviors\n  As a developer using python-docx\n  I need a way to get and set the properties of a section\n  Scenario: Set section page size                   # features/_bench_item.feature:6\n    Given a section having known page dimension     # features/steps/section_page_size.py:11\n    When I set the section page width to 11 inches  # features/steps/section_page_size.py:22\n    And I set the section page height to 8.5 inches # features/steps/section_page_size.py:27\n    Then the reported page width is 11 inches       # features/steps/section_page_size.py:32\n    And the reported page height is 8.5 inches      # features/steps/section_page_size.py:41\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n5 steps passed, 0 failed, 0 skipped\nTook 0min 0.034s\n"
+    },
+    {
+      "instance_id": "python-docx/features/cmt-props.feature:7",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.23,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/comment_properties.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get comment properties # features/_bench_item.feature:1\n  In order to characterize comments by their metadata\n  As a developer using python-docx\n  I need methods to access comment metadata properties\n  Scenario: Comment.id                                # features/_bench_item.feature:6\n    Given a Comment object                            # features/steps/comment_properties.py:10\n    Then comment.comment_id is the comment identifier # features/steps/comment_properties.py:24\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n2 steps passed, 0 failed, 0 skipped\nTook 0min 0.003s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}

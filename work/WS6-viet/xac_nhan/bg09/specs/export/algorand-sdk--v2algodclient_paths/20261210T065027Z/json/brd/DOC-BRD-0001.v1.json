@@ -1,0 +1,356 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The SDK must support retrieving pending transaction information by transaction ID.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L13-L13",
+        "status": "active",
+        "title": "Pending transaction lookup"
+      },
+      {
+        "description": "The SDK must support retrieving pending transactions with a specified maximum number of results.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L21-L21",
+        "status": "active",
+        "title": "Pending transaction listing"
+      },
+      {
+        "description": "The SDK must support retrieving pending transactions for a specified account with a specified maximum number of results.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L30-L30",
+        "status": "active",
+        "title": "Pending transactions by account"
+      },
+      {
+        "description": "The SDK must support requesting blockchain status after a specified block round.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L39-L39",
+        "status": "active",
+        "title": "Status after a block round"
+      },
+      {
+        "description": "The SDK must support retrieving information for a specified account.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L47-L47",
+        "status": "active",
+        "title": "Account information retrieval"
+      },
+      {
+        "description": "The SDK must support retrieving a block by its round number.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L55-L55",
+        "status": "active",
+        "title": "Block retrieval"
+      },
+      {
+        "description": "The SDK must allow callers to request only the header of a specified block.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L63-L63",
+        "status": "active",
+        "title": "Block header retrieval"
+      },
+      {
+        "description": "The SDK must support retrieving an asset by its identifier.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L72-L72",
+        "status": "active",
+        "title": "Asset lookup"
+      },
+      {
+        "description": "The SDK must support retrieving an application by its identifier.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L80-L80",
+        "status": "active",
+        "title": "Application lookup"
+      },
+      {
+        "description": "The SDK must support retrieving a named box belonging to a specified application.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L88-L88",
+        "status": "active",
+        "title": "Application box lookup"
+      },
+      {
+        "description": "The SDK must support listing boxes belonging to a specified application with a specified maximum number of results.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L99-L99",
+        "status": "active",
+        "title": "Application box listing"
+      },
+      {
+        "description": "The SDK must allow callers to specify information to exclude when retrieving account information.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L108-L108",
+        "status": "active",
+        "title": "Account information exclusions"
+      },
+      {
+        "description": "The SDK must allow callers to exclude created application parameters from account information.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L237-L237",
+        "status": "active",
+        "title": "Created application parameter exclusion"
+      },
+      {
+        "description": "The SDK must allow callers to exclude created asset parameters from account information.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L238-L238",
+        "status": "active",
+        "title": "Created asset parameter exclusion"
+      },
+      {
+        "description": "The SDK must allow callers to exclude created application parameters and created asset parameters together when retrieving account information.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L239-L239",
+        "status": "active",
+        "title": "Combined account information exclusions"
+      },
+      {
+        "description": "The SDK must support retrieving information about a specified asset for a specified account.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L117-L117",
+        "status": "active",
+        "title": "Account asset lookup"
+      },
+      {
+        "description": "The SDK must support retrieving information about a specified application for a specified account.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L125-L125",
+        "status": "active",
+        "title": "Account application lookup"
+      },
+      {
+        "description": "The SDK must support retrieving a transaction proof for a specified round and transaction ID, with an optional hash type selection.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L133-L138",
+        "status": "active",
+        "title": "Transaction proof retrieval"
+      },
+      {
+        "description": "The SDK must support retrieving a light block header proof for a specified round.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L142-L142",
+        "status": "active",
+        "title": "Light block header proof retrieval"
+      },
+      {
+        "description": "The SDK must support retrieving a state proof for a specified round.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L150-L150",
+        "status": "active",
+        "title": "State proof retrieval"
+      },
+      {
+        "description": "The SDK must support retrieving the block hash for a specified round.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L158-L158",
+        "status": "active",
+        "title": "Block hash lookup"
+      },
+      {
+        "description": "The SDK must support retrieving the ledger state delta for a specified round.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L166-L166",
+        "status": "active",
+        "title": "Ledger state delta retrieval"
+      },
+      {
+        "description": "The SDK must support setting the synchronization round to a specified round.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L174-L174",
+        "status": "active",
+        "title": "Synchronization round setting"
+      },
+      {
+        "description": "The SDK must support retrieving the synchronization round.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L182-L182",
+        "status": "active",
+        "title": "Synchronization round retrieval"
+      },
+      {
+        "description": "The SDK must support unsetting the synchronization round.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L190-L190",
+        "status": "active",
+        "title": "Synchronization round removal"
+      },
+      {
+        "description": "The SDK must support setting a specified block timestamp offset.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L198-L198",
+        "status": "active",
+        "title": "Block timestamp offset setting"
+      },
+      {
+        "description": "The SDK must support retrieving the block timestamp offset.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L206-L206",
+        "status": "active",
+        "title": "Block timestamp offset retrieval"
+      },
+      {
+        "description": "The SDK must support retrieving a transaction group's ledger state delta by identifier.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L214-L214",
+        "status": "active",
+        "title": "Transaction group ledger state delta lookup"
+      },
+      {
+        "description": "The SDK must support retrieving transaction group ledger state deltas for a specified round.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L224-L224",
+        "status": "active",
+        "title": "Transaction group ledger state deltas by round"
+      },
+      {
+        "description": "The SDK must support retrieving account asset information with a result limit and continuation token for pagination.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Account asset listing"
+      },
+      {
+        "description": "The SDK must support retrieving account application information with a result limit and continuation token for pagination.",
+        "item_id": "DOC-BRD-0001#item.31",
+        "kb_citations": [],
+        "requirement_id": "REQ-0031",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account application listing"
+      },
+      {
+        "description": "The SDK must allow callers to include application parameters when retrieving account application information.",
+        "item_id": "DOC-BRD-0001#item.32",
+        "kb_citations": [],
+        "requirement_id": "REQ-0032",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L258-L258",
+        "status": "active",
+        "title": "Application parameters in account application listings"
+      },
+      {
+        "description": "The SDK must support retrieving transaction identifiers for a specified block round.",
+        "item_id": "DOC-BRD-0001#item.33",
+        "kb_citations": [],
+        "requirement_id": "REQ-0033",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L263-L263",
+        "status": "active",
+        "title": "Block transaction identifier retrieval"
+      },
+      {
+        "description": "This acceptance feature excludes path checks for SendRaw, Status, Supply, SuggestedParams, and PendingTransactionsInformation because their paths are constant.",
+        "item_id": "DOC-BRD-0001#item.34",
+        "kb_citations": [],
+        "requirement_id": "REQ-0034",
+        "scope": "out",
+        "source_ref": "intake/algorand-sdk--v2algodclient_paths.md#L9-L9",
+        "status": "active",
+        "title": "Constant-path acceptance coverage exclusion"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

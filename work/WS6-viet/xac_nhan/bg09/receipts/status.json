@@ -1,6 +1,32 @@
 {
-  "timestamp": "2026-12-10T01:07:14.978152+00:00",
+  "timestamp": "2026-12-10T06:50:27.190133+00:00",
   "features": [
+    {
+      "key": "algorand-sdk--v2algodclient_paths",
+      "started": 14,
+      "ended": 14,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "a486889a2416063813187f793eb91a3624016895f4f661a6a37f1b641cab6b87"
+    },
+    {
+      "key": "python-docx--cmt-mutations",
+      "started": 14,
+      "ended": 14,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "9a2262cfd483b6fce6811f3563b8a2e362affafc9c29c379357885851337c788"
+    },
     {
       "key": "python-docx--cmt-props",
       "started": 14,
@@ -15,6 +41,32 @@
       "ledger_sha256": "7ba3abe71fb79e9907b8ff167f910ce991d5439c1805fe07755af37f96fdcda6"
     },
     {
+      "key": "python-docx--hdr-header-footer",
+      "started": 16,
+      "ended": 16,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "628b5570bd903ef1630b1239558476631d17842839140e2d14b79f3f11807a5b"
+    },
+    {
+      "key": "python-docx--par-access-inner-content",
+      "started": 16,
+      "ended": 16,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "796898ffb4922feac97ecba850e39e8b806bc4f533c18a72cc042511b0b0bfb8"
+    },
+    {
       "key": "python-docx--sct-section",
       "started": 14,
       "ended": 14,
@@ -26,6 +78,19 @@
       ],
       "halted": null,
       "ledger_sha256": "9fcc6b8cd8254f16b8df112d75fde3a97e113f40de5d3f924b80b46cb7177bf6"
+    },
+    {
+      "key": "python-docx--sty-latent-props",
+      "started": 12,
+      "ended": 12,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "2facf6bdae01bc41c03b983bf7eb929eb89bb7f19f9721a00e7f7b057c29bf40"
     },
     {
       "key": "python-docx--sty-style-props",
@@ -54,6 +119,19 @@
       "ledger_sha256": "6ef8bf6cbb73bc552ea2a577b750d09645c6de52ed795e7194c37d1fcaf7736c"
     },
     {
+      "key": "python-docx--txt-font-props",
+      "started": 12,
+      "ended": 12,
+      "completed_stages": [
+        "brd",
+        "srs",
+        "basic",
+        "detail"
+      ],
+      "halted": null,
+      "ledger_sha256": "f0255d2654f9a7f23b67bb5c73fad06ff5f76e590ac48bc1b3e9a8dd4b7709d4"
+    },
+    {
       "key": "python-docx--txt-parfmt-props",
       "started": 12,
       "ended": 12,
@@ -67,8 +145,8 @@
       "ledger_sha256": "51814aa2f8af8a2367ccf0052741ee2ad612ca97092feff806c4462dfe42b739"
     }
   ],
-  "ba_calls_started": 64,
-  "ba_calls_ended": 64,
+  "ba_calls_started": 148,
+  "ba_calls_ended": 148,
   "initial_predictions": 5,
   "note": "Operational counts only; no final rows or KC estimates."
 }

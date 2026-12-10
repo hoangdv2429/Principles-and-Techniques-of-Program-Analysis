@@ -1,0 +1,940 @@
+{
+  "ut_cases": [
+    {
+      "precondition": "A valid transaction ID T has available pending transaction information P. A different transaction has distinguishable information.",
+      "input": "Transaction ID T.",
+      "steps": [
+        "Invoke the module's pending transaction information retrieval operation with T.",
+        "Compare the returned information with the fixture associated with T."
+      ],
+      "expected": "The returned pending transaction information corresponds to T and matches P.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with pending transaction information P available for valid transaction ID T.",
+      "input": "Transaction ID T.",
+      "steps": [
+        "Execute the processing step with T.",
+        "Compare the returned information with P."
+      ],
+      "expected": "The information-available branch returns P corresponding to T.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.2"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "M is a supported maximum greater than one. Independent fixtures contain M-1, M and M+1 pending transactions. All information is available.",
+      "input": "Maximum M; no account specified; each fixture in turn.",
+      "steps": [
+        "Invoke the module's pending transactions retrieval operation with maximum M against each fixture independently.",
+        "Check the membership and count of each result."
+      ],
+      "expected": "Each result contains pending transactions from its fixture and has at most M entries, including when M+1 transactions are available. No account restriction is required.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "M is a supported maximum greater than one. Fixtures contain respectively M-1, M and M+1 pending transactions for valid account A, plus distinguishable pending transactions for account B.",
+      "input": "Maximum M; account A; each fixture in turn.",
+      "steps": [
+        "Invoke the module's pending transactions retrieval operation with M and A against each fixture independently.",
+        "Check the account association and count of each result."
+      ],
+      "expected": "Every returned transaction belongs to A, and every result contains at most M transactions.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. M is a supported maximum greater than one. Independent fixtures contain M-1, M and M+1 available pending transactions from multiple accounts.",
+      "input": "Maximum M; account unspecified; each fixture in turn.",
+      "steps": [
+        "Execute the processing step without an account against each fixture independently.",
+        "Inspect the selection restriction and each returned count."
+      ],
+      "expected": "The account-unspecified branch applies no caller-specified account restriction. Every returned transaction is pending, and every returned count is at most M.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. M is a supported maximum greater than one. Fixtures contain respectively M-1, M and M+1 pending transactions for A, plus transactions for B.",
+      "input": "Maximum M; valid account A; each fixture in turn.",
+      "steps": [
+        "Execute the processing step with M and A against each fixture independently.",
+        "Check the account association and count of each result."
+      ],
+      "expected": "The account-specified branch returns only pending transactions belonging to A, and each returned count is at most M.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "R and R+1 are valid rounds. Status S for round R+1 is available.",
+      "input": "Specified round R.",
+      "steps": [
+        "Invoke the module's blockchain status operation with R.",
+        "Check the round associated with the returned status."
+      ],
+      "expected": "The operation returns available status corresponding to a round strictly greater than R; S at R+1 satisfies the requirement.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "R-1, R and R+1 are valid rounds. Distinguishable statuses exist for these rounds, and a later status is available.",
+      "input": "Specified round R.",
+      "steps": [
+        "Invoke the module's blockchain status operation with R.",
+        "Compare the returned status's round with R."
+      ],
+      "expected": "The returned status corresponds to a round greater than R. Statuses at R and R-1 are not returned as the requested later status.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.5"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. R-1, R and R+1 are valid rounds with distinguishable statuses; status S at R+1 is available as a later status.",
+      "input": "Specified round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Inspect the returned status and its associated round."
+      ],
+      "expected": "The later-status-available branch returns a status for a round strictly greater than R. S at R+1 is eligible; statuses at R and R-1 are ineligible.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.6"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid account A has available information containing created application parameters and created asset parameters.",
+      "input": "Account A; exclusion of created application parameters.",
+      "steps": [
+        "Invoke the module's account information operation with A and the specified exclusion.",
+        "Inspect the account association and excluded category in the result."
+      ],
+      "expected": "The result corresponds to A and contains no created application parameters.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid account A has available information containing both named parameter categories.",
+      "input": "Account A; exclusion of created asset parameters.",
+      "steps": [
+        "Invoke the module's account information operation with A and the specified exclusion.",
+        "Inspect the account association and excluded category in the result."
+      ],
+      "expected": "The result corresponds to A and contains no created asset parameters.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid account A has available information containing both named parameter categories.",
+      "input": "Account A; exclusion of both created application parameters and created asset parameters.",
+      "steps": [
+        "Invoke the module's account information operation with A and both exclusions.",
+        "Inspect the account association and both excluded categories."
+      ],
+      "expected": "The result corresponds to A and contains neither created application parameters nor created asset parameters.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid account A has available, distinguishable account information.",
+      "input": "Account A; neither named exclusion requested.",
+      "steps": [
+        "Invoke the module's account information operation with A and neither named exclusion.",
+        "Check the account associated with the result."
+      ],
+      "expected": "The returned information corresponds to A. Presence or absence of either named parameter category is not assessed.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with information for valid account A containing both named parameter categories.",
+      "input": "Account A; exclusion of created application parameters.",
+      "steps": [
+        "Execute the processing step with A and the application parameter exclusion.",
+        "Inspect the returned account information."
+      ],
+      "expected": "The result corresponds to A and omits created application parameters.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with information for valid account A containing both named parameter categories.",
+      "input": "Account A; exclusion of created asset parameters.",
+      "steps": [
+        "Execute the processing step with A and the asset parameter exclusion.",
+        "Inspect the returned account information."
+      ],
+      "expected": "The result corresponds to A and omits created asset parameters.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with information for valid account A containing both named parameter categories.",
+      "input": "Account A; both named exclusions.",
+      "steps": [
+        "Execute the processing step with A and both named exclusions.",
+        "Inspect the returned account information."
+      ],
+      "expected": "The result corresponds to A and omits both created application parameters and created asset parameters.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with distinguishable information available for valid account A.",
+      "input": "Account A; neither named exclusion requested.",
+      "steps": [
+        "Execute the processing step with A and neither named exclusion.",
+        "Check the account associated with the returned information."
+      ],
+      "expected": "The returned information corresponds to A. No presence or absence assertion is made for either named parameter category.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid round R has available block B with header H and distinguishable non-header contents.",
+      "input": "Round R; explicit block selection.",
+      "steps": [
+        "Invoke the module's block retrieval operation with R and block selection.",
+        "Compare the result with B."
+      ],
+      "expected": "The result is block B corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid round R has available block B with header H and distinguishable non-header contents.",
+      "input": "Round R; explicit header-only selection.",
+      "steps": [
+        "Invoke the module's block retrieval operation with R and header-only selection.",
+        "Inspect the returned header and any non-header contents."
+      ],
+      "expected": "The result contains H corresponding to R and none of the rest of B.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with block B available for valid round R.",
+      "input": "Round R; explicit block selection.",
+      "steps": [
+        "Execute the processing step with R and block selection.",
+        "Compare the returned block with B."
+      ],
+      "expected": "The block branch returns B corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with block B, header H and distinguishable non-header contents available for valid round R.",
+      "input": "Round R; explicit header-only selection.",
+      "steps": [
+        "Execute the processing step with R and header-only selection.",
+        "Inspect the returned contents."
+      ],
+      "expected": "The header-only branch returns H without the rest of B.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid asset identifier A identifies available asset X. Another asset is distinguishable from X.",
+      "input": "Asset identifier A.",
+      "steps": [
+        "Invoke the module's asset retrieval operation with A.",
+        "Compare the result with X."
+      ],
+      "expected": "The returned asset is X corresponding to A.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with asset X available for valid identifier A.",
+      "input": "Asset identifier A.",
+      "steps": [
+        "Execute the processing step with A.",
+        "Compare the result with X."
+      ],
+      "expected": "The asset-available branch returns X corresponding to A.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.12"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid application identifier A identifies available application X. Another application is distinguishable from X.",
+      "input": "Application identifier A.",
+      "steps": [
+        "Invoke the module's application retrieval operation with A.",
+        "Compare the result with X."
+      ],
+      "expected": "The returned application is X corresponding to A.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.13"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with application X available for valid identifier A.",
+      "input": "Application identifier A.",
+      "steps": [
+        "Execute the processing step with A.",
+        "Compare the result with X."
+      ],
+      "expected": "The application-available branch returns X corresponding to A.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.14"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid application A and valid box name N identify available box X. Distinguishable boxes also exist for application A with another name and for another application with name N.",
+      "input": "Application A; box name N.",
+      "steps": [
+        "Invoke the module's application box retrieval operation with A and N.",
+        "Compare the returned box with the three fixture boxes."
+      ],
+      "expected": "The result is X matching both A and N. Neither box matching only one input is returned.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.15"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with box X matching valid application A and box name N, plus distinguishable boxes matching only A or only N.",
+      "input": "Application A; box name N.",
+      "steps": [
+        "Execute the processing step with A and N.",
+        "Check both associations of the returned box."
+      ],
+      "expected": "The matching-box-available branch returns X matching both A and N.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.16"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "M is a supported maximum greater than one. Fixtures contain respectively M-1, M and M+1 available boxes for valid application A, plus boxes belonging to another application.",
+      "input": "Application A; maximum M; each fixture in turn.",
+      "steps": [
+        "Invoke the module's application boxes listing operation with A and M against each fixture independently.",
+        "Check the application association and count of each result."
+      ],
+      "expected": "Every returned box belongs to A, and each result contains at most M boxes.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.17"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. M is a supported maximum greater than one. Fixtures contain respectively M-1, M and M+1 available boxes for valid application A, plus boxes for another application.",
+      "input": "Application A; maximum M; each fixture in turn.",
+      "steps": [
+        "Execute the processing step with A and M against each fixture independently.",
+        "Check the application association and count of each result."
+      ],
+      "expected": "Selection returns only boxes belonging to A, and each returned count is at most M.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.18"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Information X is available for valid account A and asset identifier S. Distinguishable information exists for A with another asset and for another account with S.",
+      "input": "Account A; asset identifier S.",
+      "steps": [
+        "Invoke the module's specified account asset information operation with A and S.",
+        "Compare the result with the fixture information."
+      ],
+      "expected": "The result is X associated with both A and S, rather than information matching only one input.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.19"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with information X available for valid account A and asset S, plus distinguishable single-input matches.",
+      "input": "Account A; asset identifier S.",
+      "steps": [
+        "Execute the processing step with A and S.",
+        "Check both associations of the returned information."
+      ],
+      "expected": "The corresponding-information-available branch returns X for account A and asset S together.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.20"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Information X is available for valid account A and application identifier P. Distinguishable information exists for A with another application and for another account with P.",
+      "input": "Account A; application identifier P.",
+      "steps": [
+        "Invoke the module's specified account application information operation with A and P.",
+        "Compare the result with the fixture information."
+      ],
+      "expected": "The result is X associated with both A and P, rather than information matching only one input.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.21"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with information X available for valid account A and application P, plus distinguishable single-input matches.",
+      "input": "Account A; application identifier P.",
+      "steps": [
+        "Execute the processing step with A and P.",
+        "Check both associations of the returned information."
+      ],
+      "expected": "The corresponding-information-available branch returns X for account A and application P together.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.22"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "R and T are valid round and transaction inputs. H is a supported hash type. Proof P is available for the request. Distinguishable proofs exist for other round or transaction associations.",
+      "input": "Round R; transaction ID T; explicit supported hash type H.",
+      "steps": [
+        "Invoke the module's transaction proof retrieval operation with R, T and H.",
+        "Check the round and transaction associations of the returned proof."
+      ],
+      "expected": "The operation accepts explicit H and returns a proof corresponding to both R and T.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.23"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Valid round R and transaction ID T have a proof available for a request without an explicit hash type.",
+      "input": "Round R; transaction ID T; hash type omitted.",
+      "steps": [
+        "Invoke the module's transaction proof retrieval operation with R and T while omitting hash type.",
+        "Check the associations of the returned proof."
+      ],
+      "expected": "Omission is accepted, and the returned proof corresponds to both R and T. No particular hash selection is asserted.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.23"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with proof P available for valid round R, transaction ID T and supported hash type H. The proof request can be inspected.",
+      "input": "Round R; transaction ID T; explicit hash type H.",
+      "steps": [
+        "Execute the processing step with R, T and H.",
+        "Inspect the proof request.",
+        "Check the associations of the returned proof."
+      ],
+      "expected": "The proof request retains supplied hash type H. The proof-available branch returns a proof corresponding to both R and T.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.24"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with a proof available for valid round R and transaction ID T when hash type is omitted.",
+      "input": "Round R; transaction ID T; hash type omitted.",
+      "steps": [
+        "Execute the processing step with R and T while omitting hash type.",
+        "Check the associations of the returned proof."
+      ],
+      "expected": "The omitted-hash-type branch accepts omission, and the proof-available branch returns a proof corresponding to both R and T. No hash selection behavior is asserted.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.24"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Light block header proof P is available for valid round R. Another round has a distinguishable proof.",
+      "input": "Round R.",
+      "steps": [
+        "Invoke the module's light block header proof retrieval operation with R.",
+        "Compare the result with P."
+      ],
+      "expected": "The returned light block header proof is P corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.25"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with light block header proof P available for valid round R.",
+      "input": "Round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Compare the returned proof with P."
+      ],
+      "expected": "The proof-available branch returns light block header proof P corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.26"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "State proof P is available for valid round R. Another round has a distinguishable proof.",
+      "input": "Round R.",
+      "steps": [
+        "Invoke the module's state proof retrieval operation with R.",
+        "Compare the result with P."
+      ],
+      "expected": "The returned state proof is P corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.27"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with state proof P available for valid round R.",
+      "input": "Round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Compare the returned proof with P."
+      ],
+      "expected": "The proof-available branch returns state proof P corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.28"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The block at valid round R has available hash H. Another round has a distinguishable block hash.",
+      "input": "Round R.",
+      "steps": [
+        "Invoke the module's block hash retrieval operation with R.",
+        "Compare the result with H."
+      ],
+      "expected": "The returned hash equals H for the block at R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.29"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with hash H available for the block at valid round R.",
+      "input": "Round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Compare the returned hash with H."
+      ],
+      "expected": "The block-hash-available branch returns H for the block at R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.30"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Ledger state delta D is available for valid round R. Another round has a distinguishable delta.",
+      "input": "Round R.",
+      "steps": [
+        "Invoke the module's ledger state delta retrieval operation with R.",
+        "Compare the result with D."
+      ],
+      "expected": "The returned ledger state delta is D corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.31"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with ledger state delta D available for valid round R.",
+      "input": "Round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Compare the returned delta with D."
+      ],
+      "expected": "The delta-available branch returns D corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.32"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "R is a valid synchronization round. The state holder is isolated within one operation scope, and a successful update is available.",
+      "input": "Set synchronization round to R.",
+      "steps": [
+        "Invoke the module's set synchronization round operation with R.",
+        "Inspect the current synchronization round in the isolated state holder."
+      ],
+      "expected": "After successful setting, the current synchronization round equals R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.33"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The isolated synchronization round state holder has a previously set valid round R.",
+      "input": "Retrieve synchronization round.",
+      "steps": [
+        "Invoke the module's retrieve synchronization round operation.",
+        "Compare the returned value with R."
+      ],
+      "expected": "Retrieval returns current synchronization round R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.33"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The isolated state holder has a previously set synchronization round, and successful removal is available.",
+      "input": "Unset synchronization round.",
+      "steps": [
+        "Invoke the module's unset synchronization round operation.",
+        "Inspect whether the isolated state holder still has a synchronization round set."
+      ],
+      "expected": "After successful unsetting, the synchronization round is no longer set. No particular unset response representation is asserted.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.33"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step and state holder are isolated. R is a valid synchronization round, and a successful update is available.",
+      "input": "Operation set; round R.",
+      "steps": [
+        "Execute the processing step with the set operation and R.",
+        "Inspect the current synchronization round in the state holder."
+      ],
+      "expected": "The set branch updates the current synchronization round to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.34"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with current synchronization round R already set.",
+      "input": "Operation retrieve.",
+      "steps": [
+        "Execute the processing step with the retrieve operation.",
+        "Compare the returned round with R."
+      ],
+      "expected": "The retrieve branch returns the currently set value R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.34"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with a previously set synchronization round and successful state removal available.",
+      "input": "Operation unset.",
+      "steps": [
+        "Execute the processing step with the unset operation.",
+        "Inspect whether the state holder has a synchronization round set."
+      ],
+      "expected": "The unset branch removes the setting, leaving no synchronization round set.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.34"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "O is a valid offset. The module uses an isolated state holder within one scope, and a successful update is available.",
+      "input": "Set block timestamp offset to O.",
+      "steps": [
+        "Invoke the module's set block timestamp offset operation with O.",
+        "Inspect the current offset in the isolated state holder."
+      ],
+      "expected": "The current block timestamp offset equals the supplied value O after successful setting.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.35"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The isolated state holder contains valid offset O following a successful setting.",
+      "input": "Retrieve block timestamp offset.",
+      "steps": [
+        "Invoke the module's retrieve block timestamp offset operation.",
+        "Compare the returned value with O."
+      ],
+      "expected": "Retrieval returns O.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.35"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step and state holder are isolated. O is a valid offset, and a successful update is available.",
+      "input": "Operation set; offset O.",
+      "steps": [
+        "Execute the processing step with the set operation and O.",
+        "Inspect the current offset in the state holder."
+      ],
+      "expected": "The set branch updates the current offset to O.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.36"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with current offset O established by a successful setting.",
+      "input": "Operation retrieve.",
+      "steps": [
+        "Execute the processing step with the retrieve operation.",
+        "Compare the returned offset with O."
+      ],
+      "expected": "The retrieve branch returns current offset O.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.36"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Ledger state delta D is available for valid transaction group identifier G. Another group has a distinguishable delta.",
+      "input": "Transaction group identifier G.",
+      "steps": [
+        "Invoke the module's transaction group ledger state delta retrieval operation with G.",
+        "Compare the result with D."
+      ],
+      "expected": "The returned ledger state delta is D corresponding to G.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.37"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with ledger state delta D available for valid transaction group identifier G.",
+      "input": "Transaction group identifier G.",
+      "steps": [
+        "Execute the processing step with G.",
+        "Compare the returned delta with D."
+      ],
+      "expected": "The delta-available branch returns D corresponding to G.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.38"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "Transaction group ledger state deltas are available for valid round R. Deltas for another round are distinguishable.",
+      "input": "Round R.",
+      "steps": [
+        "Invoke the module's round transaction group ledger state deltas retrieval operation with R.",
+        "Check the round associations of the returned deltas."
+      ],
+      "expected": "The returned transaction group ledger state deltas correspond to R; deltas belonging solely to another round are not returned.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.39"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with transaction group ledger state deltas available for valid round R and distinguishable deltas for another round.",
+      "input": "Round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Check the round associations of the returned deltas."
+      ],
+      "expected": "The deltas-available branch returns transaction group ledger state deltas corresponding to R.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.40"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "L is a supported result limit greater than one. Independent fixtures have L-1, L and L+1 available account asset information entries. No end-of-results behavior is under test.",
+      "input": "Result limit L; no continuation token; each fixture in turn.",
+      "steps": [
+        "Invoke the module's account asset pagination operation without continuation against each fixture independently.",
+        "Check the type of information and result count in each page."
+      ],
+      "expected": "Each returned page contains account asset information and at most L results.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.41"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "L is a supported result limit. A valid continuation token T is supplied as a fixture with a known corresponding subsequent page of available account asset information. Another continuation has distinguishable entries.",
+      "input": "Result limit L; valid continuation token T.",
+      "steps": [
+        "Invoke the module's account asset pagination operation with L and T.",
+        "Check the returned entries against T's corresponding subsequent page.",
+        "Count the returned entries."
+      ],
+      "expected": "The result is a subsequent page corresponding to T and contains at most L entries.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.41"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. L is a supported limit greater than one. Independent fixtures have L-1, L and L+1 available account asset information entries.",
+      "input": "Result limit L; no continuation token; each fixture in turn.",
+      "steps": [
+        "Execute the processing step without continuation against each fixture independently.",
+        "Check each returned page's information type and count."
+      ],
+      "expected": "The retrieval-without-continuation branch returns a page of account asset information containing no more than L results.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.42"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. Valid token T selects a known subsequent page of account asset information. L is a supported limit.",
+      "input": "Result limit L; valid continuation token T.",
+      "steps": [
+        "Execute the processing step with L and T.",
+        "Check the returned entries against the continuation fixture.",
+        "Count the returned entries."
+      ],
+      "expected": "The valid-continuation branch returns a subsequent page corresponding to T with no more than L results.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.42"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "L is a supported limit greater than one. Independent fixtures contain L-1, L and L+1 available account application information entries with corresponding application parameters.",
+      "input": "Result limit L; no continuation token; application parameter inclusion requested; each fixture in turn.",
+      "steps": [
+        "Invoke the module's account application pagination operation with inclusion requested against each fixture independently.",
+        "Count each page's entries.",
+        "Check the application parameters associated with each returned entry."
+      ],
+      "expected": "Each page contains at most L account application information entries. Corresponding application parameters are present for every returned entry.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.43"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "L is a supported limit. Valid continuation token T has a known subsequent page of account application information with corresponding application parameters.",
+      "input": "Result limit L; token T; application parameter inclusion requested.",
+      "steps": [
+        "Invoke the module's account application pagination operation with L, T and inclusion requested.",
+        "Check the page's correspondence to T.",
+        "Count the returned entries.",
+        "Check the parameters associated with each returned entry."
+      ],
+      "expected": "The page corresponds to continuation T, contains no more than L entries, and includes application parameters corresponding to every returned entry.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.43"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "L is a supported limit. Account application information is available without continuation and for a fixture-supplied valid continuation token T.",
+      "input": "Result limit L; inclusion not requested; independently without a token and with T.",
+      "steps": [
+        "Invoke the module's account application pagination operation without a token and without inclusion requested.",
+        "Invoke the same operation independently with T and without inclusion requested.",
+        "Check each page's result count and the continued page's correspondence to T."
+      ],
+      "expected": "Both calls return account application information pages with at most L entries. The continued page corresponds to T. Presence or absence of application parameters is not assessed.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.43"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. L is a supported limit greater than one. Independent fixtures contain L-1, L and L+1 available account application information entries with corresponding parameters.",
+      "input": "Result limit L; no continuation token; inclusion requested; each fixture in turn.",
+      "steps": [
+        "Execute the processing step without continuation and with inclusion requested against each fixture independently.",
+        "Count each page's entries.",
+        "Check the parameters associated with each returned entry."
+      ],
+      "expected": "The retrieval-without-continuation branch returns a page with at most L entries. The inclusion-requested branch includes application parameters corresponding to every returned entry.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.44"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. L is a supported limit. Valid token T selects a known subsequent page with available account application information and corresponding parameters.",
+      "input": "Result limit L; token T; inclusion requested.",
+      "steps": [
+        "Execute the processing step with L, T and inclusion requested.",
+        "Check the page's correspondence to T.",
+        "Count the returned entries.",
+        "Check the parameters associated with each returned entry."
+      ],
+      "expected": "The valid-continuation branch returns a page corresponding to T with at most L entries. Application parameters are included for every corresponding returned entry.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.44"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated. L is a supported limit. Account application information is available without continuation and for fixture-supplied valid token T.",
+      "input": "Result limit L; inclusion not requested; independently without a token and with T.",
+      "steps": [
+        "Execute the processing step without continuation and without inclusion requested.",
+        "Execute the processing step independently with T and without inclusion requested.",
+        "Check both returned counts and the continued page's correspondence to T."
+      ],
+      "expected": "Both retrieval branches return account application information pages containing at most L entries. The valid-continuation result corresponds to T. No assertion is made about application parameter presence.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.44"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The block at valid round R is available and contains transactions with known identifiers. Another round has distinguishable transaction identifiers.",
+      "input": "Block round R.",
+      "steps": [
+        "Invoke the module's block transaction identifiers retrieval operation with R.",
+        "Check the returned identifiers against transactions in the block at R."
+      ],
+      "expected": "Returned identifiers correspond to transactions in the block at R; identifiers belonging solely to another block are not returned. No ordering is asserted.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.45"
+      ],
+      "kb_citations": []
+    },
+    {
+      "precondition": "The processing step is isolated with an available block at valid round R containing transactions with known identifiers and distinguishable identifiers for another block.",
+      "input": "Block round R.",
+      "steps": [
+        "Execute the processing step with R.",
+        "Check the returned identifiers against transactions in the block at R."
+      ],
+      "expected": "The block-available branch returns transaction identifiers corresponding to transactions in the block at R. No ordering is asserted.",
+      "verifies": [
+        "DOC-DETAIL_DESIGN-0001#item.46"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "exclusions": [],
+  "questions": []
+}

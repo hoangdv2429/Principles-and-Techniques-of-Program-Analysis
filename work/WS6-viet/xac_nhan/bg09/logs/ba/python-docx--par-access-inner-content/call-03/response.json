@@ -1,0 +1,85 @@
+{
+  "requirements": [
+    {
+      "title": "Paragraph content in document order",
+      "description": "Developers must be able to access differentiated paragraph content in document order.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 8,
+      "end_line": 8,
+      "evidence_quote": "I need to access differentiated paragraph content in document order",
+      "kb_citations": []
+    },
+    {
+      "title": "Rendered page-break presence",
+      "description": "Developers must be able to determine whether a paragraph contains rendered page breaks. A paragraph with no rendered page breaks must indicate absence, and a paragraph with one or two rendered page breaks must indicate presence.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 12,
+      "end_line": 19,
+      "evidence_quote": "Given a paragraph having <zero-or-more> rendered page breaks\n     Then paragraph.contains_page_break is <value>\n\n    Examples: Paragraph.contains_page_break cases\n      | zero-or-more | value |\n      | no           | False |\n      | one          | True  |\n      | two          | True  |",
+      "kb_citations": []
+    },
+    {
+      "title": "Access to every paragraph hyperlink",
+      "description": "Developers must be able to access every hyperlink in a paragraph, with one entry per hyperlink. Paragraphs containing zero, one, or three hyperlinks must provide zero, one, or three entries, respectively.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 22,
+      "end_line": 31,
+      "evidence_quote": "Scenario Outline: Paragraph.hyperlinks contains Hyperlink for each link in paragraph\n    Given a paragraph having <zero-or-more> hyperlinks\n     Then paragraph.hyperlinks has length <value>\n      And paragraph.hyperlinks contains only Hyperlink instances\n\n    Examples: Paragraph.hyperlinks cases\n      | zero-or-more | value |\n      | no           |   0   |\n      | one          |   1   |\n      | three        |   3   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Hyperlink-only content",
+      "description": "The paragraph's hyperlink collection must contain only hyperlinks.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 25,
+      "end_line": 25,
+      "evidence_quote": "And paragraph.hyperlinks contains only Hyperlink instances",
+      "kb_citations": []
+    },
+    {
+      "title": "Access to paragraph runs and hyperlinks",
+      "description": "Developers must be able to access both the runs and the hyperlinks within a paragraph.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 36,
+      "end_line": 36,
+      "evidence_quote": "Then paragraph.iter_inner_content() generates the paragraph runs and hyperlinks",
+      "kb_citations": []
+    },
+    {
+      "title": "Access to rendered page breaks",
+      "description": "Developers must be able to access the rendered page breaks in a paragraph. Paragraphs containing zero, one, or two rendered page breaks must provide zero, one, or two entries, respectively.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 40,
+      "end_line": 48,
+      "evidence_quote": "Given a paragraph having <zero-or-more> rendered page breaks\n     Then paragraph.rendered_page_breaks has length <value>\n      And paragraph.rendered_page_breaks contains only RenderedPageBreak instances\n\n    Examples: Paragraph.rendered_page_breaks cases\n      | zero-or-more | value |\n      | no           |   0   |\n      | one          |   1   |\n      | two          |   2   |",
+      "kb_citations": []
+    },
+    {
+      "title": "Rendered page-break-only content",
+      "description": "The paragraph's rendered page-break collection must contain only rendered page breaks.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 42,
+      "end_line": 42,
+      "evidence_quote": "And paragraph.rendered_page_breaks contains only RenderedPageBreak instances",
+      "kb_citations": []
+    },
+    {
+      "title": "Paragraph text includes run and hyperlink text",
+      "description": "Paragraph text must include the text of both its runs and its hyperlinks.",
+      "category": "functional",
+      "scope": "in",
+      "start_line": 53,
+      "end_line": 53,
+      "evidence_quote": "Then paragraph.text contains the text of both the runs and the hyperlinks",
+      "kb_citations": []
+    }
+  ],
+  "open_questions": []
+}

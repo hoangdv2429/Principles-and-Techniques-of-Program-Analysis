@@ -1,0 +1,176 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Calling comments.add_comment() on a Comments object with zero comments must return a comment whose comment_id is 0.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L12-L14",
+        "status": "active",
+        "title": "Initial comment identifier"
+      },
+      {
+        "description": "A comment created by comments.add_comment() must contain exactly one paragraph.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L13-L15",
+        "status": "active",
+        "title": "Initial comment paragraph"
+      },
+      {
+        "description": "The initial paragraph of a comment created by comments.add_comment() must have the style name \"CommentText\".",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L13-L16",
+        "status": "active",
+        "title": "Initial paragraph style"
+      },
+      {
+        "description": "Calling comments.add_comment() on an empty Comments object must increase its comment count to one.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L12-L17",
+        "status": "active",
+        "title": "Comment collection insertion"
+      },
+      {
+        "description": "After adding the first comment to an empty Comments object, comments.get(0) must return the newly created comment.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L12-L18",
+        "status": "active",
+        "title": "Comment retrieval by identifier"
+      },
+      {
+        "description": "Calling comments.add_comment(author=\"John Doe\", initials=\"JD\") must create a comment whose author is \"John Doe\".",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L23-L24",
+        "status": "active",
+        "title": "Author specified during creation"
+      },
+      {
+        "description": "Calling comments.add_comment(author=\"John Doe\", initials=\"JD\") must create a comment whose initials are \"JD\".",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L23-L25",
+        "status": "active",
+        "title": "Initials specified during creation"
+      },
+      {
+        "description": "Comment.add_paragraph() must return the newly appended final paragraph of the comment, whether called with text and style arguments or without them.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L30-L43",
+        "status": "active",
+        "title": "Return appended comment paragraph"
+      },
+      {
+        "description": "Calling comment.add_paragraph() on a default Comment object, with or without text and style arguments, must result in two paragraphs.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L29-L40",
+        "status": "active",
+        "title": "Paragraph count after addition"
+      },
+      {
+        "description": "Calling comment.add_paragraph(text, style) must set the returned paragraph's text to the supplied text.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L30-L32",
+        "status": "active",
+        "title": "Specified paragraph text"
+      },
+      {
+        "description": "Calling comment.add_paragraph(text, style) must set the returned paragraph's style to the supplied style.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L30-L33",
+        "status": "active",
+        "title": "Specified paragraph style"
+      },
+      {
+        "description": "Calling comment.add_paragraph() without text or style arguments must return a paragraph with empty text.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L39-L41",
+        "status": "active",
+        "title": "Default paragraph text"
+      },
+      {
+        "description": "Calling comment.add_paragraph() without text or style arguments must return a paragraph with the \"CommentText\" style.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L39-L42",
+        "status": "active",
+        "title": "Default paragraph style"
+      },
+      {
+        "description": "Calling run.add_picture() on a run created in a newly added comment paragraph must cause run.iter_inner_content() to yield a single Picture drawing.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L47-L51",
+        "status": "active",
+        "title": "Image insertion into a comment"
+      },
+      {
+        "description": "Assigning \"Jane Smith\" to comment.author must update the property so that reading it returns \"Jane Smith\".",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L56-L57",
+        "status": "active",
+        "title": "Update comment author"
+      },
+      {
+        "description": "Assigning \"JS\" to comment.initials must update the property so that reading it returns \"JS\".",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/python-docx--cmt-mutations.md#L62-L63",
+        "status": "active",
+        "title": "Update comment initials"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

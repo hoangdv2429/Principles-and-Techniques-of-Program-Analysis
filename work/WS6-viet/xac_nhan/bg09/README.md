@@ -1,5 +1,17 @@
 # BG-09 · Hồ sơ vận hành WS6
 
+**Trạng thái mới của lần resume sau 14:20 ngày 10/12:** PR #35 đã merge; gối đầu
+đã được Hoàng duyệt tại comment `7578243997`, không cần xin lại. Quyết định cũng
+yêu cầu giữ cấu hình cũ trong bwrap, không chuyển workspace-write. Các mô tả
+"chờ duyệt" và probe sandbox bên dưới là lịch sử của phiên trước, không còn là
+cửa chặn. `async_approval.json` và `async_activation.py` kiểm bằng chứng thật,
+hash đề xuất đã merge và hash adapter cũ; không sửa approval/giao thức gốc.
+
+Receipt G2 lô đầu đã được kiểm và nhập vào `receipts/main-machine/`; không cần
+sửa G2. Request tiếp theo: `requests/python-docx-b01-g4.json` và `.md`, đúng 10
+mutant/instance đã khoá. BA hiện có 11/14 feature done, một feature dở detail
+do capacity ở QA; dùng checkpoint/ledger thực tế để resume, không chạy lại stage done.
+
 **Tiếp tục 10/12 lúc 11 giờ:** đã fetch `origin/main` tới `2eaaf89` và kiểm các
 nhánh máy chính/PR #35; chưa thấy receipt G2 mới được công bố. Chỉ dẫn Hoàng lúc
 11:04 do Việt truyền đạt đã ghi nguồn trong `receipts/resume_20261210.json`.

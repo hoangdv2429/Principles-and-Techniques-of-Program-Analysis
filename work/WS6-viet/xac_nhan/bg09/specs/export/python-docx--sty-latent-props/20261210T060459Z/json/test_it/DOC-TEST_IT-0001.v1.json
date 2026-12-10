@@ -1,0 +1,260 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The read interface initially returns 99. The assignment operation updates the value consumed by the read interface, which subsequently returns 42.",
+        "input": "default_priority; assignment value 42.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent styles object with known defaults is available.",
+        "status": "active",
+        "steps": [
+          "Pass a default_priority read request to the property interface in design item 1.",
+          "Pass 42 to the assignment operation in design item 1.",
+          "Pass a default_priority read request to the property interface in design item 1 after the assignment."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The read interface initially returns 276. The assignment operation updates the value consumed by the read interface, which subsequently returns 240.",
+        "input": "load_count; assignment value 240.",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent styles object with known defaults is available.",
+        "status": "active",
+        "steps": [
+          "Pass a load_count read request to the property interface in design item 2.",
+          "Pass 240 to the assignment operation in design item 2.",
+          "Pass a load_count read request to the property interface in design item 2 after the assignment."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The read interface initially returns True. The assignment operation updates the value consumed by the read interface, which subsequently returns False.",
+        "input": "default_to_hidden; assignment value False.",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent styles object with known defaults is available.",
+        "status": "active",
+        "steps": [
+          "Pass a default_to_hidden read request to the property interface in design item 3.",
+          "Pass False to the assignment operation in design item 3.",
+          "Pass a default_to_hidden read request to the property interface in design item 3 after the assignment."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The read interface initially returns False. The assignment operation updates the value consumed by the read interface, which subsequently returns True.",
+        "input": "default_to_locked; assignment value True.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent styles object with known defaults is available.",
+        "status": "active",
+        "steps": [
+          "Pass a default_to_locked read request to the property interface in design item 4.",
+          "Pass True to the assignment operation in design item 4.",
+          "Pass a default_to_locked read request to the property interface in design item 4 after the assignment."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The read interface initially returns False. The assignment operation updates the value consumed by the read interface, which subsequently returns True.",
+        "input": "default_to_quick_style; assignment value True.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent styles object with known defaults is available.",
+        "status": "active",
+        "steps": [
+          "Pass a default_to_quick_style read request to the property interface in design item 5.",
+          "Pass True to the assignment operation in design item 5.",
+          "Pass a default_to_quick_style read request to the property interface in design item 5 after the assignment."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The read interface initially returns True. The assignment operation updates the value consumed by the read interface, which subsequently returns False.",
+        "input": "default_to_unhide_when_used; assignment value False.",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent styles object with known defaults is available.",
+        "status": "active",
+        "steps": [
+          "Pass a default_to_unhide_when_used read request to the property interface in design item 6.",
+          "Pass False to the assignment operation in design item 6.",
+          "Pass a default_to_unhide_when_used read request to the property interface in design item 6 after the assignment."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The receiving name interface returns Heading 1 unchanged to the caller.",
+        "input": "A name read request for that latent style.",
+        "item_id": "DOC-TEST_IT-0001#item.7",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A latent style with the known name Heading 1 is available.",
+        "status": "active",
+        "steps": [
+          "Pass a name read request from the caller to the latent_style.name interface in design item 7."
+        ],
+        "test_id": "TC-IT-0007",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The initial reads return None for A and 42 for B. The assignment operation supplies updated state to the read interface: A reads as 42 after assigning 42 and as 24 after assigning 24. Assigning None clears B's priority, and its subsequent read returns None.",
+        "input": "Priority assignments: A receives 42 and then 24; B receives None.",
+        "item_id": "DOC-TEST_IT-0001#item.8",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Latent style A has no priority set. Latent style B has priority set to 42.",
+        "status": "active",
+        "steps": [
+          "Pass a priority read request for A to the read interface in design item 8.",
+          "Pass a priority read request for B to the read interface in design item 8.",
+          "Pass 42 for A to the priority assignment operation in design item 8.",
+          "Pass a priority read request for A to the read interface in design item 8.",
+          "Pass 24 for A to the priority assignment operation in design item 8.",
+          "Pass a priority read request for A to the read interface in design item 8.",
+          "Pass None for B to the priority assignment operation in design item 8.",
+          "Pass a priority read request for B to the read interface in design item 8."
+        ],
+        "test_id": "TC-IT-0008",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Initial reads return None for A, True for B and False for C. The assignment operation supplies updated state to the read interface: A returns True after assigning True and False after assigning False. Assigning None removes A's setting, and its subsequent read returns None.",
+        "input": "Hidden assignments to A in order: True, False, None.",
+        "item_id": "DOC-TEST_IT-0001#item.9",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Latent style A has no hidden setting. Latent style B has hidden on. Latent style C has hidden off.",
+        "status": "active",
+        "steps": [
+          "Pass a hidden read request for A to the read interface in design item 9.",
+          "Pass a hidden read request for B to the read interface in design item 9.",
+          "Pass a hidden read request for C to the read interface in design item 9.",
+          "Pass True for A to the hidden assignment operation in design item 9.",
+          "Pass a hidden read request for A to the read interface in design item 9.",
+          "Pass False for A to the hidden assignment operation in design item 9.",
+          "Pass a hidden read request for A to the read interface in design item 9.",
+          "Pass None for A to the hidden assignment operation in design item 9.",
+          "Pass a hidden read request for A to the read interface in design item 9."
+        ],
+        "test_id": "TC-IT-0009",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Initial reads return None for A, True for B and False for C. The assignment operation supplies updated state to the read interface: A returns False after assigning False and True after assigning True. Assigning None removes A's setting, and its subsequent read returns None.",
+        "input": "Locked assignments to A in order: False, True, None.",
+        "item_id": "DOC-TEST_IT-0001#item.10",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Latent style A has no locked setting. Latent style B has locked on. Latent style C has locked off.",
+        "status": "active",
+        "steps": [
+          "Pass a locked read request for A to the read interface in design item 10.",
+          "Pass a locked read request for B to the read interface in design item 10.",
+          "Pass a locked read request for C to the read interface in design item 10.",
+          "Pass False for A to the locked assignment operation in design item 10.",
+          "Pass a locked read request for A to the read interface in design item 10.",
+          "Pass True for A to the locked assignment operation in design item 10.",
+          "Pass a locked read request for A to the read interface in design item 10.",
+          "Pass None for A to the locked assignment operation in design item 10.",
+          "Pass a locked read request for A to the read interface in design item 10."
+        ],
+        "test_id": "TC-IT-0010",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Initial reads return None for A, True for B and False for C. The assignment operation supplies updated state to the read interface: A returns True after assigning True and False after assigning False. Assigning None removes A's setting, and its subsequent read returns None.",
+        "input": "Quick_style assignments to A in order: True, False, None.",
+        "item_id": "DOC-TEST_IT-0001#item.11",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Latent style A has no quick_style setting. Latent style B has quick_style on. Latent style C has quick_style off.",
+        "status": "active",
+        "steps": [
+          "Pass a quick_style read request for A to the read interface in design item 11.",
+          "Pass a quick_style read request for B to the read interface in design item 11.",
+          "Pass a quick_style read request for C to the read interface in design item 11.",
+          "Pass True for A to the quick_style assignment operation in design item 11.",
+          "Pass a quick_style read request for A to the read interface in design item 11.",
+          "Pass False for A to the quick_style assignment operation in design item 11.",
+          "Pass a quick_style read request for A to the read interface in design item 11.",
+          "Pass None for A to the quick_style assignment operation in design item 11.",
+          "Pass a quick_style read request for A to the read interface in design item 11."
+        ],
+        "test_id": "TC-IT-0011",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "Initial reads return None for A, True for B and False for C. The assignment operation supplies updated state to the read interface: A returns False after the first assignment, True after the second assignment and False after the third assignment.",
+        "input": "Unhide_when_used assignments to A in order: False, True, False.",
+        "item_id": "DOC-TEST_IT-0001#item.12",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "Latent style A has no unhide_when_used setting. Latent style B has unhide_when_used on. Latent style C has unhide_when_used off.",
+        "status": "active",
+        "steps": [
+          "Pass an unhide_when_used read request for A to the read interface in design item 12.",
+          "Pass an unhide_when_used read request for B to the read interface in design item 12.",
+          "Pass an unhide_when_used read request for C to the read interface in design item 12.",
+          "Pass False for A to the unhide_when_used assignment operation in design item 12.",
+          "Pass an unhide_when_used read request for A to the read interface in design item 12.",
+          "Pass True for A to the unhide_when_used assignment operation in design item 12.",
+          "Pass an unhide_when_used read request for A to the read interface in design item 12.",
+          "Pass False for A to the unhide_when_used assignment operation in design item 12.",
+          "Pass an unhide_when_used read request for A to the read interface in design item 12."
+        ],
+        "test_id": "TC-IT-0012",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

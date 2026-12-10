@@ -1,0 +1,225 @@
+{
+  "items": [
+    {
+      "kind": "function",
+      "name": "Retrieve pending transaction information",
+      "description": "Accept a transaction ID and return pending transaction information corresponding to that transaction. Transaction ID format, response fields, missing-transaction behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.1"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve pending transactions",
+      "description": "Accept a caller-specified maximum number of results and return pending transactions without exceeding that maximum. Support retrieval for a specified account, in which case every returned transaction must belong to that account. Account format, maximum value range, ordering, response fields and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.2",
+        "DOC-SRS-0001#item.3"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Request blockchain status after a round",
+      "description": "Accept a specified block round and return blockchain status corresponding to a round after that round. Round bounds, status fields, waiting behavior, time limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.4"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve account information",
+      "description": "Accept a specified account and return information corresponding to that account. Allow the caller to specify information to exclude, including created application parameters, created asset parameters, or both together. Excluded information must be absent from the result. Account format, additional supported exclusions, response fields, input limits and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.5",
+        "DOC-SRS-0001#item.12",
+        "DOC-SRS-0001#item.13",
+        "DOC-SRS-0001#item.14",
+        "DOC-SRS-0001#item.15"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve block or block header",
+      "description": "Accept a block round number and return the block corresponding to that round. Allow the caller to request only its header; that result contains the corresponding header without the rest of the block. Round bounds, response fields, selection representation, unavailable-block behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.6",
+        "DOC-SRS-0001#item.7"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve asset",
+      "description": "Accept an asset identifier and return the asset corresponding to that identifier. Identifier format and bounds, response fields, missing-asset behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.8"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve application",
+      "description": "Accept an application identifier and return the application corresponding to that identifier. Identifier format and bounds, response fields, missing-application behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.9"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve application box",
+      "description": "Accept an application identifier and box name and return the box matching both. Identifier bounds, box name format and length, response fields, missing-box behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.10"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "List application boxes",
+      "description": "Accept an application identifier and caller-specified maximum number of results. Return boxes belonging to that application without exceeding the maximum. Identifier bounds, maximum value range, ordering, response fields and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.11"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve specified account asset information",
+      "description": "Accept a specified account and asset identifier and return information corresponding to that asset for that account. Input formats and bounds, response fields, behavior when the account has no corresponding asset information and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.16"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve specified account application information",
+      "description": "Accept a specified account and application identifier and return information corresponding to that application for that account. Input formats and bounds, response fields, behavior when the account has no corresponding application information and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.17"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve transaction proof",
+      "description": "Accept a specified round and transaction ID and return a transaction proof corresponding to both. Accept an explicit hash type and also accept omission of the hash type. Supported hash types, behavior when the hash type is omitted, input formats and bounds, proof representation, unavailable-proof behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.18",
+        "DOC-SRS-0001#item.19"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve light block header proof",
+      "description": "Accept a specified round and return a light block header proof corresponding to that round. Round bounds, proof representation, unavailable-proof behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.20"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve state proof",
+      "description": "Accept a specified round and return a state proof corresponding to that round. Round bounds, proof representation, unavailable-proof behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.21"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve block hash",
+      "description": "Accept a specified round and return the hash of the block for that round. Round bounds, hash representation, unavailable-block behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.22"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve ledger state delta",
+      "description": "Accept a specified round and return the ledger state delta corresponding to that round. Round bounds, delta representation, unavailable-delta behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.23"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Manage synchronization round",
+      "description": "Support setting the synchronization round to a caller-specified round, retrieving its current value, and unsetting a previously set synchronization round. After setting, the current value must equal the specified round; after unsetting, the synchronization round must no longer be set. Round bounds, operation response formats, the representation of an unset value, persistence scope and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.24",
+        "DOC-SRS-0001#item.25",
+        "DOC-SRS-0001#item.26"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Manage block timestamp offset",
+      "description": "Support setting the block timestamp offset to a caller-specified value and retrieving the current offset. After setting, retrieval must return the specified value. Offset units and range, operation response formats, persistence scope and error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.27",
+        "DOC-SRS-0001#item.28"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve transaction group ledger state delta",
+      "description": "Accept a transaction group identifier and return the ledger state delta corresponding to that transaction group. Identifier format and bounds, delta representation, unavailable-delta behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.29"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve transaction group ledger state deltas for a round",
+      "description": "Accept a specified round and return transaction group ledger state deltas corresponding to that round. Round bounds, result count limits, ordering, delta representation, unavailable-delta behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.30"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve pages of account asset information",
+      "description": "Retrieve account asset information using a caller-specified result limit, returning no more results than that limit. Accept a valid continuation token to retrieve a subsequent page corresponding to that continuation. Account selection details, limit range, token format and length, token provisioning, ordering, response fields, end-of-results behavior, invalid-token behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.31",
+        "DOC-SRS-0001#item.32"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve pages of account application information",
+      "description": "Retrieve account application information using a caller-specified result limit, returning no more results than that limit. Accept a valid continuation token to retrieve a subsequent page corresponding to that continuation. Allow the caller to include application parameters, which must then be present for the corresponding account application information. Account selection details, limit range, token format and length, token provisioning, ordering, response fields, behavior when inclusion is not requested, end-of-results behavior, invalid-token behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.33",
+        "DOC-SRS-0001#item.34",
+        "DOC-SRS-0001#item.35"
+      ],
+      "kb_citations": []
+    },
+    {
+      "kind": "function",
+      "name": "Retrieve block transaction identifiers",
+      "description": "Accept a specified block round and return transaction identifiers corresponding to the transactions in that block. Round bounds, identifier representation, ordering, result count limits, unavailable-block behavior and other error handling remain open.",
+      "realizes": [
+        "DOC-SRS-0001#item.36"
+      ],
+      "kb_citations": []
+    }
+  ],
+  "answers": []
+}

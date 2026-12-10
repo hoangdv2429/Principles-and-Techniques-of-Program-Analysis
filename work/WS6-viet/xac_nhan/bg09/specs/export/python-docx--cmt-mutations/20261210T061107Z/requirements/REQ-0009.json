@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0009",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--cmt-mutations.md#L29-L40",
+  "status": "active",
+  "text": "Calling comment.add_paragraph() on a default Comment object, with or without text and style arguments, must result in two paragraphs."
+}
