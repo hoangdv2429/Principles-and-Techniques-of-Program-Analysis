@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-10T14:57:26.181753+00:00",
-  "BA_complete": 11,
+  "timestamp": "2026-12-10T15:20:30.466161+00:00",
+  "BA_complete": 12,
   "BA_total": 14,
   "features": {
     "python-docx--cmt-mutations": {
@@ -151,30 +151,15 @@
       "halt": null
     },
     "algorand-sdk--v2indexerclient_responses": {
-      "complete": false,
-      "calls": 14,
+      "complete": true,
+      "calls": 16,
       "stages": {
         "brd": true,
         "srs": true,
         "basic": true,
-        "detail": false
+        "detail": true
       },
-      "halt": {
-        "feature": "algorand-sdk--v2indexerclient_responses",
-        "stage": "detail",
-        "attempt": 14,
-        "timestamp": "2026-12-10T07:00:29.108856+00:00",
-        "model": "gpt-6.1-sol",
-        "reasoning": "medium",
-        "task_sha256": "44841fd9dd1971546e780a667c6a311554558ec4996083c79ccc9619b4eeb41d",
-        "guard_sha256": "1d6e5f8d8d865f7326a40ad96d96eab6040db4866243aa45792249890cf306be",
-        "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
-        "reason": "model_call_failed",
-        "error": {
-          "type": "LLMError",
-          "message": "codex exec failed (rc=1): "
-        }
-      }
+      "halt": null
     }
   },
   "initial_complete": 20,
@@ -192,28 +177,28 @@
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G4_recheck"
+      "status": "ready_initial"
     },
     "python-docx-b02": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G4"
+      "status": "ready_G4_repair"
     },
     "python-docx-b03": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2"
+      "status": "waiting_G4"
     },
     "python-docx-b04": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2"
+      "status": "ready_G2_repair"
     },
     "algorand-sdk-b01": {
       "initial": {
@@ -245,8 +230,8 @@
     }
   },
   "quota": {
-    "timestamp": "2026-12-10T14:56:58.683Z",
-    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T14-56-19-01a26074-876c-73b3-8fe2-9f46417ff59a.jsonl",
+    "timestamp": "2026-12-10T14:57:39.459Z",
+    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T21-57-33-01a26075-a9f3-7c91-914a-510fad5b5915.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,

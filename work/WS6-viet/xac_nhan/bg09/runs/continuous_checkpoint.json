@@ -1,7 +1,31 @@
 {
-  "status": "blocked",
-  "timestamp": "2026-12-10T14:57:41.585631+00:00",
-  "pid": 2840604,
-  "error": "Previously archived raw logs missing; restore first: ['ba/algorand-sdk--v2indexerclient_responses/halt.json']",
-  "pid_exited": true
+  "status": "running_model_job",
+  "timestamp": "2026-12-10T15:20:30.470959+00:00",
+  "pid": 2860144,
+  "job": {
+    "job_id": "python-docx-b01-control-initial",
+    "batch": "python-docx-b01",
+    "arm": "control",
+    "stage": "initial",
+    "ids": [
+      "python-docx/features/sty-style-props.feature:51",
+      "python-docx/features/tbl-row-props.feature:40",
+      "python-docx/features/txt-parfmt-props.feature:89",
+      "python-docx/features/sct-section.feature:96",
+      "python-docx/features/cmt-props.feature:7"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b01-control-initial.tasks.jsonl",
+    "task_sha256": "f74c4e1db1cc3c1146bc1d1794f70cbc79cd8aa2278b871ed0c257e63d372eac",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b01-control-initial"
+  },
+  "batches": {
+    "python-docx-b01": "ready_initial",
+    "python-docx-b02": "ready_G4_repair",
+    "python-docx-b03": "waiting_G4",
+    "python-docx-b04": "ready_G2_repair",
+    "algorand-sdk-b01": "waiting_BA",
+    "algorand-sdk-b02": "waiting_BA",
+    "algorand-sdk-b03": "waiting_BA",
+    "algorand-sdk-b04": "waiting_BA"
+  }
 }
