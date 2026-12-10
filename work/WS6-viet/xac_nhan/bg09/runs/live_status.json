@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T15:40:53.208182+00:00",
+  "timestamp": "2026-12-10T15:41:43.862289+00:00",
   "BA_complete": 12,
   "BA_total": 14,
   "features": {
@@ -184,21 +184,21 @@
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2_after_G4"
+      "status": "waiting_G4_recheck"
     },
     "python-docx-b03": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2_after_G4"
+      "status": "waiting_G4_recheck"
     },
     "python-docx-b04": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2_recheck"
+      "status": "waiting_G4"
     },
     "algorand-sdk-b01": {
       "initial": {
