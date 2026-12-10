@@ -1,11 +1,7 @@
 {
   "status": "blocked",
-  "timestamp": "2026-12-10T08:40:19.211163+00:00",
+  "timestamp": "2026-12-10T08:40:22.107152+00:00",
   "pid": 2764728,
   "error": "Operator STOP; checkpoint preserved",
-  "feature_errors": {
-    "algorand-sdk--v2algodclient_responses": "BA feature reached frozen 20-call cap: algorand-sdk--v2algodclient_responses",
-    "algorand-sdk--v2indexerclient_paths": "BA QA/round checkpoint requires owner review: algorand-sdk--v2indexerclient_paths"
-  },
-  "batch_errors": {}
+  "pid_exited": true
 }
