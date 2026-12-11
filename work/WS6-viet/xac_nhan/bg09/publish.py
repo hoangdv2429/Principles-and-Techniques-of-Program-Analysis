@@ -36,8 +36,16 @@ def commit_push(label):
         raise RuntimeError('Publication only on ws6-viet')
     if git('diff','--cached','--name-only').stdout.strip():
         raise RuntimeError('Existing staged changes must be preserved')
-    from log_archive import refresh
+    from log_archive import refresh, load_manifest, GROUPS, LOGS
     refresh()
+    # Archives are local-only. Publish a small checksum receipt, never stage ZIPs.
+    rows=load_manifest()
+    write_json(HERE/'receipts/local_log_archive.json',dict(
+        timestamp=now(),raw_files=len(rows),raw_bytes=sum(r['bytes'] for r in rows),
+        local_only=True,baseline='receipts/log_archive_baseline.json',
+        files=[dict(path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=sha(p))
+               for p in [LOGS/'manifest.jsonl',*(LOGS/(g+'_logs.zip') for g in GROUPS)]],
+        note='Preserve local evidence until separately reviewed final handover; Git alone does not contain new raw logs.'))
     paths=git('ls-files','--cached','--others','--exclude-standard','-z','--',str(HERE.relative_to(ROOT))).stdout.split('\0')
     forbidden={'auth.json','codex-home','.env','.git','.masterba'}
     patterns=[rb'\bsk-[A-Za-z0-9_-]{30,}',rb'\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}',rb'-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----']

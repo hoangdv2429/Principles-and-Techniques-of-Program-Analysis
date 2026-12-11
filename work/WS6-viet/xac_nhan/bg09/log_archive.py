@@ -83,7 +83,76 @@ def verify(rows, directory=None):
                 if len(data)!=r["bytes"] or sha(data)!=r["sha256"]:
                     raise RuntimeError("Archive hash mismatch: "+n)
 
+def restore_baseline():
+    """Recover the removed tracked files from their immutable parent commit.
+
+    Never overwrite a local file or mix a newer archive set with older ZIPs.
+    Git blob IDs and byte lengths authenticate the original tracked contents.
+    """
+    index = HERE/"receipts/log_archive_baseline.json"
+    if not index.exists():
+        return 0
+    meta = json.loads(index.read_text())
+    commit = meta["source_commit"]
+    if meta["schema"] != "bg09-local-log-baseline/1" or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise RuntimeError("Invalid baseline reference")
+    rows = meta["files"]
+    archive_names = {"logs/manifest.jsonl", *("logs/"+g+"_logs.zip" for g in GROUPS)}
+    archive_rows = [r for r in rows if r["path"] in archive_names]
+    if len(archive_rows)!=4 or {r["path"] for r in archive_rows}!=archive_names:
+        raise RuntimeError("Incomplete baseline archive index")
+    def blob_id(data):
+        return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+    def checked_path(r):
+        name=r["path"]
+        p=HERE/name
+        if (name not in archive_names and not re.fullmatch(r"predictions/(?:[^/]+/)+workspaces/[^/]+\.log",name)) or any(a.is_symlink() for a in (p,*p.parents)):
+            raise RuntimeError("Unsafe baseline path: "+name)
+        return p
+    missing_archives=[r for r in archive_rows if not checked_path(r).is_file()]
+    if missing_archives:
+        for r in archive_rows:
+            p=checked_path(r)
+            if p.exists() and blob_id(p.read_bytes())!=r["git_blob_sha"]:
+                raise RuntimeError("Partial archive set contains newer data; preserve it and reconcile manually")
+    count=0
+    for r in rows:
+        p=checked_path(r)
+        if p.exists():
+            if not p.is_file():
+                raise RuntimeError("Non-file baseline path: "+r["path"])
+            continue
+        data=subprocess.check_output(["git","show",commit+":"+str(REL/r["path"])],cwd=ROOT)
+        if len(data)!=r["bytes"] or blob_id(data)!=r["git_blob_sha"]:
+            raise RuntimeError("Baseline Git blob mismatch: "+r["path"])
+        p.parent.mkdir(parents=True,exist_ok=True)
+        with p.open("xb") as out:
+            out.write(data)
+        count+=1
+    if count:
+        print("Restored",count,"local baseline files from",commit)
+    return count
+
+
+def require_live_logs():
+    """Fail closed rather than start with a missing attempt ledger or raw log."""
+    if not (HERE/"receipts/log_archive_baseline.json").exists():
+        return
+    rows=load_manifest()
+    if not rows:
+        raise RuntimeError("Local archive manifest absent; run log_archive.py --restore while stopped")
+    verify(rows)
+    reconcile_missing(rows, sorted(raw()))
+    for r in rows:
+        name=r["path"]
+        if name.endswith("/attempts.jsonl"):
+            p=LOGS/name
+            if not p.is_file():
+                raise RuntimeError("Missing BA ledger: "+name)
+
+
 def restore():
+    restore_baseline()
     rows = load_manifest()
     if not rows:
         raise RuntimeError("Manifest missing or empty")
@@ -184,11 +253,7 @@ AI-assisted packaging only; Viet reviews. No change to experimental protocol.
 IGNORE = """/*
 !/.gitignore
 !/README.md
-!/manifest.jsonl
 !/llm_calls.tsv
-!/ba_logs.zip
-!/generation_logs.zip
-!/operations_logs.zip
 """
 
 def install():
@@ -235,7 +300,12 @@ if __name__=="__main__":
     a.add_argument("--refresh",action="store_true",help="Repack local logs offline; worker must be stopped")
     args=p.parse_args()
     if args.install: install()
-    elif args.restore: restore()
+    elif args.restore:
+        with contextlib.ExitStack() as stack:
+            for n in ("continuous.lock","unattended_prepare.lock"):
+                fp=stack.enter_context((HERE/"runs"/n).open("a"))
+                fcntl.flock(fp,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            restore()
     elif args.refresh:
         with contextlib.ExitStack() as stack:
             for n in ("continuous.lock","unattended_prepare.lock"):

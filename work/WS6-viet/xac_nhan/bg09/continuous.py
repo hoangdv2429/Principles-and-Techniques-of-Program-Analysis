@@ -59,9 +59,19 @@ def publish_pending(requests,label):
         if r['stage'] in ('g2','g4') and receipt(dict(r,_request_name=p.name)):continue
         if not (HERE/'receipts/deliveries'/(p.stem+'.json')).exists():pending.append(p)
     if not pending:return False
-    commit=commit_push(label)
+    # Reuse the published request commit when only notification delivery is pending.
+    # All request inputs were included in the original handoff; no repeat push.
+    remote=git('rev-parse','--verify','origin/ws6-viet',check=False)
+    commit=remote.stdout.strip() if remote.returncode==0 else None
+    if commit:
+        for p in pending:
+            old=git('show',commit+':'+str(p.relative_to(ROOT)),check=False)
+            if old.returncode or old.stdout.encode()!=p.read_bytes():
+                commit=None
+                break
+    if commit is None:commit=commit_push(label)
     delivered=[deliver(p,commit) for p in pending]
-    if any(delivered):commit_push('record request delivery receipts')
+    # Delivery receipts are local until the next required handoff/end.
     return not all(delivered)
 
 
@@ -72,6 +82,8 @@ def main(once=False):
             try:fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError:raise RuntimeError('Another BG09 model/preparation worker is active')
         require_activation()
+        from log_archive import require_live_logs
+        require_live_logs()
         subprocess.run([sys.executable,'-B',str(HERE.parent/'preflight.py'),str(HERE.parent/'approval.json')],cwd=ROOT,check=True)
         if git('config','user.name').stdout.strip()!='viettt':raise RuntimeError('Expected Viet Git identity')
         # A previous worker predating these locks must be reconciled explicitly.
@@ -91,7 +103,7 @@ def main(once=False):
                 if p.returncode:raise RuntimeError('Existing runtime probe failed: '+project)
             write_json(HERE/'receipts'/('runtime_resume_'+str(time.time_ns())+'.json'),probes)
         schedule=effective_schedule();features=active_features(ba.read(HERE/'inputs/provenance.json'))
-        feature_errors={};batch_errors={};last_fetch=0;last_wait=None
+        feature_errors={};batch_errors={};last_fetch=0
         try:
             while time.time()<DEADLINE:
                 if (HERE/'runs/STOP').exists():raise RuntimeError('Operator STOP; checkpoint preserved')
@@ -123,15 +135,15 @@ def main(once=False):
                     except Exception as exc:
                         batch_errors[b['batch']]=str(exc);statuses[b['batch']]='blocked: '+str(exc)
                         event('batch_blocked',batch=b['batch'],error=str(exc))
-                delivery_pending=publish_pending(pending,'handoff ready gate requests')
                 report(statuses)
+                delivery_pending=publish_pending(pending,'handoff ready gate requests')
                 if once:
                     state('offline_plan_only',batches=statuses,model_jobs=jobs,feature_errors=feature_errors,batch_errors=batch_errors);return
                 # Ready executable jobs take priority, in effective schedule order.
                 if jobs:
                     j=jobs[0];state('running_model_job',job=j,batches=statuses)
                     result=execute(j)
-                    commit_push('checkpoint '+j['job_id']+' '+result['status'])
+                    event('local_checkpoint_only',job=j['job_id'],status=result['status'])
                     if result['status']=='blocked':batch_errors[j['batch']]=str(result.get('errors') or result.get('error'))
                     if result['status']=='quota' and not result.get('natural_resume_at'):
                         raise RuntimeError('Provider quota; checkpoint saved, natural reset time unavailable')
@@ -154,16 +166,15 @@ def main(once=False):
                     except Exception as exc:
                         # Provider/global infrastructure is a mandatory stop, not test failure.
                         raise RuntimeError('BA '+key+': '+str(exc)) from exc
-                    commit_push('checkpoint BA '+key)
+                    event('local_checkpoint_only',feature=key)
                     continue
                 waiting = delivery_pending or any(s.startswith('waiting_G') for s in statuses.values())
                 state('waiting_receipts' if waiting else 'no_remaining_legal_model_job',batches=statuses,
                       feature_errors=feature_errors,batch_errors=batch_errors)
-                signature=json.dumps([statuses,feature_errors,batch_errors,delivery_pending],sort_keys=True)
-                if signature!=last_wait:
-                    commit_push('save waiting checkpoint');last_wait=signature
-                if all(s=='both_arms_locked' for s in statuses.values()) and not delivery_pending:return
-                if not waiting:return
+                if (all(s=='both_arms_locked' for s in statuses.values()) and not delivery_pending) or not waiting:
+                    report(statuses)
+                    commit_push('completed local work round; terminal checkpoint')
+                    return
                 time.sleep(30)
             raise RuntimeError('Frozen generation cutoff reached')
         except Exception as exc:

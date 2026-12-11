@@ -43,4 +43,32 @@ class ArchiveRename(unittest.TestCase):
             p.write_bytes(b"old")
             with self.assertRaises(RuntimeError):
                 a.reconcile_missing(old,[("ba/other/halt.quota-resumed-123.json",p)])
+class BaselineRestore(unittest.TestCase):
+    def test_restore_without_overwrite_and_partial_newer_block(self):
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            here=root/"work/WS6-viet/xac_nhan/bg09"
+            logs=here/"logs"
+            logs.mkdir(parents=True)
+            (here/"receipts").mkdir()
+            payloads={"logs/manifest.jsonl":b"manifest",**{"logs/"+g+"_logs.zip":g.encode() for g in a.GROUPS},
+                      "predictions/jobs/j/workspaces/0000.log":b"workspace"}
+            def blob(data):
+                return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+            idx={"schema":"bg09-local-log-baseline/1","source_commit":"a"*40,
+                 "files":[{"path":n,"bytes":len(b),"git_blob_sha":blob(b)} for n,b in payloads.items()]}
+            (here/"receipts/log_archive_baseline.json").write_text(json.dumps(idx))
+            def show(args,**kw):
+                name=args[-1].split(":",1)[1]
+                return payloads[str(Path(name).relative_to(a.REL))]
+            with patch.object(a,"HERE",here),patch.object(a,"LOGS",logs),patch.object(a,"ROOT",root),patch.object(a.subprocess,"check_output",side_effect=show):
+                self.assertEqual(a.restore_baseline(),5)
+                self.assertEqual(a.restore_baseline(),0)
+                (logs/"manifest.jsonl").write_bytes(b"newer")
+                self.assertEqual(a.restore_baseline(),0)
+                (logs/"ba_logs.zip").unlink()
+                with self.assertRaisesRegex(RuntimeError,"newer data"):
+                    a.restore_baseline()
 if __name__=="__main__": unittest.main()
