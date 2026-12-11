@@ -88,3 +88,5 @@ và khi chưa ánh xạ đường dẫn feature Java trong archive. Đã sửa c
 Các bản chép session đầu lấy thêm session lân cận theo mtime; khi xuất BA,
 `export_ba.py` nối đúng một session bằng nội dung prompt và không cộng các bản
 chép lặp vào chi phí. Không thay đổi prompt, phản hồi hay artefact gốc.
+
+**11/12 resume fix (no new model calls):** machine-main confirmed all four python-docx full pools finished in [PR38 comment 7593133937](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7593133937). Local BRD `v2indexerclient_paths` interrupted by operator STOP after 3 completed calls, then duplicate intake CLI exits. Original log/ledger at d963d88, owner diagnosis [7591479345](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7591479345). Patch reuses verified identical intake and keeps remaining original BRD round budget, existing 20-call cap, native checkpoints and log history. Effective schedule already excludes only :55 and :95 under owner decision 7582074200; no additional exclusion. AI-assisted code; Viet runs offline checks and launches locally.
