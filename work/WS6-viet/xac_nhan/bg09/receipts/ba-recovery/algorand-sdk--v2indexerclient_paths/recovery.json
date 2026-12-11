@@ -1,0 +1,19 @@
+{
+  "feature": "algorand-sdk--v2indexerclient_paths",
+  "run_id": "RUN-0001",
+  "source": "work/WS6-viet/xac_nhan/bg09/specs/algorand-sdk--v2indexerclient_paths/projects/PRJ-001/runs/RUN-0001/checkpoint.json",
+  "checkpoint_sha256": "53f1fadf2510100f0e80710b9e33b7a58ff15f0ccba433d7d6b7ec48e5ba0aef",
+  "ledger_sha256": "3bba5c6cddb37a6582edfbb7eba60d3e084b66d822018499b2e2e05f72fba8c6",
+  "response_sha256": "7b478e2f3e93eb1a8d15d2418df1330ba2781dbdfd324f1eb850cec1b6a6d3f2",
+  "prior_calls": 3,
+  "prior_writer_rounds": 2,
+  "max_writer_rounds": 3,
+  "remaining_writer_rounds": 1,
+  "tokens_used": 123627,
+  "missing_native_end_files": [
+    "team-summary.json",
+    "team-tasks.json",
+    "mailbox.json"
+  ],
+  "note": "Recovered in memory from actual checkpoint; original tasks/mailbox unavailable. No synthetic native summary. Native resume starts remaining writer round with stored draft."
+}
