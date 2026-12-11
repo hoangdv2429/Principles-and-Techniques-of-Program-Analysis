@@ -20,7 +20,7 @@ Thước đo chính: Pass@1 và KillComplete@1 của benchmark Req2Test-Bench (t
 | RQ1 | Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? | E1, A+, DevBench |
 | RQ2 | Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? | E1 2 lượt, E2, y1-mo-rong |
 | RQ3 | Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? | E1, A+, cổng 4 |
-| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Aplus2, Aplus2r2, BG-09, BG-10 |
+| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Aplus2, Aplus2r2, BG-09, BG-10 |
 
 Giai đoạn cuối (08–28/12/2026): việc theo mã BG-01 đến BG-23 ở [`BAN_GIAO.md`](BAN_GIAO.md), cột trạng thái do Duy cập nhật.
 

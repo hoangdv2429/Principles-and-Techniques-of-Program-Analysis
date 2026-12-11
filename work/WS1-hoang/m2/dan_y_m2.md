@@ -3,7 +3,7 @@
 Người làm: Đỗ Việt Hoàng (WS1) · Ngày: 25/11/2026 · Trạng thái: AI soạn theo trao đổi với Hoàng, Hoàng đã duyệt mạch.
 Deck dựng theo dàn ý này: `bao-cao-tien-do-2-1TT-25-11-v4.pptx` (ngoài repo; v3, v4 sửa theo hai vòng góp ý giả lập giáo sư; bản cuối 25/11 thêm phần kiểm hậu thực nghiệm của Việt và sửa theo một bản đánh giá: thống nhất mức chắc chắn, RQ3/RQ4, ví dụ `*_paths`, đưa đối chiếu M2 vào luồng chính). Số trên slide lấy từ các file nguồn ghi ở cuối mỗi mục.
 
-> **Ghi chú 09/12/2026 (Duy điều phối, theo ý Hoàng):** tài liệu M2 giữ nguyên bản đã trình bày. "RQ4" trong file này là **RQ4 cũ** (truy vết ảnh hưởng của thay đổi yêu cầu trong chuỗi tài liệu, E3), đã bỏ. RQ4 hiện hành (chốt 07/12/2026) lấy kết quả E1+: so sánh test sinh ra khi có đặc tả UT (A+) và khi không có (A), trước và sau bộ kiểm chứng, kèm chi phí và đánh giá của 2 người phụ trách công cụ ở bộ phận. Xem `BAN_GIAO.md` BG-01.
+> **Ghi chú 09/12/2026 (Duy điều phối, theo ý Hoàng):** tài liệu M2 giữ nguyên bản đã trình bày. "RQ4" trong file này là **RQ4 cũ** (truy vết ảnh hưởng của thay đổi yêu cầu trong chuỗi tài liệu, E3), đã bỏ. RQ4 hiện hành (chốt 07/12/2026) lấy kết quả E1+: so sánh test sinh ra khi có đặc tả UT (A+) và khi không có (A), trước và sau bộ kiểm chứng, kèm chi phí và đánh giá của người phát triển công cụ ở bộ phận. Xem `BAN_GIAO.md` BG-01.
 
 ## Thông điệp xuyên suốt
 

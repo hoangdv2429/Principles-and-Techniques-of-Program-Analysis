@@ -80,7 +80,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
-| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn 2 người (07/12), chờ biên bản |
+| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12) |
 | BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
 | BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh 16/12, phân tích 20/12 | BG-08 gộp; máy chính chấm | |
 | BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | 23/12 | BG-09; Hoàng gửi gói và thu ý kiến | Hoàng chốt cách làm 07/12 |
@@ -107,10 +107,10 @@ Dùng bộ RQ này ở `README.md`, `PLAN.md` mục 5, related work, báo cáo, 
 | RQ1 | Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? | Tỷ lệ theo khâu, Pass@1 | E1, A+, DevBench |
 | RQ2 | Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? | Pass, KC, M1, chép lỗi, báo động giả | E1 2 lượt, E2, y1-mo-rong |
 | RQ3 | Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? | P(KC \| pass), AUC, mutant sống theo vùng | E1, A+, cổng 4 |
-| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và 2 người phụ trách công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | KC A, A+, A+ sau cổng; token, thời gian; Likert | Aplus2, Aplus2r2, BG-09, BG-10 |
+| RQ4 | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | KC A, A+, A+ sau cổng; token, thời gian; Likert | Aplus2, Aplus2r2, BG-09, BG-10 |
 
 - Duy sửa `README.md`, `PLAN.md`. Hiền sửa related work (bỏ "Khoảng trống → RQ4" cũ, nối khoảng trống mảng công nghiệp với RQ4 mới).
-- **Hoàng đã duyệt câu chữ RQ4 ngày 07/12** (bản trong bảng trên).
+- **Hoàng đã duyệt câu chữ RQ4 ngày 07/12, sửa đuôi ngày 09/12** (bản trong bảng trên: "người phát triển công cụ" thay "2 người phụ trách công cụ").
 - **Xong khi:** `grep -rn "RQ4" --include=*.md .` chỉ còn RQ4 mới.
 
 ### BG-02 · `EXPERIMENTS.md` (Duy)
@@ -176,7 +176,7 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 
 ### BG-07 · Khảo sát hiện trạng (Hào, Lưu)
 
-Cập nhật 07/12: công cụ là sản phẩm đang phát triển của bộ phận, nên chỉ phỏng vấn được **2 người** trực tiếp phụ trách công cụ. Hoàng đã phỏng vấn cả hai và sẽ bổ sung biên bản ẩn danh (gọi là P1, P2; không ghi tên). Hào và Lưu **không phỏng vấn thêm**, làm từ biên bản đó. Báo cáo ghi rõ chỉ có 2 người, không khái quát cho cả bộ phận.
+Cập nhật 09/12: công cụ là sản phẩm đang phát triển của bộ phận. Hoàng phỏng vấn **một buổi chung** ngày 09/12 với 2 người (gọi là P1, P2; không ghi tên): P1 là người phát triển công cụ và trả lời phần lớn câu hỏi; P2 tập trung vào kiểm thử giao diện và đề nghị nhóm làm việc với P1 về công cụ. Biên bản ẩn danh ở `work/WS1-hoang/phong_van/bien_ban_phong_van.md`; P1 đã đồng ý cho dùng (09/12). Hào và Lưu **không phỏng vấn thêm**, làm từ biên bản đó. Báo cáo ghi rõ chỉ có 1 buổi và nội dung về công cụ chủ yếu từ 1 người, không khái quát cho cả bộ phận.
 
 - **Hào:** mã hoá chủ đề từ biên bản của Hoàng, hình AS-IS và TO-BE. Đầu ra `work/WS4-hao/khao_sat/`.
   - Câu hỏi giảng viên gợi ý (để đối chiếu biên bản có trả lời được chưa; câu nào chưa có thì ghi lại, Hoàng hỏi bổ sung nếu được): ai viết đặc tả UT và mất bao lâu cho một màn hình hoặc module; tỷ lệ ca UT bị reviewer sửa; lỗi nào thường lọt qua UT; đặc tả UT do công cụ sinh đang được dùng thế nào; cần bằng chứng gì để tin test do agent sinh; chi phí chờ và token bao nhiêu là chấp nhận được.
@@ -211,10 +211,10 @@ Giao thức phải có:
 **Hoàng chốt 07/12:** RF, DD và mã của bộ phận thuộc NDA, nên không có pilot trên module thật. Thay bằng **đánh giá của người dùng bộ phận trên dữ liệu công khai**:
 
 - Sau BG-09, Hào chuẩn bị một gói từ kết quả lượt xác nhận trên repo mã nguồn mở: vài ca tiêu biểu gồm đặc tả UT, test sinh ra, báo cáo cổng 2 và cổng 4, kèm số tổng hợp (Pass, KC, cảnh báo, báo động giả, chi phí).
-- Hoàng gửi gói cho 2 người phụ trách công cụ ở bộ phận (P1, P2) và thu ý kiến. Thành viên khác không liên hệ bộ phận (mục 2).
+- Hoàng gửi gói cho người phát triển công cụ ở bộ phận (P1) và thu ý kiến. Thành viên khác không liên hệ bộ phận (mục 2).
 - Phiếu: Likert 5 mức (độ tin vào test có cổng, mức hữu ích của báo cáo cổng, chi phí chấp nhận được, khả năng đưa vào quy trình) và 3 câu hỏi mở (cổng nào nên giữ, ngưỡng chặn, cái gì còn thiếu để dùng thật).
 - Lưu tổng hợp phiếu; Việt trả lời câu hỏi kỹ thuật về lượt chạy. Đầu ra `work/WS4-hao/pilot/`.
-- Báo cáo gọi là "đánh giá của người dùng bộ phận trên benchmark công khai", không gọi là "triển khai tại doanh nghiệp". Ghi rõ chỉ có 2 người.
+- Báo cáo gọi là "đánh giá của người dùng bộ phận trên benchmark công khai", không gọi là "triển khai tại doanh nghiệp". Ghi rõ chỉ có 1 người đánh giá.
 - Ý kiến này được nêu trong biên bản ghi nhận Hoàng xin của bộ phận.
 
 Phần dưới là thiết kế pilot ban đầu, **không làm** vì NDA, giữ để tra cứu.
@@ -288,7 +288,7 @@ Bố cục: Abstract (150–250 từ) · Introduction (RQ1–RQ4, C1–C4) · Ba
 | Hào | BG-07 (mã hoá biên bản, AS-IS/TO-BE), 10 (chủ trì); chương 1, 6 (DevBench, pilot) |
 | Lưu | BG-07 (phiếu, hiện trạng), 10, 14; chương 1; ghép báo cáo Word |
 | Việt | BG-08, 09, 10, 22; chương 5.2, 6 (lượt xác nhận) |
-| Hoàng | BG-23; biên bản ghi nhận của bộ phận; biên bản phỏng vấn ẩn danh 2 người (BG-07); gửi gói BG-10 cho bộ phận và thu ý kiến; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
+| Hoàng | BG-23; biên bản ghi nhận của bộ phận; biên bản phỏng vấn ẩn danh (BG-07); gửi gói BG-10 cho bộ phận và thu ý kiến; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
 
 ## 6. Checklist viết số liệu (BG-12)
 
@@ -312,11 +312,11 @@ Giảng viên không thấy số bịa. Các lỗi nằm ở cách diễn giải
 - [x] Duy là collaborator có quyền Write trên GitHub, gộp được PR (kiểm 07/12).
 - [ ] Chuyển repo sang private cho tới khi xong BG-14. Ngày 07/12 repo đang **công khai**; giảng viên vẫn xem được nếu đã được mời làm collaborator.
 - [ ] Bật bảo vệ nhánh `main`: bắt buộc qua PR, không cho push thẳng (07/12 chưa bật).
-- [ ] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
+- [x] Gửi bản đánh giá gốc của giảng viên vào nhóm chat.
 - [x] Gộp commit có file này cùng bản sửa `AGENTS.md`, `PHAN_CONG.md` (`9f80033`).
-- [x] Phỏng vấn bộ phận: Hoàng đã phỏng vấn 2 người (07/12). Biên bản ẩn danh gửi Hào, Lưu sau.
+- [x] Phỏng vấn bộ phận: Hoàng đã phỏng vấn (09/12, một buổi chung). Biên bản ẩn danh đã có (`work/WS1-hoang/phong_van/`, P1 đồng ý 09/12).
 - [x] Chốt hình thức BG-10: người dùng bộ phận đánh giá kết quả BG-09 trên dữ liệu công khai (07/12).
-- [ ] Xin biên bản ghi nhận của bộ phận (Hoàng đi xin tối 07/12).
+- [x] Xin biên bản ghi nhận của bộ phận: Hoàng đã có (09/12). Bản gốc giữ ngoài repo, không commit.
 - [x] Trả lời BG-23 trong `DECISIONS.md` (07/12).
 
 ## 8. Checklist "đủ để nộp" và mốc 9
