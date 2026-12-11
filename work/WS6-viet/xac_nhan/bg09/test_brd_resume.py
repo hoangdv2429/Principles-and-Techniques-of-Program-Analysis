@@ -34,11 +34,15 @@ class Resume(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'differs'):
             reuse_intake(self.project,self.source,self.digest)
     def test_stop_no_native_checkpoint(self):
-        self.assertEqual(stopped_brd_args(self.project,self.logs,self.ledger,'feature'),['--rounds','1'])
+        with self.assertRaisesRegex(RuntimeError,'No validated BRD checkpoint'):
+            stopped_brd_args(self.project,self.logs,self.ledger,'feature')
     def test_stop_native_checkpoint(self):
         p=self.project/'runs'/'RUN-0001'/'checkpoint.json'
         p.parent.mkdir(parents=True)
         p.write_text(json.dumps(dict(stage='BRD',round=2)))
+        with self.assertRaisesRegex(RuntimeError,'Unrecognized orphan checkpoint'):
+            stopped_brd_args(self.project,self.logs,self.ledger,'feature')
+        (p.parent/'team-summary.json').write_text('{}')
         self.assertEqual(stopped_brd_args(self.project,self.logs,self.ledger,'feature'),['--resume','RUN-0001','--rounds','1'])
     def test_unrelated_failure_blocked(self):
         (self.logs/'01-brd.log').write_text('unexpected error')

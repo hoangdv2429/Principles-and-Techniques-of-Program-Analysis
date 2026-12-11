@@ -43,7 +43,14 @@ def append(record):
 
 class GuardedLLM(adapter.CodexLLM):
     def generate(self, *, system, user, output, tool_name):
-        before_call()
+        try:
+            before_call()
+        except RuntimeError as exc:
+            # Native writer/QA loops finalize an escalated run for LLMError.
+            # A STOP before the next actual call does not consume a ledger slot.
+            if str(exc).startswith(('Operator STOP','Frozen generation cutoff','Quota availability falls after')):
+                raise adapter.LLMError(str(exc)) from exc
+            raise
         if time.time() > datetime.fromisoformat('2026-12-16T23:59:00+07:00').timestamp():
             raise adapter.LLMError('BG09 generation cutoff reached; do not extend without Hoàng')
         if HALT.exists():
@@ -139,4 +146,5 @@ class GuardedLLM(adapter.CodexLLM):
 
 
 if __name__ == '__main__':
-    raise SystemExit(adapter.cli.main(sys.argv[1:],llm_factory=lambda model:GuardedLLM(model)))
+    from orphan_brd import run_cli
+    raise SystemExit(run_cli(adapter.cli.main,sys.argv[1:],lambda model:GuardedLLM(model),FEATURE,STAGE))

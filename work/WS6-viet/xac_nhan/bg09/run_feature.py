@@ -60,16 +60,20 @@ def stopped_brd_args(project, logs, ledger_path, key):
         round_no=cp.get('round')
         if type(round_no)!=int or not 1<=round_no<=writers:
             raise RuntimeError('Invalid native BRD checkpoint round')
+        if round_no!=writers:
+            raise RuntimeError('Native checkpoint trails actual writer calls; reconcile before resume')
+        if not (p.parent/'team-summary.json').exists():
+            if key!='algorand-sdk--v2indexerclient_paths' or p.parent.name!='RUN-0001':
+                raise RuntimeError('Unrecognized orphan checkpoint; no automatic recovery')
+            from orphan_brd import inspect_checkpoint
+            inspect_checkpoint(project,logs)
         remaining=3-round_no
         if remaining<1:
             raise RuntimeError('Original BRD round limit exhausted')
         return ['--resume',p.parent.name,'--rounds',str(remaining)]
-    remaining=3-writers
-    if remaining<1:
-        raise RuntimeError('Original BRD writer-round limit exhausted')
-    # No resumable native checkpoint: preserve the old workspace and receipts.
-    # The unfinished stage may use only its remaining writer rounds, with the same intake.
-    return ['--rounds',str(remaining)]
+    # The pinned CLI ignores --rounds without --resume. Do not create a new run
+    # or grant more rounds after an interrupted run without a usable draft.
+    raise RuntimeError('No validated BRD checkpoint; cannot safely resume within original rounds')
 
 
 def main(key):
