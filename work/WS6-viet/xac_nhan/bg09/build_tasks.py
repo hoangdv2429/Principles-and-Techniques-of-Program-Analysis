@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from effective_schedule import schedule, input_path
 
 HERE = Path(__file__).resolve().parent
 FROZEN = HERE.parent
@@ -11,7 +12,7 @@ ROOT = FROZEN.parents[2]
 
 
 def main(name):
-    batch = next(b for b in json.loads((FROZEN/'schedule.json').read_text()) if b['batch']==name)
+    batch = next(b for b in schedule() if b['batch']==name)
     features = list(dict.fromkeys(i.rsplit(':',1)[0] for i in batch['instances']))
     info = {r['feature']:r for r in json.loads((HERE/'inputs/provenance.json').read_text())}
     out = HERE/'inputs'/(name+'.Aplus.tasks.jsonl')
@@ -28,7 +29,7 @@ def main(name):
         project = ROOT/export['export']
         specs.append(f'{f}={project}:4')
         sources.append(dict(feature=f,receipt=str(receipt.relative_to(ROOT)),sha256=hashlib.sha256(receipt.read_bytes()).hexdigest()))
-    args = [sys.executable,'-B',str(ROOT/'tools/aplus/aplus_tasks.py'),str(HERE/'inputs'/(name+'.A.tasks.jsonl')),str(out),*specs]
+    args = [sys.executable,'-B',str(ROOT/'tools/aplus/aplus_tasks.py'),str(input_path(batch,'.A.tasks.jsonl')),str(out),*specs]
     p = subprocess.run(args,cwd=ROOT,text=True,capture_output=True)
     (HERE/'logs'/(name+'-build-tasks.log')).write_text(p.stdout+p.stderr)
     p.check_returncode()

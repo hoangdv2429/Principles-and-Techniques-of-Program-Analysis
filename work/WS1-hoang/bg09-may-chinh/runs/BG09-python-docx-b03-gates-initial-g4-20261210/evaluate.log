@@ -1,0 +1,46 @@
+== python-docx/th: 5 instance(s), 5 prediction(s)
+env: bringing up the default number of worker(s) for python-docx
+== env python-docx: environment e4ea72a4f in /home/linux_system/.req2test/envs/python-docx/e4ea72a4f (K=16)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 16 workers
+== env python-docx: environment e4ea72a4f is up and qualified (16 workers)
+execute: 5 instances, 0 already done, 5 to run on 5 worker(s)
+[1/1] python-docx/features/par-access-inner-content.feature:47 -> passed (1.2s/item)
+[1/1] python-docx/features/sct-section.feature:78 -> passed (1.4s/item)
+[1/1] python-docx/features/txt-font-props.feature:62 -> passed (1.3s/item)
+[1/1] python-docx/features/hdr-header-footer.feature:43 -> passed (1.3s/item)
+[1/1] python-docx/features/sct-section.feature:65 -> passed (1.4s/item)
+execute: worker 0: 1 instance(s), outcomes {'passed': 1}
+execute: worker 1: 1 instance(s), outcomes {'passed': 1}
+execute: worker 2: 1 instance(s), outcomes {'passed': 1}
+execute: worker 3: 1 instance(s), outcomes {'passed': 1}
+execute: worker 4: 1 instance(s), outcomes {'passed': 1}
+mutate: baseline of 5 passing instance(s)
+mutate: 5 passing instance(s), 50 G pairs, 0 already done, 50 to run
+mutate: worker 0: 4 pair(s), killed=4 survived=0 dropped=0, 14.3 s
+mutate: worker 1: 4 pair(s), killed=3 survived=1 dropped=0, 14.2 s
+mutate: worker 2: 3 pair(s), killed=3 survived=0 dropped=0, 6.7 s
+mutate: worker 3: 3 pair(s), killed=3 survived=0 dropped=0, 6.7 s
+mutate: worker 4: 3 pair(s), killed=3 survived=0 dropped=0, 6.6 s
+mutate: worker 5: 3 pair(s), killed=1 survived=2 dropped=0, 6.4 s
+mutate: worker 6: 3 pair(s), killed=3 survived=0 dropped=0, 6.6 s
+mutate: worker 7: 3 pair(s), killed=3 survived=0 dropped=0, 6.6 s
+mutate: worker 8: 3 pair(s), killed=2 survived=1 dropped=0, 6.6 s
+mutate: worker 9: 3 pair(s), killed=3 survived=0 dropped=0, 6.6 s
+mutate: worker 10: 3 pair(s), killed=2 survived=1 dropped=0, 6.6 s
+mutate: worker 11: 3 pair(s), killed=3 survived=0 dropped=0, 6.5 s
+mutate: worker 12: 3 pair(s), killed=3 survived=0 dropped=0, 6.6 s
+mutate: worker 13: 3 pair(s), killed=2 survived=1 dropped=0, 6.6 s
+mutate: worker 14: 3 pair(s), killed=2 survived=1 dropped=0, 6.7 s
+mutate: worker 15: 3 pair(s), killed=2 survived=1 dropped=0, 6.7 s
+python-docx/th: stages done in 78 s
+python-docx/th: pass 5/5, kill_complete 4/5, API F1 (passing) 0.800974025974026, coverage J (passing) 0.8254480677410664
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/BG09-python-docx-b03-gates-initial-g4-20261210/summary.json and /home/linux_system/.req2test/runs/BG09-python-docx-b03-gates-initial-g4-20261210/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+{"run_id": "BG09-python-docx-b03-gates-initial-g4-20261210", "rc": 0, "seconds": 78.7}
+python-docx/features/sct-section.feature:65 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}
+python-docx/features/txt-font-props.feature:62 complete warning= True {'killed': 2, 'survived': 8, 'dropped': 0, 'missing': 0}
+python-docx/features/hdr-header-footer.feature:43 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}
+python-docx/features/par-access-inner-content.feature:47 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}
+python-docx/features/sct-section.feature:78 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}

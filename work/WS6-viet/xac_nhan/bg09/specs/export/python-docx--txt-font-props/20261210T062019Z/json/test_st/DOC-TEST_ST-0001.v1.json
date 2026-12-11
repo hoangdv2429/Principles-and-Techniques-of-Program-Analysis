@@ -1,0 +1,780 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned value is None.",
+        "input": "Font.highlight_color",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has no highlighting.",
+        "status": "active",
+        "steps": [
+          "Read Font.highlight_color."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned value is YELLOW.",
+        "input": "Font.highlight_color",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has yellow highlighting.",
+        "status": "active",
+        "steps": [
+          "Read Font.highlight_color."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned value is BRIGHT_GREEN.",
+        "input": "Font.highlight_color",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has bright green highlighting.",
+        "status": "active",
+        "steps": [
+          "Read Font.highlight_color."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned value is YELLOW.",
+        "input": "YELLOW",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has no highlighting.",
+        "status": "active",
+        "steps": [
+          "Assign YELLOW to Font.highlight_color.",
+          "Read Font.highlight_color."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has yellow highlighting.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.highlight_color.",
+          "Read Font.highlight_color."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned value is BRIGHT_GREEN.",
+        "input": "BRIGHT_GREEN",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has bright green highlighting.",
+        "status": "active",
+        "steps": [
+          "Assign BRIGHT_GREEN to Font.highlight_color.",
+          "Read Font.highlight_color."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "Font.name",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has an unspecified typeface name.",
+        "status": "active",
+        "steps": [
+          "Read Font.name."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned value is 'Avenir Black'.",
+        "input": "Font.name",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has the typeface name 'Avenir Black'.",
+        "status": "active",
+        "steps": [
+          "Read Font.name."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned value is 'Avenir Black'.",
+        "input": "'Avenir Black'",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has an unspecified typeface name.",
+        "status": "active",
+        "steps": [
+          "Assign 'Avenir Black' to Font.name.",
+          "Read Font.name."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned value is 'Calibri'.",
+        "input": "'Calibri'",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has the typeface name 'Avenir Black'.",
+        "status": "active",
+        "steps": [
+          "Assign 'Calibri' to Font.name.",
+          "Read Font.name."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has the typeface name 'Avenir Black'.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.name.",
+          "Read Font.name."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "Font.size",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has an unspecified size.",
+        "status": "active",
+        "steps": [
+          "Read Font.size."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned value is 177800.",
+        "input": "Font.size",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has a size of 14 pt.",
+        "status": "active",
+        "steps": [
+          "Read Font.size."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The returned value is 177800.",
+        "input": "177800",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has an unspecified size.",
+        "status": "active",
+        "steps": [
+          "Assign 177800 to Font.size.",
+          "Read Font.size."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The returned value is 228600.",
+        "input": "228600",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has a size of 14 pt.",
+        "status": "active",
+        "steps": [
+          "Assign 228600 to Font.size.",
+          "Read Font.size."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "None",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has a size of 18 pt.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.size.",
+          "Read Font.size."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned object is a ColorFormat object.",
+        "input": "Font.color",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font is available through the public API.",
+        "status": "active",
+        "steps": [
+          "Access Font.color.",
+          "Inspect the type of the returned object."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The returned value is None.",
+        "input": "Font.underline",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has inherited underline.",
+        "status": "active",
+        "steps": [
+          "Read Font.underline."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The returned value is False.",
+        "input": "Font.underline",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has no underline.",
+        "status": "active",
+        "steps": [
+          "Read Font.underline."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The returned value is True.",
+        "input": "Font.underline",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has single underline.",
+        "status": "active",
+        "steps": [
+          "Read Font.underline."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The returned value is WD_UNDERLINE.DOUBLE.",
+        "input": "Font.underline",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has double underline.",
+        "status": "active",
+        "steps": [
+          "Read Font.underline."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "Both reads return True.",
+        "input": "True for each font",
+        "item_id": "DOC-TEST_ST-0001#item.22",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Assign True to Font.underline on the font with inherited underline.",
+          "Read that font's Font.underline.",
+          "Assign True to Font.underline on the font with single underline.",
+          "Read that font's Font.underline."
+        ],
+        "test_id": "TC-ST-0022",
+        "verifies": [
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "False for each font",
+        "item_id": "DOC-TEST_ST-0001#item.23",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Assign False to Font.underline on the font with inherited underline.",
+          "Read that font's Font.underline.",
+          "Assign False to Font.underline on the font with single underline.",
+          "Read that font's Font.underline."
+        ],
+        "test_id": "TC-ST-0023",
+        "verifies": [
+          "DOC-SRS-0001#item.23"
+        ]
+      },
+      {
+        "expected": "Both reads return None.",
+        "input": "None for each font",
+        "item_id": "DOC-TEST_ST-0001#item.24",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.underline on the font with inherited underline.",
+          "Read that font's Font.underline.",
+          "Assign None to Font.underline on the font with single underline.",
+          "Read that font's Font.underline."
+        ],
+        "test_id": "TC-ST-0024",
+        "verifies": [
+          "DOC-SRS-0001#item.24"
+        ]
+      },
+      {
+        "expected": "Both reads return WD_UNDERLINE.DOUBLE.",
+        "input": "WD_UNDERLINE.DOUBLE for each font",
+        "item_id": "DOC-TEST_ST-0001#item.25",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Assign WD_UNDERLINE.DOUBLE to Font.underline on the font with inherited underline.",
+          "Read that font's Font.underline.",
+          "Assign WD_UNDERLINE.DOUBLE to Font.underline on the font with single underline.",
+          "Read that font's Font.underline."
+        ],
+        "test_id": "TC-ST-0025",
+        "verifies": [
+          "DOC-SRS-0001#item.25"
+        ]
+      },
+      {
+        "expected": "Both reads return True.",
+        "input": "WD_UNDERLINE.SINGLE for each font",
+        "item_id": "DOC-TEST_ST-0001#item.26",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited underline and one with single underline.",
+        "status": "active",
+        "steps": [
+          "Assign WD_UNDERLINE.SINGLE to Font.underline on the font with inherited underline.",
+          "Read that font's Font.underline.",
+          "Assign WD_UNDERLINE.SINGLE to Font.underline on the font with single underline.",
+          "Read that font's Font.underline."
+        ],
+        "test_id": "TC-ST-0026",
+        "verifies": [
+          "DOC-SRS-0001#item.26"
+        ]
+      },
+      {
+        "expected": "Both properties return None.",
+        "input": "Font.subscript and Font.superscript",
+        "item_id": "DOC-TEST_ST-0001#item.27",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has inherited vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Read Font.subscript.",
+          "Read Font.superscript."
+        ],
+        "test_id": "TC-ST-0027",
+        "verifies": [
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.30"
+        ]
+      },
+      {
+        "expected": "Font.subscript returns True and Font.superscript returns False.",
+        "input": "Font.subscript and Font.superscript",
+        "item_id": "DOC-TEST_ST-0001#item.28",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has subscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Read Font.subscript.",
+          "Read Font.superscript."
+        ],
+        "test_id": "TC-ST-0028",
+        "verifies": [
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.31"
+        ]
+      },
+      {
+        "expected": "Font.subscript returns False and Font.superscript returns True.",
+        "input": "Font.subscript and Font.superscript",
+        "item_id": "DOC-TEST_ST-0001#item.29",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has superscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Read Font.subscript.",
+          "Read Font.superscript."
+        ],
+        "test_id": "TC-ST-0029",
+        "verifies": [
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "Both reads return True.",
+        "input": "True assigned to Font.subscript on each font",
+        "item_id": "DOC-TEST_ST-0001#item.30",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with subscript alignment.",
+        "status": "active",
+        "steps": [
+          "Assign True to Font.subscript on the font with inherited alignment.",
+          "Read that font's Font.subscript.",
+          "Assign True to Font.subscript on the font with subscript alignment.",
+          "Read that font's Font.subscript."
+        ],
+        "test_id": "TC-ST-0030",
+        "verifies": [
+          "DOC-SRS-0001#item.33"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "True assigned to Font.subscript on each font",
+        "item_id": "DOC-TEST_ST-0001#item.31",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with superscript alignment.",
+        "status": "active",
+        "steps": [
+          "Assign True to Font.subscript on the font with inherited alignment.",
+          "Read that font's Font.superscript.",
+          "Assign True to Font.subscript on the font with superscript alignment.",
+          "Read that font's Font.superscript."
+        ],
+        "test_id": "TC-ST-0031",
+        "verifies": [
+          "DOC-SRS-0001#item.34"
+        ]
+      },
+      {
+        "expected": "Both reads return True.",
+        "input": "True assigned to Font.superscript on each font",
+        "item_id": "DOC-TEST_ST-0001#item.32",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with superscript alignment.",
+        "status": "active",
+        "steps": [
+          "Assign True to Font.superscript on the font with inherited alignment.",
+          "Read that font's Font.superscript.",
+          "Assign True to Font.superscript on the font with superscript alignment.",
+          "Read that font's Font.superscript."
+        ],
+        "test_id": "TC-ST-0032",
+        "verifies": [
+          "DOC-SRS-0001#item.35"
+        ]
+      },
+      {
+        "expected": "Both reads return False.",
+        "input": "True assigned to Font.superscript on each font",
+        "item_id": "DOC-TEST_ST-0001#item.33",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with subscript alignment.",
+        "status": "active",
+        "steps": [
+          "Assign True to Font.superscript on the font with inherited alignment.",
+          "Read that font's Font.subscript.",
+          "Assign True to Font.superscript on the font with subscript alignment.",
+          "Read that font's Font.subscript."
+        ],
+        "test_id": "TC-ST-0033",
+        "verifies": [
+          "DOC-SRS-0001#item.36"
+        ]
+      },
+      {
+        "expected": "Both reads return None.",
+        "input": "False assigned to Font.subscript on each font",
+        "item_id": "DOC-TEST_ST-0001#item.34",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with subscript alignment.",
+        "status": "active",
+        "steps": [
+          "Assign False to Font.subscript on the font with inherited alignment.",
+          "Read that font's Font.subscript.",
+          "Assign False to Font.subscript on the font with subscript alignment.",
+          "Read that font's Font.subscript."
+        ],
+        "test_id": "TC-ST-0034",
+        "verifies": [
+          "DOC-SRS-0001#item.37"
+        ]
+      },
+      {
+        "expected": "Both reads return None.",
+        "input": "False assigned to Font.superscript on each font",
+        "item_id": "DOC-TEST_ST-0001#item.35",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two independent fonts are available: one with inherited vertical alignment and one with superscript alignment.",
+        "status": "active",
+        "steps": [
+          "Assign False to Font.superscript on the font with inherited alignment.",
+          "Read that font's Font.superscript.",
+          "Assign False to Font.superscript on the font with superscript alignment.",
+          "Read that font's Font.superscript."
+        ],
+        "test_id": "TC-ST-0035",
+        "verifies": [
+          "DOC-SRS-0001#item.38"
+        ]
+      },
+      {
+        "expected": "Font.subscript remains True.",
+        "input": "False assigned to Font.superscript",
+        "item_id": "DOC-TEST_ST-0001#item.36",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has subscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Assign False to Font.superscript.",
+          "Read Font.subscript."
+        ],
+        "test_id": "TC-ST-0036",
+        "verifies": [
+          "DOC-SRS-0001#item.39"
+        ]
+      },
+      {
+        "expected": "Font.superscript remains True.",
+        "input": "False assigned to Font.subscript",
+        "item_id": "DOC-TEST_ST-0001#item.37",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has superscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Assign False to Font.subscript.",
+          "Read Font.superscript."
+        ],
+        "test_id": "TC-ST-0037",
+        "verifies": [
+          "DOC-SRS-0001#item.40"
+        ]
+      },
+      {
+        "expected": "Font.subscript returns None.",
+        "input": "None assigned to Font.subscript",
+        "item_id": "DOC-TEST_ST-0001#item.38",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has subscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.subscript.",
+          "Read Font.subscript."
+        ],
+        "test_id": "TC-ST-0038",
+        "verifies": [
+          "DOC-SRS-0001#item.41"
+        ]
+      },
+      {
+        "expected": "Font.subscript returns None.",
+        "input": "None assigned to Font.superscript",
+        "item_id": "DOC-TEST_ST-0001#item.39",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has subscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.superscript.",
+          "Read Font.subscript."
+        ],
+        "test_id": "TC-ST-0039",
+        "verifies": [
+          "DOC-SRS-0001#item.42"
+        ]
+      },
+      {
+        "expected": "Font.superscript returns None.",
+        "input": "None assigned to Font.superscript",
+        "item_id": "DOC-TEST_ST-0001#item.40",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has superscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.superscript.",
+          "Read Font.superscript."
+        ],
+        "test_id": "TC-ST-0040",
+        "verifies": [
+          "DOC-SRS-0001#item.43"
+        ]
+      },
+      {
+        "expected": "Font.superscript returns None.",
+        "input": "None assigned to Font.subscript",
+        "item_id": "DOC-TEST_ST-0001#item.41",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A font has superscript vertical alignment.",
+        "status": "active",
+        "steps": [
+          "Assign None to Font.subscript.",
+          "Read Font.superscript."
+        ],
+        "test_id": "TC-ST-0041",
+        "verifies": [
+          "DOC-SRS-0001#item.44"
+        ]
+      },
+      {
+        "expected": "Every listed property is applied in both inherited-setting conditions.",
+        "input": "True for each property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+        "item_id": "DOC-TEST_ST-0001#item.42",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "For each listed property, independent runs are available with inherited settings of enabled and disabled.",
+        "status": "active",
+        "steps": [
+          "For each property and each inherited setting, assign True to the selected run property.",
+          "For each resulting run, inspect whether the selected property is applied through its public behavior."
+        ],
+        "test_id": "TC-ST-0042",
+        "verifies": [
+          "DOC-SRS-0001#item.45"
+        ]
+      },
+      {
+        "expected": "Every listed property is disabled in both inherited-setting conditions.",
+        "input": "False for each property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+        "item_id": "DOC-TEST_ST-0001#item.43",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "For each listed property, independent runs are available with inherited settings of enabled and disabled.",
+        "status": "active",
+        "steps": [
+          "For each property and each inherited setting, assign False to the selected run property.",
+          "For each resulting run, inspect whether the selected property is disabled through its public behavior."
+        ],
+        "test_id": "TC-ST-0043",
+        "verifies": [
+          "DOC-SRS-0001#item.46"
+        ]
+      },
+      {
+        "expected": "Every listed property is enabled where its inherited setting is enabled and disabled where its inherited setting is disabled.",
+        "input": "True followed by None for each property: all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, web_hidden.",
+        "item_id": "DOC-TEST_ST-0001#item.44",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "For each listed property, independent runs are available with inherited settings of enabled and disabled.",
+        "status": "active",
+        "steps": [
+          "For each property and each inherited setting, assign True to the selected run property.",
+          "For each run, assign None to the selected property.",
+          "For each resulting run, inspect the selected property's effective behavior."
+        ],
+        "test_id": "TC-ST-0044",
+        "verifies": [
+          "DOC-SRS-0001#item.47"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

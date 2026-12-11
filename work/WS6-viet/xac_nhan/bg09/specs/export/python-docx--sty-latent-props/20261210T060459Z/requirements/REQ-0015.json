@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0015",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-latent-props.md#L56-L64",
+  "status": "active",
+  "text": "The latent_style.priority property shall support assignment of 42 when unset, replacement of 42 with 24, and clearing of 42 by assigning None. Reading the property after each assignment shall return the assigned value."
+}

@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0021",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-latent-props.md#L88-L99",
+  "status": "active",
+  "text": "The latent_style.locked property shall support assignment of False when unset, True when off, and None when on. Reading the property after each assignment shall return the assigned value."
+}

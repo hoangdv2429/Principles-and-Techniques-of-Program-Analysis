@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-12-10T15:30:45.661165+00:00",
+  "job": {
+    "job_id": "python-docx-b04-gates-g2",
+    "batch": "python-docx-b04",
+    "arm": "gates",
+    "stage": "g2",
+    "ids": [
+      "python-docx/features/cmt-mutations.feature:7"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-gates-g2.tasks.jsonl",
+    "task_sha256": "c4e8515da26d264e9db726844dfe587a06d43857a78f75697f4f67a21e441e78",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-g2"
+  },
+  "round": 1,
+  "rc": 0,
+  "seconds": 54.862985372543335,
+  "launches": [
+    {
+      "timestamp": "2026-12-10T15:29:50.808057+00:00",
+      "argv": [
+        "/home/recollector/work/.venv/bin/python",
+        "/home/recollector/work/tools/overnight/drive.py",
+        "Aplus",
+        "--tasks",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-gates-g2.tasks.jsonl",
+        "-o",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-g2",
+        "--workers",
+        "1",
+        "--model-name",
+        "codex-0.161.0_gpt-6.1-sol_high_plus_Aplus",
+        "--env",
+        "CODEX_HOME",
+        "--bind",
+        "/home/recollector/work/codex-home",
+        "--allow",
+        "chatgpt.com",
+        "--allow",
+        "auth.openai.com",
+        "--allow",
+        "api.openai.com",
+        "--timeout",
+        "1800",
+        "--",
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--model",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "web_search=disabled",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.hooks=false",
+        "--dangerously-bypass-approvals-and-sandbox",
+        "--skip-git-repo-check",
+        "-"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "01a26093-39f1-7bd2-befc-7a95422ddab0",
+      "instance_id": "python-docx/features/cmt-mutations.feature:7",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b04-gates-g2/sessions/rollout-2026-12-10T15-29-51-01a26093-39f1-7bd2-befc-7a95422ddab0.jsonl",
+      "sha256": "6a28ca2efb62a2c4ccb4f4419d2e3df71347170d606343b3129c8fd13012a6a9"
+    }
+  ],
+  "prior_generation_sessions": 33,
+  "generator_sha256": "112e552ce14ac241a138d34e164226f728d7eaa6a836751abae9cf303bffff7d",
+  "driver_sha256": "13923180ebefa7062735fabdbb5ae5a24dc0a5dae3eb60a6e704d1e9d406eb49",
+  "adapter_sha256": "22e06fb8127f1e09e8272e0b4dd93ee958ad828726b5384ae137682ec59c5870",
+  "prediction_sha256": "db3310c121978c05790081b491302b4d0dfc3460097f07d050841e01926307dd"
+}

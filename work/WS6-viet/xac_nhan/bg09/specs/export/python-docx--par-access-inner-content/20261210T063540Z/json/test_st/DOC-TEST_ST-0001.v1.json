@@ -1,0 +1,113 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The accessible sequence is run 'First', hyperlink 'Second', run 'Third', hyperlink 'Fourth'. Both runs and both hyperlinks are accessible.",
+        "input": "The mixed-content paragraph.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a document with a paragraph containing, in order, run 'First', hyperlink 'Second', run 'Third', and hyperlink 'Fourth'.",
+        "status": "active",
+        "steps": [
+          "Access the paragraph's differentiated content through the developer interface.",
+          "Read the accessible content entries in sequence.",
+          "Access the runs represented in the content.",
+          "Access the hyperlinks represented in the content."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The paragraph with zero rendered page breaks indicates absence. The paragraphs with one and two rendered page breaks each indicate presence.",
+        "input": "Each of the three paragraphs.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has three paragraphs containing respectively zero, one, and two rendered page breaks.",
+        "status": "active",
+        "steps": [
+          "Request the rendered page-break presence indication for each paragraph.",
+          "Read each returned indication."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The collections contain respectively zero, one, and three entries. Every hyperlink in each paragraph is represented exactly once, and every collection entry is a hyperlink.",
+        "input": "Each of the three paragraphs.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has three paragraphs containing respectively zero, one, and three distinct hyperlinks, together with ordinary runs.",
+        "status": "active",
+        "steps": [
+          "Access each paragraph's hyperlink collection through the developer interface.",
+          "Count the entries in each collection.",
+          "Inspect the identity and type of every entry."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The collections contain respectively zero, one, and two entries. Every rendered page break in each paragraph is represented exactly once, and every collection entry is a rendered page break.",
+        "input": "Each of the three paragraphs.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has three paragraphs containing respectively zero, one, and two distinct rendered page breaks, together with ordinary text.",
+        "status": "active",
+        "steps": [
+          "Access each paragraph's rendered page-break collection through the developer interface.",
+          "Count the entries in each collection.",
+          "Inspect the identity and type of every entry."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The paragraph text includes 'RunAlpha', 'RunGamma', 'LinkBeta', and 'LinkDelta', so the text of every run and every hyperlink is included.",
+        "input": "The mixed-content paragraph.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A developer has a paragraph containing runs with text 'RunAlpha' and 'RunGamma' and hyperlinks with text 'LinkBeta' and 'LinkDelta'.",
+        "status": "active",
+        "steps": [
+          "Access the paragraph text through the developer interface.",
+          "Check the returned text for each run's text.",
+          "Check the returned text for each hyperlink's text."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

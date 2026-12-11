@@ -1,0 +1,160 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b03-g2.json",
+    "sha256": "1b5d8d355cc2315e7b11108ffdbf4093420fcf0731cc2b69a11fd61da4a0f41d"
+  },
+  "run_id": "BG09-python-docx-b03-gates-initial-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b03",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-initial.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b03-g2.ids",
+    "--run-id",
+    "BG09-python-docx-b03-gates-initial-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "37e630cb6bfb4b6bc8ae1433ea9e66f24d8bb59a200f8238273954864a7b4fba",
+      "actual": "37e630cb6bfb4b6bc8ae1433ea9e66f24d8bb59a200f8238273954864a7b4fba"
+    },
+    "ids": {
+      "expected": "c2eb6a9f9fd0d89aa36cb3f503550a1098fdecd0f2ee7382ffb279e00dfbb252",
+      "actual": "c2eb6a9f9fd0d89aa36cb3f503550a1098fdecd0f2ee7382ffb279e00dfbb252"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "f46805de522efa74db40dbea0aecb9b5df48f57be9163943c56f43085933780c",
+      "actual": "f46805de522efa74db40dbea0aecb9b5df48f57be9163943c56f43085933780c"
+    },
+    "static_output": {
+      "expected": "84b2ba5affe39556d17c1789aef1bc4a5b9d2f426b554d816a701ed2a3a02395",
+      "actual": "84b2ba5affe39556d17c1789aef1bc4a5b9d2f426b554d816a701ed2a3a02395"
+    }
+  },
+  "start_utc": "2026-12-10T15:01:00Z",
+  "end_utc": "2026-12-10T15:01:52Z",
+  "seconds": 52.2,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 5,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/sct-section.feature:65",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.74,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/section_start_type.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "rties # features/_bench_item.feature:1\n  In order to discover and modify document section behaviors\n  As a developer using python-docx\n  I need a way to get and set the properties of a section\n  Scenario Outline: Get section start type -- @1.1 Section start types  # features/_bench_item.feature:12\n    Given a section having start type CONTINUOUS                        # features/steps/section_start_type.py:26\n    Then the reported section start type is CONTINUOUS                  # features/steps/section_start_type.py:33\n\n  Scenario Outline: Get section start type -- @1.2 Section start types  # features/_bench_item.feature:13\n    Given a section having start type NEW_COLUMN                        # features/steps/section_start_type.py:26\n    Then the reported section start type is NEW_COLUMN                  # features/steps/section_start_type.py:33\n\n  Scenario Outline: Get section start type -- @1.3 Section start types  # features/_bench_item.feature:14\n    Given a section having start type NEW_PAGE                          # features/steps/section_start_type.py:26\n    Then the reported section start type is NEW_PAGE                    # features/steps/section_start_type.py:33\n\n  Scenario Outline: Get section start type -- @1.4 Section start types  # features/_bench_item.feature:15\n    Given a section having start type EVEN_PAGE                         # features/steps/section_start_type.py:26\n    Then the reported section start type is EVEN_PAGE                   # features/steps/section_start_type.py:33\n\n  Scenario Outline: Get section start type -- @1.5 Section start types  # features/_bench_item.feature:16\n    Given a section having start type ODD_PAGE                          # features/steps/section_start_type.py:26\n    Then the reported section start type is ODD_PAGE                    # features/steps/section_start_type.py:33\n\n1 feature passed, 0 failed, 0 skipped\n5 scenarios passed, 0 failed, 0 skipped\n10 steps passed, 0 failed, 0 skipped\nTook 0min 0.088s\n"
+    },
+    {
+      "instance_id": "python-docx/features/txt-font-props.feature:62",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.69,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/font_size.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Get or set font properties # features/_bench_item.feature:1\n  In order to customize the character formatting of text in a document\n  As a python-docx developer\n  I need a set of read/write properties on the Font object\n  Scenario Outline: Set font size -- @1.1 font.size post-assignment values  # features/_bench_item.feature:13\n    Given a font of size unspecified                                        # features/steps/font_size.py:12\n    When I assign 177800 to font.size                                       # features/steps/font_size.py:27\n    Then font.size is 177800                                                # features/steps/font_size.py:32\n\n  Scenario Outline: Set font size -- @1.2 font.size post-assignment values  # features/_bench_item.feature:14\n    Given a font of size 14 pt                                              # features/steps/font_size.py:12\n    When I assign 228600 to font.size                                       # features/steps/font_size.py:27\n    Then font.size is 228600                                                # features/steps/font_size.py:32\n\n  Scenario Outline: Set font size -- @1.3 font.size post-assignment values  # features/_bench_item.feature:15\n    Given a font of size 18 pt                                              # features/steps/font_size.py:12\n    When I assign None to font.size                                         # features/steps/font_size.py:27\n    Then font.size is None                                                  # features/steps/font_size.py:32\n\n1 feature passed, 0 failed, 0 skipped\n3 scenarios passed, 0 failed, 0 skipped\n9 steps passed, 0 failed, 0 skipped\nTook 0min 0.021s\n"
+    },
+    {
+      "instance_id": "python-docx/features/hdr-header-footer.feature:43",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.63,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/header_image.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Header and footer behaviors # features/_bench_item.feature:1\n  In order to control the appearance of page headers and footers\n  As a developer using python-docx\n  I need properties and methods on _Header and _Footer objects\n  Scenario: _Header allows image insertion                   # features/_bench_item.feature:6\n    Given a _Run object from a header as run                 # features/steps/header_image.py:10\n    When I call run.add_picture()                            # features/steps/header_image.py:17\n    Then I can't detect the image but no exception is raised # features/steps/header_image.py:24\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n3 steps passed, 0 failed, 0 skipped\nTook 0min 0.051s\n"
+    },
+    {
+      "instance_id": "python-docx/features/par-access-inner-content.feature:47",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.69,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/par_access_inner_content.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Access paragraph inner-content including hyperlinks # features/_bench_item.feature:1\n  In order to extract paragraph content with high-fidelity\n  As a developer using python-docx\n  I need to access differentiated paragraph content in document order\n  Scenario: Paragraph.text contains both run-text and hyperlink-text          # features/_bench_item.feature:6\n    Given a paragraph having three hyperlinks                                 # features/steps/par_access_inner_content.py:8\n    Then paragraph.text contains the text of both the runs and the hyperlinks # features/steps/par_access_inner_content.py:17\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n2 steps passed, 0 failed, 0 skipped\nTook 0min 0.019s\n"
+    },
+    {
+      "instance_id": "python-docx/features/sct-section.feature:78",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.68,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/section_start_type.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Access and change section properties # features/_bench_item.feature:1\n  In order to discover and modify document section behaviors\n  As a developer using python-docx\n  I need a way to get and set the properties of a section\n  Scenario Outline: Set section start type -- @1.1 Section start types  # features/_bench_item.feature:13\n    Given a section having start type CONTINUOUS                        # features/steps/section_start_type.py:22\n    When I set the section start type to NEW_PAGE                       # features/steps/section_start_type.py:33\n    Then the reported section start type is NEW_PAGE                    # features/steps/section_start_type.py:40\n\n  Scenario Outline: Set section start type -- @1.2 Section start types  # features/_bench_item.feature:14\n    Given a section having start type NEW_PAGE                          # features/steps/section_start_type.py:22\n    When I set the section start type to ODD_PAGE                       # features/steps/section_start_type.py:33\n    Then the reported section start type is ODD_PAGE                    # features/steps/section_start_type.py:40\n\n  Scenario Outline: Set section start type -- @1.3 Section start types  # features/_bench_item.feature:15\n    Given a section having start type NEW_COLUMN                        # features/steps/section_start_type.py:22\n    When I set the section start type to None                           # features/steps/section_start_type.py:33\n    Then the reported section start type is NEW_PAGE                    # features/steps/section_start_type.py:40\n\n1 feature passed, 0 failed, 0 skipped\n3 scenarios passed, 0 failed, 0 skipped\n9 steps passed, 0 failed, 0 skipped\nTook 0min 0.049s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}

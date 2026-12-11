@@ -1,0 +1,65 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g4",
+  "point": "after-g4",
+  "batch": "python-docx-b03",
+  "project": "python-docx",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b03-gates-after-g4-g4-20261210",
+  "instances": [
+    "python-docx/features/txt-font-props.feature:62"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-g4-repaired-sample.jsonl",
+    "sha256": "63174dc7a1832ae7ce1831c9d8172a46ed55a98e0fbd3fad0e71a57d87f0a04f"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b03-g4-after-g4.ids",
+    "sha256": "f383d7102a68da4404c1a0109a6fdfd0f194be63e7638342c44275beab3cc7e0"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-I",
+    "work/WS1-hoang/bg09-may-chinh/slice_eval.py",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-g4-repaired-sample.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b03-g4-after-g4.ids",
+    "--sample",
+    "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "--run-id",
+    "BG09-python-docx-b03-gates-after-g4-g4-20261210",
+    "--receipt",
+    "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b03-gates-after-g4-g4-20261210/receipt_g4.json"
+  ],
+  "sampled_mutant_ids": {
+    "python-docx/features/txt-font-props.feature:62": [
+      "70d52ee0c70bac4b",
+      "5e5b07c1e864f15d",
+      "f1b761df57dbd096",
+      "8105264f8910ee34",
+      "f233852c9b13c911",
+      "eb1b516e488f771e",
+      "84e63665a83c5452",
+      "c4436f16a0f09ccd",
+      "235f5d0b63217923",
+      "f8ffddfbe41adc1e"
+    ]
+  },
+  "note": "Exactly frozen S_i, not full mutation. Return outcome per pair and survivor location/diff if warning."
+}

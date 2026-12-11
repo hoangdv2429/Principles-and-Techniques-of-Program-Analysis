@@ -1,0 +1,246 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "For the latent styles object with known defaults, reading default_priority shall return 99.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L12-L17",
+        "status": "active",
+        "title": "Read default priority"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading load_count shall return 276.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L12-L18",
+        "status": "active",
+        "title": "Read load count"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_hidden shall return True.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L12-L19",
+        "status": "active",
+        "title": "Read default hidden setting"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_locked shall return False.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L12-L20",
+        "status": "active",
+        "title": "Read default locked setting"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_quick_style shall return False.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L12-L21",
+        "status": "active",
+        "title": "Read default quick style setting"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_unhide_when_used shall return True.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L12-L22",
+        "status": "active",
+        "title": "Read default unhide setting"
+      },
+      {
+        "description": "Assigning 42 to latent_styles.default_priority shall make the property return 42.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L26-L32",
+        "status": "active",
+        "title": "Set default priority"
+      },
+      {
+        "description": "Assigning 240 to latent_styles.load_count shall make the property return 240.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L26-L33",
+        "status": "active",
+        "title": "Set load count"
+      },
+      {
+        "description": "Assigning False to latent_styles.default_to_hidden shall make the property return False.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L26-L34",
+        "status": "active",
+        "title": "Set default hidden setting"
+      },
+      {
+        "description": "Assigning True to latent_styles.default_to_locked shall make the property return True.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L26-L35",
+        "status": "active",
+        "title": "Set default locked setting"
+      },
+      {
+        "description": "Assigning True to latent_styles.default_to_quick_style shall make the property return True.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L26-L36",
+        "status": "active",
+        "title": "Set default quick style setting"
+      },
+      {
+        "description": "Assigning False to latent_styles.default_to_unhide_when_used shall make the property return False.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L26-L37",
+        "status": "active",
+        "title": "Set default unhide setting"
+      },
+      {
+        "description": "The latent_style.name property shall return the latent style's known name.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L41-L42",
+        "status": "active",
+        "title": "Read latent style name"
+      },
+      {
+        "description": "Reading latent_style.priority shall return None when no priority is set and 42 when the priority is set to 42.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L46-L52",
+        "status": "active",
+        "title": "Read latent style priority"
+      },
+      {
+        "description": "The latent_style.priority property shall support assignment of 42 when unset, replacement of 42 with 24, and clearing of 42 by assigning None. Reading the property after each assignment shall return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L56-L64",
+        "status": "active",
+        "title": "Set latent style priority"
+      },
+      {
+        "description": "Reading latent_style.hidden shall return True for an on setting, False for an off setting, and None when no setting exists.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L68-L75",
+        "status": "active",
+        "title": "Read latent style hidden setting"
+      },
+      {
+        "description": "Reading latent_style.locked shall return True for an on setting, False for an off setting, and None when no setting exists.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L68-L78",
+        "status": "active",
+        "title": "Read latent style locked setting"
+      },
+      {
+        "description": "Reading latent_style.quick_style shall return True for an on setting, False for an off setting, and None when no setting exists.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L68-L81",
+        "status": "active",
+        "title": "Read latent style quick style setting"
+      },
+      {
+        "description": "Reading latent_style.unhide_when_used shall return True for an on setting, False for an off setting, and None when no setting exists.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L68-L84",
+        "status": "active",
+        "title": "Read latent style unhide setting"
+      },
+      {
+        "description": "The latent_style.hidden property shall support assignment of True when unset, False when on, and None when off. Reading the property after each assignment shall return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L88-L96",
+        "status": "active",
+        "title": "Set latent style hidden setting"
+      },
+      {
+        "description": "The latent_style.locked property shall support assignment of False when unset, True when off, and None when on. Reading the property after each assignment shall return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L88-L99",
+        "status": "active",
+        "title": "Set latent style locked setting"
+      },
+      {
+        "description": "The latent_style.quick_style property shall support assignment of True when unset, False when on, and None when off. Reading the property after each assignment shall return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L88-L102",
+        "status": "active",
+        "title": "Set latent style quick style setting"
+      },
+      {
+        "description": "The latent_style.unhide_when_used property shall support assignment of False when unset, True when off, and False when on. Reading the property after each assignment shall return the assigned value.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/python-docx--sty-latent-props.md#L88-L105",
+        "status": "active",
+        "title": "Set latent style unhide setting"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

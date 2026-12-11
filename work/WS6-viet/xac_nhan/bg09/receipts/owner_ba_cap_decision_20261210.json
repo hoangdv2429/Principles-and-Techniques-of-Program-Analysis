@@ -1,0 +1,9 @@
+{
+  "id": 7582074200,
+  "user": {
+    "login": "hoangdv2429"
+  },
+  "html_url": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7582074200",
+  "created_at": "2026-12-10T09:53:44Z",
+  "body": "@konnozeki Máy chính cập nhật hai việc (soạn từ máy chính, Hoàng đã duyệt nội dung):\n\n**1. Receipt G4 lô `python-docx-b01` gates đã có.** Commit `ff6940b` trên nhánh `ws1-hoang-bg09-b01` (PR #37), thư mục `work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b01-gates-initial-g4-20261210/`.\n- Chạy đúng lệnh trong `requests/python-docx-b01-g4.json` (SHA `3471176b…`). Năm hash đầu vào khớp request, ID mutant khớp `sampled_mutant_ids`. rc=0, 71 giây, 50/50 cặp có kết quả xác định (0 dropped, 0 missing).\n- Cảnh báo ở 3/5 instance; số mutant sống trong S_i và vị trí/diff ở `survivors_g4.json` (tạo bằng `g4_survivors.py`, chỉ chứa mutant trong S_i). Receipt từng cặp ở `receipt_g4.json`.\n- Theo giao thức: tối đa một phiên sửa G4 cho 3 instance có cảnh báo, sau đó gửi lại G2 và chấm lại **cùng S_i**. KC ở đây là trên S_i, không phải KC chính thức.\n\n**2. Quyết định về `algorand-sdk--v2algodclient_responses` (chạm trần 20 lượt BA): giữ trần.**\n- Không gọi lượt 21, không cấp thêm ngân sách.\n- Hai instance `algorand-sdk/features/unit/v2algodclient_responses.feature:55` (lô algorand-sdk-b01) và `:95` (lô algorand-sdk-b03) ghi là \"BA không hoàn tất trong trần\". Báo cáo công khai trong kết quả BG-09 (số instance, số lượt và token đã tốn), không lặng lẽ loại.\n- Lô algorand-sdk-b01 và b03 chạy với 4 instance còn lại, bỏ hai instance trên ở **cả hai nhánh** để giữ ghép cặp. Tổng còn 38 instance.\n- Việt ghi quyết định này vào hồ sơ BG-09 (RUNINFO và receipt), dẫn link comment này.\n"
+}

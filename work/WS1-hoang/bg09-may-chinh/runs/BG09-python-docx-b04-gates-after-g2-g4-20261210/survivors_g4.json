@@ -1,0 +1,322 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-python-docx-b04-gates-after-g2-g4-20261210",
+ "receipt_sha256": "c55e2015935d99c0e92693af3968deb16ad3a0c93b4bb2460a954386448370d4",
+ "manifest_digest": "0fb0ae453e006b5302be6b338707a00ff6712cb273438d873a6de22467a8f18c",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:29",
+   "warning": true,
+   "survived": 10,
+   "survivors": [
+    {
+     "mutant_id": "a23a24043d6a31c2",
+     "file": "src/docx/opc/oxml.py",
+     "start": [
+      237,
+      9
+     ],
+     "end": [
+      237,
+      46
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/oxml.py:237\n+++ b/src/docx/opc/oxml.py:237\n-return self.findall(qn(\"ct:Override\"))\n+return None\n"
+    },
+    {
+     "mutant_id": "556df2c75186dc52",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      62,
+      9
+     ],
+     "end": [
+      62,
+      83
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:62\n+++ b/src/docx/opc/pkgreader.py:62\n-return _SerializedRelationships.load_from_xml(source_uri.baseURI, rels_xml)\n+return None\n"
+    },
+    {
+     "mutant_id": "9041769ffab7147d",
+     "file": "src/docx/opc/oxml.py",
+     "start": [
+      50,
+      21
+     ],
+     "end": [
+      50,
+      21
+     ],
+     "operator": "ArithmeticOperator",
+     "diff": "--- a/src/docx/opc/oxml.py:50\n+++ b/src/docx/opc/oxml.py:50\n-%\n+*\n"
+    },
+    {
+     "mutant_id": "d3775bf667e8ef9b",
+     "file": "src/docx/__init__.py",
+     "start": [
+      38,
+      16
+     ],
+     "end": [
+      38,
+      17
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/docx/__init__.py:38\n+++ b/src/docx/__init__.py:38\n-==\n+!=\n"
+    },
+    {
+     "mutant_id": "ae739be9691d7065",
+     "file": "src/docx/styles/styles.py",
+     "start": [
+      39,
+      13
+     ],
+     "end": [
+      39,
+      42
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/styles/styles.py:39\n+++ b/src/docx/styles/styles.py:39\n-return StyleFactory(style_elm)\n+return None\n"
+    },
+    {
+     "mutant_id": "3566398e42f51fd7",
+     "file": "src/docx/opc/package.py",
+     "start": [
+      107,
+      9
+     ],
+     "end": [
+      107,
+      55
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/package.py:107\n+++ b/src/docx/opc/package.py:107\n-return self.part_related_by(RT.OFFICE_DOCUMENT)\n+return None\n"
+    },
+    {
+     "mutant_id": "73640068b69555e7",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      55,
+      9
+     ],
+     "end": [
+      55,
+      28
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:55\n+++ b/src/docx/opc/pkgreader.py:55\n-return tuple(sparts)\n+return None\n"
+    },
+    {
+     "mutant_id": "14ff9fee7cdee6e6",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      164,
+      9
+     ],
+     "end": [
+      164,
+      26
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:164\n+++ b/src/docx/opc/pkgreader.py:164\n-return self._srels\n+return None\n"
+    },
+    {
+     "mutant_id": "61170c4cc909ca91",
+     "file": "src/docx/opc/package.py",
+     "start": [
+      53,
+      37
+     ],
+     "end": [
+      53,
+      38
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/docx/opc/package.py:53\n+++ b/src/docx/opc/package.py:53\n-is\n+is not\n"
+    },
+    {
+     "mutant_id": "75af6995fd964f1c",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      254,
+      9
+     ],
+     "end": [
+      254,
+      20
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:254\n+++ b/src/docx/opc/pkgreader.py:254\n-return srels\n+return None\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "python-docx/features/cmt-mutations.feature:7",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:151",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+   "warning": true,
+   "survived": 1,
+   "survivors": [
+    {
+     "mutant_id": "57cf2746e14cc08b",
+     "file": "src/docx/enum/base.py",
+     "start": [
+      66,
+      9
+     ],
+     "end": [
+      66,
+      21
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/enum/base.py:66\n+++ b/src/docx/enum/base.py:66\n-return member\n+return None\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-props.feature:63",
+   "warning": true,
+   "survived": 9,
+   "survivors": [
+    {
+     "mutant_id": "f233852c9b13c911",
+     "file": "src/docx/opc/oxml.py",
+     "start": [
+      137,
+      9
+     ],
+     "end": [
+      137,
+      35
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/oxml.py:137\n+++ b/src/docx/opc/oxml.py:137\n-return self.get(\"PartName\")\n+return None\n"
+    },
+    {
+     "mutant_id": "8a8608fb2ba40237",
+     "file": "src/docx/opc/oxml.py",
+     "start": [
+      38,
+      5
+     ],
+     "end": [
+      38,
+      46
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/oxml.py:38\n+++ b/src/docx/opc/oxml.py:38\n-return etree.fromstring(text, oxml_parser)\n+return None\n"
+    },
+    {
+     "mutant_id": "9bd3c352d46aa9ad",
+     "file": "src/docx/opc/rel.py",
+     "start": [
+      145,
+      9
+     ],
+     "end": [
+      145,
+      41
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/rel.py:145\n+++ b/src/docx/opc/rel.py:145\n-return cast(\"Part\", self._target)\n+return None\n"
+    },
+    {
+     "mutant_id": "90077bc7f7d386b3",
+     "file": "src/docx/oxml/xmlchemy.py",
+     "start": [
+      381,
+      13
+     ],
+     "end": [
+      381,
+      49
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/oxml/xmlchemy.py:381\n+++ b/src/docx/oxml/xmlchemy.py:381\n-return obj.find(qn(self._nsptagname))\n+return None\n"
+    },
+    {
+     "mutant_id": "a773209670539da6",
+     "file": "src/docx/opc/part.py",
+     "start": [
+      73,
+      9
+     ],
+     "end": [
+      73,
+      33
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/part.py:73\n+++ b/src/docx/opc/part.py:73\n-return self._content_type\n+return None\n"
+    },
+    {
+     "mutant_id": "dcc44931edbf44ba",
+     "file": "src/docx/opc/phys_pkg.py",
+     "start": [
+      83,
+      9
+     ],
+     "end": [
+      83,
+      51
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/phys_pkg.py:83\n+++ b/src/docx/opc/phys_pkg.py:83\n-return self._zipf.read(pack_uri.membername)\n+return None\n"
+    },
+    {
+     "mutant_id": "7a36d14d86591b57",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      117,
+      9
+     ],
+     "end": [
+      117,
+      21
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:117\n+++ b/src/docx/opc/pkgreader.py:117\n-return ct_map\n+return None\n"
+    },
+    {
+     "mutant_id": "b378aaf7df156bfb",
+     "file": "src/docx/opc/part.py",
+     "start": [
+      204,
+      9
+     ],
+     "end": [
+      204,
+      36
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/part.py:204\n+++ b/src/docx/opc/part.py:204\n-return cls.default_part_type\n+return None\n"
+    },
+    {
+     "mutant_id": "893ee9cef26debd6",
+     "file": "src/docx/opc/packuri.py",
+     "start": [
+      59,
+      9
+     ],
+     "end": [
+      59,
+      39
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/packuri.py:59\n+++ b/src/docx/opc/packuri.py:59\n-return posixpath.split(self)[1]\n+return None\n"
+    }
+   ]
+  }
+ ]
+}

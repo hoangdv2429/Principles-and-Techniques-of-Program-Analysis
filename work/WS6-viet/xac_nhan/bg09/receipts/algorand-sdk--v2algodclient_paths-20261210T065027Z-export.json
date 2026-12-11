@@ -1,0 +1,1222 @@
+{
+  "timestamp": "20261210T065027Z",
+  "feature": "algorand-sdk--v2algodclient_paths",
+  "export": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z",
+  "files": [
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/intake/algorand-sdk--v2algodclient_paths.md",
+      "sha256": "a6d4fa4f8c77614bf28b8f155d389c76c7be07f631e06586d8ca311c5f801ae2"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+      "sha256": "05f7898df6e18e9ec009a665a27e08cb92f2214c4096fd62e9ddc6218b784737"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/brd/DOC-BRD-0001.v1.json",
+      "sha256": "8cc9f7f734118c955b83b0a95fc35064e18f54d68631ca3b38cfa9655bdcd009"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+      "sha256": "41f2f2437d327793a74dee4c27b11c5afbedbb783aa506b7542562ecb823b924"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/srs/DOC-SRS-0001.v1.json",
+      "sha256": "96e0f6070ba0775cf731a85652ebf63adcd0fca7cc9e168d473d316a52c1577a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/test_it/DOC-TEST_IT-0001.v1.json",
+      "sha256": "1f55ac8614ff558f3453205d3ec9759872b887b97d7e5b33e66226855579eaa3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/test_st/DOC-TEST_ST-0001.v1.json",
+      "sha256": "c36d0f1f382e7ebe608438b73951908c03c070edb1e4d38eae4605a4d1e6af1d"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/json/test_ut/DOC-TEST_UT-0001.v1.json",
+      "sha256": "674295e920378bb2194d71c9984df837befcdd8111d1717762ae5904bc3e5768"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/project.json",
+      "sha256": "52649d710c4ee606c6efe68d451ee3f2d60040b8b038bd0cdf3e23f1cc157df3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/questions/Q-0001.json",
+      "sha256": "f6f9bec95689d493f320480b81335fd58b549a50ea4218a2e82546f5d9a19e26"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0001.json",
+      "sha256": "942174cf7ec431ffc4782f816c264264b1e4da09a9b6409a9cc6589663a756b1"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0002.json",
+      "sha256": "e418d895279d9f02a61fadd91494561d4655d59333a53dd01ca8f17f331dfdcc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0003.json",
+      "sha256": "8087094329259cd79c69bed163d82e8b4236ef7426ed9d108ee1f3a758d13692"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0004.json",
+      "sha256": "bcdce5c6031474bdf685c42076ac347f74a11f4943a5f13c6041025aedf7ce70"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0005.json",
+      "sha256": "9aac723c9f0ceecfe8171c383ee80d68ec1c1db2441d93d52502700c7d65c7c8"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0006.json",
+      "sha256": "b06df802a83d7a6fa23167fcb9ce2f67c49e4aac15035aca8e270d62d60bde4a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0007.json",
+      "sha256": "081fc4cbd53633c4fb010b9d0a60a92a6481ce1ed6e0bb5f932196c8dcc19c29"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0008.json",
+      "sha256": "5020a4cf2ee2deaec2a6949d8613129d537009c54f2b29814b248b03d5e6d842"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0009.json",
+      "sha256": "b17be63523907d04aa28ddd950494f753183edacf013feed66708928956b516a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0010.json",
+      "sha256": "0f54d3f916fd8267b7459a45ed294791eb7576a2c950e144791a837d55244261"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0011.json",
+      "sha256": "9367d315dc701a39568be06837f7459d2190bc2d2bd746be0a4a7eec88aa4e29"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0012.json",
+      "sha256": "c8173debb59ebb5293c7caa91ca94662cea631d3cbf94b4c610e910b9bec7eff"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0013.json",
+      "sha256": "e6414faa7a2c5afdfd82e10aa1547b5b28467b0b80d02eaa81b6155a5291cdc6"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0014.json",
+      "sha256": "1cf2d40f6d7df5a7df632703d3008d489670c1f0a35636bd39701ea4ac3fdfba"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0015.json",
+      "sha256": "22f433846c7c92fd0bb6b51644e65a97abef02b0c0ba0f8213a370d97f2bc912"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0016.json",
+      "sha256": "4fac1a84314f0c6c47f245406a9a10a99d24d0fec640a8c1de409dd9b9480f96"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0017.json",
+      "sha256": "7f4f084a1219baf33d45eb82f150751437462792065cc3abed65835cb1d04935"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0018.json",
+      "sha256": "4f0a5545dac325e15dc4ebc56631c9d7de878eadd6c3f1645d85fb8112fed7ee"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0019.json",
+      "sha256": "b041bea6b32291ced2d306565a2a1b520e1033320a9c95b4c74791e35dafd731"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0020.json",
+      "sha256": "58b92bbcda900975e4856f4638aeb92898f29bbf1b29808eb40cbf75e9f99b0b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0021.json",
+      "sha256": "0d6535191916bb4eb06f100115be1f077999d3245bec50c17e0d497d5ec706e3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0022.json",
+      "sha256": "f48ce13cf3472a84253b015593396e24d081d596bb30fdffb9ac5e7d65bd7490"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0023.json",
+      "sha256": "4f5c39fb10163cf08e2f8ffa85f191ffcca156129dfea2590e12e3fa4c01782a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0024.json",
+      "sha256": "dd810ead68b11402b672327a3071b13fbeacf78c5a7ade5a605b1b4ce59b2570"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0025.json",
+      "sha256": "f1de9b7eb9746b992d5a77a533b6a49c44c6865d78b079d24291a95de5d9bab1"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0026.json",
+      "sha256": "abcce7ecc0d76e27c0486bd588b97c50cc5da2f2317a1c79e9dbbd876978fa5f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0027.json",
+      "sha256": "42961145157cd92fb865ffd66f47cea8ffea0df5a2f8dc13b6261bd4ad5c5b9e"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0028.json",
+      "sha256": "9840777770116449147b1b941c1790fcbc1dc7cc6314264f44dbe6a72299b61e"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0029.json",
+      "sha256": "c51a69803c90d0d52f77edffe56b2781d9715100ddbc2ce86cf1ea22344c570b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0030.json",
+      "sha256": "f5a08f38b2dd89297ae49195bb01c72f30f0d3b081d8bab82f8452131270b47b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0031.json",
+      "sha256": "e0a066a0b54827845141c50179505117769e558db58dc2494e7d3206b66b7324"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0032.json",
+      "sha256": "4d30eae2db9994d639bdaa27c337d381d974b49d8d0a2a4006e05fe62784f157"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0033.json",
+      "sha256": "5bcb8dfdbaa3f1758180c6f658b983c90e8fa0e83fa55174cf80fa43f2509040"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/requirements/REQ-0034.json",
+      "sha256": "5a4a0490b2c35be6db4fa47159132f0fe5e04dbad85c0e692218c11000f983e5"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/checkpoint.json",
+      "sha256": "ca2369e5817c43da03bed09f40f42ea7a6f24accbaf6d8ee98b1a5e2e1e2195c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/mailbox.json",
+      "sha256": "7d8a78f0b9aff927c73e47a75c85319a4795ff73017de432609d1619b7fb4afb"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/team-summary.json",
+      "sha256": "10debc6397a4d60f54c318b5c0339e4871b3ffba2153250900b3417f9936734b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/team-tasks.json",
+      "sha256": "970f801a8a212e326f4fdb0ffc5e3563a6baa756332796d70e3101bd0c199aef"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/001-round-1-submit_brd-request.txt",
+      "sha256": "ff6c9d01076bf31c5e337ed746e5f80bda407d107299e9af0a7aac2da9a34cf6"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/002-round-1-submit_brd-response.txt",
+      "sha256": "0a7e9587e4114c7568b7caa56576fa5f82f82613f924baaa0875583802e29939"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/003-round-1-draft.txt",
+      "sha256": "0a7e9587e4114c7568b7caa56576fa5f82f82613f924baaa0875583802e29939"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/004-round-1-submit_qa_report-request.txt",
+      "sha256": "e75132470a07f9a73b3d586c62d0df79bdb2575b851936549b12fa6e621f3e37"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/005-round-1-submit_qa_report-response.txt",
+      "sha256": "2320557073115ffffe12fb2231324a7f1c660d29805c334952f10dc99a6be066"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/006-round-1-qa-report.txt",
+      "sha256": "2320557073115ffffe12fb2231324a7f1c660d29805c334952f10dc99a6be066"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/007-round-2-submit_brd-request.txt",
+      "sha256": "285617694b02f4d2cd244e5da3b1e9348d2a55550a224643d14b417bebffcea2"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/008-round-2-submit_brd-response.txt",
+      "sha256": "338a152cd12b5cf3f3818f6f628164002d02736d431a7b84640ac7fab9a20d01"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/009-round-2-draft.txt",
+      "sha256": "338a152cd12b5cf3f3818f6f628164002d02736d431a7b84640ac7fab9a20d01"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/010-round-2-submit_qa_report-request.txt",
+      "sha256": "c859c4563f7c7ecb5736c0aac566e2978fae35cf646a3de0ba6153e43a79e7e8"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/011-round-2-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0001/transcripts/012-round-2-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/checkpoint.json",
+      "sha256": "31446aa318eb552bc0ad3e25d08bafe43080bf8d7cb6d1bc70d5229034ebcb22"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/mailbox.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/team-summary.json",
+      "sha256": "9f5cbb84e664038984695cc48196ce17b5d220add684bb8a8bc8f48de28f6380"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/team-tasks.json",
+      "sha256": "139c4fff9810fbdc109de5a8bd797301aebab797814570629f2e61c46d7969b6"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/transcripts/001-round-1-submit_srs-request.txt",
+      "sha256": "5531ec99c08c7988b31172226e01ed657d1bc157f0739ca1b231307f162eb607"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/transcripts/002-round-1-submit_srs-response.txt",
+      "sha256": "ca3daf3693a3710d1d3cea4cb48ae159e4edd29e09ae8276b60c1f98b406529c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/transcripts/003-round-1-draft.txt",
+      "sha256": "ca3daf3693a3710d1d3cea4cb48ae159e4edd29e09ae8276b60c1f98b406529c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/transcripts/004-round-1-submit_qa_report-request.txt",
+      "sha256": "d2b765d21d175aeaf0659220852ff984303141967fe01ef4329c37ebf26db713"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/transcripts/005-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0002/transcripts/006-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/checkpoint.json",
+      "sha256": "5db1160beeb47a41e7e3ac7f37e633cce01b81325050180c51ac75e065b3b3c7"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/mailbox.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/team-summary.json",
+      "sha256": "ca8460813bb4b7b4e06dd1a962415458891fd8967798fa96f6681f582d965bb1"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/team-tasks.json",
+      "sha256": "4e4e90cf6d53137cb0aba9052da3caed819620224d1f6726a069d3a04f4a76af"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/001-round-1-submit_basic_design-request.txt",
+      "sha256": "569407fe2d5be3ed8a4e94fb269f58ec07d13dd8cf89c3d39be8c757c6599be0"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/002-round-1-submit_basic_design-response.txt",
+      "sha256": "9001a2f8f39507f78c7755af2cde99d3e93cc52bce9113f9811b6b74359d2ab8"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/003-round-1-design-draft.txt",
+      "sha256": "9001a2f8f39507f78c7755af2cde99d3e93cc52bce9113f9811b6b74359d2ab8"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/004-round-1-submit_tests-request.txt",
+      "sha256": "056ebf9dd48c097f9cb25fb11cb7b8ac4884513b0458b7c82fa4d7915b57d72e"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/005-round-1-submit_tests-response.txt",
+      "sha256": "44000388ce76eec980ba69e0a176770aab8dfc1b5f95ece1c7e054aea0c934e3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/006-round-1-test-draft.txt",
+      "sha256": "44000388ce76eec980ba69e0a176770aab8dfc1b5f95ece1c7e054aea0c934e3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/007-round-1-submit_qa_report-request.txt",
+      "sha256": "87fa88f87288104ff62d2088fc0e0898ebb5b2ab097f51e460eb93c4f248941e"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/008-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/009-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/010-round-1-submit_qa_report-request.txt",
+      "sha256": "7ada1947393a9f2c92384b72f9b93a6ccb6626039737bf5c6fffadaa580b1759"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/011-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0003/transcripts/012-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/checkpoint.json",
+      "sha256": "e0280dba152093af4edd240e5ce1dd71f336179f9de4d2281e723bf676780fd3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/mailbox.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/team-summary.json",
+      "sha256": "9b6d450a066f8d4c1ea806d86d745624e4f67b3e4e7e909b702a22e34846b1ed"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/team-tasks.json",
+      "sha256": "4e4e90cf6d53137cb0aba9052da3caed819620224d1f6726a069d3a04f4a76af"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/001-round-1-submit_detail_design-request.txt",
+      "sha256": "dab2c32133ec71e56944f4dd9a07e855ade9000292f78f98d3139bcfde1e11cd"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/002-round-1-submit_detail_design-response.txt",
+      "sha256": "6d49412efac310a4a2ad0ac899a75e45349f502c97ea4e6cb8a017a67fca04b4"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/003-round-1-design-draft.txt",
+      "sha256": "6d49412efac310a4a2ad0ac899a75e45349f502c97ea4e6cb8a017a67fca04b4"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/004-round-1-submit_unit_tests-request.txt",
+      "sha256": "9748d162441458623821ace6060d11f44f69c450927b7958b4977196cb610b97"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/005-round-1-submit_unit_tests-response.txt",
+      "sha256": "c0eab0b2cb71cb24fd8e02303060855a224129fbfcc044d3f8e038b5c7af7110"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/006-round-1-test-draft.txt",
+      "sha256": "c0eab0b2cb71cb24fd8e02303060855a224129fbfcc044d3f8e038b5c7af7110"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/007-round-1-submit_qa_report-request.txt",
+      "sha256": "bdc0d90c5f2beda76e5c86a87deda97e66c66c5c2d6f9dbf57b710037e2c3a09"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/008-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/009-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/010-round-1-submit_qa_report-request.txt",
+      "sha256": "dfe448fab94efd76440a804769a8dcdfb9377027406e27a92419467c8369ccea"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/011-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/runs/RUN-0004/transcripts/012-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/traceability/links.json",
+      "sha256": "06d27a54b5f251713789912a32b3913929b10d121ceaec8cfad9ce91bc64338b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/basic_design/DOC-BASIC_DESIGN-0001.v1.xlsx",
+      "sha256": "233ee739472c21a1cde78f6aba1371a4a72e75d5bc88471de5a5a3b068a57b32"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/brd/DOC-BRD-0001.v1.xlsx",
+      "sha256": "752c12a9e66261fd99a2d7cdcde80d4a6eb1a6b1e4c619b810c780a170426a7a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/detail_design/DOC-DETAIL_DESIGN-0001.v1.xlsx",
+      "sha256": "3c31a85a3c2170a5034c8f4cb4d8830e70b271e7569b95dc4d3021096345be31"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/srs/DOC-SRS-0001.v1.xlsx",
+      "sha256": "834b69526c04d9421673beb4a48157f3ebab02d415459b282f6ff68e6a3e4f85"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/test_it/DOC-TEST_IT-0001.v1.xlsx",
+      "sha256": "16dd42e3f8a0b96856b500f42986db18dc5b469e90a4999f3f5a8e9d0be03f3b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/test_st/DOC-TEST_ST-0001.v1.xlsx",
+      "sha256": "6fe585c60104c068f85a6ebc515618faf93610a40ea03d0a9298291b85902564"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z/xlsx/test_ut/DOC-TEST_UT-0001.v1.xlsx",
+      "sha256": "27559531c33307944ee7800de480a1f3002dd6b5226ef3fe06b84bd4c1d320a3"
+    }
+  ],
+  "sessions": [
+    {
+      "call": "call-01",
+      "task_sha256": "1bdb4c55febcad05662854373daa9e5f1f02e89dcb7c50c65b3ac4c6d33149b9",
+      "session_id": "01a25eaa-393e-7071-bdbb-b8175ac72bb3",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-01/rollout-2026-12-10T13-35-43-01a25eaa-393e-7071-bdbb-b8175ac72bb3.jsonl",
+      "sha256": "a7b8b74928ac78145af2f3aa3b82990b7f2c1ae17ae823d4d78c1a6c68e3ed8a",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 19227,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5427,
+            "reasoning_output_tokens": 139,
+            "total_tokens": 24654
+          },
+          "last_token_usage": {
+            "input_tokens": 19227,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5427,
+            "reasoning_output_tokens": 139,
+            "total_tokens": 24654
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 28.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-02",
+      "task_sha256": "f9c1c7e88e01d785853d99c9e4ffa6925739ac94093fe58adbb022ea84c63dc4",
+      "session_id": "01a25eab-f93d-7e12-92a4-91cb706a5e22",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-02/rollout-2026-12-10T13-37-38-01a25eab-f93d-7e12-92a4-91cb706a5e22.jsonl",
+      "sha256": "9fdbbd94e4284a511b4960d82edbc455e6850acf73e9e9adc82db38e0403b38c",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 21827,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 294,
+            "reasoning_output_tokens": 176,
+            "total_tokens": 22121
+          },
+          "last_token_usage": {
+            "input_tokens": 21827,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 294,
+            "reasoning_output_tokens": 176,
+            "total_tokens": 22121
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 29.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-03",
+      "task_sha256": "b17b342ae6f8d5a632639895a0d4eae60a395ccc1da0038b366cac61b0158885",
+      "session_id": "01a25eac-4527-7503-807f-c4dd537162e1",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-03/rollout-2026-12-10T13-37-57-01a25eac-4527-7503-807f-c4dd537162e1.jsonl",
+      "sha256": "c57b7a66998876ceb49c028105c1000f8ad7fa7e0c633a54736a46ed2bcb7b33",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 21725,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3104,
+            "reasoning_output_tokens": 40,
+            "total_tokens": 24829
+          },
+          "last_token_usage": {
+            "input_tokens": 21725,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3104,
+            "reasoning_output_tokens": 40,
+            "total_tokens": 24829
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 30.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-04",
+      "task_sha256": "5f5ff962bdfbee4474b74ca29640edccce0d2c613416b202761683de14f60485",
+      "session_id": "01a25ead-4ff2-7413-9633-0d645d63fefd",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-04/rollout-2026-12-10T13-39-06-01a25ead-4ff2-7413-9633-0d645d63fefd.jsonl",
+      "sha256": "943f892a11d0d80b82427c8b241de94df785ffcfc95b233ce8eb118c606d19b0",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 20782,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 68,
+            "reasoning_output_tokens": 57,
+            "total_tokens": 20850
+          },
+          "last_token_usage": {
+            "input_tokens": 20782,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 68,
+            "reasoning_output_tokens": 57,
+            "total_tokens": 20850
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 31.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-05",
+      "task_sha256": "c11f43ad6a6e1825ad23f730bed3b5b2ab711e871d59ef425899955d9913834d",
+      "session_id": "01a25ead-9318-73e0-8005-64f968e4e517",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-05/rollout-2026-12-10T13-39-23-01a25ead-9318-73e0-8005-64f968e4e517.jsonl",
+      "sha256": "3258138eb7d5d8f25874b2320fe1859ef2e406a91fee9eb76b532acd92f865c3",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 14909,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2668,
+            "reasoning_output_tokens": 62,
+            "total_tokens": 17577
+          },
+          "last_token_usage": {
+            "input_tokens": 14909,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2668,
+            "reasoning_output_tokens": 62,
+            "total_tokens": 17577
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 31.0,
+            "window_minutes": 300,
+            "resets_at": 1796900527
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-06",
+      "task_sha256": "4d2f9a3bce5f3253b46cbaf60e295fda591b237c52be2cb710ffc006a5cc1a63",
+      "session_id": "01a25eae-9283-7491-bf22-f7c321bbde73",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-06/rollout-2026-12-10T13-40-28-01a25eae-9283-7491-bf22-f7c321bbde73.jsonl",
+      "sha256": "d1ed2ef90d4580f3e8eb36962204157b7fbc1986e4f619a8109b17e5b3fad434",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 17235,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 25,
+            "reasoning_output_tokens": 14,
+            "total_tokens": 17260
+          },
+          "last_token_usage": {
+            "input_tokens": 17235,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 25,
+            "reasoning_output_tokens": 14,
+            "total_tokens": 17260
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 31.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-07",
+      "task_sha256": "7cf633c9fad6a81823971e36cec709c0fc1734c17c550ffe70badc85e5e61c3b",
+      "session_id": "01a25eae-b9c2-7450-8056-66533e131104",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-07/rollout-2026-12-10T13-40-38-01a25eae-b9c2-7450-8056-66533e131104.jsonl",
+      "sha256": "cfbefe29b9a0968de37b3a2aebe2175cf78a86e71657311308f919f5e1ba36e5",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15948,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2299,
+            "reasoning_output_tokens": 81,
+            "total_tokens": 18247
+          },
+          "last_token_usage": {
+            "input_tokens": 15948,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2299,
+            "reasoning_output_tokens": 81,
+            "total_tokens": 18247
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 32.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-08",
+      "task_sha256": "8378deeadd352b8fa355f239b9f18b4379194b8f747fba695828d48cd991af10",
+      "session_id": "01a25eaf-a842-79e2-b0f4-05175f267442",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-08/rollout-2026-12-10T13-41-39-01a25eaf-a842-79e2-b0f4-05175f267442.jsonl",
+      "sha256": "8f8ad9857165e0e5fea8a45f265958fa5cf83ad32fe64ec36df0114db198a47e",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 18390,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6911,
+            "reasoning_output_tokens": 277,
+            "total_tokens": 25301
+          },
+          "last_token_usage": {
+            "input_tokens": 18390,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6911,
+            "reasoning_output_tokens": 277,
+            "total_tokens": 25301
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 32.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-09",
+      "task_sha256": "e8e03803ff4b7b20a07de5f6cb3ed0e0f9c00f15ed1bea24f9fbc1004bf1fed9",
+      "session_id": "01a25eb1-eabd-7673-92d2-8fac7f110967",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-09/rollout-2026-12-10T13-44-08-01a25eb1-eabd-7673-92d2-8fac7f110967.jsonl",
+      "sha256": "f63fb7502cbc4503119cb15516856b642990077252e1fa169596d82038484c4b",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 18014,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 22,
+            "reasoning_output_tokens": 11,
+            "total_tokens": 18036
+          },
+          "last_token_usage": {
+            "input_tokens": 18014,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 22,
+            "reasoning_output_tokens": 11,
+            "total_tokens": 18036
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 34.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-10",
+      "task_sha256": "155fe3493f23984175eb0d2579004089eac7a5965df92aeaa700e025e9a8580a",
+      "session_id": "01a25eb2-3531-7672-9a47-03e4fae2184a",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-10/rollout-2026-12-10T13-44-27-01a25eb2-3531-7672-9a47-03e4fae2184a.jsonl",
+      "sha256": "66835f6b8f0c8b073c6f8d5f2125adfcde3304a4ee81051d79457bb62de7ee2d",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 24114,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 157,
+            "reasoning_output_tokens": 146,
+            "total_tokens": 24271
+          },
+          "last_token_usage": {
+            "input_tokens": 24114,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 157,
+            "reasoning_output_tokens": 146,
+            "total_tokens": 24271
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 34.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 70.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-11",
+      "task_sha256": "06cfe130a2aef4cf5c19bcb87274b153c38269fdfd9207a703c7dd06704db4aa",
+      "session_id": "01a25eb2-8cdb-7272-98d6-ba8a2589b564",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-11/rollout-2026-12-10T13-44-49-01a25eb2-8cdb-7272-98d6-ba8a2589b564.jsonl",
+      "sha256": "9412e59611bac714017b60bd9df05fac10db817fcf87fb823e1d0cffaef132d4",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15586,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6166,
+            "reasoning_output_tokens": 137,
+            "total_tokens": 21752
+          },
+          "last_token_usage": {
+            "input_tokens": 15586,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6166,
+            "reasoning_output_tokens": 137,
+            "total_tokens": 21752
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 34.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 70.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-12",
+      "task_sha256": "2b039a4cfcaed5e8689901ea678bb081b0303da3fe902c03f67537ce2aeb43eb",
+      "session_id": "01a25eb4-93de-7ef0-80ee-5e84d11a747a",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-12/rollout-2026-12-10T13-47-02-01a25eb4-93de-7ef0-80ee-5e84d11a747a.jsonl",
+      "sha256": "a88b8ed2032fead61baf540c3861406dce912affeca7ab0db8705df89d269c32",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 21383,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8630,
+            "reasoning_output_tokens": 176,
+            "total_tokens": 30013
+          },
+          "last_token_usage": {
+            "input_tokens": 21383,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8630,
+            "reasoning_output_tokens": 176,
+            "total_tokens": 30013
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 35.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 70.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-13",
+      "task_sha256": "16e729ded1f202438bd4c0679b25653059a611895262ba591e03fd3a8566310b",
+      "session_id": "01a25eb7-53eb-7df1-b5f3-f62f0f7473a8",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-13/rollout-2026-12-10T13-50-02-01a25eb7-53eb-7df1-b5f3-f62f0f7473a8.jsonl",
+      "sha256": "2e6e9e38e62cfc16e541fe3976ad1184f131b1e5bf4c65cfc0b770bd07c30694",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 21238,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 41,
+            "reasoning_output_tokens": 30,
+            "total_tokens": 21279
+          },
+          "last_token_usage": {
+            "input_tokens": 21238,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 41,
+            "reasoning_output_tokens": 30,
+            "total_tokens": 21279
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 37.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 70.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-14",
+      "task_sha256": "61f74f872940e623d4432ae5aa566567193853b954ce9f24f4f1026772a7c275",
+      "session_id": "01a25eb7-7be3-7092-86f6-015522d21a90",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2algodclient_paths/call-14/rollout-2026-12-10T13-50-12-01a25eb7-7be3-7092-86f6-015522d21a90.jsonl",
+      "sha256": "53e1344c26045b2ab27c453a15670cab8b4d84ea08dac929e10311730e253fff",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 29398,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 93,
+            "reasoning_output_tokens": 82,
+            "total_tokens": 29491
+          },
+          "last_token_usage": {
+            "input_tokens": 29398,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 93,
+            "reasoning_output_tokens": 82,
+            "total_tokens": 29491
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 37.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 70.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    }
+  ],
+  "note": "Exact prompt links select one session per call. Raw earlier receipts/copies retained; nearby-session copies are not extra calls."
+}

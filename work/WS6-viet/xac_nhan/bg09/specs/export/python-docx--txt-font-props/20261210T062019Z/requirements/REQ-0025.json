@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0025",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L211-L237",
+  "status": "active",
+  "text": "Assigning None to a run's boolean property that is set on must restore its inherited setting. This behavior must cover all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden."
+}

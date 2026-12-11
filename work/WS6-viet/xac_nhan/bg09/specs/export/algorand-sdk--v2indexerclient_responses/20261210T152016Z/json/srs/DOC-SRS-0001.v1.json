@@ -1,0 +1,388 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetBalances_0.json and verify that the reported round is 6222956.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "When parsing lookupAssetBalances_0.json, LookupAssetBalances shall report round 6222956.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetBalances_0.json and verify that the balances array contains 22 elements.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "When parsing lookupAssetBalances_0.json, LookupAssetBalances shall return a balances array containing 22 elements.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetBalances_0.json and verify that the address of the balance element at index 1 is B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "When parsing lookupAssetBalances_0.json, the balance element at index 1 shall have address B2IID7Y54ROV2H6OXO3IXVSF64CBJ2GLEKCHYE2ZZE63RBMROO5FARL4IQ.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetBalances_0.json and verify that the amount of the balance element at index 1 is 4900000.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "When parsing lookupAssetBalances_0.json, the balance element at index 1 shall have amount 4900000.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetBalances_0.json and verify that the frozen state of the balance element at index 1 is false.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "When parsing lookupAssetBalances_0.json, the balance element at index 1 shall have frozen state false.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetTransactions_0.json and verify that the reported round is 6222957.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "When parsing lookupAssetTransactions_0.json, LookupAssetTransactions shall report round 6222957.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetTransactions_0.json and verify that the transactions array contains 39 elements.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "When parsing lookupAssetTransactions_0.json, LookupAssetTransactions shall return a transactions array containing 39 elements.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetTransactions_0.json and verify that the sender of the transaction at index 0 is ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "When parsing lookupAssetTransactions_0.json, the transaction at index 0 shall have sender ARCC3TMGVD7KXY7GYTE7U5XXUJXFRD2SXLAWRV57XJ6HWHRR37GNGNMPSY.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAccountTransactions_0.json and verify that the reported round is 6222956.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "When parsing lookupAccountTransactions_0.json, LookupAccountTransactions shall report round 6222956.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAccountTransactions_0.json and verify that the transactions array is empty.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "When parsing lookupAccountTransactions_0.json, LookupAccountTransactions shall return an empty transactions array.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupBlock_0.json and verify that the previous block hash is jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw=.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "When parsing lookupBlock_0.json, LookupBlock shall expose previous block hash jIYt/5YlDB/fzOoLIZXKwCD9e9Y37YXoz3umPCoo7Rw=.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAccountByID_0.json and verify that the address is BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "When parsing lookupAccountByID_0.json, LookupAccountByID shall expose address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse lookupAssetByID_0.json and verify that the asset index is 163650.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "When parsing lookupAssetByID_0.json, LookupAssetByID shall expose asset index 163650.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse each of searchForAccounts_0.json and searchForAccounts_1.json and verify that each reported round is 6222956.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "When parsing either searchForAccounts_0.json or searchForAccounts_1.json, SearchAccounts shall report round 6222956.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse each of searchForAccounts_0.json and searchForAccounts_1.json and verify that each accounts array contains one element.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "When parsing either searchForAccounts_0.json or searchForAccounts_1.json, SearchAccounts shall return an accounts array containing one element.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForAccounts_0.json and verify that the address of the account at index 0 is BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "When parsing searchForAccounts_0.json, the account at index 0 shall have address BZNKXBBXIVZ7GFAXHNC26ERYUD5TQWWV327IU2N4SKG6WLNFGMMCRQEFZE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_0.json and verify that the reported round is 6222958.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "When parsing searchForTransactions_0.json, SearchForTransactions shall report round 6222958.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_0.json and verify that the transactions array contains 10 elements.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "When parsing searchForTransactions_0.json, SearchForTransactions shall return a transactions array containing 10 elements.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_0.json and verify that the sender of the transaction at index 0 is I3345FUQQ2GRBHFZQPLYQQX5HJMMRZMABCHRLWV6RCJYC6OO4MOLEUBEGU.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "When parsing searchForTransactions_0.json, the transaction at index 0 shall have sender I3345FUQQ2GRBHFZQPLYQQX5HJMMRZMABCHRLWV6RCJYC6OO4MOLEUBEGU.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForBlockHeaders_0.json and verify that the block array contains six elements.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "When parsing searchForBlockHeaders_0.json, SearchForBlockHeaders shall return a block array containing six elements.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForBlockHeaders_0.json and verify that the round of the block at index 1 is 41000001.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "When parsing searchForBlockHeaders_0.json, the block at index 1 shall have round 41000001.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForAssets_0.json and verify that the reported round is 6222956.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "When parsing searchForAssets_0.json, SearchForAssets shall report round 6222956.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForAssets_0.json and verify that the assets array contains three elements.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "When parsing searchForAssets_0.json, SearchForAssets shall return an assets array containing three elements.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForAssets_0.json and verify that the asset index of the asset at index 0 is 5.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "When parsing searchForAssets_0.json, the asset at index 0 shall have asset index 5.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForAccounts_1.json and verify that the authorizing address of the account at index 0 is PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "When parsing searchForAccounts_1.json, the account at index 0 shall have authorizing address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_1.json and verify that the reported round is 6222958.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "When parsing searchForTransactions_1.json, SearchForTransactions shall report round 6222958.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_1.json and verify that the transactions array contains 10 elements.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "When parsing searchForTransactions_1.json, SearchForTransactions shall return a transactions array containing 10 elements.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_1.json and verify that the rekey-to address of the transaction at index 1 is PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "When parsing searchForTransactions_1.json, the transaction at index 1 shall have rekey-to address PRIC4GIQTJFD2SZIEQGAYBV2KUJ7YQR3EV3KSOZKLOHPDNRDXXVWMHDAQA.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_2.json and verify that the reported round is 100.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "When parsing searchForTransactions_2.json, SearchForTransactions shall report round 100.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_2.json and verify that the transactions array contains one element.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "When parsing searchForTransactions_2.json, SearchForTransactions shall return a transactions array containing one element.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall parse searchForTransactions_2.json and verify that the hbaddress of the transaction at index 0 is RI53WA75QRYLN64GMKBALH35SDFPEJDW5QMTYU3H2F36DBVAHPDN3FF4YA.",
+        "derives_from": [
+          "REQ-0031"
+        ],
+        "item_id": "DOC-SRS-0001#item.31",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0031",
+        "statement": "When parsing searchForTransactions_2.json, the transaction at index 0 shall have hbaddress RI53WA75QRYLN64GMKBALH35SDFPEJDW5QMTYU3H2F36DBVAHPDN3FF4YA.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

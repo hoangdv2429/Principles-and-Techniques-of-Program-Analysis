@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/recollector/work/tools/aplus/aplus_tasks.py",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b02.A.tasks.jsonl",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b02.Aplus.tasks.jsonl",
+    "python-docx/features/txt-parfmt-props.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--txt-parfmt-props/20261209T155314Z:4",
+    "python-docx/features/sty-latent-props.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--sty-latent-props/20261210T060459Z:4",
+    "python-docx/features/sty-style-props.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--sty-style-props/20261209T153521Z:4",
+    "python-docx/features/cmt-mutations.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--cmt-mutations/20261210T061107Z:4"
+  ],
+  "sources": [
+    {
+      "feature": "python-docx/features/txt-parfmt-props.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--txt-parfmt-props-20261209T155314Z-export.json",
+      "sha256": "a6cb14707c27b3bb4161e27d26e4f6eee3d78eae3e4f2d1d918fe723898ba5a7"
+    },
+    {
+      "feature": "python-docx/features/sty-latent-props.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--sty-latent-props-20261210T060459Z-export.json",
+      "sha256": "d96857e8541b3638380641ee91f4f7962b83a5aaa892fea5e7bc1d2a4f0b8ec1"
+    },
+    {
+      "feature": "python-docx/features/sty-style-props.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--sty-style-props-20261209T153521Z-export.json",
+      "sha256": "c4eb79490ddef5d9ed81224ddaea3f820cd2c1abd7bd4390933bd63b836e259a"
+    },
+    {
+      "feature": "python-docx/features/cmt-mutations.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--cmt-mutations-20261210T061107Z-export.json",
+      "sha256": "b8d759f790d25321b307a2e53d5055e01dc0c5b31f0e99da56340123b04bc6a6"
+    }
+  ],
+  "task_sha256": "5be8c7a304e853094471ac76780a19aca1e5e5efb849c9e6477392d42da609c2",
+  "shared_between_arms": true
+}

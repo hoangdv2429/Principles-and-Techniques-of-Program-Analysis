@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-10T08:23:52.837761+00:00",
+  "incident": 42956921,
+  "occurrence": 323287967,
+  "bot_comment": 7579766919,
+  "prompt_path": "work/WS6-viet/xac_nhan/bg09/logs/ba/algorand-sdk--v2indexerclient_paths/call-03/prompt.txt",
+  "line": 243,
+  "value_sha256": "36d7fb07647319d323e36b05458503d83d73b55525e47046a7ba7e82c711ee33",
+  "public_address_checksum_valid": true,
+  "unchanged_source_feature_sha256": "49fd5914d869e377e0a6302ffdfd1c913d828db29268d642534438d196234127",
+  "already_present_on_main": true,
+  "original_review_sha256": "84b286e901c06c07473e972aea16970fd54acafebe02fc23fecfbe6894635669",
+  "owner_decision": "PR35 comment 7578243997 section 3: public Algorand address fixture, false positive",
+  "action": "Preserve fixture/log/history; maintainer handles finding; no check bypass"
+}

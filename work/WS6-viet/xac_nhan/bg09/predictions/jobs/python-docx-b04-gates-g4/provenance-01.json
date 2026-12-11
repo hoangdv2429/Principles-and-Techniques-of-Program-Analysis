@@ -1,0 +1,97 @@
+{
+  "timestamp": "2026-12-10T16:02:53.816724+00:00",
+  "job": {
+    "job_id": "python-docx-b04-gates-g4",
+    "batch": "python-docx-b04",
+    "arm": "gates",
+    "stage": "g4",
+    "ids": [
+      "python-docx/features/sty-style-props.feature:29",
+      "python-docx/features/txt-parfmt-props.feature:118",
+      "python-docx/features/sty-latent-props.feature:63"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-gates-g4.tasks.jsonl",
+    "task_sha256": "f73293ac6f90fc914018e8a5cd67915f10b1a6925303285eea7d637093cd8341",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-g4"
+  },
+  "round": 1,
+  "rc": 0,
+  "seconds": 170.6483325958252,
+  "launches": [
+    {
+      "timestamp": "2026-12-10T16:00:03.177792+00:00",
+      "argv": [
+        "/home/recollector/work/.venv/bin/python",
+        "/home/recollector/work/tools/overnight/drive.py",
+        "Aplus",
+        "--tasks",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b04-gates-g4.tasks.jsonl",
+        "-o",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-g4",
+        "--workers",
+        "1",
+        "--model-name",
+        "codex-0.161.0_gpt-6.1-sol_high_plus_Aplus",
+        "--env",
+        "CODEX_HOME",
+        "--bind",
+        "/home/recollector/work/codex-home",
+        "--allow",
+        "chatgpt.com",
+        "--allow",
+        "auth.openai.com",
+        "--allow",
+        "api.openai.com",
+        "--timeout",
+        "1800",
+        "--",
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--model",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "web_search=disabled",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.hooks=false",
+        "--dangerously-bypass-approvals-and-sandbox",
+        "--skip-git-repo-check",
+        "-"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "01a260ae-e196-7702-8185-2a3b26cc8614",
+      "instance_id": "python-docx/features/sty-style-props.feature:29",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b04-gates-g4/sessions/rollout-2026-12-10T16-00-03-01a260ae-e196-7702-8185-2a3b26cc8614.jsonl",
+      "sha256": "613726dfc6b486fb504c8e907bea1fe669990676f2b58494c552bad1655d561a"
+    },
+    {
+      "session_id": "01a260af-b5c7-7a62-ba3f-3e6ee07720ae",
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b04-gates-g4/sessions/rollout-2026-12-10T16-00-57-01a260af-b5c7-7a62-ba3f-3e6ee07720ae.jsonl",
+      "sha256": "7fa0202ffd30d4fa2cea70e0538ce1c1576a9339a9681768468a231e37b31895"
+    },
+    {
+      "session_id": "01a260b0-a1eb-7420-9c80-53a9be6e61d1",
+      "instance_id": "python-docx/features/sty-latent-props.feature:63",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b04-gates-g4/sessions/rollout-2026-12-10T16-01-58-01a260b0-a1eb-7420-9c80-53a9be6e61d1.jsonl",
+      "sha256": "b3f96522a37867fe00ef274283d72948bffb9fd256a933ff7fbfed845dbdca54"
+    }
+  ],
+  "prior_generation_sessions": 44,
+  "generator_sha256": "112e552ce14ac241a138d34e164226f728d7eaa6a836751abae9cf303bffff7d",
+  "driver_sha256": "13923180ebefa7062735fabdbb5ae5a24dc0a5dae3eb60a6e704d1e9d406eb49",
+  "adapter_sha256": "22e06fb8127f1e09e8272e0b4dd93ee958ad828726b5384ae137682ec59c5870",
+  "prediction_sha256": "d99c10dc6f9ff7c7c3689262b781807a7df295413a5d6dc1130322237d323ebd"
+}

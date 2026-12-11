@@ -1,0 +1,40 @@
+== python-docx/th: 3 instance(s), 3 prediction(s)
+env: bringing up the default number of worker(s) for python-docx
+== env python-docx: environment ed2f763ad in /home/linux_system/.req2test/envs/python-docx/ed2f763ad (K=16)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 16 workers
+== env python-docx: environment ed2f763ad is up and qualified (16 workers)
+execute: 3 instances, 0 already done, 3 to run on 3 worker(s)
+[1/1] python-docx/features/sty-style-props.feature:51 -> passed (7.8s/item)
+[1/1] python-docx/features/tbl-row-props.feature:40 -> passed (7.8s/item)
+[1/1] python-docx/features/cmt-props.feature:7 -> passed (7.7s/item)
+execute: worker 0: 1 instance(s), outcomes {'passed': 1}
+execute: worker 1: 1 instance(s), outcomes {'passed': 1}
+execute: worker 2: 1 instance(s), outcomes {'passed': 1}
+mutate: baseline of 3 passing instance(s)
+mutate: 3 passing instance(s), 30 G pairs, 0 already done, 30 to run
+mutate: worker 0: 2 pair(s), killed=2 survived=0 dropped=0, 3.6 s
+mutate: worker 1: 2 pair(s), killed=2 survived=0 dropped=0, 4.1 s
+mutate: worker 2: 2 pair(s), killed=2 survived=0 dropped=0, 3.8 s
+mutate: worker 3: 2 pair(s), killed=2 survived=0 dropped=0, 3.8 s
+mutate: worker 4: 2 pair(s), killed=2 survived=0 dropped=0, 4.0 s
+mutate: worker 5: 2 pair(s), killed=2 survived=0 dropped=0, 4.0 s
+mutate: worker 6: 2 pair(s), killed=2 survived=0 dropped=0, 3.9 s
+mutate: worker 7: 2 pair(s), killed=2 survived=0 dropped=0, 3.8 s
+mutate: worker 8: 2 pair(s), killed=2 survived=0 dropped=0, 4.1 s
+mutate: worker 9: 2 pair(s), killed=2 survived=0 dropped=0, 3.9 s
+mutate: worker 10: 2 pair(s), killed=2 survived=0 dropped=0, 3.9 s
+mutate: worker 11: 2 pair(s), killed=2 survived=0 dropped=0, 3.9 s
+mutate: worker 12: 2 pair(s), killed=2 survived=0 dropped=0, 4.1 s
+mutate: worker 13: 2 pair(s), killed=2 survived=0 dropped=0, 3.8 s
+mutate: worker 14: 1 pair(s), killed=1 survived=0 dropped=0, 8.9 s
+mutate: worker 15: 1 pair(s), killed=1 survived=0 dropped=0, 2.1 s
+python-docx/th: stages done in 74 s
+python-docx/th: pass 3/3, kill_complete 3/3, API F1 (passing) 0.9333333333333332, coverage J (passing) 0.9295454545454546
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/BG09-python-docx-b01-gates-after-g4-g4-20261210/summary.json and /home/linux_system/.req2test/runs/BG09-python-docx-b01-gates-after-g4-g4-20261210/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
+{"run_id": "BG09-python-docx-b01-gates-after-g4-g4-20261210", "rc": 0, "seconds": 74.1}
+python-docx/features/sty-style-props.feature:51 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}
+python-docx/features/tbl-row-props.feature:40 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}
+python-docx/features/cmt-props.feature:7 complete warning= False {'killed': 10, 'survived': 0, 'dropped': 0, 'missing': 0}

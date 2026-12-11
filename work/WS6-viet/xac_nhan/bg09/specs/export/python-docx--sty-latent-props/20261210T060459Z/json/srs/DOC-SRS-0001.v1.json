@@ -1,0 +1,520 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "The tester shall read default_priority on the latent styles object with known defaults and verify that it returns 99.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "Reading default_priority on the latent styles object with known defaults shall return 99.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read load_count on the latent styles object with known defaults and verify that it returns 276.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "Reading load_count on the latent styles object with known defaults shall return 276.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read default_to_hidden on the latent styles object with known defaults and verify that it returns True.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "Reading default_to_hidden on the latent styles object with known defaults shall return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read default_to_locked on the latent styles object with known defaults and verify that it returns False.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "Reading default_to_locked on the latent styles object with known defaults shall return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read default_to_quick_style on the latent styles object with known defaults and verify that it returns False.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "Reading default_to_quick_style on the latent styles object with known defaults shall return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read default_to_unhide_when_used on the latent styles object with known defaults and verify that it returns True.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Reading default_to_unhide_when_used on the latent styles object with known defaults shall return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 42 to latent_styles.default_priority and verify that reading the property returns 42.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "Assigning 42 to latent_styles.default_priority shall cause subsequent reading of the property to return 42.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 240 to latent_styles.load_count and verify that reading the property returns 240.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "Assigning 240 to latent_styles.load_count shall cause subsequent reading of the property to return 240.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to latent_styles.default_to_hidden and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Assigning False to latent_styles.default_to_hidden shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to latent_styles.default_to_locked and verify that reading the property returns True.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "Assigning True to latent_styles.default_to_locked shall cause subsequent reading of the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to latent_styles.default_to_quick_style and verify that reading the property returns True.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Assigning True to latent_styles.default_to_quick_style shall cause subsequent reading of the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to latent_styles.default_to_unhide_when_used and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "Assigning False to latent_styles.default_to_unhide_when_used shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.name for a latent style with a known name and verify that the returned name matches that known name.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "Reading latent_style.name shall return the latent style's known name.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.priority with no priority set and verify that it returns None.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "Reading latent_style.priority when no priority is set shall return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.priority with the priority set to 42 and verify that it returns 42.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "Reading latent_style.priority when the priority is set to 42 shall return 42.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 42 to an unset latent_style.priority and verify that reading the property returns 42.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "Assigning 42 to an unset latent_style.priority shall cause subsequent reading of the property to return 42.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign 24 to latent_style.priority initially set to 42 and verify that reading the property returns 24.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "Assigning 24 to latent_style.priority when its value is 42 shall cause subsequent reading of the property to return 24.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to latent_style.priority initially set to 42 and verify that reading the property returns None.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "Assigning None to latent_style.priority when its value is 42 shall clear the priority so that subsequent reading returns None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.hidden with an on setting and verify that it returns True.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "Reading latent_style.hidden for an on setting shall return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.hidden with an off setting and verify that it returns False.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "Reading latent_style.hidden for an off setting shall return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.hidden with no setting and verify that it returns None.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "Reading latent_style.hidden when no setting exists shall return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.locked with an on setting and verify that it returns True.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "Reading latent_style.locked for an on setting shall return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.locked with an off setting and verify that it returns False.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "Reading latent_style.locked for an off setting shall return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.locked with no setting and verify that it returns None.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "Reading latent_style.locked when no setting exists shall return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.quick_style with an on setting and verify that it returns True.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "Reading latent_style.quick_style for an on setting shall return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.quick_style with an off setting and verify that it returns False.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "Reading latent_style.quick_style for an off setting shall return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.quick_style with no setting and verify that it returns None.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "Reading latent_style.quick_style when no setting exists shall return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.unhide_when_used with an on setting and verify that it returns True.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "Reading latent_style.unhide_when_used for an on setting shall return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.unhide_when_used with an off setting and verify that it returns False.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "Reading latent_style.unhide_when_used for an off setting shall return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall read latent_style.unhide_when_used with no setting and verify that it returns None.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "Reading latent_style.unhide_when_used when no setting exists shall return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to an unset latent_style.hidden and verify that reading the property returns True.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.31",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Assigning True to latent_style.hidden when unset shall cause subsequent reading of the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to latent_style.hidden initially on and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.32",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Assigning False to latent_style.hidden when on shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to latent_style.hidden initially off and verify that reading the property returns None.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.33",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Assigning None to latent_style.hidden when off shall cause subsequent reading of the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to an unset latent_style.locked and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.34",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Assigning False to latent_style.locked when unset shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to latent_style.locked initially off and verify that reading the property returns True.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.35",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Assigning True to latent_style.locked when off shall cause subsequent reading of the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to latent_style.locked initially on and verify that reading the property returns None.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.36",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Assigning None to latent_style.locked when on shall cause subsequent reading of the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to an unset latent_style.quick_style and verify that reading the property returns True.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.37",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Assigning True to latent_style.quick_style when unset shall cause subsequent reading of the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to latent_style.quick_style initially on and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.38",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Assigning False to latent_style.quick_style when on shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign None to latent_style.quick_style initially off and verify that reading the property returns None.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.39",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Assigning None to latent_style.quick_style when off shall cause subsequent reading of the property to return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to an unset latent_style.unhide_when_used and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.40",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "Assigning False to latent_style.unhide_when_used when unset shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign True to latent_style.unhide_when_used initially off and verify that reading the property returns True.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.41",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "Assigning True to latent_style.unhide_when_used when off shall cause subsequent reading of the property to return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "The tester shall assign False to latent_style.unhide_when_used initially on and verify that reading the property returns False.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.42",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "Assigning False to latent_style.unhide_when_used when on shall cause subsequent reading of the property to return False.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

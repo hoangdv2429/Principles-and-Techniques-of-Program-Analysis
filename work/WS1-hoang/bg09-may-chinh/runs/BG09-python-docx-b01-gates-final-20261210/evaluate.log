@@ -1,0 +1,25 @@
+== python-docx/th: 5 instance(s), 5 prediction(s)
+env: bringing up 3 worker(s) for python-docx
+== env python-docx: environment ecccf4813 in /home/linux_system/.req2test/envs/python-docx/ecccf4813 (K=3)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 3 workers
+== env python-docx: environment ecccf4813 is up and qualified (3 workers)
+execute: 5 instances, 0 already done, 5 to run on 3 worker(s)
+[1/2] python-docx/features/sct-section.feature:96 -> passed (7.6s/item)
+[1/2] python-docx/features/cmt-props.feature:7 -> passed (7.7s/item)
+[1/1] python-docx/features/sty-style-props.feature:51 -> passed (7.7s/item)
+[2/2] python-docx/features/txt-parfmt-props.feature:89 -> passed (0.9s/item)
+[2/2] python-docx/features/tbl-row-props.feature:40 -> passed (1.0s/item)
+execute: worker 0: 2 instance(s), outcomes {'passed': 2}
+execute: worker 1: 2 instance(s), outcomes {'passed': 2}
+execute: worker 2: 1 instance(s), outcomes {'passed': 1}
+mutate: baseline of 5 passing instance(s)
+mutate: 5 passing instance(s), 645 G pairs, 0 already done, 645 to run
+mutate: worker 0: 215 pair(s), killed=211 survived=4 dropped=0, 190.7 s
+mutate: worker 1: 215 pair(s), killed=210 survived=5 dropped=0, 190.6 s
+mutate: worker 2: 215 pair(s), killed=211 survived=4 dropped=0, 189.5 s
+python-docx/th: stages done in 210 s
+python-docx/th: pass 5/5, kill_complete 4/5, API F1 (passing) 0.8666666666666666, coverage J (passing) 0.915746140651801
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/BG09-python-docx-b01-gates-final-20261210/summary.json and /home/linux_system/.req2test/runs/BG09-python-docx-b01-gates-final-20261210/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`

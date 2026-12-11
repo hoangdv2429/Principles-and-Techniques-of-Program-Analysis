@@ -1,0 +1,178 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "For the latent styles object with known defaults, reading default_priority returns 99. Assigning 42 to latent_styles.default_priority updates the property so that subsequent reading returns 42. Other supported values, numeric limits and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent styles default_priority",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.7"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading load_count returns 276. Assigning 240 to latent_styles.load_count updates the property so that subsequent reading returns 240. Other supported values, numeric limits and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent styles load_count",
+        "realizes": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.8"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_hidden returns True. Assigning False to latent_styles.default_to_hidden updates the property so that subsequent reading returns False. Behavior for other assignments and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent styles default_to_hidden",
+        "realizes": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.9"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_locked returns False. Assigning True to latent_styles.default_to_locked updates the property so that subsequent reading returns True. Behavior for other assignments and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent styles default_to_locked",
+        "realizes": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.10"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_quick_style returns False. Assigning True to latent_styles.default_to_quick_style updates the property so that subsequent reading returns True. Behavior for other assignments and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent styles default_to_quick_style",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.11"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For the latent styles object with known defaults, reading default_to_unhide_when_used returns True. Assigning False to latent_styles.default_to_unhide_when_used updates the property so that subsequent reading returns False. Behavior for other assignments and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent styles default_to_unhide_when_used",
+        "realizes": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.12"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Given a latent style with a known name, reading latent_style.name returns that known name unchanged. Name length limits and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read latent style name",
+        "realizes": [
+          "DOC-SRS-0001#item.13"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Reading latent_style.priority returns None when no priority is set and 42 when the priority is set to 42. Assigning 42 to an unset priority makes subsequent reading return 42. Assigning 24 when the priority is 42 makes subsequent reading return 24. Assigning None when the priority is 42 clears it, making subsequent reading return None. Other supported values, numeric limits, other transitions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent style priority",
+        "realizes": [
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Reading latent_style.hidden returns True for an on setting, False for an off setting and None when no setting exists. Assigning True when unset makes subsequent reading return True. Assigning False when on makes subsequent reading return False. Assigning None when off removes the setting, making subsequent reading return None. Other assignment transitions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent style hidden",
+        "realizes": [
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32",
+          "DOC-SRS-0001#item.33"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Reading latent_style.locked returns True for an on setting, False for an off setting and None when no setting exists. Assigning False when unset makes subsequent reading return False. Assigning True when off makes subsequent reading return True. Assigning None when on removes the setting, making subsequent reading return None. Other assignment transitions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent style locked",
+        "realizes": [
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Reading latent_style.quick_style returns True for an on setting, False for an off setting and None when no setting exists. Assigning True when unset makes subsequent reading return True. Assigning False when on makes subsequent reading return False. Assigning None when off removes the setting, making subsequent reading return None. Other assignment transitions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent style quick_style",
+        "realizes": [
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Reading latent_style.unhide_when_used returns True for an on setting, False for an off setting and None when no setting exists. Assigning False when unset makes subsequent reading return False. Assigning True when off makes subsequent reading return True. Assigning False when on makes subsequent reading return False. Other assignment transitions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Read and assign latent style unhide_when_used",
+        "realizes": [
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.40",
+          "DOC-SRS-0001#item.41",
+          "DOC-SRS-0001#item.42"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

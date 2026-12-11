@@ -1,0 +1,433 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The first read returns 99. The subsequent read returns 42.",
+        "input": "Property default_priority; assignment value 42.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The latent styles object has known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_priority.",
+          "Assign 42 to latent_styles.default_priority.",
+          "Read latent_styles.default_priority."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The first read returns 276. The subsequent read returns 240.",
+        "input": "Property load_count; assignment value 240.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The latent styles object has known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.load_count.",
+          "Assign 240 to latent_styles.load_count.",
+          "Read latent_styles.load_count."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The first read returns True. The subsequent read returns False.",
+        "input": "Property default_to_hidden; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The latent styles object has known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_hidden.",
+          "Assign False to latent_styles.default_to_hidden.",
+          "Read latent_styles.default_to_hidden."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The first read returns False. The subsequent read returns True.",
+        "input": "Property default_to_locked; assignment value True.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The latent styles object has known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_locked.",
+          "Assign True to latent_styles.default_to_locked.",
+          "Read latent_styles.default_to_locked."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The first read returns False. The subsequent read returns True.",
+        "input": "Property default_to_quick_style; assignment value True.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The latent styles object has known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_quick_style.",
+          "Assign True to latent_styles.default_to_quick_style.",
+          "Read latent_styles.default_to_quick_style."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The first read returns True. The subsequent read returns False.",
+        "input": "Property default_to_unhide_when_used; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The latent styles object has known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_unhide_when_used.",
+          "Assign False to latent_styles.default_to_unhide_when_used.",
+          "Read latent_styles.default_to_unhide_when_used."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned name exactly equals the fixture's known name, unchanged.",
+        "input": "The target latent style; property name.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has a known name recorded in the fixture.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.name."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The first read returns None. The subsequent read returns 42.",
+        "input": "Property priority; assignment value 42.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has no priority set.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.priority.",
+          "Assign 42 to latent_style.priority.",
+          "Read latent_style.priority."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The first read returns 42. The subsequent read returns 24.",
+        "input": "Property priority; assignment value 24.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has priority set to 42.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.priority.",
+          "Assign 24 to latent_style.priority.",
+          "Read latent_style.priority."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The first read returns 42. Assignment clears the priority, and the subsequent read returns None.",
+        "input": "Property priority; assignment value None.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has priority set to 42.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.priority.",
+          "Assign None to latent_style.priority.",
+          "Read latent_style.priority."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The first read returns None. Assignment establishes an on setting, and the subsequent read returns True.",
+        "input": "Property hidden; assignment value True.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has no hidden setting.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.hidden.",
+          "Assign True to latent_style.hidden.",
+          "Read latent_style.hidden."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The first read returns True. Assignment updates the setting to off, and the subsequent read returns False.",
+        "input": "Property hidden; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has hidden set to on.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.hidden.",
+          "Assign False to latent_style.hidden.",
+          "Read latent_style.hidden."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The first read returns False. Assignment removes the setting, and the subsequent read returns None.",
+        "input": "Property hidden; assignment value None.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has hidden set to off.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.hidden.",
+          "Assign None to latent_style.hidden.",
+          "Read latent_style.hidden."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The first read returns None. Assignment establishes an off setting, and the subsequent read returns False.",
+        "input": "Property locked; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has no locked setting.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.locked.",
+          "Assign False to latent_style.locked.",
+          "Read latent_style.locked."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The first read returns False. Assignment updates the setting to on, and the subsequent read returns True.",
+        "input": "Property locked; assignment value True.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has locked set to off.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.locked.",
+          "Assign True to latent_style.locked.",
+          "Read latent_style.locked."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The first read returns True. Assignment removes the setting, and the subsequent read returns None.",
+        "input": "Property locked; assignment value None.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has locked set to on.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.locked.",
+          "Assign None to latent_style.locked.",
+          "Read latent_style.locked."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The first read returns None. Assignment establishes an on setting, and the subsequent read returns True.",
+        "input": "Property quick_style; assignment value True.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has no quick_style setting.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.quick_style.",
+          "Assign True to latent_style.quick_style.",
+          "Read latent_style.quick_style."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The first read returns True. Assignment updates the setting to off, and the subsequent read returns False.",
+        "input": "Property quick_style; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has quick_style set to on.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.quick_style.",
+          "Assign False to latent_style.quick_style.",
+          "Read latent_style.quick_style."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The first read returns False. Assignment removes the setting, and the subsequent read returns None.",
+        "input": "Property quick_style; assignment value None.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has quick_style set to off.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.quick_style.",
+          "Assign None to latent_style.quick_style.",
+          "Read latent_style.quick_style."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The first read returns None. Assignment establishes an off setting, and the subsequent read returns False.",
+        "input": "Property unhide_when_used; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has no unhide_when_used setting.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.unhide_when_used.",
+          "Assign False to latent_style.unhide_when_used.",
+          "Read latent_style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The first read returns False. Assignment updates the setting to on, and the subsequent read returns True.",
+        "input": "Property unhide_when_used; assignment value True.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has unhide_when_used set to off.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.unhide_when_used.",
+          "Assign True to latent_style.unhide_when_used.",
+          "Read latent_style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The first read returns True. Assignment updates the setting to off, and the subsequent read returns False.",
+        "input": "Property unhide_when_used; assignment value False.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The target latent style has unhide_when_used set to on.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.unhide_when_used.",
+          "Assign False to latent_style.unhide_when_used.",
+          "Read latent_style.unhide_when_used."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8",
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "job_id": "python-docx-b02-gates-initial",
+  "batch": "python-docx-b02",
+  "arm": "gates",
+  "stage": "initial",
+  "ids": [
+    "python-docx/features/txt-parfmt-props.feature:7",
+    "python-docx/features/txt-parfmt-props.feature:74",
+    "python-docx/features/sty-latent-props.feature:21",
+    "python-docx/features/sty-style-props.feature:40",
+    "python-docx/features/cmt-mutations.feature:42"
+  ],
+  "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b02-gates-initial.tasks.jsonl",
+  "task_sha256": "5be8c7a304e853094471ac76780a19aca1e5e5efb849c9e6477392d42da609c2",
+  "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b02-gates-initial"
+}

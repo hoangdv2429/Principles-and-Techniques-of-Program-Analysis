@@ -1,0 +1,529 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The accessible differentiated content is R1, H1, R2, H2 in that order, with runs and hyperlinks distinguishable.",
+        "input": "Paragraph content: run R1, hyperlink H1, run R2, hyperlink H2.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains distinct runs and hyperlinks in a known document order.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph content access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Both runs are accessible as differentiated content in the order R1, R2.",
+        "input": "Paragraph content: run R1 followed by run R2.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains runs only.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph content access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Both hyperlinks are accessible as differentiated content in the order H1, H2.",
+        "input": "Paragraph content: hyperlink H1 followed by hyperlink H2.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains hyperlinks only.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph content access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned access exposes no differentiated content entries.",
+        "input": "An empty paragraph.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains no content.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph content access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The returned access exposes H1, R1, H2, R2 in document order, retaining their differentiated types.",
+        "input": "Paragraph content: hyperlink H1, run R1, hyperlink H2, run R2.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation with a supplied paragraph.",
+        "status": "active",
+        "steps": [
+          "Execute the differentiated paragraph content processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned access exposes R1 and R2 as runs in document order.",
+        "input": "A paragraph containing runs R1 and R2 only, in that order.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the differentiated paragraph content processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned access exposes H1 and H2 as hyperlinks in document order.",
+        "input": "A paragraph containing hyperlinks H1 and H2 only, in that order.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the differentiated paragraph content processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned access exposes no differentiated content entries.",
+        "input": "A paragraph with no content.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the differentiated paragraph content processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The operation returns an absence indication.",
+        "input": "The paragraph with zero rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains ordinary run text and no rendered page breaks.",
+        "status": "active",
+        "steps": [
+          "Invoke the rendered page-break presence operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation returns a presence indication.",
+        "input": "The paragraph with one rendered page break.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains exactly one rendered page break.",
+        "status": "active",
+        "steps": [
+          "Invoke the rendered page-break presence operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The operation returns a presence indication.",
+        "input": "The paragraph with two rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains exactly two rendered page breaks.",
+        "status": "active",
+        "steps": [
+          "Invoke the rendered page-break presence operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The zero rendered page breaks branch returns absence.",
+        "input": "A paragraph containing ordinary text and zero rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the rendered page-break presence processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The one or more rendered page breaks branch returns presence.",
+        "input": "A paragraph containing exactly one rendered page break.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the rendered page-break presence processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The one or more rendered page breaks branch returns presence.",
+        "input": "A paragraph containing exactly two rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the rendered page-break presence processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned collection contains zero entries.",
+        "input": "The paragraph with zero hyperlinks.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains runs but no hyperlinks.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph hyperlink collection access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The collection contains exactly one entry corresponding to H1 and no non-hyperlink entries.",
+        "input": "The paragraph with exactly one hyperlink.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains one hyperlink H1 and ordinary runs.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph hyperlink collection access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The collection contains exactly three entries, one corresponding to each of H1, H2 and H3, with no non-hyperlink entries. Entry order is not asserted.",
+        "input": "The paragraph with exactly three hyperlinks.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains three distinct hyperlinks H1, H2 and H3 interspersed with runs.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph hyperlink collection access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned collection is empty.",
+        "input": "A paragraph containing runs and no hyperlinks.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The collection-building processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the hyperlink collection-building processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned collection contains exactly one entry corresponding to H1 and no non-hyperlink entries.",
+        "input": "A paragraph containing hyperlink H1 and ordinary runs.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The collection-building processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the hyperlink collection-building processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The collection contains exactly three entries, one for each distinct hyperlink. H1 and H2 remain separate entries despite matching content, and no non-hyperlink entries occur. Entry order is not asserted.",
+        "input": "A paragraph containing distinct hyperlinks H1, H2 and H3 interspersed with runs; H1 and H2 have matching content.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The collection-building processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the hyperlink collection-building processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned collection contains zero entries.",
+        "input": "The paragraph with zero rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains runs and hyperlinks but no rendered page breaks.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph rendered page-break collection access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The collection contains exactly one entry corresponding to B1 and no other entries.",
+        "input": "The paragraph with exactly one rendered page break.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains rendered page break B1 alongside runs and a hyperlink.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph rendered page-break collection access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The collection contains exactly two entries, one corresponding to each of B1 and B2, and no other entries. Entry order is not asserted.",
+        "input": "The paragraph with exactly two rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains rendered page breaks B1 and B2 alongside runs and a hyperlink.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph rendered page-break collection access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned collection is empty.",
+        "input": "A paragraph containing runs and a hyperlink but no rendered page breaks.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The collection-building processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the rendered page-break collection-building processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned collection contains exactly one entry corresponding to B1 and no other entries.",
+        "input": "A paragraph containing rendered page break B1 alongside runs and a hyperlink.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The collection-building processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the rendered page-break collection-building processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The collection contains exactly two entries, one corresponding to each of B1 and B2, and no other entries. Entry order is not asserted.",
+        "input": "A paragraph containing rendered page breaks B1 and B2 alongside runs and a hyperlink.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The collection-building processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the rendered page-break collection-building processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned paragraph text includes the complete text 'RunAlpha', 'RunBeta', 'LinkGamma' and 'LinkDelta'; none is omitted.",
+        "input": "Runs with text 'RunAlpha' and 'RunBeta'; hyperlinks with text 'LinkGamma' and 'LinkDelta'.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains runs and hyperlinks with distinguishable text.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph text access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned paragraph text includes the complete text of both runs: 'RunAlpha' and 'RunBeta'.",
+        "input": "Runs with text 'RunAlpha' and 'RunBeta'.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains runs only.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph text access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned paragraph text includes the complete text of both hyperlinks: 'LinkGamma' and 'LinkDelta'.",
+        "input": "Hyperlinks with text 'LinkGamma' and 'LinkDelta'.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A paragraph contains hyperlinks only.",
+        "status": "active",
+        "steps": [
+          "Invoke the paragraph text access operation with the paragraph."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The returned paragraph text includes the complete text of every supplied run and hyperlink: 'RunAlpha', 'RunBeta', 'LinkGamma' and 'LinkDelta'.",
+        "input": "A paragraph containing runs with text 'RunAlpha' and 'RunBeta' and hyperlinks with text 'LinkGamma' and 'LinkDelta'.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph text processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the paragraph text processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned paragraph text includes the complete text of both runs: 'RunAlpha' and 'RunBeta'.",
+        "input": "A paragraph containing only runs with text 'RunAlpha' and 'RunBeta'.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph text processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the paragraph text processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned paragraph text includes the complete text of both hyperlinks: 'LinkGamma' and 'LinkDelta'.",
+        "input": "A paragraph containing only hyperlinks with text 'LinkGamma' and 'LinkDelta'.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The paragraph text processing step can be invoked in isolation.",
+        "status": "active",
+        "steps": [
+          "Execute the paragraph text processing step with the paragraph."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

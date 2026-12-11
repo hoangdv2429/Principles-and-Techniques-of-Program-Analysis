@@ -1,0 +1,88 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b04-g2-after-g2.json",
+    "sha256": "5dda77223074bf2c21d943bcf89ff52330de9c02ca20280efe68601ae036299c"
+  },
+  "run_id": "BG09-python-docx-b04-gates-after-g2-g2-20261210",
+  "project": "python-docx",
+  "batch": "python-docx-b04",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-g2-repair-check.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b04-g2-after-g2.ids",
+    "--run-id",
+    "BG09-python-docx-b04-gates-after-g2-g2-20261210",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "db3310c121978c05790081b491302b4d0dfc3460097f07d050841e01926307dd",
+      "actual": "db3310c121978c05790081b491302b4d0dfc3460097f07d050841e01926307dd"
+    },
+    "ids": {
+      "expected": "047d3d966fc0f0ddce2e50efecd934225a3ff4906b933f409a15ef6c099a35e8",
+      "actual": "047d3d966fc0f0ddce2e50efecd934225a3ff4906b933f409a15ef6c099a35e8"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "2cd3e984ed717c0e079fe2c00a1b3f3a42f2abadd4aa5bb99ffb2f231b2846c0",
+      "actual": "2cd3e984ed717c0e079fe2c00a1b3f3a42f2abadd4aa5bb99ffb2f231b2846c0"
+    },
+    "static_output": {
+      "expected": "2f0c616e4a01beb8be40314380982c1379efa0b43da76887fd00c2fd43695904",
+      "actual": "2f0c616e4a01beb8be40314380982c1379efa0b43da76887fd00c2fd43695904"
+    }
+  },
+  "start_utc": "2026-12-10T15:39:04Z",
+  "end_utc": "2026-12-10T15:39:55Z",
+  "seconds": 51.19,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 1,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "python-docx/features/cmt-mutations.feature:7",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 0.56,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "features/steps/comment_mutations.py"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": "USING RUNNER: behave.runner:Runner\nFeature: Comment mutations # features/_bench_item.feature:1\n  In order to add and modify the content of a comment\n  As a developer using python-docx\n  I need mutation methods on Comment objects\n  Scenario: Comments.add_comment()                        # features/_bench_item.feature:6\n    Given a Comments object with 0 comments               # features/steps/comment_mutations.py:9\n    When I assign comment = comments.add_comment()        # features/steps/comment_mutations.py:18\n    Then comment.comment_id == 0                          # features/steps/comment_mutations.py:23\n    And len(comment.paragraphs) == 1                      # features/steps/comment_mutations.py:29\n    And comment.paragraphs[0].style.name == \"CommentText\" # features/steps/comment_mutations.py:35\n    And len(comments) == 1                                # features/steps/comment_mutations.py:42\n    And comments.get(0) == comment                        # features/steps/comment_mutations.py:48\n\n1 feature passed, 0 failed, 0 skipped\n1 scenario passed, 0 failed, 0 skipped\n7 steps passed, 0 failed, 0 skipped\nTook 0min 0.050s\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-10T04:38:11.091271+00:00",
+  "context": "approved host execution, no model request",
+  "checks": [
+    {
+      "argv": [
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "sandbox",
+        "linux",
+        "--help"
+      ],
+      "rc": 101,
+      "log": "work/WS6-viet/xac_nhan/bg09/receipts/sandbox_probe_host_0.log"
+    },
+    {
+      "argv": [
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--sandbox",
+        "workspace-write",
+        "-c",
+        "approval_policy=\"never\"",
+        "--add-dir",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/runs",
+        "--help"
+      ],
+      "rc": 0,
+      "log": "work/WS6-viet/xac_nhan/bg09/receipts/sandbox_probe_host_1.log"
+    }
+  ],
+  "model_calls": 0,
+  "boundary_execution_verified": false
+}

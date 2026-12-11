@@ -1,5 +1,38 @@
 # BG-09 · Lượt xác nhận trên máy Việt
 
+**Cập nhật 10/12 tối (chưa chạy model):** Hoàng xác nhận G4 b01 có 50/50 outcome xác định, 3/5 cảnh báo; sửa G4 tối đa một lần cho đúng ba ID, rồi G2 và đúng S_i. Nguồn [PR #38 comment 7582074200](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7582074200), receipt nguồn commit ff6940b trên WS1 (runner nhập và kiểm hash). Hoàng giữ cap BA 20 cho v2algodclient_responses; hai ID :55 (b01), :95 (b03) ghi BA không hoàn tất trong trần, không sinh cả hai nhánh, không chọn thay. Mẫu gốc 40 giữ nguyên; 38 cặp vận hành / 76 prediction ban đầu; hai lô còn 4 ID. Chi phí BA vẫn tính và báo riêng, không coi hai ID là pass hoặc kill. Ledger adapter snapshot 20 dòng: 336492 input và 31816 output token (chưa đối chiếu token_count cuối phiên, không dùng làm số chính thức). Quyết định nguyên văn trong receipts/owner_ba_cap_decision_20261210.json. Sửa runner điều phối, không chạy thực nghiệm, không sửa giao thức đóng băng hay cấu hình quyền. AI hỗ trợ code; Việt kiểm thử và tự khởi chạy.
+
+**Runner liên tục từ 14:48 ngày 10/12:** tmux `bg09-ws6-continuous`; hướng dẫn
+và lệnh resume ở `VAN_HANH_RESUME.md`. `runs/continuous_checkpoint.json` và
+`runs/live_status.json` là trạng thái cập nhật, các số bên dưới là snapshot có
+thời điểm. Kiểm môi trường lần resume đạt (release-20261210T074844Z), gồm
+test_pipeline/preflight, Codex 0.161.0, kit/pool, bwrap và hai runtime có sẵn.
+Không dựng môi trường. Request G4 b01 đã bàn giao PR #38, SHA request
+`3471176b0973ae3f22e92df131224953b50f054030fdcb6c2045a2662643b410`;
+delivery ledger ngăn gửi lại. G2 5/5 không sửa. Một worker BA/sinh/sửa;
+giữ thứ tự/dependency mỗi lô và task sinh đầu riêng khỏi feedback lô khác.
+
+
+**Resume 10/12 sau 14:20 — trạng thái mới thay phần mô tả lịch sử bên dưới:**
+PR #35 đã merge `961c77f6c21ac1be521be72bc4d501e879bd742f`. Hoàng duyệt gối đầu
+tại comment `7578243997`, nhưng bác chuyển sandbox: giữ nguyên cấu hình thực
+nghiệm cũ trong bwrap. `async_approval.json` ghi đúng hai phạm vi này; giao thức
+và approval gốc không sửa. Các thử nghiệm cấu hình chưa áp đã được lưu archive,
+không dùng cho sinh/sửa. Nếu execution review không cho chạy cấu hình cũ, cung
+cấp lệnh runner đầy đủ để Việt chạy, không đổi cờ để né.
+
+Đã kiểm 11 feature BA done và một feature dở detail. Log thực tế của
+`algorand-sdk--v2indexerclient_responses`, call-14 là provider capacity (stderr
+rỗng, lỗi nằm trong JSON stdout), không phải quota; worker cũ phân loại thiếu.
+Chỉ resume detail từ checkpoint và dùng một retry hạ tầng trong cap 20, không
+chạy lại BRD/SRS/basic hoặc feature đã done. Quota cuối quan sát 14:00 là
+primary 45%, secondary 71%; ghi timestamp, không coi đó là truy vấn quota trực tiếp.
+
+G2 `python-docx-b01` đạt 5/5, bảy input hash/ID khớp. Receipt PR #37 chưa merge
+khi nhập nhưng có xác nhận Hoàng; nguồn commit `6036010d6bd204e451d25ba2cd6eb578d8dd8d59`
+đã lưu cùng byte/hash. Không dùng phiên sửa G2. Request G4 đã chuẩn bị cho đúng
+50 cặp của S_i, giữ nguyên prediction hash; tiếp tục các lô khác khi chờ máy chính.
+
 Cập nhật phiên tiếp tục 10/12 sau 11:04: `origin/main` mới `2eaaf89` có đối chiếu
 kit máy chính, không có receipt sandbox mới cho lô đầu ở các nguồn đã kiểm.
 PR #35 chưa merge. Lưu căn cứ lời Hoàng do Việt truyền đạt, chưa coi là approval
@@ -55,3 +88,9 @@ và khi chưa ánh xạ đường dẫn feature Java trong archive. Đã sửa c
 Các bản chép session đầu lấy thêm session lân cận theo mtime; khi xuất BA,
 `export_ba.py` nối đúng một session bằng nội dung prompt và không cộng các bản
 chép lặp vào chi phí. Không thay đổi prompt, phản hồi hay artefact gốc.
+
+**11/12 resume fix (no new model calls):** machine-main confirmed all four python-docx full pools finished in [PR38 comment 7593133937](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7593133937). Local BRD `v2indexerclient_paths` interrupted by operator STOP after 3 completed calls, then duplicate intake CLI exits. Original log/ledger at d963d88, owner diagnosis [7591479345](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7591479345). Patch reuses verified identical intake and keeps remaining original BRD round budget, existing 20-call cap, native checkpoints and log history. Effective schedule already excludes only :55 and :95 under owner decision 7582074200; no additional exclusion. AI-assisted code; Viet runs offline checks and launches locally.
+
+**11/12 orphan BRD recovery (no model calls):** the last CLI resume at 08:25 +07 failed before model with "run RUN-0001 does not exist". The pinned master-ba source supplied by Viet shows end-of-run summary/tasks/mailbox are required by native Team.reopen and were not persisted at STOP. Scoped recovery in orphan_brd.py validates the exact original three calls, saved draft, checkpoint token count and frozen intake; saves original checkpoint evidence and reconstructs in-memory native Team state with two spent rounds and max three. Missing task/mailbox history is explicitly recorded as unavailable. Native writer/QA/gates/finalization are unchanged; the remaining writer round starts from the saved draft, not a fresh BRD. Future STOP before a call goes through native LLMError, no ledger entry. No shared source/configuration change and no added budget. Local offline check required before launching.
+
+**Deviation and owner decision 11/12 (PR38 comment [7609862099](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7609862099)):** STOP was between writer2 and QA2; prior recovery called writer3 with empty rejection reasons, causing invalid calls 04–05 (83,456 tokens). Both count against 20, quarantined from artifacts; native logical writer3 does not count because invalid. Owner explicitly retains all four affected instances, and prior two paired exclusions remain. Resume original call03 draft SHA 7b478e2f3e93eb1a8d15d2418df1330ba2781dbdfd324f1eb850cec1b6a6d3f2 at QA2, then at most writer3+QA3 only with actual QA2 feedback. Preserve original and quarantined evidence, no reset, no changed source pin/model/budget. AI-assisted recovery implementation; local check and operator launch required.

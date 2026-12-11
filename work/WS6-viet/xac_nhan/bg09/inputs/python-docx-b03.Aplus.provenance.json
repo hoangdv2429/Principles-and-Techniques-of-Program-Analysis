@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/recollector/work/tools/aplus/aplus_tasks.py",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b03.A.tasks.jsonl",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b03.Aplus.tasks.jsonl",
+    "python-docx/features/sct-section.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--sct-section/20261209T160405Z:4",
+    "python-docx/features/txt-font-props.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--txt-font-props/20261210T062019Z:4",
+    "python-docx/features/hdr-header-footer.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--hdr-header-footer/20261210T062751Z:4",
+    "python-docx/features/par-access-inner-content.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z:4"
+  ],
+  "sources": [
+    {
+      "feature": "python-docx/features/sct-section.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--sct-section-20261209T160405Z-export.json",
+      "sha256": "825a94b1a96bcd57bcdb6066f69eedbceee8767257046f2a246848458c35b33b"
+    },
+    {
+      "feature": "python-docx/features/txt-font-props.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--txt-font-props-20261210T062019Z-export.json",
+      "sha256": "5b5aebf7abdfa301efb8fe897deac8927a11e227c4d58935062bca5d5d0e5160"
+    },
+    {
+      "feature": "python-docx/features/hdr-header-footer.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--hdr-header-footer-20261210T062751Z-export.json",
+      "sha256": "ae205e15c0a6e28ccd08535fe9fc697e915bba47929b92c90245f46a3c3c2e35"
+    },
+    {
+      "feature": "python-docx/features/par-access-inner-content.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx--par-access-inner-content-20261210T063540Z-export.json",
+      "sha256": "762a783f18605e06c039f6816d337fa378dd805dfae1ee74ef9008c4de215f05"
+    }
+  ],
+  "task_sha256": "0afc016a663a848571f00954d6129849b5f7bd2822d6176c4b357bb6e10f3d27",
+  "shared_between_arms": true
+}

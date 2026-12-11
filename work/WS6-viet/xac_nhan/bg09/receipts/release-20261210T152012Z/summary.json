@@ -1,0 +1,864 @@
+{
+  "schema": "bg09-release-check/1",
+  "checked_at": "20261210T152012Z",
+  "branch": "ws6-viet",
+  "checks": [
+    {
+      "name": "external_approval",
+      "ok": true,
+      "detail": "2026-12-09T15:19:08.745Z"
+    },
+    {
+      "name": "approval_evidence_match",
+      "ok": true,
+      "detail": "ba75dbddd036232f00f5f43328a2112f498ec9babdad4ac78fa3b6ddb698569f"
+    },
+    {
+      "name": "test_pipeline",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "/home/recollector/work/.venv/bin/python",
+          "-B",
+          "/home/recollector/work/work/WS6-viet/xac_nhan/test_pipeline.py"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:12.496941+00:00",
+        "seconds": 0.090041,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/test_pipeline.log",
+        "log_sha256": "90a29bc9dae9c06868782a169a31d9249d2514457ebe880d3a13586055a6d19d"
+      }
+    },
+    {
+      "name": "preflight",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "/home/recollector/work/.venv/bin/python",
+          "-B",
+          "/home/recollector/work/work/WS6-viet/xac_nhan/preflight.py",
+          "/home/recollector/work/work/WS6-viet/xac_nhan/approval.json"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:12.587156+00:00",
+        "seconds": 0.067356,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/preflight.log",
+        "log_sha256": "b375619aab9672d236c88b28f8c114c703eae20b73bbd9fb18ff36c2fe63a982"
+      }
+    },
+    {
+      "name": "merged_pr_29",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "git",
+          "merge-base",
+          "--is-ancestor",
+          "2e0602f2355704bf9ff83ddfbaa8d83fdef13a61",
+          "main"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:12.654692+00:00",
+        "seconds": 0.001982,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/merged_pr_29.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "merged_pr_33",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "git",
+          "merge-base",
+          "--is-ancestor",
+          "3c5665235f113431e332a12b48d57affe78853a1",
+          "main"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:12.656810+00:00",
+        "seconds": 0.001828,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/merged_pr_33.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "frozen_HUONG_DAN.md",
+      "ok": true,
+      "detail": {
+        "type": "text",
+        "lines": 72
+      }
+    },
+    {
+      "name": "frozen_README.md",
+      "ok": true,
+      "detail": {
+        "type": "text",
+        "lines": 45
+      }
+    },
+    {
+      "name": "frozen_approval.example.json",
+      "ok": true,
+      "detail": {
+        "type": "dict",
+        "count": 11
+      }
+    },
+    {
+      "name": "frozen_audit_data.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 90
+      }
+    },
+    {
+      "name": "frozen_data_audit.json",
+      "ok": true,
+      "detail": {
+        "type": "dict",
+        "count": 12
+      }
+    },
+    {
+      "name": "frozen_effective_pools.jsonl",
+      "ok": true,
+      "detail": {
+        "type": "jsonl",
+        "count": 40,
+        "keys": [
+          "instance_id",
+          "mutant_ids"
+        ]
+      }
+    },
+    {
+      "name": "frozen_export_pools.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 27
+      }
+    },
+    {
+      "name": "frozen_gates.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 46
+      }
+    },
+    {
+      "name": "frozen_giao_thuc.md",
+      "ok": true,
+      "detail": {
+        "type": "text",
+        "lines": 76
+      }
+    },
+    {
+      "name": "frozen_heldout.ids",
+      "ok": true,
+      "detail": {
+        "type": "text",
+        "lines": 40
+      }
+    },
+    {
+      "name": "frozen_heldout.jsonl",
+      "ok": true,
+      "detail": {
+        "type": "jsonl",
+        "count": 40,
+        "keys": [
+          "base_commit",
+          "feature",
+          "feature_commit",
+          "feature_repo_url",
+          "framework",
+          "gt_test_files",
+          "in_eval_split",
+          "instance_id",
+          "language",
+          "project",
+          "provenance",
+          "repo_url",
+          "requirement_richness",
+          "scenario",
+          "target_interfaces",
+          "target_interfaces_empty_reason",
+          "test_level",
+          "test_level_class"
+        ]
+      }
+    },
+    {
+      "name": "frozen_history.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 21
+      }
+    },
+    {
+      "name": "frozen_history_counts.json",
+      "ok": true,
+      "detail": {
+        "type": "list",
+        "count": 92
+      }
+    },
+    {
+      "name": "frozen_mutant_sample.json",
+      "ok": true,
+      "detail": {
+        "type": "dict",
+        "count": 2
+      }
+    },
+    {
+      "name": "frozen_pipeline.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 144
+      }
+    },
+    {
+      "name": "frozen_pool_sources.json",
+      "ok": true,
+      "detail": {
+        "type": "dict",
+        "count": 4
+      }
+    },
+    {
+      "name": "frozen_preflight.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 27
+      }
+    },
+    {
+      "name": "frozen_remaining.ids",
+      "ok": true,
+      "detail": {
+        "type": "text",
+        "lines": 145
+      }
+    },
+    {
+      "name": "frozen_schedule.json",
+      "ok": true,
+      "detail": {
+        "type": "list",
+        "count": 8
+      }
+    },
+    {
+      "name": "frozen_secondary.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 34
+      }
+    },
+    {
+      "name": "frozen_source_inventory.json",
+      "ok": true,
+      "detail": {
+        "type": "list",
+        "count": 2386
+      }
+    },
+    {
+      "name": "frozen_test_pipeline.py",
+      "ok": true,
+      "detail": {
+        "type": "python",
+        "lines": 61
+      }
+    },
+    {
+      "name": "frozen_used.ids",
+      "ok": true,
+      "detail": {
+        "type": "text",
+        "lines": 203
+      }
+    },
+    {
+      "name": "sample",
+      "ok": true,
+      "detail": {
+        "n": 40,
+        "features": 14,
+        "pool_pairs": 3275,
+        "min_pool": 15,
+        "min_outside": 5
+      }
+    },
+    {
+      "name": "schedule",
+      "ok": true,
+      "detail": [
+        {
+          "batch": "python-docx-b01",
+          "instances": [
+            "python-docx/features/sty-style-props.feature:51",
+            "python-docx/features/tbl-row-props.feature:40",
+            "python-docx/features/txt-parfmt-props.feature:89",
+            "python-docx/features/sct-section.feature:96",
+            "python-docx/features/cmt-props.feature:7"
+          ],
+          "order": [
+            "gates",
+            "control"
+          ]
+        },
+        {
+          "batch": "python-docx-b02",
+          "instances": [
+            "python-docx/features/txt-parfmt-props.feature:7",
+            "python-docx/features/txt-parfmt-props.feature:74",
+            "python-docx/features/sty-latent-props.feature:21",
+            "python-docx/features/sty-style-props.feature:40",
+            "python-docx/features/cmt-mutations.feature:42"
+          ],
+          "order": [
+            "gates",
+            "control"
+          ]
+        },
+        {
+          "batch": "python-docx-b03",
+          "instances": [
+            "python-docx/features/sct-section.feature:65",
+            "python-docx/features/txt-font-props.feature:62",
+            "python-docx/features/hdr-header-footer.feature:43",
+            "python-docx/features/par-access-inner-content.feature:47",
+            "python-docx/features/sct-section.feature:78"
+          ],
+          "order": [
+            "gates",
+            "control"
+          ]
+        },
+        {
+          "batch": "python-docx-b04",
+          "instances": [
+            "python-docx/features/sty-style-props.feature:29",
+            "python-docx/features/cmt-mutations.feature:7",
+            "python-docx/features/sty-style-props.feature:151",
+            "python-docx/features/txt-parfmt-props.feature:118",
+            "python-docx/features/sty-latent-props.feature:63"
+          ],
+          "order": [
+            "gates",
+            "control"
+          ]
+        },
+        {
+          "batch": "algorand-sdk-b01",
+          "instances": [
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:25",
+            "algorand-sdk/features/unit/v2indexerclient_responses.feature:45",
+            "algorand-sdk/features/unit/v2indexerclient_paths.feature:290",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:238",
+            "algorand-sdk/features/unit/v2algodclient_responses.feature:55"
+          ],
+          "order": [
+            "control",
+            "gates"
+          ]
+        },
+        {
+          "batch": "algorand-sdk-b02",
+          "instances": [
+            "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:219",
+            "algorand-sdk/features/unit/v2indexerclient_paths.feature:204",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:185",
+            "algorand-sdk/features/unit/v2indexerclient_responses.feature:15"
+          ],
+          "order": [
+            "control",
+            "gates"
+          ]
+        },
+        {
+          "batch": "algorand-sdk-b03",
+          "instances": [
+            "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+            "algorand-sdk/features/unit/v2algodclient_responses.feature:95",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+            "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:193"
+          ],
+          "order": [
+            "gates",
+            "control"
+          ]
+        },
+        {
+          "batch": "algorand-sdk-b04",
+          "instances": [
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+            "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+            "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+            "algorand-sdk/features/unit/v2indexerclient_paths.feature:213"
+          ],
+          "order": [
+            "gates",
+            "control"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "source_inventory",
+      "ok": true,
+      "detail": {
+        "files": 2386,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "eval_hash",
+      "ok": true,
+      "detail": "8fa69a4d953baac58aad0dbc3e79fd8c0d80ac4f38712d1810f4cad1f0e2548e"
+    },
+    {
+      "name": "heldout_eval_rows",
+      "ok": true,
+      "detail": "Exact JSON equality"
+    },
+    {
+      "name": "kit_hashes_python-docx",
+      "ok": true,
+      "detail": {
+        "pool": "a67fc235fa8af4254a2a78a093618b672c3e8e6e4dcacb4a8801298e2a21799d",
+        "reference_excluded": "ea75d51be2ea0824fb01e5c8825e63ffcfb677af66b143e070ae52b91e574491",
+        "manifest": "b3d307c236b38708d718d94de6a9b364990bf24d0d0f63188631145bc24a5b8e",
+        "rules": "4323e9cd405d62133107fc410a83a4123fdeb367dd63bb7bf21d484fbd0e80aa"
+      }
+    },
+    {
+      "name": "effective_pool_python-docx",
+      "ok": true,
+      "detail": {
+        "instances": 20
+      }
+    },
+    {
+      "name": "kit_hashes_algorand-sdk",
+      "ok": true,
+      "detail": {
+        "pool": "048d5a891ad8f2ca10f58995d87a120119ae45fad26a8c0f0d1d2226c752cfb1",
+        "reference_excluded": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "manifest": "2c51737f3e61a11e32f0bd5ca37c100a7548faad6a8a5c21ecb270e8a2411af8",
+        "rules": "4323e9cd405d62133107fc410a83a4123fdeb367dd63bb7bf21d484fbd0e80aa"
+      }
+    },
+    {
+      "name": "effective_pool_algorand-sdk",
+      "ok": true,
+      "detail": {
+        "instances": 20
+      }
+    },
+    {
+      "name": "dryrun_hashes_python-docx",
+      "ok": true,
+      "detail": {
+        "predictions": "e947239414dac2e8a4c6364f17365f3247bdd5acd7c41a7d8bbd8581af0540d8",
+        "instances": "6e8f31729234c0ed9ca1917e99f930c0cf36ef86c86c27ac8392847445248784",
+        "sample": "4400be375706164d20d3c80edd480de2a173591f8b6b36f9e74669d9c60d96f3",
+        "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+      }
+    },
+    {
+      "name": "dryrun_complete_python-docx",
+      "ok": true,
+      "detail": {
+        "schema": "bg09-slice-receipt/1",
+        "run_id": "BG09-dryrun-g4-20261209",
+        "project": "python-docx",
+        "rc": 0,
+        "seconds": 0.4,
+        "command": "slice_eval.py --predictions work/WS1-hoang/bg09-may-chinh/dryrun/predictions.jsonl --project python-docx --instances work/WS1-hoang/bg09-may-chinh/dryrun/instances.ids --sample work/WS1-hoang/bg09-may-chinh/dryrun/sample.json --run-id BG09-dryrun-g4-20261209 --receipt work/WS1-hoang/bg09-may-chinh/dryrun/receipt_g4.json",
+        "harness_argv": [
+          "evaluate",
+          "--predictions",
+          "work/WS1-hoang/bg09-may-chinh/dryrun/predictions.jsonl",
+          "--project",
+          "python-docx",
+          "--instances",
+          "work/WS1-hoang/bg09-may-chinh/dryrun/instances.ids",
+          "--run-id",
+          "BG09-dryrun-g4-20261209",
+          "--metrics",
+          "all"
+        ],
+        "sha256": {
+          "predictions": "e947239414dac2e8a4c6364f17365f3247bdd5acd7c41a7d8bbd8581af0540d8",
+          "instances": "6e8f31729234c0ed9ca1917e99f930c0cf36ef86c86c27ac8392847445248784",
+          "sample": "4400be375706164d20d3c80edd480de2a173591f8b6b36f9e74669d9c60d96f3",
+          "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+        },
+        "note": "KC trong instances.jsonl của run này là 'diệt hết S_i', không phải KC chính thức.",
+        "instances": [
+          {
+            "instance_id": "python-docx/features/hlk-props.feature:27",
+            "exec_outcome": "passed",
+            "status": "complete",
+            "warning": true,
+            "killed": 9,
+            "survived": 1,
+            "dropped": 0,
+            "missing": 0,
+            "pairs": [
+              {
+                "mutant_id": "287c133d2bb6827d",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "235f5d0b63217923",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "5047866007e0d7a9",
+                "verdict": "survived",
+                "outcome": "passed"
+              },
+              {
+                "mutant_id": "0258d3ff494dba3b",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "4c6852fd7063ee9b",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "d4773075577f93e4",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "f1b761df57dbd096",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "cbcb09646f4163f1",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "6f7edf94930daae8",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "9a9d75495bb8a55c",
+                "verdict": "kill",
+                "outcome": "failed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "dryrun_hashes_algorand-sdk",
+      "ok": true,
+      "detail": {
+        "predictions": "dcb6e5743ae1ecf582949b22736ae2725a6e05901dd159c69338aa754aaceffd",
+        "instances": "7ea615c19169d012fe0a1d34a0876330bc96e760865eb3995a436d4ccc943481",
+        "sample": "cc1dafd8c0fdf95d3b2f12e14399e300e2996a6fe8c316f0e6a1edbc4ccf6178",
+        "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+      }
+    },
+    {
+      "name": "dryrun_complete_algorand-sdk",
+      "ok": true,
+      "detail": {
+        "schema": "bg09-slice-receipt/1",
+        "run_id": "BG09-dryrun-algo-g4-20261209",
+        "project": "algorand-sdk",
+        "rc": 0,
+        "seconds": 523.5,
+        "command": "slice_eval.py --predictions work/WS1-hoang/bg09-may-chinh/dryrun/algorand/predictions.jsonl --project algorand-sdk --instances work/WS1-hoang/bg09-may-chinh/dryrun/algorand/instances.ids --sample work/WS1-hoang/bg09-may-chinh/dryrun/algorand/sample.json --run-id BG09-dryrun-algo-g4-20261209 --receipt work/WS1-hoang/bg09-may-chinh/dryrun/algorand/receipt_g4.json",
+        "harness_argv": [
+          "evaluate",
+          "--predictions",
+          "work/WS1-hoang/bg09-may-chinh/dryrun/algorand/predictions.jsonl",
+          "--project",
+          "algorand-sdk",
+          "--instances",
+          "work/WS1-hoang/bg09-may-chinh/dryrun/algorand/instances.ids",
+          "--run-id",
+          "BG09-dryrun-algo-g4-20261209",
+          "--metrics",
+          "all"
+        ],
+        "sha256": {
+          "predictions": "dcb6e5743ae1ecf582949b22736ae2725a6e05901dd159c69338aa754aaceffd",
+          "instances": "7ea615c19169d012fe0a1d34a0876330bc96e760865eb3995a436d4ccc943481",
+          "sample": "cc1dafd8c0fdf95d3b2f12e14399e300e2996a6fe8c316f0e6a1edbc4ccf6178",
+          "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+        },
+        "note": "KC trong instances.jsonl của run này là 'diệt hết S_i', không phải KC chính thức.",
+        "instances": [
+          {
+            "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:55",
+            "exec_outcome": "passed",
+            "status": "complete",
+            "warning": true,
+            "killed": 9,
+            "survived": 1,
+            "dropped": 0,
+            "missing": 0,
+            "pairs": [
+              {
+                "mutant_id": "893ce401bf8812d8",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "f3d101c891a91d6f",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "f4261ea827720d76",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "c8886019b9eabfcc",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "d9286922f66693f1",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "5e7d867d46a53f47",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "3ab3886db95d08d9",
+                "verdict": "survived",
+                "outcome": "passed"
+              },
+              {
+                "mutant_id": "db8347418041d908",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "6e366a1704f1fd88",
+                "verdict": "kill",
+                "outcome": "failed"
+              },
+              {
+                "mutant_id": "dc4ef99652a7a92f",
+                "verdict": "kill",
+                "outcome": "failed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "codex_version",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+          "--version"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.288857+00:00",
+        "seconds": 0.006291,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/codex_version.log",
+        "log_sha256": "22054e4b428e0a164a766c17aa80feb64ce2fab392aa0abb260d2164b10e4f18"
+      }
+    },
+    {
+      "name": "pinned_codex_version",
+      "ok": true,
+      "detail": {
+        "path": "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "sha256": "9a820c17865fa825d04db416818679a9d63bd72e50835c396f496e5684626c9c"
+      }
+    },
+    {
+      "name": "Req2Test-Bench_commit",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "git",
+          "-C",
+          "Req2Test-Bench",
+          "rev-parse",
+          "HEAD"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.472974+00:00",
+        "seconds": 0.001413,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/Req2Test-Bench_commit.log",
+        "log_sha256": "73009f50df6f19878a14850bcbf71b0301455d1b9569c4ab81d6dd0d1e75e384"
+      }
+    },
+    {
+      "name": "Req2Test-Bench_status",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "git",
+          "-C",
+          "Req2Test-Bench",
+          "status",
+          "--short"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.474483+00:00",
+        "seconds": 0.003315,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/Req2Test-Bench_status.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "Req2Test-Bench_pinned_clean",
+      "ok": true,
+      "detail": "c0d7138f408bb7935d2c82e0fed82884f519b199"
+    },
+    {
+      "name": "master-ba_commit",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "git",
+          "-C",
+          "master-ba",
+          "rev-parse",
+          "HEAD"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.477883+00:00",
+        "seconds": 0.001173,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/master-ba_commit.log",
+        "log_sha256": "4bc1c7adbf3cca0f42087d7e365fd1af0f0afd50e5b5a9330ada0eef70749fb2"
+      }
+    },
+    {
+      "name": "master-ba_status",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "git",
+          "-C",
+          "master-ba",
+          "status",
+          "--short"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.479130+00:00",
+        "seconds": 0.002678,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/master-ba_status.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "master-ba_pinned_clean",
+      "ok": true,
+      "detail": "4d85128cc096cacedc4829af1295bdd840d38504"
+    },
+    {
+      "name": "login_status",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "/home/recollector/work/tools/codex/bin/codex",
+          "login",
+          "status"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.481925+00:00",
+        "seconds": 0.07833,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/login_status.log",
+        "log_sha256": "16118df3eb3595e44a4721878cef0f79910e6564e10ff0e78e451e7c4e478947"
+      }
+    },
+    {
+      "name": "python_import",
+      "ok": true,
+      "detail": {
+        "argv": [
+          ".venv/bin/python",
+          "-B",
+          "-c",
+          "import sys; import req2test.inference.run_agent; print(sys.version); assert sys.version_info[:2] == (3,12)"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.560360+00:00",
+        "seconds": 0.055889,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/python_import.log",
+        "log_sha256": "3c93a467e9eec67e9de9d1fc9cfae3662f13d8d915b24bfb8bc61168ebe71599"
+      }
+    },
+    {
+      "name": "ba_import",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "tools/aplus/.venv/bin/python",
+          "-B",
+          "-c",
+          "import masterba.cli, masterba.pipeline.detail; print(\"BA imports OK\")"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:13.616395+00:00",
+        "seconds": 1.127003,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/ba_import.log",
+        "log_sha256": "79f0d65e5bc98ee5d806e6f80b7f1c7bb56a607ee54e1c6aeca113444d16f677"
+      }
+    },
+    {
+      "name": "bwrap",
+      "ok": true,
+      "detail": {
+        "argv": [
+          "bwrap",
+          "--ro-bind",
+          "/",
+          "/",
+          "--unshare-user",
+          "--unshare-pid",
+          "true"
+        ],
+        "rc": 0,
+        "started_at": "2026-12-10T15:20:14.743512+00:00",
+        "seconds": 0.003369,
+        "log": "work/WS6-viet/xac_nhan/bg09/receipts/release-20261210T152012Z/bwrap.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "all_checks_passed": true,
+  "note": "Offline/runtime availability only. No BA, generation, repair or scoring launched."
+}

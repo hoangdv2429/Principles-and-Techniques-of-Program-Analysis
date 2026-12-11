@@ -1,0 +1,152 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-python-docx-b03-gates-initial-g4-20261210",
+ "receipt_sha256": "718c609130d713ed54bbe88f568093f31b0ed54c322eeb15d141140a57ec933f",
+ "manifest_digest": "0fb0ae453e006b5302be6b338707a00ff6712cb273438d873a6de22467a8f18c",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "python-docx/features/sct-section.feature:65",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/txt-font-props.feature:62",
+   "warning": true,
+   "survived": 8,
+   "survivors": [
+    {
+     "mutant_id": "70d52ee0c70bac4b",
+     "file": "src/docx/opc/package.py",
+     "start": [
+      137,
+      9
+     ],
+     "end": [
+      137,
+      51
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/package.py:137\n+++ b/src/docx/opc/package.py:137\n-return self.rels.part_with_reltype(reltype)\n+return None\n"
+    },
+    {
+     "mutant_id": "f1b761df57dbd096",
+     "file": "src/docx/opc/oxml.py",
+     "start": [
+      103,
+      9
+     ],
+     "end": [
+      103,
+      36
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/oxml.py:103\n+++ b/src/docx/opc/oxml.py:103\n-return self.get(\"Extension\")\n+return None\n"
+    },
+    {
+     "mutant_id": "f233852c9b13c911",
+     "file": "src/docx/opc/oxml.py",
+     "start": [
+      137,
+      9
+     ],
+     "end": [
+      137,
+      35
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/oxml.py:137\n+++ b/src/docx/opc/oxml.py:137\n-return self.get(\"PartName\")\n+return None\n"
+    },
+    {
+     "mutant_id": "eb1b516e488f771e",
+     "file": "src/docx/oxml/styles.py",
+     "start": [
+      316,
+      9
+     ],
+     "end": [
+      316,
+      50
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/oxml/styles.py:316\n+++ b/src/docx/oxml/styles.py:316\n-return next(iter(self.xpath(xpath)), None)\n+return None\n"
+    },
+    {
+     "mutant_id": "84e63665a83c5452",
+     "file": "src/docx/styles/style.py",
+     "start": [
+      24,
+      5
+     ],
+     "end": [
+      24,
+      31
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/styles/style.py:24\n+++ b/src/docx/styles/style.py:24\n-return style_cls(style_elm)\n+return None\n"
+    },
+    {
+     "mutant_id": "c4436f16a0f09ccd",
+     "file": "src/docx/parts/settings.py",
+     "start": [
+      25,
+      9
+     ],
+     "end": [
+      25,
+      66
+     ],
+     "operator": "MethodCallRemoval",
+     "diff": "--- a/src/docx/parts/settings.py:25\n+++ b/src/docx/parts/settings.py:25\n-super().__init__(partname, content_type, element, package)\n+pass\n"
+    },
+    {
+     "mutant_id": "235f5d0b63217923",
+     "file": "src/docx/opc/package.py",
+     "start": [
+      128,
+      9
+     ],
+     "end": [
+      128,
+      64
+     ],
+     "operator": "MethodCallRemoval",
+     "diff": "--- a/src/docx/opc/package.py:128\n+++ b/src/docx/opc/package.py:128\n-Unmarshaller.unmarshal(pkg_reader, package, PartFactory)\n+pass\n"
+    },
+    {
+     "mutant_id": "f8ffddfbe41adc1e",
+     "file": "src/docx/opc/part.py",
+     "start": [
+      227,
+      9
+     ],
+     "end": [
+      227,
+      28
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/part.py:227\n+++ b/src/docx/opc/part.py:227\n-return self._element\n+return None\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "python-docx/features/hdr-header-footer.feature:43",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/par-access-inner-content.feature:47",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/sct-section.feature:78",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  }
+ ]
+}

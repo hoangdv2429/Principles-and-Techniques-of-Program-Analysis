@@ -42,6 +42,18 @@ def main(key):
     assert len(ids)==len(set(ids))
     record = dict(timestamp=stamp,feature=key,export=str(dst.relative_to(ROOT)),files=manifest,sessions=links,
                   note='Exact prompt links select one session per call. Raw earlier receipts/copies retained; nearby-session copies are not extra calls.')
+    if key=='algorand-sdk--v2indexerclient_paths':
+        q=HERE/'receipts/ba-recovery'/key/'qa2-quarantine.json'
+        if not q.exists():
+            raise RuntimeError('Missing approved quarantine receipt')
+        proof=json.loads(q.read_text())
+        assert proof['status']=='prepared' and proof['quarantined_calls']==[4,5]
+        record['quarantined_attempts']=[4,5]
+        record['quarantined_tokens']=83456
+        record['owner_decision']=proof['owner']
+        for item in record['sessions']:
+            item['quarantined']=item['call'] in ('call-04','call-05')
+        record['note']+=' Quarantined calls count toward cost/cap; their outputs are not used as BA artifacts.'
     p = HERE/'receipts'/(key+'-'+stamp+'-export.json')
     p.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
     print(str(p.relative_to(ROOT)))

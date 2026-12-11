@@ -59,15 +59,42 @@ def natural_wait_until(snapshot):
     return max(eligible) if eligible else None
 
 
+def quota_failure_resume_at(snapshot, failure_started_at):
+    """Allow an actual quota failure to resume after its known window; reject stale resets."""
+    rl = (snapshot or {}).get('rate_limits', {})
+    try:
+        started = datetime.fromisoformat(failure_started_at.replace('Z','+00:00')).timestamp()
+    except (TypeError, ValueError, AttributeError):
+        return None
+    candidates = []
+    for name, threshold in (('primary',90),('secondary',97)):
+        w = rl.get(name) or {}
+        reset = w.get('resets_at')
+        if isinstance(reset,(int,float)) and reset > started and (w.get('used_percent') or 0)>=threshold:
+            candidates.append(reset+120)
+    return max(candidates) if candidates else None
+
 def wait_naturally(until, reason):
     if until>=DEADLINE:
         raise RuntimeError('Quota availability falls after the frozen cutoff')
+    marker = HERE/'runs/quota_wait.json'
+    if (HERE/'runs/STOP').exists():
+        raise RuntimeError('Operator STOP checkpoint; no further model calls')
+    if until<=time.time():
+        event('quota_window_elapsed', until=until, reason=reason, manual_resets=0)
+        return
+    write_json(marker, dict(status='waiting_quota', since=now(), until=until, reason=reason, manual_resets=0))
     event('quota_wait_start', until=until, reason=reason, manual_resets=0)
-    while time.time()<until:
-        if (HERE/'runs/STOP').exists():
-            raise RuntimeError('Operator STOP checkpoint; no further model calls')
-        time.sleep(min(30, until-time.time()))
-    event('quota_wait_end', reason=reason, manual_resets=0)
+    try:
+        while time.time()<until:
+            if (HERE/'runs/STOP').exists():
+                raise RuntimeError('Operator STOP checkpoint; no further model calls')
+            time.sleep(min(30, until-time.time()))
+        event('quota_wait_end', reason=reason, manual_resets=0)
+        write_json(marker, dict(status='elapsed', until=until, ended_at=now(), reason=reason, manual_resets=0))
+    except BaseException:
+        write_json(marker, dict(status='interrupted', until=until, ended_at=now(), reason=reason, manual_resets=0))
+        raise
 
 
 def before_call():

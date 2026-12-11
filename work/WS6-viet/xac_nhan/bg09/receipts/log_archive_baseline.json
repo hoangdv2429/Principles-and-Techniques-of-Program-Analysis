@@ -1,0 +1,291 @@
+{
+  "schema": "bg09-local-log-baseline/1",
+  "source_commit": "91cce711862a65444685598a4badbdc7c108213f",
+  "raw_log_count": 1958,
+  "raw_log_bytes": 72234029,
+  "removed_git_files": 56,
+  "removed_git_bytes": 27005991,
+  "files": [
+    {
+      "path": "logs/ba_logs.zip",
+      "git_blob_sha": "546f761df1d807931e8d1565892ce2589df48032",
+      "bytes": 8312533
+    },
+    {
+      "path": "logs/generation_logs.zip",
+      "git_blob_sha": "53b2194eaeea007510a496067b5232fe35b2190d",
+      "bytes": 652311
+    },
+    {
+      "path": "logs/manifest.jsonl",
+      "git_blob_sha": "c0791cde711035ecffd799e3386f3e30477949c1",
+      "bytes": 383587
+    },
+    {
+      "path": "logs/operations_logs.zip",
+      "git_blob_sha": "3f1ec90c9fbbb6849105132b6e3d3a4977d0ad0c",
+      "bytes": 5906061
+    },
+    {
+      "path": "predictions/initial/python-docx-b01/gates-infra-retry01/workspaces/0000.log",
+      "git_blob_sha": "3c918e446959983b4e6a34dae1fb6d9b61caa77c",
+      "bytes": 229533
+    },
+    {
+      "path": "predictions/initial/python-docx-b01/gates/workspaces/0000.log",
+      "git_blob_sha": "5192cec1491fbe0cdea2c05a9cc992e5ef67dbf3",
+      "bytes": 240687
+    },
+    {
+      "path": "predictions/initial/python-docx-b01/gates/workspaces/0001.log",
+      "git_blob_sha": "81d6634c58e5740f641a6bf62d3c0085b4eb5336",
+      "bytes": 221095
+    },
+    {
+      "path": "predictions/initial/python-docx-b01/gates/workspaces/0002.log",
+      "git_blob_sha": "d46b93a5dfef8426c54890809b470bff9f9f4a40",
+      "bytes": 245368
+    },
+    {
+      "path": "predictions/initial/python-docx-b01/gates/workspaces/0003.log",
+      "git_blob_sha": "999d7c7764bbe8e9cb2b89adab9d18965834b9d9",
+      "bytes": 7237
+    },
+    {
+      "path": "predictions/initial/python-docx-b01/gates/workspaces/0004.log",
+      "git_blob_sha": "f919c74bde549ce72ebf8b61c8af1b2be75c5f84",
+      "bytes": 222296
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-control-initial/workspaces/0000.log",
+      "git_blob_sha": "6bf94776761b5cb99d4961dbc7988592d9a524bf",
+      "bytes": 228880
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-control-initial/workspaces/0001.log",
+      "git_blob_sha": "4d168188de2222d3e83e4d485472c0e82786d7ef",
+      "bytes": 222504
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-control-initial/workspaces/0002.log",
+      "git_blob_sha": "656996f60034723a506fe2e35b8b1a0da7be8715",
+      "bytes": 238442
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-control-initial/workspaces/0003.log",
+      "git_blob_sha": "d106fe47757a403b9b2dbe5f6dc35aaca88ab525",
+      "bytes": 229532
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-control-initial/workspaces/0004.log",
+      "git_blob_sha": "1ca7e49a31e382fe0e200a0f8772bb161853e0eb",
+      "bytes": 227596
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-gates-g4/workspaces/0000.log",
+      "git_blob_sha": "b65f5765393ffb3c2b68e91f0d995f0dbad07da0",
+      "bytes": 246097
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-gates-g4/workspaces/0001.log",
+      "git_blob_sha": "75f7a8dc18ca1860b97089e1e96b32afdc1b2631",
+      "bytes": 226026
+    },
+    {
+      "path": "predictions/jobs/python-docx-b01-gates-g4/workspaces/0002.log",
+      "git_blob_sha": "bb71419d1e9c8712ec392e597cf96f3ba3839cb4",
+      "bytes": 236264
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-control-initial/workspaces/0000.log",
+      "git_blob_sha": "6dbb395fbc98bdd7693ac99aa36e2a102b7e0152",
+      "bytes": 220755
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-control-initial/workspaces/0001.log",
+      "git_blob_sha": "68e5b58f63ddefeb6100ed6704a389ef38ee8479",
+      "bytes": 234211
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-control-initial/workspaces/0002.log",
+      "git_blob_sha": "6de17b93da6e6716747fff1e0d4abda001b5e009",
+      "bytes": 232423
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-control-initial/workspaces/0003.log",
+      "git_blob_sha": "0ebdb7b89813264915d6a93cd5c0d4ec944b4f08",
+      "bytes": 228618
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-control-initial/workspaces/0004.log",
+      "git_blob_sha": "b32686fa65706c13a8626920fff4fe6ea833c841",
+      "bytes": 230101
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-g4/workspaces/0000.log",
+      "git_blob_sha": "a9f45ea879d2b917e4e258e8d742eec5db817136",
+      "bytes": 238364
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-g4/workspaces/0001.log",
+      "git_blob_sha": "2b6f52b4869f61631135a6686cd6eade70867c3d",
+      "bytes": 254142
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-g4/workspaces/0002.log",
+      "git_blob_sha": "6945dfe915f85cc1dc96cf103db5ccd0b46cae2f",
+      "bytes": 260295
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-initial/workspaces/0000.log",
+      "git_blob_sha": "121e944b8463ce84e2e7361751cb3ee0fbf5d07c",
+      "bytes": 219215
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-initial/workspaces/0001.log",
+      "git_blob_sha": "6ec33ac569ce8e169151aae244baf5db6150e474",
+      "bytes": 247526
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-initial/workspaces/0002.log",
+      "git_blob_sha": "126e813c02ff8205c9c3f9ee3ac0c57befe0133e",
+      "bytes": 235804
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-initial/workspaces/0003.log",
+      "git_blob_sha": "14a8204052cdfba36652a8304ee3c25e4afb9673",
+      "bytes": 231849
+    },
+    {
+      "path": "predictions/jobs/python-docx-b02-gates-initial/workspaces/0004.log",
+      "git_blob_sha": "e04f52a4c765dc55d5b6db6728a437694c1f4427",
+      "bytes": 232327
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-control-initial/workspaces/0000.log",
+      "git_blob_sha": "33733b85c8ef6f22d443b028d911fa4688df76d6",
+      "bytes": 220653
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-control-initial/workspaces/0001.log",
+      "git_blob_sha": "b195d8cc23171b4132ecf60e26bb4effb9eeac67",
+      "bytes": 218190
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-control-initial/workspaces/0002.log",
+      "git_blob_sha": "e22604970399cc57a80db3fd50f221e25ecacfb9",
+      "bytes": 213956
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-control-initial/workspaces/0003.log",
+      "git_blob_sha": "3d349368af37fae58b85125bd321a9f27745a5fa",
+      "bytes": 224455
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-control-initial/workspaces/0004.log",
+      "git_blob_sha": "b3a4a32bee2c4bc98b18d079332b5ad06e37a189",
+      "bytes": 235075
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-gates-g4/workspaces/0000.log",
+      "git_blob_sha": "1b2585107004ad39f076b4cd45ca586a85cc6131",
+      "bytes": 271287
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-gates-initial/workspaces/0000.log",
+      "git_blob_sha": "3231440f77ef0c0da000c541835a6c431ea64921",
+      "bytes": 228484
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-gates-initial/workspaces/0001.log",
+      "git_blob_sha": "0ceedf1aff20401ad465bb2b88c396f21718da60",
+      "bytes": 219765
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-gates-initial/workspaces/0002.log",
+      "git_blob_sha": "eeac8d0f1e90f90a5f477dccef2dd643459eba28",
+      "bytes": 223361
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-gates-initial/workspaces/0003.log",
+      "git_blob_sha": "95a329ba12ab1fbf704caff4e524410f9e210d91",
+      "bytes": 233137
+    },
+    {
+      "path": "predictions/jobs/python-docx-b03-gates-initial/workspaces/0004.log",
+      "git_blob_sha": "6d73149f278a7a4a56df4b5189361615ccb90317",
+      "bytes": 236591
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-control-initial/workspaces/0000.log",
+      "git_blob_sha": "1d4098799fb840754bf6a7c0ad3aa09f13273527",
+      "bytes": 238430
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-control-initial/workspaces/0001.log",
+      "git_blob_sha": "c8ad3cc24dd76fca2bc9478446d33798115b6bcf",
+      "bytes": 236876
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-control-initial/workspaces/0002.log",
+      "git_blob_sha": "5be57cef01468c100782835a280ca4c9af95e8b8",
+      "bytes": 227168
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-control-initial/workspaces/0003.log",
+      "git_blob_sha": "18ad233e91a87b70ff5fca48787f5b1037441301",
+      "bytes": 226051
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-control-initial/workspaces/0004.log",
+      "git_blob_sha": "c59055e5ba46a536c9940320e49bb1464c3c6c4b",
+      "bytes": 49225
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-g2/workspaces/0000.log",
+      "git_blob_sha": "2f8d1f3f0afb094bce982aff71b71ba03e47f4c2",
+      "bytes": 241739
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-g4/workspaces/0000.log",
+      "git_blob_sha": "daa6c9b05518910360ad9ec568ec203cd080c680",
+      "bytes": 248778
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-g4/workspaces/0001.log",
+      "git_blob_sha": "6ee0ffa0d2465efbdb1efcbe25109cc80ca8f17b",
+      "bytes": 241281
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-g4/workspaces/0002.log",
+      "git_blob_sha": "c0dcdaa3abffcbeb04e774ca515c3cfe23ea5007",
+      "bytes": 268179
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-initial/workspaces/0000.log",
+      "git_blob_sha": "0376e8064d319a20a2ae841eba930c42705761c1",
+      "bytes": 230753
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-initial/workspaces/0001.log",
+      "git_blob_sha": "5607e4d3d499b26605dd54a46ca3ebf4df5feace",
+      "bytes": 237311
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-initial/workspaces/0002.log",
+      "git_blob_sha": "90ffb0ce5f3598373cc88d286bf60e915a01a3e2",
+      "bytes": 228177
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-initial/workspaces/0003.log",
+      "git_blob_sha": "55572b17ad9ed4ccd9b263ed916a181245392767",
+      "bytes": 230080
+    },
+    {
+      "path": "predictions/jobs/python-docx-b04-gates-initial/workspaces/0004.log",
+      "git_blob_sha": "e5d98ca439ca55c5a37b6413412a70b6debe7919",
+      "bytes": 235310
+    }
+  ],
+  "note": "Immutable prior evidence remains in the parent commit. Restore missing local copies before resume. No history rewrite; keep predictions, run summaries, ledgers and receipts tracked."
+}

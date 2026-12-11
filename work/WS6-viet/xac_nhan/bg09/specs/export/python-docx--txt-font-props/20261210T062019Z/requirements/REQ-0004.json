@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0004",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L44-L53",
+  "status": "active",
+  "text": "Font.name must support setting an unspecified typeface to 'Avenir Black', changing 'Avenir Black' to 'Calibri', and clearing 'Avenir Black' by assigning None. The property must return the assigned value."
+}

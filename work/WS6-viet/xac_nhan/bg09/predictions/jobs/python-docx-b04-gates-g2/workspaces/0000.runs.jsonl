@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-B","-c","import ast; from pathlib import Path; p = Path('features/steps/comment_mutations.py'); ast.parse(p.read_text()); print('Syntax OK')"],"cwd":"/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b04-gates-g2/workspaces/0000/repo","start":1796916631,"seconds":0.085,"exit":0}

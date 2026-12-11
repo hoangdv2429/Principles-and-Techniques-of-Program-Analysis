@@ -1,0 +1,580 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "A tester shall confirm that Font.highlight_color returns None for a font without highlighting.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "Font.highlight_color shall return None when highlighting is absent.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.highlight_color returns YELLOW for a font with yellow highlighting.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "Font.highlight_color shall return YELLOW for yellow highlighting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.highlight_color returns BRIGHT_GREEN for a font with bright green highlighting.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "Font.highlight_color shall return BRIGHT_GREEN for bright green highlighting.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign YELLOW to Font.highlight_color for a font without highlighting and confirm that the property returns YELLOW.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "Assigning YELLOW to Font.highlight_color when highlighting is absent shall make the property return YELLOW.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.highlight_color for a font with yellow highlighting and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "Assigning None to Font.highlight_color when highlighting is yellow shall make the property return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign BRIGHT_GREEN to Font.highlight_color for a font with bright green highlighting and confirm that the property returns BRIGHT_GREEN.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "Assigning BRIGHT_GREEN to Font.highlight_color when highlighting is bright green shall make the property return BRIGHT_GREEN.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.name returns None for a font with an unspecified typeface name.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "Font.name shall return None when the typeface name is unspecified.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.name returns 'Avenir Black' for a font with that typeface specified.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "Font.name shall return 'Avenir Black' when that typeface is specified.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign 'Avenir Black' to Font.name for a font with an unspecified typeface name and confirm that the property returns 'Avenir Black'.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "Assigning 'Avenir Black' to Font.name when the typeface name is unspecified shall make the property return 'Avenir Black'.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign 'Calibri' to Font.name for a font with typeface 'Avenir Black' and confirm that the property returns 'Calibri'.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "Assigning 'Calibri' to Font.name when the typeface is 'Avenir Black' shall make the property return 'Calibri'.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.name for a font with typeface 'Avenir Black' and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "Assigning None to Font.name when the typeface is 'Avenir Black' shall clear the typeface name so that the property returns None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.size returns None for a font with an unspecified size.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "Font.size shall return None when the size is unspecified.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.size returns 177800 for a font with a size of 14 pt.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "Font.size shall return 177800 for a size of 14 pt.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign 177800 to Font.size for a font with an unspecified size and confirm that the property returns 177800.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Assigning 177800 to Font.size when the size is unspecified shall make the property return 177800.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign 228600 to Font.size for a font with a size of 14 pt and confirm that the property returns 228600.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Assigning 228600 to Font.size when the size is 14 pt shall make the property return 228600.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.size for a font with a size of 18 pt and confirm that the property returns None.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "Assigning None to Font.size when the size is 18 pt shall make the property return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall access Font.color and confirm that the returned object is a ColorFormat object.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "Font.color shall return a ColorFormat object.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.underline returns None for a font with inherited underline.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "Font.underline shall return None for inherited underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.underline returns False for a font with no underline.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "Font.underline shall return False for no underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.underline returns True for a font with single underline.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "Font.underline shall return True for single underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.underline returns WD_UNDERLINE.DOUBLE for a font with double underline.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "Font.underline shall return WD_UNDERLINE.DOUBLE for double underline.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign True to Font.underline separately for fonts with inherited and single underline and confirm that the property returns True in each case.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Assigning True to Font.underline for a font with inherited or single underline shall make the property return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign False to Font.underline separately for fonts with inherited and single underline and confirm that the property returns False in each case.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Assigning False to Font.underline for a font with inherited or single underline shall make the property return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.underline separately for fonts with inherited and single underline and confirm that the property returns None in each case.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Assigning None to Font.underline for a font with inherited or single underline shall make the property return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign WD_UNDERLINE.DOUBLE to Font.underline separately for fonts with inherited and single underline and confirm that the property returns WD_UNDERLINE.DOUBLE in each case.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "Assigning WD_UNDERLINE.DOUBLE to Font.underline for a font with inherited or single underline shall make the property return WD_UNDERLINE.DOUBLE.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign WD_UNDERLINE.SINGLE to Font.underline separately for fonts with inherited and single underline and confirm that the property returns True in each case.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "Assigning WD_UNDERLINE.SINGLE to Font.underline for a font with inherited or single underline shall make the property return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.subscript returns None for a font with inherited vertical alignment.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Font.subscript shall return None for inherited vertical alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.subscript returns True for a font with subscript alignment.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Font.subscript shall return True for subscript alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.subscript returns False for a font with superscript alignment.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "Font.subscript shall return False for superscript alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.superscript returns None for a font with inherited vertical alignment.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "Font.superscript shall return None for inherited vertical alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.superscript returns False for a font with subscript alignment.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.31",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "Font.superscript shall return False for subscript alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall confirm that Font.superscript returns True for a font with superscript alignment.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.32",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "Font.superscript shall return True for superscript alignment.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign True to Font.subscript separately for fonts with inherited and subscript vertical alignment and confirm that Font.subscript returns True in each case.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.33",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "Assigning True to Font.subscript for inherited or subscript vertical alignment shall make Font.subscript return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign True to Font.subscript separately for fonts with inherited and superscript vertical alignment and confirm that Font.superscript returns False in each case.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.34",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "Assigning True to Font.subscript for inherited or superscript vertical alignment shall make Font.superscript return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign True to Font.superscript separately for fonts with inherited and superscript vertical alignment and confirm that Font.superscript returns True in each case.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.35",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "Assigning True to Font.superscript for inherited or superscript vertical alignment shall make Font.superscript return True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign True to Font.superscript separately for fonts with inherited and subscript vertical alignment and confirm that Font.subscript returns False in each case.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.36",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "Assigning True to Font.superscript for inherited or subscript vertical alignment shall make Font.subscript return False.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign False to Font.subscript separately for fonts with inherited and subscript vertical alignment and confirm that Font.subscript returns None in each case.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.37",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "Assigning False to Font.subscript for inherited or subscript vertical alignment shall make Font.subscript return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign False to Font.superscript separately for fonts with inherited and superscript vertical alignment and confirm that Font.superscript returns None in each case.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.38",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "Assigning False to Font.superscript for inherited or superscript vertical alignment shall make Font.superscript return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign False to Font.superscript for a font with subscript vertical alignment and confirm that Font.subscript remains True.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.39",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "Assigning False to Font.superscript for a font with subscript vertical alignment shall leave Font.subscript True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign False to Font.subscript for a font with superscript vertical alignment and confirm that Font.superscript remains True.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.40",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "Assigning False to Font.subscript for a font with superscript vertical alignment shall leave Font.superscript True.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.subscript for a font with subscript vertical alignment and confirm that Font.subscript returns None.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.41",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Assigning None to Font.subscript for a font with subscript vertical alignment shall make Font.subscript return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.superscript for a font with subscript vertical alignment and confirm that Font.subscript returns None.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.42",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "Assigning None to Font.superscript for a font with subscript vertical alignment shall make Font.subscript return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.superscript for a font with superscript vertical alignment and confirm that Font.superscript returns None.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.43",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Assigning None to Font.superscript for a font with superscript vertical alignment shall make Font.superscript return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign None to Font.subscript for a font with superscript vertical alignment and confirm that Font.superscript returns None.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.44",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "Assigning None to Font.subscript for a font with superscript vertical alignment shall make Font.superscript return None.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign True to each listed boolean run property and confirm that the property is applied regardless of its inherited setting.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.45",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "Assigning True to any of a run's boolean properties all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden shall apply that property unconditionally.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall assign False to each listed boolean run property and confirm that the property is disabled regardless of its inherited setting.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.46",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "Assigning False to any of a run's boolean properties all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden shall disable that property unconditionally.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A tester shall set each listed boolean run property on, assign None to it, and confirm that its inherited setting governs the property.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.47",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "Assigning None to any of a run's boolean properties all_caps, bold, complex_script, cs_bold, cs_italic, double_strike, emboss, hidden, italic, imprint, math, no_proof, outline, rtl, shadow, small_caps, snap_to_grid, spec_vanish, strike, and web_hidden that is set on shall restore that property's inherited setting.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "body": "What input validation rules and observable error responses should the paragraph content access operation implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.1",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What validation branches and error exits, including their observable results, should the differentiated content processing step implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.2",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What input validation rules and observable error responses should the rendered page-break presence operation implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.3",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What validation branches and error exits, including their observable results, should the rendered page-break presence processing step implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.4",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What collection ordering, input validation rules and observable error responses should the hyperlink collection access operation implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.5",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What collection ordering, validation branches and observable error exits should the hyperlink collection-building processing step implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.6",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What collection ordering, input validation rules and observable error responses should the rendered page-break collection access operation implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.7",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What collection ordering, validation branches and observable error exits should the rendered page-break collection-building processing step implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.8",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What input validation rules and observable error responses should the paragraph text access operation implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.9",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What result should be returned for a paragraph with no runs or hyperlinks, and what validation branches and observable error exits should the paragraph text processing step implement?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.10",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "The Basic Design specifies a paragraph input but leaves input validation rules and observable error responses open. No rejection rule or error result can be prescribed from the supplied requirements.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.1",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Validation branches, error exits, and their observable results remain open. The specified branches expose both runs and hyperlinks when both occur, or the content present otherwise, in document order.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.2",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Input validation rules and observable error responses remain open. Zero rendered page breaks returns absence; one or more returns presence.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.3",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Validation branches, error exits, and their observable results remain open. Zero rendered page breaks is a normal absence result, and one or more is a normal presence result.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.4",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Collection ordering, input validation rules, and observable error responses remain open. The collection must contain exactly one entry per hyperlink and only hyperlinks.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.5",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Collection ordering, validation branches, error exits, and their observable results remain open. Zero hyperlinks produces an empty collection; otherwise each hyperlink contributes exactly one entry, including distinct hyperlinks with matching content.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.6",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Collection ordering, input validation rules, and observable error responses remain open. The collection must contain exactly one entry per rendered page break and only rendered page breaks.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.7",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Collection ordering, validation branches, error exits, and their observable results remain open. Zero rendered page breaks produces an empty collection; otherwise each rendered page break contributes exactly one entry.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.8",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Input validation rules and observable error responses remain open. The specified paragraph text must include the text of every run and every hyperlink.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.9",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The result for a paragraph with no runs or hyperlinks remains open, as do validation branches, error exits, and their observable results. The Basic Design does not prescribe empty text or an error for that case.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.10",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  }
+]

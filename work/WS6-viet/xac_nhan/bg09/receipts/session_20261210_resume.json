@@ -1,0 +1,309 @@
+{
+  "schema": "bg09-session-checkpoint/1",
+  "recorded_at": "2026-12-10T08:23:52.838063+00:00",
+  "experiment_complete": false,
+  "model": "gpt-6.1-sol",
+  "BA_reasoning": "medium",
+  "generation_reasoning": "high",
+  "manual_resets": 0,
+  "BA_complete": 11,
+  "BA_total": 14,
+  "initial_complete": 5,
+  "initial_total": 80,
+  "batches": {
+    "python-docx-b01": {
+      "initial": {
+        "gates": 5,
+        "control": 0
+      },
+      "status": "waiting_G4"
+    },
+    "python-docx-b02": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "ready_initial"
+    },
+    "python-docx-b03": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "ready_initial"
+    },
+    "python-docx-b04": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "ready_initial"
+    },
+    "algorand-sdk-b01": {
+      "initial": {
+        "control": 0,
+        "gates": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b02": {
+      "initial": {
+        "control": 0,
+        "gates": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b03": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b04": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "waiting_BA"
+    }
+  },
+  "features": {
+    "python-docx--cmt-mutations": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--cmt-props": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--hdr-header-footer": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--par-access-inner-content": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sct-section": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sty-latent-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sty-style-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--tbl-row-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--txt-font-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--txt-parfmt-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2algodclient_paths": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2algodclient_responses": {
+      "complete": false,
+      "calls": 20,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": false
+      },
+      "halt": {
+        "reason": "BA feature cap reached",
+        "attempts": 20,
+        "stage": "detail"
+      }
+    },
+    "algorand-sdk--v2indexerclient_paths": {
+      "complete": false,
+      "calls": 3,
+      "stages": {
+        "brd": false,
+        "srs": false,
+        "basic": false,
+        "detail": false
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2indexerclient_responses": {
+      "complete": false,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": false
+      },
+      "halt": {
+        "feature": "algorand-sdk--v2indexerclient_responses",
+        "stage": "detail",
+        "attempt": 14,
+        "timestamp": "2026-12-10T07:00:29.108856+00:00",
+        "model": "gpt-6.1-sol",
+        "reasoning": "medium",
+        "task_sha256": "44841fd9dd1971546e780a667c6a311554558ec4996083c79ccc9619b4eeb41d",
+        "guard_sha256": "1d6e5f8d8d865f7326a40ad96d96eab6040db4866243aa45792249890cf306be",
+        "adapter_sha256": "a61426a2781ed9c64c2085663c951108e61813af541f59347ab05edee90c74f3",
+        "reason": "model_call_failed",
+        "error": {
+          "type": "LLMError",
+          "message": "codex exec failed (rc=1): "
+        }
+      }
+    }
+  },
+  "repairs": {
+    "g2": 0,
+    "g4": 0
+  },
+  "quota": {
+    "timestamp": "2026-12-10T08:15:45.387Z",
+    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T15-12-04-01a25f02-6eeb-7fe1-99de-34f9add0e278.jsonl",
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 90.0,
+        "window_minutes": 300,
+        "resets_at": 1796900526
+      },
+      "secondary": {
+        "used_percent": 78.0,
+        "window_minutes": 10080,
+        "resets_at": 1797255038
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "natural_wait": {
+    "timestamp": "2026-12-10T08:15:46.028156+00:00",
+    "kind": "quota_wait_start",
+    "until": 1796900646,
+    "reason": "existing 90%/97% throttle; natural window only",
+    "manual_resets": 0
+  },
+  "worker": {
+    "status": "running_BA",
+    "timestamp": "2026-12-10T08:07:08.544927+00:00",
+    "pid": 2764728,
+    "feature": "algorand-sdk--v2indexerclient_paths",
+    "batches": {
+      "python-docx-b01": "waiting_G4",
+      "python-docx-b02": "ready_initial",
+      "python-docx-b03": "ready_initial",
+      "python-docx-b04": "ready_initial",
+      "algorand-sdk-b01": "waiting_BA",
+      "algorand-sdk-b02": "waiting_BA",
+      "algorand-sdk-b03": "waiting_BA",
+      "algorand-sdk-b04": "waiting_BA"
+    }
+  },
+  "main_commit": "961c77f6c21ac1be521be72bc4d501e879bd742f",
+  "artifact_parent_commit": "d07682933ef664f8368a84a5a626a05d0c9aaf27",
+  "changed_paths": 1569,
+  "all_paths_within_WS6": true,
+  "pr": 38,
+  "G2": "python-docx-b01: verified 5/5; PR37 open; no G2 repair",
+  "G4": "python-docx-b01: delivered PR38; awaiting receipt; not duplicated",
+  "owner_blocker": "v2algodclient_responses detail QA: 20-call cap, no call21; reported comment7579526616",
+  "resume_command": "cd /home/recollector/work && python3 -B work/WS6-viet/xac_nhan/bg09/continuous.py --detach"
+}

@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0017",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L126-L140",
+  "status": "active",
+  "text": "Assigning False to Font.subscript for inherited or subscript vertical alignment must make Font.subscript return None."
+}
