@@ -1,0 +1,153 @@
+{
+ "schema": "bg09-full-receipt/1",
+ "request": {
+  "path": "work/WS6-viet/xac_nhan/bg09/requests/python-docx-b04-gates-full.json",
+  "sha256": "9453172cd6c6d5cc8413f19c55501c2d8bb1d6d9f53012b372d9d0537c1eac3e"
+ },
+ "run_id": "BG09-python-docx-b04-gates-final-20261210",
+ "batch": "python-docx-b04",
+ "arm": "gates",
+ "project": "python-docx",
+ "command": [
+  ".venv/bin/req2test",
+  "evaluate",
+  "--predictions",
+  "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-final-gates.jsonl",
+  "--project",
+  "python-docx",
+  "--instances",
+  "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b04.ids",
+  "--run-id",
+  "BG09-python-docx-b04-gates-final-20261210",
+  "--workers",
+  "3",
+  "--metrics",
+  "all"
+ ],
+ "start_utc": "2026-12-10T16:30:12Z",
+ "end_utc": "2026-12-10T16:33:43Z",
+ "seconds": 210.54,
+ "rc": 0,
+ "inputs_sha256_checked": {
+  "predictions": {
+   "expected": "6a2b8ef8a1e9a6ab88df28fcd176b287d1368d2009cfd6cf155c4d2a4955664b",
+   "actual": "6a2b8ef8a1e9a6ab88df28fcd176b287d1368d2009cfd6cf155c4d2a4955664b"
+  },
+  "ids": {
+   "expected": "638c8a1b45f43ad080ebc6e4ddc3f5401c114788f34b71e39a1eb5b218d98abf",
+   "actual": "638c8a1b45f43ad080ebc6e4ddc3f5401c114788f34b71e39a1eb5b218d98abf"
+  },
+  "sample": {
+   "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+   "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+   "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+   "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+   "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+   "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "final_lock": {
+   "expected": "663621b20b9804d2760ae13be0c9582e5737c8651633baa510a08087aee678ae",
+   "actual": "663621b20b9804d2760ae13be0c9582e5737c8651633baa510a08087aee678ae"
+  }
+ },
+ "runtime_sha256": {
+  "predictions.norm.jsonl": "8a1569da23cfef0f7a10dcf722888a539a9ceb131697658f9a67f5954bbf0a10",
+  "full_receipt.py": "ffecfca6324f80acd664d0087e4d06d184cbf8a42e8e4b7aca9f1a7f00d404c6"
+ },
+ "instances": [
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:29",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": false,
+   "mutation_pairs": 114,
+   "mutation_outcomes": {
+    "failed": 113,
+    "passed": 1
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "python-docx/features/cmt-mutations.feature:7",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 134,
+   "mutation_outcomes": {
+    "failed": 134
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:151",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 109,
+   "mutation_outcomes": {
+    "failed": 109
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": false,
+   "mutation_pairs": 156,
+   "mutation_outcomes": {
+    "failed": 140,
+    "passed": 16
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-props.feature:63",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 118,
+   "mutation_outcomes": {
+    "failed": 118
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  }
+ ],
+ "mutation_pairs_total": 631,
+ "cost_machine_seconds": {
+  "gates_runs": [
+   {
+    "run_id": "BG09-python-docx-b04-gates-after-g2-g2-20261210",
+    "seconds": 51.19
+   },
+   {
+    "run_id": "BG09-python-docx-b04-gates-after-g2-g4-20261210",
+    "seconds": 76.24
+   },
+   {
+    "run_id": "BG09-python-docx-b04-gates-after-g4-g2-20261210",
+    "seconds": 49.95
+   },
+   {
+    "run_id": "BG09-python-docx-b04-gates-after-g4-g4-20261210",
+    "seconds": 77.97
+   },
+   {
+    "run_id": "BG09-python-docx-b04-gates-initial-g2-20261210",
+    "seconds": 53.1
+   }
+  ],
+  "gates_total": 308.45,
+  "full": 210.54
+ },
+ "note": "KC trong instances.jsonl là trên toàn bộ G_i. Chỉ số chính của giao thức dùng G_i trừ S_i; mutation.jsonl có outcome từng cặp để tính. Máy chính không tính chỉ số chính."
+}

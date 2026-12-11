@@ -1,0 +1,169 @@
+{
+ "schema": "req2test.summary/1",
+ "run_id": "BG09-python-docx-b02-gates-final-20261210",
+ "headline": "leaderboard",
+ "benchmark_version": "1.1",
+ "modes": {
+  "leaderboard": {
+   "mode": "leaderboard",
+   "cells": {
+    "python-docx/th": {
+     "project": "python-docx",
+     "view": "th",
+     "n": 5,
+     "census_n": 237,
+     "complete": false,
+     "excluded": 0,
+     "passes": 5,
+     "kill_complete": 1,
+     "unscored_passes": 0,
+     "pass_at_1": 1.0,
+     "kill_complete_at_1": 0.2,
+     "api_f1": 0.7788888888888887,
+     "coverage_j": 0.9041455636404985,
+     "mutation_recall": 0.9835878880015411,
+     "population_excluded": []
+    }
+   },
+   "mean": {
+    "th": {
+     "pass_at_1": {
+      "value": 1.0,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_at_1": {
+      "value": 0.2,
+      "projects": 1,
+      "complete": false
+     },
+     "api_f1": {
+      "value": 0.7788888888888887,
+      "projects": 1,
+      "complete": false
+     },
+     "coverage_j": {
+      "value": 0.9041455636404985,
+      "projects": 1,
+      "complete": false
+     },
+     "mutation_recall": {
+      "value": 0.9835878880015411,
+      "projects": 1,
+      "complete": false
+     },
+     "complete": false
+    }
+   }
+  },
+  "exact": {
+   "mode": "exact",
+   "cells": {
+    "python-docx/th": {
+     "project": "python-docx",
+     "view": "th",
+     "n": 5,
+     "census_n": 237,
+     "complete": false,
+     "excluded": 0,
+     "passes": 5,
+     "kill_complete": 1,
+     "unscored_passes": 0,
+     "pass_at_1": 1.0,
+     "kill_complete_at_1": 0.2,
+     "api_f1": 0.7788888888888887,
+     "coverage_j": 0.9041455636404985,
+     "mutation_recall": 0.9835878880015411,
+     "kill_complete_strict_at_1": 0.2,
+     "kill_complete_95_at_1": 1.0,
+     "population_excluded": []
+    }
+   },
+   "mean": {
+    "th": {
+     "pass_at_1": {
+      "value": 1.0,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_at_1": {
+      "value": 0.2,
+      "projects": 1,
+      "complete": false
+     },
+     "api_f1": {
+      "value": 0.7788888888888887,
+      "projects": 1,
+      "complete": false
+     },
+     "coverage_j": {
+      "value": 0.9041455636404985,
+      "projects": 1,
+      "complete": false
+     },
+     "mutation_recall": {
+      "value": 0.9835878880015411,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_strict_at_1": {
+      "value": 0.2,
+      "projects": 1,
+      "complete": false
+     },
+     "kill_complete_95_at_1": {
+      "value": 1.0,
+      "projects": 1,
+      "complete": false
+     },
+     "complete": false
+    }
+   }
+  }
+ },
+ "disclosures": {
+  "python-docx/th": {
+   "infrastructure_excluded": [],
+   "outside_ladder_excluded": {},
+   "unscored_passes": [],
+   "not_scorable_passes": [],
+   "baseline_failed": [],
+   "baseline_infrastructure": [],
+   "dropped_pairs": 0,
+   "crash_kills": 0,
+   "timeout_kills": 0,
+   "kill_complete_with_dropped_pairs": 0,
+   "rejected_files": {}
+  }
+ },
+ "rules": {
+  "python-docx": {
+   "family": "single_observation",
+   "candidate_timeout": "drop",
+   "crash_kill": false,
+   "known_host_dependent": [],
+   "nondeterministic_excluded": []
+  }
+ },
+ "subset": {
+  "note": "SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard",
+  "instances_file": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b02.ids",
+  "projects": {
+   "python-docx": {
+    "n": 5,
+    "of": 237
+   }
+  },
+  "sample": null,
+  "seed": null,
+  "selection": "instances",
+  "split": "eval"
+ },
+ "population": {
+  "benchmark_version": "1.1",
+  "note": "benchmark 1.1 population: these instances were scored, and no measure counts them (benchmark/config/benchmark_2.0_population.yml)",
+  "list": "benchmark/config/benchmark_2.0_population.yml",
+  "excluded_n": 0,
+  "excluded": {}
+ }
+}

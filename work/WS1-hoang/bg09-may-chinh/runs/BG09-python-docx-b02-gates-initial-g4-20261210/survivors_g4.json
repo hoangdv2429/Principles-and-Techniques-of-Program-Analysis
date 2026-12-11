@@ -1,0 +1,224 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-python-docx-b02-gates-initial-g4-20261210",
+ "receipt_sha256": "0b49d5c453b9c22e9ded9174b16fc0c04edf7136e4b459aa6c65fe64fb61efaf",
+ "manifest_digest": "0fb0ae453e006b5302be6b338707a00ff6712cb273438d873a6de22467a8f18c",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "python-docx/features/txt-parfmt-props.feature:7",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/txt-parfmt-props.feature:74",
+   "warning": true,
+   "survived": 1,
+   "survivors": [
+    {
+     "mutant_id": "28e96805bf0c0d27",
+     "file": "src/docx/styles/style.py",
+     "start": [
+      232,
+      9
+     ],
+     "end": [
+      232,
+      45
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/styles/style.py:232\n+++ b/src/docx/styles/style.py:232\n-return ParagraphFormat(self._element)\n+return None\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "python-docx/features/sty-latent-props.feature:21",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "python-docx/features/sty-style-props.feature:40",
+   "warning": true,
+   "survived": 9,
+   "survivors": [
+    {
+     "mutant_id": "194e9f09be77a87f",
+     "file": "src/docx/opc/rel.py",
+     "start": [
+      95,
+      65
+     ],
+     "end": [
+      95,
+      66
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/docx/opc/rel.py:95\n+++ b/src/docx/opc/rel.py:95\n-==\n+!=\n"
+    },
+    {
+     "mutant_id": "15b25fb39a7c130d",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      68,
+      30
+     ],
+     "end": [
+      68,
+      31
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/docx/opc/pkgreader.py:68\n+++ b/src/docx/opc/pkgreader.py:68\n-is\n+is not\n"
+    },
+    {
+     "mutant_id": "facf92bf09e1da25",
+     "file": "src/docx/parts/styles.py",
+     "start": [
+      34,
+      9
+     ],
+     "end": [
+      34,
+      35
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/parts/styles.py:34\n+++ b/src/docx/parts/styles.py:34\n-return Styles(self.element)\n+return None\n"
+    },
+    {
+     "mutant_id": "75af6995fd964f1c",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      254,
+      9
+     ],
+     "end": [
+      254,
+      20
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:254\n+++ b/src/docx/opc/pkgreader.py:254\n-return srels\n+return None\n"
+    },
+    {
+     "mutant_id": "556df2c75186dc52",
+     "file": "src/docx/opc/pkgreader.py",
+     "start": [
+      62,
+      9
+     ],
+     "end": [
+      62,
+      83
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/pkgreader.py:62\n+++ b/src/docx/opc/pkgreader.py:62\n-return _SerializedRelationships.load_from_xml(source_uri.baseURI, rels_xml)\n+return None\n"
+    },
+    {
+     "mutant_id": "2739f5f48a8f8528",
+     "file": "src/docx/oxml/xmlchemy.py",
+     "start": [
+      141,
+      16
+     ],
+     "end": [
+      141,
+      17
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/docx/oxml/xmlchemy.py:141\n+++ b/src/docx/oxml/xmlchemy.py:141\n-in\n+not in\n"
+    },
+    {
+     "mutant_id": "52586ef0a8d941eb",
+     "file": "src/docx/parts/document.py",
+     "start": [
+      163,
+      13
+     ],
+     "end": [
+      163,
+      68
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/parts/document.py:163\n+++ b/src/docx/parts/document.py:163\n-return cast(StylesPart, self.part_related_by(RT.STYLES))\n+return None\n"
+    },
+    {
+     "mutant_id": "8fb43876223c2dfc",
+     "file": "src/docx/opc/phys_pkg.py",
+     "start": [
+      92,
+      9
+     ],
+     "end": [
+      92,
+      47
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/phys_pkg.py:92\n+++ b/src/docx/opc/phys_pkg.py:92\n-return self.blob_for(CONTENT_TYPES_URI)\n+return None\n"
+    },
+    {
+     "mutant_id": "9bd3c352d46aa9ad",
+     "file": "src/docx/opc/rel.py",
+     "start": [
+      145,
+      9
+     ],
+     "end": [
+      145,
+      41
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/rel.py:145\n+++ b/src/docx/opc/rel.py:145\n-return cast(\"Part\", self._target)\n+return None\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "python-docx/features/cmt-mutations.feature:42",
+   "warning": true,
+   "survived": 3,
+   "survivors": [
+    {
+     "mutant_id": "82fcb5b47a4cd5d7",
+     "file": "src/docx/image/png.py",
+     "start": [
+      118,
+      47
+     ],
+     "end": [
+      118,
+      48
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/docx/image/png.py:118\n+++ b/src/docx/image/png.py:118\n-==\n+!=\n"
+    },
+    {
+     "mutant_id": "1ec838c6fbc06249",
+     "file": "src/docx/opc/rel.py",
+     "start": [
+      129,
+      9
+     ],
+     "end": [
+      129,
+      32
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/opc/rel.py:129\n+++ b/src/docx/opc/rel.py:129\n-return self._is_external\n+return None\n"
+    },
+    {
+     "mutant_id": "3b0edc2acfad0017",
+     "file": "src/docx/parts/image.py",
+     "start": [
+      75,
+      9
+     ],
+     "end": [
+      75,
+      48
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/docx/parts/image.py:75\n+++ b/src/docx/parts/image.py:75\n-return cls(partname, content_type, blob)\n+return None\n"
+    }
+   ]
+  }
+ ]
+}
