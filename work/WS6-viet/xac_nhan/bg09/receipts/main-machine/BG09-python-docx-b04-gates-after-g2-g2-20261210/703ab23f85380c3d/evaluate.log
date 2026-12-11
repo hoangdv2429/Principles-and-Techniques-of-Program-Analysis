@@ -1,0 +1,14 @@
+== python-docx/th: 1 instance(s), 1 prediction(s)
+env: bringing up the default number of worker(s) for python-docx
+== env python-docx: environment edebe8017 in /home/linux_system/.req2test/envs/python-docx/edebe8017 (K=16)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 16 workers
+== env python-docx: environment edebe8017 is up and qualified (16 workers)
+execute: 1 instances, 0 already done, 1 to run on 1 worker(s)
+[1/1] python-docx/features/cmt-mutations.feature:7 -> passed (1.1s/item)
+execute: worker 0: 1 instance(s), outcomes {'passed': 1}
+python-docx/th: stages done in 51 s
+python-docx/th: pass 1/1, kill_complete – (mutation not measured), API F1 (passing) 0.7368421052631579, coverage J (passing) 0.7556935817805382
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/BG09-python-docx-b04-gates-after-g2-g2-20261210/summary.json and /home/linux_system/.req2test/runs/BG09-python-docx-b04-gates-after-g2-g2-20261210/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`

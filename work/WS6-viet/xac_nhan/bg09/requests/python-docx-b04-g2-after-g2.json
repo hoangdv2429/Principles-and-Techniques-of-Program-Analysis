@@ -1,0 +1,57 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g2",
+  "point": "after-g2",
+  "batch": "python-docx-b04",
+  "project": "python-docx",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b04-gates-after-g2-g2-20261210",
+  "instances": [
+    "python-docx/features/cmt-mutations.feature:7"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-g2-repair-check.jsonl",
+    "sha256": "db3310c121978c05790081b491302b4d0dfc3460097f07d050841e01926307dd"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b04-g2-after-g2.ids",
+    "sha256": "047d3d966fc0f0ddce2e50efecd934225a3ff4906b933f409a15ef6c099a35e8"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b04-static-after-g2.jsonl",
+    "sha256": "2cd3e984ed717c0e079fe2c00a1b3f3a42f2abadd4aa5bb99ffb2f231b2846c0"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx-b04-static-after-g2.jsonl",
+    "sha256": "2f0c616e4a01beb8be40314380982c1379efa0b43da76887fd00c2fd43695904"
+  },
+  "metrics": "exec",
+  "sandbox_timeout_seconds": 600,
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-g2-repair-check.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b04-g2-after-g2.ids",
+    "--run-id",
+    "BG09-python-docx-b04-gates-after-g2-g2-20261210",
+    "--metrics",
+    "exec"
+  ]
+}

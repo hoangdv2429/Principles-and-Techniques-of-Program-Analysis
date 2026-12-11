@@ -1,0 +1,1 @@
+{"tool":"python","argv":["-c","import ast; from pathlib import Path; p = Path(\"repo/features/steps/font_size.py\"); ast.parse(p.read_text()); print(f\"Syntax OK: {p}\")"],"cwd":"/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b03-gates-initial/workspaces/0001","start":1796914230,"seconds":0.089,"exit":0}

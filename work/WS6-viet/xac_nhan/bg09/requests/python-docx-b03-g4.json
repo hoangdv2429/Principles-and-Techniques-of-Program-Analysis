@@ -1,0 +1,117 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g4",
+  "point": "initial",
+  "batch": "python-docx-b03",
+  "project": "python-docx",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b03-gates-initial-g4-20261210",
+  "instances": [
+    "python-docx/features/sct-section.feature:65",
+    "python-docx/features/txt-font-props.feature:62",
+    "python-docx/features/hdr-header-footer.feature:43",
+    "python-docx/features/par-access-inner-content.feature:47",
+    "python-docx/features/sct-section.feature:78"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-initial.jsonl",
+    "sha256": "37e630cb6bfb4b6bc8ae1433ea9e66f24d8bb59a200f8238273954864a7b4fba"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b03-g4.ids",
+    "sha256": "c2eb6a9f9fd0d89aa36cb3f503550a1098fdecd0f2ee7382ffb279e00dfbb252"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-I",
+    "work/WS1-hoang/bg09-may-chinh/slice_eval.py",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b03-initial.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b03-g4.ids",
+    "--sample",
+    "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "--run-id",
+    "BG09-python-docx-b03-gates-initial-g4-20261210",
+    "--receipt",
+    "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b03-gates-initial-g4-20261210/receipt_g4.json"
+  ],
+  "sampled_mutant_ids": {
+    "python-docx/features/sct-section.feature:65": [
+      "7019c4d38d029f5f",
+      "8fb43876223c2dfc",
+      "61170c4cc909ca91",
+      "d53fae3e96a9baeb",
+      "0636ddd9bd7d63c0",
+      "e74f6e45e6caa3e9",
+      "157cf2f6100f12d1",
+      "b378aaf7df156bfb",
+      "f2b6b678605533eb",
+      "e1f4746b6b6d69ce"
+    ],
+    "python-docx/features/txt-font-props.feature:62": [
+      "70d52ee0c70bac4b",
+      "5e5b07c1e864f15d",
+      "f1b761df57dbd096",
+      "8105264f8910ee34",
+      "f233852c9b13c911",
+      "eb1b516e488f771e",
+      "84e63665a83c5452",
+      "c4436f16a0f09ccd",
+      "235f5d0b63217923",
+      "f8ffddfbe41adc1e"
+    ],
+    "python-docx/features/hdr-header-footer.feature:43": [
+      "bc06089d9395cf3c",
+      "6a9836badf56e819",
+      "f8182eafc96c2bab",
+      "2787baf0e997170e",
+      "1b6c99acfcab93e2",
+      "ae0446397096886a",
+      "7c4ba6d17d357050",
+      "354c89c93acdbd6a",
+      "205613ade464c68c",
+      "df74698ce04b9f4b"
+    ],
+    "python-docx/features/par-access-inner-content.feature:47": [
+      "c7deb04188334986",
+      "4c6852fd7063ee9b",
+      "be1e29a8a8f08230",
+      "4f92c1b90b6e7a0f",
+      "4c238f18fe227a95",
+      "a773209670539da6",
+      "0fecd7dd1c435a2c",
+      "cbcb09646f4163f1",
+      "ba60e55a8384e230",
+      "3b7446407a09ad51"
+    ],
+    "python-docx/features/sct-section.feature:78": [
+      "80a78ccd5f80cbbe",
+      "7019c4d38d029f5f",
+      "73329e8ffb47f1ca",
+      "f8182eafc96c2bab",
+      "3501e7365dd5b095",
+      "ca6b444e300a37cc",
+      "14ff9fee7cdee6e6",
+      "886cff4b40f09a73",
+      "aca5705831fb6afe",
+      "a4d3d880740805b0"
+    ]
+  },
+  "note": "Exactly frozen S_i, not full mutation. Return outcome per pair and survivor location/diff if warning."
+}

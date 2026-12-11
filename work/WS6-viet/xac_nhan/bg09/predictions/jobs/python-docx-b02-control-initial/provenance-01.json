@@ -1,0 +1,111 @@
+{
+  "timestamp": "2026-12-10T15:55:33.648286+00:00",
+  "job": {
+    "job_id": "python-docx-b02-control-initial",
+    "batch": "python-docx-b02",
+    "arm": "control",
+    "stage": "initial",
+    "ids": [
+      "python-docx/features/txt-parfmt-props.feature:7",
+      "python-docx/features/txt-parfmt-props.feature:74",
+      "python-docx/features/sty-latent-props.feature:21",
+      "python-docx/features/sty-style-props.feature:40",
+      "python-docx/features/cmt-mutations.feature:42"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b02-control-initial.tasks.jsonl",
+    "task_sha256": "5be8c7a304e853094471ac76780a19aca1e5e5efb849c9e6477392d42da609c2",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b02-control-initial"
+  },
+  "round": 1,
+  "rc": 0,
+  "seconds": 218.58882212638855,
+  "launches": [
+    {
+      "timestamp": "2026-12-10T15:51:55.069674+00:00",
+      "argv": [
+        "/home/recollector/work/.venv/bin/python",
+        "/home/recollector/work/tools/overnight/drive.py",
+        "Aplus",
+        "--tasks",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/jobs/python-docx-b02-control-initial.tasks.jsonl",
+        "-o",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/python-docx-b02-control-initial",
+        "--workers",
+        "1",
+        "--model-name",
+        "codex-0.161.0_gpt-6.1-sol_high_plus_Aplus",
+        "--env",
+        "CODEX_HOME",
+        "--bind",
+        "/home/recollector/work/codex-home",
+        "--allow",
+        "chatgpt.com",
+        "--allow",
+        "auth.openai.com",
+        "--allow",
+        "api.openai.com",
+        "--timeout",
+        "1800",
+        "--",
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--model",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "web_search=disabled",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.hooks=false",
+        "--dangerously-bypass-approvals-and-sandbox",
+        "--skip-git-repo-check",
+        "-"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "01a260a9-790b-7b43-a2e7-e8e12c59a32b",
+      "instance_id": "python-docx/features/sty-style-props.feature:40",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b02-control-initial/sessions/rollout-2026-12-10T15-54-09-01a260a9-790b-7b43-a2e7-e8e12c59a32b.jsonl",
+      "sha256": "70c57d66457ea10b29140575d2ee60822fe3bb13f35a5e2d2f77382c0157576a"
+    },
+    {
+      "session_id": "01a260aa-2fbe-7ec2-92a6-0db811656af7",
+      "instance_id": "python-docx/features/cmt-mutations.feature:42",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b02-control-initial/sessions/rollout-2026-12-10T15-54-55-01a260aa-2fbe-7ec2-92a6-0db811656af7.jsonl",
+      "sha256": "e84df68ab122fbce5e767806f74f33918a3b99421e4445de262466bd5b62a60d"
+    },
+    {
+      "session_id": "01a260a7-6ed2-7770-b515-a5f478e516ac",
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:7",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b02-control-initial/sessions/rollout-2026-12-10T15-51-57-01a260a7-6ed2-7770-b515-a5f478e516ac.jsonl",
+      "sha256": "82822a507ea17c44ebc21d6deea14756414a8cb72024729460d3f433b336a28d"
+    },
+    {
+      "session_id": "01a260a7-f0d0-7843-90e3-9a9107ed4cfc",
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:74",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b02-control-initial/sessions/rollout-2026-12-10T15-52-28-01a260a7-f0d0-7843-90e3-9a9107ed4cfc.jsonl",
+      "sha256": "f39032c7292d93605fbeae981d4894a854dcdbcc9380df306bcd45d1f9c807ef"
+    },
+    {
+      "session_id": "01a260a8-b679-77d1-82a9-b939167b36a8",
+      "instance_id": "python-docx/features/sty-latent-props.feature:21",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/python-docx-b02-control-initial/sessions/rollout-2026-12-10T15-53-19-01a260a8-b679-77d1-82a9-b939167b36a8.jsonl",
+      "sha256": "404c933a95ae3188c3ed12a7d6a51c75324a640205dbb55faf69d5dec83d063e"
+    }
+  ],
+  "prior_generation_sessions": 34,
+  "generator_sha256": "112e552ce14ac241a138d34e164226f728d7eaa6a836751abae9cf303bffff7d",
+  "driver_sha256": "13923180ebefa7062735fabdbb5ae5a24dc0a5dae3eb60a6e704d1e9d406eb49",
+  "adapter_sha256": "22e06fb8127f1e09e8272e0b4dd93ee958ad828726b5384ae137682ec59c5870",
+  "prediction_sha256": "4d12070c6fa2440554e13310b9c22a41f82e68c869925b8f184085da6d939ee9"
+}

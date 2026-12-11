@@ -1,0 +1,316 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.7",
+        "reason": "no measurable criterion: supported picture input formats and permitted values are unspecified, so no concrete input can be selected for which completion without an exception is required."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.8",
+        "reason": "no measurable criterion: supported picture input formats, permitted values and validation rules are unspecified, so no concrete request can be assigned to the supported addition branch."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.15",
+        "reason": "no measurable criterion: supported picture input formats and permitted values are unspecified, so no concrete input can be selected for which completion without an exception is required."
+      },
+      {
+        "item_ref": "DOC-DETAIL_DESIGN-0001#item.16",
+        "reason": "no measurable criterion: supported picture input formats, permitted values and validation rules are unspecified, so no concrete request can be assigned to the supported addition branch."
+      }
+    ],
+    "items": [
+      {
+        "expected": "The returned value is the Boolean False.",
+        "input": "Read the header linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header has a header definition and has received no linkage assignment.",
+        "status": "active",
+        "steps": [
+          "Read the header's linkage property."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned value is the Boolean True.",
+        "input": "Read the header linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header has no header definition and has received no linkage assignment.",
+        "status": "active",
+        "steps": [
+          "Read the header's linkage property."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean True.",
+        "input": "Assign Boolean True to the header linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header initially has a header definition.",
+        "status": "active",
+        "steps": [
+          "Assign True to the header's linkage property.",
+          "Read the header's linkage property."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean False.",
+        "input": "Assign Boolean False to the header linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header initially has a header definition.",
+        "status": "active",
+        "steps": [
+          "Assign False to the header's linkage property.",
+          "Read the header's linkage property."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean True.",
+        "input": "Assign Boolean True to the header linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header initially has no header definition.",
+        "status": "active",
+        "steps": [
+          "Assign True to the header's linkage property.",
+          "Read the header's linkage property."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean False.",
+        "input": "Assign Boolean False to the header linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header initially has no header definition.",
+        "status": "active",
+        "steps": [
+          "Assign False to the header's linkage property.",
+          "Read the header's linkage property."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1",
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly \"Header sample\", identical to the preceding header's first paragraph text.",
+        "input": "Access the following header's first paragraph text.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header with a header definition has first paragraph text \"Header sample\". The immediately following header has no header definition.",
+        "status": "active",
+        "steps": [
+          "Read the following header's first paragraph text."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3",
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The first paragraph's style name is exactly \"Normal\".",
+        "input": "Assign the style value \"Normal\" to the header's first paragraph.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A header has a header definition and a first paragraph.",
+        "status": "active",
+        "steps": [
+          "Assign \"Normal\" to the first paragraph's style.",
+          "Read the first paragraph's style name."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5",
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The returned value is the Boolean False.",
+        "input": "Read the footer linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer has a footer definition and has received no linkage assignment.",
+        "status": "active",
+        "steps": [
+          "Read the footer's linkage property."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned value is the Boolean True.",
+        "input": "Read the footer linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer has no footer definition and has received no linkage assignment.",
+        "status": "active",
+        "steps": [
+          "Read the footer's linkage property."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean True.",
+        "input": "Assign Boolean True to the footer linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer initially has a footer definition.",
+        "status": "active",
+        "steps": [
+          "Assign True to the footer's linkage property.",
+          "Read the footer's linkage property."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean False.",
+        "input": "Assign Boolean False to the footer linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer initially has a footer definition.",
+        "status": "active",
+        "steps": [
+          "Assign False to the footer's linkage property.",
+          "Read the footer's linkage property."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean True.",
+        "input": "Assign Boolean True to the footer linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer initially has no footer definition.",
+        "status": "active",
+        "steps": [
+          "Assign True to the footer's linkage property.",
+          "Read the footer's linkage property."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The subsequent read returns the Boolean False.",
+        "input": "Assign Boolean False to the footer linkage.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer initially has no footer definition.",
+        "status": "active",
+        "steps": [
+          "Assign False to the footer's linkage property.",
+          "Read the footer's linkage property."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9",
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The returned text is exactly \"Footer sample\", identical to the preceding footer's first paragraph text.",
+        "input": "Access the following footer's first paragraph text.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer with a footer definition has first paragraph text \"Footer sample\". The immediately following footer has no footer definition.",
+        "status": "active",
+        "steps": [
+          "Read the following footer's first paragraph text."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11",
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The first paragraph's style name is exactly \"Normal\".",
+        "input": "Assign the style value \"Normal\" to the footer's first paragraph.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "A footer has a footer definition and a first paragraph.",
+        "status": "active",
+        "steps": [
+          "Assign \"Normal\" to the first paragraph's style.",
+          "Read the first paragraph's style name."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13",
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The first read returns 99. The read after assignment returns 42.",
+        "input": "default_priority assignment value 42.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent styles object with known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_priority.",
+          "Assign 42 to latent_styles.default_priority.",
+          "Read latent_styles.default_priority."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The first read returns 276. The read after assignment returns 240.",
+        "input": "load_count assignment value 240.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent styles object with known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.load_count.",
+          "Assign 240 to latent_styles.load_count.",
+          "Read latent_styles.load_count."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The first read returns True. The read after assignment returns False.",
+        "input": "default_to_hidden assignment value False.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent styles object with known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_hidden.",
+          "Assign False to latent_styles.default_to_hidden.",
+          "Read latent_styles.default_to_hidden."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "The first read returns False. The read after assignment returns True.",
+        "input": "default_to_locked assignment value True.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent styles object with known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_locked.",
+          "Assign True to latent_styles.default_to_locked.",
+          "Read latent_styles.default_to_locked."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "The first read returns False. The read after assignment returns True.",
+        "input": "default_to_quick_style assignment value True.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent styles object with known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_quick_style.",
+          "Assign True to latent_styles.default_to_quick_style.",
+          "Read latent_styles.default_to_quick_style."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The first read returns True. The read after assignment returns False.",
+        "input": "default_to_unhide_when_used assignment value False.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent styles object with known defaults.",
+        "status": "active",
+        "steps": [
+          "Read latent_styles.default_to_unhide_when_used.",
+          "Assign False to latent_styles.default_to_unhide_when_used.",
+          "Read latent_styles.default_to_unhide_when_used."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The returned name is Heading 1.",
+        "input": "A read of latent_style.name.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a latent style whose known name is Heading 1.",
+        "status": "active",
+        "steps": [
+          "Read latent_style.name."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The initial reads return None for A and 42 for B. A returns 42 after assigning 42 and 24 after assigning 24. B returns None after assigning None.",
+        "input": "Priority assignments: 42 and then 24 to A; None to B.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has latent style A with no priority set and latent style B with priority set to 42.",
+        "status": "active",
+        "steps": [
+          "Read A.priority.",
+          "Read B.priority.",
+          "Assign 42 to A.priority.",
+          "Read A.priority.",
+          "Assign 24 to A.priority.",
+          "Read A.priority.",
+          "Assign None to B.priority.",
+          "Read B.priority."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The initial reads return None for A, True for B and False for C. A returns True after assigning True, False after assigning False and None after assigning None.",
+        "input": "Hidden assignments to A in order: True, False, None.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has latent style A with no hidden setting, latent style B with hidden on and latent style C with hidden off.",
+        "status": "active",
+        "steps": [
+          "Read A.hidden.",
+          "Read B.hidden.",
+          "Read C.hidden.",
+          "Assign True to A.hidden.",
+          "Read A.hidden.",
+          "Assign False to A.hidden.",
+          "Read A.hidden.",
+          "Assign None to A.hidden.",
+          "Read A.hidden."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32",
+          "DOC-SRS-0001#item.33"
+        ]
+      },
+      {
+        "expected": "The initial reads return None for A, True for B and False for C. A returns False after assigning False, True after assigning True and None after assigning None.",
+        "input": "Locked assignments to A in order: False, True, None.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has latent style A with no locked setting, latent style B with locked on and latent style C with locked off.",
+        "status": "active",
+        "steps": [
+          "Read A.locked.",
+          "Read B.locked.",
+          "Read C.locked.",
+          "Assign False to A.locked.",
+          "Read A.locked.",
+          "Assign True to A.locked.",
+          "Read A.locked.",
+          "Assign None to A.locked.",
+          "Read A.locked."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36"
+        ]
+      },
+      {
+        "expected": "The initial reads return None for A, True for B and False for C. A returns True after assigning True, False after assigning False and None after assigning None.",
+        "input": "Quick_style assignments to A in order: True, False, None.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has latent style A with no quick_style setting, latent style B with quick_style on and latent style C with quick_style off.",
+        "status": "active",
+        "steps": [
+          "Read A.quick_style.",
+          "Read B.quick_style.",
+          "Read C.quick_style.",
+          "Assign True to A.quick_style.",
+          "Read A.quick_style.",
+          "Assign False to A.quick_style.",
+          "Read A.quick_style.",
+          "Assign None to A.quick_style.",
+          "Read A.quick_style."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.37",
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39"
+        ]
+      },
+      {
+        "expected": "The initial reads return None for A, True for B and False for C. A returns False after the first assignment, True after the second assignment and False after the third assignment.",
+        "input": "Unhide_when_used assignments to A in order: False, True, False.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has latent style A with no unhide_when_used setting, latent style B with unhide_when_used on and latent style C with unhide_when_used off.",
+        "status": "active",
+        "steps": [
+          "Read A.unhide_when_used.",
+          "Read B.unhide_when_used.",
+          "Read C.unhide_when_used.",
+          "Assign False to A.unhide_when_used.",
+          "Read A.unhide_when_used.",
+          "Assign True to A.unhide_when_used.",
+          "Read A.unhide_when_used.",
+          "Assign False to A.unhide_when_used.",
+          "Read A.unhide_when_used."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.40",
+          "DOC-SRS-0001#item.41",
+          "DOC-SRS-0001#item.42"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

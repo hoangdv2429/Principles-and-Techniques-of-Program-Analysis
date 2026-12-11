@@ -1,0 +1,340 @@
+{
+  "schema": "bg09-slice-receipt/1",
+  "run_id": "BG09-python-docx-b01-gates-initial-g4-20261210",
+  "project": "python-docx",
+  "rc": 0,
+  "seconds": 70.6,
+  "command": "slice_eval.py --predictions work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl --project python-docx --instances work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.ids --sample work/WS6-viet/xac_nhan/mutant_sample.json --run-id BG09-python-docx-b01-gates-initial-g4-20261210 --receipt work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b01-gates-initial-g4-20261210/receipt_g4.json",
+  "harness_argv": [
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.ids",
+    "--run-id",
+    "BG09-python-docx-b01-gates-initial-g4-20261210",
+    "--metrics",
+    "all"
+  ],
+  "sha256": {
+    "predictions": "b04e3c294480fa713e76ea475ced39b8b42fc45da91068b171feb74f89077be7",
+    "instances": "5e39ca7e6fb0bab4babb2c777b052fab0374e22f4b7d5a7e5af3c7c35df924a3",
+    "sample": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+    "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+  },
+  "note": "KC trong instances.jsonl của run này là 'diệt hết S_i', không phải KC chính thức.",
+  "instances": [
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:51",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": true,
+      "killed": 1,
+      "survived": 9,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "3b7446407a09ad51",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "cbcb09646f4163f1",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "4e4508fe1445a772",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "8bf0a37a36823b87",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "aca5705831fb6afe",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "ac0fc7aef56eb275",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "ca6b444e300a37cc",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "bd622924195781c2",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "23b0353473014b0e",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "af862f8740400fff",
+          "verdict": "survived",
+          "outcome": "passed"
+        }
+      ]
+    },
+    {
+      "instance_id": "python-docx/features/tbl-row-props.feature:40",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": true,
+      "killed": 9,
+      "survived": 1,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "c7deb04188334986",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "59ef74e77e1166ff",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8105264f8910ee34",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "23b0353473014b0e",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "90cba801ac9a1512",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "61170c4cc909ca91",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "0636ddd9bd7d63c0",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "2943e0627552898e",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "ede6cfa0eea5e3fc",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "90077bc7f7d386b3",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:89",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "2225c8a694cd494b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "68ba20eddfbdae63",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "75af6995fd964f1c",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "cbcb09646f4163f1",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "0258d3ff494dba3b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "6f30c083ea79abfd",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "34df5cf50474f75e",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "556df2c75186dc52",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "d4773075577f93e4",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "23b0353473014b0e",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "python-docx/features/sct-section.feature:96",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "c4a5773435601b37",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8bf0a37a36823b87",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "f8182eafc96c2bab",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8b7e385c6f422d9e",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "194e9f09be77a87f",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "c79d61afa36234e7",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "f69e7515ecfcdd5a",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "235f5d0b63217923",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "2a7ad6831bd89ed8",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "cfc1023db5589aa5",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "python-docx/features/cmt-props.feature:7",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": true,
+      "killed": 1,
+      "survived": 9,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "c4436f16a0f09ccd",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "8c900da6c711ba1a",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "a23a24043d6a31c2",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "48d40b02a45de6e7",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "97a81b2112cb353d",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "33914517feec2cac",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "1f7fd42c80ce31a6",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "f69e7515ecfcdd5a",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "15b25fb39a7c130d",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "0fecd7dd1c435a2c",
+          "verdict": "survived",
+          "outcome": "passed"
+        }
+      ]
+    }
+  ]
+}

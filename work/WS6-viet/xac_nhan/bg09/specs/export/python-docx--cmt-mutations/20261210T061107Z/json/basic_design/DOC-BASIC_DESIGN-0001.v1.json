@@ -1,0 +1,72 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "comments.add_comment() creates and returns a comment containing exactly one initial paragraph whose style name is \"CommentText\". When the Comments object has zero comments, the returned comment has comment_id 0 and the comment count becomes one; comments.get(0) then returns that newly created comment. Calling comments.add_comment(author=\"John Doe\", initials=\"JD\") sets the created comment's author to \"John Doe\" and initials to \"JD\". Identifier allocation for subsequent comments, default author and initials, input length limits, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Create and retrieve a comment",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Comment.add_paragraph() appends a paragraph to the comment and returns that newly appended final paragraph, both when text and style arguments are supplied and when neither is supplied. Calling it once on a default Comment object results in exactly two paragraphs. With text and style arguments, the returned paragraph's text and style equal the supplied values. Without either argument, the returned paragraph has empty text and the \"CommentText\" style. Behavior when only one argument is supplied, text length limits, paragraph count limits, style validation, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Append a comment paragraph",
+        "realizes": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "For a run created in a newly added comment paragraph, calling run.add_picture() causes run.iter_inner_content() to yield exactly one item, a Picture drawing. Picture input requirements, supported formats, size limits, behavior with existing run content, the return value of run.add_picture(), and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Add and enumerate a comment run picture",
+        "realizes": [
+          "DOC-SRS-0001#item.14"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Supports assignment and subsequent reading of comment.author and comment.initials. Assigning \"Jane Smith\" to comment.author makes subsequent reading return \"Jane Smith\". Assigning \"JS\" to comment.initials makes subsequent reading return \"JS\". Value length limits, validation rules, and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Update and read comment author and initials",
+        "realizes": [
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

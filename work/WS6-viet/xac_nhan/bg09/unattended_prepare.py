@@ -53,13 +53,26 @@ def handle_halt(key):
         return False
     halt = read(path)
     message = json.dumps(halt)
+    call=path.parent/('call-'+str(halt.get('attempt',0)).zfill(2))
+    stdout=call/'codex.stdout.jsonl'
+    if stdout.exists():
+        errors=[]
+        for line in stdout.read_text().splitlines():
+            try:
+                row=json.loads(line)
+            except ValueError:
+                continue
+            if row.get('type') in ('error','turn.failed'):
+                errors.append(row.get('message') or (row.get('error') or {}).get('message',''))
+        message+=' '.join(errors)
     count = sum(json.loads(l).get('event')=='start' for l in (path.parent/'attempts.jsonl').read_text().splitlines())
     if count>=20 or halt.get('reason')=='BA feature cap reached':
         raise FeatureDecision('BA feature reached frozen 20-call cap: '+key)
     if 'TimeoutExpired' in message:
         raise FeatureDecision('BA timeout: preserve partial artefact; do not regenerate: '+key)
-    if 'quota' in message.lower() or 'usage_limit' in message.lower():
-        until = natural_wait_until(quota())
+    if any(s in message.lower() for s in ('quota','usage_limit','usage limit','hit your usage','429 too many')):
+        from operations import quota_failure_resume_at
+        until = quota_failure_resume_at(quota(), halt.get('timestamp'))
         if until is None:
             raise RuntimeError('Quota failure without trustworthy natural reset time: '+key)
         wait_naturally(until, 'BA provider quota; preserve original stopped run')
@@ -67,7 +80,7 @@ def handle_halt(key):
     elif any(s in message.lower() for s in ('capacity','connection','timed out connecting','network','http 502','http 503')):
         prior = list(path.parent.glob('halt.infrastructure-resumed-*.json'))
         if prior:
-            raise RuntimeError('One infrastructure retry already used: '+key)
+            raise FeatureDecision('One infrastructure retry already used; keep feature pending: '+key)
         kind = 'infrastructure'
     else:
         raise RuntimeError('Unclassified BA failure requires diagnosis: '+key)
@@ -139,7 +152,7 @@ def main():
                 run('status.py')
             write_json(state,dict(status='all_BA_and_tasks_prepared' if not feature_blockers else 'independent_preparation_complete_with_feature_blockers',
                                   feature_blockers=feature_blockers,timestamp=now(),pid=None,
-                                  next_gate='asynchronous amendment approval and main-machine G2 receipt'))
+                                  next_gate='approved continuous.py; per-batch G2/G4 receipts'))
             event('prepare_complete',features=len(ordered),batches=len(schedule))
         except Exception as exc:
             write_json(state,dict(status='blocked',timestamp=now(),error=str(exc),pid=None))

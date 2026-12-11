@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-10T07:54:41.125613+00:00",
+  "reason": "Load finalized checkpoint/provenance guards before first new generation job",
+  "preserve_active_BA_call": true,
+  "model_or_design_changes": false,
+  "status": "withdrawn before next BA call",
+  "reason_withdrawn": "Do not interrupt a native BA stage; source refinements load on the next ordinary resume",
+  "active_model_call_interrupted": false
+}

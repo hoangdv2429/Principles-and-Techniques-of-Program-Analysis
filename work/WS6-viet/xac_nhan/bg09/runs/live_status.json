@@ -1,0 +1,267 @@
+{
+  "timestamp": "2026-12-11T05:09:37.609366+00:00",
+  "BA_complete": 12,
+  "BA_total": 14,
+  "features": {
+    "python-docx--cmt-mutations": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--cmt-props": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--hdr-header-footer": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--par-access-inner-content": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sct-section": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sty-latent-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--sty-style-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--tbl-row-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--txt-font-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "python-docx--txt-parfmt-props": {
+      "complete": true,
+      "calls": 12,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2algodclient_paths": {
+      "complete": true,
+      "calls": 14,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    },
+    "algorand-sdk--v2algodclient_responses": {
+      "complete": false,
+      "calls": 20,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": false
+      },
+      "halt": {
+        "reason": "BA feature cap reached",
+        "attempts": 20,
+        "stage": "detail"
+      }
+    },
+    "algorand-sdk--v2indexerclient_paths": {
+      "complete": false,
+      "calls": 20,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": false
+      },
+      "halt": {
+        "reason": "BA feature cap reached",
+        "attempts": 20,
+        "stage": "detail"
+      }
+    },
+    "algorand-sdk--v2indexerclient_responses": {
+      "complete": true,
+      "calls": 16,
+      "stages": {
+        "brd": true,
+        "srs": true,
+        "basic": true,
+        "detail": true
+      },
+      "halt": null
+    }
+  },
+  "initial_complete": 40,
+  "initial_total": 76,
+  "original_initial_total": 80,
+  "BA_active_total": 13,
+  "excluded_instances": {
+    "algorand-sdk/features/unit/v2algodclient_responses.feature:55": "algorand-sdk-b01",
+    "algorand-sdk/features/unit/v2algodclient_responses.feature:95": "algorand-sdk-b03"
+  },
+  "excluded_feature": "algorand-sdk--v2algodclient_responses",
+  "batches": {
+    "python-docx-b01": {
+      "initial": {
+        "gates": 5,
+        "control": 5
+      },
+      "status": "both_arms_locked"
+    },
+    "python-docx-b02": {
+      "initial": {
+        "gates": 5,
+        "control": 5
+      },
+      "status": "both_arms_locked"
+    },
+    "python-docx-b03": {
+      "initial": {
+        "gates": 5,
+        "control": 5
+      },
+      "status": "both_arms_locked"
+    },
+    "python-docx-b04": {
+      "initial": {
+        "gates": 5,
+        "control": 5
+      },
+      "status": "both_arms_locked"
+    },
+    "algorand-sdk-b01": {
+      "initial": {
+        "control": 0,
+        "gates": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b02": {
+      "initial": {
+        "control": 0,
+        "gates": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b03": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "waiting_BA"
+    },
+    "algorand-sdk-b04": {
+      "initial": {
+        "gates": 0,
+        "control": 0
+      },
+      "status": "waiting_BA"
+    }
+  },
+  "quota": {
+    "timestamp": "2026-12-11T05:09:27.090Z",
+    "source": "codex-home/sessions/2026/12/11/rollout-2026-12-11T12-06-08-01a2637e-9086-7a71-8875-243aa2a4fc8f.jsonl",
+    "rate_limits": {
+      "limit_id": "codex",
+      "limit_name": null,
+      "primary": {
+        "used_percent": 41.0,
+        "window_minutes": 300,
+        "resets_at": 1796971580
+      },
+      "secondary": {
+        "used_percent": 93.0,
+        "window_minutes": 10080,
+        "resets_at": 1797255038
+      },
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "balance": "0"
+      },
+      "individual_limit": null,
+      "spend_control_reached": null,
+      "plan_type": "plus",
+      "rate_limit_reached_type": null
+    }
+  },
+  "repairs": {
+    "g2": 1,
+    "g4": 10
+  }
+}

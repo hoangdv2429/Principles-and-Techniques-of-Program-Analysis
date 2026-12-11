@@ -1,0 +1,129 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g4",
+  "batch": "python-docx-b01",
+  "arm": "gates",
+  "project": "python-docx",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b01-gates-initial-g4-20261210",
+  "instances": [
+    "python-docx/features/sty-style-props.feature:51",
+    "python-docx/features/tbl-row-props.feature:40",
+    "python-docx/features/txt-parfmt-props.feature:89",
+    "python-docx/features/sct-section.feature:96",
+    "python-docx/features/cmt-props.feature:7"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl",
+    "sha256": "b04e3c294480fa713e76ea475ced39b8b42fc45da91068b171feb74f89077be7"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.ids",
+    "sha256": "5e39ca7e6fb0bab4babb2c777b052fab0374e22f4b7d5a7e5af3c7c35df924a3"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "g2_receipt": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/main-machine/python-docx-b01-g2/receipt_g2.json",
+    "sha256": "f29652dbd976f82be25428e080c734f7e5c9d0ab9e274ff8498cdc26aaa4a35f",
+    "source_commit": "6036010d6bd204e451d25ba2cd6eb578d8dd8d59"
+  },
+  "sampled_mutant_ids": {
+    "python-docx/features/sty-style-props.feature:51": [
+      "3b7446407a09ad51",
+      "cbcb09646f4163f1",
+      "4e4508fe1445a772",
+      "8bf0a37a36823b87",
+      "aca5705831fb6afe",
+      "ac0fc7aef56eb275",
+      "ca6b444e300a37cc",
+      "bd622924195781c2",
+      "23b0353473014b0e",
+      "af862f8740400fff"
+    ],
+    "python-docx/features/tbl-row-props.feature:40": [
+      "c7deb04188334986",
+      "59ef74e77e1166ff",
+      "8105264f8910ee34",
+      "23b0353473014b0e",
+      "90cba801ac9a1512",
+      "61170c4cc909ca91",
+      "0636ddd9bd7d63c0",
+      "2943e0627552898e",
+      "ede6cfa0eea5e3fc",
+      "90077bc7f7d386b3"
+    ],
+    "python-docx/features/txt-parfmt-props.feature:89": [
+      "2225c8a694cd494b",
+      "68ba20eddfbdae63",
+      "75af6995fd964f1c",
+      "cbcb09646f4163f1",
+      "0258d3ff494dba3b",
+      "6f30c083ea79abfd",
+      "34df5cf50474f75e",
+      "556df2c75186dc52",
+      "d4773075577f93e4",
+      "23b0353473014b0e"
+    ],
+    "python-docx/features/sct-section.feature:96": [
+      "c4a5773435601b37",
+      "8bf0a37a36823b87",
+      "f8182eafc96c2bab",
+      "8b7e385c6f422d9e",
+      "194e9f09be77a87f",
+      "c79d61afa36234e7",
+      "f69e7515ecfcdd5a",
+      "235f5d0b63217923",
+      "2a7ad6831bd89ed8",
+      "cfc1023db5589aa5"
+    ],
+    "python-docx/features/cmt-props.feature:7": [
+      "c4436f16a0f09ccd",
+      "8c900da6c711ba1a",
+      "a23a24043d6a31c2",
+      "48d40b02a45de6e7",
+      "97a81b2112cb353d",
+      "33914517feec2cac",
+      "1f7fd42c80ce31a6",
+      "f69e7515ecfcdd5a",
+      "15b25fb39a7c130d",
+      "0fecd7dd1c435a2c"
+    ]
+  },
+  "command": [
+    ".venv/bin/python",
+    "-I",
+    "work/WS1-hoang/bg09-may-chinh/slice_eval.py",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/initial/python-docx-b01/gates/resolved.predictions.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b01.ids",
+    "--sample",
+    "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "--run-id",
+    "BG09-python-docx-b01-gates-initial-g4-20261210",
+    "--receipt",
+    "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b01-gates-initial-g4-20261210/receipt_g4.json"
+  ],
+  "requested_receipt": [
+    "command/run_id",
+    "all input hashes",
+    "per-instance sampled mutant IDs/outcomes",
+    "slice hash",
+    "elapsed/rc",
+    "survivor location/diff only within S_i if warning"
+  ],
+  "note": "Exactly frozen S_i (10 mutants per ID); not full mutation. No G2 repair required. Preserve pre-repair candidate and return only sample feedback."
+}

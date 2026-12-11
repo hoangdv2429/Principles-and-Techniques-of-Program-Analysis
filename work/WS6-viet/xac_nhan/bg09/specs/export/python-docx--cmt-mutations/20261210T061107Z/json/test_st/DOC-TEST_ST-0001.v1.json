@@ -1,0 +1,143 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned comment has comment_id 0 and exactly one paragraph whose style name is \"CommentText\". The comment count is one. comments.get(0) returns the newly created comment.",
+        "input": "comments.add_comment() without arguments.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a Comments object containing zero comments.",
+        "status": "active",
+        "steps": [
+          "Call comments.add_comment() and retain the returned comment.",
+          "Read the returned comment's comment_id.",
+          "Inspect the returned comment's paragraphs.",
+          "Read the Comments object's comment count.",
+          "Call comments.get(0)."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4",
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The created comment's author is \"John Doe\" and its initials are \"JD\".",
+        "input": "author=\"John Doe\", initials=\"JD\".",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a Comments object.",
+        "status": "active",
+        "steps": [
+          "Call comments.add_comment(author=\"John Doe\", initials=\"JD\").",
+          "Read the returned comment's author.",
+          "Read the returned comment's initials."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The comment contains exactly two paragraphs. The returned paragraph is the newly appended final paragraph, its text is \"Review this passage\", and its style is \"CommentText\".",
+        "input": "text=\"Review this passage\", style=\"CommentText\".",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a default Comment object, and the paragraph style \"CommentText\" is available.",
+        "status": "active",
+        "steps": [
+          "Call comment.add_paragraph(\"Review this passage\", \"CommentText\") and retain the returned paragraph.",
+          "Inspect the comment's paragraph collection.",
+          "Read the returned paragraph's text.",
+          "Read the returned paragraph's style."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The comment contains exactly two paragraphs. The returned paragraph is the newly appended final paragraph, its text is empty, and its style name is \"CommentText\".",
+        "input": "comment.add_paragraph() without arguments.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a separate default Comment object.",
+        "status": "active",
+        "steps": [
+          "Call comment.add_paragraph() without arguments and retain the returned paragraph.",
+          "Inspect the comment's paragraph collection.",
+          "Read the returned paragraph's text.",
+          "Read the returned paragraph's style name."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The collected sequence contains exactly one item, and that item is a Picture drawing.",
+        "input": "A run created in a newly added comment paragraph.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a Comment object.",
+        "status": "active",
+        "steps": [
+          "Call comment.add_paragraph().",
+          "Create a run in the newly added paragraph.",
+          "Call run.add_picture().",
+          "Collect the items yielded by run.iter_inner_content()."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "Reading comment.author after assignment returns \"Jane Smith\". Reading comment.initials after assignment returns \"JS\".",
+        "input": "author=\"Jane Smith\", initials=\"JS\".",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The API user has a Comment object.",
+        "status": "active",
+        "steps": [
+          "Assign \"Jane Smith\" to comment.author.",
+          "Read comment.author.",
+          "Assign \"JS\" to comment.initials.",
+          "Read comment.initials."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

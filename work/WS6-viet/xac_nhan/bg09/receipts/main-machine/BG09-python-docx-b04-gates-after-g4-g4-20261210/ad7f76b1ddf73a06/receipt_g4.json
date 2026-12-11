@@ -1,0 +1,216 @@
+{
+  "schema": "bg09-slice-receipt/1",
+  "run_id": "BG09-python-docx-b04-gates-after-g4-g4-20261210",
+  "project": "python-docx",
+  "rc": 0,
+  "seconds": 77.6,
+  "command": "slice_eval.py --predictions work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-g4-repaired-sample.jsonl --project python-docx --instances work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b04-g4-after-g4.ids --sample work/WS6-viet/xac_nhan/mutant_sample.json --run-id BG09-python-docx-b04-gates-after-g4-g4-20261210 --receipt work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b04-gates-after-g4-g4-20261210/receipt_g4.json",
+  "harness_argv": [
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b04-g4-repaired-sample.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b04-g4-after-g4.ids",
+    "--run-id",
+    "BG09-python-docx-b04-gates-after-g4-g4-20261210",
+    "--metrics",
+    "all"
+  ],
+  "sha256": {
+    "predictions": "d99c10dc6f9ff7c7c3689262b781807a7df295413a5d6dc1130322237d323ebd",
+    "instances": "15aef20bf146a4ae53c5539b912bd4836162547bf1786d26f6ccf89cf0e6c118",
+    "sample": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+    "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+  },
+  "note": "KC trong instances.jsonl của run này là 'diệt hết S_i', không phải KC chính thức.",
+  "instances": [
+    {
+      "instance_id": "python-docx/features/sty-style-props.feature:29",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "a23a24043d6a31c2",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "556df2c75186dc52",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "9041769ffab7147d",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "d3775bf667e8ef9b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "ae739be9691d7065",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "3566398e42f51fd7",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "73640068b69555e7",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "14ff9fee7cdee6e6",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "61170c4cc909ca91",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "75af6995fd964f1c",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "python-docx/features/txt-parfmt-props.feature:118",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": true,
+      "killed": 9,
+      "survived": 1,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "7acdbd37db3b3354",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "3facf315e9388680",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "57cf2746e14cc08b",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "23b0353473014b0e",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8b7e385c6f422d9e",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "bc54548cde687671",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "6432c1a8421c2fdb",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "0636ddd9bd7d63c0",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "972486a9507c0ffe",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "d503e97e657d4af5",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "python-docx/features/sty-latent-props.feature:63",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "f233852c9b13c911",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8a8608fb2ba40237",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "9bd3c352d46aa9ad",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "90077bc7f7d386b3",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "2739f5f48a8f8528",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "a773209670539da6",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "dcc44931edbf44ba",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "7a36d14d86591b57",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "b378aaf7df156bfb",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "893ee9cef26debd6",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    }
+  ]
+}

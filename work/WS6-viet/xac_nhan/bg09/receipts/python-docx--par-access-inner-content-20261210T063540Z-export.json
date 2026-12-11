@@ -1,0 +1,1246 @@
+{
+  "timestamp": "20261210T063540Z",
+  "feature": "python-docx--par-access-inner-content",
+  "export": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z",
+  "files": [
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/intake/python-docx--par-access-inner-content.md",
+      "sha256": "396f250a9818afab39d59582c23d550281decc125df75064d4eba8f0b695d338"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+      "sha256": "af9193c6ee6dce7904ab2baee4c02b99d5c2cdf1456e9868e1fbad78f6633d23"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/brd/DOC-BRD-0001.v1.json",
+      "sha256": "80e2b3f3b12ea1cc39cfb36aa88798793073356d8a9c76c0dcb38966a6b694c4"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+      "sha256": "1d519d7d41aa42efc9ce95353677b31ebcebaee42be5ec7ac9b6f2a9f0c71425"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/srs/DOC-SRS-0001.v1.json",
+      "sha256": "d20fef577bd4beecf7a2596aa21a41c1920cc9d88dc9ed79a2b96baabeb06852"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/test_it/DOC-TEST_IT-0001.v1.json",
+      "sha256": "ed085c1f3d84ce70cfa1de3be74afc4e601c32a09f131c1d03dee63043c45fc4"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/test_st/DOC-TEST_ST-0001.v1.json",
+      "sha256": "6787053e5f97806dd8e007a397f45c60fb6744be755cb04ecfdae8d57fef93dd"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/json/test_ut/DOC-TEST_UT-0001.v1.json",
+      "sha256": "6354f173701e054ede5d51a6b1057043405ea3582fce70b31735c2ec02e63c14"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/project.json",
+      "sha256": "52649d710c4ee606c6efe68d451ee3f2d60040b8b038bd0cdf3e23f1cc157df3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0001.json",
+      "sha256": "9e74c39e4a72c5a63e2b4edbea7dfce375b9f41af08f81f0be9e580e315d36b4"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0002.json",
+      "sha256": "a89e4b0de72649c0fc74b32e251330d95622abd00da1570a1c406b8ad90f3056"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0003.json",
+      "sha256": "08c70b1a25bb7fb543e4181903478f4e37dca163e255e78672802f32763719c1"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0004.json",
+      "sha256": "36eb4a47d8f578ee030e0969fc340fcb65af3cf26420eff512380877efc5603c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0005.json",
+      "sha256": "07da22e18a12d52dd60eee18de797f7f9e775641e97735f9242e6ae7c623c4cb"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0006.json",
+      "sha256": "8108d550bef7071d0679f14dce78396aed2fd92ff339b780cce35a7901da2988"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0007.json",
+      "sha256": "b6b93c7cf609225d2e0d451a5cd51b78e74de6f42e4a4c5edae52714edf84763"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/requirements/REQ-0008.json",
+      "sha256": "079074f9a0d9058288d129d8c05511cfdd8cc9b8aee95bc7b6a02ec2d94208ef"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/checkpoint.json",
+      "sha256": "d35cc4bc0b91d1f0d553aa522b3565601b86ebb61889761b92a3f29cb04c1867"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/mailbox.json",
+      "sha256": "a8f5fc0ef145e47d7d496f083bf94bbaee865c9d2b180b95bb31e653e2b17f49"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/team-summary.json",
+      "sha256": "5cfad8fa2da0360e61c5e7f7ebdab7ee0f3242ce8456020c3f1666e64cece4ee"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/team-tasks.json",
+      "sha256": "970f801a8a212e326f4fdb0ffc5e3563a6baa756332796d70e3101bd0c199aef"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/001-round-1-submit_brd-request.txt",
+      "sha256": "f4d16fc294204fb3119cd141947e09c7de48f75cd4fcc0bcfe85dd9c3ab7dfb3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/002-round-1-submit_brd-response.txt",
+      "sha256": "72f435ed38d4029b1ba559a7b73d88d91f3a571539a16cbadfb2b052caee74b7"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/003-round-1-draft.txt",
+      "sha256": "72f435ed38d4029b1ba559a7b73d88d91f3a571539a16cbadfb2b052caee74b7"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/004-round-1-submit_qa_report-request.txt",
+      "sha256": "1d031ed38112e7b3ab9f9c16309e27c02a35b39cb5fc29c985c4b853aef9dbd6"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/005-round-1-submit_qa_report-response.txt",
+      "sha256": "0cae8aee99c5a3c5229ae2de86cbd408e8d8ae41c3a3deca92ed213637287023"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/006-round-1-qa-report.txt",
+      "sha256": "0cae8aee99c5a3c5229ae2de86cbd408e8d8ae41c3a3deca92ed213637287023"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/007-round-2-submit_brd-request.txt",
+      "sha256": "ebda2b45a42c2742b7ad0e269712b47e16498e01f78715824d14649b20ebfdb0"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/008-round-2-submit_brd-response.txt",
+      "sha256": "5b7c0b1ebd7cfa01a8e4a2d07a880e01bb85937ab28d1ca78a99172c996b102c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/009-round-2-draft.txt",
+      "sha256": "5b7c0b1ebd7cfa01a8e4a2d07a880e01bb85937ab28d1ca78a99172c996b102c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/010-round-2-submit_qa_report-request.txt",
+      "sha256": "3913c8dc73d94a59b1a7b476e648ea4ba4ca242c081597326fe76ca216ff892c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/011-round-2-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0001/transcripts/012-round-2-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/checkpoint.json",
+      "sha256": "206418b430aec4a531ca0aa91582fb883ae8266f67a653b32f5557259cedaf18"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/mailbox.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/team-summary.json",
+      "sha256": "b98eeeec51259c278ba879037543face61f4d88cb1ccee6d51f3bf6d38442bdd"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/team-tasks.json",
+      "sha256": "139c4fff9810fbdc109de5a8bd797301aebab797814570629f2e61c46d7969b6"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/transcripts/001-round-1-submit_srs-request.txt",
+      "sha256": "444d28ba24d6d241f7c33e205dbfeaaad644a1ff5246d93c8f4b6e0c1b326968"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/transcripts/002-round-1-submit_srs-response.txt",
+      "sha256": "d97a0128a3f1bfae53a81a122accd523b8f451d9509af52f84feb519f8b7ea90"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/transcripts/003-round-1-draft.txt",
+      "sha256": "d97a0128a3f1bfae53a81a122accd523b8f451d9509af52f84feb519f8b7ea90"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/transcripts/004-round-1-submit_qa_report-request.txt",
+      "sha256": "f86c48f17a632d798f36f2eef2bc572195e73885ecce00f8071ff4349bbaa0d1"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/transcripts/005-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0002/transcripts/006-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/checkpoint.json",
+      "sha256": "9b4d248b30c429f4eddefbd704be72fa625de0d86de4eb509a5f4c3b24114c91"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/mailbox.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/team-summary.json",
+      "sha256": "2a93f352a3ca553f73b7b044ef456f3220eb643c0e05f28a3e458e6661eab810"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/team-tasks.json",
+      "sha256": "4e4e90cf6d53137cb0aba9052da3caed819620224d1f6726a069d3a04f4a76af"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/001-round-1-submit_basic_design-request.txt",
+      "sha256": "d4ad06748abff051dcc9072a5f2cd099d132cb9788bd347d4e0d32d1eddd8d4b"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/002-round-1-submit_basic_design-response.txt",
+      "sha256": "a4afd939b585a15e96f76e2aaaa213c35a40908f15bc9cb18506daac7f9ff3a9"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/003-round-1-design-draft.txt",
+      "sha256": "a4afd939b585a15e96f76e2aaaa213c35a40908f15bc9cb18506daac7f9ff3a9"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/004-round-1-submit_tests-request.txt",
+      "sha256": "232023b26c7b91428ab92d02773fd0ec3ec9996f1ddb1cff2a6b256cfe36f19c"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/005-round-1-submit_tests-response.txt",
+      "sha256": "5acc5d519804fcfdeae419769eb8cc48e09225b7ad29d15406c9949b02bda020"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/006-round-1-test-draft.txt",
+      "sha256": "5acc5d519804fcfdeae419769eb8cc48e09225b7ad29d15406c9949b02bda020"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/007-round-1-submit_qa_report-request.txt",
+      "sha256": "77fe997c78b664219e31581236b8905ca9d5ec8185e0033c6b5e35110758912e"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/008-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/009-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/010-round-1-submit_qa_report-request.txt",
+      "sha256": "e03b28cfb26c514179a18490e6b9bd0b9cc4b8d239c8f9266272a0311330e4f3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/011-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0003/transcripts/012-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/.gitignore",
+      "sha256": "ee82a847b74584e9d88084903668b8203bafea50ac86bbf0a63e794840d46e0f"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/checkpoint.json",
+      "sha256": "ff6512e72832746ae6c5dc2e8b95ce0395ddf83d10537117ded6b4529e80e473"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/mailbox.json",
+      "sha256": "25558f61998b7e2dd7a6d5b8dc72ae4542bc7fa4dd12531021c026a9ad02c6d0"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/team-summary.json",
+      "sha256": "45a52818d06a3c401c6df62e91ed128ed24c03d3bd88fabfe6215681ce9ce1bc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/team-tasks.json",
+      "sha256": "eab61eaa7cee58c83cbed0d91dc8123365591aeec263ddc6f1291868887fb7ad"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/001-round-1-submit_detail_design-request.txt",
+      "sha256": "f8198fa83975765a665b472c8ee5dece8c13e3a69792d2287415e7b6696b7c1d"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/002-round-1-submit_detail_design-response.txt",
+      "sha256": "c3bb3eb93a62ff5c1d7a8a7c7fc21736b533aee4ef276adeb6e980ed4606268d"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/003-round-1-design-draft.txt",
+      "sha256": "c3bb3eb93a62ff5c1d7a8a7c7fc21736b533aee4ef276adeb6e980ed4606268d"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/004-round-1-submit_unit_tests-request.txt",
+      "sha256": "7fb12c42ffa22c177e7969ff8238de5ba73b3a237de423aeed28a4b425662f07"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/005-round-1-submit_unit_tests-response.txt",
+      "sha256": "f4b58e3cd538d40741eea4e2c70d5bd7e39d4776076c4c2797c3f10c957c8466"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/006-round-1-test-draft.txt",
+      "sha256": "f4b58e3cd538d40741eea4e2c70d5bd7e39d4776076c4c2797c3f10c957c8466"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/007-round-1-submit_detail_design-request.txt",
+      "sha256": "bb29b41c0d630bfdb31a8fdf8dcd40012e0b25339dcca86ecb11746eaaca5d65"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/008-round-1-submit_detail_design-response.txt",
+      "sha256": "248a03cb31145cbdd382fb203d1e365c978048e7d272dbea32094525b3b9e3b3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/009-round-1-design-draft.txt",
+      "sha256": "248a03cb31145cbdd382fb203d1e365c978048e7d272dbea32094525b3b9e3b3"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/010-round-1-submit_unit_tests-request.txt",
+      "sha256": "48a41342ab19f0ceec9eed4190e7c074327c64789299055d8ba85336b976d525"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/011-round-1-submit_unit_tests-response.txt",
+      "sha256": "a2c0a7689d15da7e4dc4cf02fa1eaeaceec7dc435b7d5f6bb6cb067ae4938557"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/012-round-1-test-draft.txt",
+      "sha256": "a2c0a7689d15da7e4dc4cf02fa1eaeaceec7dc435b7d5f6bb6cb067ae4938557"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/013-round-1-submit_qa_report-request.txt",
+      "sha256": "2129f899f85205300eb780867cf7bd6c4aee9eb977b9a788d48cbf50a49e1169"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/014-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/015-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/016-round-1-submit_qa_report-request.txt",
+      "sha256": "6b7886b1972e088e3872672eac58c36a034a15e4c2df58deec634903915978cb"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/017-round-1-submit_qa_report-response.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/runs/RUN-0004/transcripts/018-round-1-qa-report.txt",
+      "sha256": "8783ac5790c938aa7ea683df5f7b30e6f1faa364fd145dbe8ab26985d07a6bfc"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/traceability/links.json",
+      "sha256": "cce888ace934d8dd044978891165cde3da7dc31ef1115c249ea2c5c10d4cbca7"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/basic_design/DOC-BASIC_DESIGN-0001.v1.xlsx",
+      "sha256": "bb19c453854bfe0431e51b7229c55e3373cfef1bee3a2376820c773c7a28374a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/brd/DOC-BRD-0001.v1.xlsx",
+      "sha256": "e70545a7493c2922a44af9584eb05b0270969a2292b445d666cbf9dd6d2be787"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/detail_design/DOC-DETAIL_DESIGN-0001.v1.xlsx",
+      "sha256": "ad0c76fa3754b9ead721d8e0b67db378753991c1e146332fbf69c35681fa858a"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/srs/DOC-SRS-0001.v1.xlsx",
+      "sha256": "55c42d988d29958388203867fb142d745942c5028012d3517f833f42946426c2"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/test_it/DOC-TEST_IT-0001.v1.xlsx",
+      "sha256": "805330c903768babf476ec02fea8e79573d810acd46910b41676eacbe7fe3063"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/test_st/DOC-TEST_ST-0001.v1.xlsx",
+      "sha256": "475a69bf7c6f68ef407320ee7d5e4ced4173a81f1c8a3e469eb825fbc9e9a3ac"
+    },
+    {
+      "path": "work/WS6-viet/xac_nhan/bg09/specs/export/python-docx--par-access-inner-content/20261210T063540Z/xlsx/test_ut/DOC-TEST_UT-0001.v1.xlsx",
+      "sha256": "6901fa0b3b548a184da5a6d767e23e3c24a148d02997dc192a137cc6ca5bc423"
+    }
+  ],
+  "sessions": [
+    {
+      "call": "call-01",
+      "task_sha256": "9351aa82d6dd63e0a834c2346d588381d169eaf76f9cee48e0a5bdf7c269ed7a",
+      "session_id": "01a25ea3-0f89-7f50-88b4-6c72cb58c8c6",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-01/rollout-2026-12-10T13-27-54-01a25ea3-0f89-7f50-88b4-6c72cb58c8c6.jsonl",
+      "sha256": "bc8e7d110e6a7095a33f41bbf6bc0485be2953aa88b92862e931035efa2269c2",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 14487,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 952,
+            "reasoning_output_tokens": 107,
+            "total_tokens": 15439
+          },
+          "last_token_usage": {
+            "input_tokens": 14487,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 952,
+            "reasoning_output_tokens": 107,
+            "total_tokens": 15439
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 22.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-02",
+      "task_sha256": "605e58eb8123eabd4173a13966be579fc94df785e3c725acb805c0c46ddf77ed",
+      "session_id": "01a25ea3-73d3-7253-8c1e-da2674dbd15b",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-02/rollout-2026-12-10T13-28-20-01a25ea3-73d3-7253-8c1e-da2674dbd15b.jsonl",
+      "sha256": "93caf0e7d57acf048939a0cec65e4f0f3576d1f5dfe2ad4e1da53c5ef0f1c0a9",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15020,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 722,
+            "reasoning_output_tokens": 131,
+            "total_tokens": 15742
+          },
+          "last_token_usage": {
+            "input_tokens": 15020,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 722,
+            "reasoning_output_tokens": 131,
+            "total_tokens": 15742
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 23.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-03",
+      "task_sha256": "334c3c9fb82da97bbff04076dbcee8771fdd17c363d6fd576eb1151575596e8f",
+      "session_id": "01a25ea3-ed76-7022-b06b-273116a06d41",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-03/rollout-2026-12-10T13-28-51-01a25ea3-ed76-7022-b06b-273116a06d41.jsonl",
+      "sha256": "7dbb301f08fd7d262ac91bb13f6271ea88a9a2c2b42eafae9f3d8d414bd11aa6",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15182,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1039,
+            "reasoning_output_tokens": 43,
+            "total_tokens": 16221
+          },
+          "last_token_usage": {
+            "input_tokens": 15182,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1039,
+            "reasoning_output_tokens": 43,
+            "total_tokens": 16221
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 23.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-04",
+      "task_sha256": "48f97d66a54371f4de3c267f61567b48bc1155351ec67f3a45a668ba9fbfa9fb",
+      "session_id": "01a25ea4-5e98-7ad3-a2fd-94c38b9f5004",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-04/rollout-2026-12-10T13-29-20-01a25ea4-5e98-7ad3-a2fd-94c38b9f5004.jsonl",
+      "sha256": "e8414c2d046647f62145082e90aeee1f5d177536fa7bbc2c452b28d73e5a6667",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15066,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 39,
+            "reasoning_output_tokens": 28,
+            "total_tokens": 15105
+          },
+          "last_token_usage": {
+            "input_tokens": 15066,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 39,
+            "reasoning_output_tokens": 28,
+            "total_tokens": 15105
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 24.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-05",
+      "task_sha256": "7114fc0a8c3549b7fc25bc5bea299494a5a56abfa8f5f7b6494a969151de4e1a",
+      "session_id": "01a25ea4-8ce8-7202-b685-00db4ea15a40",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-05/rollout-2026-12-10T13-29-32-01a25ea4-8ce8-7202-b685-00db4ea15a40.jsonl",
+      "sha256": "dd9e115379a85f7062442d0683037e5d5e688e3ed46f0feb45e5740e337ce672",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 14229,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 576,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 14805
+          },
+          "last_token_usage": {
+            "input_tokens": 14229,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 576,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 14805
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 24.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-06",
+      "task_sha256": "e7c2ea7bf4941fdf14317e3e6c4e600e6edcf8ab2fdaf40d083af260a4712ffd",
+      "session_id": "01a25ea4-ec43-7f43-be35-24f62f71b739",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-06/rollout-2026-12-10T13-29-56-01a25ea4-ec43-7f43-be35-24f62f71b739.jsonl",
+      "sha256": "63d5125f0fec0beeb3d4a3f6e38fb5e2712fb615f437529028e6e193bafa723a",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 14966,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 31,
+            "reasoning_output_tokens": 20,
+            "total_tokens": 14997
+          },
+          "last_token_usage": {
+            "input_tokens": 14966,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 31,
+            "reasoning_output_tokens": 20,
+            "total_tokens": 14997
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 24.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-07",
+      "task_sha256": "7e6bf7433dac973d31302a3359a54afecfe924f26ad551ee7b94bf381c4eb5f1",
+      "session_id": "01a25ea5-2c53-7373-8709-9408ae699249",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-07/rollout-2026-12-10T13-30-12-01a25ea5-2c53-7373-8709-9408ae699249.jsonl",
+      "sha256": "fc08487293a2c4165cecd1a6eaddc7ff491220902403c6aafab8458409804553",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 14455,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 461,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 14916
+          },
+          "last_token_usage": {
+            "input_tokens": 14455,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 461,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 14916
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 24.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-08",
+      "task_sha256": "e59c0ab9cda7bc3e8fa1dda0bd40e0011c3d664c6057b88fdda968c82f75b65d",
+      "session_id": "01a25ea5-7422-7812-9a8f-20893d74bd26",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-08/rollout-2026-12-10T13-30-31-01a25ea5-7422-7812-9a8f-20893d74bd26.jsonl",
+      "sha256": "27a53428d07704cecfa6b8fa2a02cf74d9167abb658210e92dc873bf2b11af38",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15401,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1718,
+            "reasoning_output_tokens": 116,
+            "total_tokens": 17119
+          },
+          "last_token_usage": {
+            "input_tokens": 15401,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1718,
+            "reasoning_output_tokens": 116,
+            "total_tokens": 17119
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 24.0,
+            "window_minutes": 300,
+            "resets_at": 1796900527
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-09",
+      "task_sha256": "38661dec17b3b70c176b9dcf0c881672be4a0c923ab0a1fe92badbf5c383fd79",
+      "session_id": "01a25ea6-111d-7172-ad5d-98e264504570",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-09/rollout-2026-12-10T13-31-11-01a25ea6-111d-7172-ad5d-98e264504570.jsonl",
+      "sha256": "ed454610977fb266f6f63c15fe8f5a26c7b81e07f0751f89fde58e331df97d71",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15028,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 15037
+          },
+          "last_token_usage": {
+            "input_tokens": 15028,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 15037
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 25.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-10",
+      "task_sha256": "61cfbb612de07af348470a20fccf758f609d0b05a2a142d1c86027b9a3781336",
+      "session_id": "01a25ea6-3120-7be1-93dd-d85a7935b922",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-10/rollout-2026-12-10T13-31-19-01a25ea6-3120-7be1-93dd-d85a7935b922.jsonl",
+      "sha256": "f0c838cf12ebaa28bf7f56abb35ece7b2be2205477cf84b767935dc8f02680f5",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 16504,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 50,
+            "reasoning_output_tokens": 39,
+            "total_tokens": 16554
+          },
+          "last_token_usage": {
+            "input_tokens": 16504,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 50,
+            "reasoning_output_tokens": 39,
+            "total_tokens": 16554
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 25.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-11",
+      "task_sha256": "d8c7a3a93e146224443e68981e20e3234b19ec830f98aa2905b70db7eb410f2f",
+      "session_id": "01a25ea6-696b-7650-8f34-b7a3f43d702d",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-11/rollout-2026-12-10T13-31-34-01a25ea6-696b-7650-8f34-b7a3f43d702d.jsonl",
+      "sha256": "5ab41fe4b8055440028ec4fd6c12ec686a2f997eeec71e7fea953bcbef393bc5",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 14301,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1164,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 15465
+          },
+          "last_token_usage": {
+            "input_tokens": 14301,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1164,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 15465
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 25.0,
+            "window_minutes": 300,
+            "resets_at": 1796900527
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-12",
+      "task_sha256": "409c7f853aa5c06a8df6f006fb39ea0e6a93fed718fd5a805429ebef6a590764",
+      "session_id": "01a25ea6-ebd6-7610-b0ae-7a15030c2963",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-12/rollout-2026-12-10T13-32-07-01a25ea6-ebd6-7610-b0ae-7a15030c2963.jsonl",
+      "sha256": "3bae960b9f875ef2e6424b2ec7204bd9154835e53bedf03b16ce273df0dd4524",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15713,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3016,
+            "reasoning_output_tokens": 143,
+            "total_tokens": 18729
+          },
+          "last_token_usage": {
+            "input_tokens": 15713,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3016,
+            "reasoning_output_tokens": 143,
+            "total_tokens": 18729
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 26.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-13",
+      "task_sha256": "e6ac5f36093a79d36758492a5f70c1db3d7dc3d15b84d2f9a0e4f2aeda2bf90a",
+      "session_id": "01a25ea7-ef20-71f3-8e8e-0cc5e70d8798",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-13/rollout-2026-12-10T13-33-13-01a25ea7-ef20-71f3-8e8e-0cc5e70d8798.jsonl",
+      "sha256": "071f0832afe697855b8e44592fcaa6ddac72d883a64b80812c2e6738b8afac95",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 15924,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2307,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 18231
+          },
+          "last_token_usage": {
+            "input_tokens": 15924,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2307,
+            "reasoning_output_tokens": 0,
+            "total_tokens": 18231
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 26.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-14",
+      "task_sha256": "7670501db1b811b94c71020385c3e78825f201f496a283bb8b5adc587d8c4eb0",
+      "session_id": "01a25ea8-bbdc-78b2-951e-8cd69bcdab54",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-14/rollout-2026-12-10T13-34-06-01a25ea8-bbdc-78b2-951e-8cd69bcdab54.jsonl",
+      "sha256": "b1f983a05bca5caff16f2c43deb0d6b22304c53b16201c9a502c29f9bd57cc65",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 20450,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3237,
+            "reasoning_output_tokens": 19,
+            "total_tokens": 23687
+          },
+          "last_token_usage": {
+            "input_tokens": 20450,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3237,
+            "reasoning_output_tokens": 19,
+            "total_tokens": 23687
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 27.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 68.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-15",
+      "task_sha256": "3025f7461681d43f799286440e1bc94f05dfb48eb658b15ad801ca846122cced",
+      "session_id": "01a25ea9-cd8d-70e2-81eb-f2b1b0fcaf43",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-15/rollout-2026-12-10T13-35-16-01a25ea9-cd8d-70e2-81eb-f2b1b0fcaf43.jsonl",
+      "sha256": "10a8a20f109f9ec451432dd572b3244c8242f90a2361535106e4534cddf9672c",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 16431,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 44,
+            "reasoning_output_tokens": 33,
+            "total_tokens": 16475
+          },
+          "last_token_usage": {
+            "input_tokens": 16431,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 44,
+            "reasoning_output_tokens": 33,
+            "total_tokens": 16475
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 28.0,
+            "window_minutes": 300,
+            "resets_at": 1796900527
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    },
+    {
+      "call": "call-16",
+      "task_sha256": "60bd94d2ee7f45cc29947a664bd3a8e4f5377e6603b21825f52f0eca89d5eb14",
+      "session_id": "01a25eaa-0001-76b3-9921-d69c08572691",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/ba/python-docx--par-access-inner-content/call-16/rollout-2026-12-10T13-35-29-01a25eaa-0001-76b3-9921-d69c08572691.jsonl",
+      "sha256": "003fff1df5fa8122cd2c226d15e37af31bc6e4854976df3b5ca1127dc647c013",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "last_token_count": {
+        "type": "token_count",
+        "info": {
+          "total_token_usage": {
+            "input_tokens": 19413,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 67,
+            "reasoning_output_tokens": 56,
+            "total_tokens": 19480
+          },
+          "last_token_usage": {
+            "input_tokens": 19413,
+            "cached_input_tokens": 8832,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 67,
+            "reasoning_output_tokens": 56,
+            "total_tokens": 19480
+          },
+          "model_context_window": 475000
+        },
+        "rate_limits": {
+          "limit_id": "codex",
+          "limit_name": null,
+          "primary": {
+            "used_percent": 28.0,
+            "window_minutes": 300,
+            "resets_at": 1796900526
+          },
+          "secondary": {
+            "used_percent": 69.0,
+            "window_minutes": 10080,
+            "resets_at": 1797255038
+          },
+          "credits": {
+            "has_credits": false,
+            "unlimited": false,
+            "balance": "0"
+          },
+          "individual_limit": null,
+          "spend_control_reached": null,
+          "plan_type": "plus",
+          "rate_limit_reached_type": null
+        }
+      }
+    }
+  ],
+  "note": "Exact prompt links select one session per call. Raw earlier receipts/copies retained; nearby-session copies are not extra calls."
+}

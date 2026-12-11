@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0001",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--cmt-mutations.md#L12-L14",
+  "status": "active",
+  "text": "Calling comments.add_comment() on a Comments object with zero comments must return a comment whose comment_id is 0."
+}

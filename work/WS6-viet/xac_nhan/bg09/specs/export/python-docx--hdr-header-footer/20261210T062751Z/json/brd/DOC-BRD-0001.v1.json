@@ -1,0 +1,136 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "The _Header.is_linked_to_previous getter must return False when the header has a header definition.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L11-L18",
+        "status": "active",
+        "title": "Header linkage with a definition"
+      },
+      {
+        "description": "The _Header.is_linked_to_previous getter must return True when the header has no header definition.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L11-L18",
+        "status": "active",
+        "title": "Header linkage without a definition"
+      },
+      {
+        "description": "Assigning True or False to _Header.is_linked_to_previous must make the property return the assigned value, whether the header initially has a header definition or has none.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L21-L31",
+        "status": "active",
+        "title": "Header linkage assignment"
+      },
+      {
+        "description": "When a header with a header definition is followed by a header without a definition, the following header's first paragraph must have the same text as the preceding header's first paragraph.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L35-L37",
+        "status": "active",
+        "title": "Header content inheritance"
+      },
+      {
+        "description": "For a header with a header definition, assigning \"Normal\" to the first paragraph's style must make that paragraph's style name equal \"Normal\".",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L42-L44",
+        "status": "active",
+        "title": "Header paragraph style assignment"
+      },
+      {
+        "description": "Calling run.add_picture() on a _Run object from a header must not raise an exception.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L48-L50",
+        "status": "active",
+        "title": "Header image insertion call"
+      },
+      {
+        "description": "The _Footer.is_linked_to_previous getter must return False when the footer has a footer definition.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L53-L59",
+        "status": "active",
+        "title": "Footer linkage with a definition"
+      },
+      {
+        "description": "The _Footer.is_linked_to_previous getter must return True when the footer has no footer definition.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L53-L60",
+        "status": "active",
+        "title": "Footer linkage without a definition"
+      },
+      {
+        "description": "Assigning True or False to _Footer.is_linked_to_previous must make the property return the assigned value, whether the footer initially has a footer definition or has none.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L63-L73",
+        "status": "active",
+        "title": "Footer linkage assignment"
+      },
+      {
+        "description": "When a footer with a footer definition is followed by a footer without a definition, the following footer's first paragraph must have the same text as the preceding footer's first paragraph.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L77-L79",
+        "status": "active",
+        "title": "Footer content inheritance"
+      },
+      {
+        "description": "For a footer with a footer definition, assigning \"Normal\" to the first paragraph's style must make that paragraph's style name equal \"Normal\".",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L84-L86",
+        "status": "active",
+        "title": "Footer paragraph style assignment"
+      },
+      {
+        "description": "Calling run.add_picture() on a _Run object from a footer must not raise an exception.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/python-docx--hdr-header-footer.md#L90-L92",
+        "status": "active",
+        "title": "Footer image insertion call"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

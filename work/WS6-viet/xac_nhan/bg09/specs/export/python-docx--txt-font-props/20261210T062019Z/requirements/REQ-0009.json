@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0009",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L95-L111",
+  "status": "active",
+  "text": "For fonts with inherited or single underline, assigning True, False, None, or WD_UNDERLINE.DOUBLE to Font.underline must make the property return that value."
+}

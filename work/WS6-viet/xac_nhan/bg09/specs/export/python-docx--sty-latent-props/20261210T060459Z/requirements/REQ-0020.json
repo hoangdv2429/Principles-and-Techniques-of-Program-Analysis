@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0020",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--sty-latent-props.md#L88-L96",
+  "status": "active",
+  "text": "The latent_style.hidden property shall support assignment of True when unset, False when on, and None when off. Reading the property after each assignment shall return the assigned value."
+}

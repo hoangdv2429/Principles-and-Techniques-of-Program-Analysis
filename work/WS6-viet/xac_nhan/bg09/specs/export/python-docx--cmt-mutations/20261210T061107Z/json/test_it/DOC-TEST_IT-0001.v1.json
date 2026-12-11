@@ -1,0 +1,134 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned comment has comment_id 0 and exactly one paragraph with style name \"CommentText\". The collection contains exactly one comment. The retrieval operation returns the newly created comment.",
+        "input": "comments.add_comment() with no arguments.",
+        "item_id": "DOC-TEST_IT-0001#item.1",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A Comments object contains zero comments.",
+        "status": "active",
+        "steps": [
+          "Invoke comments.add_comment() through the creation operation in design item 1.",
+          "Pass the returned comment's comment_id, 0, to the retrieval operation comments.get() in design item 1.",
+          "Inspect the retrieved comment and the Comments collection."
+        ],
+        "test_id": "TC-IT-0001",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "The receiving property reading operations return \"John Doe\" for author and \"JD\" for initials. The created comment contains exactly one paragraph with style name \"CommentText\".",
+        "input": "author=\"John Doe\", initials=\"JD\".",
+        "item_id": "DOC-TEST_IT-0001#item.2",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A Comments object is available.",
+        "status": "active",
+        "steps": [
+          "Invoke the comment creation operation in design item 1 with the supplied author and initials.",
+          "Pass the created comment to the property reading operations in design item 4.",
+          "Read the created comment's author and initials."
+        ],
+        "test_id": "TC-IT-0002",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The receiving append operation returns the newly appended final paragraph. The comment contains exactly two paragraphs. The returned paragraph has text \"Review this passage\" and style \"CommentText\".",
+        "input": "text=\"Review this passage\", style=\"CommentText\".",
+        "item_id": "DOC-TEST_IT-0001#item.3",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A Comments object contains zero comments, and the paragraph style \"CommentText\" is available.",
+        "status": "active",
+        "steps": [
+          "Create a default comment using design item 1.",
+          "Pass the created comment to Comment.add_paragraph() in design item 2 with the supplied text and style.",
+          "Inspect the returned paragraph and the comment's paragraph collection."
+        ],
+        "test_id": "TC-IT-0003",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The receiving append operation returns the newly appended final paragraph. The comment contains exactly two paragraphs. The returned paragraph has empty text and style name \"CommentText\".",
+        "input": "Comment.add_paragraph() without arguments.",
+        "item_id": "DOC-TEST_IT-0001#item.4",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A Comments object contains zero comments.",
+        "status": "active",
+        "steps": [
+          "Create a default comment using design item 1.",
+          "Pass the created comment to Comment.add_paragraph() in design item 2 without arguments.",
+          "Inspect the returned paragraph and the comment's paragraph collection."
+        ],
+        "test_id": "TC-IT-0004",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "The receiving picture enumeration operation in design item 3 yields exactly one item, and that item is a Picture drawing.",
+        "input": "A newly added paragraph and a newly created run with no existing content.",
+        "item_id": "DOC-TEST_IT-0001#item.5",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A default comment is available.",
+        "status": "active",
+        "steps": [
+          "Append a paragraph using design item 2.",
+          "Pass the paragraph returned by design item 2 to the run creation operation used by design item 3.",
+          "Call run.add_picture() on the created run.",
+          "Enumerate run.iter_inner_content()."
+        ],
+        "test_id": "TC-IT-0005",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.2",
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The receiving property operations return \"Jane Smith\" when author is read after assignment and \"JS\" when initials is read after assignment.",
+        "input": "author=\"Jane Smith\", initials=\"JS\".",
+        "item_id": "DOC-TEST_IT-0001#item.6",
+        "kb_citations": [],
+        "level": "IT",
+        "precondition": "A Comments object is available.",
+        "status": "active",
+        "steps": [
+          "Create a comment using design item 1.",
+          "Pass the created comment to the property assignment operations in design item 4.",
+          "Assign \"Jane Smith\" to comment.author.",
+          "Read comment.author.",
+          "Assign \"JS\" to comment.initials.",
+          "Read comment.initials."
+        ],
+        "test_id": "TC-IT-0006",
+        "verifies": [
+          "DOC-BASIC_DESIGN-0001#item.1",
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

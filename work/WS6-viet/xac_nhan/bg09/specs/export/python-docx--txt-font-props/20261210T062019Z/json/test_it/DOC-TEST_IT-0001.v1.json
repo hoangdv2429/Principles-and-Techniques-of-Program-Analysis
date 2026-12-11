@@ -1,0 +1,45 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.1",
+        "reason": "The item specifies a standalone highlight property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.2",
+        "reason": "The item specifies a standalone typeface property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.3",
+        "reason": "The item specifies a standalone size property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.4",
+        "reason": "The item specifies the type returned by Font.color but does not specify a handoff to another design item. ColorFormat has no separate design item or receiving behavior to verify. The public return-type contract is covered by a system test."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.5",
+        "reason": "The item specifies a standalone underline property contract but no handoff to another design item or receiving-item behavior. Its supported reads and assignments are covered by system tests; an integration test would require inventing a collaborator or interaction."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.6",
+        "reason": "The item specifies interactions between two properties within this single design item, but no handoff between distinct design items or receiving-item behavior. All stated property interactions are covered by system tests; the integration structure is unspecified."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.7",
+        "reason": "The item specifies boolean assignment and inheritance behavior but identifies no other design item that supplies or resolves inherited settings. System tests cover the stated effective behavior; an integration test would require inventing the inheritance collaborator and its interface."
+      }
+    ],
+    "items": []
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

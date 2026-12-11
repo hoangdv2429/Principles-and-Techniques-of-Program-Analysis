@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0002",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L22-L31",
+  "status": "active",
+  "text": "Assigning YELLOW to Font.highlight_color when highlighting is absent, None when highlighting is yellow, or BRIGHT_GREEN when highlighting is bright green must make the property return the assigned value."
+}

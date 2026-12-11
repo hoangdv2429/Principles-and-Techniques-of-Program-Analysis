@@ -1,0 +1,61 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g2",
+  "point": "initial",
+  "batch": "python-docx-b02",
+  "project": "python-docx",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-python-docx-b02-gates-initial-g2-20261210",
+  "instances": [
+    "python-docx/features/txt-parfmt-props.feature:7",
+    "python-docx/features/txt-parfmt-props.feature:74",
+    "python-docx/features/sty-latent-props.feature:21",
+    "python-docx/features/sty-style-props.feature:40",
+    "python-docx/features/cmt-mutations.feature:42"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b02-initial.jsonl",
+    "sha256": "90f8d3a164dc12ea23889bef67f8d186a4effdcdec20b019730bd46d21f6a058"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b02-g2.ids",
+    "sha256": "3f9401df995d3590ccc8997b4401b8e2c01801c7cefb08104b865a97e5cf2783"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/python-docx-b02-static-initial.jsonl",
+    "sha256": "fbae8b8dc8b364562a9b036271c46702651515ae04c2cb33cb53773c499ec2af"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/python-docx-b02-static-initial.jsonl",
+    "sha256": "80c9d347393b5c1b2c7c7ab91c7e4780c8915e536cf735f2d31265a3d8487ee4"
+  },
+  "metrics": "exec",
+  "sandbox_timeout_seconds": 600,
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/python-docx-b02-initial.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-python-docx-b02-g2.ids",
+    "--run-id",
+    "BG09-python-docx-b02-gates-initial-g2-20261210",
+    "--metrics",
+    "exec"
+  ]
+}

@@ -1,0 +1,1276 @@
+{
+  "blocking_seen": {
+    "draft": [
+      [
+        "BRD-02",
+        null
+      ]
+    ]
+  },
+  "customer_questions": [],
+  "drafts": {
+    "draft": {
+      "open_questions": [
+        {
+          "end_line": 305,
+          "question": "For account asset holdings, created assets, application local states and created applications, which additional records should selecting include-all make available?",
+          "start_line": 253
+        }
+      ],
+      "requirements": [
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up balances for a specified asset.",
+          "end_line": 12,
+          "evidence_quote": "Lookup Asset Balances call against asset index <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 12,
+          "title": "Asset balance lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of asset balance results.",
+          "end_line": 12,
+          "evidence_quote": "with limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 12,
+          "title": "Asset balance result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter asset balances by a lower currency amount bound.",
+          "end_line": 12,
+          "evidence_quote": "currencyGreaterThan <currencyGreaterThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 12,
+          "title": "Asset balance lower amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter asset balances by an upper currency amount bound.",
+          "end_line": 12,
+          "evidence_quote": "currencyLessThan <currencyLessThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 12,
+          "title": "Asset balance upper amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up transactions for a specified asset.",
+          "end_line": 23,
+          "evidence_quote": "Lookup Asset Transactions call against asset index <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by a note prefix.",
+          "end_line": 23,
+          "evidence_quote": "NotePrefix \"<notePrefixB64>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction note filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by transaction type.",
+          "end_line": 23,
+          "evidence_quote": "TxType \"<txType>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction type filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by signature type.",
+          "end_line": 23,
+          "evidence_quote": "SigType \"<sigType>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction signature filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to find an asset's transaction by its transaction identifier.",
+          "end_line": 23,
+          "evidence_quote": "txid \"<txid>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction identifier filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by an exact round.",
+          "end_line": 23,
+          "evidence_quote": "round <round>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction round filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict an asset's transactions using a minimum round.",
+          "end_line": 23,
+          "evidence_quote": "minRound <minRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction minimum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict an asset's transactions using a maximum round.",
+          "end_line": 23,
+          "evidence_quote": "maxRound <maxRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction maximum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of asset transaction results.",
+          "end_line": 23,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions to those before a specified time.",
+          "end_line": 23,
+          "evidence_quote": "beforeTime \"<beforeTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction upper time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions to those after a specified time.",
+          "end_line": 23,
+          "evidence_quote": "afterTime \"<afterTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction lower time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by a lower currency amount bound.",
+          "end_line": 23,
+          "evidence_quote": "currencyGreaterThan <currencyGreaterThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction lower amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by an upper currency amount bound.",
+          "end_line": 23,
+          "evidence_quote": "currencyLessThan <currencyLessThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction upper amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by an address.",
+          "end_line": 23,
+          "evidence_quote": "address \"<address>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 23,
+          "title": "Asset transaction address filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an asset's transactions by address role, including the sender role.",
+          "end_line": 30,
+          "evidence_quote": "/v2/assets/100/transactions?address-role=sender&currency-greater-than=0",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 30,
+          "title": "Asset transaction address role"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up transactions for a specified account.",
+          "end_line": 46,
+          "evidence_quote": "Lookup Account Transactions call against account \"<account>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by a note prefix.",
+          "end_line": 46,
+          "evidence_quote": "NotePrefix \"<notePrefixB64>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction note filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by transaction type.",
+          "end_line": 46,
+          "evidence_quote": "TxType \"<txType>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction type filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by signature type.",
+          "end_line": 46,
+          "evidence_quote": "SigType \"<sigType>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction signature filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to find an account's transaction by its transaction identifier.",
+          "end_line": 46,
+          "evidence_quote": "txid \"<txid>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction identifier filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by an exact round.",
+          "end_line": 46,
+          "evidence_quote": "round <round>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction round filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict an account's transactions using a minimum round.",
+          "end_line": 46,
+          "evidence_quote": "minRound <minRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction minimum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict an account's transactions using a maximum round.",
+          "end_line": 46,
+          "evidence_quote": "maxRound <maxRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction maximum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of account transaction results.",
+          "end_line": 46,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions to those before a specified time.",
+          "end_line": 46,
+          "evidence_quote": "beforeTime \"<beforeTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction upper time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions to those after a specified time.",
+          "end_line": 46,
+          "evidence_quote": "afterTime \"<afterTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction lower time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by a lower currency amount bound.",
+          "end_line": 46,
+          "evidence_quote": "currencyGreaterThan <currencyGreaterThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction lower amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by an upper currency amount bound.",
+          "end_line": 46,
+          "evidence_quote": "currencyLessThan <currencyLessThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction upper amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's transactions by asset.",
+          "end_line": 46,
+          "evidence_quote": "assetIndex <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 46,
+          "title": "Account transaction asset filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up a block by round.",
+          "end_line": 67,
+          "evidence_quote": "Lookup Block call against round <round>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 67,
+          "title": "Block lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up a specified account.",
+          "end_line": 75,
+          "evidence_quote": "Lookup Account by ID call against account \"<account>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 75,
+          "title": "Account lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up an account at a specified round.",
+          "end_line": 75,
+          "evidence_quote": "Lookup Account by ID call against account \"<account>\" with round <round>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 75,
+          "title": "Historical account lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up a specified asset.",
+          "end_line": 84,
+          "evidence_quote": "Lookup Asset by ID call against asset index <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 84,
+          "title": "Asset lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search accounts without supplying a nonzero numeric filter.",
+          "end_line": 96,
+          "evidence_quote": "| /v2/accounts?currency-greater-than=0 | 0 | 0 | 0 | 0 | 0 |",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 95,
+          "title": "Account search"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search accounts by asset.",
+          "end_line": 92,
+          "evidence_quote": "Search Accounts call with assetID <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 92,
+          "title": "Account search asset filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of account search results.",
+          "end_line": 92,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 92,
+          "title": "Account search result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search accounts using a lower currency amount bound.",
+          "end_line": 92,
+          "evidence_quote": "currencyGreaterThan <currencyGreaterThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 92,
+          "title": "Account search lower amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search accounts using an upper currency amount bound.",
+          "end_line": 92,
+          "evidence_quote": "currencyLessThan <currencyLessThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 92,
+          "title": "Account search upper amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search accounts at a specified round.",
+          "end_line": 92,
+          "evidence_quote": "and round <round>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 92,
+          "title": "Account search round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to choose whether to restrict account searches to online accounts.",
+          "end_line": 110,
+          "evidence_quote": "Search Accounts call with onlineOnly \"<onlineOnly>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 105,
+          "title": "Online account search"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions without specifying an account or asset.",
+          "end_line": 118,
+          "evidence_quote": "/v2/transactions?currency-greater-than=0",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 117,
+          "title": "Transaction search"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by account.",
+          "end_line": 114,
+          "evidence_quote": "Search For Transactions call with account \"<account>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search account filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by a note prefix.",
+          "end_line": 114,
+          "evidence_quote": "NotePrefix \"<notePrefixB64>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search note filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by transaction type.",
+          "end_line": 114,
+          "evidence_quote": "TxType \"<txType>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search type filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by signature type.",
+          "end_line": 114,
+          "evidence_quote": "SigType \"<sigType>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search signature filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search for a transaction by its identifier.",
+          "end_line": 114,
+          "evidence_quote": "txid \"<txid>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search identifier filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by an exact round.",
+          "end_line": 114,
+          "evidence_quote": "round <round>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search round filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions using a minimum round.",
+          "end_line": 114,
+          "evidence_quote": "minRound <minRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search minimum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions using a maximum round.",
+          "end_line": 114,
+          "evidence_quote": "maxRound <maxRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search maximum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of transaction search results.",
+          "end_line": 114,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search for transactions before a specified time.",
+          "end_line": 114,
+          "evidence_quote": "beforeTime \"<beforeTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search upper time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search for transactions after a specified time.",
+          "end_line": 114,
+          "evidence_quote": "afterTime \"<afterTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search lower time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions using a lower currency amount bound.",
+          "end_line": 114,
+          "evidence_quote": "currencyGreaterThan <currencyGreaterThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search lower amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions using an upper currency amount bound.",
+          "end_line": 114,
+          "evidence_quote": "currencyLessThan <currencyLessThan>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search upper amount filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by asset.",
+          "end_line": 114,
+          "evidence_quote": "assetIndex <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search asset filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by address role, including the sender role.",
+          "end_line": 120,
+          "evidence_quote": "/v2/transactions?address-role=sender&currency-greater-than=0",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 120,
+          "title": "Transaction search address role"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to exclude close-to matches from transaction searches.",
+          "end_line": 126,
+          "evidence_quote": "/v2/transactions?currency-greater-than=0&exclude-close-to=true",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 126,
+          "title": "Transaction search close-to exclusion"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search transactions by group identifier.",
+          "end_line": 114,
+          "evidence_quote": "groupid \"<groupid>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 114,
+          "title": "Transaction search group filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers.",
+          "end_line": 139,
+          "evidence_quote": "Search For BlockHeaders call",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header search"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers using a minimum round.",
+          "end_line": 139,
+          "evidence_quote": "minRound <minRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header minimum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers using a maximum round.",
+          "end_line": 139,
+          "evidence_quote": "maxRound <maxRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header maximum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of block header search results.",
+          "end_line": 139,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue a block header search using a continuation token.",
+          "end_line": 139,
+          "evidence_quote": "nextToken \"<nextToken>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers before a specified time.",
+          "end_line": 139,
+          "evidence_quote": "beforeTime \"<beforeTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header upper time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers after a specified time.",
+          "end_line": 139,
+          "evidence_quote": "afterTime \"<afterTime>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 139,
+          "title": "Block header lower time bound"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers by a list of proposer addresses.",
+          "end_line": 149,
+          "evidence_quote": "PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI,7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 149,
+          "title": "Block header proposer filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers by a list of expired addresses.",
+          "end_line": 150,
+          "evidence_quote": "PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI,7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 150,
+          "title": "Block header expired address filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search block headers by a list of absent addresses.",
+          "end_line": 151,
+          "evidence_quote": "PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI,7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 151,
+          "title": "Block header absent address filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search assets without supplying search criteria.",
+          "end_line": 159,
+          "evidence_quote": "| /v2/assets | 0 | 0 | | | |",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 158,
+          "title": "Asset search"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of asset search results.",
+          "end_line": 155,
+          "evidence_quote": "SearchForAssets call with limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 155,
+          "title": "Asset search result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search assets by creator.",
+          "end_line": 155,
+          "evidence_quote": "creator \"<creator>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 155,
+          "title": "Asset search creator filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search assets by name.",
+          "end_line": 155,
+          "evidence_quote": "name \"<name>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 155,
+          "title": "Asset search name filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search assets by unit name.",
+          "end_line": 155,
+          "evidence_quote": "unit \"<unit>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 155,
+          "title": "Asset search unit filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search assets by asset identifier.",
+          "end_line": 155,
+          "evidence_quote": "index <index>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 155,
+          "title": "Asset search identifier filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict an asset's transactions to transactions that rekey an account.",
+          "end_line": 172,
+          "evidence_quote": "/v2/assets/100/transactions?currency-greater-than=0&rekey-to=true",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 172,
+          "title": "Asset transaction rekey filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict an account's transactions to transactions that rekey an account.",
+          "end_line": 180,
+          "evidence_quote": "/v2/accounts/PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI/transactions?currency-greater-than=0&rekey-to=true",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 180,
+          "title": "Account transaction rekey filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search accounts by authenticating address.",
+          "end_line": 184,
+          "evidence_quote": "authenticating address \"<authAddr>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 184,
+          "title": "Account authenticating address filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to restrict transaction searches to transactions that rekey an account.",
+          "end_line": 196,
+          "evidence_quote": "/v2/transactions?currency-greater-than=0&rekey-to=true",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 196,
+          "title": "Transaction search rekey filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search applications by application identifier.",
+          "end_line": 200,
+          "evidence_quote": "SearchForApplications call with applicationID <application-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 200,
+          "title": "Application search by identifier"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up a specified application.",
+          "end_line": 209,
+          "evidence_quote": "LookupApplications call with applicationID <application-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 209,
+          "title": "Application lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up an application box by application identifier and box name.",
+          "end_line": 218,
+          "evidence_quote": "LookupApplicationBoxByIDandName call with applicationID <application-id> with encoded box name \"<encoded-box-name>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 218,
+          "title": "Application box lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to list boxes belonging to a specified application.",
+          "end_line": 230,
+          "evidence_quote": "SearchForApplicationBoxes call with applicationID <application-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 230,
+          "title": "Application box search"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to specify the maximum number of application box results.",
+          "end_line": 230,
+          "evidence_quote": "with max <max>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 230,
+          "title": "Application box result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue an application box search using a continuation token.",
+          "end_line": 230,
+          "evidence_quote": "nextToken \"<nextToken>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 230,
+          "title": "Application box pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up logs for a specified application.",
+          "end_line": 243,
+          "evidence_quote": "LookupApplicationLogsByID call with applicationID <application-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of application log results.",
+          "end_line": 243,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter application logs using a minimum round.",
+          "end_line": 243,
+          "evidence_quote": "minRound <minRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log minimum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter application logs using a maximum round.",
+          "end_line": 243,
+          "evidence_quote": "maxRound <maxRound>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log maximum round"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue an application log lookup using a continuation token.",
+          "end_line": 243,
+          "evidence_quote": "nextToken \"<nextToken>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter application logs by sender address.",
+          "end_line": 243,
+          "evidence_quote": "sender \"<senderAddr>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log sender filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter application logs by transaction identifier.",
+          "end_line": 243,
+          "evidence_quote": "txID \"<txid>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 243,
+          "title": "Application log transaction filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to apply the supported application log criteria together in a single lookup.",
+          "end_line": 249,
+          "evidence_quote": "/v2/applications/1234/logs?limit=4&max-round=120&min-round=100&next=TOKEN&sender-address=PNWOET7LLOWMBMLE4KOCELCX6X3D3Q4H2Q4QJASYIEOF7YIPPQBG3YQ5YI&txid=TDIO6RJWJIVDDJZELMSX5CPJW7MUNM3QR4YAHYAKHF3W2CFRTI7A",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 249,
+          "title": "Combined application log criteria"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up asset holdings for a specified account.",
+          "end_line": 253,
+          "evidence_quote": "LookupAccountAssets call with accountID \"<account-id>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 253,
+          "title": "Account asset holdings lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's asset holdings by asset identifier.",
+          "end_line": 253,
+          "evidence_quote": "assetID <asset-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 253,
+          "title": "Account holdings asset filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to select the include-all option when looking up an account's asset holdings.",
+          "end_line": 253,
+          "evidence_quote": "includeAll \"<include-all>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 253,
+          "title": "Account holdings inclusion option"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of account asset holding results.",
+          "end_line": 253,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 253,
+          "title": "Account holdings result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue an account asset holdings lookup using a continuation token.",
+          "end_line": 253,
+          "evidence_quote": "next \"<next>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 253,
+          "title": "Account holdings pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to apply the supported account asset holdings criteria together in a single lookup.",
+          "end_line": 263,
+          "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/assets?asset-id=123&include-all=true&limit=456&next=def",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 263,
+          "title": "Combined account holdings criteria"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up assets created by a specified account.",
+          "end_line": 267,
+          "evidence_quote": "LookupAccountCreatedAssets call with accountID \"<account-id>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 267,
+          "title": "Account created asset lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's created assets by asset identifier.",
+          "end_line": 267,
+          "evidence_quote": "assetID <asset-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 267,
+          "title": "Created asset identifier filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to select the include-all option when looking up an account's created assets.",
+          "end_line": 267,
+          "evidence_quote": "includeAll \"<include-all>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 267,
+          "title": "Created asset inclusion option"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of an account's created asset results.",
+          "end_line": 267,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 267,
+          "title": "Created asset result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue a lookup of an account's created assets using a continuation token.",
+          "end_line": 267,
+          "evidence_quote": "next \"<next>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 267,
+          "title": "Created asset pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to apply the supported account created asset criteria together in a single lookup.",
+          "end_line": 277,
+          "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-assets?asset-id=123&include-all=true&limit=456&next=def",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 277,
+          "title": "Combined created asset criteria"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up application local states for a specified account.",
+          "end_line": 281,
+          "evidence_quote": "LookupAccountAppLocalStates call with accountID \"<account-id>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 281,
+          "title": "Account application local state lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's application local states by application identifier.",
+          "end_line": 281,
+          "evidence_quote": "applicationID <application-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 281,
+          "title": "Local state application filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to select the include-all option when looking up an account's application local states.",
+          "end_line": 281,
+          "evidence_quote": "includeAll \"<include-all>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 281,
+          "title": "Local state inclusion option"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of account application local state results.",
+          "end_line": 281,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 281,
+          "title": "Local state result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue an account application local state lookup using a continuation token.",
+          "end_line": 281,
+          "evidence_quote": "next \"<next>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 281,
+          "title": "Local state pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to apply the supported account application local state criteria together in a single lookup.",
+          "end_line": 291,
+          "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/apps-local-state?application-id=123&include-all=true&limit=456&next=def",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 291,
+          "title": "Combined local state criteria"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to look up applications created by a specified account.",
+          "end_line": 295,
+          "evidence_quote": "LookupAccountCreatedApplications call with accountID \"<account-id>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 295,
+          "title": "Account created application lookup"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to filter an account's created applications by application identifier.",
+          "end_line": 295,
+          "evidence_quote": "applicationID <application-id>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 295,
+          "title": "Created application identifier filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to select the include-all option when looking up an account's created applications.",
+          "end_line": 295,
+          "evidence_quote": "includeAll \"<include-all>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 295,
+          "title": "Created application inclusion option"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to limit the number of an account's created application results.",
+          "end_line": 295,
+          "evidence_quote": "limit <limit>",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 295,
+          "title": "Created application result limit"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to continue a lookup of an account's created applications using a continuation token.",
+          "end_line": 295,
+          "evidence_quote": "next \"<next>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 295,
+          "title": "Created application pagination"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to apply the supported account created application criteria together in a single lookup.",
+          "end_line": 305,
+          "evidence_quote": "/v2/accounts/7ZUECA7HFLZTXENRV24SHLU4AVPUTMTTDUFUBNBD64C73F3UHRTHAIOF6Q/created-applications?application-id=123&include-all=true&limit=456&next=def",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 305,
+          "title": "Combined created application criteria"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to exclude selected account detail categories from account search results. Supported selections include asset holdings, created assets, application local states and created applications, individually or in the illustrated combinations.",
+          "end_line": 315,
+          "evidence_quote": "assets,created-assets,apps-local-state,created-apps",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 313,
+          "title": "Account search detail exclusion"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to exclude selected account detail categories from an account lookup. Supported selections include asset holdings, created assets, application local states and created applications, individually or in the illustrated combinations.",
+          "end_line": 325,
+          "evidence_quote": "assets,created-assets,apps-local-state,created-apps",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 323,
+          "title": "Account lookup detail exclusion"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to search applications by creator.",
+          "end_line": 329,
+          "evidence_quote": "SearchForApplications call with creator \"<creator>\"",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 329,
+          "title": "Application search creator filter"
+        },
+        {
+          "category": "functional",
+          "description": "Users shall be able to request only the header when looking up a block.",
+          "end_line": 343,
+          "evidence_quote": "/v2/blocks/3?header-only=true",
+          "kb_citations": [],
+          "scope": "in",
+          "start_line": 338,
+          "title": "Block header-only lookup"
+        }
+      ]
+    }
+  },
+  "feedback": {
+    "writer": []
+  },
+  "issues_raised": 1,
+  "issues_resolved": 0,
+  "kb_seen_refs": {},
+  "round": 2,
+  "stage": "BRD",
+  "tokens_used": 123627,
+  "upstream": {
+    "intake/algorand-sdk--v2indexerclient_paths.md": 1
+  }
+}

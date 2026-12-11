@@ -1,0 +1,559 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The returned information corresponds to the specified transaction.",
+        "input": "The known transaction identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A transaction is pending and its identifier and information are independently known.",
+        "status": "active",
+        "steps": [
+          "Request pending transaction information using the SDK."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Each response contains no more than 5 pending transactions.",
+        "input": "Maximum number of results 5 for each fixture.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate fixtures contain 4, 5 and 6 pending transactions.",
+        "status": "active",
+        "steps": [
+          "Request pending transactions using the SDK for each fixture."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2"
+        ]
+      },
+      {
+        "expected": "Each response contains no more than 5 transactions, and every returned transaction belongs to account A.",
+        "input": "Account A and maximum number of results 5.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate fixtures have 4, 5 and 6 pending transactions belonging to account A; other accounts also have pending transactions.",
+        "status": "active",
+        "steps": [
+          "Request pending transactions for account A using the SDK for each fixture."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.3"
+        ]
+      },
+      {
+        "expected": "The returned status corresponds to a round strictly greater than R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Blockchain status after known round R is available.",
+        "status": "active",
+        "steps": [
+          "Request blockchain status after R using the SDK."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to the specified account.",
+        "input": "The known account.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known account has independently verified account information.",
+        "status": "active",
+        "steps": [
+          "Request information for the account using the SDK."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.5"
+        ]
+      },
+      {
+        "expected": "The returned block corresponds to the requested round.",
+        "input": "The known round.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A block at a known round is available with independently verified content.",
+        "status": "active",
+        "steps": [
+          "Request the block using the SDK."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.6"
+        ]
+      },
+      {
+        "expected": "The result contains the corresponding header without the rest of the block.",
+        "input": "The known block round and a request for only its header.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known block has independently verified header and non-header content.",
+        "status": "active",
+        "steps": [
+          "Request only the block header using the SDK."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The returned asset corresponds to the specified identifier.",
+        "input": "The known asset identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An asset with independently verified information exists.",
+        "status": "active",
+        "steps": [
+          "Request the asset using the SDK."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.8"
+        ]
+      },
+      {
+        "expected": "The returned application corresponds to the specified identifier.",
+        "input": "The known application identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "An application with independently verified information exists.",
+        "status": "active",
+        "steps": [
+          "Request the application using the SDK."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.9"
+        ]
+      },
+      {
+        "expected": "Each returned box matches both the requested application identifier and box name, including its independently verified contents.",
+        "input": "Each application identifier and the shared box name.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Two known applications have boxes with the same name and independently verified different contents.",
+        "status": "active",
+        "steps": [
+          "Request the named box from the first application using the SDK.",
+          "Request the named box from the second application using the SDK."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.10"
+        ]
+      },
+      {
+        "expected": "Each response contains no more than 5 boxes, and every listed box belongs to the requested application.",
+        "input": "Each fixture application identifier and maximum 5.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate applications have 4, 5 and 6 boxes; other applications also have boxes.",
+        "status": "active",
+        "steps": [
+          "Request boxes for each fixture application using the SDK."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.11"
+        ]
+      },
+      {
+        "expected": "The result corresponds to the requested account and contains no created application parameters.",
+        "input": "The account and exclusion of created application parameters.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known account has created application parameters present in its account information.",
+        "status": "active",
+        "steps": [
+          "Request account information with created application parameters excluded."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13"
+        ]
+      },
+      {
+        "expected": "The result corresponds to the requested account and contains no created asset parameters.",
+        "input": "The account and exclusion of created asset parameters.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known account has created asset parameters present in its account information.",
+        "status": "active",
+        "steps": [
+          "Request account information with created asset parameters excluded."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The result corresponds to the requested account and contains neither created application parameters nor created asset parameters.",
+        "input": "The account and both exclusions together.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known account has both created application parameters and created asset parameters.",
+        "status": "active",
+        "steps": [
+          "Request account information with both parameter categories excluded."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to that asset for that account.",
+        "input": "The account and asset identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known account has independently verified information for a known asset.",
+        "status": "active",
+        "steps": [
+          "Request information for the specified asset and account using the SDK."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.16"
+        ]
+      },
+      {
+        "expected": "The returned information corresponds to that application for that account.",
+        "input": "The account and application identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known account has independently verified information for a known application.",
+        "status": "active",
+        "steps": [
+          "Request information for the specified application and account using the SDK."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "The request accepts omission of the hash type and returns a proof corresponding to both the specified round and transaction identifier.",
+        "input": "The round and transaction identifier, with hash type omitted.",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known transaction in a known round has an available transaction proof.",
+        "status": "active",
+        "steps": [
+          "Request the transaction proof using the SDK without specifying a hash type."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The request accepts the explicit hash type and returns a proof corresponding to both the specified round and transaction identifier.",
+        "input": "The round, transaction identifier and fixture hash type.",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known transaction in a known round has an available proof; a valid explicit hash type is available as a fixture.",
+        "status": "active",
+        "steps": [
+          "Request the transaction proof using the SDK with the explicit hash type."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The returned light block header proof corresponds to the specified round.",
+        "input": "The known round.",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A light block header proof for a known round is independently available.",
+        "status": "active",
+        "steps": [
+          "Request the light block header proof using the SDK."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.20"
+        ]
+      },
+      {
+        "expected": "The returned state proof corresponds to the specified round.",
+        "input": "The known round.",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A state proof for a known round is independently available.",
+        "status": "active",
+        "steps": [
+          "Request the state proof using the SDK."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The returned hash equals the independently verified hash of the block at that round.",
+        "input": "The known round.",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The hash of a block at a known round has been independently verified.",
+        "status": "active",
+        "steps": [
+          "Request the block hash using the SDK."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.22"
+        ]
+      },
+      {
+        "expected": "The returned ledger state delta corresponds to the specified round.",
+        "input": "The known round.",
+        "item_id": "DOC-TEST_ST-0001#item.22",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The ledger state delta for a known round is independently available.",
+        "status": "active",
+        "steps": [
+          "Request the ledger state delta using the SDK."
+        ],
+        "test_id": "TC-ST-0022",
+        "verifies": [
+          "DOC-SRS-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The retrieved synchronization round equals R.",
+        "input": "Round R.",
+        "item_id": "DOC-TEST_ST-0001#item.23",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A valid synchronization round R is available as a fixture.",
+        "status": "active",
+        "steps": [
+          "Set the synchronization round to R using the SDK.",
+          "Retrieve the synchronization round using the SDK."
+        ],
+        "test_id": "TC-ST-0023",
+        "verifies": [
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25"
+        ]
+      },
+      {
+        "expected": "The synchronization round is no longer set; no particular unset-value representation is required.",
+        "input": "An unset synchronization round request.",
+        "item_id": "DOC-TEST_ST-0001#item.24",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "The synchronization round is set to a known round.",
+        "status": "active",
+        "steps": [
+          "Unset the synchronization round using the SDK.",
+          "Retrieve the synchronization round using the SDK."
+        ],
+        "test_id": "TC-ST-0024",
+        "verifies": [
+          "DOC-SRS-0001#item.26"
+        ]
+      },
+      {
+        "expected": "The retrieved offset equals the specified value.",
+        "input": "The fixture offset value.",
+        "item_id": "DOC-TEST_ST-0001#item.25",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A valid block timestamp offset value is available as a fixture.",
+        "status": "active",
+        "steps": [
+          "Set the block timestamp offset using the SDK.",
+          "Retrieve the block timestamp offset using the SDK."
+        ],
+        "test_id": "TC-ST-0025",
+        "verifies": [
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.28"
+        ]
+      },
+      {
+        "expected": "The returned delta corresponds to the specified transaction group.",
+        "input": "The known transaction group identifier.",
+        "item_id": "DOC-TEST_ST-0001#item.26",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A transaction group has an independently verified ledger state delta.",
+        "status": "active",
+        "steps": [
+          "Request the transaction group's ledger state delta using the SDK."
+        ],
+        "test_id": "TC-ST-0026",
+        "verifies": [
+          "DOC-SRS-0001#item.29"
+        ]
+      },
+      {
+        "expected": "The returned transaction group deltas correspond to the specified round.",
+        "input": "The known round.",
+        "item_id": "DOC-TEST_ST-0001#item.27",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Transaction group ledger state deltas for a known round are independently available.",
+        "status": "active",
+        "steps": [
+          "Request transaction group ledger state deltas for the round using the SDK."
+        ],
+        "test_id": "TC-ST-0027",
+        "verifies": [
+          "DOC-SRS-0001#item.30"
+        ]
+      },
+      {
+        "expected": "Each response contains no more than 5 account asset records.",
+        "input": "Each fixture's account selection and result limit 5.",
+        "item_id": "DOC-TEST_ST-0001#item.28",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate account asset fixtures have 4, 5 and 6 available records.",
+        "status": "active",
+        "steps": [
+          "Request account asset information using the SDK for each fixture."
+        ],
+        "test_id": "TC-ST-0028",
+        "verifies": [
+          "DOC-SRS-0001#item.31"
+        ]
+      },
+      {
+        "expected": "The returned records correspond to the supplied continuation and do not exceed 5 records.",
+        "input": "The fixture account selection, valid token and result limit 5.",
+        "item_id": "DOC-TEST_ST-0001#item.29",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A valid account asset continuation token and independently verified subsequent-page records are available.",
+        "status": "active",
+        "steps": [
+          "Request the subsequent page of account asset information using the SDK and the valid token."
+        ],
+        "test_id": "TC-ST-0029",
+        "verifies": [
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "Each response contains no more than 5 account application records.",
+        "input": "Each fixture's account selection and result limit 5.",
+        "item_id": "DOC-TEST_ST-0001#item.30",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate account application fixtures have 4, 5 and 6 available records.",
+        "status": "active",
+        "steps": [
+          "Request account application information using the SDK for each fixture."
+        ],
+        "test_id": "TC-ST-0030",
+        "verifies": [
+          "DOC-SRS-0001#item.33"
+        ]
+      },
+      {
+        "expected": "The returned records correspond to the supplied continuation and do not exceed 5 records.",
+        "input": "The fixture account selection, valid token and result limit 5.",
+        "item_id": "DOC-TEST_ST-0001#item.31",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A valid account application continuation token and independently verified subsequent-page records are available.",
+        "status": "active",
+        "steps": [
+          "Request the subsequent page of account application information using the SDK and the valid token."
+        ],
+        "test_id": "TC-ST-0031",
+        "verifies": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.34"
+        ]
+      },
+      {
+        "expected": "The response contains no more than 5 records and includes the corresponding application parameters for each returned record.",
+        "input": "The fixture account selection, result limit 5 and application-parameter inclusion enabled.",
+        "item_id": "DOC-TEST_ST-0001#item.32",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known account application records have independently verified application parameters.",
+        "status": "active",
+        "steps": [
+          "Request account application information with application parameters included using the SDK."
+        ],
+        "test_id": "TC-ST-0032",
+        "verifies": [
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.35"
+        ]
+      },
+      {
+        "expected": "The returned identifiers match the transactions in the specified block, without requiring a particular ordering.",
+        "input": "The known block round.",
+        "item_id": "DOC-TEST_ST-0001#item.33",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known block contains an independently verified set of transaction identifiers.",
+        "status": "active",
+        "steps": [
+          "Request transaction identifiers for the block using the SDK."
+        ],
+        "test_id": "TC-ST-0033",
+        "verifies": [
+          "DOC-SRS-0001#item.36"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}

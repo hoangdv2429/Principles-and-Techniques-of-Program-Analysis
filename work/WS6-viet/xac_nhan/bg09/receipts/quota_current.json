@@ -1,17 +1,17 @@
 {
-  "observed_at": "2026-12-10T04:29:42.632093+00:00",
-  "timestamp": "2026-12-10T01:06:59.985Z",
-  "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T01-06-14-01a25d7c-90b2-7b93-ac20-d134f283662d.jsonl",
+  "observed_at": "2026-12-11T05:09:37.613671+00:00",
+  "timestamp": "2026-12-11T05:09:27.090Z",
+  "source": "codex-home/sessions/2026/12/11/rollout-2026-12-11T12-06-08-01a2637e-9086-7a71-8875-243aa2a4fc8f.jsonl",
   "rate_limits": {
     "limit_id": "codex",
     "limit_name": null,
     "primary": {
-      "used_percent": 10.0,
+      "used_percent": 41.0,
       "window_minutes": 300,
-      "resets_at": 1796882400
+      "resets_at": 1796971580
     },
     "secondary": {
-      "used_percent": 50.0,
+      "used_percent": 93.0,
       "window_minutes": 10080,
       "resets_at": 1797255038
     },

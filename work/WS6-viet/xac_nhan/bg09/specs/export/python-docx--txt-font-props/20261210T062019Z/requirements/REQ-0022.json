@@ -1,0 +1,8 @@
+{
+  "category": "functional",
+  "id": "REQ-0022",
+  "parent_id": null,
+  "source_ref": "intake/python-docx--txt-font-props.md#L126-L150",
+  "status": "active",
+  "text": "For a font with superscript vertical alignment, assigning None to either Font.superscript or Font.subscript must make Font.superscript return None."
+}
