@@ -1,8 +1,7 @@
 {
-  "status": "running_BA",
-  "timestamp": "2026-12-11T04:39:15.632270+00:00",
+  "status": "no_remaining_legal_model_job",
+  "timestamp": "2026-12-11T05:09:37.614857+00:00",
   "pid": 2982976,
-  "feature": "algorand-sdk--v2indexerclient_paths",
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
@@ -12,5 +11,9 @@
     "algorand-sdk-b02": "waiting_BA",
     "algorand-sdk-b03": "waiting_BA",
     "algorand-sdk-b04": "waiting_BA"
-  }
+  },
+  "feature_errors": {
+    "algorand-sdk--v2indexerclient_paths": "BA feature reached frozen 20-call cap: algorand-sdk--v2indexerclient_paths"
+  },
+  "batch_errors": {}
 }

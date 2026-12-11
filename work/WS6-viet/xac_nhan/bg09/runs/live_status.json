@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T04:39:15.626542+00:00",
+  "timestamp": "2026-12-11T05:09:37.609366+00:00",
   "BA_complete": 12,
   "BA_total": 14,
   "features": {
@@ -141,14 +141,18 @@
     },
     "algorand-sdk--v2indexerclient_paths": {
       "complete": false,
-      "calls": 5,
+      "calls": 20,
       "stages": {
-        "brd": false,
-        "srs": false,
-        "basic": false,
+        "brd": true,
+        "srs": true,
+        "basic": true,
         "detail": false
       },
-      "halt": null
+      "halt": {
+        "reason": "BA feature cap reached",
+        "attempts": 20,
+        "stage": "detail"
+      }
     },
     "algorand-sdk--v2indexerclient_responses": {
       "complete": true,
@@ -230,18 +234,18 @@
     }
   },
   "quota": {
-    "timestamp": "2026-12-11T01:46:35.311Z",
-    "source": "codex-home/sessions/2026/12/11/rollout-2026-12-11T08-46-21-01a262c7-a7bf-77a0-92d8-138f673ec9d9.jsonl",
+    "timestamp": "2026-12-11T05:09:27.090Z",
+    "source": "codex-home/sessions/2026/12/11/rollout-2026-12-11T12-06-08-01a2637e-9086-7a71-8875-243aa2a4fc8f.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 3.0,
+        "used_percent": 41.0,
         "window_minutes": 300,
         "resets_at": 1796971580
       },
       "secondary": {
-        "used_percent": 87.0,
+        "used_percent": 93.0,
         "window_minutes": 10080,
         "resets_at": 1797255038
       },
