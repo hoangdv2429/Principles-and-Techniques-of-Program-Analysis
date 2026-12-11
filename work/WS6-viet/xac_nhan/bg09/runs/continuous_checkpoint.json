@@ -1,8 +1,7 @@
 {
-  "status": "running_BA",
-  "timestamp": "2026-12-11T01:41:34.699106+00:00",
+  "status": "no_remaining_legal_model_job",
+  "timestamp": "2026-12-11T01:46:46.279841+00:00",
   "pid": 2938877,
-  "feature": "algorand-sdk--v2indexerclient_paths",
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
@@ -12,5 +11,9 @@
     "algorand-sdk-b02": "waiting_BA",
     "algorand-sdk-b03": "waiting_BA",
     "algorand-sdk-b04": "waiting_BA"
-  }
+  },
+  "feature_errors": {
+    "algorand-sdk--v2indexerclient_paths": "BA QA/round checkpoint requires owner review: algorand-sdk--v2indexerclient_paths"
+  },
+  "batch_errors": {}
 }

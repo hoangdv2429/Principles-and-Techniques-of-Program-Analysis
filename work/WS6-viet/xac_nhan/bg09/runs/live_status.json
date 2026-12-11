@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T01:41:34.693361+00:00",
+  "timestamp": "2026-12-11T01:46:46.274800+00:00",
   "BA_complete": 12,
   "BA_total": 14,
   "features": {
@@ -141,7 +141,7 @@
     },
     "algorand-sdk--v2indexerclient_paths": {
       "complete": false,
-      "calls": 3,
+      "calls": 5,
       "stages": {
         "brd": false,
         "srs": false,
@@ -230,15 +230,15 @@
     }
   },
   "quota": {
-    "timestamp": "2026-12-10T16:29:15.347Z",
-    "source": "codex-home/sessions/2026/12/10/rollout-2026-12-10T16-28-34-01a260c8-fe82-71f1-81a9-6cec54990642.jsonl",
+    "timestamp": "2026-12-11T01:46:35.311Z",
+    "source": "codex-home/sessions/2026/12/11/rollout-2026-12-11T08-46-21-01a262c7-a7bf-77a0-92d8-138f673ec9d9.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 47.0,
+        "used_percent": 3.0,
         "window_minutes": 300,
-        "resets_at": 1796931784
+        "resets_at": 1796971580
       },
       "secondary": {
         "used_percent": 87.0,
