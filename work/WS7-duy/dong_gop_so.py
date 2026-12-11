@@ -64,9 +64,9 @@ def load_e1():
     return data
 
 
-def boot_ci(diff, strata):
-    """Cluster bootstrap: cụm = file feature, phân tầng theo project (như tools/e1/analyze.py)."""
-    rng = random.Random(SEED)
+def boot_ci(diff, rng):
+    """Cluster bootstrap: cụm = file feature, phân tầng theo project (như tools/e1/analyze.py).
+    `rng` dùng chung cho các chỉ số theo thứ tự Pass rồi KC, như analyze.py: mỗi lần gọi đẩy trạng thái rng đi tiếp."""
     groups = defaultdict(lambda: defaultdict(list))
     for i, v in diff.items():
         groups[i.split("/")[0]][i.split(":")[0]].append(v)
@@ -89,6 +89,7 @@ def c1():
     ids = sorted(data[(1, "A")])
     assert len(ids) == 180 and all(sorted(data[k]) == ids for k in data)
     res = {}
+    rng = random.Random(SEED)
     for name, key in (("Pass", "passed"), ("KC", "kill_complete")):
         v = {(r, a): {i: int(bool(data[(r, a)][i][key])) for i in ids} for r in (1, 2) for a in "AB"}
         per_run = {}
@@ -99,7 +100,7 @@ def c1():
                           mcnemar_exact(only_a, only_b))
         mean = {a: {i: (v[(1, a)][i] + v[(2, a)][i]) / 2 for i in ids} for a in "AB"}
         pa, pb = sum(mean["A"].values()) / 180, sum(mean["B"].values()) / 180
-        lo, hi = boot_ci({i: mean["B"][i] - mean["A"][i] for i in ids}, None)
+        lo, hi = boot_ci({i: mean["B"][i] - mean["A"][i] for i in ids}, rng)
         res[name] = dict(per_run=per_run, A=pa, B=pb, d=pb - pa, lo=lo, hi=hi)
     return res
 

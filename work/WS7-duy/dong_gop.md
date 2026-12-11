@@ -17,12 +17,11 @@ Gắn với RQ1, RQ2. Nguồn: E1, E1r2, E1rep, phân tích ca.
 | Pass, B so với A, từng lượt (180 instance) | lượt 1: 158 → 173 (chỉ A 0, chỉ B 15); lượt 2: 159 → 171 (chỉ A 0, chỉ B 12); McNemar p < 0,001 cả hai lượt | *theo giao thức* (phép chính McNemar từng lượt, `PLAN.md` mục 5) |
 | KC, B so với A, từng lượt | lượt 1: 86 → 94 (5 / 13), p = 0,096; lượt 2: 90 → 99 (5 / 14), p = 0,064; **từng lượt riêng chưa đạt p < 0,05** | *theo giao thức* |
 | Pass, gộp 2 lượt | 88,1% → 95,6%, **+7,5 điểm**, KTC 95% [+3,5; +12,3] | *sau khi xem số* (phép gộp là phân tích phụ, không định trước) |
-| KC, gộp 2 lượt | 48,9% → 53,6%, **+4,7 điểm**, KTC 95% [+0,6; +9,1] | *sau khi xem số* (như trên) |
-| Phân tích ca: phiên có chạy thử test | `work/WS1-hoang/phan-tich-ca/ket_qua.md` (Duy chưa tính lại các số trong file này) | *sau khi xem số* |
+| KC, gộp 2 lượt | 48,9% → 53,6%, **+4,7 điểm**, KTC 95% [+0,6; +9,0] | *sau khi xem số* (như trên) |
+| Ô "thấy code nhưng không chạy được test" (B-norun), 45 instance python-docx, 1 lượt, sơ bộ | Pass: A 84,4% · B-norun 84,4% · B 94,4%; B − B-norun **+10,0 điểm** [+3,3; +17,8]. KC: A 46,7% · B-norun 40,0% · B 55,6%; B − B-norun **+15,6 điểm** [+6,7; +25,6]. Khi không chạy được test, Pass về đúng mức A ở từng instance (`work/WS1-hoang/y-kien-1-2/ket_qua.md`; Duy chưa tính lại) | *theo giao thức* (`giao_thuc.md`, commit `91d5a36`, trước khi sinh); chỉ python-docx, 1 lượt, 13/45 instance sinh sau |
+| Phân tích ca: phiên có chạy thử test | `work/WS1-hoang/phan-tich-ca/ket_qua.md` chỉ phân loại nguyên nhân trượt, không có số so phiên có và không chạy test (Duy chưa tính lại) | *sau khi xem số* |
 
-Câu chữ an toàn: Pass tăng rõ và nhất quán ở cả hai lượt; KC tăng ít hơn, KTC gộp chỉ vừa tránh 0, từng lượt riêng chưa đạt ngưỡng. Không viết "KC tăng có ý nghĩa" (`BAN_GIAO.md` mục 6). Ghi chú của Hoàng: điều quan trọng là agent được cho chạy test. Phần này dựa vào phân tích ca, chưa phải số đã kiểm; khi viết chương 5 cần Việt hoặc Hoàng chỉ ra số nào chống đỡ nó.
-
-KTC khác README gốc của E1rep ở một chữ số (KC cận trên +9,1 so với +9,0): Duy dùng thứ hạng 250 và 9750 của 10.000 mẫu bootstrap; mẫu và seed cùng giao thức (20261118, phân tầng theo project). Điểm ước lượng và cận dưới khớp.
+Câu chữ an toàn: Pass tăng rõ và nhất quán ở cả hai lượt; KC tăng ít hơn, KTC gộp chỉ vừa tránh 0, từng lượt riêng chưa đạt ngưỡng. Không viết "KC tăng có ý nghĩa" (`BAN_GIAO.md` mục 6). Ý "agent phải được cho chạy test" (ghi chú của Hoàng) có số ở ô B-norun: cùng thấy code, nhưng không chạy được test thì Pass bằng A, còn chạy được thì Pass cao hơn 10,0 điểm và KC cao hơn 15,6 điểm. Số này là 1 lượt, chỉ python-docx, sơ bộ; không gộp với số E1.
 
 ### C2. Nhãn của benchmark che khâu thất bại thật; một luật tĩnh có trần lợi ích
 
@@ -87,7 +86,7 @@ Tầng benchmark: dữ liệu công khai, chạy được lại. Tầng bộ ph�
 
 ## Phần dùng AI
 
-Claude Code (Claude Sonnet 5.5) đọc `BAN_GIAO.md`, `EXPERIMENTS.md` và README các thí nghiệm, viết `dong_gop_so.py` và soạn nháp file này. Duy cần tự kiểm trước khi gửi Hoàng: (1) cột loại bằng chứng của từng số; (2) các số ghi "Duy chưa tính lại" (phân tích ca, sửa `context.table`, cổng 1, kappa, chi phí): chúng được trích từ file của người làm, không phải số Duy kiểm; (3) câu chữ "an toàn" có đúng với ý Hoàng không. Số C1 và A+ do `dong_gop_so.py` tính từ `instances.jsonl`, rồi mới đối chiếu với `results/E1rep/RESULTS.md`: khớp, trừ một chữ số của cận trên KC nói ở C1.
+Claude Code (Claude Sonnet 5.5) đọc `BAN_GIAO.md`, `EXPERIMENTS.md` và README các thí nghiệm, viết `dong_gop_so.py` và soạn nháp file này. Duy cần tự kiểm trước khi gửi Hoàng: (1) cột loại bằng chứng của từng số; (2) các số ghi "Duy chưa tính lại" (phân tích ca, sửa `context.table`, cổng 1, kappa, chi phí): chúng được trích từ file của người làm, không phải số Duy kiểm; (3) câu chữ "an toàn" có đúng với ý Hoàng không. Số C1 và A+ do `dong_gop_so.py` tính từ `instances.jsonl`, rồi mới đối chiếu với `results/E1rep/RESULTS.md`: khớp. Lần đầu cận trên KC ra +9,1 do khác thứ tự dùng chung rng; Duy đổi theo `tools/e1/analyze.py` (một rng cho Pass rồi KC) sau khi đọc script đó, ra +9,0.
 
 ## Chạy lại
 
@@ -113,7 +112,7 @@ Chỉ cần Python 3 (thư viện chuẩn). Script chạy `quan_sat/context_tabl
 | Chỉ số | A (TB 2 lượt) | B (TB 2 lượt) | B − A | KTC 95% (cluster bootstrap) |
 |---|---|---|---|---|
 | Pass | 88,1% | 95,6% | +7,5 điểm | [+3,5; +12,3] |
-| KC | 48,9% | 53,6% | +4,7 điểm | [+0,6; +9,1] |
+| KC | 48,9% | 53,6% | +4,7 điểm | [+0,6; +9,0] |
 
 ### Số C2
 
