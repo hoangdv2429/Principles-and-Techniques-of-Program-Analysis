@@ -10,7 +10,8 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | 3 | `mau_bao_cao.docx`, `mau/` (script sinh mẫu) | 30/11/2026 | xong, trễ 4 ngày so với hạn 26/11 |
 | 4 | `junit_hao/`: số chính thức cho JUnit của Hào, so với bản đối chiếu của Hào | 30/11/2026 | xong; khớp 52/52 ca và độ phủ |
 | 5 | `m2/slides.pdf`, `m2/loi_noi.md` (slide và lời nói M2) | 21/11/2026 | xong |
-| BG-07 | `hien_trang/bang_hien_trang.md` (bảng 4 chỉ số hiện trạng từ biên bản phỏng vấn; xem `hien_trang/README.md`) | 11/12/2026 | nháp, chờ Lưu đối chiếu |
+| BG-07 | `hien_trang/bang_hien_trang.md` (bảng 4 chỉ số hiện trạng từ biên bản phỏng vấn; xem `hien_trang/README.md`) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #40 |
+| BG-07 (issue #41) | `hien_trang/as_is.md` (hình AS-IS và bảng các bước, từ biên bản §4, §6 và slide báo cáo lần 1) | 11/12/2026 | Lưu đã duyệt 11/12/2026; chờ Hào xem |
 
 ## Việc 2 · Dữ liệu nền 5 repo DevBench
 
