@@ -128,6 +128,21 @@ def main(key):
         stage_name = {'brd':'BRD','srs':'SRS','basic':'BASIC_DESIGN','detail':'DETAIL_DESIGN'}[stage]
         paths = sorted((root/'projects/PRJ-001/runs').glob('*/team-summary.json'))
         prior = [(p,json.loads(p.read_text())) for p in paths if json.loads(p.read_text())['stage']==stage_name]
+        if key=='algorand-sdk--v2indexerclient_paths' and stage=='brd':
+            from qa_recovery import is_pending, original
+            if is_pending():
+                if not reuse:
+                    raise RuntimeError('Approved QA recovery requires identical existing intake')
+                original()
+                args += ['--resume','RUN-0001','--rounds','1']
+                rc=command(stage,args)
+                if rc:
+                    return rc
+                matching=sorted((root/'projects/PRJ-001/runs').glob('*/team-summary.json'))
+                if not matching or json.loads(matching[-1].read_text())['status']!='done':
+                    raise RuntimeError('Corrected BRD has no native done receipt')
+                (logs/(stage+'.ok')).write_text(datetime.now(timezone.utc).isoformat()+'\n')
+                continue
         if prior:
             path, summary = prior[-1]
             if summary['status']=='done':
@@ -137,6 +152,9 @@ def main(key):
                 print('BLOCK: BA business/QA checkpoint needs human decision',flush=True)
                 return 1
             if (path.parent/'checkpoint.json').exists():
+                cp=json.loads((path.parent/'checkpoint.json').read_text())
+                if stage=='brd' and cp.get('drafts',{}).get('draft') and not cp.get('feedback',{}).get('writer'):
+                    raise RuntimeError('Pending BRD QA or missing rejection reasons: do not resume into writer')
                 remaining = 3-summary['rounds']
                 if remaining<1:
                     print('BLOCK: cannot expand the original BA round limit',flush=True)
@@ -147,7 +165,9 @@ def main(key):
                 if not reuse:
                     raise RuntimeError('Prior BRD run has no stored intake')
         elif stage=='brd' and reuse:
-            args += stopped_brd_args(root/'projects/PRJ-001',logs,logs/'attempts.jsonl',key)
+            # No generic replay of an orphan with empty feedback; exact approved
+            # QA2 recovery above is the only automatic correction.
+            raise RuntimeError('Unrecognized pending BRD checkpoint; do not start writer')
         rc = command(stage,args)
         if rc:
             return rc

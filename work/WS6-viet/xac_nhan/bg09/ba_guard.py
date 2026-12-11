@@ -146,5 +146,5 @@ class GuardedLLM(adapter.CodexLLM):
 
 
 if __name__ == '__main__':
-    from orphan_brd import run_cli
+    from qa_recovery import run_cli
     raise SystemExit(run_cli(adapter.cli.main,sys.argv[1:],lambda model:GuardedLLM(model),FEATURE,STAGE))
