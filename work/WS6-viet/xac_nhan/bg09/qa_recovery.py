@@ -88,6 +88,14 @@ def original():
     return cp, stored
 
 
+def validate_native_status(status, *, feature_root):
+    """Permit the existing untracked template directory, not dirty project files."""
+    allowed={'?? templates/'} if feature_root else set()
+    unexpected=[line for line in status.splitlines() if line and line not in allowed]
+    if unexpected:
+        raise RuntimeError('Native repository has unexpected changes: '+repr(unexpected))
+
+
 def quarantine_plan(stored):
     """Read-only scope validation. Never operate on the outer group repo."""
     run=PROJECT/'runs'/RUN
@@ -107,8 +115,12 @@ def quarantine_plan(stored):
     feature_root=PROJECT.parents[1].resolve()
     if root!=PROJECT.resolve() and root!=feature_root:
         raise RuntimeError('Native repository root is not feature-local')
-    if git('status','--porcelain',cwd=root):
-        raise RuntimeError('Native repository has uncommitted changes; inspect locally')
+    # Porcelain v1 is repository-root-relative even when called below the root.
+    # Do not stage, remove or otherwise modify local templates.
+    status=git('status','--porcelain=v1','--untracked-files=normal',cwd=root)
+    validate_native_status(status,feature_root=(root==feature_root))
+    if status and ((root/'templates').is_symlink() or not (root/'templates').is_dir()):
+        raise RuntimeError('Unexpected local template directory type')
     rel=lambda p:str(p.relative_to(root))
     baseline=git('log','-1','--format=%H','--',rel(stored),cwd=root)
     if not baseline or hashlib.sha256(git('show',baseline+':'+rel(stored),cwd=root,binary=True)).hexdigest()!=sha(stored):

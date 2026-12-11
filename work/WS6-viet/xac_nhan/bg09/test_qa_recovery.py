@@ -1,7 +1,7 @@
 """No-model regression for exact QA-first recovery, pass and reject branches."""
 import unittest
 from types import SimpleNamespace
-from qa_recovery import pending_qa_loop
+from qa_recovery import pending_qa_loop, validate_native_status
 
 class Draft:
     def __init__(self,label): self.label=label
@@ -41,4 +41,19 @@ class Recovery(unittest.TestCase):
     def test_wrong_draft_blocks_qa(self):
         with self.assertRaisesRegex(RuntimeError,'exact call03 draft'):
             self.simulate(wrong_draft=True)
+class NativeStatus(unittest.TestCase):
+    def test_clean(self):
+        validate_native_status('',feature_root=True)
+    def test_local_templates(self):
+        validate_native_status('?? templates/',feature_root=True)
+    def test_other_untracked(self):
+        with self.assertRaisesRegex(RuntimeError,'unexpected changes'):
+            validate_native_status('?? templates/\n?? projects/PRJ-001/other.json',feature_root=True)
+    def test_tracked_or_staged(self):
+        for status in (' M projects/PRJ-001/project.json','M  templates/brd.xlsx','A  templates/new.xlsx'):
+            with self.subTest(status=status),self.assertRaisesRegex(RuntimeError,'unexpected changes'):
+                validate_native_status(status,feature_root=True)
+    def test_wrong_root(self):
+        with self.assertRaisesRegex(RuntimeError,'unexpected changes'):
+            validate_native_status('?? templates/',feature_root=False)
 if __name__=='__main__':unittest.main()
