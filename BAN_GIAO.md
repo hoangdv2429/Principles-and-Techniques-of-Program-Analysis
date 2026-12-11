@@ -80,7 +80,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
-| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12) |
+| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12). Bảng hiện trạng xong 11/12 (Lưu, #40). Hình AS-IS chuyển từ Hào sang Lưu 11/12 (issue #41), xong 11/12 (#44), chờ Hào đối chiếu. Còn: mã hoá chủ đề, TO-BE (Hào) |
 | BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
 | BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh 16/12, phân tích 20/12 | BG-08 gộp; máy chính chấm | |
 | BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | 23/12 | BG-09; Hoàng gửi gói và thu ý kiến | Hoàng chốt cách làm 07/12 |
@@ -178,10 +178,11 @@ Một bảng ở gốc repo, mỗi dòng một thí nghiệm hoặc phân tích:
 
 Cập nhật 09/12: công cụ là sản phẩm đang phát triển của bộ phận. Hoàng phỏng vấn **một buổi chung** ngày 09/12 với 2 người (gọi là P1, P2; không ghi tên): P1 là người phát triển công cụ và trả lời phần lớn câu hỏi; P2 tập trung vào kiểm thử giao diện và đề nghị nhóm làm việc với P1 về công cụ. Biên bản ẩn danh ở `work/WS1-hoang/phong_van/bien_ban_phong_van.md`; P1 đã đồng ý cho dùng (09/12). Hào và Lưu **không phỏng vấn thêm**, làm từ biên bản đó. Báo cáo ghi rõ chỉ có 1 buổi và nội dung về công cụ chủ yếu từ 1 người, không khái quát cho cả bộ phận.
 
-- **Hào:** mã hoá chủ đề từ biên bản của Hoàng, hình AS-IS và TO-BE. Đầu ra `work/WS4-hao/khao_sat/`.
+- **Hào:** mã hoá chủ đề từ biên bản của Hoàng, hình và bảng TO-BE. Đầu ra `work/WS4-hao/khao_sat/`. Đối chiếu hình AS-IS của Lưu với bảng mã hoá và hình TO-BE (điều kiện xong của issue #41).
+  - Cập nhật 11/12: hình AS-IS chuyển sang Lưu (`DECISIONS.md` 11/12, issue #41).
   - Câu hỏi giảng viên gợi ý (để đối chiếu biên bản có trả lời được chưa; câu nào chưa có thì ghi lại, Hoàng hỏi bổ sung nếu được): ai viết đặc tả UT và mất bao lâu cho một màn hình hoặc module; tỷ lệ ca UT bị reviewer sửa; lỗi nào thường lọt qua UT; đặc tả UT do công cụ sinh đang được dùng thế nào; cần bằng chứng gì để tin test do agent sinh; chi phí chờ và token bao nhiêu là chấp nhận được.
   - TO-BE: mỗi cổng ghi ai chạy, công cụ, ngưỡng chặn, kết quả đi đâu, xử lý ngoại lệ, cách bộ phận nghiệm thu.
-- **Lưu:** bảng số liệu hiện trạng lấy từ biên bản. Số nào biên bản không có thì ghi "không có", không ước đoán. Đầu ra `work/WS5-luu/hien_trang/`.
+- **Lưu:** hình AS-IS (từ 11/12, issue #41; đầu ra `work/WS5-luu/hien_trang/as_is.md`, nguồn biên bản §4, §6 và slide 3, 4, 32 của báo cáo tiến độ lần 1) và bảng số liệu hiện trạng lấy từ biên bản. Số nào biên bản không có thì ghi "không có", không ước đoán. Đầu ra `work/WS5-luu/hien_trang/`.
   - Bốn chỉ số: số dự án hoặc module đang dùng công cụ; thời gian viết đặc tả UT và UT thủ công; tỷ lệ ca UT bị sửa khi review; lỗi lọt qua UT trong 3 tháng. Chỉ lấy số tổng hợp, không lấy dữ liệu khách hàng.
 - **Xong khi:** có biên bản phỏng vấn ẩn danh, bảng mã hoá chủ đề, bảng hiện trạng, hai hình quy trình. Không ghi tên công ty, tên người, tên dự án (quy tắc 9).
 
@@ -285,8 +286,8 @@ Bố cục: Abstract (150–250 từ) · Introduction (RQ1–RQ4, C1–C4) · Ba
 | Duy | Điều phối; BG-01, 02, 04, 08, 09 (kiểm chứng), 12, 14, 15, 18; chương 3, 4, 5.3, 7 |
 | Hiền | BG-01 (related work), 03, 05, 06, 16, 20; chương 2, 3 (triết lý), 5.1 |
 | Thuỳ Anh | BG-06 (đọc bài), 16, 17; chương 5.1, 6 (A+, đặc tả UT) |
-| Hào | BG-07 (mã hoá biên bản, AS-IS/TO-BE), 10 (chủ trì); chương 1, 6 (DevBench, pilot) |
-| Lưu | BG-07 (phiếu, hiện trạng), 10, 14; chương 1; ghép báo cáo Word |
+| Hào | BG-07 (mã hoá biên bản, TO-BE, đối chiếu AS-IS), 10 (chủ trì); chương 1, 6 (DevBench, pilot) |
+| Lưu | BG-07 (bảng hiện trạng, hình AS-IS), 10 (tổng hợp phiếu), 14; chương 1; ghép báo cáo Word |
 | Việt | BG-08, 09, 10, 22; chương 5.2, 6 (lượt xác nhận) |
 | Hoàng | BG-23; biên bản ghi nhận của bộ phận; biên bản phỏng vấn ẩn danh (BG-07); gửi gói BG-10 cho bộ phận và thu ý kiến; duyệt BG-01, 04, 08; chương 8; ghép arXiv; Zenodo. **Máy chính:** chấm mutation, đóng gói lô, kiểm nhánh theo yêu cầu của Duy |
 
