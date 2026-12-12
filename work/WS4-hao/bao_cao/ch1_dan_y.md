@@ -18,4 +18,4 @@ Cách gọi theo `DECISIONS.md` (07/12/2026, BG-23): "công cụ BA tạo sinh �
 - [ ] Thống nhất với Lưu: ai viết 1.3 (số liệu), ai viết 1.1, 1.2, 1.4–1.6.
 - [x] Viết văn 1.1, 1.2, 1.6 (nháp 09/12, [`ch1.md`](ch1.md)), theo câu chữ RQ ở `PLAN.md` mục 5 (PR #31).
 - [x] 1.4, 1.5 viết nháp từ biên bản (11/12).
-- [ ] 1.3 khi có bảng hiện trạng của Lưu; chèn chủ đề vào 1.4 khi Hào mã hoá xong (hạn BG-07: 13/12; nháp chương: 20/12).
+- [x] 1.3 khi có bảng hiện trạng của Lưu; chèn chủ đề vào 1.4 khi Hào mã hoá xong (12/12) (hạn BG-07: 13/12; nháp chương: 20/12).

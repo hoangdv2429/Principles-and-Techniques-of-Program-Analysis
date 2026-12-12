@@ -3,7 +3,7 @@
 - **Người làm:** Hào chủ trì; Lưu tổng hợp phiếu; Việt trả lời câu hỏi kỹ thuật về lượt chạy (`BAN_GIAO.md` BG-10). Hoàng gửi gói cho P1 và thu ý kiến; thành viên khác không liên hệ bộ phận.
 - **Ngày:** khung lập 11/12/2026. Hạn BG-10: 23/12/2026.
 - **Đầu vào:** kết quả lượt xác nhận BG-09 của Việt (`work/WS6-viet/xac_nhan/`, kết quả cuối ở `ket_qua.md`, có biên bản đối chiếu của Duy). Repo mã nguồn mở python-docx và algorand-sdk của Req2Test-Bench.
-- **Trạng thái:** **chờ BG-09** (sinh xong 16/12, phân tích 20/12). Phiếu và quy tắc chọn ca đã duyệt (12/12); chưa có gói, chưa có số.
+- **Trạng thái:** **chờ BG-09** (sinh xong 15/12, phân tích 17/12; Hoàng quyết cách làm BG-10 ngày 15/12, #47). Phiếu và quy tắc chọn ca đã duyệt (12/12); chưa có gói, chưa có số.
 - **Cách gọi trong báo cáo:** "đánh giá của người dùng bộ phận trên benchmark công khai", không gọi là "triển khai tại doanh nghiệp". Ghi rõ chỉ có 1 người đánh giá (P1, người phát triển công cụ; `DECISIONS.md` 09/12).
 - **AI:** ngày 11/12, Claude Code soạn nháp phiếu (chép đúng các ý của BG-10) và quy tắc chọn ca dưới đây; Hào duyệt.
 
@@ -28,7 +28,7 @@ Gói không có tên công ty, tên công cụ hay đường dẫn repo của c�
 
 Chọn ca sau khi đã thấy kết quả dễ thành chọn ca đẹp. Vì vậy quy tắc được ghi trước, và mỗi nhóm có cả ca lợi lẫn ca hại (checklist BAN_GIAO mục 6: luôn báo cặp lợi và hại).
 
-Xếp 40 cặp instance của BG-09 vào các nhóm theo KC_ngoài cuối của hai nhánh, và cảnh báo cổng 4:
+Xếp **38 cặp** instance của BG-09 (hai ID `v2algodclient_responses` :55, :95 bị loại, xem #38; còn **34** nếu `v2indexerclient_paths` không qua QA) vào các nhóm theo KC_ngoài cuối của hai nhánh, và cảnh báo cổng 4:
 
 | Nhóm | Điều kiện | Cho P1 thấy |
 |---|---|---|
