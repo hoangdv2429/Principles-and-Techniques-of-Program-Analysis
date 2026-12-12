@@ -31,7 +31,7 @@ Không thấy ý nào của Lưu thiếu nguồn hay trái nguồn.
 | Luồng review | BA lead → TL → khách hàng [S1 slide 4] | BA → BA lead → TL → review với khách hàng [B §5] | khớp, TO-BE thêm BA ở đầu | Không sửa. Biên bản §5 nói rõ "có bước review của BA" và kết quả đi theo luồng BA → BA lead → TL → khách hàng; ghi chú dưới hình TO-BE đã nêu nguồn |
 | Bước từ đặc tả UT tới UT code | Người làm kết hợp với AI viết UT code; không có hộp kiểm | Agent sinh test, qua cổng 1–4 | khác, là chỗ TO-BE thay đổi | Đúng chủ ý: TO-BE thêm bước kiểm mà AS-IS không có [B §4] |
 | UT code có qua review không | Nguồn không nêu (điểm chưa rõ của Lưu) | Kết quả các cổng đi theo luồng review [B §5] | không mâu thuẫn | TO-BE dựa vào §5, không suy ra AS-IS. Ghi ở chương 1 rằng việc review UT code trong AS-IS biên bản không nêu |
-| Vòng lỗi IT/ST bổ sung ngược vào UT [B §2 câu 3] | Không vẽ, để Hào quyết | Không vẽ; bảng "So với AS-IS" ghi là giới hạn (bộ kiểm chứng kiểm từng test đơn vị, chưa nhắm tới lỗi giữa module) | khớp | **Đề xuất:** không vẽ vào hình nào. Giữ ở chữ của chương 1 mục 1.4 (đã có) và giới hạn trong `to_be.md`. *[Hào quyết]* |
+| Vòng lỗi IT/ST bổ sung ngược vào UT [B §2 câu 3] | Không vẽ, để Hào quyết | Không vẽ; bảng "So với AS-IS" ghi là giới hạn (bộ kiểm chứng kiểm từng test đơn vị, chưa nhắm tới lỗi giữa module) | khớp | **Hào quyết 12/12: không vẽ** vào hình nào. Giữ ở chữ của chương 1 mục 1.4 (đã có) và giới hạn trong `to_be.md`. Lý do: vòng này nằm sau UT code, còn bộ kiểm chứng kiểm từng test đơn vị |
 | Tài liệu bị trả lại khi review quay về đâu | Nguồn không nêu, không vẽ | Không vẽ | khớp | Giữ |
 | Ký hiệu hình | Mermaid `flowchart LR`, khung con cho công cụ và review | Mermaid `flowchart LR`, khung con cho review | khớp | Lưu đã ghi là cố ý cùng kiểu để đặt cạnh nhau |
 
@@ -56,18 +56,18 @@ Các đơn vị biên bản mà hình AS-IS dựa vào (phụ lục của [`ma_h
 |---|---|---|---|
 | T1 Viết UT tốn công, chỉ có ước lượng | U18 (ai làm); U03, U04, U13, U14 là số liệu | có: bước 6 "người làm kết hợp với AI" | Công sức nằm ở bảng hiện trạng của Lưu, không vẽ |
 | T2 Chất lượng UT được kiểm qua luồng review của người | U20, U21; U05, U15 là số liệu; U23, U24 thuộc TO-BE | có: khung "Vòng review mỗi tài liệu", câu "không có bước kiểm riêng" | Thứ tự BA lead → TL → khách hàng lấy từ slide 4, Lưu đã tách nguồn. U23, U24 đã ở TO-BE |
-| T3 Lỗi lọt là ca biên và lệch nghiệp vụ, chưa đo | U06, U07 (vòng IT/ST bổ sung ngược vào UT); U16 là số liệu | không vẽ; Lưu ghi ở "Điểm chưa rõ", để Hào quyết | Theo §2 dòng "Vòng lỗi IT/ST": đề xuất không vẽ vào hình nào, giữ ở chữ chương 1 mục 1.4 và giới hạn trong `to_be.md` *[Hào quyết]* |
+| T3 Lỗi lọt là ca biên và lệch nghiệp vụ, chưa đo | U06, U07 (vòng IT/ST bổ sung ngược vào UT); U16 là số liệu | không vẽ; Lưu ghi ở "Điểm chưa rõ", để Hào quyết | Hào quyết 12/12: không vẽ (xem §2 dòng "Vòng lỗi IT/ST"); có ở chữ chương 1 mục 1.4 và giới hạn trong `to_be.md` |
 | T4 Chưa có tiêu chí tin test do AI sinh | U09, U10 (hiện dựa vào chạy đạt và độ phủ) | không | Ngoài nguồn issue #41 cho Lưu (§4, §6). Đã có ở bảng "So với AS-IS" của `to_be.md`. Không cần Lưu sửa |
 | T5 Đưa vào quy trình phụ thuộc khách hàng và ưu tiên hiện tại | U26; U25 và U11 thuộc TO-BE và chi phí | có: phần "Bối cảnh", ý đầu | U25 đã ở bảng TO-BE (nghiệm thu) |
 | T6 Công cụ trong quy trình hiện tại | U19, U08; U12 là số liệu | có: bảng các bước, bước 6 và đoạn dưới bảng (U19); mũi tên review từ DD (U08) | Lưu ghi rõ biên bản kể công cụ chung cho quy trình, không gắn từng bước |
 
 Đơn vị không mã hoá U17 ("các bước … không ghi trong buổi này") khớp với cách Lưu lấy các bước từ slide và ghi nguồn là slide.
 
-**Kết luận phần 3:** 4 trong 6 chủ đề có ý về quy trình hiện tại hiện trên hình hoặc bảng của Lưu (T1, T2, T5, T6). T4 nằm ngoài nguồn của Lưu và đã có ở TO-BE. T3 chờ Hào quyết vòng IT/ST, không đòi Lưu sửa. **Không có điểm nào cần Lưu sửa.**
+**Kết luận phần 3:** 4 trong 6 chủ đề có ý về quy trình hiện tại hiện trên hình hoặc bảng của Lưu (T1, T2, T5, T6). T4 nằm ngoài nguồn của Lưu và đã có ở TO-BE. T3: Hào quyết không vẽ vòng IT/ST, nên không đòi Lưu sửa. **Không có điểm nào cần Lưu sửa.**
 
 - [x] Hào duyệt xong mã (phụ lục, Bảng 2, Bảng 3), 12/12.
 - [x] Đối chiếu chủ đề với AS-IS, ghi kết quả vào đây (12/12).
-- [ ] Hào quyết vòng IT/ST (T3).
+- [x] Hào quyết vòng IT/ST (T3): không vẽ, 12/12.
 - [ ] Báo Hoàng để đóng issue #41.
 
 ## 4. Điểm chưa rõ của Lưu và câu hỏi bổ sung
