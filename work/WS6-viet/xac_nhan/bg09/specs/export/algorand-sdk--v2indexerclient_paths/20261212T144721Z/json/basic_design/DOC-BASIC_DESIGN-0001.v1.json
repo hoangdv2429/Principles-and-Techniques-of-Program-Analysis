@@ -1,0 +1,330 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Accept a specified asset and return balances belonging to that asset. Support a result limit, a lower currency amount bound and an upper currency amount bound. Return no more than the specified limit; exclude balances below the lower bound or above the upper bound, retaining equality at either bound. Within this function, map the asset and supplied limit and bounds to the balance data operation's corresponding selection criteria, and map its matching balances to the lookup results. This is a logical request/result mapping; the SRS identifies no external supplying system or integration interface. The supplying operation's identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Identifier formats, numeric ranges, default and maximum limits, result ordering and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Asset balance lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.1",
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified asset and return transactions for that asset. Support note prefix, transaction type, signature type, transaction identifier, exact round, minimum round, maximum round, result limit, before-time, after-time, lower currency amount bound, upper currency amount bound, address, address role and a restriction to transactions that rekey an account. An existing transaction identifier identifies the matching transaction within the specified asset. Note filtering matches the supplied prefix; type and signature filters retain only their specified types. Exact round retains only that round; minimum and maximum rounds include their boundaries. Before-time and after-time retain transactions strictly before and strictly after the supplied times. Currency bounds include equality. Return no more than the specified result limit. Address filtering retains matching transactions; selecting the sender role requires the address to match in the sender role. Selecting the rekey restriction retains only transactions that rekey an account. Within this function, map the asset and each supplied criterion to the transaction data operation's corresponding asset scope, filter or limit, and map its matching transactions to the lookup results. This logical mapping does not settle unspecified filter interactions. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Supported roles beyond sender, value formats and ranges, prefix encoding and case rules, time representation, defaults, ordering, filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Asset transaction lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17",
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19",
+          "DOC-SRS-0001#item.79"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return transactions for that account. Support note prefix, transaction type, signature type, transaction identifier, exact round, minimum round, maximum round, result limit, before-time, after-time, lower currency amount bound, upper currency amount bound, asset and a restriction to transactions that rekey an account. An existing transaction identifier identifies the matching transaction within the specified account. Note filtering matches the supplied prefix; type, signature and asset filters retain only matching transactions. Exact round retains only that round; minimum and maximum rounds include their boundaries. Before-time and after-time retain transactions strictly before and strictly after the supplied times. Currency bounds include equality. Return no more than the specified result limit. Selecting the rekey restriction retains only transactions that rekey an account. Within this function, map the account and each supplied criterion to the transaction data operation's corresponding account scope, filter or limit, and map its matching transactions to the lookup results. This logical mapping does not settle unspecified filter interactions. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Value formats and ranges, prefix encoding and case rules, time representation, defaults, ordering, filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account transaction lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32",
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.80"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a round and return the block for that round when it exists. Support an option to request only the header; when selected, return the block header without other block content. Within this function, map the round to the block retrieval operation's round selection and propagate the supplied header-only option as the content selection. Map the retrieved block or header to the lookup result according to that selection. This is a logical request/result mapping; the SRS identifies no external supplying system or integration interface. Operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Round range, the default option value, response structure, missing-round behavior and other error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Block lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.124"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return that account when it exists. Support a specified round to return account information as of that round. Accept exclusion selections for asset holdings, created assets, application local states and created applications individually, omitting each selected category from the returned account. The required illustrated combinations of exclusions remain open pending customer clarification. Within this function, map the account to the account retrieval operation's account selection, the supplied round to its historical selection, and each individual exclusion selection to the corresponding category omission. Map the retrieved account information to the lookup result with those omissions. This logical mapping does not define the unresolved exclusion combinations. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Account format, round range, default round, response structure, unavailable historical information, missing-account behavior and other error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36",
+          "DOC-SRS-0001#item.122"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified asset and return that asset when it exists. Within this function, map the specified asset to the asset information operation's asset selection, and map the matching asset information to the lookup result. This is a logical request/result mapping; the SRS identifies no external supplying system or integration interface. Operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Asset identifier format and range, response structure, missing-asset behavior and other error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Asset lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.37"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an account search without requiring a nonzero numeric filter. Support asset, result limit, lower and upper currency amount bounds, specified round, an online-account restriction, authenticating address and account detail exclusions. Asset and authenticating address filters retain only matching accounts. Currency bounds include equality. Return no more than the specified limit and, when a round is specified, return account information as of that round. Enabling the online-account restriction retains only online accounts; disabling it does not exclude accounts solely because they are offline. Support excluding asset holdings, created assets, application local states and created applications individually, omitting each selected category from results. The required illustrated combinations of exclusions remain open pending customer clarification. Within this function, map each supplied search criterion to the account data operation's corresponding filter, limit, historical selection or individual category omission, including the enabled or disabled online-account restriction. Preserve acceptance of searches without a nonzero numeric filter. Map matching account information to the search results with the selected omissions. This logical mapping does not settle unresolved exclusion combinations or other filter interactions. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Value formats and ranges, default and maximum limits, default round and restriction setting, ordering, other filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account search",
+        "realizes": [
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39",
+          "DOC-SRS-0001#item.40",
+          "DOC-SRS-0001#item.41",
+          "DOC-SRS-0001#item.42",
+          "DOC-SRS-0001#item.43",
+          "DOC-SRS-0001#item.44",
+          "DOC-SRS-0001#item.81",
+          "DOC-SRS-0001#item.121"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a transaction search with neither account nor asset specified. Support account, note prefix, transaction type, signature type, transaction identifier, exact round, minimum round, maximum round, result limit, before-time, after-time, lower currency amount bound, upper currency amount bound, asset, address role, exclusion of close-to matches, group identifier and a restriction to transactions that rekey an account. Account and asset filters retain matching transactions. An existing transaction identifier returns the transaction with that identifier. Note filtering matches the supplied prefix; transaction type and signature type filters retain their specified types. Exact round retains only that round; minimum and maximum rounds include their boundaries. Time filters retain transactions strictly before or strictly after their respective specified times. Currency bounds include equality. Return no more than the specified limit. Selecting the sender role requires the supplied account address to match in the sender role. Excluding close-to matches omits transactions matching solely through close-to. A group identifier retains only transactions belonging to that group. Selecting the rekey restriction retains only transactions that rekey an account. Within this function, map each supplied criterion to the transaction data operation's corresponding filter or limit, including address role, close-to exclusion, group identifier and rekey restriction, and map matching transactions to the search results. Preserve acceptance when both account and asset are absent. This logical mapping does not settle unspecified filter interactions. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Roles beyond sender, value formats and ranges, prefix encoding and case rules, time representation, defaults, ordering, filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Transaction search",
+        "realizes": [
+          "DOC-SRS-0001#item.45",
+          "DOC-SRS-0001#item.46",
+          "DOC-SRS-0001#item.47",
+          "DOC-SRS-0001#item.48",
+          "DOC-SRS-0001#item.49",
+          "DOC-SRS-0001#item.50",
+          "DOC-SRS-0001#item.51",
+          "DOC-SRS-0001#item.52",
+          "DOC-SRS-0001#item.53",
+          "DOC-SRS-0001#item.54",
+          "DOC-SRS-0001#item.55",
+          "DOC-SRS-0001#item.56",
+          "DOC-SRS-0001#item.57",
+          "DOC-SRS-0001#item.58",
+          "DOC-SRS-0001#item.59",
+          "DOC-SRS-0001#item.60",
+          "DOC-SRS-0001#item.61",
+          "DOC-SRS-0001#item.62",
+          "DOC-SRS-0001#item.82"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Search block headers and return block header results when matching data exists. Support minimum round, maximum round, result limit, continuation token, before-time, after-time and lists of proposer addresses, expired addresses and absent addresses. Exclude headers below the minimum round or above the maximum round, including either boundary. Return no more than the specified limit. A valid continuation token returns the continuation of that search. Time filters retain headers for blocks strictly before or strictly after the respective specified times. Accept each address list and apply it as its corresponding proposer, expired address or absent address filter. Within this function, map supplied round and time bounds and the limit to the header data operation's corresponding criteria. Propagate each address list as its corresponding proposer, expired address or absent address selection, and propagate a supplied continuation token as the continuation input. Map matching headers, or the continuation returned for a valid token, to the search results. This logical mapping does not define token issuance or address-list matching semantics. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Address-list matching semantics, empty-list behavior and list size limits remain open. Round ranges, time and token formats, token lifecycle, ordering, default and maximum result limits, filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Block header search",
+        "realizes": [
+          "DOC-SRS-0001#item.63",
+          "DOC-SRS-0001#item.64",
+          "DOC-SRS-0001#item.65",
+          "DOC-SRS-0001#item.66",
+          "DOC-SRS-0001#item.67",
+          "DOC-SRS-0001#item.68",
+          "DOC-SRS-0001#item.69",
+          "DOC-SRS-0001#item.70",
+          "DOC-SRS-0001#item.71",
+          "DOC-SRS-0001#item.72"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an asset search without search criteria. Support result limit, creator, name, unit name and asset identifier. Return no more than the specified limit. A creator filter retains only assets created by that creator; name and unit name filters retain matching assets. An asset identifier retains only the asset with that identifier. Within this function, map each supplied criterion to the asset data operation's corresponding limit, creator, name, unit name or asset identifier selection, and map matching assets to the search results. Preserve acceptance when no search criteria are supplied. This logical mapping does not settle unspecified matching rules or filter interactions. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Name and unit name matching rules, input lengths and formats, numeric ranges, default and maximum limits, ordering, filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Asset search",
+        "realizes": [
+          "DOC-SRS-0001#item.73",
+          "DOC-SRS-0001#item.74",
+          "DOC-SRS-0001#item.75",
+          "DOC-SRS-0001#item.76",
+          "DOC-SRS-0001#item.77",
+          "DOC-SRS-0001#item.78"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Search applications by application identifier or creator. An application identifier retains only the application matching that identifier; a creator filter retains only applications created by that creator. Within this function, map a supplied application identifier or creator to the application data operation's corresponding selection, and map matching applications to the search results. This logical mapping does not decide behavior when both filters are supplied. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Identifier and creator formats and ranges, behavior when both filters are supplied, result ordering, missing-match behavior and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Application search",
+        "realizes": [
+          "DOC-SRS-0001#item.83",
+          "DOC-SRS-0001#item.123"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and return that application when it exists. Within this function, map the specified application to the application retrieval operation's application selection, and map the matching application information to the lookup result. This is a logical request/result mapping; the SRS identifies no external supplying system or integration interface. Operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Application identifier format and range, response structure, missing-application behavior and other error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Application lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.84"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept an application identifier and box name and return the matching application box when it exists. Within this function, propagate both application identifier and box name to the box retrieval operation as the joint selection of the requested box, and map the matching application box to the lookup result. This is a logical request/result mapping; the SRS identifies no external supplying system or integration interface. Operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Application identifier range, box name encoding and length limits, response structure, missing-box behavior and other error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Application box lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.85"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and return only boxes belonging to that application. Support a maximum number of results and return no more than that number. Accept a valid continuation token to return the continuation of that search. Within this function, map the application to the box data operation's application scope, the supplied maximum to its result count constraint, and a supplied continuation token to its continuation input. Map matching boxes, or the continuation returned for a valid token, to the search results. This logical mapping does not define token issuance. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Application identifier format and range, default and maximum permitted result counts, result structure and ordering, token format and lifecycle, filter interactions and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Application box search",
+        "realizes": [
+          "DOC-SRS-0001#item.86",
+          "DOC-SRS-0001#item.87",
+          "DOC-SRS-0001#item.88"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified application and return only logs for that application. Support result limit, minimum round, maximum round, continuation token, sender address and transaction identifier together in a single lookup, applying every supplied criterion. Exclude logs from rounds below the minimum or above the maximum, retaining equality at either boundary. Sender address and transaction identifier filters retain only logs associated with their respective supplied values. Return no more than the specified limit. A valid continuation token returns the continuation of that lookup while applying the supplied criteria. Within this function, map the application to the log data operation's application scope and propagate every supplied criterion together: result limit to the count constraint, minimum and maximum rounds to the round bounds, continuation token to the continuation input, sender address to the sender selection, and transaction identifier to the transaction selection. Map matching logs, or their continuation, to the lookup results while preserving every supplied criterion. This logical mapping does not define token issuance or contradictory-criteria handling. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Value formats and ranges, default and maximum limits, result structure and ordering, token format and lifecycle, contradictory criteria and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Application log lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.89",
+          "DOC-SRS-0001#item.90",
+          "DOC-SRS-0001#item.91",
+          "DOC-SRS-0001#item.92",
+          "DOC-SRS-0001#item.93",
+          "DOC-SRS-0001#item.94",
+          "DOC-SRS-0001#item.95",
+          "DOC-SRS-0001#item.96"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return only asset holdings for that account. Support asset identifier, include-all selection, result limit and continuation token together in a single lookup, applying every supplied criterion. An asset identifier retains only holdings matching that identifier. Accept selection of include-all; which additional records it makes available remains open pending customer clarification. Return no more than the specified limit. A valid continuation token returns the continuation of that lookup. Within this function, map the account to the holdings data operation's account scope, asset identifier to its asset selection, result limit to its count constraint and continuation token to its continuation input. Propagate the include-all selection together with the other supplied criteria without defining its unresolved additional-record semantics. Map matching asset holdings, or their continuation, to the lookup results, applying every supplied criterion to the extent specified. This logical mapping does not define token issuance. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Identifier formats and ranges, default and maximum limits, ordering, token format and lifecycle and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account asset holdings lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.97",
+          "DOC-SRS-0001#item.98",
+          "DOC-SRS-0001#item.99",
+          "DOC-SRS-0001#item.100",
+          "DOC-SRS-0001#item.101",
+          "DOC-SRS-0001#item.102"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return only assets created by that account. Support asset identifier, include-all selection, result limit and continuation token together in a single lookup, applying every supplied criterion. An asset identifier retains only the created asset matching that identifier. Accept selection of include-all; which additional records it makes available remains open pending customer clarification. Return no more than the specified limit. A valid continuation token returns the continuation of that lookup. Within this function, map the account to the created-asset data operation's creator scope, asset identifier to its asset selection, result limit to its count constraint and continuation token to its continuation input. Propagate the include-all selection together with the other supplied criteria without defining its unresolved additional-record semantics. Map matching created assets, or their continuation, to the lookup results, applying every supplied criterion to the extent specified. This logical mapping does not define token issuance. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Identifier formats and ranges, default and maximum limits, ordering, token format and lifecycle and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account created asset lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.103",
+          "DOC-SRS-0001#item.104",
+          "DOC-SRS-0001#item.105",
+          "DOC-SRS-0001#item.106",
+          "DOC-SRS-0001#item.107",
+          "DOC-SRS-0001#item.108"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return only application local states for that account. Support application identifier, include-all selection, result limit and continuation token together in a single lookup, applying every supplied criterion. An application identifier retains only local states matching that identifier. Accept selection of include-all; which additional records it makes available remains open pending customer clarification. Return no more than the specified limit. A valid continuation token returns the continuation of that lookup. Within this function, map the account to the local-state data operation's account scope, application identifier to its application selection, result limit to its count constraint and continuation token to its continuation input. Propagate the include-all selection together with the other supplied criteria without defining its unresolved additional-record semantics. Map matching application local states, or their continuation, to the lookup results, applying every supplied criterion to the extent specified. This logical mapping does not define token issuance. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Identifier formats and ranges, default and maximum limits, ordering, token format and lifecycle and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account application local state lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.109",
+          "DOC-SRS-0001#item.110",
+          "DOC-SRS-0001#item.111",
+          "DOC-SRS-0001#item.112",
+          "DOC-SRS-0001#item.113",
+          "DOC-SRS-0001#item.114"
+        ],
+        "status": "active"
+      },
+      {
+        "description": "Accept a specified account and return only applications created by that account. Support application identifier, include-all selection, result limit and continuation token together in a single lookup, applying every supplied criterion. An application identifier retains only the created application matching that identifier. Accept selection of include-all; which additional records it makes available remains open pending customer clarification. Return no more than the specified limit. A valid continuation token returns the continuation of that lookup. Within this function, map the account to the created-application data operation's creator scope, application identifier to its application selection, result limit to its count constraint and continuation token to its continuation input. Propagate the include-all selection together with the other supplied criteria without defining its unresolved additional-record semantics. Map matching created applications, or their continuation, to the lookup results, applying every supplied criterion to the extent specified. This logical mapping does not define token issuance. The SRS identifies no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open. Identifier formats and ranges, default and maximum limits, ordering, token format and lifecycle and error handling remain open.",
+        "item_id": "DOC-BASIC_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "function",
+        "name": "Account created application lookup",
+        "realizes": [
+          "DOC-SRS-0001#item.115",
+          "DOC-SRS-0001#item.116",
+          "DOC-SRS-0001#item.117",
+          "DOC-SRS-0001#item.118",
+          "DOC-SRS-0001#item.119",
+          "DOC-SRS-0001#item.120"
+        ],
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/basic_design/DOC-BASIC_DESIGN-0001.v1.json",
+    "id": "DOC-BASIC_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BASIC_DESIGN",
+    "version": 1
+  }
+}

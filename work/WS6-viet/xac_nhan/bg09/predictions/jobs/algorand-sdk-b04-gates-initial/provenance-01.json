@@ -1,0 +1,111 @@
+{
+  "timestamp": "2026-12-12T15:21:10.118919+00:00",
+  "job": {
+    "job_id": "algorand-sdk-b04-gates-initial",
+    "batch": "algorand-sdk-b04",
+    "arm": "gates",
+    "stage": "initial",
+    "ids": [
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:213"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b04-gates-initial.tasks.jsonl",
+    "task_sha256": "1e10327bc8f582994e8a4593f2efd71de775a9cce0d02c6acd844f6cfa3223c3",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b04-gates-initial"
+  },
+  "round": 1,
+  "rc": 0,
+  "seconds": 372.82758617401123,
+  "launches": [
+    {
+      "timestamp": "2026-12-12T15:14:57.299512+00:00",
+      "argv": [
+        "/home/recollector/work/.venv/bin/python",
+        "/home/recollector/work/tools/overnight/drive.py",
+        "Aplus",
+        "--tasks",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b04-gates-initial.tasks.jsonl",
+        "-o",
+        "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b04-gates-initial",
+        "--workers",
+        "1",
+        "--model-name",
+        "codex-0.161.0_gpt-6.1-sol_high_plus_Aplus",
+        "--env",
+        "CODEX_HOME",
+        "--bind",
+        "/home/recollector/work/codex-home",
+        "--allow",
+        "chatgpt.com",
+        "--allow",
+        "auth.openai.com",
+        "--allow",
+        "api.openai.com",
+        "--timeout",
+        "1800",
+        "--",
+        "/home/recollector/work/tools/codex/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "exec",
+        "--ignore-user-config",
+        "--ignore-rules",
+        "--model",
+        "gpt-6.1-sol",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "web_search=disabled",
+        "-c",
+        "features.multi_agent=false",
+        "-c",
+        "features.apps=false",
+        "-c",
+        "features.memories=false",
+        "-c",
+        "features.hooks=false",
+        "--dangerously-bypass-approvals-and-sandbox",
+        "--skip-git-repo-check",
+        "-"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "01a26ad5-94b1-7da3-933a-72508f919bb0",
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/algorand-sdk-b04-gates-initial/sessions/rollout-2026-12-12T15-18-31-01a26ad5-94b1-7da3-933a-72508f919bb0.jsonl",
+      "sha256": "c6cd8a9b729ec01ad33e3d641bdd5ee3fbae401a40f22aed908c230994066044"
+    },
+    {
+      "session_id": "01a26ad2-5053-7873-aba0-7effe7a3c60d",
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/algorand-sdk-b04-gates-initial/sessions/rollout-2026-12-12T15-14-57-01a26ad2-5053-7873-aba0-7effe7a3c60d.jsonl",
+      "sha256": "001ec91b7d5991cfc525a4b2dbc3bc6655f0428e7dc3b65f5ed22513db6fd5ee"
+    },
+    {
+      "session_id": "01a26ad4-b2a5-7490-b7bb-0f8dff4fdd6c",
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/algorand-sdk-b04-gates-initial/sessions/rollout-2026-12-12T15-17-33-01a26ad4-b2a5-7490-b7bb-0f8dff4fdd6c.jsonl",
+      "sha256": "04fc514fa4eaff2071680fba38a3ec27d4298542cce18b907dea7058b2b037d3"
+    },
+    {
+      "session_id": "01a26ad3-8ad8-7aa0-b3ca-62b8745342a1",
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/algorand-sdk-b04-gates-initial/sessions/rollout-2026-12-12T15-16-18-01a26ad3-8ad8-7aa0-b3ca-62b8745342a1.jsonl",
+      "sha256": "c76905cada084a4d54b9e7c1675b87ecbb2ee946fec274bb11436e2513db0f39"
+    },
+    {
+      "session_id": "01a26ad6-7a51-7552-a160-ecf6510857a0",
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:213",
+      "path": "work/WS6-viet/xac_nhan/bg09/logs/jobs/algorand-sdk-b04-gates-initial/sessions/rollout-2026-12-12T15-19-30-01a26ad6-7a51-7552-a160-ecf6510857a0.jsonl",
+      "sha256": "cd43743917a9654f78b7ca891b831b0a2071c8dfe33686ac5980cdf3bdadd3ea"
+    }
+  ],
+  "prior_generation_sessions": 74,
+  "generator_sha256": "112e552ce14ac241a138d34e164226f728d7eaa6a836751abae9cf303bffff7d",
+  "driver_sha256": "13923180ebefa7062735fabdbb5ae5a24dc0a5dae3eb60a6e704d1e9d406eb49",
+  "adapter_sha256": "22e06fb8127f1e09e8272e0b4dd93ee958ad828726b5384ae137682ec59c5870",
+  "prediction_sha256": "fabf06aecefbd48ef53b7b74b389c21e1f1dd1d88f21694d65e05c62717e1b47"
+}

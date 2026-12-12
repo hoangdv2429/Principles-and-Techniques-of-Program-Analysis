@@ -53,7 +53,13 @@ def main(key):
         record['owner_decision']=proof['owner']
         for item in record['sessions']:
             item['quarantined']=item['call'] in ('call-04','call-05')
-        record['note']+=' Quarantined calls count toward cost/cap; their outputs are not used as BA artifacts.'
+        from detail_qa_resume import owner,OWNER_URL
+        owner()
+        record['physical_calls']=len(links)
+        record['valid_calls']=len(links)-2
+        record['cap_decision']=OWNER_URL
+        assert len(links)<=22
+        record['note']+=' Quarantined calls count toward physical cost but not the valid-call cap per owner decision 7622784995; their outputs are not used as BA artifacts.'
     p = HERE/'receipts'/(key+'-'+stamp+'-export.json')
     p.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
     print(str(p.relative_to(ROOT)))

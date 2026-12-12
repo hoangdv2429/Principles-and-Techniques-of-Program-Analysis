@@ -1,0 +1,55 @@
+{
+  "source": "results/E1/runs/E1-A-algorand-sdk-c06/algorand-sdk/th",
+  "expected_from_E1_full_scoring": [
+    {
+      "mutant_id": "893ce401bf8812d8",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "f3d101c891a91d6f",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "f4261ea827720d76",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "c8886019b9eabfcc",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "d9286922f66693f1",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "5e7d867d46a53f47",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "3ab3886db95d08d9",
+      "verdict": "survived",
+      "outcome": "passed"
+    },
+    {
+      "mutant_id": "db8347418041d908",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "6e366a1704f1fd88",
+      "verdict": "kill",
+      "outcome": "failed"
+    },
+    {
+      "mutant_id": "dc4ef99652a7a92f",
+      "verdict": "kill",
+      "outcome": "failed"
+    }
+  ]
+}

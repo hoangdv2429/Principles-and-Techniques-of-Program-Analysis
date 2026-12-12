@@ -1,0 +1,306 @@
+[
+  {
+    "body": "What integration interfaces and request/result mappings connect the asset balance lookup to the operation that supplies its balances? The design currently specifies functional behavior without identifying those integration boundaries.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.1",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect the asset transaction lookup to its transaction data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.2",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect the account transaction lookup to its transaction data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.3",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect block lookup to block retrieval, including propagation of the header-only option?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.4",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect account lookup to account retrieval, including propagation of the round and individual exclusion selections?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.5",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect asset lookup to the operation supplying asset information?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.6",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect account search to its account data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.7",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect transaction search to its transaction data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.8",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect block header search to its header data operation, including propagation of address lists and continuation tokens?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.9",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect asset search to its asset data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.10",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect application search to its application data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.11",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect application lookup to its application retrieval operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.12",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect application box lookup to box retrieval, including propagation of both application identifier and box name?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.13",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect application box search to its box data operation?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.14",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect application log lookup to its log data operation, including propagation of all combined criteria?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.15",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect account asset holdings lookup to its holdings data operation, including propagation of include-all and continuation tokens?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.16",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect account created asset lookup to its created-asset data operation, including propagation of include-all and continuation tokens?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.17",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect account application local state lookup to its local-state data operation, including propagation of include-all and continuation tokens?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.18",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What integration interfaces and request/result mappings connect account created application lookup to its created-application data operation, including propagation of include-all and continuation tokens?",
+    "ref": "DOC-BASIC_DESIGN-0001#item.19",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "The description maps asset, result limit and currency bounds to corresponding balance data selection criteria, and matching balances to results. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.1",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the asset and every supported supplied transaction criterion to the corresponding asset scope, filter or limit, and matching transactions to results. Unspecified filter interactions remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.2",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the account and every supported supplied transaction criterion to the corresponding account scope, filter or limit, and matching transactions to results. Unspecified filter interactions remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.3",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the round to block selection and propagates the supplied header-only option as content selection. The result is the matching block or, when header-only is selected, its header without other block content. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.4",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the account, supplied round and individual exclusion selections to account selection, historical selection and corresponding category omissions. Retrieved account information becomes the result with those omissions. Required exclusion combinations remain unresolved. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.5",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the specified asset to asset selection and matching asset information to the lookup result. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.6",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps supplied account search criteria to corresponding filters, limit, historical selection and individual category omissions, including the enabled or disabled online-account restriction. Matching account information becomes the results with selected omissions, and searches without a nonzero numeric filter remain accepted. Exclusion combinations and unspecified interactions remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.7",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps every supported supplied transaction search criterion to its corresponding filter or limit, including address role, close-to exclusion, group identifier and rekey restriction, and maps matching transactions to results. Searches with neither account nor asset remain accepted. Unspecified filter interactions remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.8",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps round and time bounds and result limit to their corresponding criteria, propagates each proposer, expired and absent address list to its respective filter, and propagates the continuation token to the continuation input. Matching headers or their continuation become results. Address-list matching semantics and token issuance remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.9",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps result limit, creator, name, unit name and asset identifier to corresponding asset data criteria, and matching assets to results. Searches without criteria remain accepted. Unspecified matching rules and interactions remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.10",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps application identifier or creator to the corresponding application selection and matching applications to results. Behavior when both filters are supplied remains open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.11",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the specified application to application selection and matching application information to the lookup result. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.12",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description propagates both application identifier and box name as the joint box selection and maps the matching application box to the lookup result. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.13",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the application to application scope, maximum results to the count constraint and continuation token to the continuation input. Matching boxes or their continuation become results. Token issuance remains open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.14",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps the application to application scope and propagates result limit, minimum round, maximum round, continuation token, sender address and transaction identifier together to their corresponding criteria. Matching logs or their continuation become results while every supplied criterion is applied. Token issuance and contradictory-criteria handling remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.15",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps account, asset identifier, result limit and continuation token to account scope, asset selection, count constraint and continuation input, and propagates include-all together with the other supplied criteria. Matching asset holdings or their continuation become results. Which additional records include-all makes available and token issuance remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.16",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps account, asset identifier, result limit and continuation token to creator scope, asset selection, count constraint and continuation input, and propagates include-all together with the other supplied criteria. Matching created assets or their continuation become results. Which additional records include-all makes available and token issuance remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.17",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps account, application identifier, result limit and continuation token to account scope, application selection, count constraint and continuation input, and propagates include-all together with the other supplied criteria. Matching application local states or their continuation become results. Which additional records include-all makes available and token issuance remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.18",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "The description maps account, application identifier, result limit and continuation token to creator scope, application selection, count constraint and continuation input, and propagates include-all together with the other supplied criteria. Matching created applications or their continuation become results. Which additional records include-all makes available and token issuance remain open. The SRS names no external supplying system or integration interface; operation identity, integration boundary, protocol, concrete request/result representation and error mapping remain open.",
+    "ref": "DOC-BASIC_DESIGN-0001#item.19",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  }
+]

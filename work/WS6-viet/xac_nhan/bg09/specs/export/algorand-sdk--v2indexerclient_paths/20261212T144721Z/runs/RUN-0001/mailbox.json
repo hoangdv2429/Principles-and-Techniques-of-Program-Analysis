@@ -1,0 +1,66 @@
+[
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.1: The asset balance requirements omit the afterAddress input explicitly included in upstream line 12. Add a separate requirement covering asset balance lookup using afterAddress, without inventing behavior beyond the source.",
+    "ref": "DOC-BRD-0001#item.1",
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.5: The asset transaction requirements omit the excludeCloseTo option explicitly included in upstream lines 23 and 168. Add a separate requirement covering this option for asset transaction lookup.",
+    "ref": "DOC-BRD-0001#item.5",
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.121: The claim that all listed detail categories can be excluded individually exceeds the source. Lines 313–315 illustrate assets alone, assets with created assets, and all four categories together; they do not establish individual exclusion of the other categories. Restrict the statement to the illustrated selections.",
+    "ref": "DOC-BRD-0001#item.121",
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.122: The claim that all listed detail categories can be excluded individually exceeds the source. Lines 323–325 illustrate assets alone, assets with created assets, and all four categories together; they do not establish individual exclusion of the other categories. Restrict the statement to the illustrated selections.",
+    "ref": "DOC-BRD-0001#item.122",
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.1: downgraded (new after the first review)",
+    "ref": null,
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.5: downgraded (new after the first review)",
+    "ref": null,
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.121: downgraded (new after the first review)",
+    "ref": null,
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  },
+  {
+    "body": "[BRD-06] DOC-BRD-0001#item.122: downgraded (new after the first review)",
+    "ref": null,
+    "round": 2,
+    "sender": "qa",
+    "to": "writer",
+    "type": "feedback"
+  }
+]

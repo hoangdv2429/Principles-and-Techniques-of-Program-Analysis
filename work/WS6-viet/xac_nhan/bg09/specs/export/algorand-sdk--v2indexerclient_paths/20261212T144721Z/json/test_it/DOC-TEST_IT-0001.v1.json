@@ -1,0 +1,93 @@
+{
+  "content": {
+    "exclusions": [
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.1",
+        "reason": "Integration testing cannot yet be specified: the revised design defines only an intra-function logical mapping of asset, limit, bounds and results. It does not identify collaborating design items or an integration boundary to a concrete balance operation, and leaves request/result representation open. Treating the mapping as an implemented lookup interface and query would invent the integration under test. Functional behavior is covered by system tests."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.2",
+        "reason": "Integration testing cannot yet be specified: the asset scope, transaction criteria and result mappings are logical mappings within this function. Collaborating design items, the concrete transaction operation, integration boundary and request/result representation remain unspecified. The previous interface-to-query steps assumed an integration not established by the revised design. Supported functional behavior is covered by system tests."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.3",
+        "reason": "Integration testing cannot yet be specified: account scope, transaction criteria and results are mapped only logically within this function. No collaborating design items, concrete transaction operation, integration boundary or request/result representation are defined. An interface-to-query test would assume an unspecified integration. Supported functional behavior is covered by system tests."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.4",
+        "reason": "Integration testing cannot yet be specified: round selection, header-only propagation and result mapping are intra-function logical behavior. The concrete block retrieval operation, collaborating design items, integration boundary and request/result representation remain open. System tests cover block retrieval and header-only behavior without assuming that integration."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.5",
+        "reason": "Integration testing cannot yet be specified: account selection, historical selection and individual omissions are only logical mappings within this function. Collaborating design items, a concrete retrieval operation, integration boundary and request/result representation are not defined. System tests cover the specified account, round and individual exclusion behavior."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.6",
+        "reason": "Integration testing cannot yet be specified: the asset selection and returned information are mapped logically within this function, while the supplying operation's identity, collaborating design items, integration boundary and concrete request/result representation remain open. A retrieval-interface integration would be invented. Existing-asset behavior is covered by a system test."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.7",
+        "reason": "Integration testing cannot yet be specified: search criteria, historical selection, individual omissions and results have only intra-function logical mappings. No collaborating design items, concrete account data operation, integration boundary or request/result representation are identified. System tests cover all stated functional behavior without assuming unresolved exclusion combinations or filter interactions."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.8",
+        "reason": "Integration testing cannot yet be specified: transaction search criteria and results are mapped logically within this function. Collaborating design items, the concrete transaction operation, integration boundary and request/result representation remain open. Interface-to-query integration steps would add unsupported architecture. System tests cover the specified search behavior."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.9",
+        "reason": "Integration testing cannot yet be specified: bounds, limit, address lists, continuation input and results have only intra-function logical mappings. The design does not define collaborating design items, a concrete header operation, integration boundary or request/result representation. System tests cover stated filtering and valid-token continuation without inventing this integration."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.10",
+        "reason": "Integration testing cannot yet be specified: asset search selections and results are logical mappings within this function. Collaborating design items, the concrete asset data operation, integration boundary and request/result representation are unspecified. System tests cover the stated search behavior without assuming an interface-to-query integration."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.11",
+        "reason": "Integration testing cannot yet be specified: application identifier or creator selection and matching results are mapped only logically within this function. No collaborating design items, concrete supplying operation, integration boundary or request/result representation are defined. Separate identifier and creator searches are covered by system tests."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.12",
+        "reason": "Integration testing cannot yet be specified: application selection and lookup results have only an intra-function logical mapping. The concrete retrieval operation, collaborating design items, integration boundary and request/result representation remain open. Existing-application lookup is covered by a system test."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.13",
+        "reason": "Integration testing cannot yet be specified: the joint application and box-name selection and returned box are logical mappings within this function. Collaborating design items, the concrete retrieval operation, integration boundary and request/result representation are not identified. A system test covers the specified joint-selection behavior."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.14",
+        "reason": "Integration testing cannot yet be specified: application scope, maximum results, continuation input and returned boxes have only intra-function logical mappings. The concrete box data operation, collaborating design items, integration boundary and request/result representation remain open. System tests cover scope, result count and valid-token continuation."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.15",
+        "reason": "Integration testing cannot yet be specified: application scope and the propagation of all log criteria together are logical mappings within this function. Collaborating design items, a concrete log data operation, integration boundary and request/result representation are unspecified. System tests cover individual criteria and their supported combined application."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.16",
+        "reason": "Integration testing cannot yet be specified: account scope, asset selection, include-all propagation, count and continuation are mapped only logically within this function. Collaborating design items, the concrete holdings operation, integration boundary and request/result representation remain open. System tests cover the specified individual and combined criteria, including acceptance of include-all."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.17",
+        "reason": "Integration testing cannot yet be specified: creator scope, asset selection, include-all propagation, count and continuation have only intra-function logical mappings. No collaborating design items, concrete created-asset operation, integration boundary or request/result representation are defined. System tests cover the specified individual and combined criteria."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.18",
+        "reason": "Integration testing cannot yet be specified: account scope, application selection, include-all propagation, count and continuation are logical mappings within this function. Collaborating design items, a concrete local-state operation, integration boundary and request/result representation remain unspecified. System tests cover the stated individual and combined criteria."
+      },
+      {
+        "item_ref": "DOC-BASIC_DESIGN-0001#item.19",
+        "reason": "Integration testing cannot yet be specified: creator scope, application selection, include-all propagation, count and continuation are logical mappings within this function. The design does not identify collaborating design items, a concrete created-application operation, integration boundary or request/result representation. System tests cover the specified individual and combined criteria."
+      }
+    ],
+    "items": []
+  },
+  "document": {
+    "content_ref": "json/test_it/DOC-TEST_IT-0001.v1.json",
+    "id": "DOC-TEST_IT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_IT",
+    "version": 1
+  }
+}

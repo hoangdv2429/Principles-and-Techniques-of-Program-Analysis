@@ -1,0 +1,739 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "Each request maps A and its supplied bound or limit to the corresponding selections. Lower-bound results exclude the amount below c and retain c and the amount above; upper-bound results retain below and c and exclude above. Limited results contain no more than 2 balances. Matching balances map to results, and all returned balances belong to A. No ordering is asserted.",
+        "input": "Independent requests for A: lower bound c; upper bound c; limit 2 with 1, 2 and 3 eligible balances.",
+        "item_id": "DOC-TEST_UT-0001#item.1",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset balance module is isolated using an inspectable logical balance data substitute. Fixtures distinguish assets A and B and contain valid amounts immediately below, at and immediately above bound c. Valid limit 2 is available.",
+        "status": "active",
+        "steps": [
+          "Configure the balance data substitute for the current request.",
+          "Invoke the asset balance lookup module.",
+          "Inspect the mapped asset and supplied criterion.",
+          "Compare the results with the matching fixture balances."
+        ],
+        "test_id": "TC-UT-0001",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.1"
+        ]
+      },
+      {
+        "expected": "A and every supplied criterion reach their corresponding logical selections. Amounts outside either supplied bound are excluded; equality and immediately inside values remain eligible. Single-bound runs retain equality and the inside adjacent value and exclude the outside adjacent value. Limited results contain no more than 2 balances. Matching balances for A map to results without an asserted order or concrete representation.",
+        "input": "Independent A requests with lower bound c, upper bound c, compatible lower l and upper u together, or limit 2 with 1, 2 and 3 eligible balances. Single-bound fixtures contain amounts immediately below, at and immediately above c.",
+        "item_id": "DOC-TEST_UT-0001#item.2",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The balance processing step is isolated using an inspectable logical balance data substitute. Fixtures distinguish assets A and B and provide valid amounts immediately outside, at and immediately inside compatible bounds l and u. Valid limit 2 is available.",
+        "status": "active",
+        "steps": [
+          "Configure the balance data substitute for the current request.",
+          "Execute the asset balance processing step.",
+          "Inspect the mapped asset and supplied criteria.",
+          "Compare the results with the matching fixture balances."
+        ],
+        "test_id": "TC-UT-0002",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.2"
+        ]
+      },
+      {
+        "expected": "A and every supplied criterion map to their corresponding selections, and matching transactions map to results. Identifier selects its transaction within A. Prefix, type, signature and address retain their stated matches. Exact round retains only r; minimum round retains r and above; maximum round retains r and below. Before-time retains only times below t; after-time retains only times above t, excluding equality in both cases. Lower amount retains c and above; upper amount retains c and below. Sender role excludes matches occurring only in other roles. Selected rekey restriction excludes non-rekeying transactions. Each limited result contains at most 2 transactions. Transactions outside A are excluded. No unresolved filter interactions or prefix comparison rules are asserted.",
+        "input": "Independent A requests with existing transaction identifier, note prefix, transaction type, signature type, exact round r, minimum round r, maximum round r, before-time t, after-time t, lower amount c, upper amount c, address or selected rekey restriction. Another request supplies address with sender role. Limit requests supply valid limit 2 with 1, 2 and 3 eligible transactions.",
+        "item_id": "DOC-TEST_UT-0001#item.3",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset transaction module is isolated using an inspectable logical transaction data substitute. Valid fixtures distinguish A from another asset and provide positive and negative matches for every stated filter. Boundary fixtures contain values immediately below, at and immediately above valid round r, time t and amount c.",
+        "status": "active",
+        "steps": [
+          "Configure the transaction data substitute for the current request.",
+          "Invoke the asset transaction lookup module.",
+          "Inspect the mapped asset scope and supplied selections.",
+          "Compare the results with the matching fixture transactions."
+        ],
+        "test_id": "TC-UT-0003",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.3"
+        ]
+      },
+      {
+        "expected": "A and each supplied criterion map to their corresponding logical scope, filter or limit. Identifier returns its transaction within A. Prefix, type, signature and address retain matching transactions. Exact round retains only r. Minimum round excludes below and includes r and above; maximum round includes below and r and excludes above. Before-time retains only before t; after-time retains only after t; both exclude equality. Lower amount excludes below c and includes c and above; upper amount includes below and c and excludes above. Sender selection requires a sender match. Rekey selection retains only rekeying transactions. Limited results contain no more than 2 transactions. Matching data map to results, excluding transactions outside A.",
+        "input": "Independent A requests with existing transaction identifier, known note prefix, transaction type, signature type, exact round r, minimum round r, maximum round r, before-time t, after-time t, lower amount c, upper amount c, address, address with sender role, selected rekey restriction, or valid limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.4",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset transaction processing step is isolated using an inspectable logical transaction data substitute. Valid fixtures distinguish assets and positive and negative filter matches. Fixtures contain adjacent values below, at and above valid round r, time t and amount c.",
+        "status": "active",
+        "steps": [
+          "Configure the transaction data substitute for the current run.",
+          "Execute the asset transaction processing step.",
+          "Inspect the mapped scope and supplied criteria.",
+          "Compare the results with the matching fixture transactions."
+        ],
+        "test_id": "TC-UT-0004",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.4"
+        ]
+      },
+      {
+        "expected": "A and every supplied criterion reach their corresponding selections. Matching transactions within A map to results. Identifier retains its matching transaction; prefix, type, signature and asset retain their respective matches. Exact round retains only r. Minimum and maximum rounds include equality and the inside adjacent value and exclude the outside adjacent value. Before-time and after-time exclude equality and retain only the respective earlier or later values. Currency bounds include equality and the inside adjacent value and exclude the outside adjacent value. Rekey selection excludes non-rekeying transactions. Limited results contain at most 2 transactions. No unresolved filter interactions or ordering are asserted.",
+        "input": "Independent A requests with existing transaction identifier, note prefix, transaction type, signature type, asset, exact round r, minimum round r, maximum round r, before-time t, after-time t, lower amount c, upper amount c or selected rekey restriction. Limit requests supply valid limit 2 with 1, 2 and 3 eligible transactions.",
+        "item_id": "DOC-TEST_UT-0001#item.5",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account transaction module is isolated using an inspectable logical transaction data substitute. Valid fixtures distinguish account A from another account and provide matches and nonmatches for every stated filter. Adjacent valid round, time and amount boundary values are available.",
+        "status": "active",
+        "steps": [
+          "Configure the transaction data substitute for the current request.",
+          "Invoke the account transaction lookup module.",
+          "Inspect the mapped account scope and supplied selections.",
+          "Compare the results with the matching fixture transactions."
+        ],
+        "test_id": "TC-UT-0005",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.5"
+        ]
+      },
+      {
+        "expected": "A and supplied criteria map to corresponding selections, and matching data map to results. Identifier returns its transaction within A. Prefix, transaction type, signature type and asset retain their matches. Exact round retains only r; minimum round retains r and above; maximum round retains r and below. Before-time retains only below t; after-time retains only above t. Lower amount retains c and above; upper amount retains c and below. Selected rekey restriction retains only rekeying transactions. Each limited result contains at most 2 transactions. Transactions outside A are excluded.",
+        "input": "Independent A requests with existing transaction identifier, note prefix, transaction type, signature type, asset, exact round r, minimum round r, maximum round r, before-time t, after-time t, lower amount c, upper amount c or selected rekey restriction. Limit requests supply valid limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.6",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account transaction processing step is isolated using an inspectable logical transaction data substitute. Valid fixtures distinguish accounts and positive and negative filter matches and contain values immediately below, at and above valid round r, time t and amount c.",
+        "status": "active",
+        "steps": [
+          "Configure the transaction data substitute for the current run.",
+          "Execute the account transaction processing step.",
+          "Inspect the mapped account scope and supplied criteria.",
+          "Compare the results with the matching fixture transactions."
+        ],
+        "test_id": "TC-UT-0006",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.6"
+        ]
+      },
+      {
+        "expected": "Both requests select r and propagate the explicit option. Header-only selected returns the header without other block content. Header-only explicitly disabled maps the retrieved full block to the result. No omitted-option default is asserted.",
+        "input": "Independent requests for r with header-only explicitly selected and explicitly disabled.",
+        "item_id": "DOC-TEST_UT-0001#item.7",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The block lookup module is isolated using an inspectable logical retrieval substitute. Existing valid round r has a block with distinguishable header and non-header content.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute for the current content selection.",
+          "Invoke the block lookup module.",
+          "Inspect the mapped round and content selection.",
+          "Compare the result with the selected content."
+        ],
+        "test_id": "TC-UT-0007",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.7"
+        ]
+      },
+      {
+        "expected": "The step maps r to round selection and propagates the supplied option. Header-only selected returns only the header. Explicitly disabled header-only returns the retrieved full block. No omitted-option default is asserted.",
+        "input": "Independent requests for r with header-only explicitly selected and explicitly disabled.",
+        "item_id": "DOC-TEST_UT-0001#item.8",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The block processing step is isolated using an inspectable logical retrieval substitute. Existing valid round r has distinguishable header and remaining block content.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute for the current content selection.",
+          "Execute the block lookup processing step.",
+          "Inspect the mapped round and propagated option.",
+          "Compare the result with the selected content."
+        ],
+        "test_id": "TC-UT-0008",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.8"
+        ]
+      },
+      {
+        "expected": "Every request selects A. Supplied r maps to historical selection and returns information as of r. Each individual exclusion maps to its corresponding category omission and that category is absent from the result. Retrieved account information maps to the result with the specified omission. No exclusion combinations or default round are asserted.",
+        "input": "Independent A requests with supplied round r, asset holdings excluded alone, created assets excluded alone, application local states excluded alone or created applications excluded alone.",
+        "item_id": "DOC-TEST_UT-0001#item.9",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account lookup module is isolated using an inspectable logical retrieval substitute. Existing account A has distinguishable content in all four excludable categories. Available historical information at valid round r differs from information at another round.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute for the current request.",
+          "Invoke the account lookup module.",
+          "Inspect the mapped account and supplied historical selection or omission.",
+          "Compare the result with the selected account information."
+        ],
+        "test_id": "TC-UT-0009",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.9"
+        ]
+      },
+      {
+        "expected": "A maps to account selection. Supplied r maps to historical selection and its historical information maps to the result. Each individually selected exclusion maps to its corresponding omission and that category is absent from the result. No required exclusion combinations or default round are asserted.",
+        "input": "Independent A requests with supplied round r or one individual exclusion: asset holdings, created assets, application local states or created applications.",
+        "item_id": "DOC-TEST_UT-0001#item.10",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account lookup processing step is isolated using an inspectable logical retrieval substitute. A exists, historical information at valid round r is available, and each individually excludable category contains identifiable content.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute for the current request.",
+          "Execute the account lookup processing step.",
+          "Inspect the mapped account and supplied round or omission.",
+          "Compare the result with the selected account information."
+        ],
+        "test_id": "TC-UT-0010",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.10"
+        ]
+      },
+      {
+        "expected": "A maps to asset selection. The result represents A's matching information and does not substitute B's information.",
+        "input": "Asset A.",
+        "item_id": "DOC-TEST_UT-0001#item.11",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset lookup module is isolated using an inspectable logical information substitute. Valid existing assets A and B have distinguishable information.",
+        "status": "active",
+        "steps": [
+          "Configure the substitute to return A's matching information for selection A.",
+          "Invoke the asset lookup module for A.",
+          "Inspect the mapped asset selection.",
+          "Compare the result with A's information."
+        ],
+        "test_id": "TC-UT-0011",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.11"
+        ]
+      },
+      {
+        "expected": "A maps to the asset information operation's asset selection. A's matching information maps to the returned lookup result.",
+        "input": "Asset A.",
+        "item_id": "DOC-TEST_UT-0001#item.12",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset lookup processing step is isolated using an inspectable logical information substitute. Valid asset A exists and its information differs from another asset's information.",
+        "status": "active",
+        "steps": [
+          "Configure the substitute to return matching information for A.",
+          "Execute the asset lookup processing step.",
+          "Inspect the mapped asset selection.",
+          "Compare the result with A's information."
+        ],
+        "test_id": "TC-UT-0012",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.12"
+        ]
+      },
+      {
+        "expected": "The search without a numeric filter is accepted. Each supplied criterion maps to its corresponding filter, limit, historical selection, restriction setting or omission. Asset and authenticating-address filters retain only matches. Lower amount excludes below c and retains c and above; upper amount retains below and c and excludes above. Supplied r returns information as of r. Enabled online restriction excludes offline accounts; disabled restriction retains otherwise matching offline accounts. Each individual exclusion omits its corresponding category. Limited results contain at most 2 accounts. Matching account information maps to results.",
+        "input": "Independent searches with no numeric filter, asset, authenticating address, lower amount c, upper amount c, round r, online restriction enabled, online restriction disabled, each individual exclusion separately, or limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.13",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account search module is isolated using an inspectable logical account data substitute. Fixtures distinguish asset and authenticating-address matches, online and offline accounts, historical information and all four excludable categories. Valid amounts immediately below, at and above c and valid limit 2 are available.",
+        "status": "active",
+        "steps": [
+          "Configure the account data substitute for the current search.",
+          "Invoke the account search module.",
+          "Inspect the mapped supplied criteria.",
+          "Compare the results with the matching account information."
+        ],
+        "test_id": "TC-UT-0013",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.13"
+        ]
+      },
+      {
+        "expected": "A search without a nonzero numeric filter is accepted. Supplied criteria map to their corresponding logical selections. Asset and authenticating address retain matches. Both amount bounds include equality and the inside adjacent value and exclude the outside adjacent value. Round r selects information as of r. Enabled restriction retains only online accounts; disabled restriction does not remove otherwise matching offline accounts. Each individual exclusion removes its category. Limited results contain at most 2 accounts. Matching information maps to results with the specified omissions.",
+        "input": "Independent searches with no numeric filter, asset, authenticating address, lower amount c, upper amount c, supplied round r, online restriction enabled, online restriction disabled, each individual exclusion separately, or limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.14",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account search processing step is isolated using an inspectable logical account data substitute. Fixtures provide asset and authenticating-address matches and nonmatches, online and offline accounts, available historical information and identifiable content in each excludable category. Adjacent valid amount values and valid limit 2 are available.",
+        "status": "active",
+        "steps": [
+          "Configure the account data substitute for the current run.",
+          "Execute the account search processing step.",
+          "Inspect the mapped supplied criteria.",
+          "Compare the results with the matching account information."
+        ],
+        "test_id": "TC-UT-0014",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.14"
+        ]
+      },
+      {
+        "expected": "The search without account and asset is accepted. Each supplied criterion maps to its corresponding filter or limit. Account, asset, identifier, prefix, type, signature and group retain their stated matches. Exact round retains only r. Minimum and maximum rounds include equality and the inside adjacent value and exclude the outside adjacent value. Before-time and after-time exclude equality and retain only the respective earlier or later values. Currency bounds include equality and the inside adjacent value and exclude the outside adjacent value. Sender role requires the account address in the sender role. Close-to exclusion removes close-to-only matches while retaining otherwise matching transactions with a non-close-to match. Rekey restriction removes non-rekeying transactions. Limited results contain at most 2 transactions. Matching transactions map to results.",
+        "input": "Independent searches with neither account nor asset, account, asset, existing transaction identifier, note prefix, transaction type, signature type, exact round r, minimum round r, maximum round r, before-time t, after-time t, lower amount c, upper amount c, account with sender role, account with close-to exclusion selected, group identifier, selected rekey restriction, or valid limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.15",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The transaction search module is isolated using an inspectable logical transaction data substitute. Valid fixtures distinguish every stated individual filter, sender and other address roles, close-to-only matches, group membership and rekey status. Boundary fixtures contain adjacent valid round, time and amount values.",
+        "status": "active",
+        "steps": [
+          "Configure the transaction data substitute for the current search.",
+          "Invoke the transaction search module.",
+          "Inspect the mapped supplied criteria.",
+          "Compare the results with the matching fixture transactions."
+        ],
+        "test_id": "TC-UT-0015",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.15"
+        ]
+      },
+      {
+        "expected": "The no-account/no-asset branch is accepted. Supplied criteria map to corresponding filters or limit. Account and asset retain matches; identifier returns its transaction; prefix, type, signature and group retain their stated matches. Exact round retains only r. Minimum round retains r and above and excludes below; maximum round retains below and r and excludes above. Before-time retains only before t; after-time retains only after t; equality is excluded. Lower amount retains c and above; upper amount retains c and below. Sender role requires a sender match. Close-to exclusion omits close-to-only matches and retains otherwise matching transactions with another matching role. Rekey restriction retains only rekeying transactions. Limited results contain at most 2 transactions. Matching data map to results.",
+        "input": "Independent searches with neither account nor asset, account only, asset only, existing transaction identifier, known note prefix, transaction type, signature type, exact round r, minimum round r, maximum round r, before-time t, after-time t, lower amount c, upper amount c, account with sender role, account with selected close-to exclusion, group identifier, selected rekey restriction, or valid limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.16",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The transaction search processing step is isolated using an inspectable logical transaction data substitute. Valid fixtures provide matches and nonmatches for each stated branch, distinguish sender, close-to-only, group and rekey conditions, and contain values immediately below, at and above round r, time t and amount c.",
+        "status": "active",
+        "steps": [
+          "Configure the transaction data substitute for the current run.",
+          "Execute the transaction search processing step.",
+          "Inspect the mapped supplied criteria.",
+          "Compare the results with the matching fixture transactions."
+        ],
+        "test_id": "TC-UT-0016",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.16"
+        ]
+      },
+      {
+        "expected": "Bounds and limit map to corresponding criteria. Minimum round includes r and above and excludes below; maximum round includes below and r and excludes above. Before-time and after-time exclude equality and retain only respective earlier or later headers. Each list propagates unchanged to its corresponding proposer, expired-address or absent-address selection; designated matching headers map to results without asserting list matching semantics. K propagates to continuation input and its returned continuation maps to results. Without a token, matching headers map to results. Limited results contain at most 2 headers.",
+        "input": "Independent searches with minimum round r, maximum round r, before-time t, after-time t, proposer list P, expired-address list E, absent-address list A, valid token K, no token with matching headers, or limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.17",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The block header search module is isolated using an inspectable logical header data substitute. Fixtures contain adjacent valid round and time boundary values, distinct nonempty address lists, an established valid continuation token K and valid limit 2.",
+        "status": "active",
+        "steps": [
+          "Configure the header data substitute for the current search.",
+          "Invoke the block header search module.",
+          "Inspect the mapped criteria and propagated lists or token.",
+          "Compare the results with the matching headers or continuation."
+        ],
+        "test_id": "TC-UT-0017",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.17"
+        ]
+      },
+      {
+        "expected": "Each supplied round bound, time bound and limit reaches its corresponding criterion. Round equality and the inside adjacent value remain eligible; the outside adjacent value is excluded. Time equality is excluded, with only strictly earlier or later values eligible respectively. Each list reaches its corresponding selection unchanged, without asserting list matching semantics. Valid K propagates and obtains continuation of that search. Without a token, matching headers map to results. Limited results contain at most 2 headers.",
+        "input": "Independent searches with minimum round r, maximum round r, before-time t, after-time t, each address list individually, valid token K, no token with matching headers, or limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.18",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The block header search processing step is isolated using an inspectable logical header data substitute. Fixtures contain values immediately below, at and above valid round r and time t, distinct nonempty address lists, established valid token K and valid limit 2.",
+        "status": "active",
+        "steps": [
+          "Configure the header data substitute for the current run.",
+          "Execute the block header search processing step.",
+          "Inspect the mapped criteria and propagated lists or token.",
+          "Compare the results with the matching headers or continuation."
+        ],
+        "test_id": "TC-UT-0018",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.18"
+        ]
+      },
+      {
+        "expected": "The no-criteria search is accepted and matching data map to results. Each supplied criterion maps to its corresponding selection. Creator C retains only assets created by C; identifier A retains only A. N reaches the name selection unchanged and U reaches the unit-name selection unchanged. For those selections, the substitute's designated matching assets map to results. Limited results contain at most 2 assets. No expected match depends on exact versus partial matching or case sensitivity.",
+        "input": "Independent searches with no criteria, creator C, asset identifier A, name N, unit name U, or limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.19",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset search module is isolated using an inspectable logical asset data substitute. Valid fixtures distinguish creator C and asset A from nonmatches. The substitute provides designated matching assets for name and unit-name selections without specifying how matches are determined. Valid limit 2 is available.",
+        "status": "active",
+        "steps": [
+          "Configure the asset data substitute for the current search.",
+          "Invoke the asset search module.",
+          "Inspect the mapped supplied selections.",
+          "Compare the results with the substitute's designated matching assets."
+        ],
+        "test_id": "TC-UT-0019",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The no-criteria branch is accepted. Each supplied limit, creator, name, unit name or identifier maps to its corresponding selection. Creator selection excludes other creators' assets; identifier selection retains only its asset. N propagates unchanged to name selection and U propagates unchanged to unit-name selection. Designated matching data map to results without asserting exact versus partial matching or case sensitivity. Limited results contain at most 2 assets.",
+        "input": "Independent searches with no criteria, creator C, asset identifier A, name N, unit name U, or limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.20",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The asset search processing step is isolated using an inspectable logical asset data substitute. Valid fixtures distinguish creator and asset-identifier matches. The substitute provides designated results for name and unit-name selections without defining their comparison rules. Valid limit 2 is available.",
+        "status": "active",
+        "steps": [
+          "Configure the asset data substitute for the current run.",
+          "Execute the asset search processing step.",
+          "Inspect the mapped supplied selections.",
+          "Compare the results with the substitute's designated matching assets."
+        ],
+        "test_id": "TC-UT-0020",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.20"
+        ]
+      },
+      {
+        "expected": "A maps to application selection and results contain only A. C maps to creator selection and results contain only applications created by C. Matching applications map to results in both branches. Neither both-filter nor neither-filter behavior is asserted.",
+        "input": "Independent searches with application identifier A alone and creator C alone.",
+        "item_id": "DOC-TEST_UT-0001#item.21",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application search module is isolated using an inspectable logical application data substitute. Valid fixtures distinguish application A and creator C from other identifiers and creators.",
+        "status": "active",
+        "steps": [
+          "Configure the application data substitute for the current search.",
+          "Invoke the application search module.",
+          "Inspect the mapped identifier or creator selection.",
+          "Compare the results with the matching applications."
+        ],
+        "test_id": "TC-UT-0021",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.21"
+        ]
+      },
+      {
+        "expected": "The identifier branch maps A to application selection and retains only A. The creator branch maps C to creator selection and retains only applications created by C. Both branches map matching applications to returned results. No behavior for both filters or neither filter is asserted.",
+        "input": "Independent requests with identifier A only and creator C only.",
+        "item_id": "DOC-TEST_UT-0001#item.22",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application search processing step is isolated using an inspectable logical application data substitute. Valid fixtures contain existing application A and applications created by C and another creator.",
+        "status": "active",
+        "steps": [
+          "Configure the application data substitute for the current request.",
+          "Execute the application search processing step.",
+          "Inspect the mapped selection.",
+          "Compare the results with the matching applications."
+        ],
+        "test_id": "TC-UT-0022",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.22"
+        ]
+      },
+      {
+        "expected": "A maps to application selection. The result represents A's matching information rather than B's information.",
+        "input": "Application A.",
+        "item_id": "DOC-TEST_UT-0001#item.23",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application lookup module is isolated using an inspectable logical retrieval substitute. Valid existing applications A and B have distinguishable information.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute to return A's information for selection A.",
+          "Invoke the application lookup module.",
+          "Inspect the mapped application selection.",
+          "Compare the result with A's matching information."
+        ],
+        "test_id": "TC-UT-0023",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.23"
+        ]
+      },
+      {
+        "expected": "The step selects A in the retrieval operation and maps A's matching information to the returned lookup result.",
+        "input": "Application A.",
+        "item_id": "DOC-TEST_UT-0001#item.24",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application lookup processing step is isolated using an inspectable logical retrieval substitute. Valid application A exists and has identifiable information.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute to return A's matching information.",
+          "Execute the application lookup processing step.",
+          "Inspect the mapped application selection.",
+          "Compare the result with A's information."
+        ],
+        "test_id": "TC-UT-0024",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.24"
+        ]
+      },
+      {
+        "expected": "A and N propagate together as the joint box selection. The result maps the box selected by that pair and does not substitute the same-named box from B or another box in A.",
+        "input": "Application A and box name N.",
+        "item_id": "DOC-TEST_UT-0001#item.25",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application box lookup module is isolated using an inspectable logical retrieval substitute. Valid fixtures contain box N in application A, box N in application B and another box in A, all with distinguishable content.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute to return the box jointly selected by A and N.",
+          "Invoke the application box lookup module.",
+          "Inspect the joint selection.",
+          "Compare the result with the box belonging to A and named N."
+        ],
+        "test_id": "TC-UT-0025",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.25"
+        ]
+      },
+      {
+        "expected": "A and N propagate together as joint box selection. The matching box maps to the result. A box sharing only the application or only the name is not substituted.",
+        "input": "Application A and box name N.",
+        "item_id": "DOC-TEST_UT-0001#item.26",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application box lookup processing step is isolated using an inspectable logical retrieval substitute. The valid pair A and N identifies an existing box distinguishable from boxes sharing only one selection value.",
+        "status": "active",
+        "steps": [
+          "Configure the retrieval substitute with the matching box for A and N.",
+          "Execute the application box lookup processing step.",
+          "Inspect the joint selection.",
+          "Compare the result with the matching box."
+        ],
+        "test_id": "TC-UT-0026",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.26"
+        ]
+      },
+      {
+        "expected": "A maps to application scope and 2 to the result count constraint. Without a token, matching boxes map to results. K maps to continuation input and its returned continuation maps to results. All returned boxes belong to A and every result contains at most 2 boxes.",
+        "input": "Independent A requests without a token using maximum 2 and eligible counts 1, 2 and 3; a request with valid K and maximum 2.",
+        "item_id": "DOC-TEST_UT-0001#item.27",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application box search module is isolated using an inspectable logical box data substitute. Valid fixtures distinguish boxes for A and B. Valid maximum 2 and an established valid continuation token K for A's search are available.",
+        "status": "active",
+        "steps": [
+          "Configure the box data substitute for the current request.",
+          "Invoke the application box search module.",
+          "Inspect the mapped application scope, count constraint and token.",
+          "Compare the results with the matching boxes or continuation."
+        ],
+        "test_id": "TC-UT-0027",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.27"
+        ]
+      },
+      {
+        "expected": "A maps to application scope and maximum 2 to the count constraint. Without a token, the step obtains matching boxes. With K, it propagates K and obtains continuation of that search. Matching boxes or continuation map to results containing only A's boxes and no more than 2 boxes.",
+        "input": "Independent A requests without a token using maximum 2 and eligible counts 1, 2 and 3; a continuation request with K and maximum 2.",
+        "item_id": "DOC-TEST_UT-0001#item.28",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application box search processing step is isolated using an inspectable logical box data substitute. Valid fixtures distinguish boxes for A and another application. Valid maximum 2 and valid token K for A's search are available.",
+        "status": "active",
+        "steps": [
+          "Configure the box data substitute for the current run.",
+          "Execute the application box search processing step.",
+          "Inspect the mapped scope, count constraint and token.",
+          "Compare the results with the matching boxes or continuation."
+        ],
+        "test_id": "TC-UT-0028",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.28"
+        ]
+      },
+      {
+        "expected": "A, 2, l, u, S and T map together to application scope, count constraint, inclusive round bounds, sender selection and transaction selection. K, when supplied, maps to continuation input without dropping another criterion. Matching logs or valid-token continuation map to results. Logs at l and u and immediately inside remain eligible; immediately outside logs are excluded. Returned logs belong to A and are associated with both S and T; fixtures failing any selection are excluded. Every result contains at most 2 logs.",
+        "input": "No-token requests supply A, S, T, minimum l, maximum u and limit 2 together. Boundary runs cover immediately below, at and immediately inside l and immediately inside, at and immediately above u. Count runs provide 1, 2 and 3 eligible logs. A continuation request supplies all criteria together with K.",
+        "item_id": "DOC-TEST_UT-0001#item.29",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application log lookup module is isolated using an inspectable logical log data substitute. Valid fixtures distinguish application A, sender S and transaction T from nonmatches. Compatible bounds l and u have adjacent valid values outside and inside each bound. Valid limit 2 and valid token K for this lookup are available.",
+        "status": "active",
+        "steps": [
+          "Configure the log data substitute for the current request.",
+          "Invoke the application log lookup module.",
+          "Inspect the scope and complete set of supplied criteria.",
+          "Compare the results with logs satisfying every supplied criterion."
+        ],
+        "test_id": "TC-UT-0029",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.29"
+        ]
+      },
+      {
+        "expected": "Every supplied value maps to its corresponding criterion and is preserved together with the others. Without a token, matching logs are obtained. With K, continuation is obtained while preserving A, S, T, both bounds and the limit. Results contain only A's logs associated with S and T and within the inclusive bounds. Equality and adjacent inside values remain eligible; adjacent outside values are excluded. Every result contains at most 2 logs.",
+        "input": "No-token requests supply A, S, T, minimum l, maximum u and limit 2 together. Boundary runs cover equality and adjacent values on both sides of each bound. Count runs use 1, 2 and 3 eligible logs. A valid-token request supplies the same criteria with K.",
+        "item_id": "DOC-TEST_UT-0001#item.30",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The application log processing step is isolated using an inspectable logical log data substitute. Fixtures provide compatible valid bounds l and u, adjacent inside and outside values, and matching and nonmatching application, sender and transaction values. Valid limit 2 and valid continuation token K for the same lookup are available.",
+        "status": "active",
+        "steps": [
+          "Configure the log data substitute for the current run.",
+          "Execute the application log lookup processing step.",
+          "Inspect the scope and complete set of mapped criteria.",
+          "Compare the results with logs satisfying every supplied criterion."
+        ],
+        "test_id": "TC-UT-0030",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.30"
+        ]
+      },
+      {
+        "expected": "A, supplied X, 2 and supplied K map to account scope, asset selection, count constraint and continuation input. Each explicit include-all value propagates together with every other supplied criterion. Without a token, matching holdings map to results; valid K obtains the lookup continuation and maps it to results. Returned holdings belong to A, match X when supplied and number at most 2. No additional-record behavior is asserted for include-all.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat those requests with include-all explicitly unselected. Separate count requests omit X and use limit 2 with eligible counts 1, 2 and 3.",
+        "item_id": "DOC-TEST_UT-0001#item.31",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account asset holdings module is isolated using an inspectable logical holdings data substitute. Valid fixtures distinguish account A and asset X from nonmatches. Valid limit 2 and valid token K for the lookup are available. Include-all propagation can be inspected without assigning additional-record semantics.",
+        "status": "active",
+        "steps": [
+          "Configure the holdings data substitute for the current request.",
+          "Invoke the account asset holdings lookup module.",
+          "Inspect the scope and all supplied criteria.",
+          "Compare the results with the matching holdings or continuation."
+        ],
+        "test_id": "TC-UT-0031",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.31"
+        ]
+      },
+      {
+        "expected": "A maps to account scope, supplied X to asset selection, 2 to count constraint and supplied K to continuation input. Each explicit include-all value propagates with all other supplied criteria. Without a token, matching holdings are obtained; with K, continuation is obtained. Results contain only A's holdings, only X holdings when selected and at most 2 holdings. Include-all's additional-record semantics are not asserted.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests supply A and limit 2 without X.",
+        "item_id": "DOC-TEST_UT-0001#item.32",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The holdings processing step is isolated using an inspectable logical holdings data substitute. Valid fixtures distinguish account A and asset X from other accounts and assets. Valid limit 2 and valid token K are available. Count fixtures without asset selection contain 1, 2 and 3 eligible holdings.",
+        "status": "active",
+        "steps": [
+          "Configure the holdings data substitute for the current request.",
+          "Execute the account asset holdings processing step.",
+          "Inspect the mapped criteria and explicit include-all value.",
+          "Compare the results with the matching holdings or continuation."
+        ],
+        "test_id": "TC-UT-0032",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.32"
+        ]
+      },
+      {
+        "expected": "A maps to creator scope, supplied X to asset selection, 2 to count constraint and supplied K to continuation input. Each explicit include-all value propagates with all other supplied criteria. Without a token, matching created assets map to results; K obtains the lookup continuation and maps it to results. Results contain only assets created by A, only X when selected and at most 2 assets. No additional-record semantics are assigned to include-all.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests omit X and use limit 2 with 1, 2 and 3 eligible created assets.",
+        "item_id": "DOC-TEST_UT-0001#item.33",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account created asset module is isolated using an inspectable logical created-asset data substitute. Valid fixtures distinguish creator A, another creator and asset X. Valid limit 2 and valid continuation token K are available.",
+        "status": "active",
+        "steps": [
+          "Configure the created-asset data substitute for the current request.",
+          "Invoke the account created asset lookup module.",
+          "Inspect the creator scope and all supplied criteria.",
+          "Compare the results with the matching created assets or continuation."
+        ],
+        "test_id": "TC-UT-0033",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.33"
+        ]
+      },
+      {
+        "expected": "A maps to creator scope. Supplied X, 2 and K map to asset selection, count constraint and continuation input. Each explicit include-all value propagates with every other supplied criterion. Without K, matching created assets are obtained; with K, continuation is obtained. Results contain only assets created by A, only X when selected and at most 2 assets. Include-all's additional-record semantics are not asserted.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests omit X and use limit 2 with 1, 2 and 3 eligible created assets.",
+        "item_id": "DOC-TEST_UT-0001#item.34",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The created-asset processing step is isolated using an inspectable logical data substitute. Valid fixtures include account A, asset X created by A and distinguishable nonmatching assets. Valid limit 2 and valid continuation token K are available.",
+        "status": "active",
+        "steps": [
+          "Configure the created-asset data substitute for the current run.",
+          "Execute the account created asset processing step.",
+          "Inspect the mapped scope and all supplied criteria.",
+          "Compare the results with the matching created assets or continuation."
+        ],
+        "test_id": "TC-UT-0034",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.34"
+        ]
+      },
+      {
+        "expected": "A maps to account scope, supplied X to application selection, 2 to count constraint and supplied K to continuation input. Each explicit include-all value propagates with all other supplied criteria. Without a token, matching local states map to results; K obtains the lookup continuation and maps it to results. Returned states belong to A, match X when selected and number at most 2. No additional-record semantics are assigned to include-all.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests omit X and use limit 2 with 1, 2 and 3 eligible local states.",
+        "item_id": "DOC-TEST_UT-0001#item.35",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account application local state module is isolated using an inspectable logical local-state data substitute. Valid fixtures distinguish account A and application X from nonmatches. Valid limit 2 and valid continuation token K are available.",
+        "status": "active",
+        "steps": [
+          "Configure the local-state data substitute for the current request.",
+          "Invoke the account application local state lookup module.",
+          "Inspect the account scope and all supplied criteria.",
+          "Compare the results with the matching local states or continuation."
+        ],
+        "test_id": "TC-UT-0035",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.35"
+        ]
+      },
+      {
+        "expected": "A maps to account scope, supplied X to application selection, 2 to count constraint and supplied K to continuation input. Each explicit include-all value propagates with every other supplied criterion. Without a token, matching states are obtained; with K, continuation is obtained. Results contain only A's local states, only states matching X when selected and at most 2 states. Include-all's additional-record semantics are not asserted.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests omit X and use limit 2 with 1, 2 and 3 eligible local states.",
+        "item_id": "DOC-TEST_UT-0001#item.36",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The local-state processing step is isolated using an inspectable logical data substitute. Valid fixtures distinguish account A and application X from other accounts and applications. Valid limit 2 and valid continuation token K are available.",
+        "status": "active",
+        "steps": [
+          "Configure the local-state data substitute for the current request.",
+          "Execute the account application local state processing step.",
+          "Inspect the mapped scope and all supplied criteria.",
+          "Compare the results with the matching local states or continuation."
+        ],
+        "test_id": "TC-UT-0036",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.36"
+        ]
+      },
+      {
+        "expected": "A maps to creator scope, supplied X to application selection, 2 to count constraint and supplied K to continuation input. Each explicit include-all value propagates with all other supplied criteria. Without a token, matching applications map to results; K obtains the lookup continuation and maps it to results. Results contain only applications created by A, only X when selected and at most 2 applications. No additional-record semantics are assigned to include-all.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests omit X and use limit 2 with 1, 2 and 3 eligible created applications.",
+        "item_id": "DOC-TEST_UT-0001#item.37",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The account created application module is isolated using an inspectable logical created-application data substitute. Valid fixtures distinguish creator A and application X from nonmatches. Valid limit 2 and valid continuation token K are available.",
+        "status": "active",
+        "steps": [
+          "Configure the created-application data substitute for the current request.",
+          "Invoke the account created application lookup module.",
+          "Inspect the creator scope and all supplied criteria.",
+          "Compare the results with the matching created applications or continuation."
+        ],
+        "test_id": "TC-UT-0037",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.37"
+        ]
+      },
+      {
+        "expected": "A maps to creator scope. Supplied X, 2 and K map to application selection, count constraint and continuation input. Each explicit include-all value propagates with every other supplied criterion. Without a token, matching applications are obtained; with K, continuation is obtained. Results contain only applications created by A, only X when selected and at most 2 applications. Include-all's additional-record semantics are not asserted.",
+        "input": "Requests supply A, X, include-all selected and limit 2 together, with and without K. Repeat with include-all explicitly unselected. Count requests omit X and supply A and limit 2.",
+        "item_id": "DOC-TEST_UT-0001#item.38",
+        "kb_citations": [],
+        "level": "UT",
+        "precondition": "The created-application processing step is isolated using an inspectable logical data substitute. Valid fixtures distinguish creator A and application X and provide eligible counts 1, 2 and 3 without identifier selection. Valid limit 2 and valid continuation token K are available.",
+        "status": "active",
+        "steps": [
+          "Configure the created-application data substitute for the current run.",
+          "Execute the account created application processing step.",
+          "Inspect the mapped creator scope and all supplied criteria.",
+          "Compare the results with the matching created applications or continuation."
+        ],
+        "test_id": "TC-UT-0038",
+        "verifies": [
+          "DOC-DETAIL_DESIGN-0001#item.38"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_ut/DOC-TEST_UT-0001.v1.json",
+    "id": "DOC-TEST_UT-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_UT",
+    "version": 1
+  }
+}

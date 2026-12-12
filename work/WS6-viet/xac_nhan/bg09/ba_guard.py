@@ -62,8 +62,12 @@ class GuardedLLM(adapter.CodexLLM):
             raise adapter.LLMError('Incomplete prior BA call needs reconciliation; no new model call')
         count = len(starts)
         if count >= 20:
-            HALT.write_text(json.dumps(dict(reason='BA feature cap reached',attempts=count,stage=STAGE),indent=2)+'\n')
-            raise adapter.LLMError('BG09 frozen BA cap: 20 calls per feature; stop and report Hoàng')
+            from detail_qa_resume import authorized_qa
+            allowed=(FEATURE=='algorand-sdk--v2indexerclient_paths' and STAGE=='detail'
+                     and authorized_qa(previous,tool_name))
+            if not allowed:
+                HALT.write_text(json.dumps(dict(reason='BA feature cap reached',attempts=count,stage=STAGE),indent=2)+'\n')
+                raise adapter.LLMError('BG09 frozen BA cap; stop and report Hoàng')
         call = count+1
         target = CALL_DIR/f'call-{call:02d}'
         target.mkdir(exist_ok=False)
@@ -147,4 +151,9 @@ class GuardedLLM(adapter.CodexLLM):
 
 if __name__ == '__main__':
     from qa_recovery import run_cli
+    if FEATURE=='algorand-sdk--v2indexerclient_paths' and STAGE=='detail':
+        from detail_qa_resume import run_cli as resume_detail, pending
+        if not pending():
+            raise RuntimeError('Detail continuation not at the authorized exact 20-call boundary')
+        raise SystemExit(resume_detail(adapter.cli.main,sys.argv[1:],lambda model:GuardedLLM(model)))
     raise SystemExit(run_cli(adapter.cli.main,sys.argv[1:],lambda model:GuardedLLM(model),FEATURE,STAGE))
