@@ -77,7 +77,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | **Xong 09/12.** RQ4 Hoàng duyệt 07/12; related work (#28), `README.md` gốc và `PLAN.md` mục 5 (#31) đã sửa; 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` ghi chú là bản cũ theo ý Hoàng (giữ nguyên bản đã trình bày) |
 | BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | **Xong 09/12.** `EXPERIMENTS.md` 28 dòng, `check_experiments.py` đạt; Duy đã đọc lại cột loại bằng chứng. Cập nhật 3 dòng BG-08, 09, 10 khi có kết quả |
 | BG-03 | P0 | Mục triết lý và phương pháp luận | Hiền | 11/12 | – | |
-| BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12 |
+| BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12. Nháp xong 11/12 (`work/WS7-duy/dong_gop.md`, số kiểm bằng `dong_gop_so.py`); chờ Hoàng xem câu chữ |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |
 | BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
 | BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12). Bảng hiện trạng xong 11/12 (Lưu, #40). Hình AS-IS chuyển từ Hào sang Lưu 11/12 (issue #41), xong 11/12 (#44), chờ Hào đối chiếu. Còn: mã hoá chủ đề, TO-BE (Hào) |
