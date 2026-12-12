@@ -4,30 +4,33 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 
 ## Sản phẩm
 
-| File | Việc | Ngày | Trạng thái | Phần dùng AI |
-|---|---|---|---|---|
-| `codebook.md` | 1 | 22/11–02/12 | Đã sửa theo góp ý anh Hoàng 23/11 (ca_loi, mau_thuan, ca ép lỗi bằng test double); thêm 2 luật mục 4.2, 4.5 (23/11); thêm luật mục 4.5 về kỳ vọng nói lại Examples (02/12, sau khi đo đồng thuận; giữ lại 07/12) | AI soạn nháp định nghĩa, ví dụ đề cử, thứ tự ưu tiên đề xuất. Thuỳ Anh tự quyết định nghĩa và quy tắc ưu tiên. |
-| `match_examples.py` | 1 | 22/11 | Xong | AI viết. Đối chiếu tự động ca UT của `tbl-cell-access` với bảng Examples. |
-| `review_tbl-cell-access.md` | 1 | 22/11 | Xong | Script sinh (`--review`). Bảng đặt từng ca UT cạnh dòng Examples để duyệt. |
-| `ut_codes.csv` (24 dòng `tbl-cell-access`) | 1 | 22/11 | Xong, Thuỳ Anh đã duyệt 24/24 (22/11) | Nhãn và lý do do AI đề xuất (`de_xuat_boi=ai`). Thuỳ Anh duyệt bằng cách so mẫu ca UT với dòng Examples trong `review_tbl-cell-access.md`, dựa trên kết quả đối chiếu tự động 24/24 của `match_examples.py`; đồng ý cả 24 nhãn. |
-| `ut_codes.csv` (62 dòng `txt-parfmt-props`, `v2indexerclient_paths`) | 2 | 23/11 | Thuỳ Anh đã duyệt 62/62 theo nhóm A, B (24/11) | Nhãn do AI đề xuất (`de_xuat_boi=ai`) bằng `propose_viec2.py`: 24 `lap_examples`, 38 `khong_kiem_duoc` (kiểm lệch đối tượng). Script tự dừng nếu một ca có giá trị kỳ vọng không có trong intake, hoặc có nhắc tới đường dẫn. |
-| `propose_viec2.py`, `make_review.py` | 2 | 23/11 | Xong | AI viết. Ghi nhãn đề xuất và sinh bảng duyệt. |
-| `ut_codes.csv` (329 dòng Aplus2) | 4 | 23–24/11 | Thuỳ Anh đã duyệt 329/329: nhóm C, D (24/11), nhóm E–H (25/11) | Nhãn do AI đề xuất bằng `propose_viec4.py`: 248 `lap_examples`, 69 `khong_kiem_duoc`, 11 `ca_bien`, 1 `mau_thuan`, 0 `ca_loi`. 18 ca đánh dấu `[ranh giới]` trong `ly_do`. Script tự dừng nếu thiếu ca, nếu ca *_paths nhắc tới đường dẫn, hoặc nếu ca `lap_examples` của python-docx có giá trị kỳ vọng không có trong intake. |
-| `propose_viec4.py`, `review_Aplus2.md` | 4 | 23–25/11 | Xong, đã đánh dấu đủ 329/329 | AI viết script và sinh bảng duyệt (`make_review.py Aplus2 --all`), 18 ca ranh giới xếp lên đầu. |
-| `review_tat_ca.md` | 1–4 | 25/11 | Xong | Script sinh (`make_review.py ALL --summary`). Gộp đủ 415 ca với nhãn, lý do và người duyệt; bảng tổng ở đầu file. |
-| `review_txt-parfmt-props.md`, `review_v2indexerclient_paths.md` | 2 | 23–24/11 | Xong, đã đánh dấu đủ 62/62 | Script sinh. Bảng đặt từng ca cạnh nhãn và lý do để duyệt. |
-| `tach_theo_nhan.py`, `ut_theo_nhan.md`, `ut_theo_nhan.csv` | 1–4 | 25/11 | Xong | AI viết script. Tách 415 ca theo 5 nhãn (khong_kiem_duoc 107, mau_thuan 1, ca_loi 0, ca_bien 11, lap_examples 296), kèm input, expected và lý do; không đổi nhãn. Có nhãn nên không gửi Hiền. |
-| `sample.py`, `recode_sample.csv`, `recode_sample_Aplus2.csv` | 3 | 23/11 | Xong. Đã gửi: pilot (10 ca) Hiền mã hoá lại, Aplus2 (41 ca) anh Hoàng mã hoá lại thay Hiền (`DECISIONS.md`, 02/12) | AI viết. Chọn 10% số ca, phân tầng theo feature, seed 20261118; mỗi feature lấy ceil(10%), ít nhất 1 ca (pilot 10/86, Aplus2 41/329). Loại 17 ca được nêu trong codebook vì Hiền đọc codebook khi mã hoá lại. File chỉ có `thi_nghiem,feature,test_id`, không kèm nhãn. **Đã gửi Hiền thì không chạy lại**, vì mẫu đổi khi codebook đổi. |
-| `agreement.py`, `agreement.md` | 3, 4 | 23/11, 02/12 | Xong. Pilot 10 ca (Hiền): trùng 9/10, kappa 0,80. Aplus2 41 ca (anh Hoàng mã hoá lại thay Hiền): trùng 33/41, kappa 0,58. Gộp 51 ca: trùng 42/51, kappa 0,63 | AI viết script. Đọc cả `work/WS2-hien/ut_recode.csv` và `work/WS1-hoang/recode_Aplus2/ut_recode_Aplus2.csv`; báo riêng từng phần và gộp, kèm KTC 95% bootstrap theo ca. Tính trên đủ 41 ca vì cả 41 đã được duyệt. |
-| `bg16_gui_hien.py`, `bg16_gui_hien.md`, `bg16_y_kien_hien.csv` | BG-16 | 07/12 | Gói gửi Hiền: 9 ca kèm đặc tả UT, hai nhãn, lý do, luật, kịch bản gốc; CSV có ý kiến Hiền điền ngày 08/12 | Script do AI hỗ trợ viết; nội dung lấy nguyên từ dữ liệu |
-| `agreement_thong_nhat.csv` | 3, 4, BG-16 | 02/12, 07/12 | Xong 08/12: Thuỳ Anh giữ nhãn cho 9/9 ca lệch, Hiền xét lại và đồng ý 9/9 (cột `hien_dong_y`, `y_kien_hien`). Theo góp ý Hiền, Thuỳ Anh sửa **lý do** (không sửa nhãn) của 2 ca `txt-parfmt-props` TC-UT-0002 và `api-open-document` TC-UT-0001 trong `ut_codes.csv`, vì hai scenario này không có Examples (08/12) | Thuỳ Anh quyết. Ngày 07/12 đã thử gán theo người mã hoá lại rồi quyết định giữ nhãn cũ. |
-| `ut_vs_aplus.py`, `ut_vs_aplus.md` | 5 | 02/12 | Xong phần nối và bảng mô tả; chờ Hiền xem | AI viết script. Cách chia nhóm instance do Thuỳ Anh chốt (02/12). Nối nhãn với kết quả A và A+ trên 58 instance (13 pilot, 45 mẫu vừa), nhóm instance theo nhãn của các ca UT được đưa. Chỉ mô tả, không kiểm định. |
-| `review_fail_causes.py`, `fail_causes_review.csv`, `review_fail_causes.md` | 6 | 02/12 | Xong, Thuỳ Anh đọc và chốt 02/12: đồng ý 73/73 | AI viết script đối chiếu lại từ dữ liệu gốc (không dùng `fail_causes.py` của Hiền): phạm vi 73/73 lượt trượt, bằng chứng khớp `exec.jsonl` 73/73, nhận dạng kiểu lỗi từ lỗi và code test. Đề xuất đồng ý 73/73, trong đó 6 ca ranh giới có ghi chú. |
-| `bao_cao/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 3–5 | 02/12 | Xong | AI soạn slide và lời nói theo yêu cầu "làm lại cho dễ hiểu". 3 slide cho báo cáo 02/12: câu hỏi và 5 nhãn; kết quả 415 ca và kappa; nối với kết quả A+. Số liệu lấy bằng `make_data.py` (dùng lại hàm của `agreement.py`, `ut_vs_aplus.py`). `m2/` giữ nguyên là slide M2. |
-| `kiem_lai.py`, `kiem_lai_ca_quan_trong.md` | 1–4 | 07/12 | Xong: Thuỳ Anh đọc lại 24/24 ca, đồng ý cả 24, không đổi nhãn (07/12) | AI viết script dựng phiếu 24 ca (không ghi đè khi đã có). Kết luận Đúng/Sai do Thuỳ Anh chốt; nhận xét do Thuỳ Anh viết, nhờ một công cụ AI khác chỉnh lại câu chữ. |
-| `bao_cao/rq4_viet_lai.md` | 4, 5 | 07/12 | Khung; Thuỳ Anh đang viết | AI dựng khung (ý cần nói và số dùng từ tệp nguồn). Phần bài viết do Thuỳ Anh tự viết, không dùng AI. |
-| `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong | AI viết script. Đọc số theo dự án của Codex/Sol từ Hình 3 bài Req2Test (toạ độ hình vector, kiểm bằng trung bình in trong bài: khớp 73,5% và 31,3%), so với nhánh A của nhóm. Kết quả: trên cùng 2 dự án bài gốc đạt KC 52,9%, nhóm 47,8% và 50,0%; 47,8% cao hơn 31,3% vì 2 dự án nhóm dùng thuộc 3 dự án dễ nhất. Cần `pdfplumber`. |
-| `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) | AI soạn slide và lời nói theo mẫu `work/WS5-luu/m2/`. Build: `cd m2 && python3 make_data.py && latexmk -xelatex slides.tex`. |
+| File | Việc | Ngày | Trạng thái |
+|---|---|---|---|
+| `codebook.md` | 1 | 22/11–02/12 | Đã sửa theo góp ý anh Hoàng 23/11 (ca_loi, mau_thuan, ca ép lỗi bằng test double); thêm 2 luật mục 4.2, 4.5 (23/11); thêm luật mục 4.5 về kỳ vọng nói lại Examples (02/12, sau khi đo đồng thuận; giữ lại 07/12) |
+| `match_examples.py` | 1 | 22/11 | Xong |
+| `review_tbl-cell-access.md` | 1 | 22/11 | Xong |
+| `ut_codes.csv` (24 dòng `tbl-cell-access`) | 1 | 22/11 | Xong, Thuỳ Anh đã duyệt 24/24 (22/11) |
+| `ut_codes.csv` (62 dòng `txt-parfmt-props`, `v2indexerclient_paths`) | 2 | 23/11 | Thuỳ Anh đã duyệt 62/62 theo nhóm A, B (24/11) |
+| `propose_viec2.py`, `make_review.py` | 2 | 23/11 | Xong |
+| `ut_codes.csv` (329 dòng Aplus2) | 4 | 23–24/11 | Thuỳ Anh đã duyệt 329/329: nhóm C, D (24/11), nhóm E–H (25/11) |
+| `propose_viec4.py`, `review_Aplus2.md` | 4 | 23–25/11 | Xong, đã đánh dấu đủ 329/329 |
+| `review_tat_ca.md` | 1–4 | 25/11 | Xong |
+| `review_txt-parfmt-props.md`, `review_v2indexerclient_paths.md` | 2 | 23–24/11 | Xong, đã đánh dấu đủ 62/62 |
+| `tach_theo_nhan.py`, `ut_theo_nhan.md`, `ut_theo_nhan.csv` | 1–4 | 25/11 | Xong |
+| `sample.py`, `recode_sample.csv`, `recode_sample_Aplus2.csv` | 3 | 23/11 | Xong. Đã gửi: pilot (10 ca) Hiền mã hoá lại, Aplus2 (41 ca) anh Hoàng mã hoá lại thay Hiền (`DECISIONS.md`, 02/12) |
+| `agreement.py`, `agreement.md` | 3, 4 | 23/11, 02/12 | Xong. Pilot 10 ca (Hiền): trùng 9/10, kappa 0,80. Aplus2 41 ca (anh Hoàng mã hoá lại thay Hiền): trùng 33/41, kappa 0,58. Gộp 51 ca: trùng 42/51, kappa 0,63 |
+| `bg16_gui_hien.py`, `bg16_gui_hien.md`, `bg16_y_kien_hien.csv` | BG-16 | 07/12 | Gói gửi Hiền: 9 ca kèm đặc tả UT, hai nhãn, lý do, luật, kịch bản gốc; CSV có ý kiến Hiền điền ngày 08/12 |
+| `agreement_thong_nhat.csv` | 3, 4, BG-16 | 02/12, 07/12 | Xong 08/12: Thuỳ Anh giữ nhãn cho 9/9 ca lệch, Hiền xét lại và đồng ý 9/9 (cột `hien_dong_y`, `y_kien_hien`). Theo góp ý Hiền, Thuỳ Anh sửa **lý do** (không sửa nhãn) của 2 ca `txt-parfmt-props` TC-UT-0002 và `api-open-document` TC-UT-0001 trong `ut_codes.csv`, vì hai scenario này không có Examples (08/12) |
+| `ut_vs_aplus.py`, `ut_vs_aplus.md` | 5 | 02/12 | Xong; số khớp bản làm thay của anh Hoàng (đối chiếu 12/12) |
+| `review_fail_causes.py`, `fail_causes_review.csv`, `review_fail_causes.md` | 6 | 02/12 | Xong, Thuỳ Anh đọc và chốt 02/12: đồng ý 73/73 |
+| `bao_cao/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 3–5 | 02/12 | Xong |
+| `kiem_lai.py`, `kiem_lai_ca_quan_trong.md` | 1–4 | 07/12 | Xong: Thuỳ Anh đọc lại 24/24 ca, đồng ý cả 24, không đổi nhãn (07/12) |
+| `bao_cao/ch5_1.md`, `bao_cao/ch6.md` | BG-11 | 12/12 | Nháp; Thuỳ Anh duyệt (hạn nháp 16/12) |
+| `bao_cao/so_lieu_chuong.py`, `bao_cao/so_lieu_chuong.md` | BG-11 | 12/12 | Xong |
+| `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
+| `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
+| `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
+| `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) |
 
 ## Đầu vào
 
@@ -95,10 +98,10 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 |---|---|
 | 1 · Codebook và 24 ca `tbl-cell-access` | Xong. Codebook đã sửa theo góp ý anh Hoàng (23/11); 24/24 ca đã duyệt |
 | 2 · 62 ca pilot còn lại | Xong. Pilot đã duyệt 86/86 |
-| 3 · Mẫu và đồng thuận | Xong. Kappa trước thống nhất: pilot 0,80, Aplus2 0,58, gộp 0,63 (`agreement.md`); 9 ca lệch Thuỳ Anh giữ nhãn, chờ người mã hoá lại xác nhận |
+| 3 · Mẫu và đồng thuận | Xong. Kappa trước thống nhất: pilot 0,80, Aplus2 0,58, gộp 0,63 (`agreement.md`); 9 ca lệch đã thống nhất với Hiền (08/12, Hiền đồng ý 9/9) |
 | 4 · 329 ca A+ mẫu vừa | Xong. Đã duyệt 329/329 |
-| 5 · Nối nhãn với kết quả A+ | Xong phần nối và bảng mô tả (`ut_vs_aplus.md`, 02/12); chờ Hiền xem |
-| 6 · Rà soát bảng nguyên nhân của Hiền | Xong (02/12). Đồng ý 73/73 nhãn của Hiền, 6 ca ranh giới có ghi chú |
+| 5 · Nối nhãn với kết quả A+ | Xong (`ut_vs_aplus.md`, 02/12). Đối chiếu 12/12 với bản làm thay của anh Hoàng (`work/WS1-hoang/thay-thuyanh/ut_vs_aplus.md`, script riêng): số khớp ở mọi nhóm (4 instance có ca biên KC 50% → 50%; 7 instance chỉ có ca không kiểm được KC 71% → 43%; cả 45 instance KC 47% → 47%, Pass 81% → 79%) |
+| 6 · Rà soát bảng nguyên nhân của Hiền | Xong (02/12). Đồng ý 73/73 nhãn của Hiền, 6 ca ranh giới có ghi chú. Hiền đã trả lời 2 điểm (07/12, `work/WS2-hien/fail_causes.md`): ranh giới `goi_sai_api`/`sai_gia_tri_ky_vong` đã ghi; `Aplus2r2` để ngoài phạm vi theo BG-05 |
 | 7 · Slide M2 | Xong, ở `m2/` |
 
 ## Ai làm gì
@@ -143,14 +146,17 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 |---|---|---|
 | BG-16 | Thống nhất 9 ca lệch, báo κ trước và sau | `agreement.md` có bảng trước/sau; **Xong 08/12.** Trước thống nhất 9 ca lệch, κ 0,632 (số dùng trong báo cáo); Hiền đồng ý 9/9 nhãn của Thuỳ Anh, sau thống nhất 0 ca lệch |
 | BG-17 | Đối chiếu KC theo dự án với bài gốc | Xong (`doi_chieu_bai_goc.md`) |
-| BG-06 | Đọc một nửa số bài mới | Chờ Hiền chia bài |
-| BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | Thuỳ Anh viết; khung ở `bao_cao/rq4_viet_lai.md` |
+| BG-06 | Đọc một nửa số bài mới | Hiền chia 6 bài (12/12); ghi chú ở `bg06_doc_bai.md`, gửi Hiền 13/12 |
+| BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | Nháp xong 12/12 ở `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Thuỳ Anh duyệt trước 16/12, gửi Hiền ghép 5.1.3 |
 | BG-15 | Tự ghi vai trò CRediT | Gợi ý ở mục "Đóng góp" |
 | BG-19 | Slide và lời nói phần mình | Có `bao_cao/`; chỉnh khi có lịch |
 
 ## Việc chưa làm được
 
-- Thuỳ Anh tự viết phần RQ4 vào `bao_cao/rq4_viet_lai.md` (khung có sẵn ý và số) và lời thuyết trình; (đã xong 07/12: tự đọc lại 24 ca quan trọng trong `kiem_lai_ca_quan_trong.md`, đồng ý 24/24). Phần RQ4 do Thuỳ Anh tự viết, không dùng AI.
-- Việc 3–4: báo Hiền và anh Hoàng luật 4.5 và lý do giữ nhãn 9 ca lệch (`agreement_thong_nhat.csv`), xin hai người xác nhận.
-- Việc 5: chờ Hiền xem lại `ut_vs_aplus.md` (việc chung). Chỉ 4/58 instance được đưa ca biên nên bảng chỉ để mô tả.
-- Việc 6: chờ Hiền trả lời 2 điểm: ranh giới giữa `goi_sai_api` và `sai_gia_tri_ky_vong` (2 ca thứ tự tham số URL), và có thêm lượt `Aplus2r2` vào phạm vi hay không.
+- Thuỳ Anh duyệt nháp chương 5.1 (mục 5.1.3, 5.1.5) và chương 6 trong `bao_cao/`; chốt vị trí mục 5.1.5 với Hiền; lời thuyết trình (đã xong 07/12: tự đọc lại 24 ca quan trọng trong `kiem_lai_ca_quan_trong.md`, đồng ý 24/24).
+
+## Phần AI làm
+
+- Viết các script (`*.py`) và sinh bảng duyệt, bảng số.
+- Đề xuất nhãn ban đầu cho 415 ca UT; Thuỳ Anh duyệt và chốt.
+- Soạn slide, nháp chương 5.1 (mục 5.1.3, 5.1.5) và chương 6 (phần A+, đặc tả UT), câu tóm tắt 6 bài BG-06; Thuỳ Anh duyệt.
