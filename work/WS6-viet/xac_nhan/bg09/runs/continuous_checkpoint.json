@@ -1,17 +1,29 @@
 {
-  "status": "waiting_receipts",
-  "timestamp": "2026-12-12T18:53:24.166950+00:00",
+  "status": "running_model_job",
+  "timestamp": "2026-12-12T18:54:04.515588+00:00",
   "pid": 3137403,
+  "job": {
+    "job_id": "algorand-sdk-b01-gates-g2",
+    "batch": "algorand-sdk-b01",
+    "arm": "gates",
+    "stage": "g2",
+    "ids": [
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:25",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:290",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:238"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b01-gates-g2.tasks.jsonl",
+    "task_sha256": "f2e18b1bd9a98f9488c445a25e7f8fdf75b2f16b0ec0fabe53d142f12269b0c9",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b01-gates-g2"
+  },
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
     "python-docx-b03": "both_arms_locked",
     "python-docx-b04": "both_arms_locked",
-    "algorand-sdk-b01": "waiting_G2",
-    "algorand-sdk-b02": "waiting_G2",
-    "algorand-sdk-b03": "waiting_G2",
-    "algorand-sdk-b04": "waiting_G2"
-  },
-  "feature_errors": {},
-  "batch_errors": {}
+    "algorand-sdk-b01": "ready_G2_repair",
+    "algorand-sdk-b02": "waiting_G4",
+    "algorand-sdk-b03": "ready_G2_repair",
+    "algorand-sdk-b04": "ready_G2_repair"
+  }
 }
