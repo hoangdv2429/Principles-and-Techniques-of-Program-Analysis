@@ -1,0 +1,57 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g2",
+  "point": "after-g2",
+  "batch": "algorand-sdk-b03",
+  "project": "algorand-sdk",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-algorand-sdk-b03-gates-after-g2-g2-20261212",
+  "instances": [
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature:171"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-g2-repair-check.jsonl",
+    "sha256": "37064b10d5c56b3f90a300674e5d2df62fb74bc389a836fc2a077b36a3ea31ac"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b03-g2-after-g2.ids",
+    "sha256": "a1262f4f0471331bc4d501e6bca32c2171d2fd98e38a4b1f2039ac42ffcab73b"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b03-static-after-g2.jsonl",
+    "sha256": "5aedfd71e63d6f25dadf9df04804bc189ed975284bb436e9c32066187c7a3125"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/algorand-sdk-b03-static-after-g2.jsonl",
+    "sha256": "8bafc35ce27c94e0fe58357502448616d3526fb76fdc454837e830ae744dd860"
+  },
+  "metrics": "exec",
+  "sandbox_timeout_seconds": 600,
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-g2-repair-check.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b03-g2-after-g2.ids",
+    "--run-id",
+    "BG09-algorand-sdk-b03-gates-after-g2-g2-20261212",
+    "--metrics",
+    "exec"
+  ]
+}

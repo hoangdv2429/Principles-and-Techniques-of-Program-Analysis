@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T18:57:46.380658+00:00",
+  "timestamp": "2026-12-12T18:59:37.941889+00:00",
   "BA_complete": 13,
   "BA_total": 14,
   "features": {
@@ -219,7 +219,7 @@
         "gates": 4,
         "control": 0
       },
-      "status": "ready_G2_repair"
+      "status": "waiting_G2_recheck"
     },
     "algorand-sdk-b04": {
       "initial": {
@@ -230,18 +230,18 @@
     }
   },
   "quota": {
-    "timestamp": "2026-12-12T18:57:43.098Z",
-    "source": "codex-home/sessions/2026/12/12/rollout-2026-12-12T18-56-47-01a26b9d-674d-7be1-bc34-25bfe3fa8f68.jsonl",
+    "timestamp": "2026-12-12T18:59:35.454Z",
+    "source": "codex-home/sessions/2026/12/12/rollout-2026-12-12T18-57-55-01a26b9e-7121-7163-a361-49a6e4c3fd6e.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 40.0,
+        "used_percent": 42.0,
         "window_minutes": 300,
         "resets_at": 1797104830
       },
       "secondary": {
-        "used_percent": 6.0,
+        "used_percent": 7.0,
         "window_minutes": 10080,
         "resets_at": 1797691630
       },
@@ -257,7 +257,7 @@
     }
   },
   "repairs": {
-    "g2": 4,
+    "g2": 5,
     "g4": 10
   }
 }
