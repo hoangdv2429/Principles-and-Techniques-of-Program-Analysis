@@ -1,6 +1,6 @@
 # BG-07 · Đối chiếu hình AS-IS của Lưu với TO-BE và bảng mã hoá
 
-Người làm: Đoàn Chính Hào · 11/12/2026 · AI (Claude Code) soạn bảng đối chiếu theo yêu cầu của Hào; Hào duyệt.
+Người làm: Đoàn Chính Hào · 11/12/2026, mục 3 ngày 12/12/2026 · AI (Claude Code) soạn bảng đối chiếu theo yêu cầu của Hào; Hào duyệt.
 
 **Vì sao có file này.** Ngày 11/12, Hoàng chuyển hình AS-IS từ Hào sang Lưu (`DECISIONS.md` 11/12, issue #41). Lưu đã làm xong `work/WS5-luu/hien_trang/as_is.md` (#44). Phần của Hào là đối chiếu hình đó với hình TO-BE ([`to_be.md`](to_be.md)) và bảng mã hoá ([`ma_hoa_chu_de.md`](ma_hoa_chu_de.md)). Issue #41 chỉ đóng khi việc đối chiếu xong (`BAN_GIAO.md` BG-07).
 
@@ -50,15 +50,25 @@ Các đơn vị biên bản mà hình AS-IS dựa vào (phụ lục của [`ma_h
 | Ưu tiên làm được trước | U26 |
 | Bước từ yêu cầu tới UT code không ghi trong buổi | U17 |
 
-**Phần chờ Hào:** sau khi duyệt xong mã, kiểm từng chủ đề ở Bảng 3 có đơn vị nào thuộc AS-IS:
-- nếu có thì chủ đề đó phải hiện ra được trên hình hoặc bảng của Lưu;
-- nếu không hiện được thì ghi vào đây để báo Lưu.
+**Đối chiếu chủ đề (Bảng 3 của `ma_hoa_chu_de.md`) với AS-IS của Lưu** (12/12/2026). Với mỗi chủ đề: đơn vị nào nói về quy trình hiện tại, và ý đó có hiện trên hình, bảng các bước hay phần bối cảnh của Lưu không. Số liệu (công sức, tỷ lệ sửa, số dự án) thuộc bảng hiện trạng của Lưu (`work/WS5-luu/hien_trang/`), không cần vẽ.
 
-AI không làm phần này, vì nó phụ thuộc mã do Hào gán.
+| Chủ đề | Đơn vị thuộc AS-IS | Có trong AS-IS của Lưu? | Ghi chú |
+|---|---|---|---|
+| T1 Viết UT tốn công, chỉ có ước lượng | U18 (ai làm); U03, U04, U13, U14 là số liệu | có: bước 6 "người làm kết hợp với AI" | Công sức nằm ở bảng hiện trạng của Lưu, không vẽ |
+| T2 Chất lượng UT được kiểm qua luồng review của người | U20, U21; U05, U15 là số liệu; U23, U24 thuộc TO-BE | có: khung "Vòng review mỗi tài liệu", câu "không có bước kiểm riêng" | Thứ tự BA lead → TL → khách hàng lấy từ slide 4, Lưu đã tách nguồn. U23, U24 đã ở TO-BE |
+| T3 Lỗi lọt là ca biên và lệch nghiệp vụ, chưa đo | U06, U07 (vòng IT/ST bổ sung ngược vào UT); U16 là số liệu | không vẽ; Lưu ghi ở "Điểm chưa rõ", để Hào quyết | Theo §2 dòng "Vòng lỗi IT/ST": đề xuất không vẽ vào hình nào, giữ ở chữ chương 1 mục 1.4 và giới hạn trong `to_be.md` *[Hào quyết]* |
+| T4 Chưa có tiêu chí tin test do AI sinh | U09, U10 (hiện dựa vào chạy đạt và độ phủ) | không | Ngoài nguồn issue #41 cho Lưu (§4, §6). Đã có ở bảng "So với AS-IS" của `to_be.md`. Không cần Lưu sửa |
+| T5 Đưa vào quy trình phụ thuộc khách hàng và ưu tiên hiện tại | U26; U25 và U11 thuộc TO-BE và chi phí | có: phần "Bối cảnh", ý đầu | U25 đã ở bảng TO-BE (nghiệm thu) |
+| T6 Công cụ trong quy trình hiện tại | U19, U08; U12 là số liệu | có: bảng các bước, bước 6 và đoạn dưới bảng (U19); mũi tên review từ DD (U08) | Lưu ghi rõ biên bản kể công cụ chung cho quy trình, không gắn từng bước |
 
-- [ ] Hào duyệt xong mã (phụ lục, Bảng 2), Bảng 3 có nháp.
-- [ ] Đối chiếu chủ đề với AS-IS, ghi kết quả vào đây.
-- [ ] Báo Lưu những điểm cần sửa (nếu có); báo Hoàng để đóng issue #41.
+Đơn vị không mã hoá U17 ("các bước … không ghi trong buổi này") khớp với cách Lưu lấy các bước từ slide và ghi nguồn là slide.
+
+**Kết luận phần 3:** 4 trong 6 chủ đề có ý về quy trình hiện tại hiện trên hình hoặc bảng của Lưu (T1, T2, T5, T6). T4 nằm ngoài nguồn của Lưu và đã có ở TO-BE. T3 chờ Hào quyết vòng IT/ST, không đòi Lưu sửa. **Không có điểm nào cần Lưu sửa.**
+
+- [x] Hào duyệt xong mã (phụ lục, Bảng 2, Bảng 3), 12/12.
+- [x] Đối chiếu chủ đề với AS-IS, ghi kết quả vào đây (12/12).
+- [ ] Hào quyết vòng IT/ST (T3).
+- [ ] Báo Hoàng để đóng issue #41.
 
 ## 4. Điểm chưa rõ của Lưu và câu hỏi bổ sung
 

@@ -82,7 +82,7 @@ Hào duyệt 12/12/2026. Mỗi mã thuộc đúng một chủ đề; "Số đo�
 - [x] Hào duyệt Bảng 1 và từng mã định trước (cột "Duyệt"), 12/12.
 - [x] (12/12) Hào duyệt và sửa tay từng mã AI đề xuất ở phụ lục (cột "Hào duyệt": `ok`, hoặc ghi mã khác, hoặc `bỏ`) và 3 mã `M_` ở Bảng 2. Sau đó AI điền cột "Đơn vị", "Ai nói" của Bảng 2 và soạn nháp Bảng 3, Hào duyệt.
 - [ ] Hoàng hoặc Duy ghi việc đổi cách gán mã vào `DECISIONS.md`.
-- [ ] Đối chiếu Bảng 3 với hình AS-IS của Lưu (`work/WS5-luu/hien_trang/as_is.md`) và TO-BE (`to_be.md`); ghi kết quả ở mục 3 của `doi_chieu_as_is.md` (điều kiện đóng issue #41).
+- [x] (12/12) Đối chiếu Bảng 3 với hình AS-IS của Lưu (`work/WS5-luu/hien_trang/as_is.md`) và TO-BE (`to_be.md`); ghi kết quả ở mục 3 của `doi_chieu_as_is.md` (điều kiện đóng issue #41).
 - [ ] Số liệu hiện trạng là việc của Lưu (`work/WS5-luu/hien_trang/`); ở đây chỉ trích dẫn, không đếm lại.
 
 ## Phụ lục. Đơn vị mã hoá (biên bản tách theo ý)
