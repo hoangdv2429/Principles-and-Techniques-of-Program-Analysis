@@ -1,0 +1,16 @@
+{
+  "job_id": "algorand-sdk-b02-control-initial",
+  "batch": "algorand-sdk-b02",
+  "arm": "control",
+  "stage": "initial",
+  "ids": [
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:219",
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature:204",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:185",
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:15"
+  ],
+  "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b02-control-initial.tasks.jsonl",
+  "task_sha256": "f68bdce8e42d5e0fc37aec63c8616ede9582c35d17b49a4d522d0b35a54ada1f",
+  "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b02-control-initial"
+}

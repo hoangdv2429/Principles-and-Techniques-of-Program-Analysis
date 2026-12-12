@@ -1,19 +1,30 @@
 {
-  "status": "no_remaining_legal_model_job",
-  "timestamp": "2026-12-11T05:09:37.614857+00:00",
-  "pid": 2982976,
+  "status": "running_model_job",
+  "timestamp": "2026-12-12T14:52:02.451081+00:00",
+  "pid": 3137403,
+  "job": {
+    "job_id": "algorand-sdk-b01-gates-initial",
+    "batch": "algorand-sdk-b01",
+    "arm": "gates",
+    "stage": "initial",
+    "ids": [
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:25",
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:45",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:290",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:238"
+    ],
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b01-gates-initial.tasks.jsonl",
+    "task_sha256": "2bb865e174a813430049ffb3e8bb3ada8a83e1d0e00e52e28d9a7fcb220c05ed",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b01-gates-initial"
+  },
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
     "python-docx-b03": "both_arms_locked",
     "python-docx-b04": "both_arms_locked",
-    "algorand-sdk-b01": "waiting_BA",
-    "algorand-sdk-b02": "waiting_BA",
-    "algorand-sdk-b03": "waiting_BA",
-    "algorand-sdk-b04": "waiting_BA"
-  },
-  "feature_errors": {
-    "algorand-sdk--v2indexerclient_paths": "BA feature reached frozen 20-call cap: algorand-sdk--v2indexerclient_paths"
-  },
-  "batch_errors": {}
+    "algorand-sdk-b01": "ready_initial",
+    "algorand-sdk-b02": "ready_initial",
+    "algorand-sdk-b03": "ready_initial",
+    "algorand-sdk-b04": "ready_initial"
+  }
 }

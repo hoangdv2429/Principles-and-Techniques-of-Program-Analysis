@@ -1,0 +1,23 @@
+{
+  "owner": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7622784995",
+  "run": "RUN-0004",
+  "round": 1,
+  "checkpoint_sha256": "64f968523814a4b114908b2b73453396a00d939a71e0013ecfd48268090d7be0",
+  "draft_hashes": {
+    "19": "ff724ff9b4863715f187f7726a687deaa3b91f85a0fae625e34d131d55119cfd",
+    "20": "e2f5cac0185393ce621342bd87926c8473bd63225c30f2711eebce3ec67c2fd2"
+  },
+  "archive_sha256": "767731c5e6835fe4140c8195a3e2aef5a15697196907003b8a208268f65011c1",
+  "physical_calls_before": 20,
+  "valid_calls_before": 18,
+  "quarantined_calls": [
+    4,
+    5
+  ],
+  "quarantined_tokens": 83456,
+  "next_tools": [
+    "submit_qa_report",
+    "submit_qa_report"
+  ],
+  "note": "Native checkpoint after gates, before QA; continue same round; no writers. Physical costs include every call."
+}

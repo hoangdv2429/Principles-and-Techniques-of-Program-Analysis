@@ -1,0 +1,1256 @@
+{
+  "content": {
+    "items": [
+      {
+        "description": "Users shall be able to look up balances for a specified asset.",
+        "item_id": "DOC-BRD-0001#item.1",
+        "kb_citations": [],
+        "requirement_id": "REQ-0001",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L12-L12",
+        "status": "active",
+        "title": "Asset balance lookup"
+      },
+      {
+        "description": "Users shall be able to limit the number of asset balance results.",
+        "item_id": "DOC-BRD-0001#item.2",
+        "kb_citations": [],
+        "requirement_id": "REQ-0002",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L12-L12",
+        "status": "active",
+        "title": "Asset balance result limit"
+      },
+      {
+        "description": "Users shall be able to filter asset balances by a lower currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.3",
+        "kb_citations": [],
+        "requirement_id": "REQ-0003",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L12-L12",
+        "status": "active",
+        "title": "Asset balance lower amount filter"
+      },
+      {
+        "description": "Users shall be able to filter asset balances by an upper currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.4",
+        "kb_citations": [],
+        "requirement_id": "REQ-0004",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L12-L12",
+        "status": "active",
+        "title": "Asset balance upper amount filter"
+      },
+      {
+        "description": "Users shall be able to look up transactions for a specified asset.",
+        "item_id": "DOC-BRD-0001#item.5",
+        "kb_citations": [],
+        "requirement_id": "REQ-0005",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction lookup"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by a note prefix.",
+        "item_id": "DOC-BRD-0001#item.6",
+        "kb_citations": [],
+        "requirement_id": "REQ-0006",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction note filter"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by transaction type.",
+        "item_id": "DOC-BRD-0001#item.7",
+        "kb_citations": [],
+        "requirement_id": "REQ-0007",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction type filter"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by signature type.",
+        "item_id": "DOC-BRD-0001#item.8",
+        "kb_citations": [],
+        "requirement_id": "REQ-0008",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction signature filter"
+      },
+      {
+        "description": "Users shall be able to find an asset's transaction by its transaction identifier.",
+        "item_id": "DOC-BRD-0001#item.9",
+        "kb_citations": [],
+        "requirement_id": "REQ-0009",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction identifier filter"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by an exact round.",
+        "item_id": "DOC-BRD-0001#item.10",
+        "kb_citations": [],
+        "requirement_id": "REQ-0010",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction round filter"
+      },
+      {
+        "description": "Users shall be able to restrict an asset's transactions using a minimum round.",
+        "item_id": "DOC-BRD-0001#item.11",
+        "kb_citations": [],
+        "requirement_id": "REQ-0011",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction minimum round"
+      },
+      {
+        "description": "Users shall be able to restrict an asset's transactions using a maximum round.",
+        "item_id": "DOC-BRD-0001#item.12",
+        "kb_citations": [],
+        "requirement_id": "REQ-0012",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction maximum round"
+      },
+      {
+        "description": "Users shall be able to limit the number of asset transaction results.",
+        "item_id": "DOC-BRD-0001#item.13",
+        "kb_citations": [],
+        "requirement_id": "REQ-0013",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction result limit"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions to those before a specified time.",
+        "item_id": "DOC-BRD-0001#item.14",
+        "kb_citations": [],
+        "requirement_id": "REQ-0014",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction upper time bound"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions to those after a specified time.",
+        "item_id": "DOC-BRD-0001#item.15",
+        "kb_citations": [],
+        "requirement_id": "REQ-0015",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction lower time bound"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by a lower currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.16",
+        "kb_citations": [],
+        "requirement_id": "REQ-0016",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction lower amount filter"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by an upper currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.17",
+        "kb_citations": [],
+        "requirement_id": "REQ-0017",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction upper amount filter"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by an address.",
+        "item_id": "DOC-BRD-0001#item.18",
+        "kb_citations": [],
+        "requirement_id": "REQ-0018",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L23-L23",
+        "status": "active",
+        "title": "Asset transaction address filter"
+      },
+      {
+        "description": "Users shall be able to filter an asset's transactions by address role, including the sender role.",
+        "item_id": "DOC-BRD-0001#item.19",
+        "kb_citations": [],
+        "requirement_id": "REQ-0019",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L30-L30",
+        "status": "active",
+        "title": "Asset transaction address role"
+      },
+      {
+        "description": "Users shall be able to look up transactions for a specified account.",
+        "item_id": "DOC-BRD-0001#item.20",
+        "kb_citations": [],
+        "requirement_id": "REQ-0020",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction lookup"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by a note prefix.",
+        "item_id": "DOC-BRD-0001#item.21",
+        "kb_citations": [],
+        "requirement_id": "REQ-0021",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction note filter"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by transaction type.",
+        "item_id": "DOC-BRD-0001#item.22",
+        "kb_citations": [],
+        "requirement_id": "REQ-0022",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction type filter"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by signature type.",
+        "item_id": "DOC-BRD-0001#item.23",
+        "kb_citations": [],
+        "requirement_id": "REQ-0023",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction signature filter"
+      },
+      {
+        "description": "Users shall be able to find an account's transaction by its transaction identifier.",
+        "item_id": "DOC-BRD-0001#item.24",
+        "kb_citations": [],
+        "requirement_id": "REQ-0024",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction identifier filter"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by an exact round.",
+        "item_id": "DOC-BRD-0001#item.25",
+        "kb_citations": [],
+        "requirement_id": "REQ-0025",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction round filter"
+      },
+      {
+        "description": "Users shall be able to restrict an account's transactions using a minimum round.",
+        "item_id": "DOC-BRD-0001#item.26",
+        "kb_citations": [],
+        "requirement_id": "REQ-0026",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction minimum round"
+      },
+      {
+        "description": "Users shall be able to restrict an account's transactions using a maximum round.",
+        "item_id": "DOC-BRD-0001#item.27",
+        "kb_citations": [],
+        "requirement_id": "REQ-0027",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction maximum round"
+      },
+      {
+        "description": "Users shall be able to limit the number of account transaction results.",
+        "item_id": "DOC-BRD-0001#item.28",
+        "kb_citations": [],
+        "requirement_id": "REQ-0028",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction result limit"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions to those before a specified time.",
+        "item_id": "DOC-BRD-0001#item.29",
+        "kb_citations": [],
+        "requirement_id": "REQ-0029",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction upper time bound"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions to those after a specified time.",
+        "item_id": "DOC-BRD-0001#item.30",
+        "kb_citations": [],
+        "requirement_id": "REQ-0030",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction lower time bound"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by a lower currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.31",
+        "kb_citations": [],
+        "requirement_id": "REQ-0031",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction lower amount filter"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by an upper currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.32",
+        "kb_citations": [],
+        "requirement_id": "REQ-0032",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction upper amount filter"
+      },
+      {
+        "description": "Users shall be able to filter an account's transactions by asset.",
+        "item_id": "DOC-BRD-0001#item.33",
+        "kb_citations": [],
+        "requirement_id": "REQ-0033",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L46-L46",
+        "status": "active",
+        "title": "Account transaction asset filter"
+      },
+      {
+        "description": "Users shall be able to look up a block by round.",
+        "item_id": "DOC-BRD-0001#item.34",
+        "kb_citations": [],
+        "requirement_id": "REQ-0034",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L67-L67",
+        "status": "active",
+        "title": "Block lookup"
+      },
+      {
+        "description": "Users shall be able to look up a specified account.",
+        "item_id": "DOC-BRD-0001#item.35",
+        "kb_citations": [],
+        "requirement_id": "REQ-0035",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L75-L75",
+        "status": "active",
+        "title": "Account lookup"
+      },
+      {
+        "description": "Users shall be able to look up an account at a specified round.",
+        "item_id": "DOC-BRD-0001#item.36",
+        "kb_citations": [],
+        "requirement_id": "REQ-0036",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L75-L75",
+        "status": "active",
+        "title": "Historical account lookup"
+      },
+      {
+        "description": "Users shall be able to look up a specified asset.",
+        "item_id": "DOC-BRD-0001#item.37",
+        "kb_citations": [],
+        "requirement_id": "REQ-0037",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L84-L84",
+        "status": "active",
+        "title": "Asset lookup"
+      },
+      {
+        "description": "Users shall be able to search accounts without supplying a nonzero numeric filter.",
+        "item_id": "DOC-BRD-0001#item.38",
+        "kb_citations": [],
+        "requirement_id": "REQ-0038",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L95-L96",
+        "status": "active",
+        "title": "Account search"
+      },
+      {
+        "description": "Users shall be able to search accounts by asset.",
+        "item_id": "DOC-BRD-0001#item.39",
+        "kb_citations": [],
+        "requirement_id": "REQ-0039",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L92-L92",
+        "status": "active",
+        "title": "Account search asset filter"
+      },
+      {
+        "description": "Users shall be able to limit the number of account search results.",
+        "item_id": "DOC-BRD-0001#item.40",
+        "kb_citations": [],
+        "requirement_id": "REQ-0040",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L92-L92",
+        "status": "active",
+        "title": "Account search result limit"
+      },
+      {
+        "description": "Users shall be able to search accounts using a lower currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.41",
+        "kb_citations": [],
+        "requirement_id": "REQ-0041",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L92-L92",
+        "status": "active",
+        "title": "Account search lower amount filter"
+      },
+      {
+        "description": "Users shall be able to search accounts using an upper currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.42",
+        "kb_citations": [],
+        "requirement_id": "REQ-0042",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L92-L92",
+        "status": "active",
+        "title": "Account search upper amount filter"
+      },
+      {
+        "description": "Users shall be able to search accounts at a specified round.",
+        "item_id": "DOC-BRD-0001#item.43",
+        "kb_citations": [],
+        "requirement_id": "REQ-0043",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L92-L92",
+        "status": "active",
+        "title": "Account search round"
+      },
+      {
+        "description": "Users shall be able to choose whether to restrict account searches to online accounts.",
+        "item_id": "DOC-BRD-0001#item.44",
+        "kb_citations": [],
+        "requirement_id": "REQ-0044",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L105-L110",
+        "status": "active",
+        "title": "Online account search"
+      },
+      {
+        "description": "Users shall be able to search transactions without specifying an account or asset.",
+        "item_id": "DOC-BRD-0001#item.45",
+        "kb_citations": [],
+        "requirement_id": "REQ-0045",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L117-L118",
+        "status": "active",
+        "title": "Transaction search"
+      },
+      {
+        "description": "Users shall be able to search transactions by account.",
+        "item_id": "DOC-BRD-0001#item.46",
+        "kb_citations": [],
+        "requirement_id": "REQ-0046",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search account filter"
+      },
+      {
+        "description": "Users shall be able to search transactions by a note prefix.",
+        "item_id": "DOC-BRD-0001#item.47",
+        "kb_citations": [],
+        "requirement_id": "REQ-0047",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search note filter"
+      },
+      {
+        "description": "Users shall be able to search transactions by transaction type.",
+        "item_id": "DOC-BRD-0001#item.48",
+        "kb_citations": [],
+        "requirement_id": "REQ-0048",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search type filter"
+      },
+      {
+        "description": "Users shall be able to search transactions by signature type.",
+        "item_id": "DOC-BRD-0001#item.49",
+        "kb_citations": [],
+        "requirement_id": "REQ-0049",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search signature filter"
+      },
+      {
+        "description": "Users shall be able to search for a transaction by its identifier.",
+        "item_id": "DOC-BRD-0001#item.50",
+        "kb_citations": [],
+        "requirement_id": "REQ-0050",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search identifier filter"
+      },
+      {
+        "description": "Users shall be able to search transactions by an exact round.",
+        "item_id": "DOC-BRD-0001#item.51",
+        "kb_citations": [],
+        "requirement_id": "REQ-0051",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search round filter"
+      },
+      {
+        "description": "Users shall be able to search transactions using a minimum round.",
+        "item_id": "DOC-BRD-0001#item.52",
+        "kb_citations": [],
+        "requirement_id": "REQ-0052",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search minimum round"
+      },
+      {
+        "description": "Users shall be able to search transactions using a maximum round.",
+        "item_id": "DOC-BRD-0001#item.53",
+        "kb_citations": [],
+        "requirement_id": "REQ-0053",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search maximum round"
+      },
+      {
+        "description": "Users shall be able to limit the number of transaction search results.",
+        "item_id": "DOC-BRD-0001#item.54",
+        "kb_citations": [],
+        "requirement_id": "REQ-0054",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search result limit"
+      },
+      {
+        "description": "Users shall be able to search for transactions before a specified time.",
+        "item_id": "DOC-BRD-0001#item.55",
+        "kb_citations": [],
+        "requirement_id": "REQ-0055",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search upper time bound"
+      },
+      {
+        "description": "Users shall be able to search for transactions after a specified time.",
+        "item_id": "DOC-BRD-0001#item.56",
+        "kb_citations": [],
+        "requirement_id": "REQ-0056",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search lower time bound"
+      },
+      {
+        "description": "Users shall be able to search transactions using a lower currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.57",
+        "kb_citations": [],
+        "requirement_id": "REQ-0057",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search lower amount filter"
+      },
+      {
+        "description": "Users shall be able to search transactions using an upper currency amount bound.",
+        "item_id": "DOC-BRD-0001#item.58",
+        "kb_citations": [],
+        "requirement_id": "REQ-0058",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search upper amount filter"
+      },
+      {
+        "description": "Users shall be able to search transactions by asset.",
+        "item_id": "DOC-BRD-0001#item.59",
+        "kb_citations": [],
+        "requirement_id": "REQ-0059",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search asset filter"
+      },
+      {
+        "description": "Users shall be able to search transactions by address role, including the sender role.",
+        "item_id": "DOC-BRD-0001#item.60",
+        "kb_citations": [],
+        "requirement_id": "REQ-0060",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L120-L120",
+        "status": "active",
+        "title": "Transaction search address role"
+      },
+      {
+        "description": "Users shall be able to exclude close-to matches from transaction searches.",
+        "item_id": "DOC-BRD-0001#item.61",
+        "kb_citations": [],
+        "requirement_id": "REQ-0061",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L126-L126",
+        "status": "active",
+        "title": "Transaction search close-to exclusion"
+      },
+      {
+        "description": "Users shall be able to search transactions by group identifier.",
+        "item_id": "DOC-BRD-0001#item.62",
+        "kb_citations": [],
+        "requirement_id": "REQ-0062",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L114-L114",
+        "status": "active",
+        "title": "Transaction search group filter"
+      },
+      {
+        "description": "Users shall be able to search block headers.",
+        "item_id": "DOC-BRD-0001#item.63",
+        "kb_citations": [],
+        "requirement_id": "REQ-0063",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header search"
+      },
+      {
+        "description": "Users shall be able to search block headers using a minimum round.",
+        "item_id": "DOC-BRD-0001#item.64",
+        "kb_citations": [],
+        "requirement_id": "REQ-0064",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header minimum round"
+      },
+      {
+        "description": "Users shall be able to search block headers using a maximum round.",
+        "item_id": "DOC-BRD-0001#item.65",
+        "kb_citations": [],
+        "requirement_id": "REQ-0065",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header maximum round"
+      },
+      {
+        "description": "Users shall be able to limit the number of block header search results.",
+        "item_id": "DOC-BRD-0001#item.66",
+        "kb_citations": [],
+        "requirement_id": "REQ-0066",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header result limit"
+      },
+      {
+        "description": "Users shall be able to continue a block header search using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.67",
+        "kb_citations": [],
+        "requirement_id": "REQ-0067",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header pagination"
+      },
+      {
+        "description": "Users shall be able to search block headers before a specified time.",
+        "item_id": "DOC-BRD-0001#item.68",
+        "kb_citations": [],
+        "requirement_id": "REQ-0068",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header upper time bound"
+      },
+      {
+        "description": "Users shall be able to search block headers after a specified time.",
+        "item_id": "DOC-BRD-0001#item.69",
+        "kb_citations": [],
+        "requirement_id": "REQ-0069",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L139-L139",
+        "status": "active",
+        "title": "Block header lower time bound"
+      },
+      {
+        "description": "Users shall be able to search block headers by a list of proposer addresses.",
+        "item_id": "DOC-BRD-0001#item.70",
+        "kb_citations": [],
+        "requirement_id": "REQ-0070",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L149-L149",
+        "status": "active",
+        "title": "Block header proposer filter"
+      },
+      {
+        "description": "Users shall be able to search block headers by a list of expired addresses.",
+        "item_id": "DOC-BRD-0001#item.71",
+        "kb_citations": [],
+        "requirement_id": "REQ-0071",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L150-L150",
+        "status": "active",
+        "title": "Block header expired address filter"
+      },
+      {
+        "description": "Users shall be able to search block headers by a list of absent addresses.",
+        "item_id": "DOC-BRD-0001#item.72",
+        "kb_citations": [],
+        "requirement_id": "REQ-0072",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L151-L151",
+        "status": "active",
+        "title": "Block header absent address filter"
+      },
+      {
+        "description": "Users shall be able to search assets without supplying search criteria.",
+        "item_id": "DOC-BRD-0001#item.73",
+        "kb_citations": [],
+        "requirement_id": "REQ-0073",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L158-L159",
+        "status": "active",
+        "title": "Asset search"
+      },
+      {
+        "description": "Users shall be able to limit the number of asset search results.",
+        "item_id": "DOC-BRD-0001#item.74",
+        "kb_citations": [],
+        "requirement_id": "REQ-0074",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L155-L155",
+        "status": "active",
+        "title": "Asset search result limit"
+      },
+      {
+        "description": "Users shall be able to search assets by creator.",
+        "item_id": "DOC-BRD-0001#item.75",
+        "kb_citations": [],
+        "requirement_id": "REQ-0075",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L155-L155",
+        "status": "active",
+        "title": "Asset search creator filter"
+      },
+      {
+        "description": "Users shall be able to search assets by name.",
+        "item_id": "DOC-BRD-0001#item.76",
+        "kb_citations": [],
+        "requirement_id": "REQ-0076",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L155-L155",
+        "status": "active",
+        "title": "Asset search name filter"
+      },
+      {
+        "description": "Users shall be able to search assets by unit name.",
+        "item_id": "DOC-BRD-0001#item.77",
+        "kb_citations": [],
+        "requirement_id": "REQ-0077",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L155-L155",
+        "status": "active",
+        "title": "Asset search unit filter"
+      },
+      {
+        "description": "Users shall be able to search assets by asset identifier.",
+        "item_id": "DOC-BRD-0001#item.78",
+        "kb_citations": [],
+        "requirement_id": "REQ-0078",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L155-L155",
+        "status": "active",
+        "title": "Asset search identifier filter"
+      },
+      {
+        "description": "Users shall be able to restrict an asset's transactions to transactions that rekey an account.",
+        "item_id": "DOC-BRD-0001#item.79",
+        "kb_citations": [],
+        "requirement_id": "REQ-0079",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L172-L172",
+        "status": "active",
+        "title": "Asset transaction rekey filter"
+      },
+      {
+        "description": "Users shall be able to restrict an account's transactions to transactions that rekey an account.",
+        "item_id": "DOC-BRD-0001#item.80",
+        "kb_citations": [],
+        "requirement_id": "REQ-0080",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L180-L180",
+        "status": "active",
+        "title": "Account transaction rekey filter"
+      },
+      {
+        "description": "Users shall be able to search accounts by authenticating address.",
+        "item_id": "DOC-BRD-0001#item.81",
+        "kb_citations": [],
+        "requirement_id": "REQ-0081",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L184-L184",
+        "status": "active",
+        "title": "Account authenticating address filter"
+      },
+      {
+        "description": "Users shall be able to restrict transaction searches to transactions that rekey an account.",
+        "item_id": "DOC-BRD-0001#item.82",
+        "kb_citations": [],
+        "requirement_id": "REQ-0082",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L196-L196",
+        "status": "active",
+        "title": "Transaction search rekey filter"
+      },
+      {
+        "description": "Users shall be able to search applications by application identifier.",
+        "item_id": "DOC-BRD-0001#item.83",
+        "kb_citations": [],
+        "requirement_id": "REQ-0083",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L200-L200",
+        "status": "active",
+        "title": "Application search by identifier"
+      },
+      {
+        "description": "Users shall be able to look up a specified application.",
+        "item_id": "DOC-BRD-0001#item.84",
+        "kb_citations": [],
+        "requirement_id": "REQ-0084",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L209-L209",
+        "status": "active",
+        "title": "Application lookup"
+      },
+      {
+        "description": "Users shall be able to look up an application box by application identifier and box name.",
+        "item_id": "DOC-BRD-0001#item.85",
+        "kb_citations": [],
+        "requirement_id": "REQ-0085",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L218-L218",
+        "status": "active",
+        "title": "Application box lookup"
+      },
+      {
+        "description": "Users shall be able to list boxes belonging to a specified application.",
+        "item_id": "DOC-BRD-0001#item.86",
+        "kb_citations": [],
+        "requirement_id": "REQ-0086",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L230-L230",
+        "status": "active",
+        "title": "Application box search"
+      },
+      {
+        "description": "Users shall be able to specify the maximum number of application box results.",
+        "item_id": "DOC-BRD-0001#item.87",
+        "kb_citations": [],
+        "requirement_id": "REQ-0087",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L230-L230",
+        "status": "active",
+        "title": "Application box result limit"
+      },
+      {
+        "description": "Users shall be able to continue an application box search using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.88",
+        "kb_citations": [],
+        "requirement_id": "REQ-0088",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L230-L230",
+        "status": "active",
+        "title": "Application box pagination"
+      },
+      {
+        "description": "Users shall be able to look up logs for a specified application.",
+        "item_id": "DOC-BRD-0001#item.89",
+        "kb_citations": [],
+        "requirement_id": "REQ-0089",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log lookup"
+      },
+      {
+        "description": "Users shall be able to limit the number of application log results.",
+        "item_id": "DOC-BRD-0001#item.90",
+        "kb_citations": [],
+        "requirement_id": "REQ-0090",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log result limit"
+      },
+      {
+        "description": "Users shall be able to filter application logs using a minimum round.",
+        "item_id": "DOC-BRD-0001#item.91",
+        "kb_citations": [],
+        "requirement_id": "REQ-0091",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log minimum round"
+      },
+      {
+        "description": "Users shall be able to filter application logs using a maximum round.",
+        "item_id": "DOC-BRD-0001#item.92",
+        "kb_citations": [],
+        "requirement_id": "REQ-0092",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log maximum round"
+      },
+      {
+        "description": "Users shall be able to continue an application log lookup using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.93",
+        "kb_citations": [],
+        "requirement_id": "REQ-0093",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log pagination"
+      },
+      {
+        "description": "Users shall be able to filter application logs by sender address.",
+        "item_id": "DOC-BRD-0001#item.94",
+        "kb_citations": [],
+        "requirement_id": "REQ-0094",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log sender filter"
+      },
+      {
+        "description": "Users shall be able to filter application logs by transaction identifier.",
+        "item_id": "DOC-BRD-0001#item.95",
+        "kb_citations": [],
+        "requirement_id": "REQ-0095",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L243-L243",
+        "status": "active",
+        "title": "Application log transaction filter"
+      },
+      {
+        "description": "Users shall be able to apply the supported application log criteria together in a single lookup.",
+        "item_id": "DOC-BRD-0001#item.96",
+        "kb_citations": [],
+        "requirement_id": "REQ-0096",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L249-L249",
+        "status": "active",
+        "title": "Combined application log criteria"
+      },
+      {
+        "description": "Users shall be able to look up asset holdings for a specified account.",
+        "item_id": "DOC-BRD-0001#item.97",
+        "kb_citations": [],
+        "requirement_id": "REQ-0097",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account asset holdings lookup"
+      },
+      {
+        "description": "Users shall be able to filter an account's asset holdings by asset identifier.",
+        "item_id": "DOC-BRD-0001#item.98",
+        "kb_citations": [],
+        "requirement_id": "REQ-0098",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account holdings asset filter"
+      },
+      {
+        "description": "Users shall be able to select the include-all option when looking up an account's asset holdings.",
+        "item_id": "DOC-BRD-0001#item.99",
+        "kb_citations": [],
+        "requirement_id": "REQ-0099",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account holdings inclusion option"
+      },
+      {
+        "description": "Users shall be able to limit the number of account asset holding results.",
+        "item_id": "DOC-BRD-0001#item.100",
+        "kb_citations": [],
+        "requirement_id": "REQ-0100",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account holdings result limit"
+      },
+      {
+        "description": "Users shall be able to continue an account asset holdings lookup using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.101",
+        "kb_citations": [],
+        "requirement_id": "REQ-0101",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L253-L253",
+        "status": "active",
+        "title": "Account holdings pagination"
+      },
+      {
+        "description": "Users shall be able to apply the supported account asset holdings criteria together in a single lookup.",
+        "item_id": "DOC-BRD-0001#item.102",
+        "kb_citations": [],
+        "requirement_id": "REQ-0102",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L263-L263",
+        "status": "active",
+        "title": "Combined account holdings criteria"
+      },
+      {
+        "description": "Users shall be able to look up assets created by a specified account.",
+        "item_id": "DOC-BRD-0001#item.103",
+        "kb_citations": [],
+        "requirement_id": "REQ-0103",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L267-L267",
+        "status": "active",
+        "title": "Account created asset lookup"
+      },
+      {
+        "description": "Users shall be able to filter an account's created assets by asset identifier.",
+        "item_id": "DOC-BRD-0001#item.104",
+        "kb_citations": [],
+        "requirement_id": "REQ-0104",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L267-L267",
+        "status": "active",
+        "title": "Created asset identifier filter"
+      },
+      {
+        "description": "Users shall be able to select the include-all option when looking up an account's created assets.",
+        "item_id": "DOC-BRD-0001#item.105",
+        "kb_citations": [],
+        "requirement_id": "REQ-0105",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L267-L267",
+        "status": "active",
+        "title": "Created asset inclusion option"
+      },
+      {
+        "description": "Users shall be able to limit the number of an account's created asset results.",
+        "item_id": "DOC-BRD-0001#item.106",
+        "kb_citations": [],
+        "requirement_id": "REQ-0106",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L267-L267",
+        "status": "active",
+        "title": "Created asset result limit"
+      },
+      {
+        "description": "Users shall be able to continue a lookup of an account's created assets using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.107",
+        "kb_citations": [],
+        "requirement_id": "REQ-0107",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L267-L267",
+        "status": "active",
+        "title": "Created asset pagination"
+      },
+      {
+        "description": "Users shall be able to apply the supported account created asset criteria together in a single lookup.",
+        "item_id": "DOC-BRD-0001#item.108",
+        "kb_citations": [],
+        "requirement_id": "REQ-0108",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L277-L277",
+        "status": "active",
+        "title": "Combined created asset criteria"
+      },
+      {
+        "description": "Users shall be able to look up application local states for a specified account.",
+        "item_id": "DOC-BRD-0001#item.109",
+        "kb_citations": [],
+        "requirement_id": "REQ-0109",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L281-L281",
+        "status": "active",
+        "title": "Account application local state lookup"
+      },
+      {
+        "description": "Users shall be able to filter an account's application local states by application identifier.",
+        "item_id": "DOC-BRD-0001#item.110",
+        "kb_citations": [],
+        "requirement_id": "REQ-0110",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L281-L281",
+        "status": "active",
+        "title": "Local state application filter"
+      },
+      {
+        "description": "Users shall be able to select the include-all option when looking up an account's application local states.",
+        "item_id": "DOC-BRD-0001#item.111",
+        "kb_citations": [],
+        "requirement_id": "REQ-0111",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L281-L281",
+        "status": "active",
+        "title": "Local state inclusion option"
+      },
+      {
+        "description": "Users shall be able to limit the number of account application local state results.",
+        "item_id": "DOC-BRD-0001#item.112",
+        "kb_citations": [],
+        "requirement_id": "REQ-0112",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L281-L281",
+        "status": "active",
+        "title": "Local state result limit"
+      },
+      {
+        "description": "Users shall be able to continue an account application local state lookup using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.113",
+        "kb_citations": [],
+        "requirement_id": "REQ-0113",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L281-L281",
+        "status": "active",
+        "title": "Local state pagination"
+      },
+      {
+        "description": "Users shall be able to apply the supported account application local state criteria together in a single lookup.",
+        "item_id": "DOC-BRD-0001#item.114",
+        "kb_citations": [],
+        "requirement_id": "REQ-0114",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L291-L291",
+        "status": "active",
+        "title": "Combined local state criteria"
+      },
+      {
+        "description": "Users shall be able to look up applications created by a specified account.",
+        "item_id": "DOC-BRD-0001#item.115",
+        "kb_citations": [],
+        "requirement_id": "REQ-0115",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L295-L295",
+        "status": "active",
+        "title": "Account created application lookup"
+      },
+      {
+        "description": "Users shall be able to filter an account's created applications by application identifier.",
+        "item_id": "DOC-BRD-0001#item.116",
+        "kb_citations": [],
+        "requirement_id": "REQ-0116",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L295-L295",
+        "status": "active",
+        "title": "Created application identifier filter"
+      },
+      {
+        "description": "Users shall be able to select the include-all option when looking up an account's created applications.",
+        "item_id": "DOC-BRD-0001#item.117",
+        "kb_citations": [],
+        "requirement_id": "REQ-0117",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L295-L295",
+        "status": "active",
+        "title": "Created application inclusion option"
+      },
+      {
+        "description": "Users shall be able to limit the number of an account's created application results.",
+        "item_id": "DOC-BRD-0001#item.118",
+        "kb_citations": [],
+        "requirement_id": "REQ-0118",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L295-L295",
+        "status": "active",
+        "title": "Created application result limit"
+      },
+      {
+        "description": "Users shall be able to continue a lookup of an account's created applications using a continuation token.",
+        "item_id": "DOC-BRD-0001#item.119",
+        "kb_citations": [],
+        "requirement_id": "REQ-0119",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L295-L295",
+        "status": "active",
+        "title": "Created application pagination"
+      },
+      {
+        "description": "Users shall be able to apply the supported account created application criteria together in a single lookup.",
+        "item_id": "DOC-BRD-0001#item.120",
+        "kb_citations": [],
+        "requirement_id": "REQ-0120",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L305-L305",
+        "status": "active",
+        "title": "Combined created application criteria"
+      },
+      {
+        "description": "Users shall be able to exclude selected account detail categories from account search results. Supported selections include asset holdings, created assets, application local states and created applications, individually or in the illustrated combinations.",
+        "item_id": "DOC-BRD-0001#item.121",
+        "kb_citations": [],
+        "requirement_id": "REQ-0121",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L313-L315",
+        "status": "active",
+        "title": "Account search detail exclusion"
+      },
+      {
+        "description": "Users shall be able to exclude selected account detail categories from an account lookup. Supported selections include asset holdings, created assets, application local states and created applications, individually or in the illustrated combinations.",
+        "item_id": "DOC-BRD-0001#item.122",
+        "kb_citations": [],
+        "requirement_id": "REQ-0122",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L323-L325",
+        "status": "active",
+        "title": "Account lookup detail exclusion"
+      },
+      {
+        "description": "Users shall be able to search applications by creator.",
+        "item_id": "DOC-BRD-0001#item.123",
+        "kb_citations": [],
+        "requirement_id": "REQ-0123",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L329-L329",
+        "status": "active",
+        "title": "Application search creator filter"
+      },
+      {
+        "description": "Users shall be able to request only the header when looking up a block.",
+        "item_id": "DOC-BRD-0001#item.124",
+        "kb_citations": [],
+        "requirement_id": "REQ-0124",
+        "scope": "in",
+        "source_ref": "intake/algorand-sdk--v2indexerclient_paths.md#L338-L343",
+        "status": "active",
+        "title": "Block header-only lookup"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/brd/DOC-BRD-0001.v1.json",
+    "id": "DOC-BRD-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "BRD",
+    "version": 1
+  }
+}

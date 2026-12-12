@@ -1,0 +1,434 @@
+{
+  "content": {
+    "items": [
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.1",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Asset balance lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "Responsibility: return balances belonging to the specified asset. Public operation: Asset balance lookup; input is an asset with optional result limit and lower and upper currency amount bounds; output is matching balances. Collaborator: the logically identified balance data operation. Map the asset, limit and supplied bounds to its corresponding selection criteria and matching balances to results. Retain equality at each bound and return no more than the supplied limit. Identifier formats, numeric ranges, default and maximum limits, ordering, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.2",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process asset balance lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.1"
+        ],
+        "spec": "1. Receive the specified asset and any supplied limit and currency bounds. Validation rules and invalid-input error exits remain open. 2. Map the asset to the balance data operation's asset selection. For each supplied limit or bound, map it to its corresponding criterion; behavior for omitted values remains open. 3. Obtain matching balances: exclude amounts below the lower bound or above the upper bound, retaining equality, and return no more than the supplied limit. 4. Map matching balances to lookup results; ordering and concrete representation remain open. Empty-result behavior and data-operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.3",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Asset transaction lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "Responsibility: return transactions for a specified asset. Public operation: Asset transaction lookup; inputs are the asset and optional note prefix, transaction type, signature type, transaction identifier, exact round, minimum round, maximum round, result limit, before-time, after-time, lower and upper currency amount bounds, address, address role and rekey restriction; output is matching transactions. Collaborator: the logical transaction data operation. Map the asset scope and every supplied criterion to its corresponding selection and map matching transactions to results. Keep the specified individual filter semantics without deciding unresolved interactions. Roles beyond sender, formats, ranges, prefix encoding and case rules, time representation, defaults, ordering, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.4",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process asset transaction lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.2"
+        ],
+        "spec": "1. Receive the specified asset and supplied criteria. Validation and invalid-input error exits remain open. 2. Map the asset to asset scope and each supplied criterion to the transaction data operation's corresponding filter or limit. Omitted-criterion defaults remain open. 3. Apply the stated individual branches: an existing transaction identifier identifies its matching transaction within the asset; note prefix matches the supplied prefix; transaction type and signature type retain their specified types; exact round retains that round; minimum and maximum rounds retain equality; before-time and after-time are strict; currency bounds retain equality; address retains matching transactions; sender role requires the address in the sender role; selected rekey restriction retains only transactions that rekey an account; a supplied limit caps results. Other roles and filter interactions remain open. 4. Map matching transactions to results. Ordering, missing-match outcomes and data-operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.5",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account transaction lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "Responsibility: return transactions for a specified account. Public operation: Account transaction lookup; inputs are the account and optional note prefix, transaction type, signature type, transaction identifier, exact round, minimum round, maximum round, result limit, before-time, after-time, lower and upper currency amount bounds, asset and rekey restriction; output is matching transactions. Collaborator: the logical transaction data operation. Map the account scope and each supplied criterion to its corresponding selection and map matching transactions to results. Preserve the stated individual filters; unspecified interactions remain open. Formats, ranges, prefix encoding and case rules, time representation, defaults, ordering, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.6",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account transaction lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.3"
+        ],
+        "spec": "1. Receive the specified account and supplied criteria. Validation and invalid-input error exits remain open. 2. Map the account to account scope and every supplied criterion to the transaction data operation's corresponding filter or limit. Omitted-criterion defaults remain open. 3. Apply the stated individual branches: an existing transaction identifier identifies its matching transaction within the account; note prefix matches the supplied prefix; transaction type, signature type and asset retain matches; exact round retains that round; minimum and maximum rounds retain equality; before-time and after-time are strict; currency bounds retain equality; selected rekey restriction retains only transactions that rekey an account; a supplied limit caps results. Filter interactions remain open. 4. Map matching transactions to results. Ordering, missing-match outcomes and data-operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.7",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Block lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "Responsibility: return the block for a specified round when it exists, supporting header-only content selection. Public operation: Block lookup; inputs are round and an optional header-only option; output is the retrieved block or, when header-only is selected, its header without other block content. Collaborator: the logical block retrieval operation. Map round to round selection and propagate the supplied option as content selection. Round range, default option value, response structure, missing-round behavior, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.8",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process block lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.4"
+        ],
+        "spec": "1. Receive round and any supplied header-only option. Round validation and invalid-input error exits remain open. 2. Map round to the block retrieval operation's round selection and propagate a supplied header-only option as content selection; the omitted-option default remains open. 3. Retrieve the selected content. If header-only is selected and the block exists, map only its header to the result without other block content. Otherwise, map retrieved content according to the supplied content selection; the default selection remains open. 4. Return the lookup result. Missing-round behavior, response structure and retrieval failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.9",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "Responsibility: return the specified account when it exists, with supplied historical selection and individual category omissions. Public operation: Account lookup; inputs are account, optional round and individual exclusion selections for asset holdings, created assets, application local states and created applications; output is retrieved account information with the specified omissions. Collaborator: the logical account retrieval operation. Map account, supplied round and each individual exclusion to account selection, historical selection and corresponding category omission. Required illustrated exclusion combinations remain open. Account format, round range, default round, response structure, unavailable historical information, missing-account behavior, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.10",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.5"
+        ],
+        "spec": "1. Receive account, any supplied round and individual exclusion selections. Validation and invalid-input error exits remain open. 2. Map account to account selection. If a round is supplied, map it to historical selection; the default round remains open. 3. Map each individually selected exclusion to omission of its corresponding category: asset holdings, created assets, application local states or created applications. Required illustrated combinations remain open; this step does not define them. 4. Map retrieved account information to the result with the specified individual omissions. Missing-account behavior, unavailable historical information, response structure and retrieval failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.11",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Asset lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "Responsibility: return a specified asset when it exists. Public operation: Asset lookup; input is the specified asset; output is matching asset information. Collaborator: the logical asset information operation. Map the asset to its asset selection and matching information to the lookup result. Asset identifier format and range, response structure, missing-asset behavior, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.12",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process asset lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.6"
+        ],
+        "spec": "1. Receive the specified asset. Identifier validation and invalid-input error exits remain open. 2. Map the asset to the asset information operation's asset selection. 3. When the asset exists, map its matching information to the lookup result. The missing-asset branch remains open. 4. Return the result; response structure and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.13",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "Responsibility: search accounts while accepting searches without a nonzero numeric filter. Public operation: Account search; inputs are optional asset, result limit, lower and upper currency amount bounds, round, online-account restriction, authenticating address and individual exclusions for asset holdings, created assets, application local states and created applications; output is matching account information with specified omissions. Collaborator: the logical account data operation. Map supplied criteria to filters, limit, historical selection and individual omissions, including enabled or disabled online-account restriction. Required illustrated exclusion combinations, other filter interactions, formats, ranges, default and maximum limits, default round and restriction setting, ordering, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.14",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.7"
+        ],
+        "spec": "1. Receive supplied search criteria; accept a search without requiring a nonzero numeric filter. Other validation and invalid-input error exits remain open. 2. Map each supplied criterion to the account data operation's corresponding filter, limit, historical selection or individual category omission. Defaults remain open. 3. Apply the stated individual branches: asset and authenticating address retain matching accounts; currency bounds retain equality; supplied limit caps results; supplied round selects account information as of that round; enabled online-account restriction retains only online accounts; disabled restriction does not exclude accounts solely because they are offline. Map each selected individual exclusion to omission of its corresponding category. Required illustrated exclusion combinations and other filter interactions remain open. 4. Map matching account information to search results with specified individual omissions. Ordering, empty-result behavior, unavailable historical information handling and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.15",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Transaction search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "Responsibility: search transactions, including when both account and asset are absent. Public operation: Transaction search; inputs are optional account, note prefix, transaction type, signature type, transaction identifier, exact round, minimum round, maximum round, result limit, before-time, after-time, lower and upper currency amount bounds, asset, address role, close-to exclusion, group identifier and rekey restriction; output is matching transactions. Collaborator: the logical transaction data operation. Map every supplied criterion to its corresponding filter or limit and map matching transactions to results. Roles beyond sender, formats, ranges, prefix encoding and case rules, time representation, defaults, ordering, filter interactions, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.16",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process transaction search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.8"
+        ],
+        "spec": "1. Receive search criteria and accept the branch where neither account nor asset is supplied. Other validation and invalid-input error exits remain open. 2. Map every supplied criterion to the transaction data operation's corresponding filter or limit. Defaults remain open. 3. Apply the stated individual branches: account and asset retain matches; an existing transaction identifier returns its transaction; note prefix matches the supplied prefix; transaction type and signature type retain specified types; exact round retains that round; minimum and maximum rounds retain equality; before-time and after-time are strict; currency bounds retain equality; a supplied limit caps results; sender role requires the supplied account address in the sender role; selected close-to exclusion omits transactions matching solely through close-to; group identifier retains transactions in that group; selected rekey restriction retains only transactions that rekey an account. Roles beyond sender, role behavior without an account and other unspecified filter interactions remain open. 4. Map matching transactions to results. Ordering, missing-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.17",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Block header search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "Responsibility: search block headers and return matching header results or a valid-token continuation. Public operation: Block header search; inputs are optional minimum round, maximum round, result limit, continuation token, before-time, after-time and lists of proposer addresses, expired addresses and absent addresses; output is matching header results or their continuation. Collaborator: the logical header data operation. Map bounds and limit to corresponding criteria, propagate each address list to its corresponding selection and a supplied token to continuation input. Address-list matching semantics, empty-list behavior, list size limits, round ranges, time and token formats, token issuance and lifecycle, ordering, default and maximum limits, filter interactions, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.18",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process block header search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.9"
+        ],
+        "spec": "1. Receive supplied criteria. Validation rules, including token validity rules, and invalid-input error exits remain open. 2. Map minimum round, maximum round, before-time, after-time and limit to corresponding header data criteria when supplied. Propagate each supplied address list as its corresponding proposer, expired address or absent address selection, without deciding list matching or empty-list semantics. 3. If a valid continuation token is supplied, propagate it as continuation input and obtain continuation of that search; behavior for an invalid token remains open. Without a token, obtain matching headers; defaults remain open. 4. Retain round boundaries, apply strict time bounds and return no more than the supplied limit. Map matching headers or valid-token continuation to results. Filter interactions, ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.19",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Asset search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "Responsibility: search assets, accepting a search without criteria. Public operation: Asset search; inputs are optional result limit, creator, name, unit name and asset identifier; output is matching assets. Collaborator: the logical asset data operation. Map every supplied criterion to its corresponding limit or selection and map matching assets to results. Creator retains assets created by that creator; asset identifier retains only its asset; name and unit name retain matching assets; supplied limit caps results. Answer to the tester: the Basic Design does not decide whether name matching or unit name matching is exact or partial, or whether either is case-sensitive. For each supplied value, map it to the corresponding name or unit name selection; no particular exact, partial, case-sensitive or case-insensitive matching rule can be specified from the Basic Design. Those matching rules remain open, so expected matches based on those distinctions remain open. Input lengths and formats, numeric ranges, default and maximum limits, ordering, filter interactions, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.20",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process asset search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.10"
+        ],
+        "spec": "1. Receive search criteria; accept the branch with no supplied criteria. Other validation and invalid-input error exits remain open. 2. Map each supplied limit, creator, name, unit name or asset identifier to its corresponding asset data selection. Omitted-value defaults remain open. 3. Apply stated individual branches: creator retains assets created by that creator; name and unit name retain matches under matching rules that remain open; asset identifier retains only the asset with that identifier; result count does not exceed a supplied limit. Answer to the tester: map each supplied name to the name selection and each supplied unit name to the unit name selection. The Basic Design does not specify how either selection determines a match, including exact versus partial matching and case sensitivity. These distinctions and their expected matching results remain open; this processing step introduces no additional comparison rule. Filter interactions remain open. 4. Map matching assets to search results. Ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.21",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "Responsibility: search applications by application identifier or creator. Public operation: Application search; inputs are an application identifier or creator; output is matching applications. Collaborator: the logical application data operation. Map a supplied identifier or creator to its corresponding selection and matching applications to results. Identifier selection retains only its matching application; creator selection retains only applications created by that creator. Formats, ranges, behavior when both filters are supplied, result ordering, missing-match behavior, errors and error mapping remain open. Behavior with neither filter is not specified. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.22",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process application search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.11"
+        ],
+        "spec": "1. Receive the supplied application identifier or creator. Validation and invalid-input error exits remain open. 2. For the identifier branch, map the identifier to application selection and retain only its matching application. For the creator branch, map creator to creator selection and retain only applications created by that creator. Behavior when both filters or neither filter are supplied remains open. 3. Map matching applications to search results. 4. Return results; ordering, missing-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.23",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "Responsibility: return a specified application when it exists. Public operation: Application lookup; input is the specified application; output is matching application information. Collaborator: the logical application retrieval operation. Map the application to application selection and matching information to the lookup result. Application identifier format and range, response structure, missing-application behavior, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.24",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process application lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.12"
+        ],
+        "spec": "1. Receive the specified application. Identifier validation and invalid-input error exits remain open. 2. Map the application to the application retrieval operation's application selection. 3. When the application exists, map matching application information to the result; the missing-application branch remains open. 4. Return the lookup result; response structure and retrieval failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.25",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application box lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ],
+        "spec": "Responsibility: return the application box jointly selected by application identifier and box name when it exists. Public operation: Application box lookup; inputs are application identifier and box name; output is the matching application box. Collaborator: the logical box retrieval operation. Propagate both inputs as joint box selection and map the matching box to the lookup result. Application identifier range, box name encoding and length limits, response structure, missing-box behavior, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.26",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process application box lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.13"
+        ],
+        "spec": "1. Receive application identifier and box name. Validation and invalid-input error exits remain open. 2. Propagate both inputs together as the box retrieval operation's joint selection of the requested box. 3. When the matching application box exists, map it to the lookup result; the missing-box branch remains open. 4. Return the result; response structure and retrieval failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.27",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application box search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ],
+        "spec": "Responsibility: return only boxes belonging to a specified application, supporting a maximum result count and valid-token continuation. Public operation: Application box search; inputs are application and optional maximum number of results and continuation token; output is matching boxes or continuation of that search. Collaborator: the logical box data operation. Map application to application scope, supplied maximum to result count constraint and supplied token to continuation input. Return no more than the supplied maximum. Application identifier format and range, default and maximum permitted result counts, result structure and ordering, token format, issuance and lifecycle, filter interactions, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.28",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process application box search",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.14"
+        ],
+        "spec": "1. Receive application and any supplied maximum result count and continuation token. Validation, token validity rules and invalid-input error exits remain open. 2. Map application to box data application scope and a supplied maximum to the result count constraint. 3. For a supplied valid token, propagate it to continuation input and obtain continuation of that search. Without a token, obtain matching boxes for the application; invalid-token handling remains open. 4. Map matching boxes or their continuation to results, retaining only boxes belonging to the specified application and returning no more than the supplied maximum. Defaults, ordering, filter interactions, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.29",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Application log lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ],
+        "spec": "Responsibility: return only logs for a specified application while applying every supplied criterion together. Public operation: Application log lookup; inputs are application and optional result limit, minimum round, maximum round, continuation token, sender address and transaction identifier; output is matching logs or their continuation. Collaborator: the logical log data operation. Map application to application scope and all supplied criteria together to their count constraint, round bounds, continuation input, sender selection and transaction selection. Round bounds are inclusive; sender and transaction selections retain associated logs; supplied limit caps results. Formats, ranges, default and maximum limits, result structure and ordering, token format, issuance and lifecycle, contradictory-criteria handling, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.30",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process application log lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.15"
+        ],
+        "spec": "1. Receive application and all supplied criteria together. Validation, token validity rules and invalid-input error exits remain open. 2. Map application to log data application scope; map result limit to count constraint, minimum and maximum rounds to inclusive bounds, token to continuation input, sender address to sender selection and transaction identifier to transaction selection, preserving every supplied criterion together. 3. With a valid token, obtain continuation of that lookup while applying the supplied criteria. Without a token, obtain matching logs. Invalid-token and contradictory-criteria handling remain open. 4. Map logs or their continuation to results: retain only logs for the application, within supplied inclusive round bounds and associated with supplied sender and transaction values; return no more than the supplied limit. Defaults, ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.31",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account asset holdings lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ],
+        "spec": "Responsibility: return only asset holdings for a specified account while preserving every supplied criterion together to the extent specified. Public operation: Account asset holdings lookup; inputs are account and optional asset identifier, include-all selection, result limit and continuation token; output is matching asset holdings or their continuation. Collaborator: the logical holdings data operation. Map account to account scope, asset identifier to asset selection, limit to count constraint and token to continuation input; propagate include-all together with the other criteria. Asset selection retains only holdings matching the identifier and supplied limit caps results. Additional records made available by include-all remain open. Identifier formats and ranges, default and maximum limits, ordering, token format, issuance and lifecycle, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.32",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account asset holdings lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.16"
+        ],
+        "spec": "1. Receive account and all supplied asset identifier, include-all, limit and token criteria together. Validation, token validity rules and invalid-input error exits remain open. 2. Map account to holdings account scope, asset identifier to asset selection, limit to count constraint and token to continuation input when supplied. Propagate supplied include-all together with those criteria; its additional-record semantics remain open. 3. With a valid token, obtain continuation of the lookup; without a token, obtain matching holdings. Invalid-token handling remains open. 4. Map holdings or their continuation to results, applying every supplied criterion to the extent specified: only holdings for the account, only holdings matching a supplied asset identifier and no more than the supplied limit. Defaults, ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.33",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account created asset lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ],
+        "spec": "Responsibility: return only assets created by a specified account while preserving every supplied criterion together to the extent specified. Public operation: Account created asset lookup; inputs are account and optional asset identifier, include-all selection, result limit and continuation token; output is matching created assets or their continuation. Collaborator: the logical created-asset data operation. Map account to creator scope, asset identifier to asset selection, limit to count constraint and token to continuation input; propagate include-all together with the other criteria. Asset selection retains only the created asset matching the identifier and supplied limit caps results. Additional records made available by include-all remain open. Identifier formats and ranges, default and maximum limits, ordering, token format, issuance and lifecycle, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.34",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account created asset lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.17"
+        ],
+        "spec": "1. Receive account and all supplied asset identifier, include-all, limit and token criteria together. Validation, token validity rules and invalid-input error exits remain open. 2. Map account to created-asset creator scope, asset identifier to asset selection, limit to count constraint and token to continuation input when supplied. Propagate supplied include-all together with those criteria; its additional-record semantics remain open. 3. With a valid token, obtain continuation of the lookup; without a token, obtain matching created assets. Invalid-token handling remains open. 4. Map created assets or their continuation to results, applying every supplied criterion to the extent specified: only assets created by the account, only the created asset matching a supplied asset identifier and no more than the supplied limit. Defaults, ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.35",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account application local state lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ],
+        "spec": "Responsibility: return only application local states for a specified account while preserving every supplied criterion together to the extent specified. Public operation: Account application local state lookup; inputs are account and optional application identifier, include-all selection, result limit and continuation token; output is matching application local states or their continuation. Collaborator: the logical local-state data operation. Map account to account scope, application identifier to application selection, limit to count constraint and token to continuation input; propagate include-all together with the other criteria. Application selection retains only matching local states and supplied limit caps results. Additional records made available by include-all remain open. Identifier formats and ranges, default and maximum limits, ordering, token format, issuance and lifecycle, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.36",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account application local state lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.18"
+        ],
+        "spec": "1. Receive account and all supplied application identifier, include-all, limit and token criteria together. Validation, token validity rules and invalid-input error exits remain open. 2. Map account to local-state account scope, application identifier to application selection, limit to count constraint and token to continuation input when supplied. Propagate supplied include-all together with those criteria; its additional-record semantics remain open. 3. With a valid token, obtain continuation of the lookup; without a token, obtain matching application local states. Invalid-token handling remains open. 4. Map application local states or their continuation to results, applying every supplied criterion to the extent specified: only local states for the account, only local states matching a supplied application identifier and no more than the supplied limit. Defaults, ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.37",
+        "kb_citations": [],
+        "kind": "module",
+        "name": "Account created application lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ],
+        "spec": "Responsibility: return only applications created by a specified account while preserving every supplied criterion together to the extent specified. Public operation: Account created application lookup; inputs are account and optional application identifier, include-all selection, result limit and continuation token; output is matching created applications or their continuation. Collaborator: the logical created-application data operation. Map account to creator scope, application identifier to application selection, limit to count constraint and token to continuation input; propagate include-all together with the other criteria. Application selection retains only the matching created application and supplied limit caps results. Additional records made available by include-all remain open. Identifier formats and ranges, default and maximum limits, ordering, token format, issuance and lifecycle, errors and error mapping remain open. Collaborator identity, integration boundary, protocol and concrete request/result representation remain open.",
+        "status": "active"
+      },
+      {
+        "item_id": "DOC-DETAIL_DESIGN-0001#item.38",
+        "kb_citations": [],
+        "kind": "processing_step",
+        "name": "Process account created application lookup",
+        "refines": [
+          "DOC-BASIC_DESIGN-0001#item.19"
+        ],
+        "spec": "1. Receive account and all supplied application identifier, include-all, limit and token criteria together. Validation, token validity rules and invalid-input error exits remain open. 2. Map account to created-application creator scope, application identifier to application selection, limit to count constraint and token to continuation input when supplied. Propagate supplied include-all together with those criteria; its additional-record semantics remain open. 3. With a valid token, obtain continuation of the lookup; without a token, obtain matching created applications. Invalid-token handling remains open. 4. Map created applications or their continuation to results, applying every supplied criterion to the extent specified: only applications created by the account, only the created application matching a supplied application identifier and no more than the supplied limit. Defaults, ordering, no-match behavior and operation failure exits remain open. Duplicate checking, registration, updates and notification are not specified.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/detail_design/DOC-DETAIL_DESIGN-0001.v1.json",
+    "id": "DOC-DETAIL_DESIGN-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "DETAIL_DESIGN",
+    "version": 1
+  }
+}

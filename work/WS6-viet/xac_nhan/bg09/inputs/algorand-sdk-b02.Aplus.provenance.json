@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/home/recollector/work/.venv/bin/python",
+    "-B",
+    "/home/recollector/work/tools/aplus/aplus_tasks.py",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b02.A.tasks.jsonl",
+    "/home/recollector/work/work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b02.Aplus.tasks.jsonl",
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2indexerclient_responses/20261210T152016Z:4",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2algodclient_paths/20261210T065027Z:4",
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature=/home/recollector/work/work/WS6-viet/xac_nhan/bg09/specs/export/algorand-sdk--v2indexerclient_paths/20261212T144721Z:4"
+  ],
+  "sources": [
+    {
+      "feature": "algorand-sdk/features/unit/v2indexerclient_responses.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/algorand-sdk--v2indexerclient_responses-20261210T152016Z-export.json",
+      "sha256": "a688fcdfbae28ec6f96c008e38aaa659b032a18e046936b2ebce2a56dec466c6"
+    },
+    {
+      "feature": "algorand-sdk/features/unit/v2algodclient_paths.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/algorand-sdk--v2algodclient_paths-20261210T065027Z-export.json",
+      "sha256": "c206f2a81c3615092183bdb9d135bc4a1c1d82611d6c2bc12f900fce15e72c65"
+    },
+    {
+      "feature": "algorand-sdk/features/unit/v2indexerclient_paths.feature",
+      "receipt": "work/WS6-viet/xac_nhan/bg09/receipts/algorand-sdk--v2indexerclient_paths-20261212T144721Z-export.json",
+      "sha256": "6fc983839d1d520c521aeca8bbd6cca68ed9d284c818c279c1a6431f1cd120d9"
+    }
+  ],
+  "task_sha256": "f68bdce8e42d5e0fc37aec63c8616ede9582c35d17b49a4d522d0b35a54ada1f",
+  "shared_between_arms": true
+}
