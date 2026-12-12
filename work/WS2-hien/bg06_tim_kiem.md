@@ -1,12 +1,14 @@
 # BG-06 · Tìm tài liệu có hệ thống
 
-Người làm: Nguyễn Thị Thu Hiền · Ngày: 10/12/2026 · Việc: BG-06 (`BAN_GIAO.md`, hạn 13/12) · Trạng thái: **đã sàng lọc xong**; chỉ chạy được arXiv và Crossref (không có tài khoản Scopus/IEEE/ACM); chốt 12 bài và metadata.
+Người làm: Nguyễn Thị Thu Hiền · Ngày: 10/12/2026; cập nhật 12/12/2026 · Việc: BG-06 (`BAN_GIAO.md`, hạn 13/12) · Trạng thái: **đã sàng lọc xong, đủ 12/12 bài có tóm tắt và câu nối RQ**; chỉ chạy được arXiv và Crossref (không có tài khoản Scopus/IEEE/ACM); chốt 12 bài và metadata.
 
 Mục tiêu: bổ sung 8–12 bài mới, ưu tiên bản đã xuất bản, phủ hai mảng còn thiếu theo nhận xét của giảng viên (oracle và sinh test trong công nghiệp). Kết quả: **12 bài = 7 bắt buộc + 3 chọn theo khoảng trống + 2 từ sàng lọc**.
 
 Đã xong từ trước: ba bài [10], [14], [16] đã đọc toàn văn và viết lại câu tóm tắt (ghi "nguồn tóm tắt: paper" trong `related_work.md`, phụ lục A); đối chiếu lại với PDF trong `Reference/pdf/` ngày 12/12/2026, số khớp.
 
 6 bài của Hiền: đã đối chiếu toàn văn 5 bài (Barr, Harman, Runeson, ChatUniTest, REAG) ngày 12/12/2026; IntUT đọc abstract — Hiền đã duyệt 6/6 ngày 12/12/2026 (IntUT duyệt theo abstract, đọc toàn văn sau).
+
+6 bài của Thuỳ Anh: chị ấy đọc và viết, gửi 12/12/2026 (`work/WS3-thuyanh/bg06_doc_bai.md`, nhánh `ws3-thuyanh`); Hiền ghép nguyên văn vào `bg06_bai_moi.md` và `related_work.md` ngày 12/12/2026.
 
 ## 1. Bảng từ khoá 5 nhóm
 
@@ -136,10 +138,10 @@ Tổng giữ: 12 bài (7 + 3 + 2); 8 bài published để dự phòng
 
 Ghi chú tên bài 8: BAN_GIAO gọi là "Foster và cộng sự" theo bản arXiv (Foster đứng đầu); bản đăng FSE 2025 xếp **Harman** đứng đầu. Khoá bib dùng `harman2025mutation`, khi viết gọi "Harman và cộng sự (2025)".
 
-Tóm tắt: 6 bài của Hiền đã có đóng góp/liên hệ/ghi chú ở `related_work.md`, **nhóm 10**; 6 bài của Thuỳ Anh để trống trong nhóm 10 và trong `bg06_bai_moi.md`, chờ chị ấy đọc toàn văn viết (BG-06: mỗi người một nửa).
+Tóm tắt: 12/12 bài đã có đóng góp/liên hệ/ghi chú ở `related_work.md` **nhóm 10** và trong `bg06_bai_moi.md`. 6 bài của Hiền do Hiền đọc; 6 bài của Thuỳ Anh do chị ấy đọc và viết, gửi 12/12/2026 (`work/WS3-thuyanh/bg06_doc_bai.md`), Hiền ghép nguyên văn.
 
 ## 6. Việc còn lại trước 13/12
 
-1. Thuỳ Anh đọc toàn văn 6 bài của mình, viết câu đóng góp, gửi trước 11/12.
-2. Hiền gộp câu của Thuỳ Anh, kiểm `refs.bib` không còn mục nào được trích mà thiếu, rồi mới commit.
-3. Chương 2 ghi rõ giới hạn: chỉ tìm trên arXiv + Crossref, không có Scopus/IEEE/ACM.
+1. ~~Thuỳ Anh đọc toàn văn 6 bài của mình, viết câu đóng góp, gửi trước 11/12.~~ Xong 12/12/2026.
+2. ~~Hiền gộp câu của Thuỳ Anh, kiểm `refs.bib` không còn mục nào được trích mà thiếu, rồi mới commit.~~ Xong 12/12/2026: 38 khoá, không thiếu khoá nào được trích.
+3. ~~Chương 2 ghi rõ giới hạn: chỉ tìm trên arXiv + Crossref, không có Scopus/IEEE/ACM.~~ Xong 12/12/2026: đã thêm ghi chú giới hạn ở cuối chương 2.

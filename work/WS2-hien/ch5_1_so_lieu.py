@@ -68,7 +68,7 @@ def main():
     if bad:
         print("SAI so với báo cáo:", bad)
         sys.exit(1)
-    print("Khớp số trong bao_cao/ch5_1.md (72/73, 58/59, 14/14).")
+    print("Khớp số trong bao_cao/ch5_1.md (72/73 gộp; 59 ca E1, 14 ca A+).")
 
 
 if __name__ == "__main__":

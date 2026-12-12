@@ -1,6 +1,6 @@
 # Nghiên cứu liên quan (TASK WS2, Việc 1; BG-01)
 
-Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01), 10/12/2026 (BG-06).
+Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01), 10/12/2026 (BG-06), 12/12/2026 (ghép 6 bài Thuỳ Anh).
 
 Trạng thái: **bản hợp nhất** — thay cho `related_work_draft.md` (đã bỏ ngày 07/12/2026). File gồm bản viết (mục 1–4), bảng đối chiếu RQ (mục 5) và danh mục bài kèm nguồn kiểm chứng (phụ lục A).
 
@@ -69,7 +69,7 @@ Các bài về đặc tả BDD cũng cho thấy cùng khoảng trống. Binamung
 
 Về oracle, Barr và cộng sự \cite{barr2015oracle} đặt bài toán phân biệt hành vi mong đợi với hành vi quan sát được. Wang và cộng sự \cite{wang2026reag} sinh oracle nghiệm thu từ yêu cầu cho phần mềm dựa trên LLM, đạt điểm chất lượng 3,91/5 trên một case study công nghiệp. Về phương pháp, Runeson và Höst \cite{runeson2009guidelines} là khung cho case study ở chương 4.
 
-> **Chờ Thuỳ Anh (BG-06):** sáu bài `alshahwan2024testgen` (TestGen-LLM), `schafer2024empirical` (TestPilot), `mundler2024swtbench` (SWT-Bench), `dinella2022toga` (TOGA), `konstantinou2024oracles` và `bodicoat2025oracle` chưa có câu tóm tắt; chị ấy đọc toàn văn rồi viết, sau đó ghép vào mục này.
+> **BG-06 đã ghép (12/12/2026):** sáu bài `alshahwan2024testgen` (TestGen-LLM), `schafer2024empirical` (TestPilot), `mundler2024swtbench` (SWT-Bench), `dinella2022toga` (TOGA), `konstantinou2024oracles` và `bodicoat2025oracle` đã có tóm tắt và câu nối RQ ở mục 10; nguồn: `work/WS3-thuyanh/bg06_doc_bai.md`.
 
 **Khoảng trống → RQ4.** Các bài trong mảng này đánh giá đặc tả và test do LLM sinh bằng độ giống tài liệu lịch sử, điểm do LLM chấm, cảm nhận và ước lượng thời gian của người dùng, hoặc bằng coverage và Pass trên bộ test có sẵn. Chưa bài nào chạy đặc tả UT thành test rồi chấm bằng khả năng diệt đúng tập mutant mà test gốc diệt được, cũng chưa bài nào đo chi phí của một chuỗi cổng kiểm chứng và hỏi ý kiến của chính những người phụ trách công cụ. RQ4 hỏi: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao.
 
@@ -289,7 +289,7 @@ Hai benchmark đề tài dùng (`PLAN.md` mục 2).
 
 ## Nhóm 10. Bổ sung BG-06 (12 bài)
 
-Mười hai bài dưới đây bổ sung hai mảng còn thiếu (oracle, sinh test trong công nghiệp) và một bài phương pháp. Sáu bài do Hiền đọc (đã có đóng góp, liên hệ, ghi chú); sáu bài do Thuỳ Anh đọc, để trống chờ chị ấy đọc toàn văn và viết (`bg06_bai_moi.md`).
+Mười hai bài dưới đây bổ sung hai mảng còn thiếu (oracle, sinh test trong công nghiệp) và một bài phương pháp. Sáu bài do Hiền đọc (đã có đóng góp, liên hệ, ghi chú); sáu bài do Thuỳ Anh đọc và viết, gửi 12/12/2026, Hiền ghép nguyên văn (`bg06_bai_moi.md`; nguồn `work/WS3-thuyanh/bg06_doc_bai.md`, nhánh `ws3-thuyanh`).
 
 ### 10.1. Oracle
 
@@ -297,12 +297,18 @@ Mười hai bài dưới đây bổ sung hai mảng còn thiếu (oracle, sinh t
   - Đóng góp: khảo sát bài toán oracle trên 30 năm: phân biệt hành vi mong đợi với hành vi quan sát được; chia bốn nhóm — oracle đặc tả được, oracle suy ra được, oracle dựng từ thông tin ngầm, và trường hợp không tự động hoá được nên phải giảm công sức con người; kèm phân tích xu hướng công bố.
   - Liên hệ: RQ2 và RQ3 — khung khái niệm cho "oracle chép lỗi" và cho việc đọc mutant sống.
   - Ghi chú: bài khảo sát, không có thực nghiệm mới; dùng để định nghĩa, không để lấy số. Đã đối chiếu toàn văn; Hiền duyệt 12/12/2026.
-- [x] **Konstantinou, Degiovanni, Papadakis, Can we find bugs using LLM-generated oracles? (2024)** — `konstantinou2024oracles`, arXiv:2410.21136. **Preprint duy nhất trong 12 bài**, chưa có bản đăng (kiểm Crossref 10/12/2026).
-  - **Chờ Thuỳ Anh đọc toàn văn (BG-06):** đóng góp, liên hệ RQ và ghi chú khi trích do chị ấy viết.
-- [x] **Dinella, Ryan, Mytkowicz, Lahiri, TOGA: A Neural Method for Test Oracle Generation (ICSE 2022)** — `dinella2022toga`, doi:10.1145/3510003.3510141.
-  - **Chờ Thuỳ Anh đọc toàn văn (BG-06):** đóng góp, liên hệ RQ và ghi chú khi trích do chị ấy viết.
-- [x] **Bodicoat, Jahangirova, Terragni, Understanding LLM-Driven Test Oracle Generation (AIware 2025)** — `bodicoat2025oracle`, doi:10.1109/AIWARE69974.2025.00011.
-  - **Chờ Thuỳ Anh đọc toàn văn (BG-06):** đóng góp, liên hệ RQ và ghi chú khi trích do chị ấy viết.
+- [x] **Konstantinou, Degiovanni, Papadakis, Can we find bugs using LLM-generated oracles? (2024)** — `konstantinou2024oracles`, arXiv:2410.21136 (v1 28/10/2024, v2 05/10/2026). **Preprint duy nhất trong 12 bài**, chưa có bản đăng (kiểm Crossref 10/12/2026). Nguồn tóm tắt: toàn văn (Thuỳ Anh, 12/12/2026).
+  - Đóng góp: thí nghiệm có kiểm soát trên test của lập trình viên và test do EvoSuite sinh ở 24 repo Java, với hai việc phân loại oracle và sinh oracle, cho thấy oracle do LLM sinh chủ yếu bám hành vi thực tế của code (nên khó bắt lỗi), LLM sinh oracle chính xác hơn tự phân loại oracle (tới 13,29% trung bình), và mọi oracle LLM gợi ý đều cần người kiểm.
+  - Liên hệ: RQ2 — hiện tượng "chép lỗi" mà đề tài đo khi agent thấy code có lỗi cài; khác ở chỗ bài cho LLM sinh từng oracle cho hàm Java, còn đề tài cho agent sinh trọn test từ kịch bản Gherkin và đo tác dụng của chỉ dẫn "kịch bản là chuẩn".
+  - Ghi chú: Thuỳ Anh đọc và viết; Hiền ghép 12/12/2026.
+- [x] **Dinella, Ryan, Mytkowicz, Lahiri, TOGA: A Neural Method for Test Oracle Generation (ICSE 2022)** — `dinella2022toga`, doi:10.1145/3510003.3510141. Nguồn tóm tắt: toàn văn (Thuỳ Anh, 12/12/2026).
+  - Đóng góp: TOGA dùng transformer suy ra oracle ngoại lệ và oracle assertion từ ngữ cảnh của hàm cần kiểm, chính xác hơn các cách trước 33% (96% trên tập kiểm tra), và khi ghép với EvoSuite tìm được 57 lỗi thật trong các chương trình Java lớn, 30 lỗi trong đó không phương pháp tự động nào khác tìm ra.
+  - Liên hệ: RQ2 và RQ3 — bài nền về sinh oracle bám hành vi mong đợi; khác ở chỗ TOGA chỉ sinh oracle còn phần đầu test do EvoSuite tạo, còn đề tài để agent làm trọn test từ yêu cầu.
+  - Ghi chú: Thuỳ Anh đọc và viết; Hiền ghép 12/12/2026.
+- [x] **Bodicoat, Jahangirova, Terragni, Understanding LLM-Driven Test Oracle Generation (AIware 2025)** — `bodicoat2025oracle`, doi:10.1109/AIWARE69974.2025.00011. Bản tác giả: arXiv:2601.05542. Nguồn tóm tắt: toàn văn (Thuỳ Anh, 12/12/2026).
+  - Đóng góp: trên 36 lỗi Java lấy ngẫu nhiên từ benchmark GHRB, với StarCoder và GPT-4o-mini, bài cho thấy thêm cả lớp cần kiểm vào prompt nâng độ chính xác oracle từ 40,74% (chỉ phần đầu test) lên 53,64%, zero-shot (54,56%) tốt hơn chain-of-thought (31,11%) và tree-of-thoughts (29,26%), kiểu prompt ảnh hưởng lớn nhất (chênh 25,30 điểm), và cấu hình tốt nhất (GPT-4o, few-shot, cả lớp) đạt 74,44%.
+  - Liên hệ: RQ2 — bài thấy cho xem nhiều code hơn thì oracle chính xác hơn, trong khi C1 của đề tài thấy cho xem code chủ yếu giúp test nối đúng API chứ chưa làm oracle mạnh hơn; khác ở chỗ bài đo độ chính xác của từng oracle, còn đề tài đo KillComplete của cả test.
+  - Ghi chú: Thuỳ Anh đọc và viết; Hiền ghép 12/12/2026.
 - [x] **Wang, Arora, Xie, Liu, Tantithamthavorn, Aleti, Jiang, Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software (ASE 2026)** — `wang2026reag`, doi:10.1145/3832783.3834491. Nguồn tóm tắt: toàn văn (arXiv).
   - Đóng góp: REAG sinh oracle nghiệm thu theo ngữ cảnh bằng cách truy hồi yêu cầu, kiến thức miền và persona qua RAG thích ứng, rồi lọc bằng phán xét tầng có hiệu chuẩn độ tin cậy; case study công nghiệp trên một ứng dụng tư vấn dinh dưỡng đang chạy đạt điểm chất lượng oracle 3,91/5, 82% ca đạt mức đủ hoặc biên, bộ lọc tầng đạt 98,8% độ chính xác, nâng điểm lên 4,30 và tiết kiệm 31,7% chi phí so với baseline một giám khảo.
   - Liên hệ: RQ1 và RQ4 — chuỗi yêu cầu → oracle nghiệm thu đúng chuỗi của đề tài; khác ở chỗ đối tượng là phần mềm dựa trên LLM, còn đề tài là thư viện thường (python-docx, algorand-sdk) với kịch bản Gherkin.
@@ -310,16 +316,22 @@ Mười hai bài dưới đây bổ sung hai mảng còn thiếu (oracle, sinh t
 
 ### 10.2. Sinh test ở quy mô công nghiệp
 
-- [x] **Alshahwan, Chheda, Finogenova, Gokkaya, Harman, Harper, Marginean, Sengupta, Wang, Automated Unit Test Improvement using LLMs at Meta (FSE 2024 Companion)** — `alshahwan2024testgen`, doi:10.1145/3663529.3663839.
-  - **Chờ Thuỳ Anh đọc toàn văn (BG-06):** đóng góp, liên hệ RQ và ghi chú khi trích do chị ấy viết.
+- [x] **Alshahwan, Chheda, Finogenova, Gokkaya, Harman, Harper, Marginean, Sengupta, Wang, Automated Unit Test Improvement using LLMs at Meta (FSE 2024 Companion)** — `alshahwan2024testgen`, doi:10.1145/3663529.3663839. Nguồn tóm tắt: toàn văn (Thuỳ Anh, 12/12/2026).
+  - Đóng góp: TestGen-LLM dùng LLM cải thiện test có sẵn và chỉ giữ test qua được các bộ lọc chứng minh có cải thiện đo được; trên Reels và Stories của Instagram, 75% test sinh ra build được, 57% pass ổn định và 25% tăng độ phủ; qua các đợt test-a-thon Instagram và Facebook, công cụ cải thiện 11,5% số lớp được áp dụng và kỹ sư Meta chấp nhận 73% đề xuất.
+  - Liên hệ: RQ4 — lọc nhiều tầng trước khi đưa test vào dùng ở quy mô công nghiệp, gần với bộ kiểm chứng 4 cổng; khác ở chỗ bộ lọc của Meta lấy độ phủ làm tiêu chí, còn cổng 4 của đề tài chấm bằng mutant vì RQ3 cho thấy pass và độ phủ chưa đủ dự báo khả năng bắt lỗi.
+  - Ghi chú: Thuỳ Anh đọc và viết; Hiền ghép 12/12/2026.
 - [x] **Harman, Ritchey, Harper, Sengupta, Mao, Gulati, Foster, Robert, Mutation-Guided LLM-based Test Generation at Meta (FSE 2025)** — `harman2025mutation`, doi:10.1145/3696630.3728544. Nguồn tóm tắt: toàn văn (arXiv).
   - Đóng góp: ACH sinh ít mutant nhắm đúng lỗi chưa bị bắt theo một vấn đề quan tâm rồi sinh test diệt chúng; áp trên 10.795 lớp Kotlin Android thuộc 7 nền tảng của Meta, sinh 9.095 mutant và 571 test; test-a-thon tại Messenger/WhatsApp: kỹ sư chấp nhận 73% test, 36% được đánh giá là liên quan quyền riêng tư; agent phát hiện mutant tương đương đạt precision 0,79 và recall 0,47, lên 0,95/0,96 với tiền xử lý đơn giản.
   - Liên hệ: RQ3 và RQ4 — mutation dẫn hướng sinh test ở quy mô công nghiệp; đề tài dùng mutation để chấm (cổng 4) chứ không dẫn hướng sinh.
   - Ghi chú: bản đăng FSE 2025 xếp Harman đứng đầu; bản arXiv 2501.12862 xếp Foster; BAN_GIAO gọi là "Foster và cộng sự". Đã đối chiếu toàn văn; Hiền duyệt 12/12/2026.
-- [x] **Schäfer, Nadi, Eghbali, Tip, An Empirical Evaluation of Using LLMs for Automated Unit Test Generation (TSE 50(1), 2024)** — `schafer2024empirical`, doi:10.1109/TSE.2023.3334955.
-  - **Chờ Thuỳ Anh đọc toàn văn (BG-06):** đóng góp, liên hệ RQ và ghi chú khi trích do chị ấy viết.
-- [x] **Mündler, Müller, He, Vechev, SWT-Bench: Testing and Validating Real-World Bug-Fixes with Code Agents (NeurIPS 2024)** — `mundler2024swtbench`, arXiv:2406.12952.
-  - **Chờ Thuỳ Anh đọc toàn văn (BG-06):** đóng góp, liên hệ RQ và ghi chú khi trích do chị ấy viết.
+- [x] **Schäfer, Nadi, Eghbali, Tip, An Empirical Evaluation of Using LLMs for Automated Unit Test Generation (TSE 50(1), 2024)** — `schafer2024empirical`, doi:10.1109/TSE.2023.3334955. Nguồn tóm tắt: toàn văn (Thuỳ Anh, 12/12/2026).
+  - Đóng góp: TestPilot cho LLM sinh unit test JavaScript từ chữ ký hàm, phần cài đặt và ví dụ trong tài liệu, gọi lại model kèm thông báo lỗi khi test hỏng; trên 25 gói npm (1.684 hàm API), gpt-3.5-turbo đạt độ phủ câu lệnh trung vị 70,2% và độ phủ nhánh 52,8%, cao hơn Nessie (51,3% và 25,6%).
+  - Liên hệ: RQ1 — vòng "test hỏng thì đưa lỗi cho model sửa" gắn với câu hỏi test hỏng ở khâu nào; khác ở chỗ bài đo độ phủ, còn đề tài tách khâu hỏng (sinh, biên dịch, nối, thực thi, oracle) và chấm bằng KillComplete.
+  - Ghi chú: Thuỳ Anh đọc và viết; Hiền ghép 12/12/2026.
+- [x] **Mündler, Müller, He, Vechev, SWT-Bench: Testing and Validating Real-World Bug-Fixes with Code Agents (NeurIPS 2024)** — `mundler2024swtbench`, arXiv:2406.12952. Nguồn tóm tắt: toàn văn (Thuỳ Anh, 12/12/2026).
+  - Đóng góp: benchmark ghép issue thật trên các repo GitHub phổ biến với bản sửa lỗi và test chuẩn, cho thấy LLM sinh được test liên quan, agent dành cho sửa code làm tốt hơn các hệ thống chuyên sinh test, và dùng test sinh ra để lọc bản sửa giúp tăng khoảng gấp đôi precision của SWE-Agent.
+  - Liên hệ: RQ1 và RQ3 — cũng cho agent sinh test và chấm bằng khả năng bắt lỗi thật; khác ở chỗ đầu vào là mô tả issue và chấm bằng fail-to-pass, còn đề tài đi từ kịch bản Gherkin và chấm bằng mutant (KillComplete).
+  - Ghi chú: Thuỳ Anh đọc và viết; Hiền ghép 12/12/2026.
 - [x] **Chen, Hu, Zhi, Han, Deng, Yin, ChatUniTest: A Framework for LLM-Based Test Generation (FSE 2024 Companion)** — `chen2024chatunittest`, doi:10.1145/3663529.3663801. Nguồn tóm tắt: toàn văn (arXiv).
   - Đóng góp: dùng cơ chế focal context thích ứng và vòng generation–validation–repair để sửa test sinh sai; thắng TestSpark và EvoSuite ở một nửa số dự án, đạt line coverage cao nhất, kèm user study.
   - Liên hệ: RQ1 — vòng kiểm–sửa gần với cổng 2; đề tài đo trên dữ liệu chưa dùng.

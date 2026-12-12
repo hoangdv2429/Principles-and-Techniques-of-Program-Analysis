@@ -1,6 +1,6 @@
 # Chương 2. Công trình liên quan và khoảng trống
 
-Người viết: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026 · Trạng thái: **bản nháp** (hạn nháp 20/12). Bản đầy đủ của các mục nằm ở `work/WS2-hien/related_work.md`; chương này rút gọn cho báo cáo, giữ nguyên cách trích.
+Người viết: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 12/12/2026 · Trạng thái: **bản nháp** (hạn nháp 20/12). Bản đầy đủ của các mục nằm ở `work/WS2-hien/related_work.md`; chương này rút gọn cho báo cáo, giữ nguyên cách trích.
 
 Chương này đi qua bốn mảng nghiên cứu mà đề tài dựa vào. Mỗi mảng kết thúc bằng khoảng trống mà một câu hỏi nghiên cứu (RQ) của đề tài nhắm tới.
 
@@ -38,7 +38,7 @@ Các công cụ sinh đặc tả và test đã được dùng thật trong công
 
 Ở quy mô công nghiệp, các báo cáo từ Meta cho thấy LLM đã được dùng để cải thiện bộ test thật. TestGen-LLM \cite{alshahwan2024testgen} sinh test bổ sung cho test người viết rồi lọc theo tiêu chí đo được: 75% test build được, 57% pass ổn định, 25% tăng coverage và 73% đề xuất được nhận vào production. ACH \cite{harman2025mutation} sinh ít mutant nhắm đúng lỗi chưa bắt rồi sinh test diệt chúng; áp trên 10.795 lớp Kotlin Android, sinh 9.095 mutant và 571 test. TestPilot \cite{schafer2024empirical} sinh unit test JavaScript từ chữ ký, cài đặt và ví dụ docstring, đạt trung vị 70,2% statement và 52,8% branch coverage trên 25 gói npm. ChatUniTest \cite{chen2024chatunittest} thêm vòng generation–validation–repair; IntUT \cite{nan2025intut} đưa test intention gồm đầu vào, hành vi mock và kết quả mong đợi vào prompt, tăng 94% branch coverage trên ba dự án Java công nghiệp.
 
-Về oracle, Barr và cộng sự \cite{barr2015oracle} đặt bài toán phân biệt hành vi mong đợi với hành vi quan sát được. Wang và cộng sự \cite{wang2026reag} sinh oracle nghiệm thu từ yêu cầu cho phần mềm dựa trên LLM, đạt 3,91/5 trên một case study công nghiệp. Về phương pháp, Runeson và Höst \cite{runeson2009guidelines} là khung cho case study ở chương 4.
+Về oracle, Barr và cộng sự \cite{barr2015oracle} đặt bài toán phân biệt hành vi mong đợi với hành vi quan sát được. Wang và cộng sự \cite{wang2026reag} sinh oracle nghiệm thu từ yêu cầu cho phần mềm dựa trên LLM, đạt 3,91/5 trên một case study công nghiệp. Về sinh oracle, Konstantinou và cộng sự \cite{konstantinou2024oracles} thấy oracle do LLM sinh trên 24 repo Java chủ yếu bám hành vi thực tế của code, nên khó bắt lỗi; TOGA \cite{dinella2022toga} sinh oracle ngoại lệ và assertion từ ngữ cảnh hàm, còn Bodicoat và cộng sự \cite{bodicoat2025oracle} cho thấy thêm cả lớp cần kiểm vào prompt nâng độ chính xác oracle. Cả ba đo oracle ở mức từng oracle; đề tài đo KillComplete của cả test và đo riêng hiện tượng chép lỗi (E2). Về phương pháp, Runeson và Höst \cite{runeson2009guidelines} là khung cho case study ở chương 4.
 
 **Khoảng trống → RQ4.** Các bài trong mảng này đánh giá đặc tả và test do LLM sinh bằng độ giống tài liệu lịch sử, điểm do LLM chấm, cảm nhận và ước lượng thời gian của người dùng, hoặc bằng coverage và Pass trên bộ test có sẵn. Trong các bài đã đọc, chưa bài nào chạy đặc tả UT thành test rồi chấm bằng khả năng diệt đúng tập mutant mà test gốc diệt được, cũng chưa bài nào đo chi phí của một chuỗi cổng kiểm chứng và hỏi ý kiến của người phát triển công cụ. RQ4 hỏi: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao.
 
@@ -55,6 +55,8 @@ Về oracle, Barr và cộng sự \cite{barr2015oracle} đặt bài toán phân 
 | **Bối cảnh công nghiệp?** | Không (8 dự án mã nguồn mở) | Không (24 repo Java) | Có (Meta, Instagram/Facebook) | Có (Meta, 7 nền tảng) | Không (repo GitHub) | Chưa có; kế hoạch: 1 người phát triển công cụ đánh giá trên benchmark công khai (BG-10, chưa chạy) |
 | **Khác đề tài ở đâu** | Cùng benchmark, nhưng chỉ một chế độ thông tin và không có đặc tả UT | Oracle sinh từ code, không từ yêu cầu; không có bộ cổng | Bắt đầu từ test có sẵn, không từ kịch bản | Mutation dẫn hướng sinh test; đề tài dùng mutation để chấm | Có bản sửa đúng và test vàng; đề tài không có | Chuỗi yêu cầu → đặc tả UT → test, có 4 cổng và đo chi phí; kết quả âm vẫn báo |
 
+> **Ghi chú ô E2 (0/30):** 0/30 là vì không có test nào trượt trên code đúng, nên chưa có ca để xét chép lỗi — không phải đã kiểm được oracle. Xem `e2_results.md`.
+
 Năm công trình đối chiếu: Req2Test-Bench, Konstantinou và cộng sự, TestGen-LLM, ACH của Meta, SWT-Bench. Khác biệt chính: (1) đề tài giữ kịch bản làm chuẩn và đo riêng hiện tượng oracle chép hành vi code lỗi; (2) đề tài tách khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle; (3) đề tài lượng hoá chi phí của bộ kiểm chứng và có đánh giá của người phát triển công cụ, dù quy mô công nghiệp nhỏ hơn Meta.
 
 ## 2.6. Tóm tắt chương
@@ -65,3 +67,5 @@ Năm công trình đối chiếu: Req2Test-Bench, Konstantinou và cộng sự, 
 | RQ2 | Code sai làm oracle chép lỗi khi sinh unit test từ code \cite{huang2026incorrect, zhao2026misguidance} | Cùng hiện tượng khi đầu vào là kịch bản yêu cầu và agent chạy được code |
 | RQ3 | Quan hệ độ phủ, mutation, lỗi thật với test do người viết \cite{schwartz2018investigating, zhu2021kill} và test do LLM sinh từ code \cite{zhao2026coverage} | Test sinh từ yêu cầu khi không thấy cài đặt, đo bằng KillComplete |
 | RQ4 | Đặc tả và test do LLM sinh được đánh giá trong công nghiệp bằng độ giống tài liệu, người chấm, cảm nhận và ước lượng thời gian của người dùng \cite{milchevski2025multistep, ferreira2025acceptance, hassani2026law}, hoặc bằng coverage và Pass trên bộ test có sẵn \cite{harman2025mutation, nan2025intut} | Đặc tả UT chạy thành test, chấm bằng KillComplete, kèm chi phí bộ kiểm chứng và đánh giá của người phát triển công cụ |
+
+> **Giới hạn tìm tài liệu:** chuỗi truy vấn chỉ chạy trên arXiv và Crossref (nhóm không có quyền truy cập Scopus/IEEE/ACM); 12 bài bổ sung được chọn từ 1.046 kết quả thô và đã kiểm metadata. Khi có quyền truy cập, cần chạy lại ba nguồn còn lại trước khi chốt bản cuối.

@@ -1,6 +1,6 @@
 # Chương 3. Câu hỏi nghiên cứu, triết lý và đóng góp
 
-Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026 · Trạng thái: nháp; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
+Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 12/12/2026 · Trạng thái: nháp; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
 
 ## 3.1. Bốn câu hỏi nghiên cứu
 
@@ -26,7 +26,7 @@ Cần phân biệt hai cơ chế. **Đăng ký trước khi sinh**: y1-mo-rong c
 
 ### 3.2.4. Bộ kiểm chứng bốn cổng theo Design Science Research
 
-Theo Hevner và cộng sự \cite{hevner2004design} và Peffers và cộng sự \cite{peffers2007design}, một artifact được đánh giá bằng cách trình diễn trên bài toán thật rồi đo. Vấn đề: 72/73 lượt trượt hỏng ở khâu nối hoặc gọi API; đây là nút chặn đầu tiên, còn phép kiểm ở bước trượt của các ca đó chưa được thực hiện (BG-05). Mục tiêu: giảm lỗi nối, tăng KillComplete, đo được chi phí. Thiết kế: bốn cổng — lọc đặc tả (1), luật tĩnh và sandbox (2), ràng buộc oracle ở prompt (3), chấm mẫu mutation k = 10 (4); cổng 2 và 4 có bản đóng băng trong `work/WS6-viet/xac_nhan/gates.py`. Trình diễn trên dữ liệu cũ: `work/WS1-hoang/quan_sat/` cho biết trần lợi ích; cổng 1 trên 7 instance được chọn sau khi thấy A+ kém ở đó nên là ước lượng lạc quan. Sẽ đánh giá trên dữ liệu mới: BG-09 trên 40 instance đăng ký trước (sinh 16/12, phân tích 20/12), trong đó 2 instance `v2algodclient_responses.feature:55` và `:95` không có đặc tả UT vì công cụ BA chạm trần 20 lượt gọi, nên còn 38 cặp; và BG-10 với người phát triển công cụ ở bộ phận (1 người, dự kiến 23/12). Kết quả âm vẫn là kết quả: nếu cổng không cải thiện KillComplete ngoài mẫu thì artifact bị bác bỏ ở dạng hiện tại.
+Theo Hevner và cộng sự \cite{hevner2004design} và Peffers và cộng sự \cite{peffers2007design}, một artifact được đánh giá bằng cách trình diễn trên bài toán thật rồi đo. Vấn đề: 72/73 lượt trượt hỏng ở khâu nối hoặc gọi API; đây là nút chặn đầu tiên, còn phép kiểm ở bước trượt của các ca đó chưa được thực hiện (BG-05). Mục tiêu: giảm lỗi nối, tăng KillComplete, đo được chi phí. Thiết kế: bốn cổng — lọc đặc tả (1), luật tĩnh và sandbox (2), ràng buộc oracle ở prompt (3), chấm mẫu mutation k = 10 (4); cổng 2 và 4 có bản đóng băng trong `work/WS6-viet/xac_nhan/gates.py`. Trình diễn trên dữ liệu cũ: `work/WS1-hoang/quan_sat/` cho biết trần lợi ích; cổng 1 trên 7 instance được chọn sau khi thấy A+ kém ở đó nên là ước lượng lạc quan. Sẽ đánh giá trên dữ liệu mới: BG-09 trên 40 instance đăng ký trước (sinh 16/12, phân tích 20/12, với điều kiện BG-08 đã gộp và được duyệt trước phiên model đầu tiên), trong đó 2 instance `v2algodclient_responses.feature:55` và `:95` không có đặc tả UT vì công cụ BA chạm trần 20 lượt gọi, nên còn 38 cặp; và BG-10 với người phát triển công cụ ở bộ phận (1 người, dự kiến 23/12). Kết quả âm vẫn là kết quả: nếu cổng không cải thiện KillComplete ngoài mẫu thì artifact bị bác bỏ ở dạng hiện tại.
 
 ### 3.2.5. Tam giác hoá
 
