@@ -20,6 +20,6 @@ Câu 5, 6, 7 thuộc bảng của Lưu. Câu 5 và 7 do Lưu đề nghị (tin n
 
 ## Trạng thái
 
-- [ ] Hào duyệt danh sách.
+- [x] Hào duyệt danh sách (12/12/2026, giữ cả 7 câu).
 - [ ] Hào báo Lưu (câu 5–7) và gửi Hoàng.
 - [ ] Có trả lời: Hoàng bổ sung biên bản; Hào sửa `to_be.md`, ch1 theo bản bổ sung. Không có trả lời tới lúc chốt chương 1: giữ "không có (biên bản không nêu)".
