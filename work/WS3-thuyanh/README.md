@@ -27,6 +27,7 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `kiem_lai.py`, `kiem_lai_ca_quan_trong.md` | 1–4 | 07/12 | Xong: Thuỳ Anh đọc lại 24/24 ca, đồng ý cả 24, không đổi nhãn (07/12) |
 | `bao_cao/ch5_1.md`, `bao_cao/ch6.md` | BG-11 | 12/12 | Nháp; Thuỳ Anh duyệt (hạn nháp 16/12) |
 | `bao_cao/so_lieu_chuong.py`, `bao_cao/so_lieu_chuong.md` | BG-11 | 12/12 | Xong |
+| `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
 | `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
 | `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) |
