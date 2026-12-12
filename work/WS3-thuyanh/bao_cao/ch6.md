@@ -13,6 +13,8 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 1. Đặc tả UT **thêm được gì** so với kịch bản Gherkin gốc mà agent vốn đã có?
 2. Khi đưa đặc tả UT cho agent (nhánh A+), test sinh ra có **bắt lỗi tốt hơn** nhánh A không?
 
+**Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), phần này xét hai đầu: **đặc tả** (đặc tả UT thêm được gì so với kịch bản) và **bắt được lỗi** (KC của A+ so với A). Các khâu ở giữa của A+ (14 lượt trượt, đều ở khâu nối) đã trình bày ở mục 5.1.3.
+
 ## 6.x.2. Phương pháp
 
 **Dữ liệu.** 415 ca UT do công cụ BA tạo sinh viết cho 18 feature: 86 ca ở lô pilot (3 feature) và 329 ca ở lô mẫu vừa (15 feature) của hai dự án python-docx và algorand-sdk.
