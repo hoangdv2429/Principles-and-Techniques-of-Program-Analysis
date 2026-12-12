@@ -12,6 +12,14 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | 5 | `m2/slides.pdf`, `m2/loi_noi.md` (slide và lời nói M2) | 21/11/2026 | xong |
 | BG-07 | `hien_trang/bang_hien_trang.md` (bảng 4 chỉ số hiện trạng từ biên bản phỏng vấn; xem `hien_trang/README.md`) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #40 |
 | BG-07 (issue #41) | `hien_trang/as_is.md` (hình AS-IS và bảng các bước, từ biên bản §4, §6 và slide báo cáo lần 1) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #44. Hào đối chiếu 12/12/2026: không có điểm cần sửa (`work/WS4-hao/khao_sat/doi_chieu_as_is.md` §3) |
+| BG-11 chương 1 | `bao_cao/ch1_1.3.md` (mục 1.3 hiện trạng có số liệu), `bao_cao/ch1_1.4.md` (mục 1.4 AS-IS: hình, bảng các bước, điểm nguồn không nêu) | 12/12/2026 | nháp, thay mục 1.3 và 1.4 trong `work/WS4-hao/bao_cao/ch1.md` khi ghép |
+
+## BG-11 · Chương 1, mục 1.3 và 1.4
+
+- Đầu vào: biên bản phỏng vấn ẩn danh `work/WS1-hoang/phong_van/bien_ban_phong_van.md`; `hien_trang/bang_hien_trang.md`; `hien_trang/as_is.md` (slide báo cáo tiến độ lần 1, slide 3, 4, 32); nháp `work/WS4-hao/bao_cao/ch1.md` của Hào.
+- Chạy lại: không có script. Không có số tự tính; mọi số chép từ biên bản và ghi nguồn (§ của biên bản hoặc số slide).
+- Đầu mỗi file có ghi chú "xoá khi ghép": chỗ khác với nháp của Hào, phần giữ của Hào (bốn điểm hiện trạng, đoạn sáu chủ đề do Hào mã hoá), và việc khi ghép vào Word.
+- Phần dùng AI: Claude Code đối chiếu nháp 1.3, 1.4 của Hào với bảng hiện trạng, hình AS-IS và biên bản, rồi soạn nháp hai mục; Lưu duyệt từng câu.
 
 ## Việc 2 · Dữ liệu nền 5 repo DevBench
 
