@@ -3,7 +3,7 @@
 - **Người làm:** Hào chủ trì; Lưu tổng hợp phiếu; Việt trả lời câu hỏi kỹ thuật về lượt chạy (`BAN_GIAO.md` BG-10). Hoàng gửi gói cho P1 và thu ý kiến; thành viên khác không liên hệ bộ phận.
 - **Ngày:** khung lập 11/12/2026. Hạn BG-10: 23/12/2026.
 - **Đầu vào:** kết quả lượt xác nhận BG-09 của Việt (`work/WS6-viet/xac_nhan/`, kết quả cuối ở `ket_qua.md`, có biên bản đối chiếu của Duy). Repo mã nguồn mở python-docx và algorand-sdk của Req2Test-Bench.
-- **Trạng thái:** **chờ BG-09** (sinh xong 16/12, phân tích 20/12). Mới có phiếu nháp và quy tắc chọn ca đề xuất; chưa có gói, chưa có số.
+- **Trạng thái:** **chờ BG-09** (sinh xong 16/12, phân tích 20/12). Phiếu và quy tắc chọn ca đã duyệt (12/12); chưa có gói, chưa có số.
 - **Cách gọi trong báo cáo:** "đánh giá của người dùng bộ phận trên benchmark công khai", không gọi là "triển khai tại doanh nghiệp". Ghi rõ chỉ có 1 người đánh giá (P1, người phát triển công cụ; `DECISIONS.md` 09/12).
 - **AI:** ngày 11/12, Claude Code soạn nháp phiếu (chép đúng các ý của BG-10) và quy tắc chọn ca dưới đây; Hào duyệt.
 
@@ -11,7 +11,7 @@
 
 | Tệp | Nội dung | Trạng thái |
 |---|---|---|
-| [`phieu_danh_gia.md`](phieu_danh_gia.md) | Phiếu: Likert 5 mức cho 4 ý (L1–L4), 3 câu hỏi mở (M1–M3), đồng ý sử dụng | nháp, chờ Hào duyệt |
+| [`phieu_danh_gia.md`](phieu_danh_gia.md) | Phiếu: Likert 5 mức cho 4 ý (L1–L4), 3 câu hỏi mở (M1–M3), đồng ý sử dụng | Hào duyệt 12/12/2026 |
 | `goi/` | Gói gửi P1: các ca đã chọn và bảng số tổng hợp | chưa có (sau BG-09) |
 | `tong_hop.md` | Lưu tổng hợp phiếu trả lời | chưa có |
 
@@ -24,7 +24,7 @@
 
 Gói không có tên công ty, tên công cụ hay đường dẫn repo của công cụ (quy tắc 9).
 
-## Quy tắc chọn ca (đề xuất, Hào duyệt và commit **trước khi** có kết quả BG-09)
+## Quy tắc chọn ca (Hào duyệt 12/12/2026, commit **trước khi** có kết quả BG-09)
 
 Chọn ca sau khi đã thấy kết quả dễ thành chọn ca đẹp. Vì vậy quy tắc được ghi trước, và mỗi nhóm có cả ca lợi lẫn ca hại (checklist BAN_GIAO mục 6: luôn báo cặp lợi và hại).
 
@@ -44,7 +44,7 @@ Xếp 40 cặp instance của BG-09 vào các nhóm theo KC_ngoài cuối của 
 
 ## Việc còn lại
 
-- [ ] Hào duyệt phiếu và quy tắc chọn ca; commit trước khi `ket_qua.md` của BG-09 được gộp vào `main`.
+- [x] Hào duyệt phiếu và quy tắc chọn ca (12/12/2026); commit trước khi `ket_qua.md` của BG-09 có trên `main`.
 - [ ] Sau BG-09: viết `chon_ca.py`, dựng `goi/`, nhờ Việt kiểm phần kỹ thuật, gửi Hoàng.
 - [ ] Gửi kèm các câu hỏi bổ sung của BG-07 (`../khao_sat/cau_hoi_bo_sung.md`).
 - [ ] Lưu tổng hợp phiếu vào `tong_hop.md`; Hào viết phần BG-10 của chương 6.

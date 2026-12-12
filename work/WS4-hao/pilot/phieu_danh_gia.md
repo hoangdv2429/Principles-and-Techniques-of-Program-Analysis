@@ -1,6 +1,6 @@
 # Phiếu đánh giá gói kết quả bộ kiểm chứng (BG-10)
 
-*Bản nháp 11/12/2026, Hào duyệt trước khi gửi. Nội dung phiếu lấy đúng theo `BAN_GIAO.md` BG-10: Likert 5 mức cho 4 ý và 3 câu hỏi mở. Hoàng gửi phiếu cùng gói cho người phát triển công cụ ở bộ phận (P1) và thu lại. Không ghi tên người trả lời vào repo.*
+*Soạn 11/12/2026, Hào duyệt 12/12/2026. Nội dung phiếu lấy đúng theo `BAN_GIAO.md` BG-10: Likert 5 mức cho 4 ý và 3 câu hỏi mở. Hoàng gửi phiếu cùng gói cho người phát triển công cụ ở bộ phận (P1) và thu lại. Không ghi tên người trả lời vào repo.*
 
 ---
 
