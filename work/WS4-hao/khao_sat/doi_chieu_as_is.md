@@ -50,13 +50,13 @@ Các đơn vị biên bản mà hình AS-IS dựa vào (phụ lục của [`ma_h
 | Ưu tiên làm được trước | U26 |
 | Bước từ yêu cầu tới UT code không ghi trong buổi | U17 |
 
-**Phần chờ Hào:** sau khi gán mã tay, kiểm từng chủ đề ở Bảng 3 có đơn vị nào thuộc AS-IS:
+**Phần chờ Hào:** sau khi duyệt xong mã, kiểm từng chủ đề ở Bảng 3 có đơn vị nào thuộc AS-IS:
 - nếu có thì chủ đề đó phải hiện ra được trên hình hoặc bảng của Lưu;
 - nếu không hiện được thì ghi vào đây để báo Lưu.
 
 AI không làm phần này, vì nó phụ thuộc mã do Hào gán.
 
-- [ ] Hào gán mã xong (Bảng 2, 3).
+- [ ] Hào duyệt xong mã (phụ lục, Bảng 2), Bảng 3 có nháp.
 - [ ] Đối chiếu chủ đề với AS-IS, ghi kết quả vào đây.
 - [ ] Báo Lưu những điểm cần sửa (nếu có); báo Hoàng để đóng issue #41.
 
