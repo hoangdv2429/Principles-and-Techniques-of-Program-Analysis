@@ -1,0 +1,22 @@
+== algorand-sdk/th: 5 instance(s), 5 prediction(s)
+env: bringing up the default number of worker(s) for algorand-sdk
+== env algorand-sdk: environment ee2a3d9d6 in /home/linux_system/.req2test/envs/algorand-sdk/ee2a3d9d6 (K=16)
+== env algorand-sdk: worker plan + provision
+== env algorand-sdk: gold control algorand-sdk/features/unit/abijson.feature:101 on 16 workers
+== env algorand-sdk: environment ee2a3d9d6 is up and qualified (16 workers)
+execute: 5 instances, 0 already done, 5 to run on 5 worker(s)
+[1/1] algorand-sdk/features/unit/v2indexerclient_paths.feature:204 -> passed (32.7s/item)
+[1/1] algorand-sdk/features/unit/v2algodclient_paths.feature:219 -> passed (35.1s/item)
+[1/1] algorand-sdk/features/unit/v2algodclient_paths.feature:185 -> passed (35.7s/item)
+[1/1] algorand-sdk/features/unit/v2indexerclient_responses.feature:124 -> passed (36.1s/item)
+[1/1] algorand-sdk/features/unit/v2indexerclient_responses.feature:15 -> passed (36.4s/item)
+execute: worker 0: 1 instance(s), outcomes {'passed': 1}
+execute: worker 1: 1 instance(s), outcomes {'passed': 1}
+execute: worker 2: 1 instance(s), outcomes {'passed': 1}
+execute: worker 3: 1 instance(s), outcomes {'passed': 1}
+execute: worker 4: 1 instance(s), outcomes {'passed': 1}
+algorand-sdk/th: stages done in 184 s
+algorand-sdk/th: pass 5/5, kill_complete – (mutation not measured), API F1 (passing) 0.8545454545454545, coverage J (passing) 0.9294211509878313
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/BG09-algorand-sdk-b02-gates-initial-g2-20261212/summary.json and /home/linux_system/.req2test/runs/BG09-algorand-sdk-b02-gates-initial-g2-20261212/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`

@@ -1,23 +1,7 @@
 {
-  "status": "running_model_job",
-  "timestamp": "2026-12-12T15:14:57.213898+00:00",
+  "status": "waiting_receipts",
+  "timestamp": "2026-12-12T18:53:24.166950+00:00",
   "pid": 3137403,
-  "job": {
-    "job_id": "algorand-sdk-b04-gates-initial",
-    "batch": "algorand-sdk-b04",
-    "arm": "gates",
-    "stage": "initial",
-    "ids": [
-      "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
-      "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
-      "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
-      "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
-      "algorand-sdk/features/unit/v2indexerclient_paths.feature:213"
-    ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b04-gates-initial.tasks.jsonl",
-    "task_sha256": "1e10327bc8f582994e8a4593f2efd71de775a9cce0d02c6acd844f6cfa3223c3",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b04-gates-initial"
-  },
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
@@ -26,6 +10,8 @@
     "algorand-sdk-b01": "waiting_G2",
     "algorand-sdk-b02": "waiting_G2",
     "algorand-sdk-b03": "waiting_G2",
-    "algorand-sdk-b04": "ready_initial"
-  }
+    "algorand-sdk-b04": "waiting_G2"
+  },
+  "feature_errors": {},
+  "batch_errors": {}
 }

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T15:21:11.200658+00:00",
+  "timestamp": "2026-12-12T18:53:55.834074+00:00",
   "BA_complete": 13,
   "BA_total": 14,
   "features": {
@@ -205,28 +205,28 @@
         "control": 4,
         "gates": 4
       },
-      "status": "waiting_G2"
+      "status": "ready_G2_repair"
     },
     "algorand-sdk-b02": {
       "initial": {
         "control": 5,
         "gates": 5
       },
-      "status": "waiting_G2"
+      "status": "waiting_G4"
     },
     "algorand-sdk-b03": {
       "initial": {
         "gates": 4,
         "control": 0
       },
-      "status": "waiting_G2"
+      "status": "ready_G2_repair"
     },
     "algorand-sdk-b04": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G2"
+      "status": "ready_G2_repair"
     }
   },
   "quota": {
