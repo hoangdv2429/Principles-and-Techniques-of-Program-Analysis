@@ -116,7 +116,7 @@ def main(key):
         if (logs/(stage+'.ok')).exists():
             continue
         if key=='algorand-sdk--v2indexerclient_paths' and stage=='detail':
-            from detail_qa_resume import pending,owner
+            from detail_qa_resume import pending,owner,NATIVE_RESUME_ROUNDS
             if not pending():
                 print('BLOCK: exact approved Detail QA boundary no longer pending; inspect',flush=True)
                 return 1
@@ -127,7 +127,7 @@ def main(key):
                          if json.loads(p.read_text()).get('stage')=='DETAIL_DESIGN']
             if len(detail_runs)!=1:
                 raise RuntimeError('Expected one stopped Detail run')
-            rc=command(stage,['run','detail','--project','PRJ-001','--resume',detail_runs[0].name,'--rounds','1'])
+            rc=command(stage,['run','detail','--project','PRJ-001','--resume',detail_runs[0].name,'--rounds',str(NATIVE_RESUME_ROUNDS)])
             if rc:return rc
             summary=json.loads((detail_runs[0]/'team-summary.json').read_text())
             if summary.get('status')!='done':

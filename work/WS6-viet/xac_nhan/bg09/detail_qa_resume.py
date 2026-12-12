@@ -25,6 +25,10 @@ HALT_SHA='fd5849b90a9b806b2982fb31a3cf561ae5c04227c594dcb709e9e619225d2098'
 RESPONSES={19:'ff724ff9b4863715f187f7726a687deaa3b91f85a0fae625e34d131d55119cfd',20:'e2f5cac0185393ce621342bd87926c8473bd63225c30f2711eebce3ec67c2fd2'}
 STAGE_LOG_SHA='dd35f4b797cb6d3ff9f9eb19b53ed3c0b2b440f3e813a3abf86fdb0a7f9a228c'
 ACTIVE=False
+NATIVE_RUN='RUN-0004'
+NATIVE_ROUND=1
+NATIVE_MAX_ROUNDS=3
+NATIVE_RESUME_ROUNDS=NATIVE_MAX_ROUNDS-NATIVE_ROUND
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -97,15 +101,20 @@ def validate():
     run=runs[0]
     summary=read(run/'team-summary.json')
     cp=read(run/'checkpoint.json')
-    require(summary.get('status')=='escalated' and summary.get('rounds')==cp.get('round')==2 and cp.get('stage')=='DETAIL_DESIGN','Unexpected native round or status')
+    require(run.name==summary.get('run_id')==NATIVE_RUN and summary.get('status')=='escalated' and summary.get('rounds')==cp.get('round')==NATIVE_ROUND and cp.get('stage')=='DETAIL_DESIGN','Unexpected native run, round or status')
     require(any('qa' in str(e).lower() and 'BG09 frozen BA cap' in str(e) for e in summary.get('escalations',[])),'Native summary does not confirm pending QA at cap')
     require(cp['drafts']['design']==read(LOGS/'call-19/response.json') and cp['drafts']['tests']==read(LOGS/'call-20/response.json'),'Native checkpoint not identical to calls 19/20')
     require(cp['feedback'].get('designer')==[] and cp['feedback'].get('tester')==[],'Drafts not at pre-QA boundary')
-    require(cp['tokens_used']==summary['tokens_used']==sum(tokens[-4:]),'Native Detail token count mismatch')
+    require(cp['tokens_used']==summary['tokens_used']==sum(tokens[-4:])==139706,'Native Detail token count mismatch')
     require(not cp.get('blocking_seen'),'Unexpected earlier QA review in Detail checkpoint')
     # The original QA request is recorded before the old guard refuses the call.
     transcripts=sorted((run/'transcripts').glob('*.txt'))
-    require(bool(transcripts) and transcripts[-1].name.endswith('-round-2-submit_qa_report-request.txt'),'Missing original pending QA request')
+    require([p.name for p in transcripts]==[f'{i:03d}-round-1-{name}.txt' for i,name in enumerate((
+        'submit_detail_design-request','submit_detail_design-response','design-draft',
+        'submit_unit_tests-request','submit_unit_tests-response','test-draft',
+        'submit_detail_design-request','submit_detail_design-response','design-draft',
+        'submit_unit_tests-request','submit_unit_tests-response','test-draft',
+        'submit_qa_report-request'),1)],'Unexpected original Detail transcript sequence')
     original_request=transcripts[-1].read_text()
     require('\n\n--- user ---\n\n' in original_request,'Unrecognized QA transcript')
     for path in ('team-tasks.json','mailbox.json'):
@@ -119,7 +128,7 @@ def validate():
 def qa_only(team,hooks,start,cp,expected_run):
     """Use native review in the SAME round; never enter the writer cycle."""
     from masterba.team.design_test_loop import _Loop,_Next,DesignTestResult
-    require(team.run_id==expected_run and team.rounds==cp['round']==2 and team.max_rounds==3,'Unexpected native resumed round')
+    require(team.run_id==expected_run==NATIVE_RUN and team.rounds==cp['round']==NATIVE_ROUND and team.max_rounds==NATIVE_MAX_ROUNDS,'Unexpected native resumed round')
     require(start is not None and start.design is not None and start.tests is not None,'Missing start drafts')
     require(start.design.model_dump(mode='json')==cp['drafts']['design'] and start.tests.model_dump(mode='json')==cp['drafts']['tests'] and not start.to_designer and not start.to_tester,'Native start differs from exact pending QA drafts')
     loop=_Loop(team,hooks,start)
@@ -139,7 +148,7 @@ def run_cli(cli_main,argv,llm_factory):
     global ACTIVE
     import masterba.pipeline.detail as detail
     run,cp,summary,halt,original_request=validate()
-    require('--resume' in argv and argv[argv.index('--resume')+1]==run.name and '--rounds' in argv and argv[argv.index('--rounds')+1]=='1','Unexpected resume arguments')
+    require('--resume' in argv and argv[argv.index('--resume')+1]==run.name and '--rounds' in argv and argv[argv.index('--rounds')+1]==str(NATIVE_RESUME_ROUNDS),'Unexpected resume arguments')
     audit=AUDIT/'detail-qa-preflight.json'
     require(not audit.exists(),'Prior Detail continuation already prepared; inspect before retry')
     # Preserve the native checkpoint/summary/mailbox/tasks and exact pending QA prompt.
@@ -163,7 +172,7 @@ def run_cli(cli_main,argv,llm_factory):
             require(authorized_qa(previous,kw.get('tool_name')),'Only physical QA calls 21/22 authorized')
             if len(previous)==40:
                 require(kw['system']+'\n\n--- user ---\n\n'+kw['user']+'\n'==original_request,'First QA prompt differs from exact original pending request; stop before model')
-            event('detail_qa_live_call',feature=FEATURE,physical_call=len(previous)//2+1,owner=OWNER_URL,round=2)
+            event('detail_qa_live_call',feature=FEATURE,physical_call=len(previous)//2+1,owner=OWNER_URL,round=NATIVE_ROUND)
             return generate(**kw)
         llm.generate=guarded_generate
         return llm
@@ -181,7 +190,7 @@ def check():
     require(list(inspect.signature(_Loop._review).parameters)==['self'],'Native QA loop signature changed')
     require(not (AUDIT/'detail-qa-preflight.json').exists() and not (AUDIT/'detail-qa-original-native.zip').exists(),'Prior continuation exists; inspect')
     print('PASS exact 20 physical / 18 valid calls, pinned source, owner decision')
-    print('PASS '+run.name+' round 2, exact call19/20 drafts, native pre-QA checkpoint')
+    print('PASS '+run.name+' round '+str(cp['round'])+', exact call19/20 drafts, native pre-QA checkpoint')
     print('PASS original pending QA transcript; first live prompt must match byte-for-byte')
     print('PASS QA-only native path, no writer or UT regeneration; max physical call 22')
     return run
