@@ -1,22 +1,21 @@
 {
   "status": "running_model_job",
-  "timestamp": "2026-12-12T15:03:33.740804+00:00",
+  "timestamp": "2026-12-12T15:10:01.462454+00:00",
   "pid": 3137403,
   "job": {
-    "job_id": "algorand-sdk-b02-gates-initial",
-    "batch": "algorand-sdk-b02",
+    "job_id": "algorand-sdk-b03-gates-initial",
+    "batch": "algorand-sdk-b03",
     "arm": "gates",
     "stage": "initial",
     "ids": [
-      "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
-      "algorand-sdk/features/unit/v2algodclient_paths.feature:219",
-      "algorand-sdk/features/unit/v2indexerclient_paths.feature:204",
-      "algorand-sdk/features/unit/v2algodclient_paths.feature:185",
-      "algorand-sdk/features/unit/v2indexerclient_responses.feature:15"
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+      "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+      "algorand-sdk/features/unit/v2algodclient_paths.feature:193"
     ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b02-gates-initial.tasks.jsonl",
-    "task_sha256": "f68bdce8e42d5e0fc37aec63c8616ede9582c35d17b49a4d522d0b35a54ada1f",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b02-gates-initial"
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b03-gates-initial.tasks.jsonl",
+    "task_sha256": "50cc866e8559a97455a7ab60163b42247be0340e8e45f67e07c682d9c798e5a3",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b03-gates-initial"
   },
   "batches": {
     "python-docx-b01": "both_arms_locked",
@@ -24,7 +23,7 @@
     "python-docx-b03": "both_arms_locked",
     "python-docx-b04": "both_arms_locked",
     "algorand-sdk-b01": "waiting_G2",
-    "algorand-sdk-b02": "ready_initial",
+    "algorand-sdk-b02": "waiting_G2",
     "algorand-sdk-b03": "ready_initial",
     "algorand-sdk-b04": "ready_initial"
   }

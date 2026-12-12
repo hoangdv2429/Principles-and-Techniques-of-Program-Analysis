@@ -1,0 +1,60 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g2",
+  "point": "initial",
+  "batch": "algorand-sdk-b03",
+  "project": "algorand-sdk",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-algorand-sdk-b03-gates-initial-g2-20261212",
+  "instances": [
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:193"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-initial.jsonl",
+    "sha256": "eb0290482a4bb4ad9a998a9a858e51fd57f3b484f7ea639d887901a9d159490d"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b03-g2.ids",
+    "sha256": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b03-static-initial.jsonl",
+    "sha256": "d7e9e5d55da69391d2dd72761ba099f36a1ced65770d24e82a6770b2951d1628"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/algorand-sdk-b03-static-initial.jsonl",
+    "sha256": "b592d2f36ed348899ba2dac31fcd5c244871c86212dee48c97542a8bc61e66aa"
+  },
+  "metrics": "exec",
+  "sandbox_timeout_seconds": 600,
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-initial.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b03-g2.ids",
+    "--run-id",
+    "BG09-algorand-sdk-b03-gates-initial-g2-20261212",
+    "--metrics",
+    "exec"
+  ]
+}
