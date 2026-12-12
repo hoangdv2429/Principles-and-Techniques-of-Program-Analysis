@@ -59,7 +59,7 @@ Khi chép số vào báo cáo: số của cổng 1, cổng 2 (R2b) và sửa `co
 | Không có bước kiểm riêng đặc tả UT với điều kiện nghiệm thu [B §4] | Cổng 1 kiểm đặc tả trước khi sinh test, gợi ý cho người review |
 | Tin test dựa vào chạy đạt và độ phủ [B §2 câu 5] | Cổng 3, 4 kiểm thêm assertion có bị chỉnh theo code không và test đạt có bắt lỗi không |
 | Review: BA lead, TL, khách hàng [B §4] | Giữ nguyên luồng review; TL chạy bộ kiểm chứng, kết quả đi theo luồng cũ [B §5] |
-| Lỗi lọt: edge case, lệch hiểu nghiệp vụ giữa module, phát hiện ở IT/ST rồi bổ sung ngược vào UT [B §2 câu 3] | Không đổi: bộ kiểm chứng kiểm từng test đơn vị, chưa nhắm tới lỗi giữa module (giới hạn). Vòng IT/ST không vẽ vào hình (Hào quyết 12/12) |
+| Lỗi lọt: edge case, lệch hiểu nghiệp vụ giữa module [B §2 câu 3] | Không đổi: bộ kiểm chứng kiểm từng test đơn vị, chưa nhắm tới lỗi giữa module (giới hạn) |
 
 ## Việc còn lại
 
