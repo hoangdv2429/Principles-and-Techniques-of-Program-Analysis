@@ -51,9 +51,11 @@ Biên bản §4 kể công cụ chung cho cả quy trình (hệ thống quản l
 
 ## Điểm chưa rõ (để Hào đối chiếu với bảng mã hoá và hình TO-BE)
 
+Hào đã đối chiếu ngày 12/12/2026 (`work/WS4-hao/khao_sat/doi_chieu_as_is.md` §3): không có điểm nào cần sửa trong hình. Các điểm "nguồn không nêu" dưới đây giữ nguyên tới khi có trả lời bổ sung từ bộ phận.
+
 - Slide 3 và 32 có bước BRD/SRS, slide 4 chỉ vẽ RF → BD → DD. Hình theo slide 3 và 32.
 - Tài liệu được review xong rồi mới sang bước kế tiếp, hay review song song: nguồn không nêu.
 - Tài liệu bị trả lại khi review thì quay về đâu: nguồn không nêu, nên hình không vẽ mũi tên quay lại.
 - UT code có qua vòng review BA lead → TL → khách hàng không: nguồn không nêu (slide 4 chỉ nói "mỗi tài liệu").
 - UT code được viết từ đặc tả UT thế nào: nguồn không nêu.
-- Biên bản §2 câu 3 có vòng lỗi phát hiện ở IT/ST rồi bổ sung ngược vào UT. Phần này nằm sau UT code, ngoài phạm vi hình này và ngoài nguồn issue #41 cho phép; Hào quyết có đưa vào hình TO-BE hay chương 1 không.
+- Biên bản §2 câu 3 có vòng lỗi phát hiện ở IT/ST rồi bổ sung ngược vào UT. Phần này nằm sau UT code, ngoài phạm vi hình này và ngoài nguồn issue #41 cho phép; Hào quyết có đưa vào hình TO-BE hay chương 1 không. **Hào quyết 12/12/2026:** không vẽ vào hình nào; giữ ở chữ chương 1 mục 1.4 và ghi là giới hạn trong `to_be.md` (`work/WS4-hao/khao_sat/doi_chieu_as_is.md` §2).
