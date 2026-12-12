@@ -1,0 +1,31 @@
+# BG-15 · Bảng đóng góp CRediT của Nguyễn Thị Thu Hiền
+
+Người làm: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026 · Việc: BG-15 (`BAN_GIAO.md`, hạn 24/12) · Trạng thái: bản nháp để Hiền duyệt và gửi Duy gom vào `work/WS7-duy/credit.md`.
+
+## Vai trò
+
+| CRediT | Việc đã làm | Sản phẩm / bằng chứng |
+|---|---|---|
+| Conceptualization | Góp khung related work theo 5 mảng; nối khoảng trống mảng oracle và công nghiệp với RQ4 | `related_work.md`, `bg06_tim_kiem.md` |
+| Methodology | Viết giao thức phân tích E2 từ khung của Hoàng (chỉ số chính, kiểm định, quy tắc quyết định); viết mục triết lý và phương pháp luận | `e2-protocol.md`, `triet_ly.md` |
+| Investigation | Phân loại 73 lượt trượt của E1/A+; rà soát độc lập A+; mã hoá lại 10% ca UT; thống nhất 9 ca lệch | `fail_causes.csv`, `aplus_review.md`, `ut_recode.csv`, `bg16_y_kien_hien.csv` |
+| Data curation | Tạo và giữ `fail_causes.csv`, nhãn E2, bảng số RQ1 | `work/WS2-hien/*.csv`, `bao_cao/ch5_1.md` |
+| Formal analysis | Tính tỷ lệ theo khâu 72/73, KTC chính xác; đối chiếu Pass/KC của A+ với A | `fail_causes.md`, `aplus_recompute.py` |
+| Validation | Kiểm độ ổn định bằng lượt lặp (đọc kết quả của Duy), kiểm hash nhãn E2, rà soát chéo với Thuỳ Anh | `e2_labels.sha256`, `review_fail_causes.md` (phía Thuỳ Anh) |
+| Writing – original draft | Related work (chương 2), mục triết lý (3.2), kết quả RQ1 (5.1.1, 5.1.2, 5.1.4); bảng BG-20 | `related_work.md`, `triet_ly.md`, `bao_cao/ch2.md`, `ch3.md`, `ch5_1.md`, `bg20_khac_gi.md` |
+| Writing – review & editing | Sửa theo review BG-03 ngày 11/12; sửa lý do 2 ca BG-16 theo góp ý của Thuỳ Anh | commit `1258821`, `bg16_y_kien_hien.csv` |
+| Visualization | Bảng phân bố nhãn, bảng RQ1, sơ đồ lọc BG-06 | `fail_causes.md`, `ch5_1.md`, `bg06_tim_kiem.md` |
+
+Không đứng tên: Project administration (Duy), Software (Việt/máy chính), Funding acquisition (không có).
+
+## Phần AI làm
+
+- Claude Code trên máy của Hiền soạn bản nháp related work, triết lý, chương 2/3/5.1, bảng BG-20, ghi chú BG-06; đề xuất nhãn `fail_causes` và nhãn UT ban đầu.
+- Mọi nhãn `fail_causes` do Hiền duyệt 73/73; Thuỳ Anh rà soát độc lập 73/73. Nhãn UT do Thuỳ Anh quyết; Hiền chỉ mã hoá lại bằng tay, không dùng AI.
+- Số trong các bản nháp lấy từ file đã có script (`RESULTS.md`, `fail_causes.csv`, `aplus_review.md`, `agreement.md`); Hiền kiểm lại trước khi dùng.
+- AI không chạy model, không sinh test, không chấm mutation, không sửa nhãn của người khác.
+
+## Ghi chú cho Duy
+
+- Nếu bảng CRediT của nhóm dùng mức chi tiết hơn (ví dụ tách "Formal analysis" và "Statistical analysis"), phần Formal analysis ở trên là chỗ tách.
+- BG-16: Hiền là người thống nhất với Thuỳ Anh, không phải người mã hoá lại 8 ca Aplus2 (anh Hoàng mã hoá lại) — không ghi Hiền vào vai trò "phân tích" của 8 ca đó.
