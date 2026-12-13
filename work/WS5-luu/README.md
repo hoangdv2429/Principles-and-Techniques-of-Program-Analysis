@@ -13,6 +13,7 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | BG-07 | `hien_trang/bang_hien_trang.md` (bảng 4 chỉ số hiện trạng từ biên bản phỏng vấn; xem `hien_trang/README.md`) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #40 |
 | BG-07 (issue #41) | `hien_trang/as_is.md` (hình AS-IS và bảng các bước, từ biên bản §4, §6 và slide báo cáo lần 1) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #44. Hào đối chiếu 12/12/2026: không có điểm cần sửa (`work/WS4-hao/khao_sat/doi_chieu_as_is.md` §3) |
 | BG-11 chương 1 | `bao_cao/ch1_1.3.md` (mục 1.3 hiện trạng có số liệu), `bao_cao/ch1_1.4.md` (mục 1.4 AS-IS: hình, bảng các bước, điểm nguồn không nêu) | 12/12/2026 | nháp, thay mục 1.3 và 1.4 trong `work/WS4-hao/bao_cao/ch1.md` khi ghép |
+| BG-15 | `credit_luu.md` (vai trò CRediT và khai báo AI của Lưu) | 13/12/2026 | nháp; điền các dòng "[ghi khi xong]" rồi gửi Duy (hạn 24/12). AI soạn từ README, `DECISIONS.md` và lịch sử commit; Lưu duyệt |
 
 ## BG-11 · Chương 1, mục 1.3 và 1.4
 
