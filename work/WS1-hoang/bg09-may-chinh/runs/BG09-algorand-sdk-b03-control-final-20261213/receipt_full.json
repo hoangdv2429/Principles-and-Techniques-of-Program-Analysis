@@ -1,0 +1,117 @@
+{
+ "schema": "bg09-full-receipt/1",
+ "request": {
+  "path": "work/WS6-viet/xac_nhan/bg09/requests/algorand-sdk-b03-control-full.json",
+  "sha256": "86004ba13b707c01a1fb2ebc94754d315e4499550fe5d978a86688f82071145c"
+ },
+ "run_id": "BG09-algorand-sdk-b03-control-final-20261213",
+ "batch": "algorand-sdk-b03",
+ "arm": "control",
+ "project": "algorand-sdk",
+ "command": [
+  ".venv/bin/req2test",
+  "evaluate",
+  "--predictions",
+  "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-final-control.jsonl",
+  "--project",
+  "algorand-sdk",
+  "--instances",
+  "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b03.effective.ids",
+  "--run-id",
+  "BG09-algorand-sdk-b03-control-final-20261213",
+  "--workers",
+  "3",
+  "--metrics",
+  "all"
+ ],
+ "start_utc": "2026-12-13T15:25:11Z",
+ "end_utc": "2026-12-13T15:36:03Z",
+ "seconds": 652.04,
+ "rc": 0,
+ "inputs_sha256_checked": {
+  "predictions": {
+   "expected": "834ae408e1b39be23ca8138bc9186614006505765334521e36cb0ed0ac84e589",
+   "actual": "834ae408e1b39be23ca8138bc9186614006505765334521e36cb0ed0ac84e589"
+  },
+  "ids": {
+   "expected": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde",
+   "actual": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde"
+  },
+  "sample": {
+   "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+   "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+   "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+   "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+   "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+   "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "final_lock": {
+   "expected": "9b05069ca9c428a0c81aedb7c4bce3d56889020896c372a0495968b977b800f5",
+   "actual": "9b05069ca9c428a0c81aedb7c4bce3d56889020896c372a0495968b977b800f5"
+  }
+ },
+ "runtime_sha256": {
+  "predictions.norm.jsonl": "7cd3a605cc98fbec9d9239f39558dd694ebf5a95ac4d458505f875b455e6d0c1",
+  "full_receipt.py": "ffecfca6324f80acd664d0087e4d06d184cbf8a42e8e4b7aca9f1a7f00d404c6"
+ },
+ "instances": [
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": false,
+   "mutation_pairs": 43,
+   "mutation_outcomes": {
+    "failed": 39,
+    "passed": 4
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 20,
+   "mutation_outcomes": {
+    "failed": 20
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+   "outcome": "assertion_failure",
+   "passed": false,
+   "kill_complete_full_pool": false,
+   "mutation_pairs": 0,
+   "mutation_outcomes": {},
+   "pairs_in_S_i": 0,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:193",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 19,
+   "mutation_outcomes": {
+    "failed": 19
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  }
+ ],
+ "mutation_pairs_total": 82,
+ "cost_machine_seconds": {
+  "gates_runs": [],
+  "gates_total": 0,
+  "full": 652.04
+ },
+ "note": "KC trong instances.jsonl là trên toàn bộ G_i. Chỉ số chính của giao thức dùng G_i trừ S_i; mutation.jsonl có outcome từng cặp để tính. Máy chính không tính chỉ số chính."
+}

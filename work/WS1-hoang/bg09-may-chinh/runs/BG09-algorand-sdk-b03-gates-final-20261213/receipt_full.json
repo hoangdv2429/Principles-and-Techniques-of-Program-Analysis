@@ -1,0 +1,140 @@
+{
+ "schema": "bg09-full-receipt/1",
+ "request": {
+  "path": "work/WS6-viet/xac_nhan/bg09/requests/algorand-sdk-b03-gates-full.json",
+  "sha256": "4341b93ef6c145a2a738c8019a6123dc9a0c688f38ab10282dd3b0fb7f8e96c6"
+ },
+ "run_id": "BG09-algorand-sdk-b03-gates-final-20261213",
+ "batch": "algorand-sdk-b03",
+ "arm": "gates",
+ "project": "algorand-sdk",
+ "command": [
+  ".venv/bin/req2test",
+  "evaluate",
+  "--predictions",
+  "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-final-gates.jsonl",
+  "--project",
+  "algorand-sdk",
+  "--instances",
+  "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b03.effective.ids",
+  "--run-id",
+  "BG09-algorand-sdk-b03-gates-final-20261213",
+  "--workers",
+  "3",
+  "--metrics",
+  "all"
+ ],
+ "start_utc": "2026-12-13T15:09:59Z",
+ "end_utc": "2026-12-13T15:25:11Z",
+ "seconds": 912.0,
+ "rc": 0,
+ "inputs_sha256_checked": {
+  "predictions": {
+   "expected": "3ad44667fb8225f690c91773d53d8e008095e8226fd608bdcd92977c19b7a8b8",
+   "actual": "3ad44667fb8225f690c91773d53d8e008095e8226fd608bdcd92977c19b7a8b8"
+  },
+  "ids": {
+   "expected": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde",
+   "actual": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde"
+  },
+  "sample": {
+   "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+   "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+   "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+   "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+   "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+   "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "final_lock": {
+   "expected": "ba61663972c1fd77d402e60e13ae93b0d16c1ffea5a2086172abf607c7858e77",
+   "actual": "ba61663972c1fd77d402e60e13ae93b0d16c1ffea5a2086172abf607c7858e77"
+  }
+ },
+ "runtime_sha256": {
+  "predictions.norm.jsonl": "f41418ff3ef7807b2d1e095c7432566091da64f51c5efe74468e3ae8d2209b45",
+  "full_receipt.py": "ffecfca6324f80acd664d0087e4d06d184cbf8a42e8e4b7aca9f1a7f00d404c6"
+ },
+ "instances": [
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": false,
+   "mutation_pairs": 43,
+   "mutation_outcomes": {
+    "failed": 40,
+    "passed": 3
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 20,
+   "mutation_outcomes": {
+    "failed": 20
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 36,
+   "mutation_outcomes": {
+    "failed": 36
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:193",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 19,
+   "mutation_outcomes": {
+    "failed": 19
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  }
+ ],
+ "mutation_pairs_total": 118,
+ "cost_machine_seconds": {
+  "gates_runs": [
+   {
+    "run_id": "BG09-algorand-sdk-b03-gates-after-g2-g2-20261212",
+    "seconds": 163.02
+   },
+   {
+    "run_id": "BG09-algorand-sdk-b03-gates-after-g2-g4-20261213",
+    "seconds": 602.13
+   },
+   {
+    "run_id": "BG09-algorand-sdk-b03-gates-after-g4-g2-20261213",
+    "seconds": 170.71
+   },
+   {
+    "run_id": "BG09-algorand-sdk-b03-gates-after-g4-g4-20261213",
+    "seconds": 394.14
+   },
+   {
+    "run_id": "BG09-algorand-sdk-b03-gates-initial-g2-20261212",
+    "seconds": 215.47
+   }
+  ],
+  "gates_total": 1545.47,
+  "full": 912.0
+ },
+ "note": "KC trong instances.jsonl là trên toàn bộ G_i. Chỉ số chính của giao thức dùng G_i trừ S_i; mutation.jsonl có outcome từng cặp để tính. Máy chính không tính chỉ số chính."
+}
