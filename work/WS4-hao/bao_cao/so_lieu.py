@@ -158,6 +158,21 @@ khop = sum(x["khop"] == "co" for x in ss)
 assert khop == len(ss) == kq["tong"]["ca"], (khop, len(ss))
 jh_sau = phu_luu[("java_heap", "sau")]
 
+# 5b. Thang kết quả (sinh → biên dịch → nối → thực thi → oracle): mỗi ca dừng ở khâu nào.
+#     Biên dịch thực tế lấy từ số đo của Lưu: lượt "sau" build được và có thêm đúng số ca UT của repo.
+thang = {}
+for r in REPOS:
+    t, s = phu_luu[(r, "truoc")], phu_luu[(r, "sau")]
+    assert t["build_ok"] == s["build_ok"] == "1", r
+    moi = int(s["so_test"]) - int(t["so_test"])
+    assert moi == kq[r]["ca"], (r, moi)
+    assert int(s["bo_qua"]) == kq[r]["khong_anh_xa"], r
+    v = kq[r]
+    assert v["dat"] + v["truot"] + v["khong_anh_xa"] == v["ca"], r
+    thang[r] = {"sinh": v["ca"], "bien_dich": moi, "noi": v["ca"] - v["khong_anh_xa"],
+                "thuc_thi": v["chay"], "dat": v["dat"]}
+thang["tong"] = {k: sum(thang[r][k] for r in REPOS) for k in thang[REPOS[0]]}
+
 # 6. Ghi so_lieu.md
 L = []
 w = L.append
@@ -199,6 +214,19 @@ for r in REPOS + ["tong"]:
     d, m, p = v["dat_theo_muc"], v["muc"], v["dung_prd"]
     w(f"| {r} | {', '.join(v['truot_id']) or '-'} | {d['du']} / {d['dien_giai']} / {d['mot_phan']} | "
       f"{m['du']} / {m['dien_giai']} / {m['mot_phan']} / {m['khong_anh_xa']} | {p['co']} / {p['khong_ro']} / {p['khong']} |")
+w("")
+w("## Thang kết quả: số ca còn lại sau mỗi khâu")
+w("")
+w("Biên dịch là số thực tế: lượt \"sau\" của Lưu build được và có thêm đúng số ca UT của repo (kể cả phương thức `@Disabled`). "
+  "Ca `khong_anh_xa` dừng ở khâu nối. Cột \"biên dịch\" trong `rq1_devbench.csv` theo quy ước TASK.md nên khác số này.")
+w("")
+w("| Phạm vi | Sinh | Biên dịch | Nối | Thực thi | Đạt oracle | Không đạt | Dừng ở nối / không đạt |")
+w("|---|---|---|---|---|---|---|---|")
+for r in REPOS + ["tong"]:
+    v = thang[r]
+    kd = v["sinh"] - v["dat"]
+    w(f"| {r} | {v['sinh']} | {v['bien_dich']} | {v['noi']} | {v['thuc_thi']} | {v['dat']} | {kd} | "
+      f"{v['bien_dich'] - v['noi']}/{kd} |")
 w("")
 w("Mức ánh xạ × `dac_ta_dung_prd` (cả 52 ca):")
 w("")
