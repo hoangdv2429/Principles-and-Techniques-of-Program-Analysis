@@ -1,0 +1,117 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g4",
+  "point": "after-g2",
+  "batch": "algorand-sdk-b04",
+  "project": "algorand-sdk",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-algorand-sdk-b04-gates-after-g2-g4-20261213",
+  "instances": [
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature:213"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b04-g4-after-g2.jsonl",
+    "sha256": "88d84392571c754026af3fdf745e8b80f6d01c71856e34c6bae3ccc94327479d"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b04-g4-after-g2.ids",
+    "sha256": "278c02409646d8f161aa8fbeab3d7457efbd322928d98191ea1ccac6ba2abdea"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-I",
+    "work/WS1-hoang/bg09-may-chinh/slice_eval.py",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b04-g4-after-g2.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b04-g4-after-g2.ids",
+    "--sample",
+    "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "--run-id",
+    "BG09-algorand-sdk-b04-gates-after-g2-g4-20261213",
+    "--receipt",
+    "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b04-gates-after-g2-g4-20261213/receipt_g4.json"
+  ],
+  "sampled_mutant_ids": {
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:120": [
+      "d0e4e51526d7cc05",
+      "2a8b8ef1303bb203",
+      "de5bf54e3f394f8b",
+      "412b406ee6bdebf4",
+      "4890ea1c565bad8b",
+      "057f2ded21f04dd1",
+      "7fcb65618485093b",
+      "a983923e899685cb",
+      "f037667c49ca6013",
+      "572b30ffcd542045"
+    ],
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:115": [
+      "572b30ffcd542045",
+      "413fe58fcbb59b7f",
+      "70394bc3252c4a7f",
+      "dc4ef99652a7a92f",
+      "ae6134b7ff54f34c",
+      "2a8b8ef1303bb203",
+      "7c1cc02827f35181",
+      "c69e673717070688",
+      "0f4db1a21b4da121",
+      "d0e4e51526d7cc05"
+    ],
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:177": [
+      "a94c3cceabd12efb",
+      "91861f7e01352271",
+      "68a891af07497bd7",
+      "eefe52aba15e46b4",
+      "893ce401bf8812d8",
+      "7c1cc02827f35181",
+      "42bb608b5a4fcb8c",
+      "43b89ae38dc7eb77",
+      "422d47ae794e1c47",
+      "ddae16f857509636"
+    ],
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:209": [
+      "3078bdf94ea02c88",
+      "a45735b3b5b465e8",
+      "422d47ae794e1c47",
+      "0d3c2793a022f7f9",
+      "68a891af07497bd7",
+      "0518929117d8979b",
+      "72c5b7740384ed3f",
+      "893ce401bf8812d8",
+      "eefe52aba15e46b4",
+      "0b4fca8f64ca1151"
+    ],
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature:213": [
+      "8e340dcdc433e1f9",
+      "859e39a552105da4",
+      "d143bface16d5595",
+      "f16b99bf46c4c5fc",
+      "a94c3cceabd12efb",
+      "5253da9014ce94df",
+      "68a891af07497bd7",
+      "0518929117d8979b",
+      "7cb4ff384832edb3",
+      "9037c0fdc9982ce9"
+    ]
+  },
+  "note": "Exactly frozen S_i, not full mutation. Return outcome per pair and survivor location/diff if warning."
+}
