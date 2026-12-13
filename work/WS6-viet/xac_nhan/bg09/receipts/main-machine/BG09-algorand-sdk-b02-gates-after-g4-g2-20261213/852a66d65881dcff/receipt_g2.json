@@ -1,0 +1,106 @@
+{
+  "schema": "bg09-machine-receipt-g2/1",
+  "request": {
+    "path": "work/WS6-viet/xac_nhan/bg09/requests/algorand-sdk-b02-g2-after-g4.json",
+    "sha256": "3a8591a0c35f7e5f96a6d0021defba5db260cfae852d9aec1ca7e1cbbfbbfa59"
+  },
+  "run_id": "BG09-algorand-sdk-b02-gates-after-g4-g2-20261213",
+  "project": "algorand-sdk",
+  "batch": "algorand-sdk-b02",
+  "arm": "gates",
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b02-g4-repair-check.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b02-g2-after-g4.ids",
+    "--run-id",
+    "BG09-algorand-sdk-b02-gates-after-g4-g2-20261213",
+    "--metrics",
+    "exec"
+  ],
+  "inputs_sha256_checked": {
+    "predictions": {
+      "expected": "76530508df6bfb813fe1b5b252cd7cc17500c28ddd6269dca1bbf0c382ea8afd",
+      "actual": "76530508df6bfb813fe1b5b252cd7cc17500c28ddd6269dca1bbf0c382ea8afd"
+    },
+    "ids": {
+      "expected": "5352732689e60566e32b905786ba4f96d129a91b5ab0fcbe2cbbea8b1a017258",
+      "actual": "5352732689e60566e32b905786ba4f96d129a91b5ab0fcbe2cbbea8b1a017258"
+    },
+    "sample": {
+      "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+      "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+    },
+    "pools": {
+      "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+      "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+    },
+    "pool_sources": {
+      "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+      "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+    },
+    "static_input": {
+      "expected": "57bdcb51c8b4f300c2842cb17ff42174c7d0d3b28725a3c651b19a1430cfb601",
+      "actual": "57bdcb51c8b4f300c2842cb17ff42174c7d0d3b28725a3c651b19a1430cfb601"
+    },
+    "static_output": {
+      "expected": "9a4e958b39cec70b438082cbadd6de520fd5c3bac5399953db5a7cd3402d5d3a",
+      "actual": "9a4e958b39cec70b438082cbadd6de520fd5c3bac5399953db5a7cd3402d5d3a"
+    }
+  },
+  "start_utc": "2026-12-13T12:36:51Z",
+  "end_utc": "2026-12-13T12:39:44Z",
+  "seconds": 172.93,
+  "rc": 0,
+  "harness_commit": "c0d7138",
+  "summary": {
+    "pass": 2,
+    "test_failure": 0,
+    "infrastructure": 0,
+    "timeout_undetermined": 0,
+    "missing": 0
+  },
+  "instances": [
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 9.6,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "src/test/java/com/algorand/algosdk/unit/IndexerHeartbeatResponseSteps.java"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": " resources:3.3.1:resources (default-resources) @ algosdk ---\n[INFO] skip non existing resourceDirectory /work/src/main/resources\n[INFO] \n[INFO] --- compiler:3.8.1:compile (default-compile) @ algosdk ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ algosdk ---\n[INFO] Copying 259 resources from src/test/resources to target/test-classes\n[INFO] \n[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ algosdk ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 37 source files to /work/target/test-classes\n[INFO] /work/src/test/java/com/algorand/algosdk/transaction/TestTransaction.java: Some input files use or override a deprecated API.\n[INFO] /work/src/test/java/com/algorand/algosdk/transaction/TestTransaction.java: Recompile with -Xlint:deprecation for details.\n[INFO] \n[INFO] --- surefire:3.0.0-M5:test (default-test) @ algosdk ---\n[INFO] Tests are skipped.\n[INFO] \n[INFO] --- surefire:3.0.0-M5:test (unit-tests) @ algosdk ---\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running com.algorand.algosdk.unit.R2TBenchCucumberTest\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.836 s - in com.algorand.algosdk.unit.R2TBenchCucumberTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jacoco:0.8.11:report (report) @ algosdk ---\n[INFO] Loading execution data file /work/target/jacoco.exec\n[INFO] Analyzed bundle 'com.algorand:algosdk' with 484 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  8.044 s\n[INFO] Finished at: 2026-12-13T12:39:32Z\n[INFO] ------------------------------------------------------------------------\n"
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:15",
+      "outcome": "passed",
+      "outcomes_all_runs": [
+        "passed"
+      ],
+      "classification": "pass",
+      "execution_seconds": 9.59,
+      "exit_codes": [
+        0
+      ],
+      "written_files": [
+        "src/test/java/com/algorand/algosdk/unit/LookupAssetTransactionsSteps.java"
+      ],
+      "rejected_files": [],
+      "failing_steps": [],
+      "stdout_tail": " resources:3.3.1:resources (default-resources) @ algosdk ---\n[INFO] skip non existing resourceDirectory /work/src/main/resources\n[INFO] \n[INFO] --- compiler:3.8.1:compile (default-compile) @ algosdk ---\n[INFO] Nothing to compile - all classes are up to date\n[INFO] \n[INFO] --- resources:3.3.1:testResources (default-testResources) @ algosdk ---\n[INFO] Copying 259 resources from src/test/resources to target/test-classes\n[INFO] \n[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ algosdk ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 37 source files to /work/target/test-classes\n[INFO] /work/src/test/java/com/algorand/algosdk/transaction/TestTransaction.java: Some input files use or override a deprecated API.\n[INFO] /work/src/test/java/com/algorand/algosdk/transaction/TestTransaction.java: Recompile with -Xlint:deprecation for details.\n[INFO] \n[INFO] --- surefire:3.0.0-M5:test (default-test) @ algosdk ---\n[INFO] Tests are skipped.\n[INFO] \n[INFO] --- surefire:3.0.0-M5:test (unit-tests) @ algosdk ---\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running com.algorand.algosdk.unit.R2TBenchCucumberTest\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.764 s - in com.algorand.algosdk.unit.R2TBenchCucumberTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] \n[INFO] --- jacoco:0.8.11:report (report) @ algosdk ---\n[INFO] Loading execution data file /work/target/jacoco.exec\n[INFO] Analyzed bundle 'com.algorand:algosdk' with 484 classes\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  8.039 s\n[INFO] Finished at: 2026-12-13T12:39:32Z\n[INFO] ------------------------------------------------------------------------\n"
+    }
+  ],
+  "note": "Chỉ cổng 2 (sandbox, --metrics exec). Không chấm mutation; không gửi feedback cho nhánh control."
+}

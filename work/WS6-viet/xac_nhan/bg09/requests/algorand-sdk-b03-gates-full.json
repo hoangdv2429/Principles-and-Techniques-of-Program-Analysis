@@ -1,0 +1,68 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "full",
+  "batch": "algorand-sdk-b03",
+  "arm": "gates",
+  "project": "algorand-sdk",
+  "branch": "ws6-viet",
+  "run_id": "BG09-algorand-sdk-b03-gates-final-20261213",
+  "instances": [
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+    "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+    "algorand-sdk/features/unit/v2algodclient_paths.feature:193"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-final-gates.jsonl",
+    "sha256": "3ad44667fb8225f690c91773d53d8e008095e8226fd608bdcd92977c19b7a8b8"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b03.effective.ids",
+    "sha256": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "final_lock": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/final/algorand-sdk-b03/gates/lock.json",
+    "sha256": "ba61663972c1fd77d402e60e13ae93b0d16c1ffea5a2086172abf607c7858e77"
+  },
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-final-gates.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b03.effective.ids",
+    "--run-id",
+    "BG09-algorand-sdk-b03-gates-final-20261213",
+    "--workers",
+    "3",
+    "--metrics",
+    "all"
+  ],
+  "report_command": [
+    ".venv/bin/req2test",
+    "report",
+    "--run-id",
+    "BG09-algorand-sdk-b03-gates-final-20261213"
+  ],
+  "requested_receipt": [
+    "command/rc/time",
+    "all input/runtime hashes",
+    "raw instances/exec/mutation outcomes with IDs",
+    "gate and full costs separately"
+  ],
+  "note": "Final candidate locked before full scoring. Return raw score; no feedback to initial generation or control. Duy computes independently."
+}
