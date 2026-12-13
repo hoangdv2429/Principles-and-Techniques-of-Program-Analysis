@@ -1,6 +1,6 @@
 # BG-15 · Đóng góp và khai báo AI của Lưu (nháp)
 
-Người làm: Ngô Văn Tấn Lưu · Nháp 13/12/2026 · AI (Claude Code) soạn từ `work/WS5-luu/README.md`, `hien_trang/README.md`, `DECISIONS.md` và lịch sử commit, theo mẫu `work/WS4-hao/credit_hao.md`. **Lưu sửa cho đúng thực tế trước khi gửi Duy** (gom vào `work/WS7-duy/credit.md`, hạn 24/12).
+Người làm: Ngô Văn Tấn Lưu · Nháp 13/12/2026 · AI (Claude Code) soạn từ `work/WS5-luu/README.md`, `hien_trang/README.md`, `DECISIONS.md` và lịch sử commit, theo mẫu `work/WS4-hao/credit_hao.md`. **Lưu sửa cho đúng thực tế trước khi gửi Duy** (gom vào `work/WS7-duy/credit.md`, hạn T3 15/12 theo #54; Duy gom 16/12).
 
 Ghi theo BAN_GIAO BG-15: ghi đúng thực tế, kể cả việc trễ hay người khác làm.
 
