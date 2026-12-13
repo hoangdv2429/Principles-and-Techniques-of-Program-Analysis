@@ -27,6 +27,7 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `kiem_lai.py`, `kiem_lai_ca_quan_trong.md` | 1–4 | 07/12 | Xong: Thuỳ Anh đọc lại 24/24 ca, đồng ý cả 24, không đổi nhãn (07/12) |
 | `bao_cao/ch5_1.md`, `bao_cao/ch6.md` | BG-11 | 12/12 | Nháp; Thuỳ Anh duyệt (hạn nháp 16/12) |
 | `bao_cao/so_lieu_chuong.py`, `bao_cao/so_lieu_chuong.md` | BG-11 | 12/12 | Xong |
+| `kiem_hinh3.py`, `kiem_hinh3.md` | BG-17 | 13/12 | Xong: đo lại cột Codex/Sol trên ảnh Hình 3 (trang 13), khớp số đọc từ vector, chênh ≤ 0,3 điểm |
 | `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
 | `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
@@ -60,6 +61,7 @@ python3 work/WS3-thuyanh/review_fail_causes.py       # ghi review_fail_causes.md
 cd work/WS3-thuyanh/bao_cao && python3 make_data.py && latexmk -xelatex slides.tex   # slide báo cáo 02/12
 python3 work/WS3-thuyanh/kiem_lai.py                  # dựng phiếu đọc lại 24 ca (không ghi đè)
 python3 work/WS3-thuyanh/doi_chieu_bai_goc.py         # BG-17, cần pdfplumber
+python3 work/WS3-thuyanh/kiem_hinh3.py                # BG-17 kiểm lại trên ảnh, cần pdftoppm, Pillow, numpy
 python3 work/WS3-thuyanh/sample.py [Aplus2]           # chọn mẫu cho Hiền (chỉ chạy một lần)
 python3 work/WS3-thuyanh/agreement.py                  # cần ut_recode.csv (Hiền) và ut_recode_Aplus2.csv (anh Hoàng) trên main
 ```
@@ -145,7 +147,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | Mã | Việc | Trạng thái |
 |---|---|---|
 | BG-16 | Thống nhất 9 ca lệch, báo κ trước và sau | `agreement.md` có bảng trước/sau; **Xong 08/12.** Trước thống nhất 9 ca lệch, κ 0,632 (số dùng trong báo cáo); Hiền đồng ý 9/9 nhãn của Thuỳ Anh, sau thống nhất 0 ca lệch |
-| BG-17 | Đối chiếu KC theo dự án với bài gốc | Xong (`doi_chieu_bai_goc.md`) |
+| BG-17 | Đối chiếu KC theo dự án với bài gốc | Xong (`doi_chieu_bai_goc.md`); kiểm lại trên ảnh Hình 3 ngày 13/12 (`kiem_hinh3.md`): khớp |
 | BG-06 | Đọc một nửa số bài mới | Hiền chia 6 bài (12/12); ghi chú ở `bg06_doc_bai.md`, gửi Hiền 13/12 |
 | BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | Nháp xong 12/12 ở `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Thuỳ Anh duyệt trước 16/12, gửi Hiền ghép 5.1.3 |
 | BG-15 | Tự ghi vai trò CRediT | Gợi ý ở mục "Đóng góp" |
