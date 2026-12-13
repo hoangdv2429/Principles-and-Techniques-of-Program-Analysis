@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T05:34:45.021966+00:00",
+  "timestamp": "2026-12-13T06:14:55.504293+00:00",
   "BA_complete": 13,
   "BA_total": 14,
   "features": {
@@ -205,7 +205,7 @@
         "control": 4,
         "gates": 4
       },
-      "status": "waiting_G4"
+      "status": "both_arms_locked"
     },
     "algorand-sdk-b02": {
       "initial": {
@@ -219,29 +219,29 @@
         "gates": 4,
         "control": 0
       },
-      "status": "waiting_G4"
+      "status": "waiting_G2_after_G4"
     },
     "algorand-sdk-b04": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G4"
+      "status": "waiting_G2_after_G4"
     }
   },
   "quota": {
-    "timestamp": "2026-12-13T05:34:41.136Z",
-    "source": "codex-home/sessions/2026/12/13/rollout-2026-12-13T05-33-09-01a26de4-03f0-7bb0-9827-62acf4e514c0.jsonl",
+    "timestamp": "2026-12-13T06:14:51.518Z",
+    "source": "codex-home/sessions/2026/12/13/rollout-2026-12-13T06-13-26-01a26e08-e3e3-78a0-867a-d0830ba8375e.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 3.0,
+        "used_percent": 8.0,
         "window_minutes": 300,
         "resets_at": 1797157897
       },
       "secondary": {
-        "used_percent": 7.0,
+        "used_percent": 8.0,
         "window_minutes": 10080,
         "resets_at": 1797691630
       },
@@ -258,6 +258,6 @@
   },
   "repairs": {
     "g2": 6,
-    "g4": 12
+    "g4": 15
   }
 }
