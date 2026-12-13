@@ -123,6 +123,7 @@ Trang ví dụ là Chương 5, mục 5.1 "Dữ liệu nền DevBench". Trang nà
 python3 work/WS5-luu/mau/make_figure.py     # vẽ Hình 5.1 từ build_baseline.csv (cần xelatex, pdftoppm)
 python3 work/WS5-luu/mau/make_template.py   # sinh mau_bao_cao.docx và bao_cao/bao_cao.docx, chỉ dùng thư viện chuẩn Python
 python3 work/WS5-luu/mau/kiem_quy_cach.py   # kiểm quy cách cả hai file; thoát mã 1 nếu có mục không đạt
+python3 work/WS5-luu/mau/xuat_pdf.py        # xuất bao_cao/bao_cao.pdf (cần LibreOffice), đã cập nhật mục lục
 ```
 
 - [`mau/make_template.py`](mau/make_template.py) ghép XML của file Word (styles, numbering, field) rồi nén thành `.docx`. Không cần cài `python-docx`.
@@ -130,6 +131,7 @@ python3 work/WS5-luu/mau/kiem_quy_cach.py   # kiểm quy cách cả hai file; th
 - Chạy lại cho ra file giống hệt từng byte (đã kiểm tra bằng md5).
 - Từ 13/12/2026 script sinh thêm `bao_cao/bao_cao.docx`: cùng style, bìa có tên đề tài (lấy từ `README.md` của repo), lời cam đoan, mục lục, danh mục bảng, hình, từ viết tắt, rồi chương 1–8 theo bảng `BAN_GIAO.md` BG-11. Mỗi chương có một đoạn ghi người viết và file nguồn, xoá khi ghép. Mục cấp 2 chỉ có ở chương đã có nháp (1, 2, 3, 5). `mau_bao_cao.docx` không đổi (cùng SHA-256 trước và sau khi sửa script).
 - [`mau/kiem_quy_cach.py`](mau/kiem_quy_cach.py) đọc XML trong `.docx` và kiểm: Times New Roman 13; dãn dòng 1,5; khổ A4 và lề 3,5 / 3 / 2,5 / 2,5 cm ở mọi section; số trang giữa chân trang; đề mục tối đa 4 cấp; có lời cam đoan; đầu đề bảng ở trên, hình ở dưới; số bảng, hình theo chương; tài liệu tham khảo dạng [n]. Đã thử trên một bản cố ý làm sai 4 chỗ (dãn dòng, lề trái, đề mục cấp 5, bảng thiếu đầu đề): script báo đủ 4 chỗ. Không kiểm được trích dẫn [x,y,z] trong thân bài và mục lục sau khi cập nhật field: phải mở Word xem.
+- [`mau/xuat_pdf.py`](mau/xuat_pdf.py) xuất PDF bằng LibreOffice (`brew install --cask libreoffice`) để xem bản ghép mà không cần Word. Chế độ headless không tự cập nhật mục lục, và Python đi kèm LibreOffice bị macOS chặn khi chạy riêng, nên script cài macro `m3_xuat_pdf.py` vào hồ sơ người dùng LibreOffice (`~/Library/Application Support/LibreOffice/4/user/Scripts/python/`) rồi để `soffice` chạy macro: cập nhật field và mục lục hai lượt, xuất PDF. File PDF không commit, chạy lại để có. Đã xem bản xuất ngày 13/12: bìa, lời cam đoan, mục lục đủ chương 1–8 và mục cấp 2, số trang La Mã ở phần đầu và số thường từ chương 1.
 
 ### Ghi chú
 
@@ -200,6 +202,6 @@ Claude Code đã giúp viết `Dockerfile`, `jacoco.init.gradle`, `run_in_contai
 
 Việc 3: Claude Code viết `mau/make_template.py`, `mau/make_figure.py`, nội dung mẫu (lời cam đoan, chữ ở trang ví dụ, danh mục tài liệu) và mục này của README. Người làm mở mẫu bằng Word để kiểm tra quy cách trước khi gộp.
 
-BG-11 khung Word (13/12/2026): Claude Code thêm phần sinh `bao_cao/bao_cao.docx` vào `mau/make_template.py`, viết `mau/kiem_quy_cach.py` và thử nó trên bản cố ý làm sai; tên chương và mục lấy từ `BAN_GIAO.md` BG-11 và các nháp chương đã có. Lưu duyệt.
+BG-11 khung Word (13/12/2026): Claude Code thêm phần sinh `bao_cao/bao_cao.docx` vào `mau/make_template.py`, viết `mau/kiem_quy_cach.py` và thử nó trên bản cố ý làm sai; tên chương và mục lấy từ `BAN_GIAO.md` BG-11 và các nháp chương đã có; viết `mau/xuat_pdf.py`. Lưu xem bản PDF và duyệt.
 
 Việc 4: Claude Code thêm biến `EXTRA_SRC`, `OUT_CSV`, `LOG_DIR` vào `build.sh`, viết `junit_hao/run.sh`, `parse_junit.py`, `so_sanh.py` và mục này của README. Người làm xem log và đối chiếu số trước khi mở PR.
