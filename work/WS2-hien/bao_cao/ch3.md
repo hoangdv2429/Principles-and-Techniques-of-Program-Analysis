@@ -1,6 +1,6 @@
 # Chương 3. Câu hỏi nghiên cứu, triết lý và đóng góp
 
-Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 12/12/2026 · Trạng thái: nháp; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
+Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 13/12/2026 · Trạng thái: nháp; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
 
 ## 3.1. Bốn câu hỏi nghiên cứu
 
@@ -12,7 +12,7 @@ Phần đánh giá (RQ1–RQ3) đi theo hậu thực chứng: đo được nhưn
 
 ### 3.2.1. Hậu thực chứng: đo được, nhưng có sai số
 
-Không có phép đo nào cho ra "giá trị thật" của chất lượng test: mỗi lượt sinh là một lần lấy mẫu từ model, nhãn benchmark là một cách nhìn. Bốn thực hành đã có: đối chứng cặp trên cùng instance (E1 180 cặp, McNemar chính xác — `results/E1/RESULTS.md`; E2 so với E2ctrl; y1-mo-rong so E2p với E2o); đổi một biến (y1-mo-rong chỉ đổi hai câu prompt — `work/WS1-hoang/y1-mo-rong/giao_thuc.md`; E1 đổi "thấy code" nhưng A và B không tách hoàn toàn khỏi phản hồi — `work/WS6-viet/xac_nhan/giao_thuc.md` mục 1); lặp để đo dao động (E1r2, Aplus2r2 — `work/WS7-duy/stability.md`, `work/WS7-duy/aplus_vs_noise.md`); viết "chưa phát hiện được" thay cho "không có tác dụng" (KillComplete của E1 tăng 4,4 điểm, KTC [−1,1; +10,9], p = 0,096).
+Không có phép đo nào cho ra "giá trị thật" của chất lượng test: mỗi lượt sinh là một lần lấy mẫu từ model, nhãn benchmark là một cách nhìn. Bốn thực hành đã có: đối chứng cặp trên cùng instance (E1 180 cặp, McNemar chính xác — `results/E1/RESULTS.md`; E2 so với E2ctrl; y1-mo-rong so E2p với E2o); đổi một biến (y1-mo-rong chỉ đổi hai câu prompt — `work/WS1-hoang/y1-mo-rong/giao_thuc.md`; E1 đổi "thấy code" nhưng A và B không tách hoàn toàn khỏi phản hồi — `work/WS6-viet/xac_nhan/giao_thuc.md` mục 1); lặp để đo dao động (E1r2, Aplus2r2 — `work/WS7-duy/stability.md`, `work/WS7-duy/aplus_vs_noise.md`); viết "chưa phát hiện được" thay cho "không có tác dụng" (KillComplete của E1 hai lượt: lượt 1 tăng 4,4 điểm, KTC [−1,1; +10,9], p = 0,096; lượt 2 tăng 5,0 điểm, KTC [+1,0; +9,6], p = 0,064; gộp hai lượt +4,7 điểm, KTC [+0,6; +9,0] — `results/E1rep/RESULTS.md` — là phân tích phụ sau khi xem số).
 
 Sai số không chỉ đến từ ngẫu nhiên. Nhãn benchmark ghi 100% lượt trượt là `assertion_failure`, nhưng đọc từng ca cho thấy 72/73 hỏng ở khâu nối hoặc gọi API (`work/WS2-hien/fail_causes.md`). Kết luận vì vậy phải gắn với cách đo và người đo.
 
@@ -30,7 +30,7 @@ Theo Hevner và cộng sự \cite{hevner2004design} và Peffers và cộng sự 
 
 ### 3.2.5. Tam giác hoá
 
-Số định lượng được giải thích bằng đọc từng ca và mã hoá đặc tả UT; dữ liệu định tính giải thích số, không thay số. Số: E1, A+, E2, y1-mo-rong. Đọc ca: 73 ca trượt (`work/WS2-hien/fail_causes.md`). Mã hoá: 415 ca UT theo bộ 5 nhãn của codebook (dữ liệu dùng 4 nhãn, không có `ca_loi` — `work/WS3-thuyanh/ut_codes.csv`), đo lại trên 51 ca với κ = 0,63. Ví dụ: nhãn benchmark nói 100% là `assertion_failure`, nhưng đọc 73 ca mới thấy 72/73 là lỗi nối — con số là số đếm, lý do là kết quả đọc ca. Ngược lại, 6 ca ranh giới vẫn nằm trong tổng 73. Tam giác hoá không xoá thiên lệch chọn mẫu: mẫu A+ (Aplus2) được chọn trước theo feature (seed 20261120, `results/Aplus2/README.md`), không phải sau khi thấy A+ kém; chỉ 7 instance của cổng 1 được chọn sau khi xem số (`work/WS1-hoang/quan_sat/cong1.md`), nên thiên lệch nằm ở ước lượng cổng 1, không ở so sánh A+ với A.
+Số định lượng được giải thích bằng đọc từng ca và mã hoá đặc tả UT; dữ liệu định tính giải thích số, không thay số. Số: E1, A+, E2, y1-mo-rong. Đọc ca: 73 ca trượt (`work/WS2-hien/fail_causes.md`). Mã hoá: 415 ca UT theo bộ 5 nhãn của codebook (dữ liệu dùng 4 nhãn, không có `ca_loi` — `work/WS3-thuyanh/ut_codes.csv`), đo lại trên 51 ca với κ = 0,63 (mức "vừa phải"); trước khi thống nhất có 9 ca lệch, sau khi thống nhất 0 ca lệch (BG-16; `work/WS3-thuyanh/agreement.md`). Ví dụ: nhãn benchmark nói 100% là `assertion_failure`, nhưng đọc 73 ca mới thấy 72/73 là lỗi nối — con số là số đếm, lý do là kết quả đọc ca. Ngược lại, 6 ca ranh giới vẫn nằm trong tổng 73. Tam giác hoá không xoá thiên lệch chọn mẫu: mẫu A+ (Aplus2) được chọn trước theo feature (seed 20261120, `results/Aplus2/README.md`), không phải sau khi thấy A+ kém; chỉ 7 instance của cổng 1 được chọn sau khi xem số (`work/WS1-hoang/quan_sat/cong1.md`), nên thiên lệch nằm ở ước lượng cổng 1, không ở so sánh A+ với A.
 
 ### 3.2.6. Kết
 
