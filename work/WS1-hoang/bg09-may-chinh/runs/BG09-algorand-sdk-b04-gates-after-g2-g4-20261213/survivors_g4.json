@@ -1,0 +1,83 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-algorand-sdk-b04-gates-after-g2-g4-20261213",
+ "receipt_sha256": "5b81a4ea9f913364a236c7219004a0c56ad8505a3d0c639bb299bcb4f2f2fa5c",
+ "manifest_digest": "03b9f816320674247e319cf4e13d76f7833ee434fec7841c2db0a071686a4c52",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:120",
+   "warning": true,
+   "survived": 1,
+   "survivors": [
+    {
+     "mutant_id": "de5bf54e3f394f8b",
+     "file": "src/main/java/com/algorand/algosdk/v2/client/common/Query.java",
+     "start": [
+      45,
+      39
+     ],
+     "end": [
+      45,
+      39
+     ],
+     "operator": "ConstantReplacement",
+     "diff": "--- a/src/main/java/com/algorand/algosdk/v2/client/common/Query.java:45\n+++ b/src/main/java/com/algorand/algosdk/v2/client/common/Query.java:45\n-0\n+1\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:115",
+   "warning": true,
+   "survived": 2,
+   "survivors": [
+    {
+     "mutant_id": "413fe58fcbb59b7f",
+     "file": "src/main/java/com/algorand/algosdk/util/Encoder.java",
+     "start": [
+      165,
+      9
+     ],
+     "end": [
+      165,
+      33
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/main/java/com/algorand/algosdk/util/Encoder.java:165\n+++ b/src/main/java/com/algorand/algosdk/util/Encoder.java:165\n-return codec.decode(str);\n+return null;\n"
+    },
+    {
+     "mutant_id": "0f4db1a21b4da121",
+     "file": "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+     "start": [
+      25,
+      9
+     ],
+     "end": [
+      25,
+      27
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/main/java/com/algorand/algosdk/v2/client/common/Response.java:25\n+++ b/src/main/java/com/algorand/algosdk/v2/client/common/Response.java:25\n-return contentType;\n+return null;\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:177",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:209",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:213",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  }
+ ]
+}
