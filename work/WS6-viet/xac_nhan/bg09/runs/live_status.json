@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T05:34:45.021966+00:00",
+  "timestamp": "2026-12-13T06:09:36.848534+00:00",
   "BA_complete": 13,
   "BA_total": 14,
   "features": {
@@ -205,7 +205,7 @@
         "control": 4,
         "gates": 4
       },
-      "status": "waiting_G4"
+      "status": "both_arms_locked"
     },
     "algorand-sdk-b02": {
       "initial": {
@@ -219,14 +219,14 @@
         "gates": 4,
         "control": 0
       },
-      "status": "waiting_G4"
+      "status": "ready_G4_repair"
     },
     "algorand-sdk-b04": {
       "initial": {
         "gates": 5,
         "control": 0
       },
-      "status": "waiting_G4"
+      "status": "ready_G4_repair"
     }
   },
   "quota": {
