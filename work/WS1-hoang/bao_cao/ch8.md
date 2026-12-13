@@ -54,3 +54,8 @@
 - Đánh giá tại bộ phận (BG-10) chỉ có một người.
 
 Chi tiết threats to validity ở chương 7.
+
+## 8.4. Hướng phát triển
+
+- **Kiểm độ tổng quát với model khác.** Mọi kết quả chỉ dùng một model (gpt-6.1-sol). Bước tiếp theo là chạy lại một phần E1 và y1-mo-rong với một model khác, theo giao thức ghi trước, để xem lợi ích của việc chạy test (RQ2, E1) và chỉ dẫn "kịch bản là chuẩn" (RQ2, y1-mo-rong) có giữ không (BG-22, nhóm quyết để lại sau ngày nộp).
+- **Thử trên module thật của bộ phận** khi có thoả thuận về dữ liệu; lượt xác nhận hiện tại chỉ dùng benchmark công khai.
