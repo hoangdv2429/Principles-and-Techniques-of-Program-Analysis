@@ -35,6 +35,16 @@ Sinh bởi `so_lieu.py`; không sửa tay. Chạy lại: `python work/WS4-hao/ba
 | java_heap | - | 6 / 10 / 4 | 6 / 10 / 4 / 12 | 25 / 4 / 3 |
 | tong | TC-UT-0011, TC-UT-0013 | 16 / 12 / 10 | 16 / 12 / 12 / 12 | 43 / 6 / 3 |
 
+## Thang kết quả: số ca còn lại sau mỗi khâu
+
+Biên dịch là số thực tế: lượt "sau" của Lưu build được và có thêm đúng số ca UT của repo (kể cả phương thức `@Disabled`). Ca `khong_anh_xa` dừng ở khâu nối. Cột "biên dịch" trong `rq1_devbench.csv` theo quy ước TASK.md nên khác số này.
+
+| Phạm vi | Sinh | Biên dịch | Nối | Thực thi | Đạt oracle | Không đạt | Dừng ở nối / không đạt |
+|---|---|---|---|---|---|---|---|
+| idcenter | 20 | 20 | 20 | 20 | 18 | 2 | 0/2 |
+| java_heap | 32 | 32 | 20 | 20 | 20 | 12 | 12/12 |
+| tong | 52 | 52 | 40 | 40 | 38 | 14 | 12/14 |
+
 Mức ánh xạ × `dac_ta_dung_prd` (cả 52 ca):
 
 | Mức ánh xạ | co | khong_ro | khong |
