@@ -1,8 +1,12 @@
-"""Sinh mẫu báo cáo Word ../mau_bao_cao.docx theo quy cách tiểu luận IT5440.
+"""Sinh hai file Word theo quy cách tiểu luận IT5440.
+
+- ../mau_bao_cao.docx: mẫu, có trang ví dụ (bảng, hình, công thức, trích dẫn).
+  Số liệu ở trang ví dụ (Chương 5) đọc từ ../build_baseline.csv; hình lấy từ
+  hinh_do_phu.png (chạy make_figure.py trước nếu CSV đổi).
+- ../bao_cao/bao_cao.docx: khung báo cáo thật, đủ đề mục chương 1–8 theo
+  BAN_GIAO.md BG-11; các chương được ghép vào file này.
 
 Chỉ dùng thư viện chuẩn của Python: ghép XML (OOXML) rồi nén thành .docx.
-Số liệu ở trang ví dụ (Chương 5) đọc từ ../build_baseline.csv; hình lấy từ
-hinh_do_phu.png (chạy make_figure.py trước nếu CSV đổi).
 Dùng: python3 make_template.py
 """
 import csv
@@ -15,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 CSV_PATH = HERE.parent / "build_baseline.csv"
 PNG_PATH = HERE / "hinh_do_phu.png"
 OUT = HERE.parent / "mau_bao_cao.docx"
+REPORT_OUT = HERE.parent / "bao_cao" / "bao_cao.docx"
 
 # ---------------------------------------------------------------------------
 # Quy cách trang (đơn vị twip: 1 cm = 567 twip)
@@ -398,6 +403,78 @@ PLACEHOLDER_CHAPTERS = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Khung báo cáo thật (bao_cao.docx): chương 1–8 theo BAN_GIAO.md BG-11
+# ---------------------------------------------------------------------------
+REPORT_TITLE = "Sinh test từ yêu cầu bằng LLM agent: đặc tả UT và code giúp gì?"
+
+# (tên chương, người viết và file nguồn, các mục cấp 2)
+# Mục cấp 2 chỉ ghi khi chương đã có nháp; số mục do Word tự đánh.
+REPORT_CHAPTERS = [
+    ("Bối cảnh tại công ty và hiện trạng",
+     "Hào, Lưu · work/WS4-hao/bao_cao/ch1.md; mục 1.3, 1.4: work/WS5-luu/bao_cao/ch1_1.3.md, ch1_1.4.md",
+     ["Bộ phận và công cụ BA tạo sinh", "Vì sao cần đánh giá", "Hiện trạng có số liệu",
+      "Quy trình hiện tại (AS-IS)", "Quy trình đề xuất (TO-BE)",
+      "Phạm vi và giới hạn của bối cảnh"]),
+    ("Công trình liên quan và khoảng trống",
+     "Hiền · work/WS2-hien/bao_cao/ch2.md",
+     ["Bộ sinh test được thấy gì (RQ2)", "Sinh test và đặc tả kiểm thử từ yêu cầu (RQ1)",
+      "Đo chất lượng của test (RQ3)", "Đặc tả UT và triển khai trong công nghiệp (RQ4)",
+      "Đề tài khác gì so với 5 công trình gần nhất", "Tóm tắt chương"]),
+    ("Câu hỏi nghiên cứu, triết lý và đóng góp",
+     "Duy (RQ, đóng góp), Hiền (triết lý) · work/WS2-hien/bao_cao/ch3.md",
+     ["Bốn câu hỏi nghiên cứu", "Triết lý và phương pháp luận", "Đóng góp C1–C4"]),
+    ("Thiết kế thực nghiệm chung",
+     "Duy · work/WS7-duy/bao_cao/ch4.md. Benchmark, nhánh, agent, chỉ số, thống kê, mức dao động",
+     []),
+    ("Kết quả",
+     "5.1 Hiền, Thuỳ Anh (work/WS2-hien/bao_cao/ch5_1.md, work/WS3-thuyanh/bao_cao/ch5_1.md) · "
+     "5.2 Việt, Hoàng duyệt (work/WS6-viet/bao_cao/) · 5.3 Duy (work/WS7-duy/bao_cao/)",
+     ["Kết quả RQ1", "Kết quả RQ2", "Kết quả RQ3"]),
+    ("Đặc tả UT và bộ kiểm chứng bốn cổng (RQ4)",
+     "Thuỳ Anh: A+, đặc tả UT (work/WS3-thuyanh/bao_cao/ch6.md) · Việt: lượt xác nhận BG-09 "
+     "(work/WS6-viet/bao_cao/) · Hào: DevBench, BG-10 (work/WS4-hao/bao_cao/ch6_devbench.md). "
+     "Phần DevBench đặt ở chương 5.1 hay 6: Duy chốt",
+     []),
+    ("Thảo luận và các mối đe doạ tới tính hợp lệ",
+     "Duy · work/WS7-duy/bao_cao/ch7.md. Kể lại việc nhóm tự sửa kết luận RQ1 lần 1",
+     []),
+    ("Kết luận",
+     "Hoàng · work/WS1-hoang/bao_cao/ch8.md. Mỗi RQ một câu trả lời có số",
+     []),
+]
+
+
+def report_chapter(title, source, sections):
+    note = run(f"[Người viết: {source}. Mỗi RQ theo khung phương pháp → kết quả → trả lời. "
+               "Xoá đoạn này khi ghép.]", i=True)
+    out = [para(run(title), style="Heading1"), para(note)]
+    for s in sections:
+        out.append(para(run(s), style="Heading2"))
+        out.append(para(run("[Ghép nội dung mục này. Xoá đoạn này khi ghép.]", i=True)))
+    return "".join(out)
+
+
+def report_back_matter():
+    return "".join([
+        para(run("Phụ lục"), style="TieuDeKhongSo"),
+        para(run("[Phụ lục nếu có. Xoá trang này nếu không dùng.]", i=True)),
+        para(run("Tài liệu tham khảo"), style="TieuDeKhongSo"),
+        para(run("[Ghép danh mục tài liệu tham khảo của cả nhóm, đánh số theo thứ tự trích dẫn "
+                 "[x,y,z]; dùng style “Tài liệu tham khảo”. Xoá đoạn này khi ghép.]", i=True)),
+    ])
+
+
+def report_body():
+    return "".join([
+        cover(REPORT_TITLE),
+        front_matter(),
+        "".join(report_chapter(*c) for c in REPORT_CHAPTERS),
+        report_back_matter(),
+        sect_pr(page_fmt="decimal"),
+    ])
+
+
 def vn(x):
     return f"{x:.1f}".replace(".", ",")
 
@@ -407,7 +484,7 @@ def load_baseline():
         return list(csv.DictReader(f))
 
 
-def cover():
+def cover(title="[TÊN ĐỀ TÀI]"):
     blank = para(style="TrangBia")
     member_rows = "".join(
         para(run(name, not_bold=True), style="TrangBia",
@@ -420,7 +497,7 @@ def cover():
         para(run("TIỂU LUẬN MÔN HỌC", sz=32), style="TrangBia", ppr='<w:spacing w:after="120"/>'),
         para(run("IT5440 – NGUYÊN LÝ VÀ KỸ THUẬT PHÂN TÍCH CHƯƠNG TRÌNH"), style="TrangBia",
              ppr='<w:spacing w:after="360"/>'),
-        para(run("Đề tài 1TT: [TÊN ĐỀ TÀI]", sz=28), style="TrangBia",
+        para(run(f"Đề tài 1TT: {title}", sz=28), style="TrangBia",
              ppr='<w:spacing w:after="600"/>'),
         para(run("Nhóm M3"), style="TrangBia", ppr='<w:spacing w:after="120"/>'),
         member_rows,
@@ -538,8 +615,8 @@ def back_matter():
     ])
 
 
-def document_xml(repos, img_rid):
-    body = "".join([
+def template_body(repos, img_rid):
+    return "".join([
         cover(),
         front_matter(),
         "".join(placeholder_chapter(t, h) for t, h in PLACEHOLDER_CHAPTERS),
@@ -547,6 +624,9 @@ def document_xml(repos, img_rid):
         back_matter(),
         sect_pr(page_fmt="decimal"),
     ])
+
+
+def document_xml(body):
     return f"{XML_HEAD}<w:document {NS}><w:body>{body}</w:body></w:document>"
 
 
@@ -591,9 +671,9 @@ DOC_RELS = XML_HEAD + (
     '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
     '<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>'
     '<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'
-    '<Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'
-    '<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/hinh_do_phu.png"/>'
-    "</Relationships>")
+    '<Relationship Id="rIdFooter1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>')
+IMG_REL = ('<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+           'Target="media/hinh_do_phu.png"/>')
 
 CORE = XML_HEAD + (
     '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
@@ -607,15 +687,15 @@ APP = XML_HEAD + (
     "<Application>make_template.py</Application></Properties>")
 
 
-def main():
-    repos = load_baseline()
+def write_docx(out, body, with_image):
+    rels = DOC_RELS + (IMG_REL if with_image else "") + "</Relationships>"
     parts = {
         "[Content_Types].xml": CONTENT_TYPES,
         "_rels/.rels": ROOT_RELS,
         "docProps/core.xml": CORE,
         "docProps/app.xml": APP,
-        "word/_rels/document.xml.rels": DOC_RELS,
-        "word/document.xml": document_xml(repos, "rIdImg1"),
+        "word/_rels/document.xml.rels": rels,
+        "word/document.xml": document_xml(body),
         "word/styles.xml": styles_xml(),
         "word/numbering.xml": numbering_xml(),
         "word/settings.xml": settings_xml(),
@@ -623,13 +703,20 @@ def main():
     }
     # Ghi thời điểm cố định để chạy lại ra đúng file như cũ
     fixed = (2026, 11, 30, 0, 0, 0)
-    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+    out.parent.mkdir(exist_ok=True)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name, data in parts.items():
             z.writestr(zipfile.ZipInfo(name, fixed), data.encode("utf-8"),
                        compress_type=zipfile.ZIP_DEFLATED)
-        z.writestr(zipfile.ZipInfo("word/media/hinh_do_phu.png", fixed), PNG_PATH.read_bytes(),
-                   compress_type=zipfile.ZIP_DEFLATED)
-    print(f"Đã ghi {OUT}")
+        if with_image:
+            z.writestr(zipfile.ZipInfo("word/media/hinh_do_phu.png", fixed), PNG_PATH.read_bytes(),
+                       compress_type=zipfile.ZIP_DEFLATED)
+    print(f"Đã ghi {out}")
+
+
+def main():
+    write_docx(OUT, template_body(load_baseline(), "rIdImg1"), with_image=True)
+    write_docx(REPORT_OUT, report_body(), with_image=False)
 
 
 if __name__ == "__main__":
