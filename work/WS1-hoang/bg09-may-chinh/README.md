@@ -102,3 +102,7 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
   - `BG09-algorand-sdk-b01-gates-after-g2-g2-20261212`: cổng 2 sau phiên sửa, rc=0, 178 giây, 3/3 pass.
   - `BG09-algorand-sdk-b03-gates-after-g2-g2-20261212`: rc=0, 163 giây, 1/1 pass (`v2indexerclient_paths.feature:171`).
   - `BG09-algorand-sdk-b04-gates-after-g2-g2-20261212`: rc=0, 162 giây, 1/1 pass (`v2algodclient_paths.feature:177`).
+- 13/12: ba request G4 của PR #65 (Việt), chạy bằng `run_requests.sh` trong worktree tạm tại merge commit `119c63d` trên `main` (Hoàng đồng ý gộp và chạy). Trước khi chạy đã kiểm: nhánh chỉ sửa `work/WS6-viet/`, không có file đăng nhập, không có phiên sinh mới; 15 hash đầu vào khớp; `tools/` và file đóng băng trùng `main`; danh sách instance G4 của mỗi lô đúng bằng các instance đã qua cổng 2, và nội dung `files` trùng đúng bản đã qua cổng 2 (bản sinh đầu hoặc bản sau sửa). Chạy tuần tự; mọi cặp có kết quả xác định (0 dropped, 0 missing); ID mutant từng instance khớp `mutant_sample.json`. Đây là KC trên S_i, không phải KC chính thức.
+  - `BG09-algorand-sdk-b01-gates-after-g2-g4-20261213`: rc=0, 615 giây, 40/40 cặp diệt, không cảnh báo.
+  - `BG09-algorand-sdk-b03-gates-after-g2-g4-20261213`: rc=0, 602 giây, 39 diệt, 1 sống; cảnh báo 1/4 instance (`v2indexerclient_responses.feature:65`).
+  - `BG09-algorand-sdk-b04-gates-after-g2-g4-20261213`: rc=0, 673 giây, 47 diệt, 3 sống; cảnh báo 2/5 instance (`v2algodclient_paths.feature:120` 1 sống, `v2indexerclient_responses.feature:115` 2 sống). Survivor ở `survivors_g4.json` của từng run.
