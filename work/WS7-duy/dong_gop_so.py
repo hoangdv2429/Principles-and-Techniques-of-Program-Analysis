@@ -51,6 +51,11 @@ def pct(x, n=1):
     return f"{100 * x:.{n}f}%".replace(".", ",")
 
 
+def pfmt(p):
+    """p theo dấu phẩy; dưới 0,001 ghi '< 0,001' (checklist BG-12)."""
+    return "< 0,001" if p < 0.0005 else f"{p:.3f}".replace(".", ",")
+
+
 def pts(x, n=1):
     return f"{100 * x:+.{n}f}".replace(".", ",")
 
@@ -184,7 +189,7 @@ def render():
     for nm, x in (("Pass", P), ("KC", K)):
         for r in (1, 2):
             pa, pb, oa, ob, p = x["per_run"][r]
-            L.append(f"| {nm} | {r} | {pa}/180 | {pb}/180 | {oa} | {ob} | {p:.3f} |")
+            L.append(f"| {nm} | {r} | {pa}/180 | {pb}/180 | {oa} | {ob} | {pfmt(p)} |")
     L += ["", "| Chỉ số | A (TB 2 lượt) | B (TB 2 lượt) | B − A | KTC 95% (cluster bootstrap) |", "|---|---|---|---|---|"]
     for nm, x in (("Pass", P), ("KC", K)):
         L.append(f"| {nm} | {pct(x['A'])} | {pct(x['B'])} | {pts(x['d'])} điểm | [{pts(x['lo'])}; {pts(x['hi'])}] |")
@@ -197,7 +202,7 @@ def render():
           f"({pct(b['ct_table'] / b['ct_fail'], 0)}), trên {b['ct_runs']} lượt chạy.",
           "", "### Số C3 (y1-mo-rong, 320 cặp)", "",
           f"- M1 (bắt lỗi cài): E2o {c['o']}/{c['n']} ({pct(c['o'] / c['n'])}), E2p {c['p']}/{c['n']} ({pct(c['p'] / c['n'])}); "
-          f"hiệu {c['d'].replace('.', ',')} điểm, KTC 95% [{c['lo'].replace('.', ',')}; {c['hi'].replace('.', ',')}], p hoán dấu theo cụm = {c['pval']}.",
+          f"hiệu {c['d'].replace('.', ',')} điểm, KTC 95% [{c['lo'].replace('.', ',')}; {c['hi'].replace('.', ',')}], p hoán dấu theo cụm = {pfmt(float(c['pval']))}.",
           f"- Trượt trên code đúng: E2o {c['fa_o']}/{c['n_m2']}, E2p {c['fa_p']}/{c['n_m2']}; chép lỗi: E2o {c['copy_o']}, E2p {c['copy_p']}.",
           "", "### Số C4 (A+ so với A, 45 instance)", "",
           "| Chỉ số | A lượt 1 | A lượt 2 | A+ lượt 1 | A+ lượt 2 |", "|---|---|---|---|---|"]

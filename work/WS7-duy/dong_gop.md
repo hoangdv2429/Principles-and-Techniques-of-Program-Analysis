@@ -8,7 +8,7 @@ Mọi số trong file này nằm trong phần "Bảng số" cuối file, do `don
 
 ## Bốn đóng góp
 
-### C1. Cho agent thấy code chủ yếu giúp test nối đúng framework và API, chưa thấy giúp oracle mạnh hơn
+### C1. Lợi ích của việc cho agent thấy code đến chủ yếu qua việc được chạy test: test nối đúng framework và API; thấy code mà không chạy test thì Pass bằng mức che code
 
 Gắn với RQ1, RQ2. Nguồn: E1, E1r2, E1rep, phân tích ca.
 
@@ -21,7 +21,7 @@ Gắn với RQ1, RQ2. Nguồn: E1, E1r2, E1rep, phân tích ca.
 | Ô "thấy code nhưng không chạy được test" (B-norun), 45 instance python-docx, 1 lượt, sơ bộ | Pass: A 84,4% · B-norun 84,4% · B 94,4%; B − B-norun **+10,0 điểm** [+3,3; +17,8]. KC: A 46,7% · B-norun 40,0% · B 55,6%; B − B-norun **+15,6 điểm** [+6,7; +25,6]. Khi không chạy được test, Pass về đúng mức A ở từng instance (`work/WS1-hoang/y-kien-1-2/ket_qua.md`; Duy chưa tính lại) | *theo giao thức* (`giao_thuc.md`, commit `91d5a36`, trước khi sinh); chỉ python-docx, 1 lượt, 13/45 instance sinh sau |
 | Phân tích ca: phiên có chạy thử test | `work/WS1-hoang/phan-tich-ca/ket_qua.md` chỉ phân loại nguyên nhân trượt, không có số so phiên có và không chạy test (Duy chưa tính lại) | *sau khi xem số* |
 
-Câu chữ an toàn: Pass tăng rõ và nhất quán ở cả hai lượt; KC tăng ít hơn, KTC gộp chỉ vừa tránh 0, từng lượt riêng chưa đạt ngưỡng. Không viết "KC tăng có ý nghĩa" (`BAN_GIAO.md` mục 6). Ý "agent phải được cho chạy test" (ghi chú của Hoàng) có số ở ô B-norun: cùng thấy code, nhưng không chạy được test thì Pass bằng A, còn chạy được thì Pass cao hơn 10,0 điểm và KC cao hơn 15,6 điểm. Số này là 1 lượt, chỉ python-docx, sơ bộ; không gộp với số E1.
+Câu "chưa thấy giúp oracle mạnh hơn" chỉ đúng cho phép so B với A (KC tăng ít hơn Pass), không áp sang việc chạy test: trong B-norun, KC tăng 15,6 điểm, lớn hơn mức tăng Pass 10,0 điểm. Câu chữ an toàn: Pass tăng rõ và nhất quán ở cả hai lượt; KC tăng ít hơn, KTC gộp chỉ vừa tránh 0, từng lượt riêng chưa đạt ngưỡng. Không viết "KC tăng có ý nghĩa" (`BAN_GIAO.md` mục 6). Ý "agent phải được cho chạy test" (ghi chú của Hoàng) có số ở ô B-norun: cùng thấy code, nhưng không chạy được test thì Pass bằng A, còn chạy được thì Pass cao hơn 10,0 điểm và KC cao hơn 15,6 điểm. Số này là 1 lượt, chỉ python-docx, sơ bộ; không gộp với số E1.
 
 ### C2. Nhãn của benchmark che khâu thất bại thật; một luật tĩnh có trần lợi ích
 
@@ -63,7 +63,7 @@ Gắn với RQ4. Nguồn: Aplus, Aplus2, Aplus2r2, 415 ca UT, BG-09.
 | A+ tự dao động nhiều hơn A | KC: 9 instance chỉ A+ dao động, 1 chỉ A, p = 0,021 đọc riêng; một phần do 6/45 instance bị chặn hạn mức rồi sinh lại, hai lượt A+ khác máy và tài khoản | *sau khi xem số* |
 | Mã hoá ca UT | 415 ca UT trong 18 file đặc tả; đồng thuận 51 ca κ = 0,632 ("vừa phải"), lệch 9 ca trước, 0 sau thống nhất (κ 1,000 sau thống nhất cao do cách tính) | *mô tả* |
 | Bộ kiểm chứng 4 cổng, dữ liệu cũ | cổng 1, 2, 4 và sửa `context.table` chỉ là trần lợi ích (xem C2); cổng 4 chỉ mô tả | *sau khi xem số* |
-| Bộ kiểm chứng, dữ liệu mới | chờ BG-09 (sinh 16/12, phân tích 20/12). Một chỉ số chính: hiệu KC ngoài mẫu `gates − control` trên 40 cặp | chưa có; sẽ là *theo giao thức* |
+| Bộ kiểm chứng, dữ liệu mới | chờ BG-09 (sinh 16/12, phân tích 20/12). Một chỉ số chính: hiệu KC ngoài mẫu `gates − control` trên **38 cặp** (`v2algodclient_responses` :55 và :95 bị loại, #38); còn **34 cặp** nếu `v2indexerclient_paths` không qua QA trong 2 call còn lại | chưa có; sẽ là *theo giao thức* |
 | Đánh giá của người phát triển công cụ | chờ BG-10; chỉ 1 người đánh giá, không khái quát cho cả bộ phận | chưa có |
 
 Câu chữ an toàn: không viết "đặc tả UT không giúp gì" hay "làm kém đi". Giữ câu khác máy, tài khoản và ngày chạy giữa A và A+. Ở algorand-sdk, A+ thấy thêm các scenario khác của cùng feature qua đặc tả UT, nên khác biệt ở project này không chỉ do đặc tả UT.
@@ -104,10 +104,10 @@ Chỉ cần Python 3 (thư viện chuẩn). Script chạy `quan_sat/context_tabl
 
 | Chỉ số | Lượt | A | B | Chỉ A | Chỉ B | McNemar p |
 |---|---|---|---|---|---|---|
-| Pass | 1 | 158/180 | 173/180 | 0 | 15 | 0.000 |
-| Pass | 2 | 159/180 | 171/180 | 0 | 12 | 0.000 |
-| KC | 1 | 86/180 | 94/180 | 5 | 13 | 0.096 |
-| KC | 2 | 90/180 | 99/180 | 5 | 14 | 0.064 |
+| Pass | 1 | 158/180 | 173/180 | 0 | 15 | < 0,001 |
+| Pass | 2 | 159/180 | 171/180 | 0 | 12 | < 0,001 |
+| KC | 1 | 86/180 | 94/180 | 5 | 13 | 0,096 |
+| KC | 2 | 90/180 | 99/180 | 5 | 14 | 0,064 |
 
 | Chỉ số | A (TB 2 lượt) | B (TB 2 lượt) | B − A | KTC 95% (cluster bootstrap) |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ Chỉ cần Python 3 (thư viện chuẩn). Script chạy `quan_sat/context_tabl
 
 ### Số C3 (y1-mo-rong, 320 cặp)
 
-- M1 (bắt lỗi cài): E2o 245/320 (76,6%), E2p 280/320 (87,5%); hiệu +10,9 điểm, KTC 95% [+5,4; +16,6], p hoán dấu theo cụm = 0.0007.
+- M1 (bắt lỗi cài): E2o 245/320 (76,6%), E2p 280/320 (87,5%); hiệu +10,9 điểm, KTC 95% [+5,4; +16,6], p hoán dấu theo cụm = 0,001.
 - Trượt trên code đúng: E2o 20/320, E2p 25/320; chép lỗi: E2o 0, E2p 0.
 
 ### Số C4 (A+ so với A, 45 instance)
