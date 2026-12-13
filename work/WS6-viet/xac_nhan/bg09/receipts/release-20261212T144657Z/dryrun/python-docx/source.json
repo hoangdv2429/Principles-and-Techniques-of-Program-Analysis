@@ -1,0 +1,58 @@
+{
+  "path": "work/WS1-hoang/bg09-may-chinh/dryrun",
+  "expected": {
+    "source": "results/E1/runs/E1-A-python-docx-c06/python-docx/th",
+    "expected_from_E1_full_scoring": [
+      {
+        "mutant_id": "287c133d2bb6827d",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "235f5d0b63217923",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "5047866007e0d7a9",
+        "verdict": "survived",
+        "outcome": "passed"
+      },
+      {
+        "mutant_id": "0258d3ff494dba3b",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "4c6852fd7063ee9b",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "d4773075577f93e4",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "f1b761df57dbd096",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "cbcb09646f4163f1",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "6f7edf94930daae8",
+        "verdict": "kill",
+        "outcome": "failed"
+      },
+      {
+        "mutant_id": "9a9d75495bb8a55c",
+        "verdict": "kill",
+        "outcome": "failed"
+      }
+    ]
+  }
+}

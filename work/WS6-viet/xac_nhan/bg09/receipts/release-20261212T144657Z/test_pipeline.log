@@ -1,0 +1,67 @@
+{
+  "n": 1,
+  "feature_clusters": 1,
+  "primary_metric": "KC_outside_sample",
+  "delta_KC_outside_sample": 1.0,
+  "delta_KC_full_descriptive": 0.0,
+  "p_two_sided": 1.0,
+  "method": "exact cluster sign permutation",
+  "ci95_cluster_bootstrap": [
+    1.0,
+    1.0
+  ],
+  "decision": "no_difference_detected",
+  "arms": {
+    "control": {
+      "pass": 1,
+      "KC_full": 0,
+      "KC_outside_sample": 0,
+      "mean_recall_outside_sample_among_passed": 0.8,
+      "recall_outside_sample_denominator": 1,
+      "tokens": {
+        "total": null,
+        "missing": 1
+      },
+      "generation_seconds": {
+        "total": null,
+        "missing": 1
+      },
+      "gate_seconds": {
+        "total": null,
+        "missing": 1
+      },
+      "scoring_seconds": {
+        "total": null,
+        "missing": 1
+      }
+    },
+    "gates": {
+      "pass": 1,
+      "KC_full": 0,
+      "KC_outside_sample": 1,
+      "mean_recall_outside_sample_among_passed": 1.0,
+      "recall_outside_sample_denominator": 1,
+      "tokens": {
+        "total": null,
+        "missing": 1
+      },
+      "generation_seconds": {
+        "total": null,
+        "missing": 1
+      },
+      "gate_seconds": {
+        "total": null,
+        "missing": 1
+      },
+      "scoring_seconds": {
+        "total": null,
+        "missing": 1
+      }
+    }
+  }
+}
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK

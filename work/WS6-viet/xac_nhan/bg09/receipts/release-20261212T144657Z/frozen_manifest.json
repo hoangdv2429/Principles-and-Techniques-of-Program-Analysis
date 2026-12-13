@@ -1,0 +1,164 @@
+[
+  {
+    "path": "work/WS6-viet/xac_nhan/HUONG_DAN.md",
+    "sha256": "f46ad884f1ad1ca461224aaea6751a16292616a1951fcd3d557d167b4835e9e9",
+    "type": "text",
+    "lines": 72
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/README.md",
+    "sha256": "45aa50700a662d1b72d1ff02d4841586e357b4a38340d36dd94118d586b3be9a",
+    "type": "text",
+    "lines": 45
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/approval.example.json",
+    "sha256": "bb46e93a29e0570ab6e9c26d5a091918adeb9184ec41896154a50f4787dbda18",
+    "type": "dict",
+    "count": 11
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/audit_data.py",
+    "sha256": "7420c58246c353455bec7dd4d336e27cc24863b2b31ffecb637bf3414892fffd",
+    "type": "python",
+    "lines": 90
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/data_audit.json",
+    "sha256": "bfbe440185bc506bd3855d4482f022ab3395010be12a626bd65b745268229d13",
+    "type": "dict",
+    "count": 12
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+    "type": "jsonl",
+    "count": 40,
+    "keys": [
+      "instance_id",
+      "mutant_ids"
+    ]
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/export_pools.py",
+    "sha256": "1c6075c2bfec857648ce130d5cad6e064aad3eb1b91dda29cc058005f6571665",
+    "type": "python",
+    "lines": 27
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/gates.py",
+    "sha256": "5ca6a19e44473e53465a627b45844b9f5d2219e1521599ead246d23132cd5fdc",
+    "type": "python",
+    "lines": 46
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/giao_thuc.md",
+    "sha256": "58a8abf51ae2ecc580e2f253319bc7f86d9045781dbe55a6e872ef13142f448d",
+    "type": "text",
+    "lines": 76
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/heldout.ids",
+    "sha256": "7a289a912b94c8d7b99700d63837c70daa5a19c3f76ebae3ddd9214f9a25a037",
+    "type": "text",
+    "lines": 40
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/heldout.jsonl",
+    "sha256": "cf7b85501ae1c52d177119a5117da6fed4e28648ad79d41627cc382ac6cd0f42",
+    "type": "jsonl",
+    "count": 40,
+    "keys": [
+      "base_commit",
+      "feature",
+      "feature_commit",
+      "feature_repo_url",
+      "framework",
+      "gt_test_files",
+      "in_eval_split",
+      "instance_id",
+      "language",
+      "project",
+      "provenance",
+      "repo_url",
+      "requirement_richness",
+      "scenario",
+      "target_interfaces",
+      "target_interfaces_empty_reason",
+      "test_level",
+      "test_level_class"
+    ]
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/history.py",
+    "sha256": "499be392eb9d9f3c8b8115f9be2c5b946bc7d2576a8183d164ae4b4df0dae56c",
+    "type": "python",
+    "lines": 21
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/history_counts.json",
+    "sha256": "9608b98a6290093abab2dad8db131a5b899e4d5e47d883c53a5cbd2a8550c010",
+    "type": "list",
+    "count": 92
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+    "type": "dict",
+    "count": 2
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/pipeline.py",
+    "sha256": "c07625c785dc46bcc842b91023b33748b880158c7b31f70078dadde1ce11133a",
+    "type": "python",
+    "lines": 144
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+    "type": "dict",
+    "count": 4
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/preflight.py",
+    "sha256": "83c74a8646b715e6b92d06f1b0249c60c25179e9b53bd04483c8d253a8ee4e0b",
+    "type": "python",
+    "lines": 27
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/remaining.ids",
+    "sha256": "d7f0c1e8e06942593bbd6caa71a3dcecf19d7bec0faeb7fa1c3fa3e231fb5f19",
+    "type": "text",
+    "lines": 145
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/schedule.json",
+    "sha256": "d78c0073f50412fe1956b601978505b7a0e5c3fc71bbf58fb065f61071e773c8",
+    "type": "list",
+    "count": 8
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/secondary.py",
+    "sha256": "b37616c99d08ae20603793727d9f2a894b102584e89977a606e3812d5b4899b9",
+    "type": "python",
+    "lines": 34
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/source_inventory.json",
+    "sha256": "f13a6aadc4193316541cf66d3e5da2ad119490b87949609099f2242121e4cdae",
+    "type": "list",
+    "count": 2386
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/test_pipeline.py",
+    "sha256": "2ae8417139782dddf6bbfb2a54028bc935ed1ae153a1d7139f70c846048d7ad3",
+    "type": "python",
+    "lines": 61
+  },
+  {
+    "path": "work/WS6-viet/xac_nhan/used.ids",
+    "sha256": "254c3b83b2dcf3572f57e768cdf35217f8d6c00f206e8d487af1557142859d19",
+    "type": "text",
+    "lines": 203
+  }
+]

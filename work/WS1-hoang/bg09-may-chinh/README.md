@@ -88,3 +88,12 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
 - 10/12: `BG09-python-docx-b04-gates-after-g4-g2-20261210` (commit `3b0a3e2`), cổng 2 kiểm lại 3 instance b04 sau sửa G4: hash khớp, rc=0, 50 giây, 3/3 pass.
 - 10/12: `BG09-python-docx-b04-gates-after-g4-g4-20261210` (commit `b9aa7b1`), chấm lại cùng S_i 3 instance b04 sau sửa G4: hash và mẫu khớp, bản chấm trùng bản đã qua cổng 2 sau sửa, rc=0, 78 giây, 30/30 cặp xác định; `txt-parfmt-props.feature:118` vẫn còn 1 mutant sống (cảnh báo giữ nguyên), hai instance kia 10/10.
 - 10/12: full pool lô b04, hai nhánh (commit `6ba9943` của `ws6-viet`). Đã kiểm hash, `final_lock`, bản cuối gates trùng bản đã qua cổng 4 gần nhất ở từng instance, control khác gates. Hai run rc=0, khoảng 210 giây, 631 cặp mỗi nhánh. Outcome 50 cặp S_i của gates trong lượt full khớp 50/50 với receipt cổng 4. Xong full pool cả bốn lô python-docx.
+
+### Lô algorand-sdk
+
+- 13/12 (giờ +07; UTC 12/12 18:39–18:52): cổng 2 bản sinh đầu nhánh gates bốn lô `algorand-sdk-b01`…`b04`, theo `requests/algorand-sdk-b0{1,2,3,4}-g2.json` trên PR #57, chạy bằng `run_requests.sh` trong worktree tạm tại commit `4851069` của `ws6-viet` (chứa cả bốn request). Trước khi chạy đã kiểm: nhánh chỉ sửa `work/WS6-viet/`, không có file đăng nhập; model và cấu hình đúng `giao_thuc.md` mục 3 (Codex 0.161.0, gpt-6.1-sol, test mức high, công cụ BA mức medium, một worker); `tools/`, `mutant_sample.json`, `effective_pools.jsonl`, `pool_sources.json` trùng `main`; file ids trùng danh sách instance của request. Receipt kiểm lại 7 hash đầu vào, khớp cả bốn lô; SHA request khớp dấu BG09 trong comment của Việt. `v2indexerclient_paths` dừng ở 22 call vật lý (trong trần Hoàng duyệt ở comment 7622784995 trên #38), nên 4 instance `:290`, `:204`, `:171`, `:213` vẫn ở trong lô.
+  - `BG09-algorand-sdk-b01-gates-initial-g2-20261212`: rc=0, 190 giây, 1/4 pass; `v2algodclient_paths.feature:25`, `:238` và `v2indexerclient_paths.feature:290` là lỗi test.
+  - `BG09-algorand-sdk-b02-gates-initial-g2-20261212`: rc=0, 184 giây, 5/5 pass.
+  - `BG09-algorand-sdk-b03-gates-initial-g2-20261212`: rc=0, 215 giây, 3/4 pass; `v2indexerclient_paths.feature:171` là lỗi test.
+  - `BG09-algorand-sdk-b04-gates-initial-g2-20261212`: rc=0, 182 giây, 4/5 pass; `v2algodclient_paths.feature:177` là lỗi test.
+  - Không có lỗi hạ tầng, timeout hay thiếu kết quả ở cả bốn lô.

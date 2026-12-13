@@ -1,0 +1,92 @@
+{
+  "schema": "bg09-slice-receipt/1",
+  "run_id": "BG09-dryrun-g4-20261209",
+  "project": "python-docx",
+  "rc": 0,
+  "seconds": 0.4,
+  "command": "slice_eval.py --predictions work/WS1-hoang/bg09-may-chinh/dryrun/predictions.jsonl --project python-docx --instances work/WS1-hoang/bg09-may-chinh/dryrun/instances.ids --sample work/WS1-hoang/bg09-may-chinh/dryrun/sample.json --run-id BG09-dryrun-g4-20261209 --receipt work/WS1-hoang/bg09-may-chinh/dryrun/receipt_g4.json",
+  "harness_argv": [
+    "evaluate",
+    "--predictions",
+    "work/WS1-hoang/bg09-may-chinh/dryrun/predictions.jsonl",
+    "--project",
+    "python-docx",
+    "--instances",
+    "work/WS1-hoang/bg09-may-chinh/dryrun/instances.ids",
+    "--run-id",
+    "BG09-dryrun-g4-20261209",
+    "--metrics",
+    "all"
+  ],
+  "sha256": {
+    "predictions": "e947239414dac2e8a4c6364f17365f3247bdd5acd7c41a7d8bbd8581af0540d8",
+    "instances": "6e8f31729234c0ed9ca1917e99f930c0cf36ef86c86c27ac8392847445248784",
+    "sample": "4400be375706164d20d3c80edd480de2a173591f8b6b36f9e74669d9c60d96f3",
+    "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+  },
+  "note": "KC trong instances.jsonl của run này là 'diệt hết S_i', không phải KC chính thức.",
+  "instances": [
+    {
+      "instance_id": "python-docx/features/hlk-props.feature:27",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": true,
+      "killed": 9,
+      "survived": 1,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "287c133d2bb6827d",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "235f5d0b63217923",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "5047866007e0d7a9",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "0258d3ff494dba3b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "4c6852fd7063ee9b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "d4773075577f93e4",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "f1b761df57dbd096",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "cbcb09646f4163f1",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "6f7edf94930daae8",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "9a9d75495bb8a55c",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "content": {
+    "exclusions": [],
+    "items": [
+      {
+        "expected": "The lookup returns A's balances and no balances belonging to another asset.",
+        "input": "Asset A.",
+        "item_id": "DOC-TEST_ST-0001#item.1",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Asset A has known balances; another asset has distinguishable balances.",
+        "status": "active",
+        "steps": [
+          "Request balances for A."
+        ],
+        "test_id": "TC-ST-0001",
+        "verifies": [
+          "DOC-SRS-0001#item.1"
+        ]
+      },
+      {
+        "expected": "Each limited response contains at most 2 balances. The lower-bound response includes eligible balances at 100 and 101 and excludes 99. The upper-bound response includes eligible balances at 99 and 100 and excludes 101.",
+        "input": "Independent requests with limit 2, lower amount 100 and upper amount 100.",
+        "item_id": "DOC-TEST_ST-0001#item.2",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Separate fixtures give A 1, 2 and 3 eligible balances. Amount-filter fixtures contain A's balances at 99, 100 and 101. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Request A's balances with limit 2 for each count fixture.",
+          "Request A's balances with lower amount 100.",
+          "Request A's balances with upper amount 100."
+        ],
+        "test_id": "TC-ST-0002",
+        "verifies": [
+          "DOC-SRS-0001#item.2",
+          "DOC-SRS-0001#item.3",
+          "DOC-SRS-0001#item.4"
+        ]
+      },
+      {
+        "expected": "The unfiltered lookup returns A's transactions. Every filtered result remains within A. Prefix results include eligible matching notes and exclude 'xyz'. Type and signature results contain only K and S respectively. Identifier lookup returns X. Rekey results include eligible rekeying transactions and exclude non-rekeying transactions.",
+        "input": "A; separate filters prefix 'abc', transaction type K, signature type S, identifier X and rekey restriction.",
+        "item_id": "DOC-TEST_ST-0001#item.3",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Asset A has transactions with notes 'abc-one', 'abc-two' and 'xyz', distinguishable transaction and signature types, existing identifier X, and both rekeying and non-rekeying transactions. Another asset has distinguishable transactions. Valid representations of filter values are available.",
+        "status": "active",
+        "steps": [
+          "Look up transactions for A without optional filters.",
+          "Look up A's transactions with prefix 'abc'.",
+          "Look up A's transactions with transaction type K.",
+          "Look up A's transactions with signature type S.",
+          "Look up A's transaction with identifier X.",
+          "Look up A's transactions with the rekey restriction selected."
+        ],
+        "test_id": "TC-ST-0003",
+        "verifies": [
+          "DOC-SRS-0001#item.5",
+          "DOC-SRS-0001#item.6",
+          "DOC-SRS-0001#item.7",
+          "DOC-SRS-0001#item.8",
+          "DOC-SRS-0001#item.9",
+          "DOC-SRS-0001#item.79"
+        ]
+      },
+      {
+        "expected": "Exact-round results contain only round 100. Minimum results retain eligible transactions at 100 and 101 and exclude 99; maximum results retain eligible transactions at 99 and 100 and exclude 101. Limited results number at most 2. Before results include the earlier transaction and exclude T and later; after results include the later transaction and exclude T and earlier. Lower amount results retain eligible transactions at 100 and 101 and exclude 99; upper amount results retain eligible transactions at 99 and 100 and exclude 101.",
+        "input": "Independent filters: exact round 100, minimum round 100, maximum round 100, limit 2, before T, after T, lower amount 100 and upper amount 100.",
+        "item_id": "DOC-TEST_ST-0001#item.4",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A has transactions at rounds 99, 100 and 101, amounts 99, 100 and 101, and the immediately representable instants before T, at T and after T. Separate fixtures contain 1, 2 and 3 eligible transactions. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Look up A's transactions with exact round 100.",
+          "Look up A's transactions with minimum round 100.",
+          "Look up A's transactions with maximum round 100.",
+          "Look up A's transactions with limit 2 for each count fixture.",
+          "Look up A's transactions before T.",
+          "Look up A's transactions after T.",
+          "Look up A's transactions with lower amount 100.",
+          "Look up A's transactions with upper amount 100."
+        ],
+        "test_id": "TC-ST-0004",
+        "verifies": [
+          "DOC-SRS-0001#item.10",
+          "DOC-SRS-0001#item.11",
+          "DOC-SRS-0001#item.12",
+          "DOC-SRS-0001#item.13",
+          "DOC-SRS-0001#item.14",
+          "DOC-SRS-0001#item.15",
+          "DOC-SRS-0001#item.16",
+          "DOC-SRS-0001#item.17"
+        ]
+      },
+      {
+        "expected": "Address-filtered results match C and exclude transactions that do not match C. Sender-role results include eligible C-as-sender transactions and exclude transactions matching C only in another role.",
+        "input": "A and address C; a separate request also selecting sender role.",
+        "item_id": "DOC-TEST_ST-0001#item.5",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A has transactions matching address C as sender, matching C in another address position supported by address filtering, and not matching C.",
+        "status": "active",
+        "steps": [
+          "Look up A's transactions with address C.",
+          "Look up A's transactions with address C and sender role."
+        ],
+        "test_id": "TC-ST-0005",
+        "verifies": [
+          "DOC-SRS-0001#item.18",
+          "DOC-SRS-0001#item.19"
+        ]
+      },
+      {
+        "expected": "The unfiltered lookup returns C's transactions. Filtered results remain within C, include eligible matches and exclude nonmatches for their respective prefix, transaction type, signature type or asset. Identifier lookup returns X. Rekey results include eligible rekeying transactions and exclude non-rekeying transactions.",
+        "input": "C; independent filters prefix 'abc', transaction type K, signature type S, identifier X, asset A and rekey restriction.",
+        "item_id": "DOC-TEST_ST-0001#item.6",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account C has known transactions with matching and nonmatching notes, transaction types, signature types, assets and rekey status. Identifier X belongs to C. Other accounts have distinguishable transactions. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Look up C's transactions without optional filters.",
+          "Look up C's transactions with prefix 'abc'.",
+          "Look up C's transactions with type K.",
+          "Look up C's transactions with signature type S.",
+          "Look up C's transaction with identifier X.",
+          "Look up C's transactions with asset A.",
+          "Look up C's transactions with the rekey restriction selected."
+        ],
+        "test_id": "TC-ST-0006",
+        "verifies": [
+          "DOC-SRS-0001#item.20",
+          "DOC-SRS-0001#item.21",
+          "DOC-SRS-0001#item.22",
+          "DOC-SRS-0001#item.23",
+          "DOC-SRS-0001#item.24",
+          "DOC-SRS-0001#item.33",
+          "DOC-SRS-0001#item.80"
+        ]
+      },
+      {
+        "expected": "Exact-round results contain only 100. Minimum results retain eligible transactions at 100 and 101 and exclude 99; maximum results retain eligible transactions at 99 and 100 and exclude 101. Limited responses contain at most 2 transactions. Before results include the earlier transaction and exclude T and later; after results include the later transaction and exclude T and earlier. Lower amount results retain eligible transactions at 100 and 101 and exclude 99; upper amount results retain eligible transactions at 99 and 100 and exclude 101.",
+        "input": "Independent filters: exact round 100, minimum round 100, maximum round 100, limit 2, before T, after T, lower amount 100 and upper amount 100.",
+        "item_id": "DOC-TEST_ST-0001#item.7",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "C's transactions cover rounds 99, 100 and 101, amounts 99, 100 and 101, and the immediately representable instants before T, at T and after T. Separate fixtures contain 1, 2 and 3 eligible transactions. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Look up C's transactions with exact round 100.",
+          "Look up C's transactions with minimum round 100.",
+          "Look up C's transactions with maximum round 100.",
+          "Look up C's transactions with limit 2 for each count fixture.",
+          "Look up C's transactions before T.",
+          "Look up C's transactions after T.",
+          "Look up C's transactions with lower amount 100.",
+          "Look up C's transactions with upper amount 100."
+        ],
+        "test_id": "TC-ST-0007",
+        "verifies": [
+          "DOC-SRS-0001#item.25",
+          "DOC-SRS-0001#item.26",
+          "DOC-SRS-0001#item.27",
+          "DOC-SRS-0001#item.28",
+          "DOC-SRS-0001#item.29",
+          "DOC-SRS-0001#item.30",
+          "DOC-SRS-0001#item.31",
+          "DOC-SRS-0001#item.32"
+        ]
+      },
+      {
+        "expected": "The first lookup returns the block for R. The second returns its header without other block content.",
+        "input": "R; a separate lookup with header-only selected.",
+        "item_id": "DOC-TEST_ST-0001#item.8",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Round R has a known block with a header and other content.",
+        "status": "active",
+        "steps": [
+          "Look up the block at R.",
+          "Look up the block at R with header-only selected."
+        ],
+        "test_id": "TC-ST-0008",
+        "verifies": [
+          "DOC-SRS-0001#item.34",
+          "DOC-SRS-0001#item.124"
+        ]
+      },
+      {
+        "expected": "The first lookup returns the specified account C. The round-specific lookup returns C's known information as of R.",
+        "input": "C; C with round R.",
+        "item_id": "DOC-TEST_ST-0001#item.9",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account C exists and has distinguishable known information at round R and a later round.",
+        "status": "active",
+        "steps": [
+          "Look up C.",
+          "Look up C at round R."
+        ],
+        "test_id": "TC-ST-0009",
+        "verifies": [
+          "DOC-SRS-0001#item.35",
+          "DOC-SRS-0001#item.36"
+        ]
+      },
+      {
+        "expected": "Each lookup returns C with its individually selected category omitted.",
+        "input": "Four separate lookups of C, each excluding one supported category.",
+        "item_id": "DOC-TEST_ST-0001#item.10",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Account C contains asset holdings, created assets, application local states and created applications.",
+        "status": "active",
+        "steps": [
+          "Look up C excluding asset holdings.",
+          "Look up C excluding created assets.",
+          "Look up C excluding application local states.",
+          "Look up C excluding created applications."
+        ],
+        "test_id": "TC-ST-0010",
+        "verifies": [
+          "DOC-SRS-0001#item.122"
+        ]
+      },
+      {
+        "expected": "The result is asset A with its known information.",
+        "input": "A.",
+        "item_id": "DOC-TEST_ST-0001#item.11",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Asset A exists with known information.",
+        "status": "active",
+        "steps": [
+          "Look up asset A."
+        ],
+        "test_id": "TC-ST-0011",
+        "verifies": [
+          "DOC-SRS-0001#item.37"
+        ]
+      },
+      {
+        "expected": "Both searches without nonzero numeric filters are accepted. Asset results include eligible accounts matching A and exclude nonmatches. Round-specific information matches the known state at R. Enabled online restriction returns only online accounts. Disabled restriction includes otherwise eligible offline accounts. Authenticating-address results include eligible accounts matching X and exclude nonmatches.",
+        "input": "Independent searches with no numeric filters, only zero-valued numeric filters, asset A, round R, online restriction enabled, online restriction disabled and authenticating address X.",
+        "item_id": "DOC-TEST_ST-0001#item.12",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known accounts include matching and nonmatching assets and authenticating addresses, online and offline accounts, and historical information at R. Valid zero-valued numeric filter inputs are available.",
+        "status": "active",
+        "steps": [
+          "Search accounts without numeric filters.",
+          "Search accounts using only zero-valued numeric filters.",
+          "Search accounts with asset A.",
+          "Search accounts at round R.",
+          "Search accounts with the online restriction enabled.",
+          "Search accounts with the online restriction disabled.",
+          "Search accounts with authenticating address X."
+        ],
+        "test_id": "TC-ST-0012",
+        "verifies": [
+          "DOC-SRS-0001#item.38",
+          "DOC-SRS-0001#item.39",
+          "DOC-SRS-0001#item.43",
+          "DOC-SRS-0001#item.44",
+          "DOC-SRS-0001#item.81"
+        ]
+      },
+      {
+        "expected": "Limited results contain at most 2 accounts. Lower-bound results retain eligible accounts at 100 and 101 and exclude 99. Upper-bound results retain eligible accounts at 99 and 100 and exclude 101.",
+        "input": "Independent filters: limit 2, lower amount 100 and upper amount 100.",
+        "item_id": "DOC-TEST_ST-0001#item.13",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Accounts have known currency amounts 99, 100 and 101. Separate fixtures contain 1, 2 and 3 eligible accounts. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Search accounts with limit 2 for each count fixture.",
+          "Search accounts with lower amount 100.",
+          "Search accounts with upper amount 100."
+        ],
+        "test_id": "TC-ST-0013",
+        "verifies": [
+          "DOC-SRS-0001#item.40",
+          "DOC-SRS-0001#item.41",
+          "DOC-SRS-0001#item.42"
+        ]
+      },
+      {
+        "expected": "Each search omits its individually selected category from returned accounts.",
+        "input": "Four independent searches, each excluding one supported detail category.",
+        "item_id": "DOC-TEST_ST-0001#item.14",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Searchable accounts contain all four supported detail categories.",
+        "status": "active",
+        "steps": [
+          "Search accounts excluding asset holdings.",
+          "Search accounts excluding created assets.",
+          "Search accounts excluding application local states.",
+          "Search accounts excluding created applications."
+        ],
+        "test_id": "TC-ST-0014",
+        "verifies": [
+          "DOC-SRS-0001#item.121"
+        ]
+      },
+      {
+        "expected": "The unrestricted search is accepted. Each individual filter includes eligible matching transactions and excludes nonmatches. Identifier search returns X. Group results belong only to G. Rekey results include eligible rekeying transactions and exclude non-rekeying transactions.",
+        "input": "Independent searches: no account or asset; account C; prefix 'abc'; type K; signature S; identifier X; asset A; group G; rekey restriction.",
+        "item_id": "DOC-TEST_ST-0001#item.15",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known transactions cover accounts C and D, matching and nonmatching notes, types, signature types, assets and groups, and both rekey states. Identifier X exists. Valid representations of filter values are available.",
+        "status": "active",
+        "steps": [
+          "Search transactions without account or asset.",
+          "Search transactions with account C.",
+          "Search transactions with prefix 'abc'.",
+          "Search transactions with type K.",
+          "Search transactions with signature type S.",
+          "Search transactions with identifier X.",
+          "Search transactions with asset A.",
+          "Search transactions with group G.",
+          "Search transactions with the rekey restriction selected."
+        ],
+        "test_id": "TC-ST-0015",
+        "verifies": [
+          "DOC-SRS-0001#item.45",
+          "DOC-SRS-0001#item.46",
+          "DOC-SRS-0001#item.47",
+          "DOC-SRS-0001#item.48",
+          "DOC-SRS-0001#item.49",
+          "DOC-SRS-0001#item.50",
+          "DOC-SRS-0001#item.59",
+          "DOC-SRS-0001#item.62",
+          "DOC-SRS-0001#item.82"
+        ]
+      },
+      {
+        "expected": "Exact-round results contain only 100. Minimum results retain eligible transactions at 100 and 101 and exclude 99; maximum results retain eligible transactions at 99 and 100 and exclude 101. Limited results number at most 2. Before results include the earlier transaction and exclude T and later; after results include the later transaction and exclude T and earlier. Lower amount results retain eligible transactions at 100 and 101 and exclude 99; upper amount results retain eligible transactions at 99 and 100 and exclude 101.",
+        "input": "Independent filters: exact round 100, minimum round 100, maximum round 100, limit 2, before T, after T, lower amount 100 and upper amount 100.",
+        "item_id": "DOC-TEST_ST-0001#item.16",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Transactions exist at rounds 99, 100 and 101, amounts 99, 100 and 101, and the immediately representable instants before T, at T and after T. Separate fixtures contain 1, 2 and 3 eligible transactions. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Search transactions with exact round 100.",
+          "Search transactions with minimum round 100.",
+          "Search transactions with maximum round 100.",
+          "Search transactions with limit 2 for each count fixture.",
+          "Search transactions before T.",
+          "Search transactions after T.",
+          "Search transactions with lower amount 100.",
+          "Search transactions with upper amount 100."
+        ],
+        "test_id": "TC-ST-0016",
+        "verifies": [
+          "DOC-SRS-0001#item.51",
+          "DOC-SRS-0001#item.52",
+          "DOC-SRS-0001#item.53",
+          "DOC-SRS-0001#item.54",
+          "DOC-SRS-0001#item.55",
+          "DOC-SRS-0001#item.56",
+          "DOC-SRS-0001#item.57",
+          "DOC-SRS-0001#item.58"
+        ]
+      },
+      {
+        "expected": "Sender-role results include eligible C-as-sender transactions and exclude transactions matching C only in other roles. Close-to exclusion omits every close-to-only match and retains otherwise eligible matches through sender.",
+        "input": "Account C with sender role; a separate search for C excluding close-to matches.",
+        "item_id": "DOC-TEST_ST-0001#item.17",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Transactions include C as sender, C in another matching role, C solely as close-to and a transaction not matching C.",
+        "status": "active",
+        "steps": [
+          "Search transactions for C with sender role selected.",
+          "Search transactions for C with close-to matches excluded."
+        ],
+        "test_id": "TC-ST-0017",
+        "verifies": [
+          "DOC-SRS-0001#item.60",
+          "DOC-SRS-0001#item.61"
+        ]
+      },
+      {
+        "expected": "The unfiltered search returns header results. Minimum results retain eligible headers at 100 and 101 and exclude 99; maximum results retain eligible headers at 99 and 100 and exclude 101. Limited results number at most 2. Before results include the earlier header and exclude headers at T and later; after results include the later header and exclude headers at T and earlier.",
+        "input": "Independent searches: unfiltered, minimum round 100, maximum round 100, limit 2, before T and after T.",
+        "item_id": "DOC-TEST_ST-0001#item.18",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known headers exist at rounds 99, 100 and 101 and immediately before, at and after T. Separate fixtures contain 1, 2 and 3 eligible headers. Valid representations of the supplied values are available.",
+        "status": "active",
+        "steps": [
+          "Search block headers without filters.",
+          "Search block headers with minimum round 100.",
+          "Search block headers with maximum round 100.",
+          "Search block headers with limit 2 for each count fixture.",
+          "Search block headers before T.",
+          "Search block headers after T."
+        ],
+        "test_id": "TC-ST-0018",
+        "verifies": [
+          "DOC-SRS-0001#item.63",
+          "DOC-SRS-0001#item.64",
+          "DOC-SRS-0001#item.65",
+          "DOC-SRS-0001#item.66",
+          "DOC-SRS-0001#item.68",
+          "DOC-SRS-0001#item.69"
+        ]
+      },
+      {
+        "expected": "The token returns the known continuation. Each list is accepted and filters the corresponding address field, returning eligible all-matching fixtures and excluding the nonmatching fixtures. No mixed-match list semantics are asserted.",
+        "input": "Valid header continuation token; separate proposer [P], expired [E,F] and absent [X,Y] lists.",
+        "item_id": "DOC-TEST_ST-0001#item.19",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A block header search has a valid continuation token and a known next portion of results. Address-list fixtures contain headers matching every address in the relevant list and headers matching none; no partial-match fixtures are used.",
+        "status": "active",
+        "steps": [
+          "Continue the header search using its valid token.",
+          "Search headers with proposer list [P].",
+          "Search headers with expired list [E,F].",
+          "Search headers with absent list [X,Y]."
+        ],
+        "test_id": "TC-ST-0019",
+        "verifies": [
+          "DOC-SRS-0001#item.67",
+          "DOC-SRS-0001#item.70",
+          "DOC-SRS-0001#item.71",
+          "DOC-SRS-0001#item.72"
+        ]
+      },
+      {
+        "expected": "The criteria-free search is accepted. Limited results number at most 2. Creator results include eligible assets created by C and exclude assets created by D. Name and unit-name results include eligible exact positive fixtures and exclude entirely unrelated negative fixtures; partial matching and case rules are not asserted. Identifier results contain only A.",
+        "input": "Independent searches: no criteria, limit 2, creator C, name N, unit name U and identifier A.",
+        "item_id": "DOC-TEST_ST-0001#item.20",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Known assets include A and assets created by C and D. Unambiguous positive name and unit-name fixtures have exactly N and U respectively; negative fixtures have entirely different names and unit names. Separate fixtures contain 1, 2 and 3 eligible assets. Valid representations of filter values are available.",
+        "status": "active",
+        "steps": [
+          "Search assets without criteria.",
+          "Search assets with limit 2 for each count fixture.",
+          "Search assets with creator C.",
+          "Search assets with name N.",
+          "Search assets with unit name U.",
+          "Search assets with identifier A."
+        ],
+        "test_id": "TC-ST-0020",
+        "verifies": [
+          "DOC-SRS-0001#item.73",
+          "DOC-SRS-0001#item.74",
+          "DOC-SRS-0001#item.75",
+          "DOC-SRS-0001#item.76",
+          "DOC-SRS-0001#item.77",
+          "DOC-SRS-0001#item.78"
+        ]
+      },
+      {
+        "expected": "Identifier search returns only P. Creator search includes eligible applications created by C and excludes applications created by D. Lookup returns P with its known information.",
+        "input": "Application P; creator C in a separate search.",
+        "item_id": "DOC-TEST_ST-0001#item.21",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "Application P exists with known information. Applications created by C and D exist.",
+        "status": "active",
+        "steps": [
+          "Search applications with identifier P.",
+          "Search applications with creator C.",
+          "Look up application P."
+        ],
+        "test_id": "TC-ST-0021",
+        "verifies": [
+          "DOC-SRS-0001#item.83",
+          "DOC-SRS-0001#item.84",
+          "DOC-SRS-0001#item.123"
+        ]
+      },
+      {
+        "expected": "Box lookup returns P's B and its known contents. Listing returns only P's boxes. Limited results number at most 2. The token returns the known continuation of P's search.",
+        "input": "P and B; P with maximum 2; valid P continuation token.",
+        "item_id": "DOC-TEST_ST-0001#item.22",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "P has box B with known contents; Q has a same-named box with different contents. Separate fixtures give P 1, 2 and 3 boxes. A valid P box-search token and its continuation are known.",
+        "status": "active",
+        "steps": [
+          "Look up box B for P.",
+          "List boxes for P.",
+          "List P's boxes with maximum 2 for each count fixture.",
+          "Continue P's box search using the valid token."
+        ],
+        "test_id": "TC-ST-0022",
+        "verifies": [
+          "DOC-SRS-0001#item.85",
+          "DOC-SRS-0001#item.86",
+          "DOC-SRS-0001#item.87",
+          "DOC-SRS-0001#item.88"
+        ]
+      },
+      {
+        "expected": "All results belong to P. Limited results number at most 2. Minimum results retain eligible logs at rounds 100 and 101 and exclude 99; maximum results retain eligible logs at 99 and 100 and exclude 101. The token returns its known continuation. Sender results include eligible C-associated logs and exclude D-associated logs. Transaction identifier results include eligible X-associated logs and exclude Y-associated logs.",
+        "input": "P; independent filters limit 2, minimum round 100, maximum round 100, valid token, sender C and transaction identifier X.",
+        "item_id": "DOC-TEST_ST-0001#item.23",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "P and Q have distinguishable logs. P's logs cover rounds 99, 100 and 101, senders C and D, and transaction identifiers X and Y. Separate fixtures contain 1, 2 and 3 eligible logs. A valid continuation token and its expected records are known.",
+        "status": "active",
+        "steps": [
+          "Look up logs for P.",
+          "Look up P's logs with limit 2 for each count fixture.",
+          "Look up P's logs with minimum round 100.",
+          "Look up P's logs with maximum round 100.",
+          "Continue P's log lookup using the valid token.",
+          "Look up P's logs with sender C.",
+          "Look up P's logs with transaction identifier X."
+        ],
+        "test_id": "TC-ST-0023",
+        "verifies": [
+          "DOC-SRS-0001#item.89",
+          "DOC-SRS-0001#item.90",
+          "DOC-SRS-0001#item.91",
+          "DOC-SRS-0001#item.92",
+          "DOC-SRS-0001#item.93",
+          "DOC-SRS-0001#item.94",
+          "DOC-SRS-0001#item.95"
+        ]
+      },
+      {
+        "expected": "The response is the known continuation, contains at most 2 logs and includes only P's logs within inclusive rounds 100 through 101 associated with both C and X. Distractors violating any supplied criterion are excluded.",
+        "input": "One request for P with limit 2, minimum round 100, maximum round 101, sender C, transaction X and the valid continuation token.",
+        "item_id": "DOC-TEST_ST-0001#item.24",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "A known application log search for P has further results satisfying inclusive rounds 100 through 101, sender C and transaction X. Distractor logs violate each criterion separately, including logs at rounds 99 and 102. A valid continuation token for that search is available.",
+        "status": "active",
+        "steps": [
+          "Submit the application log lookup with all supplied criteria together."
+        ],
+        "test_id": "TC-ST-0024",
+        "verifies": [
+          "DOC-SRS-0001#item.96"
+        ]
+      },
+      {
+        "expected": "Results contain only C's holdings. Asset filtering includes eligible holdings of A and excludes other assets. Include-all selection is accepted without asserting additional record eligibility. Limited results number at most 2. Tokens return their known continuations. The combined request accepts include-all, returns the continuation scoped to C and A, and respects limit 2.",
+        "input": "C; asset A; include-all selected; limit 2; valid continuation tokens.",
+        "item_id": "DOC-TEST_ST-0001#item.25",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "C and D have distinguishable asset holdings. C holds A and other assets. Separate fixtures contain 1, 2 and 3 eligible holdings. Valid continuation fixtures exist for unfiltered and combined criteria.",
+        "status": "active",
+        "steps": [
+          "Look up C's asset holdings.",
+          "Look up C's asset holdings with asset A.",
+          "Look up C's asset holdings with include-all selected.",
+          "Look up C's asset holdings with limit 2 for each count fixture.",
+          "Continue C's holdings lookup with a valid token.",
+          "Look up C's holdings with asset A, include-all selected, limit 2 and a valid token for those criteria together."
+        ],
+        "test_id": "TC-ST-0025",
+        "verifies": [
+          "DOC-SRS-0001#item.97",
+          "DOC-SRS-0001#item.98",
+          "DOC-SRS-0001#item.99",
+          "DOC-SRS-0001#item.100",
+          "DOC-SRS-0001#item.101",
+          "DOC-SRS-0001#item.102"
+        ]
+      },
+      {
+        "expected": "Results contain only assets created by C. Identifier filtering retains only A. Include-all selection is accepted without asserting additional records. Limited results number at most 2. Valid tokens return their known continuations. The combined request accepts include-all, returns its continuation scoped to C and A, and respects limit 2.",
+        "input": "C; asset A; include-all selected; limit 2; valid continuation tokens.",
+        "item_id": "DOC-TEST_ST-0001#item.26",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "C and D created distinguishable assets. C created A and other assets. Separate fixtures contain 1, 2 and 3 eligible created assets. Valid continuation fixtures exist for unfiltered and combined criteria.",
+        "status": "active",
+        "steps": [
+          "Look up assets created by C.",
+          "Look up C's created assets with identifier A.",
+          "Look up C's created assets with include-all selected.",
+          "Look up C's created assets with limit 2 for each count fixture.",
+          "Continue C's created asset lookup with a valid token.",
+          "Look up C's created assets with A, include-all selected, limit 2 and a valid token for those criteria together."
+        ],
+        "test_id": "TC-ST-0026",
+        "verifies": [
+          "DOC-SRS-0001#item.103",
+          "DOC-SRS-0001#item.104",
+          "DOC-SRS-0001#item.105",
+          "DOC-SRS-0001#item.106",
+          "DOC-SRS-0001#item.107",
+          "DOC-SRS-0001#item.108"
+        ]
+      },
+      {
+        "expected": "Results contain only C's local states. Application filtering retains only P's local state. Include-all selection is accepted without asserting additional records. Limited results number at most 2. Tokens return their known continuations. The combined request accepts include-all, returns its continuation scoped to C and P, and respects limit 2.",
+        "input": "C; application P; include-all selected; limit 2; valid continuation tokens.",
+        "item_id": "DOC-TEST_ST-0001#item.27",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "C and D have distinguishable application local states. C has a local state for P and other applications. Separate fixtures contain 1, 2 and 3 eligible states. Valid continuation fixtures exist for unfiltered and combined criteria.",
+        "status": "active",
+        "steps": [
+          "Look up C's application local states.",
+          "Look up C's local states with application P.",
+          "Look up C's local states with include-all selected.",
+          "Look up C's local states with limit 2 for each count fixture.",
+          "Continue C's local-state lookup with a valid token.",
+          "Look up C's local states with P, include-all selected, limit 2 and a valid token for those criteria together."
+        ],
+        "test_id": "TC-ST-0027",
+        "verifies": [
+          "DOC-SRS-0001#item.109",
+          "DOC-SRS-0001#item.110",
+          "DOC-SRS-0001#item.111",
+          "DOC-SRS-0001#item.112",
+          "DOC-SRS-0001#item.113",
+          "DOC-SRS-0001#item.114"
+        ]
+      },
+      {
+        "expected": "Results contain only applications created by C. Identifier filtering retains only P. Include-all selection is accepted without asserting additional records. Limited results number at most 2. Tokens return their known continuations. The combined request accepts include-all, returns its continuation scoped to C and P, and respects limit 2.",
+        "input": "C; application P; include-all selected; limit 2; valid continuation tokens.",
+        "item_id": "DOC-TEST_ST-0001#item.28",
+        "kb_citations": [],
+        "level": "ST",
+        "precondition": "C and D created distinguishable applications. C created P and other applications. Separate fixtures contain 1, 2 and 3 eligible created applications. Valid continuation fixtures exist for unfiltered and combined criteria.",
+        "status": "active",
+        "steps": [
+          "Look up applications created by C.",
+          "Look up C's created applications with identifier P.",
+          "Look up C's created applications with include-all selected.",
+          "Look up C's created applications with limit 2 for each count fixture.",
+          "Continue C's created application lookup with a valid token.",
+          "Look up C's created applications with P, include-all selected, limit 2 and a valid token for those criteria together."
+        ],
+        "test_id": "TC-ST-0028",
+        "verifies": [
+          "DOC-SRS-0001#item.115",
+          "DOC-SRS-0001#item.116",
+          "DOC-SRS-0001#item.117",
+          "DOC-SRS-0001#item.118",
+          "DOC-SRS-0001#item.119",
+          "DOC-SRS-0001#item.120"
+        ]
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/test_st/DOC-TEST_ST-0001.v1.json",
+    "id": "DOC-TEST_ST-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "TEST_ST",
+    "version": 1
+  }
+}
