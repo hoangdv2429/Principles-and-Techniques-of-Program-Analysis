@@ -155,10 +155,11 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 ## Việc chưa làm được
 
-- Thuỳ Anh duyệt nháp chương 5.1 (mục 5.1.3, 5.1.5) và chương 6 trong `bao_cao/`; chốt vị trí mục 5.1.5 với Hiền; lời thuyết trình (đã xong 07/12: tự đọc lại 24 ca quan trọng trong `kiem_lai_ca_quan_trong.md`, đồng ý 24/24).
+- Sửa chương 5.1.3 và 6 theo rà soát BG-12 của Duy (hạn tối 17/12). Chương 5.1.3 đã ghép vào `work/WS2-hien/bao_cao/ch5_1.md` (gộp #42); chương 6 đã gộp (#56).
+- Bản arXiv tiếng Anh, phần Results RQ1 (A+) và Results RQ4 (A+, đặc tả UT) trong `arxiv/` (PR hạn tối 18/12).
 
 ## Phần AI làm
 
 - Viết các script (`*.py`) và sinh bảng duyệt, bảng số.
 - Đề xuất nhãn ban đầu cho 415 ca UT; Thuỳ Anh duyệt và chốt.
-- Soạn slide, nháp chương 5.1 (mục 5.1.3, 5.1.5) và chương 6 (phần A+, đặc tả UT), câu tóm tắt 6 bài BG-06; Thuỳ Anh duyệt.
+- Soạn slide, nháp chương 5.1 (mục 5.1.3, 5.1.5), chương 6 (phần A+, đặc tả UT), câu tóm tắt 6 bài BG-06; Thuỳ Anh duyệt.
