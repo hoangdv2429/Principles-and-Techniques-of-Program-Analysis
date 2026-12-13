@@ -1,27 +1,28 @@
 {
   "status": "running_model_job",
-  "timestamp": "2026-12-12T18:59:46.366699+00:00",
+  "timestamp": "2026-12-13T05:31:28.395809+00:00",
   "pid": 3137403,
   "job": {
-    "job_id": "algorand-sdk-b04-gates-g2",
-    "batch": "algorand-sdk-b04",
+    "job_id": "algorand-sdk-b02-gates-g4",
+    "batch": "algorand-sdk-b02",
     "arm": "gates",
-    "stage": "g2",
+    "stage": "g4",
     "ids": [
-      "algorand-sdk/features/unit/v2algodclient_paths.feature:177"
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+      "algorand-sdk/features/unit/v2indexerclient_responses.feature:15"
     ],
-    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b04-gates-g2.tasks.jsonl",
-    "task_sha256": "d5f77640fcc01985e472e6a71d3d8b4eee83a06fb59b05742d4e392dc95d499b",
-    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b04-gates-g2"
+    "task": "work/WS6-viet/xac_nhan/bg09/inputs/jobs/algorand-sdk-b02-gates-g4.tasks.jsonl",
+    "task_sha256": "e7c28a5ff59a72af52e959b4de33a48d828ac2e88620be83664fe40ccd96ac12",
+    "out": "work/WS6-viet/xac_nhan/bg09/predictions/jobs/algorand-sdk-b02-gates-g4"
   },
   "batches": {
     "python-docx-b01": "both_arms_locked",
     "python-docx-b02": "both_arms_locked",
     "python-docx-b03": "both_arms_locked",
     "python-docx-b04": "both_arms_locked",
-    "algorand-sdk-b01": "waiting_G2_recheck",
-    "algorand-sdk-b02": "waiting_G4",
-    "algorand-sdk-b03": "waiting_G2_recheck",
-    "algorand-sdk-b04": "ready_G2_repair"
+    "algorand-sdk-b01": "waiting_G4",
+    "algorand-sdk-b02": "ready_G4_repair",
+    "algorand-sdk-b03": "waiting_G4",
+    "algorand-sdk-b04": "waiting_G4"
   }
 }

@@ -1,0 +1,58 @@
+{
+  "schema": "bg09-machine-request/1",
+  "stage": "g2",
+  "point": "after-g4",
+  "batch": "algorand-sdk-b02",
+  "project": "algorand-sdk",
+  "arm": "gates",
+  "branch": "ws6-viet",
+  "run_id": "BG09-algorand-sdk-b02-gates-after-g4-g2-20261213",
+  "instances": [
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+    "algorand-sdk/features/unit/v2indexerclient_responses.feature:15"
+  ],
+  "predictions": {
+    "path": "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b02-g4-repair-check.jsonl",
+    "sha256": "76530508df6bfb813fe1b5b252cd7cc17500c28ddd6269dca1bbf0c382ea8afd"
+  },
+  "ids": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b02-g2-after-g4.ids",
+    "sha256": "5352732689e60566e32b905786ba4f96d129a91b5ab0fcbe2cbbea8b1a017258"
+  },
+  "sample": {
+    "path": "work/WS6-viet/xac_nhan/mutant_sample.json",
+    "sha256": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+    "path": "work/WS6-viet/xac_nhan/effective_pools.jsonl",
+    "sha256": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+    "path": "work/WS6-viet/xac_nhan/pool_sources.json",
+    "sha256": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "static_input": {
+    "path": "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b02-static-after-g4.jsonl",
+    "sha256": "57bdcb51c8b4f300c2842cb17ff42174c7d0d3b28725a3c651b19a1430cfb601"
+  },
+  "static_output": {
+    "path": "work/WS6-viet/xac_nhan/bg09/receipts/algorand-sdk-b02-static-after-g4.jsonl",
+    "sha256": "9a4e958b39cec70b438082cbadd6de520fd5c3bac5399953db5a7cd3402d5d3a"
+  },
+  "metrics": "exec",
+  "sandbox_timeout_seconds": 600,
+  "command": [
+    ".venv/bin/req2test",
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b02-g4-repair-check.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b02-g2-after-g4.ids",
+    "--run-id",
+    "BG09-algorand-sdk-b02-gates-after-g4-g2-20261213",
+    "--metrics",
+    "exec"
+  ]
+}
