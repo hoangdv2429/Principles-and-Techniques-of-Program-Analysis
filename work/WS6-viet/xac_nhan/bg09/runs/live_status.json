@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T06:11:22.541039+00:00",
+  "timestamp": "2026-12-13T06:14:55.504293+00:00",
   "BA_complete": 13,
   "BA_total": 14,
   "features": {
@@ -226,22 +226,22 @@
         "gates": 5,
         "control": 0
       },
-      "status": "ready_G4_repair"
+      "status": "waiting_G2_after_G4"
     }
   },
   "quota": {
-    "timestamp": "2026-12-13T06:11:18.768Z",
-    "source": "codex-home/sessions/2026/12/13/rollout-2026-12-13T06-09-51-01a26e05-98ac-7773-b35e-e4b5c0e2817a.jsonl",
+    "timestamp": "2026-12-13T06:14:51.518Z",
+    "source": "codex-home/sessions/2026/12/13/rollout-2026-12-13T06-13-26-01a26e08-e3e3-78a0-867a-d0830ba8375e.jsonl",
     "rate_limits": {
       "limit_id": "codex",
       "limit_name": null,
       "primary": {
-        "used_percent": 5.0,
+        "used_percent": 8.0,
         "window_minutes": 300,
         "resets_at": 1797157897
       },
       "secondary": {
-        "used_percent": 7.0,
+        "used_percent": 8.0,
         "window_minutes": 10080,
         "resets_at": 1797691630
       },
@@ -258,6 +258,6 @@
   },
   "repairs": {
     "g2": 6,
-    "g4": 13
+    "g4": 15
   }
 }
