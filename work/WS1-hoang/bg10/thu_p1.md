@@ -1,4 +1,4 @@
-# BG-10 · Hai tin nhắn gửi P1 (nháp chờ Hoàng duyệt)
+# BG-10 · Hai tin nhắn gửi P1 (Hoàng duyệt 13/12)
 
 Hoàng gửi qua kênh anh vẫn dùng với P1. Trong repo không ghi tên P1, tên công ty, tên công cụ (quy tắc 9); khi gửi thật anh thay "[anh/chị]" và thêm tên công cụ nếu cần cho P1 dễ hiểu. Ngày gửi và việc P1 có trả lời hay không ghi vào mục "Nhật ký" cuối file.
 

@@ -1,6 +1,6 @@
-# BG-10 · Quyết định cách làm và lịch (nháp chờ Hoàng duyệt)
+# BG-10 · Quyết định cách làm và lịch
 
-Người viết: Đỗ Việt Hoàng (AI máy chính soạn nháp 13/12/2026, Hoàng duyệt) · Căn cứ: `BAN_GIAO.md` BG-10, `work/WS4-hao/pilot/README.md` (nhánh `ws4/hao`, commit `8bfcb8e`), lịch nộp 19/12 (#54).
+Người viết: Đỗ Việt Hoàng (AI máy chính soạn nháp 13/12/2026; **Hoàng duyệt 13/12/2026, giữ nguyên câu chữ**) · Căn cứ: `BAN_GIAO.md` BG-10, `work/WS4-hao/pilot/README.md` (nhánh `ws4/hao`, commit `8bfcb8e`), lịch nộp 19/12 (#54).
 
 ## 1. BG-10 là gì, đang ở đâu
 
@@ -17,7 +17,7 @@ Hai điều kiện cứng:
 - Quy tắc chọn ca phải có trên `main` **trước** `ket_qua.md` của BG-09 (#51). Nếu không, ca chọn sau khi thấy số, phải ghi là *sau khi xem số*.
 - Gói lấy số nguyên từ `ket_qua.md` (trưa 17/12 muộn nhất), không tính lại.
 
-## 2. Quyết định đề xuất
+## 2. Quyết định (Hoàng duyệt 13/12)
 
 **Làm BG-10, gửi gói cho P1 chiều T5 17/12, nhận phiếu trước 10:00 T6 18/12. Không có phiếu đúng hạn thì báo cáo ghi BG-10 là kế hoạch đã duyệt trước, chưa có kết quả.**
 
@@ -55,9 +55,9 @@ Chỉ Hoàng liên hệ P1 (`BAN_GIAO.md` mục 2). Không đưa tên P1, tên c
 
 Threat cần ghi trong cả hai trường hợp: P1 là người phát triển công cụ BA tạo sinh, có thể thiên về công cụ của mình; bộ kiểm chứng là phần nhóm thêm vào, nên L1–L4 hỏi về bộ kiểm chứng, không hỏi về chất lượng công cụ.
 
-## 5. Cần Hoàng duyệt
+## 5. Hoàng đã duyệt (13/12)
 
-- [ ] Quyết định ở mục 2 (gửi 17/12, hạn 10:00 18/12, mốc dự phòng 12:00 18/12).
-- [ ] Gửi 7 câu hỏi bổ sung cùng tin 1 (14/12) thay vì chờ gói, vì chương 1 cần trả lời trước 16/12. Câu 1 trùng M2 của phiếu: tin 2 nói P1 có thể trả lời M2 bằng "như câu 1 hôm trước".
-- [ ] Câu chữ hai tin nhắn trong `thu_p1.md`.
-- [ ] Sau khi duyệt: anh (hoặc máy chính) comment việc mới cho Hào (#47), Việt (#51), Lưu (#48), và nhờ Duy ghi `DECISIONS.md` "(Hoàng quyết 13/12) BG-10: gửi gói 17/12, hạn phiếu 10:00 18/12".
+- [x] Quyết định ở mục 2 (gửi 17/12, hạn 10:00 18/12, mốc dự phòng 12:00 18/12).
+- [x] Gửi 7 câu hỏi bổ sung cùng tin 1 (14/12) thay vì chờ gói, vì chương 1 cần trả lời trước 16/12. Câu 1 trùng M2 của phiếu: tin 2 nói P1 có thể trả lời M2 bằng "như câu 1 hôm trước".
+- [x] Câu chữ hai tin nhắn trong `thu_p1.md`.
+- [x] Sau khi duyệt: máy chính comment việc mới cho Hào (#47), Việt (#51), Lưu (#48), và nhờ Duy ghi `DECISIONS.md` "(Hoàng quyết 13/12) BG-10: gửi gói 17/12, hạn phiếu 10:00 18/12".
