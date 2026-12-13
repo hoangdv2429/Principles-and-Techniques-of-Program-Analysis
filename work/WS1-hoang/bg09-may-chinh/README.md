@@ -123,4 +123,4 @@ Receipt trả cho Việt: hash đầu vào, lệnh, thời gian, verdict từng 
   - `BG09-algorand-sdk-b03-control-final-20261213`: full pool, rc=0, 652 giây, 82 cặp (`v2indexerclient_paths.feature:171` trượt trên code đúng nên không chấm mutation).
   - `BG09-algorand-sdk-b04-gates-final-20261213`: full pool, rc=0, 980 giây, 134 cặp, mọi outcome xác định. Outcome 50 cặp S_i khớp 50/50 với receipt G4 gần nhất (gồm mutant `de5bf54e3f394f8b` của `v2algodclient_paths.feature:120` vẫn sống, như cảnh báo đã giữ).
   - `BG09-algorand-sdk-b04-control-final-20261213`: full pool, rc=0, 657 giây, 85 cặp (`v2algodclient_paths.feature:120`, `:177` trượt trên code đúng nên không chấm mutation).
-  - Không tính KC_ngoài (việc của Việt, Duy kiểm độc lập). Xong full pool cả bốn lô algorand-sdk.
+  - Không tính KC_ngoài (việc của Việt, Duy kiểm độc lập). Còn full pool lô b02 (chờ request của Việt sau G4 này).
