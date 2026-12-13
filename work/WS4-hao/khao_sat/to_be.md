@@ -63,6 +63,6 @@ Khi chép số vào báo cáo: số của cổng 1, cổng 2 (R2b) và sửa `co
 
 ## Việc còn lại
 
-- [ ] Hào duyệt các ô đã điền từ biên bản.
+- [x] Hào duyệt các ô đã điền từ biên bản (13/12/2026).
 - [ ] Nhờ Hoàng hỏi bổ sung P1 (nếu được, cùng lúc gửi gói BG-10): ngưỡng chặn và xử lý ngoại lệ của từng cổng; TL chạy cả 4 cổng hay chỉ xem kết quả. Đã gom ở [`cau_hoi_bo_sung.md`](cau_hoi_bo_sung.md) câu 1–3.
 - [x] Đối chiếu chữ dùng cho cổng với `work/WS7-duy/dong_gop.md` (BG-04, gộp #43 ngày 13/12): file đó gọi cổng theo số (cổng 1, 2, 4; "bộ kiểm chứng 4 cổng"), cổng 1 là bỏ ca UT `khong_kiem_duoc`, khớp "cổng 1 · đặc tả" ở đây; không có tên nào lệch.
