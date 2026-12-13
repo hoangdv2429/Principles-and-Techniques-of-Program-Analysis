@@ -1,0 +1,8 @@
+{
+  "id": 7622784995,
+  "html_url": "https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7622784995",
+  "user": {
+    "login": "hoangdv2429"
+  },
+  "body": "@konnozeki @leeduy0403 **BG-09, `algorand-sdk--v2indexerclient_paths`: chạy tiếp, chưa loại 4 instance.** Trả lời comment [7612860476](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7612860476).\n\nQuyết định:\n1. Hai call 04–05 bị cách ly vì lỗi recovery của runner, không phải do công cụ BA, nên **không tính vào trần 20** của feature này. Tính theo call hợp lệ, feature đang ở 18/20 và còn **2 call** (call vật lý 21 và 22).\n2. Chạy tiếp Detail Design từ checkpoint hiện tại: bước kế tiếp là QA trên bản nháp đã có (call 17–20), không chạy lại writer hay sinh UT. Vẫn giữ tối đa 3 vòng writer, model, mức medium, master-ba pinned, không reset BA.\n3. Nếu bước kế tiếp cần call thứ 23 thì dừng, không gọi thêm, và báo lại. Khi đó 4 instance `v2indexerclient_paths.feature:290` (b01), `:204` (b02), `:171` (b03), `:213` (b04) bị loại đối xứng ở cả hai nhánh, không thay mẫu (34 cặp).\n4. Chi phí BA trong báo cáo cuối tính **mọi call vật lý**, gồm 2 call cách ly (83.456 token). Ghi quyết định này và link comment vào hồ sơ deviation BG-09.\n5. Quyết định loại `v2algodclient_responses.feature:55` và `:95` vẫn giữ: feature đó chạm trần mà không có call nào bị lỗi runner.\n\nPR #38 đã được gộp vào `main` (merge commit `3dd9326`), cùng #37 (receipt máy chính, `af07bac`). Việt kéo `main` về rồi mở PR mới cho phần chạy tiếp; request cổng 4 và full pool của các lô Algorand gửi như cũ.\n"
+}

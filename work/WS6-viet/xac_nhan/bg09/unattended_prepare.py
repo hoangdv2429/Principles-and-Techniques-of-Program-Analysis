@@ -66,6 +66,11 @@ def handle_halt(key):
                 errors.append(row.get('message') or (row.get('error') or {}).get('message',''))
         message+=' '.join(errors)
     count = sum(json.loads(l).get('event')=='start' for l in (path.parent/'attempts.jsonl').read_text().splitlines())
+    if key=='algorand-sdk--v2indexerclient_paths' and count==20 and halt.get('reason')=='BA feature cap reached':
+        from detail_qa_resume import pending,owner,old_halt
+        if pending():
+            owner();old_halt()
+            return False  # Special run_feature path performs full native validation.
     if count>=20 or halt.get('reason')=='BA feature cap reached':
         raise FeatureDecision('BA feature reached frozen 20-call cap: '+key)
     if 'TimeoutExpired' in message:

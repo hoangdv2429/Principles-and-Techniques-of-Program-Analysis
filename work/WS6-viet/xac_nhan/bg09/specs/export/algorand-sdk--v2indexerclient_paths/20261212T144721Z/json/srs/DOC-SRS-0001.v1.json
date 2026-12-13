@@ -1,0 +1,1504 @@
+{
+  "content": {
+    "items": [
+      {
+        "acceptance_hint": "A lookup for a specified asset shall return balances belonging to that asset.",
+        "derives_from": [
+          "REQ-0001"
+        ],
+        "item_id": "DOC-SRS-0001#item.1",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0001",
+        "statement": "The system shall allow users to look up balances for a specified asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset balance lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0002"
+        ],
+        "item_id": "DOC-SRS-0001#item.2",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0002",
+        "statement": "The system shall allow users to limit the number of asset balance results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset balance lookup with a lower currency amount bound shall exclude balances below that bound.",
+        "derives_from": [
+          "REQ-0003"
+        ],
+        "item_id": "DOC-SRS-0001#item.3",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0003",
+        "statement": "The system shall allow users to filter asset balances by a lower currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset balance lookup with an upper currency amount bound shall exclude balances above that bound.",
+        "derives_from": [
+          "REQ-0004"
+        ],
+        "item_id": "DOC-SRS-0001#item.4",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0004",
+        "statement": "The system shall allow users to filter asset balances by an upper currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction lookup for a specified asset shall return transactions for that asset.",
+        "derives_from": [
+          "REQ-0005"
+        ],
+        "item_id": "DOC-SRS-0001#item.5",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0005",
+        "statement": "The system shall allow users to look up transactions for a specified asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a note prefix shall return only transactions whose notes match that prefix.",
+        "derives_from": [
+          "REQ-0006"
+        ],
+        "item_id": "DOC-SRS-0001#item.6",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0006",
+        "statement": "The system shall allow users to filter an asset's transactions by a note prefix.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a transaction type shall return only transactions of that type.",
+        "derives_from": [
+          "REQ-0007"
+        ],
+        "item_id": "DOC-SRS-0001#item.7",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0007",
+        "statement": "The system shall allow users to filter an asset's transactions by transaction type.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a signature type shall return only transactions of that signature type.",
+        "derives_from": [
+          "REQ-0008"
+        ],
+        "item_id": "DOC-SRS-0001#item.8",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0008",
+        "statement": "The system shall allow users to filter an asset's transactions by signature type.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A lookup using an asset and an existing transaction identifier shall return the matching transaction for that asset.",
+        "derives_from": [
+          "REQ-0009"
+        ],
+        "item_id": "DOC-SRS-0001#item.9",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0009",
+        "statement": "The system shall allow users to find an asset's transaction by its transaction identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with an exact round shall return only transactions from that round.",
+        "derives_from": [
+          "REQ-0010"
+        ],
+        "item_id": "DOC-SRS-0001#item.10",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0010",
+        "statement": "The system shall allow users to filter an asset's transactions by an exact round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a minimum round shall exclude transactions from rounds below that minimum.",
+        "derives_from": [
+          "REQ-0011"
+        ],
+        "item_id": "DOC-SRS-0001#item.11",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0011",
+        "statement": "The system shall allow users to restrict an asset's transactions using a minimum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a maximum round shall exclude transactions from rounds above that maximum.",
+        "derives_from": [
+          "REQ-0012"
+        ],
+        "item_id": "DOC-SRS-0001#item.12",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0012",
+        "statement": "The system shall allow users to restrict an asset's transactions using a maximum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0013"
+        ],
+        "item_id": "DOC-SRS-0001#item.13",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0013",
+        "statement": "The system shall allow users to limit the number of asset transaction results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a before-time filter shall return only transactions before the specified time.",
+        "derives_from": [
+          "REQ-0014"
+        ],
+        "item_id": "DOC-SRS-0001#item.14",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0014",
+        "statement": "The system shall allow users to filter an asset's transactions to those before a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with an after-time filter shall return only transactions after the specified time.",
+        "derives_from": [
+          "REQ-0015"
+        ],
+        "item_id": "DOC-SRS-0001#item.15",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0015",
+        "statement": "The system shall allow users to filter an asset's transactions to those after a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with a lower currency amount bound shall exclude transactions with currency amounts below that bound.",
+        "derives_from": [
+          "REQ-0016"
+        ],
+        "item_id": "DOC-SRS-0001#item.16",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0016",
+        "statement": "The system shall allow users to filter an asset's transactions by a lower currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with an upper currency amount bound shall exclude transactions with currency amounts above that bound.",
+        "derives_from": [
+          "REQ-0017"
+        ],
+        "item_id": "DOC-SRS-0001#item.17",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0017",
+        "statement": "The system shall allow users to filter an asset's transactions by an upper currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with an address filter shall return only transactions matching that address.",
+        "derives_from": [
+          "REQ-0018"
+        ],
+        "item_id": "DOC-SRS-0001#item.18",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0018",
+        "statement": "The system shall allow users to filter an asset's transactions by an address.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with the sender role selected shall return only transactions matching the address in the sender role.",
+        "derives_from": [
+          "REQ-0019"
+        ],
+        "item_id": "DOC-SRS-0001#item.19",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0019",
+        "statement": "The system shall allow users to filter an asset's transactions by address role, including the sender role.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction lookup for a specified account shall return transactions for that account.",
+        "derives_from": [
+          "REQ-0020"
+        ],
+        "item_id": "DOC-SRS-0001#item.20",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0020",
+        "statement": "The system shall allow users to look up transactions for a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a note prefix shall return only transactions whose notes match that prefix.",
+        "derives_from": [
+          "REQ-0021"
+        ],
+        "item_id": "DOC-SRS-0001#item.21",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0021",
+        "statement": "The system shall allow users to filter an account's transactions by a note prefix.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a transaction type shall return only transactions of that type.",
+        "derives_from": [
+          "REQ-0022"
+        ],
+        "item_id": "DOC-SRS-0001#item.22",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0022",
+        "statement": "The system shall allow users to filter an account's transactions by transaction type.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a signature type shall return only transactions of that signature type.",
+        "derives_from": [
+          "REQ-0023"
+        ],
+        "item_id": "DOC-SRS-0001#item.23",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0023",
+        "statement": "The system shall allow users to filter an account's transactions by signature type.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A lookup using an account and an existing transaction identifier shall return the matching transaction for that account.",
+        "derives_from": [
+          "REQ-0024"
+        ],
+        "item_id": "DOC-SRS-0001#item.24",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0024",
+        "statement": "The system shall allow users to find an account's transaction by its transaction identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with an exact round shall return only transactions from that round.",
+        "derives_from": [
+          "REQ-0025"
+        ],
+        "item_id": "DOC-SRS-0001#item.25",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0025",
+        "statement": "The system shall allow users to filter an account's transactions by an exact round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a minimum round shall exclude transactions from rounds below that minimum.",
+        "derives_from": [
+          "REQ-0026"
+        ],
+        "item_id": "DOC-SRS-0001#item.26",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0026",
+        "statement": "The system shall allow users to restrict an account's transactions using a minimum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a maximum round shall exclude transactions from rounds above that maximum.",
+        "derives_from": [
+          "REQ-0027"
+        ],
+        "item_id": "DOC-SRS-0001#item.27",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0027",
+        "statement": "The system shall allow users to restrict an account's transactions using a maximum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0028"
+        ],
+        "item_id": "DOC-SRS-0001#item.28",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0028",
+        "statement": "The system shall allow users to limit the number of account transaction results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a before-time filter shall return only transactions before the specified time.",
+        "derives_from": [
+          "REQ-0029"
+        ],
+        "item_id": "DOC-SRS-0001#item.29",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0029",
+        "statement": "The system shall allow users to filter an account's transactions to those before a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with an after-time filter shall return only transactions after the specified time.",
+        "derives_from": [
+          "REQ-0030"
+        ],
+        "item_id": "DOC-SRS-0001#item.30",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0030",
+        "statement": "The system shall allow users to filter an account's transactions to those after a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with a lower currency amount bound shall exclude transactions with currency amounts below that bound.",
+        "derives_from": [
+          "REQ-0031"
+        ],
+        "item_id": "DOC-SRS-0001#item.31",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0031",
+        "statement": "The system shall allow users to filter an account's transactions by a lower currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with an upper currency amount bound shall exclude transactions with currency amounts above that bound.",
+        "derives_from": [
+          "REQ-0032"
+        ],
+        "item_id": "DOC-SRS-0001#item.32",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0032",
+        "statement": "The system shall allow users to filter an account's transactions by an upper currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with an asset filter shall return only transactions matching that asset.",
+        "derives_from": [
+          "REQ-0033"
+        ],
+        "item_id": "DOC-SRS-0001#item.33",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0033",
+        "statement": "The system shall allow users to filter an account's transactions by asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block lookup using an existing round shall return the block for that round.",
+        "derives_from": [
+          "REQ-0034"
+        ],
+        "item_id": "DOC-SRS-0001#item.34",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0034",
+        "statement": "The system shall allow users to look up a block by round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A lookup for an existing account shall return the specified account.",
+        "derives_from": [
+          "REQ-0035"
+        ],
+        "item_id": "DOC-SRS-0001#item.35",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0035",
+        "statement": "The system shall allow users to look up a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account lookup with a specified round shall return the account as of that round.",
+        "derives_from": [
+          "REQ-0036"
+        ],
+        "item_id": "DOC-SRS-0001#item.36",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0036",
+        "statement": "The system shall allow users to look up an account at a specified round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A lookup for an existing asset shall return the specified asset.",
+        "derives_from": [
+          "REQ-0037"
+        ],
+        "item_id": "DOC-SRS-0001#item.37",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0037",
+        "statement": "The system shall allow users to look up a specified asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search without a nonzero numeric filter shall be accepted.",
+        "derives_from": [
+          "REQ-0038"
+        ],
+        "item_id": "DOC-SRS-0001#item.38",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0038",
+        "statement": "The system shall allow users to search accounts without supplying a nonzero numeric filter.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search with an asset filter shall return only accounts matching that asset.",
+        "derives_from": [
+          "REQ-0039"
+        ],
+        "item_id": "DOC-SRS-0001#item.39",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0039",
+        "statement": "The system shall allow users to search accounts by asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0040"
+        ],
+        "item_id": "DOC-SRS-0001#item.40",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0040",
+        "statement": "The system shall allow users to limit the number of account search results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search with a lower currency amount bound shall exclude accounts with currency amounts below that bound.",
+        "derives_from": [
+          "REQ-0041"
+        ],
+        "item_id": "DOC-SRS-0001#item.41",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0041",
+        "statement": "The system shall allow users to search accounts using a lower currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search with an upper currency amount bound shall exclude accounts with currency amounts above that bound.",
+        "derives_from": [
+          "REQ-0042"
+        ],
+        "item_id": "DOC-SRS-0001#item.42",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0042",
+        "statement": "The system shall allow users to search accounts using an upper currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search with a specified round shall return account information as of that round.",
+        "derives_from": [
+          "REQ-0043"
+        ],
+        "item_id": "DOC-SRS-0001#item.43",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0043",
+        "statement": "The system shall allow users to search accounts at a specified round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "Account searches with the restriction enabled shall return only online accounts, while searches with it disabled shall not exclude accounts solely because they are offline.",
+        "derives_from": [
+          "REQ-0044"
+        ],
+        "item_id": "DOC-SRS-0001#item.44",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0044",
+        "statement": "The system shall allow users to choose whether to restrict account searches to online accounts.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with neither an account nor an asset specified shall be accepted.",
+        "derives_from": [
+          "REQ-0045"
+        ],
+        "item_id": "DOC-SRS-0001#item.45",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0045",
+        "statement": "The system shall allow users to search transactions without specifying an account or asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with an account filter shall return only transactions matching that account.",
+        "derives_from": [
+          "REQ-0046"
+        ],
+        "item_id": "DOC-SRS-0001#item.46",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0046",
+        "statement": "The system shall allow users to search transactions by account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a note prefix shall return only transactions whose notes match that prefix.",
+        "derives_from": [
+          "REQ-0047"
+        ],
+        "item_id": "DOC-SRS-0001#item.47",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0047",
+        "statement": "The system shall allow users to search transactions by a note prefix.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a transaction type shall return only transactions of that type.",
+        "derives_from": [
+          "REQ-0048"
+        ],
+        "item_id": "DOC-SRS-0001#item.48",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0048",
+        "statement": "The system shall allow users to search transactions by transaction type.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a signature type shall return only transactions of that signature type.",
+        "derives_from": [
+          "REQ-0049"
+        ],
+        "item_id": "DOC-SRS-0001#item.49",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0049",
+        "statement": "The system shall allow users to search transactions by signature type.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search using an existing transaction identifier shall return the transaction with that identifier.",
+        "derives_from": [
+          "REQ-0050"
+        ],
+        "item_id": "DOC-SRS-0001#item.50",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0050",
+        "statement": "The system shall allow users to search for a transaction by its transaction identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with an exact round shall return only transactions from that round.",
+        "derives_from": [
+          "REQ-0051"
+        ],
+        "item_id": "DOC-SRS-0001#item.51",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0051",
+        "statement": "The system shall allow users to search transactions by an exact round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a minimum round shall exclude transactions from rounds below that minimum.",
+        "derives_from": [
+          "REQ-0052"
+        ],
+        "item_id": "DOC-SRS-0001#item.52",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0052",
+        "statement": "The system shall allow users to search transactions using a minimum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a maximum round shall exclude transactions from rounds above that maximum.",
+        "derives_from": [
+          "REQ-0053"
+        ],
+        "item_id": "DOC-SRS-0001#item.53",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0053",
+        "statement": "The system shall allow users to search transactions using a maximum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0054"
+        ],
+        "item_id": "DOC-SRS-0001#item.54",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0054",
+        "statement": "The system shall allow users to limit the number of transaction search results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a before-time filter shall return only transactions before the specified time.",
+        "derives_from": [
+          "REQ-0055"
+        ],
+        "item_id": "DOC-SRS-0001#item.55",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0055",
+        "statement": "The system shall allow users to search for transactions before a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with an after-time filter shall return only transactions after the specified time.",
+        "derives_from": [
+          "REQ-0056"
+        ],
+        "item_id": "DOC-SRS-0001#item.56",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0056",
+        "statement": "The system shall allow users to search for transactions after a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a lower currency amount bound shall exclude transactions with currency amounts below that bound.",
+        "derives_from": [
+          "REQ-0057"
+        ],
+        "item_id": "DOC-SRS-0001#item.57",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0057",
+        "statement": "The system shall allow users to search transactions using a lower currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with an upper currency amount bound shall exclude transactions with currency amounts above that bound.",
+        "derives_from": [
+          "REQ-0058"
+        ],
+        "item_id": "DOC-SRS-0001#item.58",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0058",
+        "statement": "The system shall allow users to search transactions using an upper currency amount bound.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with an asset filter shall return only transactions matching that asset.",
+        "derives_from": [
+          "REQ-0059"
+        ],
+        "item_id": "DOC-SRS-0001#item.59",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0059",
+        "statement": "The system shall allow users to search transactions by asset.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with the sender role selected shall return only transactions matching the address in the sender role.",
+        "derives_from": [
+          "REQ-0060"
+        ],
+        "item_id": "DOC-SRS-0001#item.60",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0060",
+        "statement": "The system shall allow users to search transactions by address role, including the sender role.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with close-to matches excluded shall omit transactions that match solely through close-to.",
+        "derives_from": [
+          "REQ-0061"
+        ],
+        "item_id": "DOC-SRS-0001#item.61",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0061",
+        "statement": "The system shall allow users to exclude close-to matches from transaction searches.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with a group identifier shall return only transactions belonging to that group.",
+        "derives_from": [
+          "REQ-0062"
+        ],
+        "item_id": "DOC-SRS-0001#item.62",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0062",
+        "statement": "The system shall allow users to search transactions by group identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search against data containing block headers shall return block header results.",
+        "derives_from": [
+          "REQ-0063"
+        ],
+        "item_id": "DOC-SRS-0001#item.63",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0063",
+        "statement": "The system shall allow users to search block headers.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search with a minimum round shall exclude headers from rounds below that minimum.",
+        "derives_from": [
+          "REQ-0064"
+        ],
+        "item_id": "DOC-SRS-0001#item.64",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0064",
+        "statement": "The system shall allow users to search block headers using a minimum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search with a maximum round shall exclude headers from rounds above that maximum.",
+        "derives_from": [
+          "REQ-0065"
+        ],
+        "item_id": "DOC-SRS-0001#item.65",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0065",
+        "statement": "The system shall allow users to search block headers using a maximum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0066"
+        ],
+        "item_id": "DOC-SRS-0001#item.66",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0066",
+        "statement": "The system shall allow users to limit the number of block header search results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search submitted with a valid continuation token shall return the continuation of that search.",
+        "derives_from": [
+          "REQ-0067"
+        ],
+        "item_id": "DOC-SRS-0001#item.67",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0067",
+        "statement": "The system shall allow users to continue a block header search using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search with a before-time filter shall return only headers for blocks before the specified time.",
+        "derives_from": [
+          "REQ-0068"
+        ],
+        "item_id": "DOC-SRS-0001#item.68",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0068",
+        "statement": "The system shall allow users to search block headers before a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search with an after-time filter shall return only headers for blocks after the specified time.",
+        "derives_from": [
+          "REQ-0069"
+        ],
+        "item_id": "DOC-SRS-0001#item.69",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0069",
+        "statement": "The system shall allow users to search block headers after a specified time.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search shall accept a list of proposer addresses and apply it as a proposer filter.",
+        "derives_from": [
+          "REQ-0070"
+        ],
+        "item_id": "DOC-SRS-0001#item.70",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0070",
+        "statement": "The system shall allow users to search block headers by a list of proposer addresses.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search shall accept a list of expired addresses and apply it as an expired address filter.",
+        "derives_from": [
+          "REQ-0071"
+        ],
+        "item_id": "DOC-SRS-0001#item.71",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0071",
+        "statement": "The system shall allow users to search block headers by a list of expired addresses.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block header search shall accept a list of absent addresses and apply it as an absent address filter.",
+        "derives_from": [
+          "REQ-0072"
+        ],
+        "item_id": "DOC-SRS-0001#item.72",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0072",
+        "statement": "The system shall allow users to search block headers by a list of absent addresses.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset search without search criteria shall be accepted.",
+        "derives_from": [
+          "REQ-0073"
+        ],
+        "item_id": "DOC-SRS-0001#item.73",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0073",
+        "statement": "The system shall allow users to search assets without supplying search criteria.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset search with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0074"
+        ],
+        "item_id": "DOC-SRS-0001#item.74",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0074",
+        "statement": "The system shall allow users to limit the number of asset search results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset search with a creator filter shall return only assets created by that creator.",
+        "derives_from": [
+          "REQ-0075"
+        ],
+        "item_id": "DOC-SRS-0001#item.75",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0075",
+        "statement": "The system shall allow users to search assets by creator.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset search with a name filter shall return only assets matching that name filter.",
+        "derives_from": [
+          "REQ-0076"
+        ],
+        "item_id": "DOC-SRS-0001#item.76",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0076",
+        "statement": "The system shall allow users to search assets by name.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset search with a unit name filter shall return only assets matching that unit name filter.",
+        "derives_from": [
+          "REQ-0077"
+        ],
+        "item_id": "DOC-SRS-0001#item.77",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0077",
+        "statement": "The system shall allow users to search assets by unit name.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset search with an asset identifier shall return only the asset matching that identifier.",
+        "derives_from": [
+          "REQ-0078"
+        ],
+        "item_id": "DOC-SRS-0001#item.78",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0078",
+        "statement": "The system shall allow users to search assets by asset identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An asset transaction lookup with the rekey restriction selected shall return only transactions that rekey an account.",
+        "derives_from": [
+          "REQ-0079"
+        ],
+        "item_id": "DOC-SRS-0001#item.79",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0079",
+        "statement": "The system shall allow users to restrict an asset's transactions to transactions that rekey an account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account transaction lookup with the rekey restriction selected shall return only transactions that rekey an account.",
+        "derives_from": [
+          "REQ-0080"
+        ],
+        "item_id": "DOC-SRS-0001#item.80",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0080",
+        "statement": "The system shall allow users to restrict an account's transactions to transactions that rekey an account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account search with an authenticating address shall return only accounts matching that authenticating address.",
+        "derives_from": [
+          "REQ-0081"
+        ],
+        "item_id": "DOC-SRS-0001#item.81",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0081",
+        "statement": "The system shall allow users to search accounts by authenticating address.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A transaction search with the rekey restriction selected shall return only transactions that rekey an account.",
+        "derives_from": [
+          "REQ-0082"
+        ],
+        "item_id": "DOC-SRS-0001#item.82",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0082",
+        "statement": "The system shall allow users to restrict transaction searches to transactions that rekey an account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application search with an application identifier shall return only the application matching that identifier.",
+        "derives_from": [
+          "REQ-0083"
+        ],
+        "item_id": "DOC-SRS-0001#item.83",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0083",
+        "statement": "The system shall allow users to search applications by application identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A lookup for an existing application shall return the specified application.",
+        "derives_from": [
+          "REQ-0084"
+        ],
+        "item_id": "DOC-SRS-0001#item.84",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0084",
+        "statement": "The system shall allow users to look up a specified application.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A lookup with an existing application identifier and box name shall return the matching application box.",
+        "derives_from": [
+          "REQ-0085"
+        ],
+        "item_id": "DOC-SRS-0001#item.85",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0085",
+        "statement": "The system shall allow users to look up an application box by application identifier and box name.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application box search shall return only boxes belonging to the specified application.",
+        "derives_from": [
+          "REQ-0086"
+        ],
+        "item_id": "DOC-SRS-0001#item.86",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0086",
+        "statement": "The system shall allow users to list boxes belonging to a specified application.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application box search with a specified maximum shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0087"
+        ],
+        "item_id": "DOC-SRS-0001#item.87",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0087",
+        "statement": "The system shall allow users to specify the maximum number of application box results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application box search submitted with a valid continuation token shall return the continuation of that search.",
+        "derives_from": [
+          "REQ-0088"
+        ],
+        "item_id": "DOC-SRS-0001#item.88",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0088",
+        "statement": "The system shall allow users to continue an application box search using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup shall return only logs for the specified application.",
+        "derives_from": [
+          "REQ-0089"
+        ],
+        "item_id": "DOC-SRS-0001#item.89",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0089",
+        "statement": "The system shall allow users to look up logs for a specified application.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0090"
+        ],
+        "item_id": "DOC-SRS-0001#item.90",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0090",
+        "statement": "The system shall allow users to limit the number of application log results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup with a minimum round shall exclude logs from rounds below that minimum.",
+        "derives_from": [
+          "REQ-0091"
+        ],
+        "item_id": "DOC-SRS-0001#item.91",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0091",
+        "statement": "The system shall allow users to filter application logs using a minimum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup with a maximum round shall exclude logs from rounds above that maximum.",
+        "derives_from": [
+          "REQ-0092"
+        ],
+        "item_id": "DOC-SRS-0001#item.92",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0092",
+        "statement": "The system shall allow users to filter application logs using a maximum round.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup submitted with a valid continuation token shall return the continuation of that lookup.",
+        "derives_from": [
+          "REQ-0093"
+        ],
+        "item_id": "DOC-SRS-0001#item.93",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0093",
+        "statement": "The system shall allow users to continue an application log lookup using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup with a sender address shall return only logs associated with that sender address.",
+        "derives_from": [
+          "REQ-0094"
+        ],
+        "item_id": "DOC-SRS-0001#item.94",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0094",
+        "statement": "The system shall allow users to filter application logs by sender address.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application log lookup with a transaction identifier shall return only logs associated with that transaction identifier.",
+        "derives_from": [
+          "REQ-0095"
+        ],
+        "item_id": "DOC-SRS-0001#item.95",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0095",
+        "statement": "The system shall allow users to filter application logs by transaction identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A single application log lookup containing supported criteria together shall apply every supplied criterion.",
+        "derives_from": [
+          "REQ-0096"
+        ],
+        "item_id": "DOC-SRS-0001#item.96",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0096",
+        "statement": "The system shall allow users to apply the supported application log criteria together in a single lookup.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account asset holdings lookup shall return only asset holdings for the specified account.",
+        "derives_from": [
+          "REQ-0097"
+        ],
+        "item_id": "DOC-SRS-0001#item.97",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0097",
+        "statement": "The system shall allow users to look up asset holdings for a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account asset holdings lookup with an asset identifier shall return only holdings matching that identifier.",
+        "derives_from": [
+          "REQ-0098"
+        ],
+        "item_id": "DOC-SRS-0001#item.98",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0098",
+        "statement": "The system shall allow users to filter an account's asset holdings by asset identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account asset holdings lookup shall accept selection of the include-all option.",
+        "derives_from": [
+          "REQ-0099"
+        ],
+        "item_id": "DOC-SRS-0001#item.99",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0099",
+        "statement": "The system shall allow users to select the include-all option when looking up an account's asset holdings.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account asset holdings lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0100"
+        ],
+        "item_id": "DOC-SRS-0001#item.100",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0100",
+        "statement": "The system shall allow users to limit the number of account asset holding results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account asset holdings lookup submitted with a valid continuation token shall return the continuation of that lookup.",
+        "derives_from": [
+          "REQ-0101"
+        ],
+        "item_id": "DOC-SRS-0001#item.101",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0101",
+        "statement": "The system shall allow users to continue an account asset holdings lookup using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A single account asset holdings lookup containing supported criteria together shall apply every supplied criterion.",
+        "derives_from": [
+          "REQ-0102"
+        ],
+        "item_id": "DOC-SRS-0001#item.102",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0102",
+        "statement": "The system shall allow users to apply the supported account asset holdings criteria together in a single lookup.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created asset lookup shall return only assets created by the specified account.",
+        "derives_from": [
+          "REQ-0103"
+        ],
+        "item_id": "DOC-SRS-0001#item.103",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0103",
+        "statement": "The system shall allow users to look up assets created by a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created asset lookup with an asset identifier shall return only the created asset matching that identifier.",
+        "derives_from": [
+          "REQ-0104"
+        ],
+        "item_id": "DOC-SRS-0001#item.104",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0104",
+        "statement": "The system shall allow users to filter an account's created assets by asset identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created asset lookup shall accept selection of the include-all option.",
+        "derives_from": [
+          "REQ-0105"
+        ],
+        "item_id": "DOC-SRS-0001#item.105",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0105",
+        "statement": "The system shall allow users to select the include-all option when looking up an account's created assets.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created asset lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0106"
+        ],
+        "item_id": "DOC-SRS-0001#item.106",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0106",
+        "statement": "The system shall allow users to limit the number of an account's created asset results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created asset lookup submitted with a valid continuation token shall return the continuation of that lookup.",
+        "derives_from": [
+          "REQ-0107"
+        ],
+        "item_id": "DOC-SRS-0001#item.107",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0107",
+        "statement": "The system shall allow users to continue a lookup of an account's created assets using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A single account created asset lookup containing supported criteria together shall apply every supplied criterion.",
+        "derives_from": [
+          "REQ-0108"
+        ],
+        "item_id": "DOC-SRS-0001#item.108",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0108",
+        "statement": "The system shall allow users to apply the supported account created asset criteria together in a single lookup.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account application local state lookup shall return only application local states for the specified account.",
+        "derives_from": [
+          "REQ-0109"
+        ],
+        "item_id": "DOC-SRS-0001#item.109",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0109",
+        "statement": "The system shall allow users to look up application local states for a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account application local state lookup with an application identifier shall return only local states matching that identifier.",
+        "derives_from": [
+          "REQ-0110"
+        ],
+        "item_id": "DOC-SRS-0001#item.110",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0110",
+        "statement": "The system shall allow users to filter an account's application local states by application identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account application local state lookup shall accept selection of the include-all option.",
+        "derives_from": [
+          "REQ-0111"
+        ],
+        "item_id": "DOC-SRS-0001#item.111",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0111",
+        "statement": "The system shall allow users to select the include-all option when looking up an account's application local states.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account application local state lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0112"
+        ],
+        "item_id": "DOC-SRS-0001#item.112",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0112",
+        "statement": "The system shall allow users to limit the number of account application local state results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account application local state lookup submitted with a valid continuation token shall return the continuation of that lookup.",
+        "derives_from": [
+          "REQ-0113"
+        ],
+        "item_id": "DOC-SRS-0001#item.113",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0113",
+        "statement": "The system shall allow users to continue an account application local state lookup using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A single account application local state lookup containing supported criteria together shall apply every supplied criterion.",
+        "derives_from": [
+          "REQ-0114"
+        ],
+        "item_id": "DOC-SRS-0001#item.114",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0114",
+        "statement": "The system shall allow users to apply the supported account application local state criteria together in a single lookup.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created application lookup shall return only applications created by the specified account.",
+        "derives_from": [
+          "REQ-0115"
+        ],
+        "item_id": "DOC-SRS-0001#item.115",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0115",
+        "statement": "The system shall allow users to look up applications created by a specified account.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created application lookup with an application identifier shall return only the created application matching that identifier.",
+        "derives_from": [
+          "REQ-0116"
+        ],
+        "item_id": "DOC-SRS-0001#item.116",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0116",
+        "statement": "The system shall allow users to filter an account's created applications by application identifier.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created application lookup shall accept selection of the include-all option.",
+        "derives_from": [
+          "REQ-0117"
+        ],
+        "item_id": "DOC-SRS-0001#item.117",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0117",
+        "statement": "The system shall allow users to select the include-all option when looking up an account's created applications.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created application lookup with a specified result limit shall return no more than that number of results.",
+        "derives_from": [
+          "REQ-0118"
+        ],
+        "item_id": "DOC-SRS-0001#item.118",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0118",
+        "statement": "The system shall allow users to limit the number of an account's created application results.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An account created application lookup submitted with a valid continuation token shall return the continuation of that lookup.",
+        "derives_from": [
+          "REQ-0119"
+        ],
+        "item_id": "DOC-SRS-0001#item.119",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0119",
+        "statement": "The system shall allow users to continue a lookup of an account's created applications using a continuation token.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A single account created application lookup containing supported criteria together shall apply every supplied criterion.",
+        "derives_from": [
+          "REQ-0120"
+        ],
+        "item_id": "DOC-SRS-0001#item.120",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0120",
+        "statement": "The system shall allow users to apply the supported account created application criteria together in a single lookup.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "Account searches selecting each listed category individually for exclusion shall omit that category from the results.",
+        "derives_from": [
+          "REQ-0121"
+        ],
+        "item_id": "DOC-SRS-0001#item.121",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0121",
+        "statement": "The system shall allow users to exclude selected account detail categories from account search results, supporting asset holdings, created assets, application local states and created applications individually or in the illustrated combinations.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "Account lookups selecting each listed category individually for exclusion shall omit that category from the results.",
+        "derives_from": [
+          "REQ-0122"
+        ],
+        "item_id": "DOC-SRS-0001#item.122",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0122",
+        "statement": "The system shall allow users to exclude selected account detail categories from an account lookup, supporting asset holdings, created assets, application local states and created applications individually or in the illustrated combinations.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "An application search with a creator filter shall return only applications created by that creator.",
+        "derives_from": [
+          "REQ-0123"
+        ],
+        "item_id": "DOC-SRS-0001#item.123",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0123",
+        "statement": "The system shall allow users to search applications by creator.",
+        "status": "active"
+      },
+      {
+        "acceptance_hint": "A block lookup requesting only the header shall return the block header without other block content.",
+        "derives_from": [
+          "REQ-0124"
+        ],
+        "item_id": "DOC-SRS-0001#item.124",
+        "kb_citations": [],
+        "kind": "functional",
+        "requirement_id": "REQ-0124",
+        "statement": "The system shall allow users to request only the header when looking up a block.",
+        "status": "active"
+      }
+    ]
+  },
+  "document": {
+    "content_ref": "json/srs/DOC-SRS-0001.v1.json",
+    "id": "DOC-SRS-0001",
+    "project_id": "PRJ-001",
+    "render_ref": null,
+    "status": "draft",
+    "template_id": "default/v1",
+    "type": "SRS",
+    "version": 1
+  }
+}

@@ -1,4 +1,5 @@
 % refs.bib cho related work (TASK WS2, Việc 1). Bản nháp do AI soạn ngày 23/11/2026.
+% 10/12/2026: thêm 10 bài BG-06 (7 bắt buộc + 3 tìm thêm), metadata đối chiếu Crossref/arXiv.
 % Metadata đối chiếu tự động với Crossref (DOI) và arXiv API.
 % Trích bản đăng tạp chí; trường eprint chỉ để tra bản đọc miễn phí.
 % Chỉ giữ lại các mục Hiền đã tự mở xem (xem related_work.md).
@@ -307,4 +308,140 @@
   pages   = {45--77},
   year    = {2007},
   doi     = {10.2753/MIS0742-1222240302}
+}
+
+% ---------------------------------------------------------------- BG-06: 10 bai bo sung
+% Metadata doi chieu Crossref, arXiv API va Semantic Scholar ngay 10/12/2026.
+
+@misc{konstantinou2024oracles,
+  author        = {Konstantinou, Michael and Degiovanni, Renzo and Papadakis, Mike},
+  title         = {Can we find bugs using {LLM}-generated oracles?},
+  year          = {2024},
+  eprint        = {2410.21136},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {Preprint, chưa có bản đăng}
+}
+
+@inproceedings{harman2025mutation,
+  author    = {Harman, Mark and Ritchey, Jillian and Harper, Inna and Sengupta, Shubho and Mao, Ke and Gulati, Abhishek and Foster, Christopher and Robert, Herv{\'e}},
+  title     = {Mutation-Guided {LLM}-based Test Generation at {Meta}},
+  booktitle = {Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering (FSE 2025)},
+  pages     = {180--191},
+  year      = {2025},
+  doi       = {10.1145/3696630.3728544},
+  note      = {Bản arXiv 2501.12862 xếp Foster đứng đầu}
+}
+
+@inproceedings{alshahwan2024testgen,
+  author    = {Alshahwan, Nadia and Chheda, Jubin and Finogenova, Anastasia and Gokkaya, Beliz and Harman, Mark and Harper, Inna and Marginean, Alexandru and Sengupta, Shubho and Wang, Eddy},
+  title     = {Automated Unit Test Improvement using Large Language Models at {Meta}},
+  booktitle = {Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024)},
+  pages     = {185--196},
+  year      = {2024},
+  doi       = {10.1145/3663529.3663839}
+}
+
+@article{schafer2024empirical,
+  author  = {Sch{\"a}fer, Max and Nadi, Sarah and Eghbali, Aryaz and Tip, Frank},
+  title   = {An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {50},
+  number  = {1},
+  pages   = {85--105},
+  year    = {2024},
+  doi     = {10.1109/TSE.2023.3334955}
+}
+
+@inproceedings{mundler2024swtbench,
+  author    = {M{\"u}ndler, Niels and M{\"u}ller, Mark Niklas and He, Jingxuan and Vechev, Martin},
+  title     = {{SWT-Bench}: Testing and Validating Real-World Bug-Fixes with Code Agents},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  year      = {2024},
+  eprint    = {2406.12952},
+  archivePrefix = {arXiv}
+}
+
+@article{barr2015oracle,
+  author  = {Barr, Earl T. and Harman, Mark and McMinn, Phil and Shahbaz, Muzammil and Yoo, Shin},
+  title   = {The Oracle Problem in Software Testing: A Survey},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {41},
+  number  = {5},
+  pages   = {507--525},
+  year    = {2015},
+  doi     = {10.1109/TSE.2014.2372785}
+}
+
+@article{runeson2009guidelines,
+  author  = {Runeson, Per and H{\"o}st, Martin},
+  title   = {Guidelines for Conducting and Reporting Case Study Research in Software Engineering},
+  journal = {Empirical Software Engineering},
+  volume  = {14},
+  number  = {2},
+  pages   = {131--164},
+  year    = {2009},
+  doi     = {10.1007/s10664-008-9102-8}
+}
+
+@inproceedings{dinella2022toga,
+  author    = {Dinella, Elizabeth and Ryan, Gabriel and Mytkowicz, Todd and Lahiri, Shuvendu K.},
+  title     = {{TOGA}: A Neural Method for Test Oracle Generation},
+  booktitle = {Proceedings of the 44th International Conference on Software Engineering (ICSE 2022)},
+  pages     = {2130--2141},
+  year      = {2022},
+  doi       = {10.1145/3510003.3510141}
+}
+
+@inproceedings{chen2024chatunittest,
+  author    = {Chen, Yinghao and Hu, Zehao and Zhi, Chen and Han, Junxiao and Deng, Shuiguang and Yin, Jianwei},
+  title     = {{ChatUniTest}: A Framework for {LLM}-Based Test Generation},
+  booktitle = {Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024)},
+  pages     = {572--576},
+  year      = {2024},
+  doi       = {10.1145/3663529.3663801}
+}
+
+@inproceedings{nan2025intut,
+  author    = {Nan, Zifan and Guo, Zhaoqiang and Liu, Kui and Xia, Xin},
+  title     = {Test Intention Guided {LLM}-Based Unit Test Generation},
+  booktitle = {Proceedings of the 47th International Conference on Software Engineering (ICSE 2025)},
+  pages     = {1026--1038},
+  year      = {2025},
+  doi       = {10.1109/ICSE55347.2025.00243}
+}
+
+% 10/12/2026: 2 bai them sau sang loc arXiv + Crossref (BG-06).
+
+@inproceedings{wang2026reag,
+  author    = {Wang, Fanyu and Arora, Chetan and Xie, Zhenping and Liu, Yonghui and Tantithamthavorn, Kla and Aleti, Aldeida and Jiang, Siwei},
+  title     = {Requirements-Augmented Generation for Trustworthy Acceptance Testing of {LLM}-Based Software},
+  booktitle = {Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026)},
+  pages     = {3993--4005},
+  year      = {2026},
+  doi       = {10.1145/3832783.3834491}
+}
+
+@inproceedings{bodicoat2025oracle,
+  author    = {Bodicoat, Adam and Jahangirova, Gunel and Terragni, Valerio},
+  title     = {Understanding {LLM}-Driven Test Oracle Generation},
+  booktitle = {2025 2nd IEEE/ACM International Conference on AI-powered Software (AIware)},
+  pages     = {29--39},
+  year      = {2025},
+  doi       = {10.1109/AIWARE69974.2025.00011},
+  eprint    = {2601.05542},
+  archivePrefix = {arXiv}
+}
+
+% 12/12/2026: them Braun & Clarke 2006 (Hao dung o BG-07, phan tich chu de).
+
+@article{braun2006thematic,
+  author  = {Braun, Virginia and Clarke, Victoria},
+  title   = {Using Thematic Analysis in Psychology},
+  journal = {Qualitative Research in Psychology},
+  volume  = {3},
+  number  = {2},
+  pages   = {77--101},
+  year    = {2006},
+  doi     = {10.1191/1478088706qp063oa}
 }

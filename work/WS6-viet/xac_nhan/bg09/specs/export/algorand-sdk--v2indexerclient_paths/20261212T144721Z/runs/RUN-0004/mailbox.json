@@ -1,0 +1,34 @@
+[
+  {
+    "body": "What matching rules should the asset search module apply to name and unit-name filters, including whether matching is exact or partial and whether it is case-sensitive?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.19",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "What name and unit-name matching rules should the asset search processing step use to determine which assets match each supplied value?",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.20",
+    "round": 1,
+    "sender": "tester",
+    "to": "designer",
+    "type": "question"
+  },
+  {
+    "body": "The Basic Design requires supplied name and unit name values to map to their corresponding asset data selections and retain matching assets. It does not determine exact versus partial matching or case sensitivity for either filter. Those matching rules and expected matches based on those distinctions remain open; the module specifies no additional comparison rule.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.19",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  },
+  {
+    "body": "Map each supplied name to the name selection and each supplied unit name to the unit name selection. The Basic Design leaves the rules for determining matches open, including exact versus partial matching and case sensitivity for each filter. The processing step therefore introduces no additional comparison rule or expected matching result for those unresolved distinctions.",
+    "ref": "DOC-DETAIL_DESIGN-0001#item.20",
+    "round": 1,
+    "sender": "designer",
+    "to": "tester",
+    "type": "answer"
+  }
+]

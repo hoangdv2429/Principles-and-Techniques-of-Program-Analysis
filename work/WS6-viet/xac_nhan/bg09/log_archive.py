@@ -191,7 +191,7 @@ def reconcile_missing(old, items):
         if len(p.parts)==3 and p.parts[0]=="ba" and p.name=="halt.json":
             for n, path in current.items():
                 q = Path(n)
-                if q.parent != p.parent or not re.fullmatch(r"halt\.(quota|infrastructure)-resumed-\d+\.json", q.name):
+                if q.parent != p.parent or not re.fullmatch(r"halt\.(quota|infrastructure|owner-cap)-resumed-\d+\.json", q.name):
                     continue
                 data = checked(path,n)
                 if len(data)==row["bytes"] and sha(data)==row["sha256"]:

@@ -1,0 +1,278 @@
+{
+  "schema": "bg09-slice-receipt/1",
+  "run_id": "BG09-algorand-sdk-b03-gates-after-g2-g4-20261213",
+  "project": "algorand-sdk",
+  "rc": 0,
+  "seconds": 602.0,
+  "command": "slice_eval.py --predictions work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-g4-after-g2.jsonl --project algorand-sdk --instances work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b03-g4-after-g2.ids --sample work/WS6-viet/xac_nhan/mutant_sample.json --run-id BG09-algorand-sdk-b03-gates-after-g2-g4-20261213 --receipt work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b03-gates-after-g2-g4-20261213/receipt_g4.json",
+  "harness_argv": [
+    "evaluate",
+    "--predictions",
+    "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b03-g4-after-g2.jsonl",
+    "--project",
+    "algorand-sdk",
+    "--instances",
+    "work/WS6-viet/xac_nhan/bg09/inputs/ids-algorand-sdk-b03-g4-after-g2.ids",
+    "--run-id",
+    "BG09-algorand-sdk-b03-gates-after-g2-g4-20261213",
+    "--metrics",
+    "all"
+  ],
+  "sha256": {
+    "predictions": "1211917b912af982a9d2dd94112aedb51aa471775c412b331af076c21cc8ae2c",
+    "instances": "b365ea91e7ef4e2ca64c6f7c2e019685f44a9859f0d4ed620f9dffc0ba782dde",
+    "sample": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+    "slice_eval.py": "3bf0fc45a37a9df387e7c0106020c93602585b6e2559c0152fe5c12f4c303fcd"
+  },
+  "note": "KC trong instances.jsonl của run này là 'diệt hết S_i', không phải KC chính thức.",
+  "instances": [
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:65",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": true,
+      "killed": 9,
+      "survived": 1,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "413fe58fcbb59b7f",
+          "verdict": "survived",
+          "outcome": "passed"
+        },
+        {
+          "mutant_id": "7c1cc02827f35181",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "ae6c122bb46462f2",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "893ce401bf8812d8",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "cb032356fba9a707",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "ae6134b7ff54f34c",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "705e199cc7d11b5a",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "b8a804bce41fad7f",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "dc4ef99652a7a92f",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "21dc0f276b03cff6",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:8",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "0b4fca8f64ca1151",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "66dacf70e7295a17",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "0518929117d8979b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "eefe52aba15e46b4",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "de5bf54e3f394f8b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "2e7c6835c44edd68",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "0bc0544f774b0968",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "0e34c83395155a30",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "56469c76790a65e1",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "422d47ae794e1c47",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:171",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "f9541918700c8029",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "68a891af07497bd7",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "42bb608b5a4fcb8c",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "83cc7230ba983881",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "de5bf54e3f394f8b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "33cd86251c35c8b3",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "9d7dc48833d3aee2",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "422d47ae794e1c47",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8d4fabae2efc8843",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "893ce401bf8812d8",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:193",
+      "exec_outcome": "passed",
+      "status": "complete",
+      "warning": false,
+      "killed": 10,
+      "survived": 0,
+      "dropped": 0,
+      "missing": 0,
+      "pairs": [
+        {
+          "mutant_id": "eefe52aba15e46b4",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "6de911b03d007db7",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "189a36657a79c2fa",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "7c1cc02827f35181",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "47f80d86b30be413",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "422d47ae794e1c47",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8d4fabae2efc8843",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "893ce401bf8812d8",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "de5bf54e3f394f8b",
+          "verdict": "kill",
+          "outcome": "failed"
+        },
+        {
+          "mutant_id": "8d6df90e026d04db",
+          "verdict": "kill",
+          "outcome": "failed"
+        }
+      ]
+    }
+  ]
+}

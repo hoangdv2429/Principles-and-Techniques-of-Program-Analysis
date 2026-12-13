@@ -1,0 +1,33 @@
+# BG-15 · Đóng góp và khai báo AI của Lưu (nháp)
+
+Người làm: Ngô Văn Tấn Lưu · Nháp 13/12/2026 · AI (Claude Code) soạn từ `work/WS5-luu/README.md`, `hien_trang/README.md`, `DECISIONS.md` và lịch sử commit, theo mẫu `work/WS4-hao/credit_hao.md`. **Lưu sửa cho đúng thực tế trước khi gửi Duy** (gom vào `work/WS7-duy/credit.md`, hạn T3 15/12 theo #54; Duy gom 16/12).
+
+Ghi theo BAN_GIAO BG-15: ghi đúng thực tế, kể cả việc trễ hay người khác làm.
+
+## Vai trò (CRediT)
+
+| Vai trò | Việc cụ thể | Phần AI làm |
+|---|---|---|
+| Investigation (điều tra) | Build 5 repo Java DevBench trong Docker JDK 14.0.2, chạy test gốc, đo JaCoCo; bảng dữ liệu nền `build_baseline.csv` (Việc 2, 21/11, PR #2) | AI viết `Dockerfile`, `jacoco.init.gradle`, `run_in_container.sh`, `build.sh`, `parse_results.py`; Lưu chạy lại, đọc log, kiểm bảng |
+| Validation (kiểm chứng) | Đo chính thức 52 JUnit của Hào (2 lượt trước/sau, độ phủ); so với bản đối chiếu của Hào: khớp 52/52 ca và độ phủ (Việc 4, 30/11, PR #19) | AI viết `junit_hao/run.sh`, `parse_junit.py`, `so_sanh.py`, thêm biến vào `build.sh`; Lưu xem log, đối chiếu số |
+| Software (phần mềm) | Các script trên; `mau/make_template.py`, `mau/make_figure.py`; `m2/make_data.py` | AI viết mã; Lưu chạy và kiểm kết quả |
+| Resources (tài nguyên chung) | Mẫu Word báo cáo `mau_bao_cao.docx` theo quy cách của trường, cả nhóm dùng (Việc 3, 30/11, PR #19) | AI viết script sinh mẫu và nội dung mẫu (lời cam đoan, trang ví dụ); Lưu mở bằng Word kiểm quy cách |
+| Data curation (dữ liệu), BG-07 | Bảng 4 chỉ số hiện trạng từ biên bản phỏng vấn (`hien_trang/bang_hien_trang.md`, 11/12, #40) | AI chép số từ biên bản vào bảng; Lưu đối chiếu từng dòng với biên bản |
+| Visualization (hình), BG-07 | Hình AS-IS và bảng các bước (`hien_trang/as_is.md`, 11/12, #44) | AI soạn hình Mermaid, bảng các bước, trích chữ slide, ghi điểm chưa rõ; Lưu đối chiếu với biên bản và slide |
+| Writing, original draft (viết bản đầu) | Chương 1 mục 1.3, 1.4 (`bao_cao/ch1_1.3.md`, `ch1_1.4.md`, 12/12, #55); slide M2 và lời nói (21/11) | AI đối chiếu nháp của Hào với nguồn và soạn nháp hai mục; AI soạn slide và nháp lời nói M2; Lưu duyệt từng câu |
+| Writing, review & editing (ghép báo cáo), BG-11 | Ghép các chương vào mẫu Word | *[ghi khi xong]* |
+| Formal analysis (phân tích), BG-10 | Tổng hợp phiếu đánh giá của người dùng bộ phận (`work/WS4-hao/pilot/tong_hop.md`) | *[ghi khi xong]* |
+| Data curation (dữ liệu), BG-14 | Làm sạch repo công bố, cùng Duy | *[ghi khi xong]* |
+
+**Không ghi** Formal analysis cho bảng hiện trạng và hình AS-IS: hai sản phẩm này chỉ chép lại từ biên bản và slide, không tính số.
+
+## Việc trễ, không làm hoặc người khác làm
+
+- Việc 3 (mẫu Word) xong 30/11, trễ 4 ngày so với hạn 26/11.
+- Việc 4: Lưu đọc README của Hào trước khi đo, nên phép đo không mù; số của Lưu do script riêng đọc thẳng JUnit XML và báo cáo JaCoCo.
+- BG-07: Lưu không phỏng vấn; Hoàng phỏng vấn và viết biên bản (`DECISIONS.md` 07/12). Hình AS-IS chuyển từ Hào sang Lưu ngày 11/12 (`DECISIONS.md` 11/12, issue #41); Hào đối chiếu hình, không có điểm cần sửa (12/12).
+- Chương 1: Hào soạn nháp mục 1.3 và 1.4 trước (11/12) từ bảng và hình của Lưu; Lưu viết lại hai mục ngày 12/12. Mục 1.1, 1.2, 1.5, 1.6 do Hào viết.
+
+## Khai báo AI (một đoạn, dùng cho báo cáo)
+
+Lưu dùng Claude Code (Anthropic) để viết script build và đo DevBench (Docker, Gradle init script cho JaCoCo, script đọc kết quả), script đo JUnit của Hào và so với bản đối chiếu, script sinh mẫu Word báo cáo, slide và nháp lời nói M2, chép số từ biên bản phỏng vấn vào bảng hiện trạng, soạn hình AS-IS và nháp chương 1 mục 1.3, 1.4. Lưu tự chạy lại các script, đọc log, đối chiếu từng số và từng dòng với nguồn, duyệt từng câu, và chịu trách nhiệm cho kết quả cuối. Mọi con số do script trong `work/WS5-luu/` sinh ra và chạy lại được, hoặc chép nguyên từ biên bản có ghi nguồn.
