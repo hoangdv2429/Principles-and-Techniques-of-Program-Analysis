@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-13T06:09:40.031794+00:00",
-  "raw_files": 2047,
-  "raw_bytes": 86799492,
+  "timestamp": "2026-12-13T06:11:25.768903+00:00",
+  "raw_files": 2051,
+  "raw_bytes": 87270924,
   "local_only": true,
   "baseline": "receipts/log_archive_baseline.json",
   "files": [
     {
       "path": "work/WS6-viet/xac_nhan/bg09/logs/manifest.jsonl",
-      "bytes": 403427,
-      "sha256": "4e48d9943585625ee8d6b71b889a783e4fd40a7a927682feabd18588f2c17320"
+      "bytes": 404288,
+      "sha256": "a2ffe57c5ecda1168e3458b67aa16a0361b828805af6edda5281b6d72ebe0b0c"
     },
     {
       "path": "work/WS6-viet/xac_nhan/bg09/logs/ba_logs.zip",
@@ -22,8 +22,8 @@
     },
     {
       "path": "work/WS6-viet/xac_nhan/bg09/logs/operations_logs.zip",
-      "bytes": 8363316,
-      "sha256": "fe1b66c3296e5870387fa09239a0008cd3b85503d651c800993a36042ffa3c77"
+      "bytes": 8438623,
+      "sha256": "bb4045f413b5a9008ecd248280a21a4314a612f8e761b80dc698e4946c80a9b5"
     }
   ],
   "note": "Preserve local evidence until separately reviewed final handover; Git alone does not contain new raw logs."
