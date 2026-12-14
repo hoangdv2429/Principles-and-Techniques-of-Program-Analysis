@@ -71,7 +71,7 @@ Các thời gian là tổng thời lượng receipt, không phải thời gian n
 
 ### Cải thiện quan sát được
 
-Trên 38 cặp, KC_ngoài tăng từ 15/38 lên 24/38 (+23,68 điểm phần trăm): 9 cặp tốt hơn, 0 kém đi, 29 không đổi; p = 0,015625, KTC 95% [+11,11; +36,84] điểm phần trăm. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu trung bình trên các test pass tăng từ 82,35% (n=33) lên 97,05% (n=38). KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo project. Trong nhánh gates, cảnh báo G4 giảm từ 15/38 trước sửa xuống 2/38 trên candidate cuối, trên cùng mẫu mutant đã khóa. Các số này cho thấy lợi ích của toàn quy trình kiểm/sửa đối với khả năng chạy và bắt lỗi ngoài mẫu, không chỉ việc sửa để vượt qua mẫu feedback.
+Trên 38 cặp, KC_ngoài tăng từ 15/38 lên 24/38 (+23,68 điểm phần trăm): 9 cặp tốt hơn, 0 kém đi, 29 không đổi; p = 0,015625, KTC 95% [+11,11; +36,84] điểm phần trăm. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu trung bình trên các test pass tăng từ 82,35% (n=33) lên 97,05% (n=38). KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo project. Trong nhánh gates, cảnh báo G4 giảm từ 15/38 trước sửa xuống 2/38 trên candidate cuối, trên cùng mẫu mutant đã khóa; bước sửa nhắm đúng các cảnh báo này nên mức giảm là kết quả mong đợi của thiết kế, không phải bằng chứng độc lập. Các số này phù hợp với việc lợi ích của toàn quy trình kiểm/sửa không chỉ nằm ở mẫu mutant dùng làm feedback; vì feedback làm lộ một phần mã và mutant ngoài mẫu nằm cùng vùng mã, chưa tách được hai khả năng này.
 
 ### Giới hạn và chi phí
 
