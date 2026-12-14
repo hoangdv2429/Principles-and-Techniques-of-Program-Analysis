@@ -3,7 +3,7 @@
 - **Người làm:** Hào. **Ngày:** 14/12/2026 (lịch kéo sớm, #54; `work/WS1-hoang/bg10/quyet_dinh.md` mục 3b).
 - **Đầu vào:** `work/WS6-viet/xac_nhan/ket_qua.md` (đã lên `main` qua #83, có đối chiếu của Duy #82); receipt máy chính `work/WS1-hoang/bg09-may-chinh/runs/`; candidate, đặc tả UT và task trong `work/WS6-viet/xac_nhan/bg09/`.
 - **Quy tắc chọn ca:** `../README.md` mục "Quy tắc chọn ca", Hào duyệt 12/12, commit `8bfcb8e`, lên `main` qua #76 trước `ket_qua.md`.
-- **Trạng thái (14/12, tối):** Việt đã kiểm kỹ thuật (#85, hai review): khớp số và ca, không sai lệch. Đã sửa theo review (mục dưới). Phần "Cải thiện quan sát được" của `02_so_lieu.md` chép từ `ket_qua.md` mục 5, **chờ #88 gộp rồi chạy lại `dung_goi.py`**; trước đó tệp chỉ có mục "Giới hạn và diễn giải".
+- **Trạng thái (14/12, 22:10):** Việt đã kiểm kỹ thuật và approve (#85, gộp `47d7d2c`). Sau khi #88 gộp, chạy lại `dung_goi.py`: `02_so_lieu.md` mở đầu bằng mục 5 của `ket_qua.md` (cải thiện quan sát được, giới hạn và chi phí, câu kết). Gói đủ để Hoàng gửi P1.
 
 ## Tệp gửi P1
 

@@ -4,7 +4,13 @@ Chép nguyên từ `work/WS6-viet/xac_nhan/ket_qua.md` (Việt, 14/12/2026; Duy 
 
 Loại bằng chứng: **theo giao thức** cho chỉ số chính KC_ngoài (hiệu, p, KTC); **mô tả** cho mọi số còn lại (giao thức BG-08 mục 6).
 
-## Giới hạn và diễn giải (ket_qua.md mục 5)
+## Cải thiện, giới hạn và chi phí (ket_qua.md mục 5)
+
+#### Cải thiện quan sát được
+
+Trên 38 cặp, KC_ngoài tăng từ 15/38 lên 24/38 (+23,68 điểm phần trăm): 9 cặp tốt hơn, 0 kém đi, 29 không đổi; p = 0,015625, KTC 95% [+11,11; +36,84] điểm phần trăm. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu trung bình trên các test pass tăng từ 82,35% (n=33) lên 97,05% (n=38). KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo project. Trong nhánh gates, cảnh báo G4 giảm từ 15/38 trước sửa xuống 2/38 trên candidate cuối, trên cùng mẫu mutant đã khóa; bước sửa nhắm đúng các cảnh báo này nên mức giảm là kết quả mong đợi của thiết kế, không phải bằng chứng độc lập. Các số này phù hợp với việc lợi ích của toàn quy trình kiểm/sửa không chỉ nằm ở mẫu mutant dùng làm feedback; vì feedback làm lộ một phần mã và mutant ngoài mẫu nằm cùng vùng mã, chưa tách được hai khả năng này.
+
+#### Giới hạn và chi phí
 
 - Loại hai instance đối xứng do BA cap, từ 40 xuống 38; đã được Hoàng duyệt và công bố trước phân tích cuối. Held-out theo instance, không phải theo feature hoặc repo.
 - Gối đầu đã được duyệt 10/12 tại comment 7578243997; không xem như lịch tuần tự ban đầu. Chỉ một worker model, giữ nguyên model và cấu hình.
@@ -12,6 +18,8 @@ Loại bằng chứng: **theo giao thức** cho chỉ số chính KC_ngoài (hi�
 - Feature v2indexerclient_paths có 22 lượt BA vật lý. Hai lượt 04–05 bị cách ly do lỗi recovery, không dùng output; [quyết định 11/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7609862099), [quyết định cập nhật 12/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7622784995) cho phép 20 lượt hợp lệ, giữ toàn bộ chi phí vật lý (hai lượt cách ly 83456 token). Không thay mẫu sau kết quả, không reset quota.
 - Chỉ một model và hai project; 13 cụm feature, không suy rộng sang công cụ, repo hoặc môi trường doanh nghiệp khác. Mutant ngoài mẫu không đồng nghĩa chưa từng xuất hiện trong huấn luyện/historical corpus. Feedback mutation làm lộ một phần mã cho gates; đo hiệu ứng toàn quy trình G2/G4 + repair + feedback và chi phí, không tách đóng góp nhân quả của mỗi thành phần.
 - Kết quả có ý nghĩa thống kê theo giao thức nhưng không phải bằng chứng hiệu quả triển khai doanh nghiệp; còn cần đánh giá chi phí và nhãn nghiệp vụ. Kết quả phục vụ RQ3/RQ4 và C4.
+
+Tóm lại, quy trình G2/G4 kèm sửa và feedback cải thiện KC_ngoài theo phép kiểm định viết trước, đồng thời cải thiện Pass và recall quan sát; đánh đổi là tổng token sinh/sửa quan sát cao hơn khoảng 63% (còn một phiên thiếu token) cùng chi phí chạy cổng. Đây là bằng chứng tích cực trên benchmark, chưa phải xác nhận hiệu quả triển khai tại bộ phận.
 
 
 ## Bảng chi tiết (ket_qua.md mục 2–4)
