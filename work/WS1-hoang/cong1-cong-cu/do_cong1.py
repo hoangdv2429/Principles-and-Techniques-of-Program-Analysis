@@ -1,6 +1,6 @@
-"""Đo luật cổng 1 (UTQ-01, spec 44 của công cụ BA tạo sinh) trên 415 ca UT đã gán nhãn (WS3).
+"""Đo luật cổng 1 (UTQ-01, spec 45 của công cụ BA tạo sinh; trước 15/12 là spec 44) trên 415 ca UT đã gán nhãn (WS3).
 
-Gọi đúng hàm của công cụ, không chép lại luật. Chạy từ gốc repo nhóm, bằng Python của bản checkout công cụ có spec 44:
+Gọi đúng hàm của công cụ, không chép lại luật. Chạy từ gốc repo nhóm, bằng Python của bản checkout công cụ có spec 45:
 
   <checkout>/.venv/bin/python -B work/WS1-hoang/cong1-cong-cu/do_cong1.py <checkout>
 
