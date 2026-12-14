@@ -32,6 +32,7 @@ Chỉ cần Python 3, chạy dưới 1 giây. `--runs DIR` để chỉ sang thư
 - Trên `main` (`f01a396`) có 33/38 cặp. Thiếu lô `algorand-sdk-b02` (5 ID) vì PR #77 và #79 chưa gộp. Script in "CHƯA ĐỦ" và không kết luận.
 - Đã chạy thử trên dữ liệu PR #79 (worktree tạm), đủ 38/38 cặp, không có vấn đề dữ liệu.
 - 14/12, sau khi gộp #77 và #79 (`main` `c7c59c0`): script chạy đủ 38/38 cặp, không có vấn đề dữ liệu, thoát mã 0. Đối chiếu với `ket_qua.md` tối 17/12.
+- **Số chốt 14/12** trên `main` `c81432e`, trước khi có `ket_qua.md` (chưa có trên `main` hay `ws6-viet` lúc chốt): `kiem_chung.txt` (bản in) và `kiem_chung.json` (từng instance). Commit này là mốc "tính trước".
 
 ## AI
 

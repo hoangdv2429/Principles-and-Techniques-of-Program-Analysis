@@ -1,0 +1,1163 @@
+{
+ "by_project": {
+  "algorand-sdk": {
+   "control": {
+    "kc_full": 8,
+    "kc_out": 8,
+    "n": 18,
+    "pass": 13,
+    "recall_out_denom": 13,
+    "recall_out_mean_pass": 0.9348904771698889
+   },
+   "gates": {
+    "kc_full": 12,
+    "kc_out": 12,
+    "n": 18,
+    "pass": 18,
+    "recall_out_denom": 18,
+    "recall_out_mean_pass": 0.9540332190188328
+   }
+  },
+  "python-docx": {
+   "control": {
+    "kc_full": 7,
+    "kc_out": 7,
+    "n": 20,
+    "pass": 20,
+    "recall_out_denom": 20,
+    "recall_out_mean_pass": 0.7510424969721055
+   },
+   "gates": {
+    "kc_full": 12,
+    "kc_out": 12,
+    "n": 20,
+    "pass": 20,
+    "recall_out_denom": 20,
+    "recall_out_mean_pass": 0.9853535584175462
+   }
+  }
+ },
+ "ci95": [
+  0.1111111111111111,
+  0.36666666666666664
+ ],
+ "diff": 0.23684210526315788,
+ "diff_40": 0.225,
+ "diff_counts": {
+  "0": 29,
+  "1": 9
+ },
+ "extra": {
+  "control": [],
+  "gates": []
+ },
+ "hashes": {
+  "heldout": "7a289a912b94c8d7b99700d63837c70daa5a19c3f76ebae3ddd9214f9a25a037",
+  "pools": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+  "sample": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+ },
+ "label": "CHÍNH THỨC",
+ "missing": {
+  "control": [],
+  "gates": []
+ },
+ "n_complete": 38,
+ "n_target": 38,
+ "per_instance": {
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:120": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "outcome": "assertion_failure",
+    "passed": false,
+    "run": "BG09-algorand-sdk-b04-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 22,
+    "n_out": 23,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9565217391304348,
+    "run": "BG09-algorand-sdk-b04-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:177": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "outcome": "assertion_failure",
+    "passed": false,
+    "run": "BG09-algorand-sdk-b04-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 6,
+    "n_out": 6,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b04-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:185": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 6,
+    "n_out": 6,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b02-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 6,
+    "n_out": 6,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b02-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:193": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 9,
+    "n_out": 9,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b03-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 9,
+    "n_out": 9,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b03-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:209": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 11,
+    "n_out": 11,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b04-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 11,
+    "n_out": 11,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b04-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:219": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 11,
+    "n_out": 11,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b02-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 11,
+    "n_out": 11,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b02-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:238": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "outcome": "assertion_failure",
+    "passed": false,
+    "run": "BG09-algorand-sdk-b01-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 26,
+    "n_out": 26,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b01-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:25": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "outcome": "assertion_failure",
+    "passed": false,
+    "run": "BG09-algorand-sdk-b01-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 27,
+    "n_out": 27,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b01-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2algodclient_paths.feature:8": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 10,
+    "n_out": 10,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b03-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 10,
+    "n_out": 10,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b03-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:171": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 0,
+    "kc_out": 0,
+    "outcome": "assertion_failure",
+    "passed": false,
+    "run": "BG09-algorand-sdk-b03-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 26,
+    "n_out": 26,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b03-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:204": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 5,
+    "n_out": 5,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b02-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 5,
+    "n_out": 5,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b02-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:213": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 12,
+    "n_out": 12,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b04-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 12,
+    "n_out": 12,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b04-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_paths.feature:290": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 28,
+    "n_out": 28,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b01-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 28,
+    "n_out": 28,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-algorand-sdk-b01-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:115": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 29,
+    "n_out": 32,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.90625,
+    "run": "BG09-algorand-sdk-b04-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 29,
+    "n_out": 32,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.90625,
+    "run": "BG09-algorand-sdk-b04-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:124": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 12,
+    "n_out": 16,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.75,
+    "run": "BG09-algorand-sdk-b02-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 13,
+    "n_out": 16,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8125,
+    "run": "BG09-algorand-sdk-b02-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:15": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 12,
+    "n_out": 17,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.7058823529411765,
+    "run": "BG09-algorand-sdk-b02-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 12,
+    "n_out": 17,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.7058823529411765,
+    "run": "BG09-algorand-sdk-b02-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:45": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 30,
+    "n_out": 34,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8823529411764706,
+    "run": "BG09-algorand-sdk-b01-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 30,
+    "n_out": 34,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8823529411764706,
+    "run": "BG09-algorand-sdk-b01-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "algorand-sdk/features/unit/v2indexerclient_responses.feature:65": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 30,
+    "n_out": 33,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9090909090909091,
+    "run": "BG09-algorand-sdk-b03-control-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 30,
+    "n_out": 33,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9090909090909091,
+    "run": "BG09-algorand-sdk-b03-gates-final-20261213",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/cmt-mutations.feature:42": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 187,
+    "n_out": 228,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8201754385964912,
+    "run": "BG09-python-docx-b02-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 225,
+    "n_out": 228,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9868421052631579,
+    "run": "BG09-python-docx-b02-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/cmt-mutations.feature:7": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 124,
+    "n_out": 124,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b04-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 124,
+    "n_out": 124,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b04-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/cmt-props.feature:7": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 10,
+    "n_out": 103,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.0970873786407767,
+    "run": "BG09-python-docx-b01-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 103,
+    "n_out": 103,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b01-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/hdr-header-footer.feature:43": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 216,
+    "n_out": 217,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9953917050691244,
+    "run": "BG09-python-docx-b03-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 216,
+    "n_out": 217,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9953917050691244,
+    "run": "BG09-python-docx-b03-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/par-access-inner-content.feature:47": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 92,
+    "n_out": 92,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 92,
+    "n_out": 92,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sct-section.feature:65": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 97,
+    "n_out": 97,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 97,
+    "n_out": 97,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sct-section.feature:78": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 95,
+    "n_out": 95,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 95,
+    "n_out": 95,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sct-section.feature:96": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 115,
+    "n_out": 115,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b01-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 115,
+    "n_out": 115,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b01-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sty-latent-props.feature:21": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 103,
+    "n_out": 103,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b02-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 103,
+    "n_out": 103,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b02-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sty-latent-props.feature:63": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 11,
+    "n_out": 108,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.10185185185185185,
+    "run": "BG09-python-docx-b04-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 108,
+    "n_out": 108,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b04-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sty-style-props.feature:151": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 99,
+    "n_out": 99,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b04-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 99,
+    "n_out": 99,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b04-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sty-style-props.feature:29": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 12,
+    "n_out": 104,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.11538461538461539,
+    "run": "BG09-python-docx-b04-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 103,
+    "n_out": 104,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9903846153846154,
+    "run": "BG09-python-docx-b04-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sty-style-props.feature:40": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 25,
+    "n_out": 119,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.21008403361344538,
+    "run": "BG09-python-docx-b02-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 117,
+    "n_out": 119,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9831932773109243,
+    "run": "BG09-python-docx-b02-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/sty-style-props.feature:51": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 12,
+    "n_out": 104,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.11538461538461539,
+    "run": "BG09-python-docx-b01-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 104,
+    "n_out": 104,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b01-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/tbl-row-props.feature:40": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 123,
+    "n_out": 124,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9919354838709677,
+    "run": "BG09-python-docx-b01-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 124,
+    "n_out": 124,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b01-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/txt-font-props.feature:62": {
+   "control": {
+    "batch": "b03",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 126,
+    "n_out": 143,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8811188811188811,
+    "run": "BG09-python-docx-b03-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b03",
+    "kc_full": 1,
+    "kc_out": 1,
+    "killed_out": 143,
+    "n_out": 143,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 1.0,
+    "run": "BG09-python-docx-b03-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/txt-parfmt-props.feature:118": {
+   "control": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 131,
+    "n_out": 146,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8972602739726028,
+    "run": "BG09-python-docx-b04-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b04",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 131,
+    "n_out": 146,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.8972602739726028,
+    "run": "BG09-python-docx-b04-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/txt-parfmt-props.feature:7": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 89,
+    "n_out": 92,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.967391304347826,
+    "run": "BG09-python-docx-b02-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 89,
+    "n_out": 92,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.967391304347826,
+    "run": "BG09-python-docx-b02-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/txt-parfmt-props.feature:74": {
+   "control": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 140,
+    "n_out": 153,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9150326797385621,
+    "run": "BG09-python-docx-b02-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b02",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 149,
+    "n_out": 153,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.9738562091503268,
+    "run": "BG09-python-docx-b02-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  },
+  "python-docx/features/txt-parfmt-props.feature:89": {
+   "control": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 136,
+    "n_out": 149,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.912751677852349,
+    "run": "BG09-python-docx-b01-control-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   },
+   "gates": {
+    "batch": "b01",
+    "kc_full": 0,
+    "kc_out": 0,
+    "killed_out": 136,
+    "n_out": 149,
+    "outcome": "pass",
+    "passed": true,
+    "recall_out": 0.912751677852349,
+    "run": "BG09-python-docx-b01-gates-final-20261210",
+    "unknown_full": 0,
+    "unknown_out": 0
+   }
+  }
+ },
+ "perm": {
+  "clusters": 13,
+  "clusters_nonzero": 7,
+  "hits": 2,
+  "method": "exact",
+  "p": 0.015625,
+  "total": 128
+ },
+ "problems": [],
+ "runs": {
+  "algorand-sdk|b01|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b01-control-final-20261213",
+  "algorand-sdk|b01|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b01-gates-final-20261213",
+  "algorand-sdk|b02|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b02-control-final-20261213",
+  "algorand-sdk|b02|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b02-gates-final-20261213",
+  "algorand-sdk|b03|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b03-control-final-20261213",
+  "algorand-sdk|b03|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b03-gates-final-20261213",
+  "algorand-sdk|b04|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b04-control-final-20261213",
+  "algorand-sdk|b04|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-algorand-sdk-b04-gates-final-20261213",
+  "python-docx|b01|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b01-control-final-20261210",
+  "python-docx|b01|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b01-gates-final-20261210",
+  "python-docx|b02|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b02-control-final-20261210",
+  "python-docx|b02|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b02-gates-final-20261210",
+  "python-docx|b03|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b03-control-final-20261210",
+  "python-docx|b03|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b03-gates-final-20261210",
+  "python-docx|b04|control": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b04-control-final-20261210",
+  "python-docx|b04|gates": "work/WS1-hoang/bg09-may-chinh/runs/BG09-python-docx-b04-gates-final-20261210"
+ },
+ "summary": {
+  "control": {
+   "kc_full": 15,
+   "kc_out": 15,
+   "n": 38,
+   "pass": 33,
+   "recall_out_denom": 33,
+   "recall_out_mean_pass": 0.823467458868202
+  },
+  "gates": {
+   "kc_full": 24,
+   "kc_out": 24,
+   "n": 38,
+   "pass": 38,
+   "recall_out_denom": 38,
+   "recall_out_mean_pass": 0.9705176081760505
+  }
+ },
+ "verdict": "có bằng chứng cải thiện KC_ngoài"
+}
