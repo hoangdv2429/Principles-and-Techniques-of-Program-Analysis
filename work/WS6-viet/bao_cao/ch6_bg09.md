@@ -8,6 +8,8 @@ Chỉ số chính KC_ngoài đòi hỏi pass và diệt hết mutant trong effec
 
 ### Kết quả – cải thiện quan sát được
 
+*Bảng 6.6. Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates*
+
 | Chỉ số | Control | Gates |
 |---|---:|---:|
 | Pass | 33/38 | 38/38 |
