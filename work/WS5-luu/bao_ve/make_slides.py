@@ -13,6 +13,7 @@ import csv
 import re
 import shutil
 import subprocess
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -314,6 +315,13 @@ def main():
     slide_current_state(prs, notes)
     slide_as_is(prs, notes, png)
     slide_devbench(prs, notes)
+    # python-pptx giữ metadata của mẫu mặc định (người sửa cuối là tác giả thư viện): đặt lại
+    cp = prs.core_properties
+    cp.author = cp.last_modified_by = "Ngô Văn Tấn Lưu"
+    cp.title = "Nhóm M3 · Đề tài 1TT · Slide bảo vệ (hiện trạng, AS-IS, DevBench)"
+    cp.comments = cp.subject = cp.keywords = cp.category = ""
+    cp.created = cp.modified = datetime.now()
+    cp.revision = 1
     prs.save(OUT)
     print(f"wrote {OUT.relative_to(WS5)} ({len(prs.slides)} slides), figure {png.relative_to(WS5)}")
 
