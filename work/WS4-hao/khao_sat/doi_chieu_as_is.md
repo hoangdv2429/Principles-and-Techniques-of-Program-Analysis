@@ -28,14 +28,14 @@ Không thấy ý nào của Lưu thiếu nguồn hay trái nguồn.
 | Điểm | AS-IS (Lưu) | TO-BE (Hào) | Khớp? | Xử lý |
 |---|---|---|---|---|
 | Chuỗi tài liệu | RF → công cụ (BRD/SRS → BD → DD + đặc tả UT) | RF → công cụ BA (BRD, SRS, BD, DD, đặc tả UT) | khớp | Giữ. TO-BE vẽ công cụ thành một khối vì phần mới nằm sau đặc tả UT |
-| Luồng review | BA lead → TL → khách hàng [S1 slide 4] | BA → BA lead → TL → review với khách hàng [B §5] | khớp, TO-BE thêm BA ở đầu | Không sửa. Biên bản §5 nói rõ "có bước review của BA" và kết quả đi theo luồng BA → BA lead → TL → khách hàng; ghi chú dưới hình TO-BE đã nêu nguồn |
+| Luồng review tài liệu | BA lead → TL → khách hàng [S1 slide 4] | BA → BA lead → TL → review với khách hàng [B §5], cho kết quả cổng 1 | khớp, TO-BE thêm BA ở đầu | Không sửa. Biên bản §5 nói rõ "có bước review của BA"; ghi chú dưới hình TO-BE đã nêu nguồn |
 | Bước từ đặc tả UT tới UT code | Người làm kết hợp với AI viết UT code; không có hộp kiểm | Agent sinh test, qua cổng 1–4 | khác, là chỗ TO-BE thay đổi | Đúng chủ ý: TO-BE thêm bước kiểm mà AS-IS không có [B §4] |
-| UT code có qua review không | Nguồn không nêu (điểm chưa rõ của Lưu) | Kết quả các cổng đi theo luồng review [B §5] | không mâu thuẫn | TO-BE dựa vào §5, không suy ra AS-IS. Ghi ở chương 1 rằng việc review UT code trong AS-IS biên bản không nêu |
+| UT code có qua review không | Bản 11/12: nguồn không nêu. **Bản 13/12:** có vòng review riêng: dev bước DD, tester, TL, khách hàng [H câu 3] | Bản 12/12: kết quả mọi cổng đi theo luồng review tài liệu. **Sửa 14/12:** cổng 2–4 (kiểm test, tức UT code) đi theo vòng review UT code; cổng 1 (kiểm đặc tả UT) giữ vòng review tài liệu | bản 12/12 lệch; đã sửa, khớp | Anh Hoàng chỉ ra sau khi gộp #66 (#47). Sửa hình, bảng "Kết quả đi đâu" và bảng "So với AS-IS" của `to_be.md`. Thứ tự bốn người review UT code nguồn không nêu, hai hình đều không vẽ thứ tự |
 | Vòng lỗi IT/ST bổ sung ngược vào UT [B §2 câu 3] | Không vẽ, để Hào quyết | Không vẽ; bảng "So với AS-IS" ghi là giới hạn (bộ kiểm chứng kiểm từng test đơn vị, chưa nhắm tới lỗi giữa module) | khớp | **Hào quyết 12/12: không vẽ** vào hình nào. Giữ ở chữ của chương 1 mục 1.4 (đã có) và giới hạn trong `to_be.md`. Lý do: vòng này nằm sau UT code, còn bộ kiểm chứng kiểm từng test đơn vị |
 | Tài liệu bị trả lại khi review quay về đâu | Nguồn không nêu, không vẽ | Không vẽ | khớp | Giữ |
 | Ký hiệu hình | Mermaid `flowchart LR`, khung con cho công cụ và review | Mermaid `flowchart LR`, khung con cho review | khớp | Lưu đã ghi là cố ý cùng kiểu để đặt cạnh nhau |
 
-Kết luận phần 2: không có chỗ mâu thuẫn giữa hai hình. Chỗ khác nhau duy nhất là bước kiểm mà TO-BE thêm vào, đúng chủ ý.
+Kết luận phần 2 (cập nhật 14/12 theo AS-IS bản 13/12): bản TO-BE 12/12 lệch AS-IS ở vòng review UT code; đã sửa. Hiện không còn chỗ mâu thuẫn giữa hai hình. Chỗ khác nhau duy nhất là bước kiểm mà TO-BE thêm vào, đúng chủ ý.
 
 ## 3. Đối chiếu với bảng mã hoá
 

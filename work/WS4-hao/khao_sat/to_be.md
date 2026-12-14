@@ -15,25 +15,32 @@ flowchart LR
     RF[RF<br/>yêu cầu khách hàng] --> BA[Công cụ BA tạo sinh<br/>BRD, SRS, BD, DD, đặc tả UT]
     BA --> C1{Cổng 1<br/>đặc tả}
     C1 -- ca đạt --> AG[Agent sinh test]
-    C1 -- gợi ý cho người review --> RV
+    C1 -- gợi ý cho người review --> RVD
     AG --> C2{Cổng 2<br/>nối}
     C2 -- lỗi nối --> AG
     C2 -- chạy được --> C3{Cổng 3<br/>assertion}
-    C3 -- cờ test bị chỉnh theo code --> RV
+    C3 -- cờ test bị chỉnh theo code --> RVC
     C3 -- đạt --> C4{Cổng 4<br/>đạt → bắt lỗi}
-    C4 -- mutant sống --> RV
-    C4 -- không cảnh báo --> RV
+    C4 -- mutant sống --> RVC
+    C4 -- không cảnh báo --> RVC
 
-    subgraph RV[Luồng review cũ, kết quả đi ngược theo luồng này]
+    subgraph RVD[Review tài liệu: đặc tả UT]
         direction LR
         BAr[BA] --> BAL[BA lead]
-        BAL --> TL[TL<br/>chạy bộ kiểm chứng]
-        TL --> KH[Review với khách hàng]
+        BAL --> TLd[TL]
+        TLd --> KHd[Review với khách hàng]
     end
-    RV --> NT[Đưa vào bộ test]
+    subgraph RVC[Review UT code]
+        direction LR
+        DEV[Dev bước DD] ~~~ TST[Tester]
+        TST ~~~ TLc[TL<br/>chạy bộ kiểm chứng]
+        TLc ~~~ KHc[Khách hàng]
+    end
+    RVD --> AG
+    RVC --> NT[Đưa vào bộ test]
 ```
 
-Hình theo [B §5]: TL là người chạy; kết quả của các cổng đi theo luồng review cũ BA → BA lead → TL → review với khách hàng. Nhánh "lỗi nối → agent sinh lại" ở cổng 2 lấy từ thiết kế cổng của nhóm, không từ biên bản.
+Hình theo [B §5] và trả lời bổ sung [H câu 3] (chép ở `work/WS5-luu/hien_trang/as_is.md`, mục "Trả lời bổ sung"; [H] là hiểu biết nội bộ của Hoàng, không phải lời P1). TL là người chạy bộ kiểm chứng [B §5]. Kết quả các cổng đi theo luồng review cũ [B §5], và mỗi cổng theo vòng review của thứ nó kiểm: cổng 1 kiểm đặc tả UT, là tài liệu, nên đi theo vòng review tài liệu BA → BA lead → TL → khách hàng; cổng 2–4 kiểm test, tức UT code, nên đi theo vòng review UT code: dev của bước DD, tester, TL, khách hàng [H câu 3]. Nguồn không nêu thứ tự bốn người review UT code, nên hình nối họ bằng nét không mũi tên. Việc tách theo thứ cổng kiểm là cách nhóm đọc [B §5] cùng [H câu 3], không phải lời P1; ghi trong 7 câu hỏi bổ sung để P1 xác nhận. Nhánh "lỗi nối → agent sinh lại" ở cổng 2 lấy từ thiết kế cổng của nhóm, không từ biên bản.
 
 ## Bảng TO-BE theo cổng
 
@@ -44,7 +51,7 @@ Hình theo [B §5]: TL là người chạy; kết quả của các cổng đi th
 | Công cụ (từ repo) | Luật gợi ý UTQ-01 trong báo cáo chất lượng của công cụ BA tạo sinh (`work/WS1-hoang/cong1-cong-cu/`) | Pipeline lượt xác nhận BG-09 (`work/WS6-viet/xac_nhan/`) | Chỉ dẫn trong prompt của agent (`work/WS1-hoang/y1-mo-rong/`) | Chấm mutation trên máy chính (`work/WS1-hoang/bg09-may-chinh/`) |
 | Ai chạy | TL [B §5] | TL [B §5] | TL [B §5] | TL [B §5] |
 | Ngưỡng chặn | không có (biên bản không nêu). Thiết kế hiện tại: chỉ gợi ý, không chặn (`cong1-cong-cu/README.md`) | không có (biên bản không nêu) | không có (biên bản không nêu) | không có (biên bản không nêu). Đề xuất của nhóm: cảnh báo khi có mutant sống (BAN_GIAO BG-08) |
-| Kết quả đi đâu | Ngược theo luồng review cũ: BA → BA lead → TL → review với khách hàng [B §5] | như cổng 1 [B §5] | như cổng 1 [B §5] | như cổng 1 [B §5] |
+| Kết quả đi đâu | Ngược theo luồng review cũ [B §5], vòng review tài liệu: BA → BA lead → TL → review với khách hàng [B §5] | Luồng review cũ [B §5], vòng review UT code: dev bước DD, tester, TL, khách hàng [H câu 3] | như cổng 2 | như cổng 2 |
 | Xử lý ngoại lệ | không có (biên bản không nêu) | không có (biên bản không nêu) | không có (biên bản không nêu) | không có (biên bản không nêu) |
 | Nghiệm thu của bộ phận | Có bước review của BA [B §5]; điều kiện đưa vào quy trình: khách hàng đồng ý dùng quy trình sản xuất mới [B §5] | như cổng 1 | như cổng 1 | như cổng 1 |
 | Ý kiến của bộ phận | Cả 4 cổng đều hữu ích để đánh giá chất lượng bộ UT đã sinh [B §5] | | | |
@@ -58,11 +65,12 @@ Khi chép số vào báo cáo: số của cổng 1, cổng 2 (R2b) và sửa `co
 |---|---|
 | Không có bước kiểm riêng đặc tả UT với điều kiện nghiệm thu [B §4] | Cổng 1 kiểm đặc tả trước khi sinh test, gợi ý cho người review |
 | Tin test dựa vào chạy đạt và độ phủ [B §2 câu 5] | Cổng 3, 4 kiểm thêm assertion có bị chỉnh theo code không và test đạt có bắt lỗi không |
-| Review: BA lead, TL, khách hàng [B §4] | Giữ nguyên luồng review; TL chạy bộ kiểm chứng, kết quả đi theo luồng cũ [B §5] |
+| Review tài liệu: BA lead, TL, khách hàng [B §4]; review UT code: dev bước DD, tester, TL, khách hàng [H câu 3] | Giữ nguyên hai vòng review; TL chạy bộ kiểm chứng [B §5]; cổng 1 về vòng review tài liệu, cổng 2–4 về vòng review UT code |
 | Lỗi lọt: edge case, lệch hiểu nghiệp vụ giữa module, phát hiện ở IT/ST rồi bổ sung ngược vào UT [B §2 câu 3] | Không đổi: bộ kiểm chứng kiểm từng test đơn vị, chưa nhắm tới lỗi giữa module (giới hạn). Vòng IT/ST không vẽ vào hình (Hào quyết 12/12) |
 
 ## Việc còn lại
 
 - [x] Hào duyệt các ô đã điền từ biên bản (13/12/2026).
+- [x] Sửa lệch với AS-IS bản 13/12 của Lưu (#47, rà soát sau #66): kết quả cổng 2–4 đi theo vòng review UT code [H câu 3], cổng 1 theo vòng review tài liệu (14/12/2026). Chờ P1 xác nhận qua câu hỏi bổ sung; P1 trả lời khác [H] thì sửa theo P1.
 - [ ] Nhờ Hoàng hỏi bổ sung P1 (nếu được, cùng lúc gửi gói BG-10): ngưỡng chặn và xử lý ngoại lệ của từng cổng; TL chạy cả 4 cổng hay chỉ xem kết quả. Đã gom ở [`cau_hoi_bo_sung.md`](cau_hoi_bo_sung.md) câu 1–3.
 - [x] Đối chiếu chữ dùng cho cổng với `work/WS7-duy/dong_gop.md` (BG-04, gộp #43 ngày 13/12): file đó gọi cổng theo số (cổng 1, 2, 4; "bộ kiểm chứng 4 cổng"), cổng 1 là bỏ ca UT `khong_kiem_duoc`, khớp "cổng 1 · đặc tả" ở đây; không có tên nào lệch.
