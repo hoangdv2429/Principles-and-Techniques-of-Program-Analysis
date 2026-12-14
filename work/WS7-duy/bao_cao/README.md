@@ -7,7 +7,7 @@
   - `ch3_1_3_3.md`: chương 3, mục 3.1 (bốn RQ) và 3.3 (đóng góp C1–C4); mục 3.2 do Hiền viết.
   - `ch5_3.md`: chương 5.3, kết quả RQ3.
   - `rq3_so.py`, `rq3_so.md`: P(KC | pass) và AUC cho 5.3.
-- **Trạng thái:** `ch4.md`, `ch7.md` Duy đã duyệt 14/12. `ch3_1_3_3.md`, `ch5_3.md` là nháp thô, Duy chưa duyệt.
+- **Trạng thái:** cả bốn file (`ch3_1_3_3.md`, `ch4.md`, `ch5_3.md`, `ch7.md`) Duy đã duyệt 14/12.
 - **Đầu vào:** `PLAN.md`, `EXPERIMENTS.md`, `BAN_GIAO.md`, `DECISIONS.md`, `work/WS7-duy/dong_gop.md`, `stability.md`, `aplus_vs_noise.md`, `bg09/`, `work/WS6-viet/xac_nhan/ket_qua.md`, README các thí nghiệm.
 - **Số liệu và cách chạy lại (quy tắc 10):**
   - `python3 -I work/WS7-duy/bao_cao/rq3_so.py > work/WS7-duy/bao_cao/rq3_so.md` (số chương 5.3).
