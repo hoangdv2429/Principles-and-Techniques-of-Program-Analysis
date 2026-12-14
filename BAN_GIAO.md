@@ -92,7 +92,7 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-14 | P0 | Làm sạch repo, Zenodo, tag | Lưu, Duy; Hoàng đăng Zenodo | danh sách 16/12; repo công bố một commit tối 18/12; tag 18/12; Zenodo CN 20/12 (cũ: 27/12) | – | |
 | BG-15 | P0 | Bảng đóng góp CRediT và khai báo AI | mỗi người; Duy gom | gửi Duy và Duy gom 16/12 (cũ: 24/12) | – | |
 | BG-16 | P1 | Thống nhất 9 ca mã hoá lệch | Thuỳ Anh, Hiền | 12/12 | – | Xong 08/12, gộp #30. Kappa 0,632 trước, 1,000 sau thống nhất (cao do cách tính) |
-| BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 15/12 (kiểm trên PDF) (cũ: 14/12) | – | Xong 08/12, gộp #30. Số nhóm khớp khi tính lại; số theo dự án của bài gốc (đọc từ Hình 3) chưa ai kiểm lại trên PDF  |
+| BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 15/12 (kiểm trên PDF) (cũ: 14/12) | – | **Xong 13/12.** Gộp #30 (08/12): số nhóm khớp khi tính lại. Gộp #60 (13/12): Thuỳ Anh kiểm lại số theo dự án trên ảnh Hình 3 của PDF bài gốc (`work/WS3-thuyanh/kiem_hinh3.md`), khớp số đọc từ vector, chênh tối đa 0,3 điểm (python-docx Pass 87,9%, KC 56,0%; Algorand SDK Pass 78,2%, KC 45,7%) |
 | BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | Xong 08/12: **6/45** (`work/WS7-duy/bg18_quota.py`, 3 nguồn khớp); dòng 21/11 của `DECISIONS.md` ghi 4 là sai, đã đính chính; ghi ở `EXPERIMENTS.md` |
 | BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | PR tối 16/12; phần BG-09 và BG-10 tối 18/12 (cũ: khi có lịch) | BG-11 | |
 | BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 14/12 (cũ: 15/12) | BG-06 | |
