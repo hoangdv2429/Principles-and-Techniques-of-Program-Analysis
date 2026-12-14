@@ -192,6 +192,7 @@ def lenh_bang(a):
     thieu = [i for i, r in cap.items() if not {"kc_ngoai_control", "kc_ngoai_gates"} <= set(r)]
     if thieu:
         die(f"thiếu kết quả: {thieu}")
+    Path(a.ra).parent.mkdir(parents=True, exist_ok=True)
     ghi_bang(cap.values(), a.ra)
     print(f"đã ghi {a.ra}: {len(cap)} cặp")
 
