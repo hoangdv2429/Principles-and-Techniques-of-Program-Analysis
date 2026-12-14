@@ -15,6 +15,7 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | BG-11 chương 1 | `bao_cao/ch1_1.3.md` (mục 1.3 hiện trạng có số liệu), `bao_cao/ch1_1.4.md` (mục 1.4 AS-IS: hình, bảng các bước, điểm nguồn không nêu) | 12/12/2026 | nháp, thay mục 1.3 và 1.4 trong `work/WS4-hao/bao_cao/ch1.md` khi ghép |
 | BG-11 khung Word (#48) | `bao_cao/bao_cao.docx` (khung báo cáo, đủ đề mục chương 1–8 theo bảng BG-11), `mau/kiem_quy_cach.py` (kiểm quy cách tự động) | 13/12/2026 | khung xong; ghép chương từ 15/12. Cần mở bằng Word, cập nhật field để xem mục lục và ngắt trang |
 | BG-14 (#48) | `bg14/README.md` (danh sách file còn tên và đề xuất dữ liệu tách sang Zenodo), `bg14/tim_ten.py`, `bg14/du_lieu_nang.py` và các file `.tsv` | 13/12/2026 | gửi Duy (hạn 16/12). Chỉ liệt kê, chưa sửa file gốc. AI viết script và soạn danh sách; Lưu duyệt. Thư mục `bg14/` là tài liệu nội bộ, loại khỏi bản công bố |
+| BG-10 (#54) | `bg10/tong_hop.md` (khung tổng hợp phiếu đánh giá của P1, chưa có số) | 14/12/2026 | khung xong, trễ so với hạn 14:00 14/12; Hào chép sang `work/WS4-hao/pilot/tong_hop.md`. Điền khi Hoàng chuyển phiếu (hạn phiếu 12:00 15/12). AI dựng khung theo `work/WS4-hao/pilot/phieu_danh_gia.md` và `work/WS1-hoang/bg10/quyet_dinh.md` mục 4; Lưu duyệt |
 | BG-15 | `credit_luu.md` (vai trò CRediT và khai báo AI của Lưu) | 13/12/2026 | nháp; điền các dòng "[ghi khi xong]" rồi gửi Duy (hạn 15/12 theo #48). AI soạn từ README, `DECISIONS.md` và lịch sử commit; Lưu duyệt |
 
 ## BG-11 · Chương 1, mục 1.3 và 1.4
