@@ -1,0 +1,75 @@
+# Chương 7. Thảo luận và các mối đe doạ tính hợp lệ
+
+Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp thô** (AI soạn từ tài liệu trong repo, Duy chưa duyệt từng câu). Đánh số mục là tạm.
+
+> **Ghi chú khi ghép (xoá khi ghép):** số ở 7.1 lấy từ `dong_gop.md` (sinh bởi `dong_gop_so.py`) và `bg09/kiem_chung.txt`. Số có nhãn "nguồn: …, Duy chưa tính lại" phải kiểm ở vòng BG-12, hoặc chỉ trỏ sang chương chứa số đó.
+
+## 7.1. Các kết quả nói gì khi đặt cạnh nhau
+
+**Test hỏng chủ yếu ở khâu nối, không ở oracle (RQ1).** Nhãn của benchmark ghi cả 73/73 lượt trượt là `assertion_failure`. Đọc từng ca thì 72/73 hỏng ở khâu gọi API hoặc framework; chỉ 1 ca sai giá trị kỳ vọng (phạm vi E1 hai lượt và A+, *mô tả*). Ở 72 ca đó, bước trượt là bước gọi API, nên phép kiểm của bước đó chưa được chạy. Dữ liệu vì vậy không cho biết oracle mạnh hay yếu; nó chỉ cho thấy lỗi nối che mất phần kiểm.
+
+**Thấy code giúp chủ yếu qua việc chạy được test (RQ2, C1).** Cho agent thấy code làm Pass tăng rõ ở cả hai lượt E1 (158 → 173 và 159 → 171 trên 180, McNemar p < 0,001), còn KC tăng ít hơn: từng lượt chưa đạt p < 0,05 (p = 0,096 và 0,064). Khi gộp hai lượt, KC tăng 4,7 điểm, KTC 95% [+0,6; +9,0]; đây là phân tích phụ, không định trước. Ô B-norun cho thấy lợi ích đến từ việc chạy được test: cùng thấy code nhưng không chạy được test thì Pass bằng mức che code (1 lượt, chỉ python-docx, sơ bộ).
+
+**Chỉ dẫn "kịch bản là chuẩn" tăng bắt lỗi, kèm cái giá (RQ2, C3).** Trên code có lỗi cài, E2p bắt lỗi ở 280/320 cặp so với 245/320 của E2o (+10,9 điểm, KTC [+5,4; +16,6], *theo giao thức*). Cái giá là trượt trên code đúng tăng từ 20/320 lên 25/320. Chép lỗi bằng 0 ở cả hai nhánh, nhưng nhãn chép lỗi do AI đề xuất và chỉ một người duyệt.
+
+**Pass chưa đủ để tin test bắt lỗi (RQ3).** Trong các test E1 đã đạt, khoảng một nửa đạt KC (nguồn: `results/E1/RESULTS.md`, P(KC | pass) 54,4%; Duy chưa tính lại, chương 5.3 sẽ có script). Khoảng cách Pass–KC là lý do nhóm thêm cổng 4.
+
+**Đặc tả UT một mình chưa giúp; đặc tả UT kèm bộ kiểm chứng thì có (RQ4, C4).** Trên 45 instance, chưa phát hiện A+ khác A nhiều hơn mức hai lượt cùng nhánh tự khác nhau (*sau khi xem số*). Ở lượt xác nhận BG-09 trên 38 cặp chưa dùng, quy trình cổng 2 + cổng 4 + sửa có giới hạn nâng KC_ngoài từ 15/38 lên 24/38 (+9/38). Không cặp nào kém đi. p = 0,0156 (hoán dấu theo cụm, chính xác), KTC 95% [+11,1; +36,8] điểm (*theo giao thức*; số của Việt, Duy đối chiếu độc lập và khớp). Hiệu này là của **cả quy trình**, không tách được phần của từng cổng. Nó đi kèm chi phí token của nhánh gates cao hơn control (nguồn: `ket_qua.md` mục 4; Duy không kiểm độc lập phần chi phí).
+
+Đọc chung: đặc tả tốt hơn không tự làm test bắt lỗi tốt hơn. Phần lớn thất bại nằm ở khâu nối, và khoảng cách Pass–KC chỉ thu hẹp khi có vòng phản hồi chạy test trên code thật và trên mutant. Đây là cơ sở để đề xuất bộ kiểm chứng thay vì đề xuất sửa đặc tả.
+
+## 7.2. Bài học: nhóm tự sửa kết luận RQ1 của lần báo cáo 1
+
+Ở báo cáo tiến độ lần 1, nhóm đọc nhãn `outcome` của benchmark và kết luận test của agent "khó ở oracle", vì mọi lượt trượt đều mang nhãn `assertion_failure`. Ở lần 2, đọc từng ca thì thấy gần như mọi lượt trượt hỏng ở chỗ nối test vào framework hoặc API. Riêng python-docx, 98/105 lượt trượt là một kiểu lỗi nối `context.table` của behave. Kết luận RQ1 được sửa thành "hỏng ở khâu nối" (`work/WS1-hoang/m2/dan_y_m2.md`, mục 4 và 10; con số chính thức 72/73 chốt ở BG-05).
+
+Bài học có ba ý:
+
+1. **Nhãn của benchmark là một cách nhìn, không phải sự thật.** `assertion_failure` chỉ nói chỗ test dừng, không nói vì sao. Một benchmark tốt về chấm điểm vẫn có thể cho nhãn sai về nguyên nhân.
+2. **Số đếm cần được đọc ca.** Đếm nhãn cho ra con số nhưng không cho ra lý do. Nhóm vì vậy ghép số với đọc từng ca (tam giác hoá, mục 3.2), và mọi nhãn do AI đề xuất đều có người duyệt.
+3. **Kết luận sai được sửa công khai, không xoá.** Tài liệu lần 1 giữ nguyên, kết luận mới ghi nguồn và người duyệt. Cùng cách làm này áp dụng cho các đính chính khác (ví dụ BG-18: 6/45 instance bị chặn hạn mức, không phải 4 như dòng 21/11 của `DECISIONS.md`).
+
+## 7.3. Ý nghĩa cho bộ phận
+
+Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận phát triển trên benchmark công khai, không phải kết quả triển khai tại doanh nghiệp. Với giới hạn đó, kết quả gợi ý ba điều:
+
+- Đầu tư vào khâu kiểm và sửa sau sinh (cổng 2: kiểm tĩnh và chạy thử trên code đúng; cổng 4: chấm mutation có chọn lọc) cho hiệu quả rõ hơn việc làm đặc tả UT chi tiết hơn.
+- Pass không đủ làm tiêu chí nghiệm thu test do agent sinh. Cần ít nhất một phép đo khả năng bắt lỗi, như mutation trên mẫu nhỏ.
+- Bộ kiểm chứng tốn thêm token và thời gian chấm. Bộ phận cần cân chi phí này với giá trị của lỗi bắt thêm. Đánh giá của người phát triển công cụ (BG-10) là ý kiến của một người, không đại diện cho cả bộ phận.
+
+## 7.4. Các mối đe doạ tính hợp lệ
+
+### Hợp lệ cấu trúc (construct)
+
+- **KC phụ thuộc test của lập trình viên.** KC chỉ tính mutant mà test gốc diệt được, nên test bắt được lỗi mà test gốc bỏ sót thì không được tính thêm.
+- **Mutant không phải lỗi thật.** Mutant do công cụ sinh tự động; tỷ lệ diệt mutant không đồng nghĩa với tỷ lệ bắt lỗi thật.
+- **Báo động giả và chép lỗi là đại lượng gián tiếp.** "Trượt trên code đúng" được dùng như báo động giả. Nhãn chép lỗi và nhãn nguyên nhân trượt do AI đề xuất; ở y1-mo-rong chỉ một người duyệt.
+- **Mã hoá ca UT:** đồng thuận κ = 0,632 trước thống nhất (51 ca), vừa qua ngưỡng 0,6; phần Aplus2 riêng là 0,579 (nguồn: `work/WS3-thuyanh/agreement.md`).
+
+### Hợp lệ nội tại (internal)
+
+- **A và A+ khác máy, tài khoản và ngày chạy.** Một phần chênh lệch có thể đến từ môi trường. A+ lượt 2 có 6/45 instance bị chặn hạn mức rồi sinh lại.
+- **Phân tích sau khi xem số.** Các phép so A+ với mức dao động, quan sát cổng 1, cổng 2, cổng 4 và sửa `context.table` trên dữ liệu cũ đều chọn sau khi thấy kết quả. Chúng chỉ là trần lợi ích hoặc gợi ý, không phải hiệu quả. Cổng 1 (Pass A+ 57,1% → 85,7%) là ước lượng lạc quan vì 7 instance được chọn sau khi thấy A+ kém ở đó.
+- **BG-09:**
+  - Phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S_i, nên nhánh gates thấy một phần mã bị che. Chỉ số chính chỉ tính mutant ngoài S_i, nhưng việc lộ mã vẫn là một threat.
+  - Hiệu đo được là của cả quy trình cổng + sửa + phản hồi, không tách được cho từng cổng.
+  - Hai instance bị loại đối xứng vì công cụ BA không xong trong trần lượt gọi. Quyết định này có trước phân tích cuối.
+  - Mẫu chưa dùng theo instance, không theo feature hay repo: source và feature của các instance này có thể đã xuất hiện trong thí nghiệm cũ.
+- **E2 so với E2ctrl** khác máy, tài khoản và ngày sinh. y1-mo-rong sửa điểm này: hai nhánh của mỗi lô sinh trên cùng máy, xen nhau theo thời gian (`y1-mo-rong/giao_thuc.md`; đợt `m2` chia máy theo trọn lô, `DECISIONS.md` 30/11).
+
+### Hợp lệ ngoại tại (external)
+
+- **Chỉ một model.** Các kết luận C1 và C3 mới được kiểm trên một model (gpt-6.1-sol, qua Codex 0.161.0). Một lượt với model khác (BG-22) là hướng phát triển, chưa chạy trước khi nộp (Hoàng quyết 13/12).
+- **Hai project của Req2Test-Bench** (một Python, một Java SDK) và 2 repo DevBench. Không suy rộng sang ngôn ngữ, framework hay loại hệ thống khác.
+- **Đầu vào là Gherkin.** Yêu cầu thật ở bộ phận là tài liệu văn xuôi (RF, DD) thuộc NDA, không dùng được. DevBench với PRD chỉ là bước đầu theo hướng này.
+- **Tầng bộ phận** chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật.
+
+### Hợp lệ kết luận (conclusion)
+
+- **Cỡ mẫu nhỏ.** E1 có 180 instance và KC tăng ít, nên từng lượt chưa đủ lực. A+ có 45 instance. BG-09 có 38 cặp trong 13 cụm feature, trong đó chỉ 7 cụm có chênh lệch khác 0, nên p chính xác nhỏ nhất đạt được là 2/128.
+- **Phép gộp hai lượt E1** là phân tích phụ, không định trước; không dùng nó để nói "KC tăng có ý nghĩa".
+- **Model không tất định.** Một lượt sinh là một mẫu. Nhóm đo mức dao động bằng lượt lặp (mục 4.6), nhưng chỉ có hai lượt cho mỗi nhánh.
+- **Seed và thứ tự tính.** KTC bootstrap phụ thuộc chi tiết cài đặt ở chữ số thập phân thứ ba; hai script độc lập cho BG-09 lệch 0,0017 ở cận trên do thứ tự duyệt cụm, không đổi kết luận (`work/WS7-duy/bg09/doi_chieu.md`).
+
+## Phần dùng AI
+
+Claude Code (Opus 5.5) soạn nháp chương này trên máy Duy, từ `dong_gop.md`, `EXPERIMENTS.md`, `BAN_GIAO.md` (BG-11, mục 6), `DECISIONS.md`, `ket_qua.md` của BG-09, biên bản đối chiếu và dàn ý M2. Duy cần duyệt từng câu, nhất là 7.2 (câu chữ về kết luận lần 1 phải khớp slide lần 1) và 7.3 (ý nghĩa cho bộ phận: tránh viết quá mức bằng chứng).
