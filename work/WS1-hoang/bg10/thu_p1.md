@@ -81,7 +81,7 @@ Tin 2 bản kéo sớm: dùng nguyên văn tin 2 dưới đây, chỉ đổi câ
 
 | Ngày | Việc | Kết quả |
 |---|---|---|
-| | Gửi tin 1 | |
-| | P1 trả lời 7 câu hỏi bổ sung | |
+| 14/12 | Gửi tin 1 (bản kéo sớm) | đã gửi |
+| 14/12 | P1 trả lời 7 câu hỏi bổ sung | P1 trả lời câu 1, 5, 7 (`../phong_van/bien_ban_phong_van.md` mục 8); câu 2, 3, 4, 6 Hoàng trả lời, nguồn [H] (`../phong_van/tra_loi_bo_sung_H_14-12.md`) |
 | | Gửi tin 2 kèm gói | |
 | | Nhận phiếu | |
