@@ -6,7 +6,7 @@ Mỗi slide có lời nói để đọc thành tiếng và một câu chuyển �
 
 ### Slide 1 · Hiện trạng có số liệu · 40 giây
 
-Em là Lưu. Nhóm hỏi bộ phận bốn chỉ số hiện trạng; thời gian hỏi riêng cho đặc tả UT và UT code, nên bảng có năm dòng, chép nguyên từ biên bản phỏng vấn. Chỉ hai dòng có số: công cụ đang dùng ở một dự án nội bộ, và viết đặc tả UT mất ba đến tám ngày công cho mỗi UT. Tỷ lệ ca UT bị sửa khi review chỉ là ước lượng, khoảng mười phần trăm. Thời gian viết UT code thủ công không có số, và lỗi lọt qua UT chưa được đo. Vì vậy bảng này cho biết bộ phận thấy chi phí ở đâu, nhưng chưa đủ để tính công cụ tiết kiệm được bao nhiêu.
+Em là Lưu. Nhóm hỏi bộ phận bốn chỉ số hiện trạng; thời gian hỏi riêng cho đặc tả UT và UT code, nên bảng có năm dòng, chép nguyên từ biên bản phỏng vấn. Chỉ hai dòng có số: công cụ đang dùng ở một dự án nội bộ, và viết đặc tả UT mất ba đến tám ngày công cho mỗi UT, tức mỗi feature của một module. Tỷ lệ ca UT bị sửa khi review chỉ là ước lượng, khoảng mười phần trăm; hỏi lại thì bộ phận vẫn giữ con số này. Thời gian viết UT code thủ công không có số, và lỗi lọt qua UT chưa được đo. Vì vậy bảng này cho biết bộ phận thấy chi phí ở đâu, nhưng chưa đủ để tính công cụ tiết kiệm được bao nhiêu.
 
 *Chuyển ý:* Các con số này nằm trong một quy trình cụ thể.
 
@@ -27,7 +27,8 @@ Tài liệu đi từ yêu cầu khách hàng qua BRD, SRS, thiết kế cơ bả
 | Câu hỏi | Trả lời gợi ý |
 | --- | --- |
 | Số hiện trạng có tin được không? | Đó là câu trả lời trong một buổi phỏng vấn, chủ yếu từ một người phát triển công cụ. Nhóm chép nguyên, số nào không có thì ghi "không có", không ước đoán. Loại bằng chứng: mô tả. |
-| "Mỗi UT" là đơn vị gì? | Biên bản không nói rõ là một màn hình, một module hay một tài liệu. Nhóm đã gửi câu hỏi bổ sung; tới khi có trả lời, báo cáo giữ đúng chữ của biên bản. |
+| "Mỗi UT" là đơn vị gì? | Một UT cho một feature của module. Buổi phỏng vấn chưa nói rõ; nhóm hỏi bổ sung và người được phỏng vấn trả lời ngày 14/12 (biên bản §8). |
+| Sao không có thời gian viết UT code? | Biên bản chỉ ghi "tính bằng tuần". Nhóm hỏi bổ sung nhưng người được phỏng vấn không trả lời câu này; thành viên nhóm làm tại bộ phận chỉ nói tính theo module, không có số. Nhóm không ước đoán. |
 | Hình AS-IS lấy từ đâu? | Ba nguồn: biên bản phỏng vấn, slide quy trình ở báo cáo tiến độ lần 1, và trả lời bổ sung của một thành viên nhóm đang làm tại bộ phận (cũng là người phỏng vấn). Mỗi ý trên hình ghi nguồn. |
 | Sao không vẽ vòng lỗi IT/ST? | Vòng đó nằm sau UT code, ngoài phạm vi hình; nhóm nêu bằng chữ trong chương 1. |
 | Sao dùng JDK 14? | Docker của DevEval dùng JDK 14; các repo dùng JaCoCo 0.8.7, chỉ chạy được tới JDK 16. |

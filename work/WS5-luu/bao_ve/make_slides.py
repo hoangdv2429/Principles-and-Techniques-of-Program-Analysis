@@ -273,8 +273,8 @@ def slide_current_state(prs, notes):
               "chưa đủ để tính công cụ tiết kiệm được bao nhiêu.")
     r.font.size, r.font.name, r.font.color.rgb = Pt(18), FONT, INK
     text(s, 0.6, y + 1.5, 12, 0.4,
-         "Nguồn: biên bản phỏng vấn ẩn danh, buổi 09/12/2026 (§2, §3). "
-         "Số nào biên bản không có thì ghi \"không có\", nhóm không ước đoán thêm.",
+         "Nguồn: biên bản phỏng vấn ẩn danh 09/12/2026 (§2, §3), trả lời bổ sung 14/12 (§8). "
+         "Không có số thì ghi \"không có\", nhóm không ước đoán.",
          size=12, color=SLATE)
 
 
