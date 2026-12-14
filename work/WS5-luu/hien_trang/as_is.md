@@ -5,7 +5,7 @@ Người làm: Ngô Văn Tấn Lưu · 11/12/2026, sửa 13/12/2026 theo trả l
 Nguồn, chỉ ba nguồn sau:
 - **Biên bản [B]:** `work/WS1-hoang/phong_van/bien_ban_phong_van.md` §4 và §6 (lời người được phỏng vấn, buổi 09/12/2026).
 - **Slide [S1]:** `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` slide 3, 4 và 32 (mô tả quy trình do nhóm viết ở báo cáo tiến độ lần 1, biên bản §4 dẫn tới). Đây **không phải** lời người được phỏng vấn.
-- **Trả lời bổ sung [H]:** Hoàng trả lời 4 câu Lưu hỏi về các điểm chưa rõ của hình này (tin nhắn, 13/12/2026). Câu hỏi và trả lời chép ở mục "Trả lời bổ sung" cuối file. [H] là hiểu biết nội bộ của thành viên nhóm đang làm việc tại bộ phận, cũng là người phỏng vấn; **không phải lời P1**. Biên bản đã có tiền lệ cùng loại (§3: "Hoàng xác nhận đơn vị là ngày công", 09/12). Khi P1 trả lời 7 câu hỏi bổ sung (Hoàng gửi 14/12, hạn 16/12): khớp [H] thì ghi thêm nguồn; khác [H] thì ghi cả hai, sửa hình và mục 1.4.
+- **Trả lời bổ sung [H]:** Hoàng trả lời 4 câu Lưu hỏi về các điểm chưa rõ của hình này (tin nhắn, 13/12/2026). Câu hỏi và trả lời chép ở mục "Trả lời bổ sung" cuối file. [H] là hiểu biết nội bộ của thành viên nhóm đang làm việc tại bộ phận, cũng là người phỏng vấn; **không phải lời P1**. Biên bản đã có tiền lệ cùng loại (§3: "Hoàng xác nhận đơn vị là ngày công", 09/12). P1 trả lời câu hỏi bổ sung ngày 14/12 (câu 1, 5, 7; biên bản §8). Không câu nào hỏi về 4 điểm [H] của hình này, nên hình giữ nguồn [H]; không có chỗ nào cần sửa (Lưu đối chiếu 14/12).
 
 Chỗ ba nguồn không nói thì ghi "nguồn không nêu", không tự thêm bước.
 

@@ -1,0 +1,198 @@
+# Kết quả
+
+## Kết quả RQ1
+
+
+
+RQ1: khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? Dữ liệu: E1 hai lượt, A+ (pilot và mẫu vừa), DevBench (dẫn chiếu chương 6).
+
+Số và KTC trong mục này tính bằng `python work/WS2-hien/ch5_1_so_lieu.py` (đọc `instances.jsonl` của E1/E1r2 và `fail_causes.csv`; không gọi model, không chấm lại).
+
+### Thang đo và cách gán khâu
+
+Năm khâu, xét theo bước trượt đầu tiên:
+
+1. **Sinh**: agent không sinh được test (không có tệp, hết phiên, lỗi định dạng đầu ra).
+2. **Biên dịch**: test không biên dịch được (cú pháp, kiểu).
+3. **Nối**: test biên dịch nhưng gọi sai API/framework/SDK — sai tên hoặc chữ ký, dùng thuộc tính reserved, thiếu setup, sai thứ tự side effect.
+4. **Thực thi**: test chạy nhưng lỗi môi trường, fixture, timeout, hạ tầng.
+5. **Oracle**: test chạy tới chỗ kiểm nhưng kỳ vọng sai — hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi code.
+
+Quy tắc: chỉ xét bước trượt đầu tiên; khi một ca vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ ở `work/WS2-hien/fail_causes.md` mục 2–3.
+
+### E1: Pass@1 và phân bố theo khâu
+
+E1 có 180 cặp instance, hai nhánh A (giấu code) và B (thấy code), mỗi nhánh hai lượt.
+
+| Lượt | Nhánh | Pass@1 | KTC 95% (chính xác) |
+|---|---|---:|---|
+| 1 | A | 158/180 = 87,8% | [82,1; 92,2] |
+| 1 | B | 173/180 = 96,1% | [92,2; 98,4] |
+| 2 | A | 159/180 = 88,3% | [82,7; 92,6] |
+| 2 | B | 171/180 = 95,0% | [90,7; 97,7] |
+
+Cả 59 lượt trượt của E1 đều có nhãn benchmark là `assertion_failure`: A lượt 1 là 22, B lượt 1 là 7, A lượt 2 là 21, B lượt 2 là 9. Nhưng đọc từng ca theo thang trên cho kết quả khác: **chỉ 1 ca ở khâu oracle** (hằng số datetime thiếu `tzinfo`), phần còn lại đều hỏng ở khâu nối hoặc gọi API. Không có ca nào hỏng ở khâu sinh, biên dịch hay thực thi.
+
+Ba nhóm lỗi nối chiếm phần lớn:
+
+- **Dùng `context.table` — thuộc tính reserved của behave (59 ca toàn bộ phạm vi 73, trong đó E1 có 50).** Test gán `context.table = ...` để giữ bảng giữa các bước; behave đặt lại theo từng bước nên bước sau nhận `None`, rồi gọi `.cell`, `.rows`, `.style`, `.add_row`… và trượt.
+- **Gọi `getRequestUrl()` trước `execute()` (6 ca toàn phạm vi 73, trong đó E1 có 2).** SDK ghép path hai lần; đúng ra chỉ cần `execute()` rồi đọc path ở mock server hoặc dùng `TestingUtils.verifyPathUrls`.
+- **Setter boolean với giá trị `false` vẫn thêm tham số (4 ca toàn phạm vi 73, trong đó E1 có 3).** Kỳ vọng lấy đúng từ Examples nhưng test dùng setter thay vì bỏ tham số.
+
+**Loại bằng chứng:** Pass và KTC của E1 là *theo giao thức* (E1 thiết kế trước); phân bố khâu hỏng là *mô tả* (đọc từng ca; Hiền phân loại, Thuỳ Anh rà soát 73/73).
+
+### A+ (Thuỳ Anh viết)
+
+
+Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và E1r2.
+
+| Lô | Nhánh | Pass@1 | KillComplete@1 |
+|---|---|---:|---:|
+| Mẫu vừa (45) | A lượt 1 / lượt 2 | 37/45 = 82,2% / 36/45 = 80,0% | 20/45 = 44,4% / 22/45 = 48,9% |
+| Mẫu vừa (45) | **A+** | **37/45 = 82,2%** | **23/45 = 51,1%** |
+| Mẫu vừa (45) | B lượt 1 / lượt 2 | 42/45 = 93,3% / 42/45 = 93,3% | 21/45 = 46,7% / 25/45 = 55,6% |
+| Pilot (13) | A lượt 1 / lượt 2 | 7/13 = 53,8% / 8/13 = 61,5% | 3/13 = 23,1% / 5/13 = 38,5% |
+| Pilot (13) | **A+** | **7/13 = 53,8%** | **3/13 = 23,1%** |
+
+Pass của A+ bằng A trên cả hai lô (mẫu vừa: 1 instance A+ đạt mà A lượt 1 trượt, 1 instance ngược lại) và vẫn thấp hơn B khoảng 11 điểm. So sánh KillComplete giữa A và A+ để ở chương 6.
+
+A+ có **14 lượt trượt** (pilot 6, mẫu vừa 8), cả 14 đều hỏng ở **khâu nối/gọi API** (`goi_sai_api`), không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
+
+- **Dùng `context.table` của behave (9 ca, python-docx).** Ví dụ `doc-add-table.feature:7`: test gán bảng vào `context.table`, behave đặt lại biến này về `None` ở bước sau, nên phép so `table == context.table` trượt dù bảng đã được thêm đúng.
+- **Gọi `getRequestUrl()` trước `execute()` (4 ca, algorand-sdk).** SDK ghép path hai lần.
+- **Setter boolean với `false` vẫn thêm tham số (1 ca, algorand-sdk).**
+
+**Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), cả 14 lượt A+ trượt đều dừng ở khâu **nối**; không lượt nào dừng ở sinh, biên dịch, thực thi hay oracle.
+
+**Vì sao đặc tả UT chi tiết hơn mà test vẫn hỏng ở khâu nối.** Đặc tả UT mô tả *hành vi cần kiểm* (đầu vào, kỳ vọng) chứ không nói *cách gọi framework*: trong 415 ca UT không ca nào nhắc tới `context` của behave hay `getRequestUrl()` (tìm từ khoá trên `input`, `expected`, `steps`, `precondition`); chữ "execute" chỉ xuất hiện như động từ chung ở bước ("Execute ... processing"), không nói thứ tự gọi API của SDK. Kết quả mã hoá 415 ca UT (chương 6) cho thấy 296/415 ca (71,3%) chỉ lặp lại Examples của kịch bản, tức không thêm thông tin mà agent chưa có. Ở hai feature `*_paths` của algorand-sdk, đặc tả UT còn kiểm lệch đối tượng (kịch bản kiểm đường dẫn URL, ca UT kiểm nội dung trả về), nên không giúp agent kiểm đường dẫn đúng cách; hai lượt trượt ở mẫu vừa (`v2algodclient_paths.feature:34`, `:58`) nằm đúng ở feature loại này.
+
+**Đọc kết quả.** Thêm đặc tả UT không đổi được nút chặn của RQ1: với A+ cũng như A và B, lỗi đầu tiên là nối test vào framework/API (14/14). Điều giúp được ở khâu này là cho agent thấy code hoặc cho chạy thử test (nhánh B, cổng 2), không phải mô tả hành vi chi tiết hơn.
+
+**Nguồn số.** `work/WS3-thuyanh/bao_cao/so_lieu_chuong.py` (ra `so_lieu_chuong.md` mục 1–4; khớp `work/WS2-hien/aplus_review.md`); khâu hỏng từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát, đồng ý 73/73). Loại bằng chứng: Pass và khâu hỏng là *mô tả*; A+ chạy khác máy, tài khoản, ngày so với A.
+
+### Trả lời RQ1
+
+Gộp E1 hai lượt và A+: **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API = 98,6% (KTC 95% chính xác [92,6; 99,97])**. Phạm vi: E1 hai lượt (59 ca) và A+ pilot + mẫu vừa (14 ca); người phân loại: Hiền; người rà soát độc lập: Thuỳ Anh, đồng ý 73/73 (`work/WS3-thuyanh/review_fail_causes.md`). Trên thang 5 khâu (đơn vị: ca trượt): sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1.
+
+| Phạm vi | Số ca trượt | Khâu nối/gọi API | Khâu oracle | Tỷ lệ nối |
+|---|---:|---:|---:|---:|
+| Gộp E1 (2 lượt) + A+ (pilot + mẫu vừa) | 73 | 72 | 1 | 98,6% |
+
+**Loại bằng chứng:** *mô tả* — tổng hợp E1 hai lượt và A+ (A+ chạy khác máy, tài khoản, ngày; xem 5.1.3).
+
+DevBench là case study riêng ở chương 6 (Hào), không gộp vào 72/73. Trên 52 ca UT của 2 repo (idcenter 20, java_heap 32), cả 52 ca biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT gắn với thành phần code không có (đều ở java_heap); 40 ca thực thi, 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy 12/14 ca không đạt dừng ở nối, 2/14 ở oracle — cùng hướng với 72/73 nhưng là **mô tả**, không gộp; số và cách đếm ở `work/WS4-hao/bao_cao/so_lieu.md`, chi tiết mục 6.D.3.
+
+**Đọc kết quả.** Nút chặn đầu tiên là nối test vào framework/API: 72/73 ca trượt ở khâu này. Ở 72 ca đó, bước trượt là bước gọi API nên phép kiểm của bước đó chưa được thực hiện; dữ liệu **không cho phép kết luận oracle mạnh hay yếu** — chỉ cho biết lỗi nối che mất phần kiểm ở bước đó. Nhãn benchmark ghi 100% là `assertion_failure`, nên nếu chỉ đọc nhãn sẽ kết luận sai là lỗi oracle; đọc từng ca mới thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh + sandbox).
+
+**Giới hạn.** Hai dự án (python-docx, algorand-sdk), một model (gpt-6.1-sol qua Codex), một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt, Thuỳ Anh rà soát; con số 72/73 chỉ dùng A+ mẫu vừa lượt 1 (`results/Aplus2`), lượt lặp `Aplus2r2` ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này, không khái quát cho mọi bộ sinh test.
+
+## RQ2 – Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản
+
+### Phương pháp
+
+E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar ghép cặp từng lượt. Phép gộp hai lượt và bootstrap theo feature được bổ sung sau khi xem số, không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
+
+### Kết quả E1
+
+| Chỉ số | Lượt | A | B | McNemar p |
+|---|---|---:|---:|---:|
+| Pass | 1 | 158/180 | 173/180 | <0,001 |
+| Pass | 2 | 159/180 | 171/180 | <0,001 |
+| KC | 1 | 86/180 | 94/180 | 0,096 |
+| KC | 2 | 90/180 | 99/180 | 0,064 |
+
+Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6% (+7,5 điểm %, KTC 95% [+3,5; +12,3]); KC tăng từ 48,9% lên 53,6% (+4,7 điểm %, KTC [+0,6; +9,0]). Pass tăng rõ ở cả hai lượt; KC tăng ít hơn, từng lượt chưa đạt ngưỡng p<0,05. Trên thang sinh → biên dịch → nối → thực thi → oracle, bằng chứng nổi bật ở khâu nối/thực thi, không đủ để quy lợi ích riêng cho oracle. Ô B-norun bổ sung theo giao thức, sơ bộ trên 45 instance python-docx: Pass A/B-norun/B lần lượt 84,4/84,4/94,4%; KC 46,7/40,0/55,6%. B-norun không có phiên chạy test thành công; kết quả gợi ý vai trò của khả năng chạy thử, không tách được mọi cơ chế trên toàn benchmark.
+
+### Kết quả E2
+
+| Chỉ số | Workspace có lỗi | Đối chứng | p |
+|---|---:|---:|---:|
+| Chép lỗi | 0/30 | 0/30 | 1 |
+| Diệt lỗi cài | 26/30 | 30/30 | 0,125 |
+| KC (mô tả) | 15/30 | 20/30 | — |
+
+Cả hai lượt đều pass 30/30, nên không có ca đủ điều kiện xét nhãn chép lỗi; không phát hiện khác biệt, không kết luận tỷ lệ chép lỗi bằng 0 trong tổng thể (KTC chính xác của 0/30: [0;11,6]%). Mẫu chọn lọc, khác máy, tài khoản và ngày chạy; 16/30 mutant thuộc ReturnValue. Không xác minh được agent đã đọc đúng đoạn mutant. Bốn ca mất khả năng diệt lỗi dù vẫn pass, cho thấy pass không đủ đánh giá oracle.
+
+### Kết quả mở rộng: ưu tiên kịch bản
+
+| Chỉ số | E2o | E2p |
+|---|---:|---:|
+| M1 | 245/320 | 280/320 |
+| Trượt trên code đúng | 20/320 | 25/320 |
+| M2 chép lỗi | 0/320 | 0/320 |
+
+M1 tăng 10,9 điểm % (KTC 95% [+5,4; +16,6], p=0,0007, hoán dấu hai phía theo cụm feature). Đơn vị là cặp đợt–instance, không phải 320 instance khác nhau; có 173 instance. M2 mô tả từ nhãn AI đề xuất trên gói ẩn nhánh, Hoàng duyệt; không kiểm định M2. Báo động giả theo quy ước trượt trên code đúng tăng từ 20 lên 25; không đồng nhất mọi ca trượt với sai oracle. 
+
+### Trả lời RQ2
+
+Cho thấy code đi kèm lợi ích rõ ở khả năng chạy test, nhưng lợi ích KC nhỏ hơn và không đủ tách ảnh hưởng riêng của oracle. Với code có lỗi, E2 chưa phát hiện khác biệt về chép lỗi hoặc diệt lỗi ở mẫu nhỏ; nghiên cứu mở rộng cho thấy chỉ dẫn ưu tiên kịch bản tăng M1, đồng thời cần theo dõi test trượt trên code đúng. Không suy rộng sang model khác hay lỗi thực tế chưa đo.
+
+Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong_gop.md; work/WS2-hien/e2_results.md; work/WS1-hoang/y-kien-1-2/ket_qua.md; work/WS1-hoang/y1-mo-rong/ket_qua.txt và ket_qua_m2.txt. Tái lập: so_lieu.py. Bản nháp WS6, chờ Hoàng và Duy rà soát.
+
+## Kết quả RQ3
+
+
+
+
+**RQ3:** trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm?
+
+Trên thang kết quả, RQ3 là đoạn **đạt (Pass) → bắt được lỗi (KC)**. Trong tập test đã đạt, Pass là hằng số, nên câu hỏi thực chất là: biết test đã đạt thì còn bao nhiêu khả năng nó chưa bắt lỗi, và độ phủ có báo trước được điều đó không.
+
+### Phương pháp
+
+- **Dữ liệu:** E1 hai lượt (180 instance, nhánh A và B) và A+ hai lượt (45 instance). Chỉ xét instance có `passed = true`.
+- **P(KC | pass):** số instance đạt KC chia số instance đạt.
+- **AUC:** xác suất một instance KC có độ phủ (`coverage_j`) hoặc API F1 (`api_f1`) cao hơn một instance không KC; hai giá trị bằng nhau tính 0,5; 0,5 là không dự báo được. Không tính AUC của `recall`, vì KC xảy ra đúng khi recall bằng 1, nên AUC luôn bằng 1.
+- **Mutant sống theo vùng:** với test đạt mà chưa KC, xét mutant sống có nằm trên dòng test chạy qua hay không.
+- **Loại bằng chứng:** cả mục là *mô tả*. Không có phép kiểm định định trước cho RQ3. Phần mutant sống theo vùng và cổng 4 trên dữ liệu cũ là *sau khi xem số*.
+
+### Pass chưa đủ: khoảng một nửa test đạt chưa bắt hết lỗi
+
+Table: P(KC | pass) và AUC, gộp hai project (`rq3_so.md`).
+
+| Tập | n pass | P(KC \| pass) | AUC coverage J | AUC API F1 |
+|---|---|---|---|---|
+| E1 lượt 1 / A | 158 | 86/158 (54,4%) | 0,87 | 0,85 |
+| E1 lượt 1 / B | 173 | 94/173 (54,3%) | 0,88 | 0,84 |
+| E1 lượt 2 / A | 159 | 90/159 (56,6%) | 0,87 | 0,86 |
+| E1 lượt 2 / B | 171 | 99/171 (57,9%) | 0,91 | 0,87 |
+| A+ lượt 1 | 37 | 23/37 (62,2%) | 0,81 | 0,79 |
+| A+ lượt 2 | 34 | 19/34 (55,9%) | 0,83 | 0,75 |
+
+- Ở E1, chỉ 54–58% test đã đạt diệt hết mutant mà test của lập trình viên diệt được. Mức này gần như không đổi giữa hai nhánh và hai lượt. Thấy code làm nhiều test đạt hơn (RQ2), nhưng không làm test đã đạt mạnh hơn.
+- Theo project, algorand-sdk thấp hơn python-docx ở lượt 1 (A 47,2% so với 58,1%); ở lượt 2 hai project gần nhau hơn (A 54,7% so với 57,5%). Bảng đầy đủ theo project ở `rq3_so.md`.
+- A+ nằm trong cùng khoảng (55,9–62,2%) trên mẫu nhỏ 45 instance, nên không đọc được chênh lệch so với E1.
+- Số lượt 1 khớp `results/E1/RESULTS.md`, tính độc lập bằng `rq3_so.py`.
+
+### Độ phủ dự báo KC khá tốt, nhưng cần test tham chiếu
+
+AUC của độ phủ là 0,87–0,91 ở E1, và 0,81–0,83 ở A+. AUC của API F1 thấp hơn một chút (0,75–0,87). Nghĩa là trong các test đã đạt, test chạy qua càng giống phần code mà test của lập trình viên chạy qua thì càng có khả năng KC.
+
+Hạn chế khi áp dụng: `coverage_j` là độ giống (Jaccard) giữa dòng mà test sinh ra chạy qua và dòng mà test tham chiếu chạy qua. Khi dùng thật, bộ phận thường không có test tham chiếu, nên chỉ số này không dùng trực tiếp làm cổng được. Đây là lý do cổng 4 dùng mutation trên mẫu nhỏ thay cho độ phủ.
+
+### Mutant sống chủ yếu vì test không chạy tới
+
+Với test đạt mà chưa KC ở E1 (nguồn: `work/WS1-hoang/phan-tich-ca/ket_qua.md` mục 3; Duy chưa tính lại; *sau khi xem số*):
+
+| Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
+|---|---|---|
+| python-docx | 3394/3636 (93,3%) | 242 (6,7%) |
+| algorand-sdk | 887 (68%) | 422 (32%) |
+
+- Ở python-docx, gần như mọi mutant sống nằm ở code mà test không chạy qua. Một kiểu điển hình: test tự dựng tài liệu tối giản thay vì mở tài liệu mẫu, nên không đi qua các nhánh đọc định dạng.
+- Ở algorand-sdk, gần một phần ba mutant sống nằm trên dòng test đã chạy qua mà không bị kiểm, chủ yếu là thay giá trị trả về và đảo điều kiện.
+- Vì vậy, với hai project này, test hỏng ở khâu bắt lỗi chủ yếu do **thiếu dữ liệu đầu vào và đường đi**, không chủ yếu do **thiếu assertion**. Kết luận này dựa trên phân tích ca làm sau khi xem số, nên chỉ là gợi ý.
+
+### Cổng 4 trên dữ liệu chưa dùng (BG-09)
+
+Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (`work/WS1-hoang/quan_sat/cong4.md`; Duy chưa tính lại; *sau khi xem số*).
+
+Ở lượt xác nhận BG-09 (*theo giao thức*), trên 38 cặp chưa dùng:
+
+- P(KC_ngoài | pass): control 15/33, gates 24/38.
+- Gates nâng KC_ngoài 15/38 → 24/38 (+9/38, p = 0,0156, KTC 95% [+11,1; +36,8] điểm). Không cặp nào kém đi.
+- Đây là hiệu của cả quy trình cổng 2, cổng 4 và sửa có giới hạn, không tách riêng cổng 4 (chương 6, BG-09).
+
+### Trả lời RQ3
+
+Pass không đủ để tin test bắt lỗi: trong các test đã đạt, chỉ khoảng 54–58% (E1) diệt hết mutant của test tham chiếu (*mô tả*). Độ phủ so với test tham chiếu dự báo KC khá tốt (AUC 0,87–0,91), nhưng cần test tham chiếu nên không dùng trực tiếp làm cổng. Mutant sống chủ yếu vì test không chạy tới code: 93,3% ở python-docx, 68% ở algorand-sdk (*sau khi xem số*). Một cổng chấm mutation trên mẫu nhỏ, kèm phiên sửa, đã nâng KC ngoài mẫu trên dữ liệu chưa dùng (BG-09, *theo giao thức*).

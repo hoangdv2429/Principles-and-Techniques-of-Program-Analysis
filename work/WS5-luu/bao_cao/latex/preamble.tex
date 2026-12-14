@@ -1,0 +1,117 @@
+% Quy cách theo Reference/thong-bao/HuongDanTieuLuan 2026.pdf, mục III.1.2.
+% Cấu trúc file theo template báo cáo LaTeX của Lưu (IT5408); chạy bằng XeLaTeX.
+\usepackage{iftex}
+\ifPDFTeX%
+  \PackageError{M3Report}{Hay chon XeLaTeX thay vi pdfLaTeX}{Overleaf: Settings > Compiler > XeLaTeX.}
+\fi
+
+% --- Font: Times New Roman 13 (Unicode); thiếu font thì dùng TeX Gyre Termes (cùng dáng)
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+                                ItalicFont=*-italic, BoldItalicFont=*-bolditalic]}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\renewcommand{\normalsize}{\fontsize{13pt}{15pt}\selectfont}
+\normalsize
+
+% --- Tên tiếng Việt cho các phần tự sinh
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\appendixname}{Phụ lục}
+\renewcommand{\chaptername}{Chương}
+
+% --- Trang: A4, lề trên 3,5 cm, dưới 3 cm, trái 2,5 cm, phải 2,5 cm
+\usepackage[a4paper,top=3.5cm,bottom=3cm,left=2.5cm,right=2.5cm,headheight=16pt]{geometry}
+
+% --- Đoạn: căn hai bên, cách đoạn trên 6 pt.
+% Dãn dòng 1.2 như template IT5408 (Lưu chọn 14/12); hướng dẫn IT5440 ghi 1.5 lines (≈ \setstretch{1.5})
+\usepackage{setspace}
+\setstretch{1.2}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Đề mục: tối đa 4 cấp (4.1.2.3)
+% Chương 16 đậm; mục 14 hoa đậm; tiểu mục 14 đậm; tiểu mục con 14 nghiêng
+\usepackage{titlesec}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\titleformat{\chapter}[display]
+  {\centering\fontsize{16pt}{20pt}\bfseries}
+  {\MakeUppercase{\chaptername}~\thechapter}{6pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\fontsize{14pt}{18pt}\bfseries}{\thesection}{0.6em}{\MakeUppercase}
+\titleformat{\subsection}{\fontsize{14pt}{18pt}\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\fontsize{14pt}{18pt}\itshape}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+% --- Bảng, hình: đánh số theo chương (report đã làm sẵn), căn giữa;
+% đầu đề bảng ở trên, đầu đề hình ở dưới
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{caption}
+\captionsetup{labelsep=period,labelfont=bf,font={normalsize,singlespacing},justification=centering}
+\captionsetup[table]{position=top,skip=6pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
+\newcounter{none} % bảng pandoc không đánh số
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.0}}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{chapter}
+
+% --- Danh sách, hình TikZ
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+% Ảnh do pandoc chèn: thu nhỏ cho vừa trang (lấy từ mẫu mặc định của pandoc)
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{%
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}\fi}
+\makeatother
+
+% --- Trích dẫn dạng [x,y,z]
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage{footnotehyper}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{bookmark}
+
+% --- Số trang ở giữa, phía dưới
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tiểu luận IT5440}
+\fancyhead[R]{\small Nhóm M3 · Đề tài 1TT}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% Đề mục không đánh số nhưng vẫn vào mục lục (Lời cam đoan, Danh mục...)
+\newcommand{\tieudekhongso}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}

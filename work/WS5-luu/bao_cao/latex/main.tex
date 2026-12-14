@@ -1,0 +1,36 @@
+% !TeX program = xelatex
+% Báo cáo tiểu luận IT5440, nhóm M3, đề tài 1TT. Biên dịch: python3 ghep.py
+% (ghep.py sinh gen/chN.tex từ markdown của từng người, rồi chạy latexmk -xelatex main.tex)
+\documentclass[12pt,a4paper,oneside]{report}
+\input{preamble}
+\input{info}
+\hypersetup{pdftitle={\tenDeTai},pdfauthor={Nhóm M3}}
+
+\begin{document}
+\input{phan_dau/bia}
+
+\pagenumbering{roman}
+\input{phan_dau/loi_cam_doan}
+\begingroup
+\setstretch{1.2}
+\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\endgroup
+\input{phan_dau/viet_tat}
+
+\clearpage
+\pagenumbering{arabic}
+\input{gen/chuong}
+
+\appendix
+\input{gen/phu_luc}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{unsrtnat}
+\bibliography{gen/refs}
+\end{document}

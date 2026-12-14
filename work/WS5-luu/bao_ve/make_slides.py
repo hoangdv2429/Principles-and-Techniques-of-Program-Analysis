@@ -13,6 +13,7 @@ import csv
 import re
 import shutil
 import subprocess
+from datetime import datetime
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -100,62 +101,8 @@ TIKZ = r"""
 \setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold]
 \usepackage{tikz}
 \usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc}
-\definecolor{ink}{HTML}{1F2A30}
-\definecolor{forest}{HTML}{1B4D3E}
-\definecolor{mint}{HTML}{EAF2EE}
-\definecolor{amber}{HTML}{D98E04}
-\definecolor{slate}{HTML}{5B7083}
 \begin{document}
-\noindent\begin{tikzpicture}[
-  font=\small, color=ink, node distance=0.7cm,
-  doc/.style={draw=forest, fill=mint, rounded corners=3pt, line width=0.9pt,
-              minimum width=2.4cm, minimum height=1.25cm, align=center},
-  ext/.style={doc, draw=slate, fill=white},
-  rev/.style={diamond, draw=forest, fill=white, line width=0.9pt, aspect=1.5,
-              inner sep=1pt, align=center, font=\footnotesize},
-  go/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=ink},
-  back/.style={-{Stealth[length=2mm]}, dashed, draw=slate, line width=0.8pt},
-  lbl/.style={font=\footnotesize, text=slate, fill=white, inner sep=1pt},
-]
-\node[ext] (RF) {RF\\yêu cầu\\khách hàng};
-\node[doc, right=of RF] (BRD) {BRD / SRS};
-\node[rev, right=of BRD] (R1) {Review};
-\node[doc, right=of R1] (BD) {BD\\thiết kế cơ bản};
-\node[rev, right=of BD] (R2) {Review};
-\node[doc, right=of R2] (DD) {DD +\\đặc tả UT};
-\node[rev, right=of DD] (R3) {Review};
-\node[ext, right=1.0cm of R3] (UT) {UT code\\người làm\\kết hợp AI};
-\node[rev, right=of UT, draw=slate] (R4) {Review\\UT code};
-\node[below=0.15cm of R4, font=\footnotesize, text=slate, align=center]
-  {dev bước DD, tester,\\TL, khách hàng};
-
-\draw[go] (RF) -- (BRD);
-\draw[go] (BRD) -- (R1);
-\draw[go] (R1) -- node[lbl, above=1pt] {đạt} (BD);
-\draw[go] (BD) -- (R2);
-\draw[go] (R2) -- node[lbl, above=1pt] {đạt} (DD);
-\draw[go] (DD) -- (R3);
-\draw[go] (R3) -- node[lbl, above=1pt] {đạt} (UT);
-\draw[go] (UT) -- (R4);
-
-% returned to the step just done (below)
-\foreach \r/\d in {R1/BRD, R2/BD, R3/DD}
-  \draw[back] (\r.south) to[out=-110, in=-70, looseness=1.1] (\d.south);
-\node[lbl, below=0.55cm of BD] {trả lại};
-
-% returned further back, depending on impact (above)
-\draw[back] (R2.north) -- ++(0,1.0) -| ([xshift=-3mm]BRD.north);
-\draw[back] (R3.north) -- ++(0,1.5) -| ([xshift=-3mm]BD.north);
-\node[lbl, above=1.55cm of R2] {hoặc lùi xa hơn, tuỳ mức ảnh hưởng};
-
-% the gap between UT spec and UT code
-\coordinate (gap) at ($(R3.east)!0.5!(UT.west)$);
-\fill[amber] (gap) circle (2.2pt);
-\node[draw=amber, line width=0.9pt, rounded corners=3pt, text=ink, align=center,
-      font=\footnotesize, below=1.35cm of gap, xshift=-1.2cm] (note)
-  {không có bước kiểm riêng đặc tả UT\\so với điều kiện nghiệm thu};
-\draw[amber, line width=0.9pt] (note.north -| gap) -- (gap);
-\end{tikzpicture}
+\noindent\input{../../hien_trang/as_is.tikz}
 \end{document}
 """
 
@@ -273,8 +220,8 @@ def slide_current_state(prs, notes):
               "chưa đủ để tính công cụ tiết kiệm được bao nhiêu.")
     r.font.size, r.font.name, r.font.color.rgb = Pt(18), FONT, INK
     text(s, 0.6, y + 1.5, 12, 0.4,
-         "Nguồn: biên bản phỏng vấn ẩn danh, buổi 09/12/2026 (§2, §3). "
-         "Số nào biên bản không có thì ghi \"không có\", nhóm không ước đoán thêm.",
+         "Nguồn: biên bản phỏng vấn ẩn danh 09/12/2026 (§2, §3), trả lời bổ sung 14/12 (§8). "
+         "Không có số thì ghi \"không có\", nhóm không ước đoán.",
          size=12, color=SLATE)
 
 
@@ -368,6 +315,13 @@ def main():
     slide_current_state(prs, notes)
     slide_as_is(prs, notes, png)
     slide_devbench(prs, notes)
+    # python-pptx giữ metadata của mẫu mặc định (người sửa cuối là tác giả thư viện): đặt lại
+    cp = prs.core_properties
+    cp.author = cp.last_modified_by = "Ngô Văn Tấn Lưu"
+    cp.title = "Nhóm M3 · Đề tài 1TT · Slide bảo vệ (hiện trạng, AS-IS, DevBench)"
+    cp.comments = cp.subject = cp.keywords = cp.category = ""
+    cp.created = cp.modified = datetime.now()
+    cp.revision = 1
     prs.save(OUT)
     print(f"wrote {OUT.relative_to(WS5)} ({len(prs.slides)} slides), figure {png.relative_to(WS5)}")
 

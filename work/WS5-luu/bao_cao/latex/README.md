@@ -1,0 +1,59 @@
+# BG-11 · Bản báo cáo ghép bằng LaTeX
+
+Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-11 và issue #48.
+
+**Đổi từ Word sang LaTeX:** Hoàng đồng ý ngày 14/12/2026 (tin nhắn với Lưu). Hướng dẫn tiểu luận cho phép LaTeX ("Winword hoặc tương đương trong Latex", mục III.1.2). Khung Word cũ (`../bao_cao.docx`, `../../mau/`) giữ nguyên, không dùng nữa.
+
+## Sản phẩm
+
+| File | Nội dung |
+|---|---|
+| `main.pdf` | Bản ghép mới nhất |
+| `main.tex`, `preamble.tex`, `info.tex`, `phan_dau/` | Khung báo cáo: bìa, lời cam đoan, mục lục, danh mục bảng, hình, từ viết tắt, các chương, phụ lục, tài liệu tham khảo. Cấu trúc file theo template LaTeX Lưu đã dùng ở môn IT5408 |
+| `ghep.py` | Ghép markdown của từng người thành `gen/chN.tex`, kiểm, rồi chạy `latexmk` |
+| `loc.lua` | Bộ lọc pandoc: cho xuống dòng trong tên file dài, bỏ link tới file trong repo |
+| `gen/` | Do `ghep.py` sinh, không sửa tay: `chN.md` (markdown đã ghép), `chN.tex`, `canh_bao.md` (danh sách chỗ lệch để báo người viết), bản sao `refs.bib` của Hiền và hình AS-IS |
+
+## Quy cách đã cài (hướng dẫn tiểu luận, mục III.1)
+
+| Quy cách | Ở đâu |
+|---|---|
+| Times New Roman 13; cách đoạn trên 6 pt; căn hai bên | `preamble.tex` (máy không có Times New Roman thì dùng TeX Gyre Termes, cùng dáng chữ) |
+| Dãn dòng: **1.2 như template IT5408, không phải 1,5 lines như hướng dẫn** (Lưu chọn 14/12) | `preamble.tex`, dòng `\setstretch{1.2}`; đổi thành `1.5` nếu cần đúng hướng dẫn |
+| A4; lề trên 3,5 cm, dưới 3 cm, trái 2,5 cm, phải 2,5 cm | `preamble.tex`, gói `geometry` |
+| Chương 16 đậm; mục 14 hoa đậm; tiểu mục 14 đậm; tiểu mục con 14 nghiêng; tối đa 4 cấp (4.1.2.3) | `preamble.tex`, gói `titlesec` |
+| Số trang ở giữa, phía dưới; phần đầu đánh i, ii, iii; nội dung đánh từ 1 | `preamble.tex` (`fancyhdr`), `main.tex` |
+| Bảng, hình đánh số theo chương; đầu đề bảng ở trên, hình ở dưới; căn giữa | `preamble.tex` (`caption`); `ghep.py` đổi dòng `*Bảng X.Y. ...*` thành đầu đề thật |
+| Trích dẫn dạng [x,y,z] | `natbib` với `refs.bib` của Hiền |
+| Bố cục: bìa, cam đoan, mục lục, danh mục bảng, hình, từ viết tắt, nội dung, phụ lục, tài liệu tham khảo | `main.tex` |
+
+## Chạy lại
+
+Cần pandoc (≥ 3), XeLaTeX, latexmk, bibtex. Kéo `main` mới nhất trước, vì script đọc chương từ thư mục của từng người trong bản đang checkout.
+
+```bash
+python3 work/WS5-luu/bao_cao/latex/ghep.py            # ghép, kiểm, ra main.pdf
+python3 work/WS5-luu/bao_cao/latex/ghep.py --no-pdf   # chỉ ghép và kiểm
+```
+
+Thứ tự chương và file nguồn nằm ở danh sách `CHUONG` đầu `ghep.py`. Thư mục `latex/` tự đủ, nên có thể nén cả thư mục, tải lên Overleaf và chọn XeLaTeX.
+
+## Cho người viết chương
+
+- Viết markdown như cũ trong thư mục của mình. Không đánh số đề mục, bảng, hình bằng tay cũng được: LaTeX tự đánh. Nếu đã đánh thì `ghep.py` bỏ số ở đề mục, còn số bảng, hình khác số tự động thì ghi vào `gen/canh_bao.md`.
+- Đầu đề bảng: một dòng `*Bảng X.Y. Tên bảng*` ngay trên bảng. Bảng không có đầu đề sẽ bị báo.
+- Trích dẫn: `\cite{khoa}` với khoá trong `work/WS2-hien/refs.bib`.
+- Script tự bỏ: tiêu đề cấp 1 của file, dòng "Người viết ...", khối ghi chú "xoá khi ghép", và các mục "Phần dùng AI", "Nguồn số". Phần dùng AI đi vào mục CRediT (BG-15).
+
+## Dùng AI
+
+AI (Claude Code) viết `ghep.py`, `loc.lua` và khung LaTeX theo template IT5408 và hướng dẫn tiểu luận. Lưu kiểm bản PDF.
+
+## Known gaps / deferred
+
+- Dãn dòng 1.2 (khoảng 18 pt) thấp hơn "1.5 lines" của hướng dẫn (khoảng 22,5 pt). Nếu giảng viên soi quy cách thì đổi `\setstretch{1.2}` thành `1.5`; báo cáo dài thêm khoảng 15 trang.
+
+- Hình 1.1 (AS-IS) vẽ một hàng ngang nên bị thu nhỏ cho vừa khổ dọc; chữ trong hình nhỏ hơn cỡ 13 mà hướng dẫn yêu cầu. Cần vẽ lại thành hai hàng nếu giảng viên soi.
+- Danh mục tài liệu theo kiểu `unsrtnat` (ghi "and", liệt kê đủ tác giả), chưa đúng mẫu "và cộng sự" của hướng dẫn. TeX Live bản basic trên máy không có `IEEEtran.bst`.
+- Chưa có phép kiểm quy cách trên PDF như `kiem_quy_cach.py` của bản Word; `ghep.py` mới kiểm cấu trúc đề mục, đầu đề bảng, số bảng, tên cấm, trích dẫn và dòng tràn lề.
+- Chương 8 (Hoàng) và mục BG-10 (Hào) chưa có file, đang để chỗ trống.
