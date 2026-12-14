@@ -47,6 +47,29 @@ Phương án không chọn: (a) bỏ BG-10 ngay, chỉ ghi kế hoạch: mất p
 
 Chỉ Hoàng liên hệ P1 (`BAN_GIAO.md` mục 2). Không đưa tên P1, tên công ty hay tên công cụ vào repo (quy tắc 9).
 
+## 3b. Kéo sớm về T2 14/12 (Hoàng quyết 14/12)
+
+Lý do: máy chính đã chấm xong toàn bộ BG-09 (50/50 request, rc=0, đủ receipt; #77, #79 gộp 14/12, đủ 38/38 cặp). Script kiểm chứng của Duy đã chạy đủ 38/38 cặp (#80). Theo lịch BG-09, `ket_qua.md` đến hạn trong nửa ngày sau lô cuối chấm, tức trong ngày 14/12. Thầy chấm lần 2 hôm nay nên BG-09 và gói BG-10 làm xong trong ngày.
+
+Thứ tự công việc và hai điều kiện cứng ở mục 1 giữ nguyên: quy tắc chọn ca đã có trên `main` (`8bfcb8e`, gộp qua #76), gói lấy số nguyên từ `ket_qua.md`.
+
+| Khi (14/12) | Việc | Ai |
+|---|---|---|
+| **trước 12:00** | Gửi P1 **tin 1** (bản 14/12 trong `thu_p1.md`): báo gói gửi tối nay, xin phiếu trước 12:00 T3 15/12; 7 câu hỏi bổ sung hạn tối T3 15/12 | Hoàng |
+| trước 12:00 | Báo Hào định dạng tệp kết quả từng cặp (chỉ định dạng, không số) | Việt |
+| trước 14:00 | `chon_ca.py`, chạy thử trên dữ liệu giả; khung `goi/` | Hào |
+| trước 14:00 | Khung `tong_hop.md` | Lưu |
+| **trước 15:00** | `ket_qua.md` (số chính, KTC, báo động giả, chi phí) lên PR; Duy kiểm nhánh, gộp | Việt, Duy |
+| trước 16:30 | Đối chiếu với `kiem_chung.py`, ghi biên bản đối chiếu vào `ket_qua.md` | Duy |
+| ngay khi `ket_qua.md` lên `main`, trước 17:30 | Chạy `chon_ca.py`, điền gói | Hào |
+| 17:30–18:00 | Kiểm phần kỹ thuật của gói | Việt |
+| **trước 19:00** | Gửi P1 **tin 2** kèm gói và phiếu | Hoàng |
+| **T3 15/12, 12:00** | Hạn nhận phiếu; Lưu tổng hợp, Hào viết đoạn BG-10 chương 6 trong chiều 15/12 | P1 → Hoàng, Lưu, Hào |
+
+- Mốc dự phòng ở mục 3 (12:00 18/12) **giữ nguyên**: P1 không trả lời kịp 15/12 thì vẫn chờ tới 10:00 18/12; quá 12:00 18/12 thì dùng câu dự phòng ở mục 4.
+- Việc nào trễ quá 2 giờ so với bảng trên thì người làm comment ngay vào #54; lịch 17–18/12 ở mục 3 là phương án lùi.
+- Đã gửi tin 1 trước khi có số; tin 2 chỉ gửi khi gói đã được Việt kiểm.
+
 ## 4. Cách viết trong báo cáo
 
 **Có phiếu:** "Đánh giá của người dùng bộ phận trên benchmark công khai: một người phát triển công cụ ở bộ phận xem [n] ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến của một người, không khái quát cho cả bộ phận." Kèm điểm L1–L4 và trích ý chính M1–M3. Loại bằng chứng: *mô tả*.
