@@ -9,7 +9,7 @@ Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-1
 | `slides.pptx` | 3 slide 16:9: (1) hiện trạng có số liệu (Bảng 1.1), (2) hình AS-IS và 3 điểm chính, (3) dữ liệu nền DevBench. Lời nói nằm trong ghi chú của từng slide |
 | `loi_noi.md` | Lời nói cho từng slide (khoảng 1 phút 50), câu chuyển ý, câu hỏi có thể gặp |
 | `make_slides.py` | Sinh `slides.pptx` và hình AS-IS. Không có số nào gõ tay |
-| `gen/as_is.tex`, `gen/as_is.png` | Hình AS-IS (TikZ), do `make_slides.py` sinh |
+| `gen/as_is.tex`, `gen/as_is.png` | Hình AS-IS, do `make_slides.py` sinh từ `../hien_trang/as_is.tikz` (dùng chung với báo cáo LaTeX) |
 
 ## Đầu vào
 
