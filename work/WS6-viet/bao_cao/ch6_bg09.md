@@ -6,7 +6,7 @@ Từ quan sát hậu nghiệm trên dữ liệu cũ, nhóm đóng băng giao th�
 
 Chỉ số chính KC_ngoài đòi hỏi pass và diệt hết mutant trong effective pool trừ mẫu feedback; lỗi test tính 0, outcome hạ tầng chưa xác định không được tự tính 0. Kiểm định hoán dấu hai phía theo cụm feature; KTC 95% bootstrap cụm phân tầng theo project, 10.000 lần. Hai instance thuộc feature BA chạm trần bị loại đối xứng theo quyết định đã duyệt; mẫu cuối 38 cặp. Hai call recovery lỗi ở feature khác bị cách ly, vẫn tính chi phí vật lý; ngoại lệ ngân sách hợp lệ đã được duyệt. 
 
-### Kết quả
+### Kết quả – cải thiện quan sát được
 
 | Chỉ số | Control | Gates |
 |---|---:|---:|
@@ -15,14 +15,16 @@ Chỉ số chính KC_ngoài đòi hỏi pass và diệt hết mutant trong effec
 | KC_ngoài (chính) | 15/38 | 24/38 |
 | Recall ngoài mẫu trên test pass | 82,35% (n=33) | 97,05% (n=38) |
 
-Hiệu KC_ngoài +23,68 điểm % (9 cải thiện, 29 giữ nguyên, không suy giảm), p=0,015625, KTC 95% [+11,11; +36,84]. Duy kiểm chứng độc lập, khớp số chính; cận trên bootstrap 36,67 khi duyệt cụm theo thứ tự khác, tái lập 36,84 khi sắp tên như Việt. Giữ số Việt, không đổi kết luận.
+Hiệu KC_ngoài +23,68 điểm % (9 cải thiện, 29 giữ nguyên, không suy giảm), p=0,015625, KTC 95% [+11,11; +36,84]. Duy kiểm chứng độc lập, khớp số chính; cận trên bootstrap 36,67 khi duyệt cụm theo thứ tự khác, tái lập 36,84 khi sắp tên như Việt. Giữ số Việt, không đổi kết luận. KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo project. Cùng với Pass tăng từ 33/38 lên 38/38 và recall ngoài mẫu tăng từ 82,35% lên 97,05% trên các test pass, kết quả cho thấy lợi ích của quy trình không giới hạn ở mẫu mutant được dùng làm feedback.
 
-Trên thang sinh → nối → thực thi → oracle, G2 xử lý lỗi nối/thực thi (6 test trượt ban đầu); G4 hướng tới thiếu kiểm tra hành vi (15 cảnh báo trước sửa, 2 ở candidate cuối). Đây không phải phép phân rã nhân quả hiệu ứng. Cảnh báo tĩnh ban đầu 2/38, cả hai nằm trong 6 lỗi runtime. FPR benchmark trên candidate cuối 0/24 ở gates là hệ quả định nghĩa pool; FPR trước sửa và FDR hợp đồng chưa đủ dữ liệu/nhãn, giữ NA. Không quảng bá độ đúng nghiệp vụ.
+Trên thang sinh → nối → thực thi → oracle, G2 xử lý lỗi nối/thực thi (6 test trượt ban đầu); G4 hướng tới thiếu kiểm tra hành vi (cảnh báo G4 giảm từ 15/38 trước sửa xuống 2/38 ở candidate cuối, cùng mẫu mutant). Đây không phải phép phân rã nhân quả hiệu ứng. Cảnh báo tĩnh ban đầu 2/38, cả hai nằm trong 6 lỗi runtime. FPR benchmark trên candidate cuối 0/24 ở gates là hệ quả định nghĩa pool; FPR trước sửa và FDR hợp đồng chưa đủ dữ liệu/nhãn, giữ NA. Không quảng bá độ đúng nghiệp vụ.
+
+### Chi phí và giới hạn
 
 Chi phí model quan sát control 5.539.572 token, gates 9.026.788 (+63% xấp xỉ), còn một session gates thiếu token; BA dùng chung 4.170.233 token quan sát, không tính hai lần, hai dòng lỗi ghi 0 chưa chứng minh không tiêu token. Thời gian full evaluation 3.664,65 s và 4.754,50 s; thêm 6.814,42 s chạy cổng theo receipt. Đây không phải wall-clock toàn lượt.
 
 ### Trả lời phần RQ4 về bộ kiểm chứng
 
-Có bằng chứng cải thiện KC_ngoài với quy trình G2/G4 + sửa + feedback trên mẫu xác nhận, kèm tăng chi phí. Không quy hiệu quả riêng cho G2 hoặc G4; diff mutation làm lộ một phần code cho gates. Chưa chứng minh hiệu quả trên module doanh nghiệp, chỉ một model và hai project. BG-10 đánh giá khả năng áp dụng riêng, không suy diễn kết quả phiếu trước khi có.
+Có bằng chứng cải thiện KC_ngoài với quy trình G2/G4 + sửa + feedback trên mẫu xác nhận, đồng thời Pass và recall quan sát cải thiện; đánh đổi là token sinh/sửa quan sát cao hơn khoảng 63% và thêm thời gian chạy cổng. Không quy hiệu quả riêng cho G2 hoặc G4; diff mutation làm lộ một phần code cho gates. Chưa chứng minh hiệu quả trên module doanh nghiệp, chỉ một model và hai project. BG-10 đánh giá khả năng áp dụng riêng, không suy diễn kết quả phiếu trước khi có.
 
 Nguồn: ../xac_nhan/giao_thuc.md, ../xac_nhan/ket_qua.md; biên bản đối chiếu WS7. Tái lập: ../xac_nhan/analyze_final.py. Bản nháp WS6, chờ rà soát BG-12.

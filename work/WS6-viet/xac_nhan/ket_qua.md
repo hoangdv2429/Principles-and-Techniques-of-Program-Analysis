@@ -1,6 +1,6 @@
 # BG-09 — Kết quả lượt xác nhận bộ cổng G2/G4
 
-**Người phụ trách:** Trần Tuấn Việt (WS6). **Ngày:** 14/12/2026. **Trạng thái:** kết quả của Việt, chờ Duy kiểm chứng độc lập và Hoàng duyệt. AI hỗ trợ đọc receipt, viết script, tính toán và soạn tài liệu; Việt chịu trách nhiệm rà soát trước khi nộp.
+**Người phụ trách:** Trần Tuấn Việt (WS6). **Ngày:** 14/12/2026. **Trạng thái:** kết quả của Việt, Duy đã kiểm chứng độc lập; bổ sung diễn giải theo yêu cầu Hoàng, chờ duyệt cuối. AI hỗ trợ đọc receipt, viết script, tính toán và soạn tài liệu; Việt chịu trách nhiệm rà soát trước khi nộp.
 
 ## 1. Thiết kế và phạm vi
 
@@ -69,12 +69,20 @@ Các thời gian là tổng thời lượng receipt, không phải thời gian n
 
 ## 5. Deviation, giới hạn và diễn giải
 
+### Cải thiện quan sát được
+
+Trên 38 cặp, KC_ngoài tăng từ 15/38 lên 24/38 (+23,68 điểm phần trăm): 9 cặp tốt hơn, 0 kém đi, 29 không đổi; p = 0,015625, KTC 95% [+11,11; +36,84] điểm phần trăm. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu trung bình trên các test pass tăng từ 82,35% (n=33) lên 97,05% (n=38). KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo project. Trong nhánh gates, cảnh báo G4 giảm từ 15/38 trước sửa xuống 2/38 trên candidate cuối, trên cùng mẫu mutant đã khóa. Các số này cho thấy lợi ích của toàn quy trình kiểm/sửa đối với khả năng chạy và bắt lỗi ngoài mẫu, không chỉ việc sửa để vượt qua mẫu feedback.
+
+### Giới hạn và chi phí
+
 - Loại hai instance đối xứng do BA cap, từ 40 xuống 38; đã được Hoàng duyệt và công bố trước phân tích cuối. Held-out theo instance, không phải theo feature hoặc repo.
 - Gối đầu đã được duyệt 10/12 tại comment 7578243997; không xem như lịch tuần tự ban đầu. Chỉ một worker model, giữ nguyên model và cấu hình.
 - Một retry lỗi provider capacity ở python-docx-b01 gates, không lấy phiên tốt hơn, giữ log và chi phí; token phiên lỗi thiếu.
 - Feature v2indexerclient_paths có 22 lượt BA vật lý. Hai lượt 04–05 bị cách ly do lỗi recovery, không dùng output; [quyết định 11/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7609862099), [quyết định cập nhật 12/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7622784995) cho phép 20 lượt hợp lệ, giữ toàn bộ chi phí vật lý (hai lượt cách ly 83456 token). Không thay mẫu sau kết quả, không reset quota.
 - Chỉ một model và hai project; 13 cụm feature, không suy rộng sang công cụ, repo hoặc môi trường doanh nghiệp khác. Mutant ngoài mẫu không đồng nghĩa chưa từng xuất hiện trong huấn luyện/historical corpus. Feedback mutation làm lộ một phần mã cho gates; đo hiệu ứng toàn quy trình G2/G4 + repair + feedback và chi phí, không tách đóng góp nhân quả của mỗi thành phần.
 - Kết quả có ý nghĩa thống kê theo giao thức nhưng không phải bằng chứng hiệu quả triển khai doanh nghiệp; còn cần đánh giá chi phí và nhãn nghiệp vụ. Kết quả phục vụ RQ3/RQ4 và C4.
+
+Tóm lại, quy trình G2/G4 kèm sửa và feedback cải thiện KC_ngoài theo phép kiểm định viết trước, đồng thời cải thiện Pass và recall quan sát; đánh đổi là tổng token sinh/sửa quan sát cao hơn khoảng 63% (còn một phiên thiếu token) cùng chi phí chạy cổng. Đây là bằng chứng tích cực trên benchmark, chưa phải xác nhận hiệu quả triển khai tại bộ phận.
 
 ## 6. Tái lập và bàn giao
 

@@ -8,5 +8,6 @@
 
 - Cùng UT, control sinh một lần; gates kiểm/sửa G2 và G4; 38 cặp.
 - KC_ngoài 15→24/38 (+23,68 điểm %, KTC 95% [+11,11; +36,84], p=0,015625); Duy kiểm độc lập.
-- Pass 33→38/38; token quan sát 5,54→9,03 triệu, thiếu một session gates; FDR nghiệp vụ NA.
+- 9 cặp cải thiện, 0 suy giảm; cả hai project tăng (7→12/20 và 8→12/18). Pass 33→38/38; recall ngoài mẫu trên test pass 82,35%→97,05%; cảnh báo G4 trước sửa→cuối 15→2/38.
+- Đánh đổi: token sinh/sửa quan sát 5,54→9,03 triệu (cao hơn khoảng 63%), thiếu một session gates; FDR nghiệp vụ NA.
 - Hiệu ứng toàn quy trình, không tách từng cổng; chưa chứng minh hiệu quả doanh nghiệp.
