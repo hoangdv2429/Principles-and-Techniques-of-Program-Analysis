@@ -1,6 +1,6 @@
 # Chương 4. Thiết kế thực nghiệm chung
 
-Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp thô** (AI soạn từ tài liệu trong repo, Duy chưa duyệt từng câu). Đánh số mục và bảng là tạm.
+Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp, Duy đã duyệt 14/12** (AI soạn từ tài liệu trong repo). Đánh số mục và bảng là tạm.
 
 > **Ghi chú khi ghép (xoá khi ghép):** số trong chương này lấy từ script của Duy (`dong_gop_so.py`, `stability.py`, `aplus_vs_noise.py`, `bg09/kiem_chung.py`) hoặc là thông số thiết kế (cỡ mẫu, seed, commit). Các chỗ ghi "nguồn: …, Duy chưa tính lại" phải kiểm ở vòng BG-12 hoặc bỏ.
 

@@ -1,6 +1,6 @@
 # Chương 7. Thảo luận và các mối đe doạ tính hợp lệ
 
-Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp thô** (AI soạn từ tài liệu trong repo, Duy chưa duyệt từng câu). Đánh số mục là tạm.
+Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp, Duy đã duyệt 14/12** (AI soạn từ tài liệu trong repo). Đánh số mục là tạm.
 
 > **Ghi chú khi ghép (xoá khi ghép):** số ở 7.1 lấy từ `dong_gop.md` (sinh bởi `dong_gop_so.py`) và `bg09/kiem_chung.txt`. Số có nhãn "nguồn: …, Duy chưa tính lại" phải kiểm ở vòng BG-12, hoặc chỉ trỏ sang chương chứa số đó.
 
@@ -12,7 +12,7 @@ Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp t
 
 **Chỉ dẫn "kịch bản là chuẩn" tăng bắt lỗi, kèm cái giá (RQ2, C3).** Trên code có lỗi cài, E2p bắt lỗi ở 280/320 cặp so với 245/320 của E2o (+10,9 điểm, KTC [+5,4; +16,6], *theo giao thức*). Cái giá là trượt trên code đúng tăng từ 20/320 lên 25/320. Chép lỗi bằng 0 ở cả hai nhánh, nhưng nhãn chép lỗi do AI đề xuất và chỉ một người duyệt.
 
-**Pass chưa đủ để tin test bắt lỗi (RQ3).** Trong các test E1 đã đạt, khoảng một nửa đạt KC (nguồn: `results/E1/RESULTS.md`, P(KC | pass) 54,4%; Duy chưa tính lại, chương 5.3 sẽ có script). Khoảng cách Pass–KC là lý do nhóm thêm cổng 4.
+**Pass chưa đủ để tin test bắt lỗi (RQ3).** Trong các test E1 đã đạt, khoảng một nửa đạt KC (P(KC | pass) 54–58% ở E1, `rq3_so.py`, chương 5.3). Khoảng cách Pass–KC là lý do nhóm thêm cổng 4.
 
 **Đặc tả UT một mình chưa giúp; đặc tả UT kèm bộ kiểm chứng thì có (RQ4, C4).** Trên 45 instance, chưa phát hiện A+ khác A nhiều hơn mức hai lượt cùng nhánh tự khác nhau (*sau khi xem số*). Ở lượt xác nhận BG-09 trên 38 cặp chưa dùng, quy trình cổng 2 + cổng 4 + sửa có giới hạn nâng KC_ngoài từ 15/38 lên 24/38 (+9/38). Không cặp nào kém đi. p = 0,0156 (hoán dấu theo cụm, chính xác), KTC 95% [+11,1; +36,8] điểm (*theo giao thức*; số của Việt, Duy đối chiếu độc lập và khớp). Hiệu này là của **cả quy trình**, không tách được phần của từng cổng. Nó đi kèm chi phí token của nhánh gates cao hơn control (nguồn: `ket_qua.md` mục 4; Duy không kiểm độc lập phần chi phí).
 
