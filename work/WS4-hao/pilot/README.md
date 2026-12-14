@@ -15,7 +15,7 @@
 | [`chon_ca.py`](chon_ca.py) | Áp quy tắc chọn ca; có lệnh sinh dữ liệu giả để thử | chạy thử trên dữ liệu giả 14/12 (`1c4038f`), rồi trên kết quả thật |
 | [`dung_goi.py`](dung_goi.py) | Dựng tệp số liệu và tệp từng ca của gói | 14/12 |
 | [`goi/`](goi/README.md) | Gói gửi P1: giải thích, số tổng hợp, 2 ca (N1, N3) | chờ Việt kiểm |
-| `tong_hop.md` | Lưu tổng hợp phiếu trả lời | chưa có |
+| [`tong_hop.md`](tong_hop.md) | Lưu tổng hợp phiếu trả lời | khung của Lưu (PR #89, 14/12), Hào chép sang; chưa có phiếu |
 
 ## Gói gửi P1 (theo BG-10)
 
