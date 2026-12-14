@@ -2,10 +2,7 @@
 
 Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026, rà soát dữ kiện 09/12/2026, thêm bảng thang kết quả và đối chiếu Req2Test-Bench 12/12/2026 · AI (Claude Code) soạn nháp theo yêu cầu của Hào; Hào duyệt từng câu và chịu trách nhiệm bản cuối.
 
-> **Ghi chú cho người điều phối (xoá khi ghép):**
-> 1. `PLAN.md` mục 5 (BG-01) và `EXPERIMENTS.md` (dòng DevBench) xếp DevBench vào **RQ1**, là case study bổ sung; bảng chương (BAN_GIAO BG-11) vẫn giao phần DevBench cho **chương 6**. Bản nháp viết để dùng được cả hai chỗ: mục 6.D.3 có tô đoạn trên thang RQ1, chương 5.1 trích được; mục 6.D.4 nối sang RQ4. Cần Duy chốt đặt ở chương 5.1 hay giữ ở chương 6.
-> 2. Loại bằng chứng: *mô tả*, khớp `EXPERIMENTS.md` (08/12). Riêng gợi ý luật ở mục 6.D.4 là *sau khi xem số*. Đề nghị Duy thêm `work/WS4-hao/bao_cao/so_lieu.md` vào cột đầu ra của dòng DevBench.
-> 3. Mọi con số lấy từ [`so_lieu.md`](so_lieu.md), sinh bởi [`so_lieu.py`](so_lieu.py). Đánh số mục, bảng ở đây là tạm (6.D = phần DevBench).
+*Đặt ở chương 6, phần 6.D (Duy chốt 14/12, #47). Loại bằng chứng: **mô tả** (`EXPERIMENTS.md`); riêng gợi ý luật ở mục 6.D.4 là **sau khi xem số**. Mọi con số lấy từ [`so_lieu.md`](so_lieu.md), sinh bởi [`so_lieu.py`](so_lieu.py).*
 
 ## 6.D.1 Mục đích
 
