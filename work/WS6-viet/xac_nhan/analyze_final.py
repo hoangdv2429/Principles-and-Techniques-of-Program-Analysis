@@ -153,7 +153,16 @@ def main(cost_export=None):
     def ba(rs):
         return {"calls":len(rs),"status":dict(Counter(r["status"] for r in rs)),**{k:{"observed":sum(int(r[k]) for r in rs if r[k].isdigit()),"missing":sum(not r[k].isdigit() for r in rs)} for k in ("secs","in_tokens","out_tokens")}}
     out["BA"] = ba(ledger)
+    out["BA"]["failed_zero_token_rows"] = sum(r["status"] != "ok" and r["in_tokens"] == r["out_tokens"] == "0" for r in ledger)
     out["BA_excluded_feature"] = ba([r for r in ledger if r["label"].startswith("algorand-sdk--v2algodclient_responses/")])
+    cost_rows = list(csv.DictReader((HERE/"model_cost_observed.csv").open()))
+    published = defaultdict(Counter)
+    for row in cost_rows:
+        c = published[row["arm"]+"_"+row["stage"]]
+        for k in ("sessions","missing_token_sessions","input_tokens","output_tokens","cached_input_tokens","total_tokens"):
+            c[k] += int(row[k])
+        c["session_seconds"] += float(row["session_seconds"])
+    out["model_cost_observed"] = dict(published)
     if cost_export:
         import re
         seen = set()
@@ -178,6 +187,9 @@ def main(cost_export=None):
                     c[k] += usage[k]
             c["session_seconds"] += (datetime.fromisoformat(s["last_timestamp"])-datetime.fromisoformat(s["first_timestamp"])).total_seconds()
         require({k:v["sessions"] for k,v in costs.items()} == {"control_initial":38,"gates_initial":39,"gates_g2":6,"gates_g4":15}, "session counts")
+        for key, c in costs.items():
+            require(all(c[k] == published[key][k] for k in ("sessions","missing_token_sessions","input_tokens","output_tokens","cached_input_tokens","total_tokens")), "cost ledger mismatch")
+            require(abs(c["session_seconds"] - published[key]["session_seconds"]) < 0.01, "cost duration mismatch")
         out["model_cost_observed"] = dict(costs)
     print(json.dumps(out,ensure_ascii=False,indent=2))
 if __name__ == "__main__":
