@@ -28,6 +28,7 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `bao_cao/ch5_1.md`, `bao_cao/ch6.md` | BG-11 | 12/12 | Nháp; Thuỳ Anh duyệt (hạn nháp 16/12) |
 | `bao_cao/so_lieu_chuong.py`, `bao_cao/so_lieu_chuong.md` | BG-11 | 12/12 | Xong |
 | `kiem_hinh3.py`, `kiem_hinh3.md` | BG-17 | 13/12 | Xong: đo lại cột Codex/Sol trên ảnh Hình 3 (trang 13), khớp số đọc từ vector, chênh ≤ 0,3 điểm |
+| `bao_ve/` (`slides.pptx`, `loi_noi.md`, `make_data.py`, `make_slides.js`) | BG-19 | 14/12 | Nháp 3 slide và lời nói khoảng 1 phút 30 giây; PR hạn tối 16/12 |
 | `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
 | `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
