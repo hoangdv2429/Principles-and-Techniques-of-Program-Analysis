@@ -4,6 +4,17 @@ Chép nguyên từ `work/WS6-viet/xac_nhan/ket_qua.md` (Việt, 14/12/2026; Duy 
 
 Loại bằng chứng: **theo giao thức** cho chỉ số chính KC_ngoài (hiệu, p, KTC); **mô tả** cho mọi số còn lại (giao thức BG-08 mục 6).
 
+## Giới hạn và diễn giải (ket_qua.md mục 5)
+
+- Loại hai instance đối xứng do BA cap, từ 40 xuống 38; đã được Hoàng duyệt và công bố trước phân tích cuối. Held-out theo instance, không phải theo feature hoặc repo.
+- Gối đầu đã được duyệt 10/12 tại comment 7578243997; không xem như lịch tuần tự ban đầu. Chỉ một worker model, giữ nguyên model và cấu hình.
+- Một retry lỗi provider capacity ở python-docx-b01 gates, không lấy phiên tốt hơn, giữ log và chi phí; token phiên lỗi thiếu.
+- Feature v2indexerclient_paths có 22 lượt BA vật lý. Hai lượt 04–05 bị cách ly do lỗi recovery, không dùng output; [quyết định 11/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7609862099), [quyết định cập nhật 12/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/38#issuecomment-7622784995) cho phép 20 lượt hợp lệ, giữ toàn bộ chi phí vật lý (hai lượt cách ly 83456 token). Không thay mẫu sau kết quả, không reset quota.
+- Chỉ một model và hai project; 13 cụm feature, không suy rộng sang công cụ, repo hoặc môi trường doanh nghiệp khác. Mutant ngoài mẫu không đồng nghĩa chưa từng xuất hiện trong huấn luyện/historical corpus. Feedback mutation làm lộ một phần mã cho gates; đo hiệu ứng toàn quy trình G2/G4 + repair + feedback và chi phí, không tách đóng góp nhân quả của mỗi thành phần.
+- Kết quả có ý nghĩa thống kê theo giao thức nhưng không phải bằng chứng hiệu quả triển khai doanh nghiệp; còn cần đánh giá chi phí và nhãn nghiệp vụ. Kết quả phục vụ RQ3/RQ4 và C4.
+
+
+## Bảng chi tiết (ket_qua.md mục 2–4)
 
 ### 2. Chỉ số chính
 
@@ -35,6 +46,8 @@ G4 trước sửa G4 (sau G2 nếu có): 15/38 cảnh báo, 38/38 mẫu có kế
 | FPR benchmark trước sửa G4 | NA | NA |
 | FDR theo hợp đồng scenario | NA | NA |
 
+FPR benchmark trước sửa ở gates không tính được vì chỉ có slice G4 trước sửa, không có full outcomes tương ứng. Không lấy full outcomes của candidate đã sửa thay thế. Số 0 của FPR cuối là hệ quả của định nghĩa và tính nhất quán của pool, không chứng minh độ đúng nghiệp vụ. Chưa có nhãn hợp đồng được người phụ trách duyệt; 15 cảnh báo gates trước sửa chưa được duyệt theo hợp đồng; không tính FDR, FPR hay độ nhạy nghiệp vụ. Các số trên candidate cuối là mô tả, không phải kiểm định độc lập về hiệu lực cảnh báo.
+
 ### 4. Chi phí
 
 
@@ -47,6 +60,8 @@ G4 trước sửa G4 (sau G2 nếu có): 15/38 cảnh báo, 38/38 mẫu có kế
 | Gates tổng | 60 | 1 | 8900304 | 126484 | 7008640 | 9026788 | 3615,499 |
 
 Gates có tổng token quan sát cao hơn control khoảng 63%; do một phiên lỗi capacity không có token_count, tổng chính xác gates là NA (không coi phiên thiếu là 0). Chi phí retry đã bao gồm ở stage initial. Thời gian session tổng control 33,97 phút, gates 60,26 phút. Không quy thành tiền hoặc % quota. Chưa có số wall-clock từng lô, thời gian chờ quota hoặc tĩnh tách riêng đã kiểm đầy đủ, giữ NA.
+
+BA dùng chung: 206 dòng ledger vật lý (204 ok, 2 rc=1 ghi 0 input/output, không chứng minh không tiêu token), tổng thời gian 9647 s (160,78 phút), input ghi nhận 3784573, output 385660, tổng quan sát 4170233. Cached BA chưa có ở TSV. Hai lượt lỗi không có token thực được xác nhận nên tổng chính xác BA là NA. Không cộng BA hai lần; nếu phân bổ đều, mỗi nhánh chịu một nửa chi phí quan sát chung. Feature BA bị loại tiêu 20 lượt theo checkpoint; ledger ghi 336492 input, 31816 output (368308 token quan sát), 1084 s; chi phí này vẫn nằm trong tổng BA. 
 
 | Chi phí máy chính, từ receipt_full | Control | Gates |
 |---|---:|---:|

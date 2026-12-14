@@ -4,6 +4,13 @@
 - **Nhóm:** N3: cả hai không đạt KC_ngoài, gates còn cảnh báo cổng 4. Nhóm có **2** ca trên 38 cặp; ca này được chọn theo quy tắc ghi trước khi có kết quả (SHA256(`BG10|<instance_id>`) nhỏ nhất trong nhóm), không chọn tay.
 - **Kết quả cuối (KC_ngoài: test diệt mọi mutant ngoài mẫu cổng 4):** sinh một lần KHÔNG đạt; qua cổng KHÔNG đạt; cảnh báo cổng 4 trên test cuối của nhánh qua cổng: CÒN.
 
+**Lưu ý khi đọc**
+
+- KC_ngoài tính trên các mutant **ngoài mẫu feedback**: phiên sửa không nhận diff hay kết quả của các mutant này. Không có nghĩa là model chưa từng thấy đoạn mã đó.
+- "Cảnh báo" của cổng 4 là theo benchmark: còn mutant sống trong 10 mutant đã khoá. Chưa xác định mutant sống có làm sai hợp đồng của kịch bản hay không (chưa có nhãn hợp đồng được duyệt).
+- Hiệu đo được là của cả quy trình (cổng, một lượt sửa, thông tin mutant), không tách riêng từng cổng.
+- "Báo đúng" ở nhóm này nghĩa là đúng theo benchmark (mutant vẫn sống), không phải đã chứng minh test bỏ sót một vi phạm hợp đồng.
+
 ## 1. Kịch bản (Gherkin)
 
 ```gherkin
@@ -53,9 +60,9 @@ Công cụ viết từ file feature, không xem mã. Hai nhánh nhận cùng đ�
 
 - Kiểm tĩnh (heuristic): không cảnh báo.
 - **Cổng 2, test lần đầu:** chạy kịch bản và mọi dòng Examples trên mã đúng: **pass** (không có bước trượt).
-- **Cổng 4, test sau cổng 2:** chạy 10 mutant đã khoá: diệt **9**, sống **1** → CẢNH BÁO.
+- **Cổng 4, test lần đầu (đã qua cổng 2, không phải sửa):** chạy 10 mutant đã khoá: diệt **9**, sống **1** → CẢNH BÁO.
 
-  Mutant sống (đây là phần báo cáo cổng 4 gửi cho phiên sửa):
+  Mutant sống (báo cáo cổng 4 gửi cho phiên sửa, một lần):
 
   - `src/docx/enum/base.py` dòng 66, phép ReturnValue:
 
@@ -69,7 +76,7 @@ Công cụ viết từ file feature, không xem mã. Hai nhánh nhận cùng đ�
 - **Cổng 2, sau sửa theo cổng 4:** chạy kịch bản và mọi dòng Examples trên mã đúng: **pass** (không có bước trượt).
 - **Cổng 4, sau sửa theo cổng 4 (cùng 10 mutant):** chạy 10 mutant đã khoá: diệt **9**, sống **1** → CẢNH BÁO.
 
-  Mutant sống (đây là phần báo cáo cổng 4 gửi cho phiên sửa):
+  Mutant còn sống sau lần sửa (kết quả kiểm lại; theo giao thức không có thêm phiên sửa):
 
   - `src/docx/enum/base.py` dòng 66, phép ReturnValue:
 

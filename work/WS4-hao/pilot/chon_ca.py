@@ -98,7 +98,8 @@ def ghi_bang(rows, path):
 
 
 def chon(rows):
-    co_nhan = any(r["canh_bao_gia_hop_dong"] is not None for r in rows)
+    da_duyet = sum(r["canh_bao_gia_hop_dong"] is not None for r in rows)
+    co_nhan = da_duyet > 0
     ket = []
     for ma, dk, y in NHOM:
         thanh_vien = sorted((r["instance_id"] for r in rows if ma in thuoc_nhom(r)), key=khoa)
@@ -108,6 +109,10 @@ def chon(rows):
         if ma == "N4" and not co_nhan:
             muc["so_ca"] = None
             muc["ghi_chu"] = "chưa có nhãn hợp đồng scenario được duyệt: không xác định được nhóm"
+        elif ma == "N4" and da_duyet < len(rows):
+            # Nhãn chưa đủ (review Việt #85): không đọc số đếm thành tổng số cảnh báo giả.
+            muc["ghi_chu"] = (f"nhãn chưa đủ: {da_duyet} cặp đã duyệt, {len(rows) - da_duyet} chưa duyệt; "
+                              "số ca chỉ đếm trên cặp đã duyệt")
         elif not thanh_vien:
             muc["ghi_chu"] = "không có ca"
         ket.append(muc)
@@ -128,6 +133,8 @@ def lenh_chon(a):
         ca = f"`{m['ca_chon']}`" if m["ca_chon"] else m.get("ghi_chu", "không có ca")
         if m["so_ca"] is None:
             ca = m["ghi_chu"]
+        elif m["ca_chon"] and m.get("ghi_chu"):
+            ca += f" ({m['ghi_chu']})"
         lines.append(f"| {m['nhom']} | {m['dieu_kien']} | {so} | {ca} |")
     (out / "chon_ca.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

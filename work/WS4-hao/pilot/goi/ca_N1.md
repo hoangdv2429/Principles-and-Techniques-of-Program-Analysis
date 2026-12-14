@@ -4,6 +4,13 @@
 - **Nhóm:** N1: gates đạt KC_ngoài, control không. Nhóm có **9** ca trên 38 cặp; ca này được chọn theo quy tắc ghi trước khi có kết quả (SHA256(`BG10|<instance_id>`) nhỏ nhất trong nhóm), không chọn tay.
 - **Kết quả cuối (KC_ngoài: test diệt mọi mutant ngoài mẫu cổng 4):** sinh một lần KHÔNG đạt; qua cổng ĐẠT; cảnh báo cổng 4 trên test cuối của nhánh qua cổng: không.
 
+**Lưu ý khi đọc**
+
+- KC_ngoài tính trên các mutant **ngoài mẫu feedback**: phiên sửa không nhận diff hay kết quả của các mutant này. Không có nghĩa là model chưa từng thấy đoạn mã đó.
+- "Cảnh báo" của cổng 4 là theo benchmark: còn mutant sống trong 10 mutant đã khoá. Chưa xác định mutant sống có làm sai hợp đồng của kịch bản hay không (chưa có nhãn hợp đồng được duyệt).
+- Hiệu đo được là của cả quy trình (cổng, một lượt sửa, thông tin mutant), không tách riêng từng cổng.
+- Ở ca này, bản sửa đổi cách dựng dữ liệu thử (mở file DOCX và lấy font của style, thay cho dựng phần tử XML trực tiếp), và nhiều mutant sống lúc đầu nằm trên đường đọc package và style. KC_ngoài tăng có thể đến từ đường thực thi rộng hơn; điều đó không tự chứng minh assertion kiểm nghiệp vụ chặt hơn.
+
 ## 1. Kịch bản (Gherkin)
 
 ```gherkin
@@ -32,7 +39,7 @@ Công cụ viết từ file feature, không xem mã. Hai nhánh nhận cùng đ�
 - **Cổng 2, test lần đầu:** chạy kịch bản và mọi dòng Examples trên mã đúng: **pass** (không có bước trượt).
 - **Cổng 4, test lần đầu:** chạy 10 mutant đã khoá: diệt **2**, sống **8** → CẢNH BÁO.
 
-  Mutant sống (đây là phần báo cáo cổng 4 gửi cho phiên sửa):
+  Mutant sống (báo cáo cổng 4 gửi cho phiên sửa, một lần):
 
   - `src/docx/opc/package.py` dòng 137, phép ReturnValue:
 
