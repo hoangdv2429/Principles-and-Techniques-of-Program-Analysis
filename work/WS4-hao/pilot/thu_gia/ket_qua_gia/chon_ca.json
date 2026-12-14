@@ -1,0 +1,40 @@
+{
+  "nguon": "work/WS4-hao/pilot/thu_gia/cap_gia.tsv",
+  "nguon_sha256": "ba08ec5d97df17e66b8ab37703040d74c7b6de18ef5cad48ed9e48303ddc7ec1",
+  "so_cap": 38,
+  "quy_tac": "work/WS4-hao/pilot/README.md (commit 8bfcb8e)",
+  "nhom": [
+    {
+      "nhom": "N1",
+      "dieu_kien": "gates đạt KC_ngoài, control không",
+      "cho_p1_thay": "cổng giúp",
+      "so_ca": 7,
+      "ca_chon": "proj-a/features/gia_0.feature:16",
+      "khoa_sha256": "0d1eff0de2606756feb1ff4b3fe6f09150bc419346f6eefa46f70397e6ee830f"
+    },
+    {
+      "nhom": "N2",
+      "dieu_kien": "control đạt KC_ngoài, gates không",
+      "cho_p1_thay": "cổng không giúp hoặc làm hại",
+      "so_ca": 10,
+      "ca_chon": "proj-a/features/gia_1.feature:29",
+      "khoa_sha256": "146bd145d2034a029b5d8cdb6ad270ab20d42d2516448cc9ff3da6ab862dd1cf"
+    },
+    {
+      "nhom": "N3",
+      "dieu_kien": "cả hai không đạt KC_ngoài, gates còn cảnh báo cổng 4",
+      "cho_p1_thay": "cổng báo đúng nhưng sửa chưa được",
+      "so_ca": 6,
+      "ca_chon": "proj-a/features/gia_5.feature:21",
+      "khoa_sha256": "10fd4d0ba57f2ecf3fd21e9fe70fb425d1d2ae9788521e378669e2690634fbec"
+    },
+    {
+      "nhom": "N4",
+      "dieu_kien": "cảnh báo giả của cổng 4 theo hợp đồng scenario (giao thức BG-08 mục 5, định nghĩa 2; nhãn Việt đã duyệt)",
+      "cho_p1_thay": "cái giá của cổng 4",
+      "so_ca": 12,
+      "ca_chon": "proj-b/features/gia_4.feature:26",
+      "khoa_sha256": "01421456eab54dfc34cc5074a77aeacf3ca3bde8de2bc74f0b79c8754c29ce12"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Số cặp: 38
+
+| Nhóm | Điều kiện | Số ca trong nhóm | Ca minh hoạ |
+|---|---|---:|---|
+| N1 | gates đạt KC_ngoài, control không | 7 | `proj-a/features/gia_0.feature:16` |
+| N2 | control đạt KC_ngoài, gates không | 10 | `proj-a/features/gia_1.feature:29` |
+| N3 | cả hai không đạt KC_ngoài, gates còn cảnh báo cổng 4 | 6 | `proj-a/features/gia_5.feature:21` |
+| N4 | cảnh báo giả của cổng 4 theo hợp đồng scenario (giao thức BG-08 mục 5, định nghĩa 2; nhãn Việt đã duyệt) | 12 | `proj-b/features/gia_4.feature:26` |
