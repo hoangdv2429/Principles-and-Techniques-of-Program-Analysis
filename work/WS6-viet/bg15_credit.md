@@ -4,7 +4,7 @@ Bản nháp 14/12/2026, Việt cần tự xác nhận trước khi Duy tổng h�
 
 | Vai trò | Bằng chứng |
 |---|---|
-| Methodology | Rà soát E2 trước chạy; đề xuất giữ mẫu E2 thăm dò; thiết kế giao thức BG-08, lấy mẫu held-out và chỉ số KC_ngoài, dưới duyệt Hoàng |
+| Methodology | Rà soát thiết kế E2 sau khi lô đã chạy, không dẫn tới sửa thiết kế; đề xuất giữ mẫu E2 cho mục tiêu thăm dò (Hoàng chốt 21/11 trong `DECISIONS.md`); thiết kế giao thức BG-08, lấy mẫu held-out và chỉ số KC_ngoài, dưới duyệt Hoàng |
 | Software | Script kiểm dữ liệu E2, BG-08, pipeline BG-09, resume/checkpoint và script phân tích cuối trong WS6 |
 | Investigation | Máy thứ hai: sinh Aplus2r2, E2, BA DevBench, phần m2 y1-mo-rong; thực hiện BG-09, bàn giao request; máy chính chấm mutation, không nhận phần đó |
 | Data curation | Metadata và log WS6, mẫu/manifest BG-08, bảng chi phí BG-09 đã lọc |
