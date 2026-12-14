@@ -26,6 +26,7 @@ def main():
         t=Path(tmp)
         dst=t/"work/WS1-hoang/y-kien-1-2"
         shutil.copytree(ROOT/"work/WS1-hoang/y-kien-1-2",dst)
+        shutil.copy2(ROOT/"AGENTS.md",t/"AGENTS.md")
         (t/"results").symlink_to(ROOT/"results",target_is_directory=True)
         subprocess.run([sys.executable,"-B",str(dst/"tinh_y_kien_2.py")],cwd=dst,check=True)
 
