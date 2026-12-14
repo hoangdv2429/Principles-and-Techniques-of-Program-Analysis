@@ -4,7 +4,33 @@ Hoàng gửi qua kênh anh vẫn dùng với P1. Trong repo không ghi tên P1, 
 
 ---
 
-## Tin 1 · gửi T2 14/12
+## Tin 1 · bản kéo sớm, gửi T2 14/12 trước 12:00 (Hoàng quyết 14/12, dùng bản này)
+
+> Chào [anh/chị],
+>
+> Cảm ơn [anh/chị] đã nhận lời phỏng vấn hôm 09/12 và ký biên bản xác nhận cho đề tài. Em xin phép nhờ thêm hai việc nhỏ trước khi nhóm nộp báo cáo ngày 19/12:
+>
+> **1. Bảy câu hỏi bổ sung cho phần hiện trạng** (trả lời ngắn được, ước lượng thô cũng được; câu nào không có số thì ghi "không có"). Nếu [anh/chị] trả lời được trước **tối thứ Ba 15/12** thì nhóm kịp đưa vào chương 1:
+>
+> 1. Với mỗi cổng kiểm tra, khi nào nên chặn (không cho đi tiếp), khi nào chỉ cảnh báo?
+> 2. Khi cổng báo sai, hoặc người dùng không đồng ý với cảnh báo, thì xử lý thế nào (ai quyết định bỏ qua, có ghi lại không)?
+> 3. Trưởng nhóm tự chạy các cổng, hay cổng chạy tự động và trưởng nhóm chỉ xem kết quả?
+> 4. Thời gian chờ và số token như thế nào là chấp nhận được, dù chỉ ước lượng?
+> 5. "3–8 ngày công cho mỗi UT": một UT ở đây là một màn hình, một module hay một tài liệu đặc tả UT?
+> 6. Viết UT code thủ công thường mất khoảng bao lâu (theo màn hình hoặc module)?
+> 7. Tỷ lệ ca UT bị sửa khi review là "khoảng 10%" hay "thường dưới 10%"?
+>
+> **2. Một phiếu đánh giá ngắn, em gửi tối nay (14/12).** Nhóm vừa chạy xong lượt xác nhận bộ kiểm chứng trên hai repo mã nguồn mở (không dùng dữ liệu hay mã của bộ phận). Tối nay em sẽ gửi [anh/chị] một gói nhỏ: tối đa 4 ca tiêu biểu và số tổng hợp, kèm phiếu 4 câu chấm điểm 1–5 và 3 câu hỏi mở. Em ước khoảng 30–45 phút. Nếu được, em xin nhận lại phiếu **trước 12:00 trưa thứ Ba 15/12**; nếu [anh/chị] bận thì muộn nhất **10:00 sáng thứ Sáu 18/12** vẫn kịp. Nếu không tiện, [anh/chị] báo em để nhóm ghi phần này là kế hoạch, không sao ạ.
+>
+> Ý kiến của [anh/chị] sẽ được ghi ẩn danh, là ý kiến của một người, không đại diện cho bộ phận.
+>
+> Em cảm ơn [anh/chị].
+
+Tin 2 bản kéo sớm: dùng nguyên văn tin 2 dưới đây, chỉ đổi câu hạn thành "Em xin phép nhận phiếu **trước 12:00 trưa mai (15/12)**; nếu [anh/chị] bận thì muộn nhất 10:00 sáng thứ Sáu 18/12."
+
+---
+
+## Tin 1 · bản gốc 13/12 (thay bằng bản kéo sớm ở trên, giữ để tra cứu)
 
 > Chào [anh/chị],
 >
