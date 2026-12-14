@@ -1,6 +1,6 @@
 # Nghiên cứu liên quan (TASK WS2, Việc 1; BG-01)
 
-Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01), 10/12/2026 (BG-06), 12/12/2026 (ghép 6 bài Thuỳ Anh).
+Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01), 10/12/2026 (BG-06), 12/12/2026 (ghép 6 bài Thuỳ Anh), 13/12/2026 (đọc lại [10], [14], [16]).
 
 Trạng thái: **bản hợp nhất** — thay cho `related_work_draft.md` (đã bỏ ngày 07/12/2026). File gồm bản viết (mục 1–4), bảng đối chiếu RQ (mục 5) và danh mục bài kèm nguồn kiểm chứng (phụ lục A).
 
@@ -134,13 +134,12 @@ Hai benchmark đề tài dùng (`PLAN.md` mục 2).
 - [x] **[7] Alagarsamy et al. (JSS 230, 2025)** — `alagarsamy2025enhancing`, doi:10.1016/j.jss.2025.112531, arXiv:2402.11910. Nguồn tóm tắt: abstract arXiv.
   - Đóng góp: tinh chỉnh GPT-3.5 và thiết kế prompt cho bài toán sinh test từ văn bản yêu cầu (bối cảnh TDD); trên năm dự án mã nguồn mở đạt 78,5% đúng cú pháp, 67,09% khớp yêu cầu, 61,7% code coverage.
   - Liên hệ: cùng hướng "yêu cầu → test" với đề tài, nhưng đo bằng độ khớp yêu cầu và coverage, không đo khả năng diệt mutant.
-- [x] **[10] Navarro, Ibarra (IST 189, 2026)** — `navarro2026automatic`, doi:10.1016/j.infsof.2025.107929, không có arXiv. Nguồn tóm tắt: paper (đã đối chiếu lại PDF 12/12/2026).
-  - Đóng góp: nghiên cứu ánh xạ hệ thống theo phương pháp của Petersen trên 5 cơ sở dữ liệu. Từ 1.262 bài, nhóm tác giả chọn 61 nghiên cứu sơ cấp (2004–2024) về sinh test case bằng NLP, kể cả các bài có dùng LLM ở một bước, và trả lời 16 câu hỏi chủ đề cùng 4 câu hỏi thư mục học. Kết quả chính:
-    - Kỹ thuật NLP hay dùng nhất là gán nhãn từ loại, phân tích phụ thuộc và tách từ; công cụ hay dùng nhất là Stanford CoreNLP, NLTK, spaCy.
-    - Đầu vào chủ yếu là yêu cầu viết bằng ngôn ngữ tự nhiên. Phần lớn cách tiếp cận chỉ tự động hoá ở mức trung bình.
-    - Chỉ 9/61 bài dùng kỹ thuật thiết kế test (giá trị biên, phân hoạch tương đương, chuyển trạng thái, bảng quyết định).
-    - Các bài dùng LLM phần lớn được đánh giá trên dự án học thuật (9/13).
-  - Liên hệ: đặt đề tài trong hướng sinh test từ yêu cầu và cho thấy khoảng trống mà đề tài nhắm tới. Chỉ số hay được báo cáo nhất là precision, mà bài định nghĩa là tỷ lệ test case đúng cú pháp; độ phủ hay đo nhất là độ phủ yêu cầu. Mutation score chỉ xuất hiện ở 6 bài. Đề tài đo bằng khả năng diệt mutant (KillComplete) trên dự án thật, nên đo được điều mà các chỉ số này không đo.
+- [x] **[10] Navarro, Ibarra (IST 189, 2026)** — `navarro2026automatic`, doi:10.1016/j.infsof.2025.107929, không có arXiv. Nguồn tóm tắt: **toàn văn PDF**, đọc lại và viết lại 13/12/2026.
+  - Phương pháp: ánh xạ hệ thống theo Petersen trên 5 cơ sở dữ liệu (Scopus, Science Direct, IEEE Xplore, ACM DL, Web of Science); 1.262 bài ban đầu, chọn 61 nghiên cứu sơ cấp (2004–2024); trả lời 16 câu hỏi chủ đề và 4 câu hỏi thư mục học (bibliometric).
+  - Kết quả chính: 26% bài ở tạp chí, 74% ở hội nghị; số bài tạp chí tăng từ 2022. Kỹ thuật NLP hay dùng nhất là POS tagging, dependency parsing và tokenization; công cụ hay dùng nhất là Stanford CoreNLP (10 bài), NLTK (6), spaCy (4). Đầu vào chủ yếu là yêu cầu ngôn ngữ tự nhiên và hình thức, user story, use case; phần lớn cách tiếp cận chỉ tự động hoá mức trung bình.
+  - Kết quả định lượng: chỉ 9/61 bài dùng kỹ thuật thiết kế test (giá trị biên 4 bài, phân hoạch tương đương, chuyển trạng thái, bảng quyết định); 40/61 bài báo ít nhất một metric, 31 bài báo precision — định nghĩa là tỷ lệ test case đúng cú pháp, 22 bài đạt 80–100%; độ phủ được báo nhiều nhất là độ phủ yêu cầu và độ phủ dòng; mutation score chỉ có 6 bài. Trong 13 bài dùng LLM, 9 bài đánh giá trên dự án học thuật.
+  - Liên hệ: RQ1 — cho thấy phần lớn nghiên cứu yêu cầu → test đo cú pháp/precision/coverage, ít đo khả năng bắt lỗi; đề tài đo bằng KillComplete trên dự án thật.
+  - Ghi chú: bài ánh xạ hệ thống, số là số đếm chứ không phải quan hệ nhân quả; precision ở đây là "test đúng cú pháp", không phải oracle đúng.
 
 - [x] **[11] Fischbach et al. (JSS 197, 2023)** — `fischbach2023automatic`, doi:10.1016/j.jss.2022.111549, arXiv:2202.00932. Nguồn tóm tắt: abstract arXiv.
   - Đóng góp: CiRA trích các câu điều kiện trong yêu cầu không hình thức để sinh tập test nghiệm thu tối thiểu; case study với ba đối tác công nghiệp, 71,8% trong 578 test viết tay sinh được tự động, và tìm thêm 80 test bị bỏ sót.
@@ -157,12 +156,12 @@ Hai benchmark đề tài dùng (`PLAN.md` mục 2).
 
 ## Nhóm 5. Độ đủ của test: coverage và mutation
 
-- [x] **[14] Schwartz et al. (JSS 144, 2018)** — `schwartz2018investigating`, doi:10.1016/j.jss.2018.06.024, không có arXiv. Nguồn tóm tắt: paper (đã đối chiếu lại PDF 12/12/2026).
-  - Đóng góp: tác giả xét xem loại lỗi có giải thích được vì sao các nghiên cứu cho kết quả trái ngược về quan hệ giữa độ phủ code và khả năng tìm lỗi hay không. Dữ liệu là 10 chương trình Java mã nguồn mở có bộ JUnit do lập trình viên viết, độ phủ câu lệnh ≥ 80%. Tác giả dùng MuJava với 45 toán tử đột biến (19 truyền thống, 26 mức lớp), sinh 163.919 mutant, mỗi mutant chỉ có một lỗi. Hồi quy và phần dư studentized cho thấy:
-    - AORB (thay toán tử số học) và ROR (thay toán tử quan hệ) bị diệt nhiều hơn kỳ vọng.
-    - AOIS (chèn `++`/`--`), AODU (xoá toán tử một ngôi), PCI (chèn ép kiểu) và EAM (gọi nhầm getter) bị diệt ít hơn kỳ vọng.
-    - Ba trong bốn loại khó diệt đều làm sai trạng thái bên trong bằng một giá trị sai. Tác giả kết luận là độ phủ chỉ cho thấy code đã chạy qua; muốn bắt được lỗi thì oracle phải kiểm đủ kỹ, nên phải xét độ phủ và độ mạnh của oracle cùng nhau.
-  - Liên hệ: cơ sở trực tiếp cho RQ3 (Pass và độ phủ có dự báo được KillComplete không). Bài cho thấy bộ test đạt độ phủ cao vẫn bỏ sót lỗi khi assertion không kiểm giá trị bị thay đổi, đúng khoảng cách giữa Pass và KillComplete mà đề tài đo. Bài cũng cho thấy tỷ lệ diệt khác nhau rõ theo loại mutant, nên đề tài có lý do để tách kết quả theo loại mutant (E2, mục 5.4 của giao thức). Lưu ý là toán tử của MuJava khác toán tử mutant của benchmark, nên không so trực tiếp từng loại được.
+- [x] **[14] Schwartz et al. (JSS 144, 2018)** — `schwartz2018investigating`, doi:10.1016/j.jss.2018.06.024, không có arXiv. Nguồn tóm tắt: **toàn văn PDF**, đọc lại và viết lại 13/12/2026.
+  - Phương pháp: 10 chương trình Java mã nguồn mở (6.000–356.000 dòng), bộ JUnit do lập trình viên viết, độ phủ câu lệnh ≥ 80% (hai chương trình có độ phủ nhánh dưới 80% một chút); dùng MuJava với 19 toán tử truyền thống và 26 toán tử mức lớp (bỏ EOA, IHD vì MuJava không sinh được), tổng 45 loại lỗi; sinh 163.919 mutant (122.985 truyền thống + 40.934 mức lớp), mỗi mutant một lỗi.
+  - Phân tích: hồi quy số mutant sinh ra và số bị diệt, tính phần dư studentized; điểm |residual| ≥ 2 là outlier ở mức 95%.
+  - Kết quả: AORB và ROR bị diệt nhiều hơn kỳ vọng; AOIS, PCI, EAM, AODU bị diệt ít hơn kỳ vọng. Ba trong bốn loại bị diệt ít là loại làm hỏng trạng thái bên trong bằng một giá trị sai. Kết luận: độ phủ chỉ cho biết code đã chạy qua; oracle phải kiểm đủ kỹ (nhất là trạng thái bên trong và giá trị biên), nên phải xét độ phủ cùng độ mạnh oracle.
+  - Liên hệ: RQ3 — giải thích vì sao test pass/coverage cao vẫn bỏ sót lỗi, tức khoảng cách Pass–KillComplete; đề tài đo KillComplete trên mutant của test gốc. Toán tử MuJava khác bộ mutant của benchmark, nên không so trực tiếp từng loại.
+  - Ghi chú: 45 loại lỗi được sinh tự động, không phải lỗi thật; kết quả là thống kê trên 10 chương trình Java, không phải quan hệ nhân quả cho mọi bộ test.
 - [x] **[15] Papadakis et al. (Advances in Computers 112, 2019)** — `papadakis2019mutation`, doi:10.1016/bs.adcom.2018.03.015, không có arXiv. **Chương sách**, khai báo `@incollection`. Nguồn tóm tắt: **toàn văn bản preprint** (mutationtesting.uni.lu/survey.pdf, ghi ngày 14/12/2017).
   - Đóng góp: khảo sát hơn 400 bài về mutation testing trong khoảng mười năm. Các nội dung chính:
     - Quan hệ giữa mutant và lỗi thật.
@@ -179,17 +178,12 @@ Hai benchmark đề tài dùng (`PLAN.md` mục 2).
     - Tập 112 lấy từ danh sách đầu vào, Crossref không ghi.
     - Đã bỏ trường người biên tập vì không có nguồn nào xác nhận.
     - Nguồn đọc: bản preprint mutationtesting.uni.lu/survey.pdf (Hiền chọn ngày 23/11/2026, không đối chiếu thân bài với bản đăng). Tóm tắt bản đăng (chương 6, Hiền dán) khớp với tóm tắt bản preprint, chỉ khác chính tả và dấu câu. Khi trích vẫn dùng DOI bản đăng.
-- [x] **[16] Zhu, Zaidman, Panichella (JSS 173, 2021)** — `zhu2021kill`, doi:10.1016/j.jss.2020.110864, không có arXiv. Nguồn tóm tắt: paper (đã đối chiếu lại PDF 12/12/2026).
-  - Đóng góp: tác giả xét vì sao có mutant khó diệt từ phía code sản phẩm, không chỉ từ phía bộ test. Dữ liệu gồm 6 dự án Java mã nguồn mở, khoảng 106.900 mutant do PIT sinh bằng bộ toán tử mặc định (trong đó có đảo điều kiện, thay giá trị trả về, xoá lời gọi hàm void), phân tích ở mức phương thức. Kết quả:
-    - 64 chỉ số chất lượng code có sẵn tương quan yếu với mutation score (|ρ| < 0,27).
-    - 19 chỉ số "khả năng quan sát" (code observability) mới tương quan mạnh hơn (|ρ| < 0,5). Mạnh nhất là mức độ test gọi trực tiếp phương thức: `test_distance` ρ = −0,49, `direct_test_no` ρ = 0,42. Tiếp theo là các chỉ số về assertion (ρ khoảng 0,39–0,41).
-    - Mô hình Random Forest kết hợp hai nhóm chỉ số dự đoán tốt nhất, và `test_distance` là đặc trưng quan trọng nhất.
-    - Từ cây quyết định, tác giả rút ra 6 "anti-pattern" và sửa thử 16 đoạn code. Mutant sống sót thường diệt được bằng cách thêm test gọi trực tiếp, thêm assertion, đổi `private` thành `public`, đổi hàm `void` thành hàm có giá trị trả về, hoặc thêm getter. Tác giả lưu ý các cách sửa này có thể phá tính đóng gói.
-  - Liên hệ: giải thích vì sao test pass mà vẫn không diệt được mutant, tức khoảng cách giữa Pass và KillComplete (RQ3). Test sinh từ kịch bản Gherkin chủ yếu gọi qua giao diện công khai, nên mutant nằm trong code `private`, trong hàm `void` hoặc ở chỗ test không quan sát được thì khó bị diệt. Bộ toán tử của PIT gần với các loại mutant trong E2 (ReturnValue, NegateConditional, MethodCallRemoval), nên có thể dùng bài này làm khung để đọc các ca pass mà không diệt.
-  - Ghi chú khi trích:
-    - Tác giả coi mọi mutant là không tương đương.
-    - Phần lớn phương thức chỉ có ít mutant, nên mutation score chủ yếu bằng 0 hoặc 1; tác giả tự nêu đây là thiên lệch không tránh được.
-    - Kết quả phần sửa code dựa trên 16 ca phân tích tay, không phải phép kiểm định.
+- [x] **[16] Zhu, Zaidman, Panichella (JSS 173, 2021)** — `zhu2021kill`, doi:10.1016/j.jss.2020.110864, không có arXiv. Nguồn tóm tắt: **toàn văn PDF**, đọc lại và viết lại 13/12/2026.
+  - Phương pháp: 6 dự án Java mã nguồn mở, phân tích mức phương thức (106.888 phương thức, chọn 19.790 phương thức có mutant); dùng PIT 1.4.0 với 7 mutator mặc định (Conditionals Boundary, Increments, Invert Negatives, Math, Negate Conditionals, Return Values, Void Method Calls); 106.892 mutant, 62.857 mutant bị diệt; 64 chỉ số chất lượng code có sẵn và 19 chỉ số observability.
+  - Kết quả: 64 chỉ số code có sẵn tương quan yếu với mutation score (|ρ| < 0,27); 19 chỉ số observability mạnh hơn nhưng vẫn dưới 0,5. Top 5: `test_distance` (−0,4921), `direct_test_no` (0,4177), `assertion-density` (0,4096), `assertion-McCabe` (0,3956), `assertion_no` (0,3858); `test_distance` đứng đầu ở 5/6 dự án và toàn bộ dữ liệu. Random Forest kết hợp hai nhóm chỉ số dự đoán tốt nhất; `test_distance` là đặc trưng quan trọng nhất.
+  - RQ4: từ cây quyết định J48 rút ra 6 "anti-pattern"; phân tích tay 16 đoạn code. Cách sửa: thêm test gọi trực tiếp nếu `test_distance` > 5; thêm assertion nếu `test_distance` ≤ 5; đổi `private` thành `protected`/`public`; đổi hàm `void` thành có giá trị trả về (3 phương thức); thêm getter (1 phương thức). Refactor đơn giản giúp tăng mutation score nhưng có thể phá tính đóng gói.
+  - Liên hệ: RQ3 — giải thích vì sao test pass mà vẫn không diệt được mutant: test chỉ gọi qua giao diện công khai, mutant trong code `private`, hàm `void` hoặc chỗ không quan sát được thì khó bị diệt. Bộ mutator mặc định của PIT gần với các loại mutant của E2 (ReturnValue, NegateConditional, MethodCallRemoval), nên dùng làm khung đọc các ca pass mà không diệt.
+  - Ghi chú: tác giả coi mọi mutant là không tương đương; phần lớn phương thức có mutation score 0 hoặc 1; kết quả sửa code dựa trên 16 ca phân tích tay, không phải phép kiểm định.
 
 ## Nhóm 6. Đặc tả kiểm thử do AI sinh
 

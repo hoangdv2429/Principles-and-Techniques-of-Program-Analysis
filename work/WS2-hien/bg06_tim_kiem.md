@@ -4,7 +4,7 @@ Người làm: Nguyễn Thị Thu Hiền · Ngày: 10/12/2026; cập nhật 12/1
 
 Mục tiêu: bổ sung 8–12 bài mới, ưu tiên bản đã xuất bản, phủ hai mảng còn thiếu theo nhận xét của giảng viên (oracle và sinh test trong công nghiệp). Kết quả: **12 bài = 7 bắt buộc + 3 chọn theo khoảng trống + 2 từ sàng lọc**.
 
-Đã xong từ trước: ba bài [10], [14], [16] đã đọc toàn văn và viết lại câu tóm tắt (ghi "nguồn tóm tắt: paper" trong `related_work.md`, phụ lục A); đối chiếu lại với PDF trong `Reference/pdf/` ngày 12/12/2026, số khớp.
+Ba bài [10], [14], [16]: PDF trong `Reference/pdf/`; đã đọc toàn văn và viết lại câu tóm tắt trong `related_work.md` ngày 13/12/2026 (nguồn tóm tắt ghi "toàn văn PDF").
 
 6 bài của Hiền: đã đối chiếu toàn văn 5 bài (Barr, Harman, Runeson, ChatUniTest, REAG) ngày 12/12/2026; IntUT đọc abstract — Hiền đã duyệt 6/6 ngày 12/12/2026 (IntUT duyệt theo abstract, đọc toàn văn sau).
 
