@@ -4,6 +4,10 @@
 - **Đối chiếu:** số của Duy (`kiem_chung.txt`, `kiem_chung.json`; script `kiem_chung.py`) với `work/WS6-viet/xac_nhan/ket_qua.md` và `analyze_final.py` của Việt, PR #83 (đầu nhánh `06afcf5`).
 - **Thứ tự (quy tắc 6):** script của Duy viết và chạy trước. Số chốt nằm ở PR #82, mở 04:20:53Z 14/12, chạy trên `main` `c81432e`. PR #83 của Việt mở sau đó, lúc 04:32:22Z. Duy chỉ mở `ket_qua.md` và `analyze_final.py` sau khi đã chốt số.
 
+## Tóm tắt
+
+Mọi số đếm và p khớp hoàn toàn. Chỉ cận trên KTC 95% khác ở chữ số thập phân thứ ba: Duy 0,3667, Việt 0,3684. Bootstrap là bốc ngẫu nhiên 10.000 lần. Hai script cùng seed nhưng duyệt các cụm feature theo thứ tự khác nhau, nên mỗi lần bốc ra cụm khác. Hai thứ tự đều đúng giao thức. Đổi thứ tự của Duy cho giống Việt thì ra đúng 0,3684. Mức lệch nhỏ hơn 1/38, cả hai khoảng đều không chứa 0, nên kết luận không đổi.
+
 ## 1. Số chính (38 cặp, 13 cụm feature)
 
 | Chỉ số | Duy | Việt | Khớp |
