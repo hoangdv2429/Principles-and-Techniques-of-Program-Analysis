@@ -39,14 +39,15 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 - **KC phụ thuộc test của lập trình viên.** KC chỉ tính mutant mà test gốc diệt được, nên test bắt được lỗi mà test gốc bỏ sót thì không được tính thêm.
 - **Mutant không phải lỗi thật.** Mutant do công cụ sinh tự động; tỷ lệ diệt mutant không đồng nghĩa với tỷ lệ bắt lỗi thật.
 - **Báo động giả và chép lỗi là đại lượng gián tiếp.** "Trượt trên code đúng" được dùng như báo động giả. Nhãn chép lỗi và nhãn nguyên nhân trượt do AI đề xuất; ở y1-mo-rong chỉ một người duyệt.
-- **Mã hoá ca UT:** đồng thuận giữa người mã hoá chỉ ở mức vừa phải trước khi thống nhất, và phần mẫu vừa thấp hơn phần pilot (số và KTC ở mục 6.x.4, chương 6).
+- **Mã hoá ca UT:** đồng thuận giữa người mã hoá chỉ ở mức vừa phải trước khi thống nhất, và phần mẫu vừa thấp hơn phần pilot (số và KTC ở mục 6.1.4, chương 6).
 
 ### Hợp lệ nội tại (internal)
 
 - **A và A+ khác máy, tài khoản và ngày chạy.** Một phần chênh lệch có thể đến từ môi trường. A+ lượt 2 có 6/45 instance bị chặn hạn mức rồi sinh lại.
 - **Phân tích sau khi xem số.** Các phép so A+ với mức dao động, quan sát cổng 1, cổng 2, cổng 4 và sửa `context.table` trên dữ liệu cũ đều chọn sau khi thấy kết quả. Chúng chỉ là trần lợi ích hoặc gợi ý, không phải hiệu quả. Cổng 1 là ước lượng lạc quan vì 7 instance được chọn sau khi thấy A+ kém ở đó (`work/WS1-hoang/quan_sat/cong1.md`).
 - **BG-09:**
-  - Phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S_i, nên nhánh gates thấy một phần mã bị che. Chỉ số chính chỉ tính mutant ngoài S_i, nhưng việc lộ mã vẫn là một threat.
+  - **Chênh lệch ngân sách sinh và thiếu đối chứng cùng ngân sách.** Nhánh gates có tối đa hai phiên sửa bổ sung và tiêu thụ tổng token quan sát cao hơn khoảng 63% so với control (còn một phiên lỗi thiếu ghi nhận token; chi tiết ở mục 6.2). Thí nghiệm không có nhánh đối chứng cùng ngân sách (ví dụ control sinh hai lần rồi chọn bản đạt), nên chưa tách được phần lợi ích thuần tuý của việc tăng số lần thử/ngân sách khỏi lợi ích của phản hồi cổng.
+  - **Kênh lộ hành vi mã nguồn qua cổng 2 và cổng 4.** Không chỉ phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S_i, mà cổng 2 cũng chạy test trên mã nguồn đúng trong sandbox và trả lỗi về cho agent. Do đó cổng 2 là một kênh lộ hành vi mã nguồn (gần với cơ chế chạy test ở nhánh B của E1), không chỉ riêng diff mutant. Chỉ số chính chỉ tính mutant ngoài S_i, nhưng cả hai kênh lộ thông tin này vẫn là mối đe doạ đối với tính hợp lệ nội tại.
   - Hiệu đo được là của cả quy trình cổng + sửa + phản hồi, không tách được cho từng cổng.
   - Hai instance bị loại đối xứng vì công cụ BA không xong trong trần lượt gọi. Quyết định này có trước phân tích cuối.
   - Mẫu chưa dùng theo instance, không theo feature hay repo: source và feature của các instance này có thể đã xuất hiện trong thí nghiệm cũ.
@@ -57,7 +58,7 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 - **Chỉ một model.** Các kết luận C1 và C3 mới được kiểm trên một model (gpt-6.1-sol, qua Codex 0.161.0). Một lượt với model khác (BG-22) là hướng phát triển, chưa chạy trước khi nộp (Hoàng quyết 13/12).
 - **Hai project của Req2Test-Bench** (một Python, một Java SDK) và 2 repo DevBench. Không suy rộng sang ngôn ngữ, framework hay loại hệ thống khác.
 - **Đầu vào là Gherkin.** Yêu cầu thật ở bộ phận là tài liệu văn xuôi (RF, DD) thuộc NDA, không dùng được. DevBench với PRD chỉ là bước đầu theo hướng này.
-- **Tầng bộ phận** chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật.
+- **Tầng bộ phận và vai trò kép của người đánh giá.** Phần đánh giá tại bộ phận chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật. Ngoài cỡ mẫu nhỏ, nguồn thông tin tầng bộ phận đến từ các cá nhân có lợi ích gắn trực tiếp với công cụ và đề tài: P1 vừa là người phát triển chính của công cụ BA tạo sinh vừa là người đánh giá duy nhất ở BG-10; trong nhóm nghiên cứu, cùng một thành viên (nguồn `[H]`) vừa phỏng vấn, vừa cung cấp trả lời bổ sung cho các câu hỏi hiện trạng, vừa xây dựng luật gợi ý UTQ-01. Vì vậy, kết quả tầng bộ phận chỉ có giá trị như ý kiến chuyên gia tham khảo, không phải xác nhận độc lập về hiệu quả triển khai tại doanh nghiệp.
 
 ### Hợp lệ kết luận (conclusion)
 

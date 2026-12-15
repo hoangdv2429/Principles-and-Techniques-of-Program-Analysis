@@ -8,11 +8,13 @@ Chương này mô tả phần thiết kế dùng chung cho RQ1–RQ4: benchmark,
 
 Nhóm dùng hai project: **python-docx** (Python, behave) và **algorand-sdk** (Java, Cucumber). Project thứ ba của benchmark (Kapua) bị bỏ vì máy chạy không đủ tài nguyên (`PLAN.md` mục 4). Vì vậy mọi kết luận trên Req2Test-Bench chỉ đúng cho hai project này (xem 7.4).
 
-**DevBench** (repo DevEval, commit `bb593c1f`) là case study bổ sung, dùng 2 repo Java (`idcenter`, `java_heap`). Đầu vào ở đây là PRD dạng văn xuôi, không phải Gherkin. Phần này trình bày ở chương 6 (6.D) và không gộp vào số của Req2Test-Bench (`DECISIONS.md`, 14/12).
+**DevBench** (repo DevEval, commit `bb593c1f`) là case study bổ sung, dùng 2 repo Java (`idcenter`, `java_heap`). Đầu vào ở đây là PRD dạng văn xuôi, không phải Gherkin. Phần này trình bày ở chương 6 (mục 6.3) và không gộp vào số của Req2Test-Bench (`DECISIONS.md`, 14/12).
 
 ## Nhánh và thí nghiệm
 
 Mỗi thí nghiệm chỉ đổi một biến so với nhánh đối chứng. Biến được thao tác là thứ agent được thấy hoặc được dặn.
+
+Table: Các nhánh so sánh trong các thí nghiệm.
 
 | Nhánh | Agent nhận gì | Dùng ở |
 |---|---|---|
@@ -44,6 +46,8 @@ E1 là thí nghiệm nền: phần lớn câu trả lời RQ1–RQ3 dựa trên 
 
 ## Chỉ số
 
+Table: Định nghĩa các chỉ số chính và phụ theo RQ.
+
 | Chỉ số | Định nghĩa | RQ |
 |---|---|---|
 | Pass@1 | test của instance chạy đạt trên code đúng (`passed`), một lần sinh | RQ1, RQ2, RQ4 |
@@ -61,6 +65,8 @@ KC chặt hơn Pass nhiều. Nó không đo "test đúng nghiệp vụ"; nó đo
 ## Thống kê
 
 Mỗi thí nghiệm dùng phép của giao thức và script riêng, ghi dưới đây đúng như script. Chung cho mọi thí nghiệm: **đơn vị phân tích là instance**, ghép cặp giữa hai nhánh trên cùng instance; instance cùng file feature có thể tương quan, nên bootstrap và hoán dấu lấy **file feature làm cụm**.
+
+Table: Phép kiểm định chính, khoảng tin cậy và phần mô tả theo từng thí nghiệm.
 
 | Thí nghiệm | Phép chính | Khoảng tin cậy | Phần mô tả hoặc phụ | Script |
 |---|---|---|---|---|
@@ -90,7 +96,7 @@ Hệ quả: không đọc chênh lệch giữa hai nhánh ở từng instance t�
 
 Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có đánh giá của người phát triển công cụ trên kết quả benchmark công khai (BG-10). Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA (`DECISIONS.md`, 07/12).
 
-Table: Ma trận đo (theo `dong_gop.md`, cập nhật sau BG-09).
+Table: Ma trận đo hai tầng (theo `dong_gop.md`, cập nhật sau BG-09).
 
 | Chỉ số | Tầng | RQ | Nguồn | Phép phân tích |
 |---|---|---|---|---|

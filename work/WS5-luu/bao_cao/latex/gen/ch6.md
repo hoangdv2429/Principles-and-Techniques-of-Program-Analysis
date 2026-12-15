@@ -160,7 +160,7 @@ Nguồn: ../xac_nhan/giao_thuc.md, ../xac_nhan/ket_qua.md; biên bản đối ch
 
 
 
-*Đặt ở chương 6, phần 6.D (Duy chốt 14/12, #47). Loại bằng chứng: **mô tả** (`EXPERIMENTS.md`); riêng gợi ý luật ở mục 6.D.4 là **sau khi xem số**. Mọi con số lấy từ [`so_lieu.md`](so_lieu.md), sinh bởi [`so_lieu.py`](so_lieu.py).*
+*Đặt ở chương 6, mục 6.3 (Duy chốt 14/12, #47; số mục theo thứ tự ghép của `ghep.py`). Loại bằng chứng: **mô tả** (`EXPERIMENTS.md`); riêng gợi ý luật ở mục 6.3.4 là **sau khi xem số**. Mọi con số lấy từ [`so_lieu.md`](so_lieu.md), sinh bởi [`so_lieu.py`](so_lieu.py).*
 
 ### Mục đích
 
@@ -226,7 +226,7 @@ Table: Số ca còn lại sau mỗi khâu trên thang kết quả.
 | java_heap | 32 | 32 | 20 | 20 | 20 | 12, trong đó 12 |
 | Cả hai | 52 | 52 | 40 | 40 | 38 | 14, trong đó 12 |
 
-**Trên thang kết quả** (sinh → biên dịch → nối → thực thi → oracle), hai đoạn có ca rơi là **nối** và **oracle**: 52 ca được sinh và cả 52 phương thức biên dịch được; 12 ca dừng ở khâu nối, vì đặc tả gắn với thành phần code không có; 40 ca thực thi; 2 ca trượt ở khâu oracle; 38 ca đạt (95,0% số ca chạy). Cột "Biên dịch" ở đây là số thực tế (lượt *sau* của Lưu có thêm đúng 20 và 32 test); Bảng 6.D.2 và `rq1_devbench.csv` theo quy ước TASK.md tính 12 ca `khong_anh_xa` là không biên dịch, nên ghi 40.
+**Trên thang kết quả** (sinh → biên dịch → nối → thực thi → oracle), hai đoạn có ca rơi là **nối** và **oracle**: 52 ca được sinh và cả 52 phương thức biên dịch được; 12 ca dừng ở khâu nối, vì đặc tả gắn với thành phần code không có; 40 ca thực thi; 2 ca trượt ở khâu oracle; 38 ca đạt (95,0% số ca chạy). Cột "Biên dịch" ở đây là số thực tế (lượt *sau* của Lưu có thêm đúng 20 và 32 test); Bảng 6.8 và `rq1_devbench.csv` theo quy ước TASK.md tính 12 ca `khong_anh_xa` là không biên dịch, nên ghi 40.
 
 **Kết quả 1. Khâu hỏng chính là nối, không phải oracle.** Cả 12 ca không ánh xạ được đều thuộc java_heap. Đặc tả đòi các thành phần mà code không có: cấu trúc bên trong bước đo hiệu năng (TC-UT-0017, 0018), kho bản ghi thời gian và ràng buộc của bản ghi (0021 đến 0024), module so sánh hiệu năng và công cụ phân tích (0025 đến 0028), module mô tả và so sánh khả năng thao tác (0029, 0030). Code chỉ có hai heap và một lớp đo thời gian trả về bảng tên → thời gian. PRD có đòi đo và so sánh hiệu năng (ví dụ dòng 35: "Implement measurement methods to record the time of insert, delete, and meld operations"), nhưng công cụ biến các mục tiêu đó thành module chức năng có giao diện riêng, trong khi bản cài đặt tham chiếu không làm vậy. Trong 12 ca này, 7 ca vẫn đúng PRD (`co`), 3 ca thêm ràng buộc không có trong PRD (`khong`, TC-UT-0022 đến 0024: kho bản ghi phải loại bản ghi thiếu trường, bản ghi có thao tác "traversal" và bản ghi có cấu trúc "Binary Search Tree"), 2 ca rơi vào chỗ PRD mơ hồ (`khong_ro`).
 
@@ -256,7 +256,7 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 
 - **Quy mô.** 2 repo nhỏ, mỗi repo một lượt công cụ: không đo được mức dao động giữa lượt, không khái quát cho PRD khác. Đây là case study.
 - **Bước dịch do AI làm, một người kiểm.** Mức ánh xạ và nhãn `dac_ta_dung_prd` do AI đề xuất, Hào duyệt; không có người thứ hai gán nhãn độc lập, nên không có số đồng thuận. Người dịch khác có thể xếp một số ca `mot_phan` thành `khong_anh_xa` hoặc ngược lại.
-- **Quy ước đếm.** Trong `rq1_devbench.csv` và Bảng 6.D.2, ca `khong_anh_xa` được tính là không biên dịch, dù thực tế biên dịch được; Bảng 6.D.3 dùng số thực tế và xếp 12 ca này vào khâu nối. Lượt *sau* của java_heap phải ghi đủ "tổng 34, bỏ qua 12, 22 chạy và đạt" (`DECISIONS.md`, 01/12/2026).
+- **Quy ước đếm.** Trong `rq1_devbench.csv` và Bảng 6.8, ca `khong_anh_xa` được tính là không biên dịch, dù thực tế biên dịch được; Bảng 6.9 dùng số thực tế và xếp 12 ca này vào khâu nối. Lượt *sau* của java_heap phải ghi đủ "tổng 34, bỏ qua 12, 22 chạy và đạt" (`DECISIONS.md`, 01/12/2026).
 - **Chưa có mutation.** Chỉ có độ phủ JaCoCo; không so được với KillComplete ở Req2Test-Bench.
 - **Kỳ vọng phụ thuộc quy ước.** Với java_heap TC-UT-0002 và 0005, lớp `Node` là private nên cây được dựng bằng chuỗi `insert`; kỳ vọng `[7, 4, 2, 9, 5]` ban đầu được dò theo `merge()` của chính code. Khi đối chiếu (26/11/2026), dò bằng thuật toán leftist heap chuẩn cũng ra cùng cây, nên kỳ vọng suy ra được mà không cần code, nhưng vẫn phụ thuộc quy ước không đổi nhánh khi npl bằng nhau (`junit/java_heap/ghi_chu.csv`).
 - **Phụ thuộc thời gian.** ID của idcenter phụ thuộc đồng hồ; bản dịch đầu của TC-UT-0003, 0004 tạo instance mới ngay, nên kết quả phụ thuộc thời điểm chạy. Ngày 25/11/2026 hai ca được sửa để chờ sang mili giây kế tiếp trước khi tạo instance mới, vì một lần khởi động lại thật không xong trong cùng mili giây; kỳ vọng không đổi, và hai ca chuyển từ trượt sang đạt. Số trong chương là sau khi sửa (`junit/idcenter/ghi_chu.csv`).
@@ -265,4 +265,54 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 
 ## Đánh giá của người phát triển công cụ tại bộ phận (BG-10)
 
-\textit{[Chưa có: \texttt{work/WS4-hao/bao\_cao/ch6\_bg10.md}]}
+
+
+
+### Mục đích và cách làm
+
+Lượt xác nhận BG-09 đo bộ kiểm chứng trên benchmark công khai. Phần này hỏi thêm một câu mà benchmark không trả lời được: người làm việc trong bộ phận đọc kết quả thì thấy bộ kiểm chứng có dùng được không. Đây **không** phải thử nghiệm trên module thật của bộ phận (thoả thuận bảo mật, `DECISIONS.md` 07/12/2026).
+
+- **Người đánh giá:** một người phát triển công cụ BA tạo sinh ở bộ phận (P1). Chỉ một người, nên đây là ý kiến cá nhân, không khái quát cho cả bộ phận.
+- **Gói gửi P1** (`../pilot/goi/`): trang giải thích cổng 2, cổng 4 và KC_ngoài; số tổng hợp của lượt BG-09, chép nguyên từ kết quả, nêu cả cải thiện lẫn giới hạn và chi phí; các ca minh hoạ.
+- **Chọn ca theo quy tắc ghi trước khi có kết quả** (`../pilot/README.md`, commit `8bfcb8e`, lên `main` qua #76 trước `ket_qua.md`): xếp 38 cặp vào 4 nhóm, mỗi nhóm lấy một ca có SHA256(`BG10|<instance_id>`) nhỏ nhất. Kết quả: N1 (cổng giúp) 9 ca, N2 (cổng không giúp hoặc làm hại) 0 ca, N3 (cổng báo theo benchmark nhưng sửa chưa được) 2 ca, N4 (cảnh báo giả theo hợp đồng kịch bản) không xác định được vì chưa có nhãn hợp đồng được duyệt. Gói có 2 ca: N1 và N3 (`../pilot/goi/chon_ca.md`).
+- **Phiếu** (`../pilot/phieu_danh_gia.md`): Likert 5 mức cho 4 ý (L1–L4), 3 câu hỏi mở (M1–M3), đồng ý sử dụng ở dạng ẩn danh.
+- **Kiểm kỹ thuật:** Việt kiểm và duyệt gói trước khi gửi (#85).
+
+### Gói cho P1 thấy gì
+
+Gói cho P1 thấy kết quả lượt xác nhận BG-09 (mục 6.2) đúng như câu kết của báo cáo kết quả: "quy trình G2/G4 kèm sửa và feedback cải thiện KC_ngoài theo phép kiểm định viết trước, đồng thời cải thiện Pass và recall quan sát; đánh đổi là tổng token sinh/sửa quan sát cao hơn khoảng 63% (còn một phiên thiếu token) cùng chi phí chạy cổng. Đây là bằng chứng tích cực trên benchmark, chưa phải xác nhận hiệu quả triển khai tại bộ phận." (`work/WS6-viet/xac_nhan/ket_qua.md`, mục 5). Gói nêu cả cải thiện lẫn giới hạn và chi phí, để P1 không chỉ thấy mặt tốt.
+
+### Kết quả
+
+#### Bản A: có phiếu
+
+Đánh giá của người dùng bộ phận trên benchmark công khai: một người phát triển công cụ ở bộ phận xem *[n]* ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến của một người, không khái quát cho cả bộ phận.
+
+Table: Ý kiến của P1 về bộ kiểm chứng (1 = rất không đồng ý, 5 = rất đồng ý)
+
+| # | Ý kiến | Điểm | Lý do P1 ghi |
+|---|---|---|---|
+| L1 | Tin test đã qua các cổng hơn test sinh một lần | *[ ]* | *[ ]* |
+| L2 | Báo cáo của các cổng hữu ích cho người review | *[ ]* | *[ ]* |
+| L3 | Chi phí thêm của các cổng chấp nhận được | *[ ]* | *[ ]* |
+| L4 | Có thể đưa bộ kiểm chứng vào quy trình của bộ phận | *[ ]* | *[ ]* |
+
+- **Giữ, bỏ cổng nào (M1):** *[ý chính, trích từ tong_hop.md]*
+- **Khi nào chặn, khi nào cảnh báo (M2):** *[ý chính]*. Đối chiếu với trả lời bổ sung [B §8 câu 1] và ô "ngưỡng chặn" của Hình 1.2.
+- **Còn thiếu gì để dùng thật (M3):** *[ý chính]*
+
+#### Bản B: không có phiếu đúng hạn
+
+Đánh giá tại bộ phận được thiết kế và duyệt trước khi có kết quả lượt xác nhận (phiếu và quy tắc chọn ca, `work/WS4-hao/pilot/`, commit `8bfcb8e`); tại thời điểm nộp chưa có phiếu trả lời. Bộ phận đã ký biên bản xác nhận cho đề tài.
+
+### Giới hạn
+
+Ghi trong cả hai bản (`quyet_dinh.md` mục 4):
+
+- P1 là người phát triển công cụ BA tạo sinh, có thể thiên về công cụ của mình. Bộ kiểm chứng là phần nhóm thêm vào, nên L1–L4 hỏi về bộ kiểm chứng, không hỏi về chất lượng công cụ.
+- Một người đánh giá, hai ca minh hoạ, trên benchmark công khai. Nhóm N2 rỗng nên gói không có ca cổng làm hại; nhóm N4 chưa xác định được nên gói chưa cho P1 thấy cái giá của cảnh báo giả theo hợp đồng.
+- "Cảnh báo" và "báo đúng" của cổng 4 là theo benchmark (còn mutant sống), chưa phải theo nghiệp vụ.
+
+### Trả lời cho RQ4
+
+*[Một đến hai câu, tô đoạn tương ứng trên thang kết quả của chương 6: bản A đặt ở bậc "người dùng bộ phận đánh giá trên benchmark"; bản B dừng ở bậc "kế hoạch đã duyệt trước". Chờ phiếu.]*

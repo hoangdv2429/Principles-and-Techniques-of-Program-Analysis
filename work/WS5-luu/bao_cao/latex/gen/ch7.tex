@@ -58,7 +58,7 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 \item
   \textbf{Báo động giả và chép lỗi là đại lượng gián tiếp.} ``Trượt trên code đúng'' được dùng như báo động giả. Nhãn chép lỗi và nhãn nguyên nhân trượt do AI đề xuất; ở y1-mo-rong chỉ một người duyệt.
 \item
-  \textbf{Mã hoá ca UT:} đồng thuận giữa người mã hoá chỉ ở mức vừa phải trước khi thống nhất, và phần mẫu vừa thấp hơn phần pilot (số và KTC ở mục 6.x.4, chương 6).
+  \textbf{Mã hoá ca UT:} đồng thuận giữa người mã hoá chỉ ở mức vừa phải trước khi thống nhất, và phần mẫu vừa thấp hơn phần pilot (số và KTC ở mục 6.1.4, chương 6).
 \end{itemize}
 
 \subsection{Hợp lệ nội tại (internal)}\label{hux1ee3p-lux1ec7-nux1ed9i-tux1ea1i-internal}
@@ -75,7 +75,9 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
   \begin{itemize}
   \tightlist
   \item
-    Phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S\_\allowbreak{}i, nên nhánh gates thấy một phần mã bị che. Chỉ số chính chỉ tính mutant ngoài S\_\allowbreak{}i, nhưng việc lộ mã vẫn là một threat.
+    \textbf{Chênh lệch ngân sách sinh và thiếu đối chứng cùng ngân sách.} Nhánh gates có tối đa hai phiên sửa bổ sung và tiêu thụ tổng token quan sát cao hơn khoảng 63\% so với control (còn một phiên lỗi thiếu ghi nhận token; chi tiết ở mục 6.2). Thí nghiệm không có nhánh đối chứng cùng ngân sách (ví dụ control sinh hai lần rồi chọn bản đạt), nên chưa tách được phần lợi ích thuần tuý của việc tăng số lần thử/ngân sách khỏi lợi ích của phản hồi cổng.
+  \item
+    \textbf{Kênh lộ hành vi mã nguồn qua cổng 2 và cổng 4.} Không chỉ phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S\_\allowbreak{}i, mà cổng 2 cũng chạy test trên mã nguồn đúng trong sandbox và trả lỗi về cho agent. Do đó cổng 2 là một kênh lộ hành vi mã nguồn (gần với cơ chế chạy test ở nhánh B của E1), không chỉ riêng diff mutant. Chỉ số chính chỉ tính mutant ngoài S\_\allowbreak{}i, nhưng cả hai kênh lộ thông tin này vẫn là mối đe doạ đối với tính hợp lệ nội tại.
   \item
     Hiệu đo được là của cả quy trình cổng + sửa + phản hồi, không tách được cho từng cổng.
   \item
@@ -98,7 +100,7 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 \item
   \textbf{Đầu vào là Gherkin.} Yêu cầu thật ở bộ phận là tài liệu văn xuôi (RF, DD) thuộc NDA, không dùng được. DevBench với PRD chỉ là bước đầu theo hướng này.
 \item
-  \textbf{Tầng bộ phận} chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật.
+  \textbf{Tầng bộ phận và vai trò kép của người đánh giá.} Phần đánh giá tại bộ phận chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật. Ngoài cỡ mẫu nhỏ, nguồn thông tin tầng bộ phận đến từ các cá nhân có lợi ích gắn trực tiếp với công cụ và đề tài: P1 vừa là người phát triển chính của công cụ BA tạo sinh vừa là người đánh giá duy nhất ở BG-10; trong nhóm nghiên cứu, cùng một thành viên (nguồn \texttt{[H]}) vừa phỏng vấn, vừa cung cấp trả lời bổ sung cho các câu hỏi hiện trạng, vừa xây dựng luật gợi ý UTQ-01. Vì vậy, kết quả tầng bộ phận chỉ có giá trị như ý kiến chuyên gia tham khảo, không phải xác nhận độc lập về hiệu quả triển khai tại doanh nghiệp.
 \end{itemize}
 
 \subsection{Hợp lệ kết luận (conclusion)}\label{hux1ee3p-lux1ec7-kux1ebft-luux1eadn-conclusion}
