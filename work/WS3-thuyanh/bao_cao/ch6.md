@@ -35,7 +35,7 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 **Độ tin cậy của nhãn.** Chọn trước một mẫu 51 ca (`sample.py`, seed 20261118, phân tầng theo feature): 10 ca pilot do Hiền mã hoá lại, 41 ca mẫu vừa do anh Hoàng mã hoá lại; làm tay, không dùng AI, không xem nhãn của Thuỳ Anh. Đo Cohen's kappa, KTC 95% bằng bootstrap theo ca.
 
-**So A với A+.** A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin là các ca UT của scenario đó. Trên 45 instance mẫu vừa (python-docx 24, algorand-sdk 21), A và A+ mỗi nhánh có 2 lượt; A lấy từ E1 và E1r2, A+ là `Aplus2` và `Aplus2r2`. Lấy mức dao động giữa hai lượt cùng nhánh làm thước đo: khác biệt A+ so với A không vượt mức này thì coi là chưa phát hiện được tác dụng. A và A+ chạy khác máy, khác tài khoản và khác ngày; ở A+ lượt 2 có **6/45 instance bị chặn hạn mức rồi sinh lại** (BG-18, cả 6 thuộc algorand-sdk).
+**So A với A+.** A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin là các ca UT của scenario đó. Trên 45 instance mẫu vừa (python-docx 24, algorand-sdk 21), A và A+ mỗi nhánh có 2 lượt; A lấy từ E1 và E1r2, A+ là `Aplus2` và `Aplus2r2`. Lấy mức dao động giữa hai lượt cùng nhánh làm thước đo: khác biệt A+ so với A không vượt mức này thì coi là chưa phát hiện được tác dụng. Cách so này được chọn sau khi đã có số (`EXPERIMENTS.md`, dòng "A+ so với mức dao động"); chỉ phần chọn 45 instance là định trước. A và A+ chạy khác máy, khác tài khoản và khác ngày; ở A+ lượt 2 có **6/45 instance bị chặn hạn mức rồi sinh lại** (BG-18, cả 6 thuộc algorand-sdk).
 
 ## 6.x.3. Kết quả: đặc tả UT thêm được gì
 
@@ -101,5 +101,5 @@ Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh **ch
 
 - Nhãn do AI đề xuất và một người duyệt; 391/415 ca được duyệt theo nhóm chứ không duyệt từng ca như quy tắc 8 yêu cầu (chỉ 24 ca đầu, 24 ca quan trọng và 9 ca lệch được đọc từng ca). Độ tin cậy ở mức vừa phải (κ = 0,63). Người mã hoá lại phần mẫu vừa đã góp ý codebook ngày 23/11, nên không hoàn toàn độc lập với người viết codebook. Luật về kỳ vọng nói lại Examples được thêm sau khi thấy các ca lệch.
 - Chỉ hai dự án mã nguồn mở và kịch bản Gherkin; tài liệu RF, DD và mã của bộ phận thuộc NDA nên không dùng được. Đây là đánh giá công cụ của bộ phận trên benchmark công khai, không phải triển khai tại doanh nghiệp.
-- A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại. So sánh A với A+ là mô tả, không có phép kiểm định đăng ký trước.
+- A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại. So sánh A với A+ là mô tả, không có phép kiểm định đăng ký trước; cách so với mức dao động cũng chọn sau khi xem số.
 - Phép nối nhãn với kết quả (`ut_vs_aplus.md`) là quan sát sau khi xem số, số nhóm nhỏ.
