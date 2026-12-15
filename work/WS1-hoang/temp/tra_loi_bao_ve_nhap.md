@@ -6,14 +6,16 @@ Soạn cho Hoàng, 15/12/2026. AI máy chính (Claude Code) soạn nháp từ re
 
 ## Câu 1. Gates được sửa tối đa hai lần và tốn hơn khoảng 63% token. Nếu control sinh hai lần rồi chọn bản đạt thì sao?
 
-**Trả lời ngắn.** Đúng là BG-09 không có đối chứng cùng ngân sách, và nhóm ghi đây là giới hạn: kết quả là hiệu ứng của **cả quy trình** (cổng, sửa, feedback mutant), không phải của riêng cổng. Có ba điểm cho thấy lợi ích không chỉ đến từ việc thử thêm lần:
-1. Ở python-docx, control đã pass 20/20 (5 lượt control trượt đều ở algorand-sdk). Vậy quy tắc "sinh hai lần, chọn bản đạt" không đổi gì ở python-docx, trong khi KC_ngoài ở đó tăng 7/20 → 12/20.
-2. Lượt sinh đầu của nhánh gates đã là một mẫu độc lập thứ hai, cùng task A+. Trên 10 mutant mẫu, nó có cảnh báo cổng 4 ở 15/38 instance; control có 14/33 test pass cảnh báo, cộng 5 test trượt. Hai lần sinh một lần có mức tương đương nhau. Phần tăng xuất hiện **sau bước sửa có feedback**, không phải ở lần sinh thêm.
-3. Chọn bản tốt nhất theo KC thì cần biết mutant, tức chính là feedback của cổng 4. Không có cách chọn "bản tốt hơn" nào miễn phí.
+**Trả lời ngắn.** Nhóm đã đo đúng câu này, không gọi thêm model. BG-09 sẵn có hai lần sinh một lần độc lập cho mỗi instance: bản của control, và lượt sinh đầu của nhánh gates trước mọi phiên sửa. Máy chính chấm full pool lượt sinh đầu đó.
+- **Sinh hai lần, chọn bản đạt:** KC_ngoài 15/38. Kể cả chọn bản tốt nhất khi biết hết mutant, vẫn chỉ 15/38. Bộ cổng đạt 24/38.
+- Cả 9 cặp bộ cổng tốt hơn đều là instance mà **không lần sinh một lần nào** đạt.
+- Hai lần sinh tốn 11,4 triệu token, **nhiều hơn** bộ cổng (9,0 triệu).
 
-**Căn cứ.** `work/WS6-viet/xac_nhan/ket_qua.md` mục 2 (Pass theo project, 5 control trượt ở Algorand) và mục 3 (G4 trước sửa 15/38; control 14/33); `giao_thuc.md` mục 3 (tối đa 3 phiên/instance).
+Vậy phần tăng không đến từ việc thử thêm một lần, mà từ việc sửa có feedback.
 
-**Chỗ còn yếu.** Điểm 2 là so trên 10 mutant mẫu, mô tả, sau khi xem số. Muốn trả lời bằng số đầy đủ thì phải chấm full pool cho lượt sinh đầu của gates (máy chính chấm, không gọi model), rồi tính "tốt nhất trong 2" sau khi xem số. Đây là phân tích mới, Hoàng quyết, Việt hoặc Duy làm. Chưa làm thì nói thẳng là chưa đo.
+**Căn cứ.** PR #102, `work/WS1-hoang/bg09-best2/` (kế hoạch commit trước khi chấm `10a5e75`; `tinh.py` dựng lại đúng 15/38 và 24/38 trước khi tính).
+
+**Chỗ còn yếu.** Sau khi xem số, không kiểm định, chỉ so với hai lần sinh (chưa so ba lần trở lên). Cổng 2 và cổng 4 đều trả thông tin về code đúng cho agent, nên đây là hiệu ứng của cả quy trình có feedback, không phải của riêng việc "kiểm".
 
 ## Câu 2. Cổng 2 chạy test trên code đúng trong sandbox. Khác gì cho agent thấy code (nhánh B)?
 
