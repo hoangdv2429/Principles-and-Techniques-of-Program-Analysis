@@ -161,6 +161,4 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 ## Phần AI làm
 
-- Viết các script (`*.py`) và sinh bảng duyệt, bảng số.
-- Đề xuất nhãn ban đầu cho 415 ca UT; Thuỳ Anh duyệt và chốt.
-- Soạn slide, nháp chương 5.1 (mục 5.1.3, 5.1.5), chương 6 (phần A+, đặc tả UT), câu tóm tắt 6 bài BG-06; Thuỳ Anh duyệt.
+Script và nháp văn bản có AI hỗ trợ; Thuỳ Anh duyệt và chịu trách nhiệm nội dung.

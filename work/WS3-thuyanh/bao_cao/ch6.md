@@ -1,6 +1,6 @@
 # Chương 6 (RQ4) · Phần A+ và đặc tả UT
 
-Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026 · Trạng thái: nháp (hạn nháp 16/12). *Nháp: AI soạn từ số đã kiểm, Thuỳ Anh duyệt.*
+Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026 · Trạng thái: nháp (hạn nháp 16/12).
 
 Phần này trả lời nửa đầu của RQ4: đặc tả UT của công cụ BA tạo sinh, **trước** bộ kiểm chứng, có làm test bắt lỗi tốt hơn không. Phần sau bộ kiểm chứng (BG-09) do Việt viết; phần DevBench và đánh giá tại bộ phận do Hào viết.
 
@@ -21,6 +21,8 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 
 **Mã hoá.** Mỗi ca được gán một trong 5 nhãn, so với kịch bản gốc (`codebook.md`):
 
+*Bảng 6.A.1. Năm nhãn mã hoá ca UT*
+
 | Nhãn | Nghĩa |
 |---|---|
 | `lap_examples` | Chỉ lặp lại một dòng Examples hoặc kịch bản đã có |
@@ -29,13 +31,15 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 | `mau_thuan` | Kỳ vọng trái với kịch bản: cài đặt đúng theo kịch bản sẽ trượt ca này |
 | `khong_kiem_duoc` | Không viết được assert cụ thể về đúng đối tượng kịch bản kiểm |
 
-Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `mau_thuan` > `ca_loi` > `ca_bien` > `lap_examples`: ca không kiểm được thì phần "thêm" cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca; Thuỳ Anh đặt bộ nhãn, các luật ranh giới và duyệt từng ca (415/415).
+Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `mau_thuan` > `ca_loi` > `ca_bien` > `lap_examples`: ca không kiểm được thì phần "thêm" cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca. Thuỳ Anh đặt bộ nhãn và các luật ranh giới, rồi duyệt: 24 ca đầu (feature `tbl-cell-access`) duyệt từng ca (22/11); 391 ca còn lại duyệt theo nhóm, sau khi đọc lý do chung và độ chắc chắn AI ghi cho từng nhóm (362 ca ngày 24–25/11, 29 ca ranh giới ngày 25/11). Sau đó Thuỳ Anh đọc lại từng ca 24 ca quan trọng (07/12, đồng ý 24/24) và xét lại 9 ca lệch cùng Hiền (BG-16).
 
 **Độ tin cậy của nhãn.** Chọn trước một mẫu 51 ca (`sample.py`, seed 20261118, phân tầng theo feature): 10 ca pilot do Hiền mã hoá lại, 41 ca mẫu vừa do anh Hoàng mã hoá lại; làm tay, không dùng AI, không xem nhãn của Thuỳ Anh. Đo Cohen's kappa, KTC 95% bằng bootstrap theo ca.
 
 **So A với A+.** A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin là các ca UT của scenario đó. Trên 45 instance mẫu vừa (python-docx 24, algorand-sdk 21), A và A+ mỗi nhánh có 2 lượt; A lấy từ E1 và E1r2, A+ là `Aplus2` và `Aplus2r2`. Lấy mức dao động giữa hai lượt cùng nhánh làm thước đo: khác biệt A+ so với A không vượt mức này thì coi là chưa phát hiện được tác dụng. A và A+ chạy khác máy, khác tài khoản và khác ngày; ở A+ lượt 2 có **6/45 instance bị chặn hạn mức rồi sinh lại** (BG-18, cả 6 thuộc algorand-sdk).
 
 ## 6.x.3. Kết quả: đặc tả UT thêm được gì
+
+*Bảng 6.A.2. Nhãn của 415 ca UT theo lô*
 
 | Nhãn | Pilot (86) | Mẫu vừa (329) | Tổng (415) |
 |---|---:|---:|---:|
@@ -55,6 +59,8 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 ## 6.x.4. Kết quả: nhãn tin được tới đâu
 
+*Bảng 6.A.3. Đồng thuận mã hoá trên 51 ca, trước thống nhất*
+
 | Phần | Người mã hoá lại | Số ca | Trùng | Cohen's kappa | KTC 95% |
 |---|---|---:|---:|---:|---|
 | Pilot | Hiền | 10 | 9 | 0,80 | [0,40; 1,00] |
@@ -63,16 +69,20 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 Đồng thuận ở mức **vừa phải** (κ = 0,63, đo trước khi bàn các ca lệch). Có 9 ca lệch, trong đó 7 ca cùng một kiểu: Thuỳ Anh gán `lap_examples`, người mã hoá lại gán `khong_kiem_duoc`. Đó là những ca có kỳ vọng nói lại kết quả của Examples bằng lời vòng vo (ví dụ "nhánh tắt trả về trạng thái tắt"). Sau khi đo, Thuỳ Anh bổ sung một luật cho codebook: kỳ vọng nói lại kết quả Examples vẫn kiểm được, vì giá trị cụ thể lấy từ dòng Examples tương ứng. Hiền xét lại cả luật lẫn 9 ca và đồng ý giữ nhãn ở 9/9 ca (BG-16, 08/12); sau thống nhất không còn ca lệch. Kappa sau thống nhất không dùng làm số đo độ tin cậy, vì hai bên đã bàn với nhau.
 
-## 6.x.5. Kết quả: A+ có bắt lỗi tốt hơn A không
+## 6.x.5. Kết quả: A+ so với A
+
+*Bảng 6.A.4. Pass và KillComplete của A và A+ trên 45 instance mẫu vừa*
 
 | Chỉ số (45 instance) | A lượt 1 | A lượt 2 | A+ lượt 1 | A+ lượt 2 |
 |---|---:|---:|---:|---:|
 | Pass@1 | 37 (82,2%) | 36 (80,0%) | 37 (82,2%) | 34 (75,6%) |
 | KillComplete@1 | 20 (44,4%) | 22 (48,9%) | 23 (51,1%) | 19 (42,2%) |
 
-Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7%). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Trên lô pilot (13 instance), KillComplete của A+ là 3/13, bằng A lượt 1 (3/13) và thấp hơn A lượt 2 (5/13).
+Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7%); Pass trung bình là 81,1% (A) và 78,9% (A+). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Vậy trên 45 instance này **chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt** (phân tích mức dao động: `work/WS7-duy/aplus_vs_noise.md`); điều này không có nghĩa là đặc tả UT không giúp gì hay làm kém đi. Lô pilot 13 instance chỉ dùng để thử luồng chạy, không dùng cho kết luận này.
 
 Nối nhãn ca UT với kết quả từng instance (`ut_vs_aplus.md`; bản làm thay của anh Hoàng tính bằng script riêng, số khớp):
+
+*Bảng 6.A.5. KillComplete theo nhóm instance, nối nhãn ca UT với kết quả (quan sát sau khi xem số)*
 
 | Nhóm instance (45, mẫu vừa) | Số instance | KC A | KC A+ |
 |---|---:|---:|---:|
@@ -85,11 +95,11 @@ Chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ 
 
 ## 6.x.6. Trả lời
 
-Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh **chủ yếu lặp lại kịch bản** (71,3% số ca) và **một phần tư không kiểm được** (25,8%); phần thêm mới chỉ có 11 ca biên (2,7%) và không có ca lỗi nào. Đưa đặc tả này cho agent **chưa làm test bắt lỗi tốt hơn**: KillComplete trung bình của A+ bằng A (46,7%), và khác biệt nằm trong mức dao động giữa hai lượt. Để đặc tả UT có ích cho việc sinh test, công cụ cần (1) viết ca biên và ca lỗi mà kịch bản chưa có, thay vì diễn đạt lại Examples; (2) kiểm đúng đối tượng của kịch bản; (3) có bước kiểm tra ca UT trước khi dùng, ví dụ chính bộ kiểm chứng ở phần sau của chương.
+Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh **chủ yếu lặp lại kịch bản** (71,3% số ca) và **một phần tư không kiểm được** (25,8%); phần thêm mới chỉ có 11 ca biên (2,7%) và không có ca lỗi nào. Khi đưa đặc tả này cho agent, **chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt**: KillComplete trung bình của cả hai là 46,7%. Để đặc tả UT có ích cho việc sinh test, công cụ cần (1) viết ca biên và ca lỗi mà kịch bản chưa có, thay vì diễn đạt lại Examples; (2) kiểm đúng đối tượng của kịch bản; (3) có bước kiểm tra ca UT trước khi dùng, ví dụ chính bộ kiểm chứng ở phần sau của chương.
 
 ## 6.x.7. Giới hạn
 
-- Nhãn do AI đề xuất và một người duyệt; độ tin cậy ở mức vừa phải (κ = 0,63). Người mã hoá lại phần mẫu vừa đã góp ý codebook ngày 23/11, nên không hoàn toàn độc lập với người viết codebook. Luật về kỳ vọng nói lại Examples được thêm sau khi thấy các ca lệch.
+- Nhãn do AI đề xuất và một người duyệt; 391/415 ca được duyệt theo nhóm chứ không duyệt từng ca như quy tắc 8 yêu cầu (chỉ 24 ca đầu, 24 ca quan trọng và 9 ca lệch được đọc từng ca). Độ tin cậy ở mức vừa phải (κ = 0,63). Người mã hoá lại phần mẫu vừa đã góp ý codebook ngày 23/11, nên không hoàn toàn độc lập với người viết codebook. Luật về kỳ vọng nói lại Examples được thêm sau khi thấy các ca lệch.
 - Chỉ hai dự án mã nguồn mở và kịch bản Gherkin; tài liệu RF, DD và mã của bộ phận thuộc NDA nên không dùng được. Đây là đánh giá công cụ của bộ phận trên benchmark công khai, không phải triển khai tại doanh nghiệp.
 - A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại. So sánh A với A+ là mô tả, không có phép kiểm định đăng ký trước.
 - Phép nối nhãn với kết quả (`ut_vs_aplus.md`) là quan sát sau khi xem số, số nhóm nhỏ.
