@@ -7,7 +7,7 @@ Sinh bởi `do_utq01.py` (Thuỳ Anh). Luật viết lại theo mô tả, không
 | Báo | 102 | 29 | 102 | 51 |
 | Không báo | 5 | 279 | 5 | 257 |
 
-- Công cụ: báo 153 ca; bắt 102/107 ca `khong_kiem_duoc` (95.3%); 51 ca nhãn khác, 33.3% số ca bị báo.
+- Công cụ: báo 153 ca; bắt 102/107 ca `khong_kiem_duoc` (95.3%); 51 ca nhãn khác, 33.3% số ca bị báo; độ chính xác 102/153 (66.7%).
 - Tự đo: báo 102/107 ca `khong_kiem_duoc`; 131 ca bị báo, trong đó 29 ca nhãn khác.
 - Tự đo, ca nhãn khác bị báo theo feature: hdr-header-footer 12, txt-parfmt-props 9, doc-settings 8.
 - Tự đo, ca `khong_kiem_duoc` không bị báo theo feature: hdr-header-footer 4, doc-settings 1.

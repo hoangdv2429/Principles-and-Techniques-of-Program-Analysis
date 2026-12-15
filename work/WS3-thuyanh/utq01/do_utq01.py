@@ -108,7 +108,8 @@ L = ["# UTQ-01 trên 415 ca UT: đo lại độc lập và đối chiếu", "",
      f"| Không báo | {t[(False, True)]} | {t[(False, False)]} | {G[(False, True)]} | {G[(False, False)]} |", "",
      f"- Công cụ: báo {G[(True, True)] + G[(True, False)]} ca; bắt {G[(True, True)]}/{G[(True, True)] + G[(False, True)]} ca `khong_kiem_duoc` "
      f"({100 * G[(True, True)] / (G[(True, True)] + G[(False, True)]):.1f}%); {G[(True, False)]} ca nhãn khác, "
-     f"{100 * G[(True, False)] / (G[(True, True)] + G[(True, False)]):.1f}% số ca bị báo.",
+     f"{100 * G[(True, False)] / (G[(True, True)] + G[(True, False)]):.1f}% số ca bị báo; độ chính xác "
+     f"{G[(True, True)]}/{G[(True, True)] + G[(True, False)]} ({100 * G[(True, True)] / (G[(True, True)] + G[(True, False)]):.1f}%).",
      f"- Tự đo: báo {t[(True, True)]}/{kk} ca `khong_kiem_duoc`; {bao} ca bị báo, trong đó {t[(True, False)]} ca nhãn khác.",
      "- Tự đo, ca nhãn khác bị báo theo feature: " + (", ".join(f"{f} {n}" for f, n in fp.most_common()) or "không có") + ".",
      "- Tự đo, ca `khong_kiem_duoc` không bị báo theo feature: " + (", ".join(f"{f} {n}" for f, n in lech.most_common()) or "không có") + ".",
