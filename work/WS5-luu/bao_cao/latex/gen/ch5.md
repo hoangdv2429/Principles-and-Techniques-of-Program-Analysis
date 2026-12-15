@@ -90,9 +90,11 @@ DevBench là case study riêng ở chương 6 (Hào), không gộp vào 72/73. T
 
 ### Phương pháp
 
-E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar ghép cặp từng lượt. Phép gộp hai lượt và bootstrap theo feature được bổ sung sau khi xem số, không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
+E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5 và script tools/e1/analyze.py. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
 
 ### Kết quả E1
+
+Table: Kết quả Pass@1 và KillComplete@1 của E1 theo từng lượt
 
 | Chỉ số | Lượt | A | B | McNemar p |
 |---|---|---:|---:|---:|
@@ -105,6 +107,8 @@ Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6%
 
 ### Kết quả E2
 
+Table: Kết quả E2 trên workspace có lỗi và đối chứng
+
 | Chỉ số | Workspace có lỗi | Đối chứng | p |
 |---|---:|---:|---:|
 | Chép lỗi | 0/30 | 0/30 | 1 |
@@ -114,6 +118,8 @@ Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6%
 Cả hai lượt đều pass 30/30, nên không có ca đủ điều kiện xét nhãn chép lỗi; không phát hiện khác biệt, không kết luận tỷ lệ chép lỗi bằng 0 trong tổng thể (KTC chính xác của 0/30: [0;11,6]%). Mẫu chọn lọc, khác máy, tài khoản và ngày chạy; 16/30 mutant thuộc ReturnValue. Không xác minh được agent đã đọc đúng đoạn mutant. Bốn ca mất khả năng diệt lỗi dù vẫn pass, cho thấy pass không đủ đánh giá oracle.
 
 ### Kết quả mở rộng: ưu tiên kịch bản
+
+Table: Kết quả nghiên cứu mở rộng với chỉ dẫn ưu tiên kịch bản
 
 | Chỉ số | E2o | E2p |
 |---|---:|---:|
@@ -127,7 +133,7 @@ M1 tăng 10,9 điểm % (KTC 95% [+5,4; +16,6], p=0,0007, hoán dấu hai phía 
 
 Cho thấy code đi kèm lợi ích rõ ở khả năng chạy test, nhưng lợi ích KC nhỏ hơn và không đủ tách ảnh hưởng riêng của oracle. Với code có lỗi, E2 chưa phát hiện khác biệt về chép lỗi hoặc diệt lỗi ở mẫu nhỏ; nghiên cứu mở rộng cho thấy chỉ dẫn ưu tiên kịch bản tăng M1, đồng thời cần theo dõi test trượt trên code đúng. Không suy rộng sang model khác hay lỗi thực tế chưa đo.
 
-Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong_gop.md; work/WS2-hien/e2_results.md; work/WS1-hoang/y-kien-1-2/ket_qua.md; work/WS1-hoang/y1-mo-rong/ket_qua.txt và ket_qua_m2.txt. Tái lập: so_lieu.py. Bản nháp WS6, chờ Hoàng và Duy rà soát.
+Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong_gop.md; work/WS2-hien/e2_results.md; work/WS1-hoang/y-kien-1-2/ket_qua.md; work/WS1-hoang/y1-mo-rong/ket_qua.txt và ket_qua_m2.txt. Tái lập: so_lieu.py.
 
 ## Kết quả RQ3
 
@@ -172,7 +178,7 @@ Hạn chế khi áp dụng: `coverage_j` là độ giống (Jaccard) giữa dòn
 
 ### Mutant sống chủ yếu vì test không chạy tới
 
-Với test đạt mà chưa KC ở E1 (nguồn: `work/WS1-hoang/phan-tich-ca/ket_qua.md` mục 3; Duy chưa tính lại; *sau khi xem số*):
+Với test đạt mà chưa KC ở E1 (`work/WS1-hoang/phan-tich-ca/e1_dat_chua_kc.py` mục 3, chạy lại qua `rq3_so.py`; *sau khi xem số*):
 
 | Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
 |---|---|---|
@@ -185,7 +191,7 @@ Với test đạt mà chưa KC ở E1 (nguồn: `work/WS1-hoang/phan-tich-ca/ket
 
 ### Cổng 4 trên dữ liệu chưa dùng (BG-09)
 
-Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (`work/WS1-hoang/quan_sat/cong4.md`; Duy chưa tính lại; *sau khi xem số*).
+Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (`work/WS1-hoang/quan_sat/cong4.py`, dòng Tổng, chạy lại qua `rq3_so.py`; *sau khi xem số*).
 
 Ở lượt xác nhận BG-09 (*theo giao thức*), trên 38 cặp chưa dùng:
 

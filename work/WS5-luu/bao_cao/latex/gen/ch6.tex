@@ -27,10 +27,18 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 
 \textbf{Mã hoá.} Mỗi ca được gán một trong 5 nhãn, so với kịch bản gốc (\texttt{codebook.\allowbreak{}md}):
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Năm nhãn mã hoá ca UT}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhãn
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nghĩa
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Nhãn
@@ -47,18 +55,21 @@ Nghĩa
 \texttt{mau\_\allowbreak{}thuan} & Kỳ vọng trái với kịch bản: cài đặt đúng theo kịch bản sẽ trượt ca này \\
 \texttt{khong\_\allowbreak{}kiem\_\allowbreak{}duoc} & Không viết được assert cụ thể về đúng đối tượng kịch bản kiểm \\
 \end{longtable}
-}
 
-Khi một ca hợp nhiều nhãn, chọn theo thứ tự \texttt{khong\_\allowbreak{}kiem\_\allowbreak{}duoc} \textgreater{} \texttt{mau\_\allowbreak{}thuan} \textgreater{} \texttt{ca\_\allowbreak{}loi} \textgreater{} \texttt{ca\_\allowbreak{}bien} \textgreater{} \texttt{lap\_\allowbreak{}examples}: ca không kiểm được thì phần ``thêm'' cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca; Thuỳ Anh đặt bộ nhãn, các luật ranh giới và duyệt từng ca (415/415).
+Khi một ca hợp nhiều nhãn, chọn theo thứ tự \texttt{khong\_\allowbreak{}kiem\_\allowbreak{}duoc} \textgreater{} \texttt{mau\_\allowbreak{}thuan} \textgreater{} \texttt{ca\_\allowbreak{}loi} \textgreater{} \texttt{ca\_\allowbreak{}bien} \textgreater{} \texttt{lap\_\allowbreak{}examples}: ca không kiểm được thì phần ``thêm'' cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca. Thuỳ Anh đặt bộ nhãn và các luật ranh giới, rồi duyệt: 24 ca đầu (feature \texttt{tbl-\allowbreak{}cell-\allowbreak{}access}) duyệt từng ca (22/11); 391 ca còn lại duyệt theo nhóm, sau khi đọc lý do chung và độ chắc chắn AI ghi cho từng nhóm (362 ca ngày 24/11, 29 ca ranh giới ngày 25/11). Sau đó Thuỳ Anh đọc lại từng ca 24 ca quan trọng (07/12, đồng ý 24/24) và xét lại 9 ca lệch cùng Hiền (BG-16).
 
 \textbf{Độ tin cậy của nhãn.} Chọn trước một mẫu 51 ca (\texttt{sample.\allowbreak{}py}, seed 20261118, phân tầng theo feature): 10 ca pilot do Hiền mã hoá lại, 41 ca mẫu vừa do anh Hoàng mã hoá lại; làm tay, không dùng AI, không xem nhãn của Thuỳ Anh. Đo Cohen's kappa, KTC 95\% bằng bootstrap theo ca.
 
-\textbf{So A với A+.} A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin là các ca UT của scenario đó. Trên 45 instance mẫu vừa (python-docx 24, algorand-sdk 21), A và A+ mỗi nhánh có 2 lượt; A lấy từ E1 và E1r2, A+ là \texttt{Aplus2} và \texttt{Aplus2r2}. Lấy mức dao động giữa hai lượt cùng nhánh làm thước đo: khác biệt A+ so với A không vượt mức này thì coi là chưa phát hiện được tác dụng. A và A+ chạy khác máy, khác tài khoản và khác ngày; ở A+ lượt 2 có \textbf{6/45 instance bị chặn hạn mức rồi sinh lại} (BG-18, cả 6 thuộc algorand-sdk).
+\textbf{So A với A+.} A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin là các ca UT của scenario đó. Trên 45 instance mẫu vừa (python-docx 24, algorand-sdk 21), A và A+ mỗi nhánh có 2 lượt; A lấy từ E1 và E1r2, A+ là \texttt{Aplus2} và \texttt{Aplus2r2}. Lấy mức dao động giữa hai lượt cùng nhánh làm thước đo: khác biệt A+ so với A không vượt mức này thì coi là chưa phát hiện được tác dụng. Cách so này được chọn sau khi đã có số (\texttt{EXPERIMENTS.\allowbreak{}md}, dòng ``A+ so với mức dao động''); chỉ phần chọn 45 instance là định trước. A và A+ chạy khác máy, khác tài khoản và khác ngày; ở A+ lượt 2 có \textbf{6/45 instance bị chặn hạn mức rồi sinh lại} (BG-18, cả 6 thuộc algorand-sdk).
 
 \subsection{Kết quả: đặc tả UT thêm được gì}\label{kux1ebft-quux1ea3-ux111ux1eb7c-tux1ea3-ut-thuxeam-ux111ux1b0ux1ee3c-guxec}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrrr@{}}
+\caption{Nhãn của 415 ca UT theo lô}\tabularnewline
+\toprule\noalign{}
+Nhãn & Pilot (86) & Mẫu vừa (329) & Tổng (415) \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Nhãn & Pilot (86) & Mẫu vừa (329) & Tổng (415) \\
 \midrule\noalign{}
@@ -71,7 +82,6 @@ Nhãn & Pilot (86) & Mẫu vừa (329) & Tổng (415) \\
 \texttt{mau\_\allowbreak{}thuan} & 0 & 1 & 1 (0,2\%) \\
 \texttt{ca\_\allowbreak{}loi} & 0 & 0 & 0 \\
 \end{longtable}
-}
 
 \textbf{Phần lớn chỉ lặp lại.} 296/415 ca (71,3\%) không thêm đầu vào hay kỳ vọng nào ngoài Examples của kịch bản, chỉ diễn đạt lại theo cách của tài liệu thiết kế.
 
@@ -83,8 +93,12 @@ Nhãn & Pilot (86) & Mẫu vừa (329) & Tổng (415) \\
 
 \subsection{Kết quả: nhãn tin được tới đâu}\label{kux1ebft-quux1ea3-nhuxe3n-tin-ux111ux1b0ux1ee3c-tux1edbi-ux111uxe2u}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llrrrl@{}}
+\caption{Đồng thuận mã hoá trên 51 ca, trước thống nhất}\tabularnewline
+\toprule\noalign{}
+Phần & Người mã hoá lại & Số ca & Trùng & Cohen's kappa & KTC 95\% \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Phần & Người mã hoá lại & Số ca & Trùng & Cohen's kappa & KTC 95\% \\
 \midrule\noalign{}
@@ -95,14 +109,17 @@ Pilot & Hiền & 10 & 9 & 0,80 & {[}0,40; 1,00{]} \\
 Mẫu vừa & anh Hoàng & 41 & 33 & 0,58 & {[}0,33; 0,80{]} \\
 \textbf{Gộp} & & \textbf{51} & \textbf{42} & \textbf{0,63} & \textbf{{[}0,42; 0,83{]}} \\
 \end{longtable}
-}
 
 Đồng thuận ở mức \textbf{vừa phải} (κ = 0,63, đo trước khi bàn các ca lệch). Có 9 ca lệch, trong đó 7 ca cùng một kiểu: Thuỳ Anh gán \texttt{lap\_\allowbreak{}examples}, người mã hoá lại gán \texttt{khong\_\allowbreak{}kiem\_\allowbreak{}duoc}. Đó là những ca có kỳ vọng nói lại kết quả của Examples bằng lời vòng vo (ví dụ ``nhánh tắt trả về trạng thái tắt''). Sau khi đo, Thuỳ Anh bổ sung một luật cho codebook: kỳ vọng nói lại kết quả Examples vẫn kiểm được, vì giá trị cụ thể lấy từ dòng Examples tương ứng. Hiền xét lại cả luật lẫn 9 ca và đồng ý giữ nhãn ở 9/9 ca (BG-16, 08/12); sau thống nhất không còn ca lệch. Kappa sau thống nhất không dùng làm số đo độ tin cậy, vì hai bên đã bàn với nhau.
 
-\subsection{Kết quả: A+ có bắt lỗi tốt hơn A không}\label{kux1ebft-quux1ea3-a-cuxf3-bux1eaft-lux1ed7i-tux1ed1t-hux1a1n-a-khuxf4ng}
+\subsection{Kết quả: A+ so với A}\label{kux1ebft-quux1ea3-a-so-vux1edbi-a}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrrrr@{}}
+\caption{Pass và KillComplete của A và A+ trên 45 instance mẫu vừa}\tabularnewline
+\toprule\noalign{}
+Chỉ số (45 instance) & A lượt 1 & A lượt 2 & A+ lượt 1 & A+ lượt 2 \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Chỉ số (45 instance) & A lượt 1 & A lượt 2 & A+ lượt 1 & A+ lượt 2 \\
 \midrule\noalign{}
@@ -112,14 +129,17 @@ Chỉ số (45 instance) & A lượt 1 & A lượt 2 & A+ lượt 1 & A+ lượt
 Pass@1 & 37 (82,2\%) & 36 (80,0\%) & 37 (82,2\%) & 34 (75,6\%) \\
 KillComplete@1 & 20 (44,4\%) & 22 (48,9\%) & 23 (51,1\%) & 19 (42,2\%) \\
 \end{longtable}
-}
 
-Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7\%). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Trên lô pilot (13 instance), KillComplete của A+ là 3/13, bằng A lượt 1 (3/13) và thấp hơn A lượt 2 (5/13).
+Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7\%); Pass trung bình là 81,1\% (A) và 78,9\% (A+). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Vậy trên 45 instance này \textbf{chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt} (phân tích mức dao động: \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}aplus\_\allowbreak{}vs\_\allowbreak{}noise.\allowbreak{}md}); điều này không có nghĩa là đặc tả UT không giúp gì hay làm kém đi. Lô pilot 13 instance chỉ dùng để thử luồng chạy, không dùng cho kết luận này.
 
 Nối nhãn ca UT với kết quả từng instance (\texttt{ut\_\allowbreak{}vs\_\allowbreak{}aplus.\allowbreak{}md}; bản làm thay của anh Hoàng tính bằng script riêng, số khớp):
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrrr@{}}
+\caption{KillComplete theo nhóm instance, nối nhãn ca UT với kết quả (quan sát sau khi xem số)}\tabularnewline
+\toprule\noalign{}
+Nhóm instance (45, mẫu vừa) & Số instance & KC A & KC A+ \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Nhóm instance (45, mẫu vừa) & Số instance & KC A & KC A+ \\
 \midrule\noalign{}
@@ -131,40 +151,59 @@ Mọi ca UT đều không kiểm được & 7 & 71\% & 43\% \\
 Mọi ca UT chỉ lặp Examples & 34 & 41\% & 47\% \\
 Tất cả & 45 & 47\% & 47\% \\
 \end{longtable}
-}
 
-Chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ liệu không đủ để thấy tác dụng của ca biên. Ở 7 instance mà mọi ca UT đều kiểm lệch đối tượng (algorand-sdk, \texttt{*\_\allowbreak{}paths}), KillComplete của A+ thấp hơn A; nhưng nhóm nhỏ, cách chia nhóm chốt sau khi xem bảng, và 2 trong 7 instance nằm trong số bị chặn hạn mức ở A+ lượt 2, nên đây chỉ là gợi ý cần kiểm thêm, không phải kết luận.
+Chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ liệu không đủ để thấy tác dụng của ca biên. Ở 7 instance mà mọi ca UT đều không kiểm được (6 instance \texttt{v2algodclient\_\allowbreak{}paths} của algorand-sdk, 1 instance \texttt{hdr-\allowbreak{}header-\allowbreak{}footer} của python-docx), KillComplete của A+ thấp hơn A; nhưng nhóm nhỏ, cách chia nhóm chốt sau khi xem bảng, và 2 trong 7 instance nằm trong số bị chặn hạn mức ở A+ lượt 2, nên đây chỉ là gợi ý cần kiểm thêm, không phải kết luận.
+
+\subsection{Luật gợi ý UTQ-01 trong công cụ}\label{luux1eadt-gux1ee3i-uxfd-utq-01-trong-cuxf4ng-cux1ee5}
+
+\textbf{Luật.} Từ nhãn ở trên, nhóm đưa vào công cụ BA tạo sinh một luật gợi ý trong báo cáo chất lượng đặc tả, gọi là UTQ-01 (\texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}cong1-\allowbreak{}cong-\allowbreak{}cu/\allowbreak{}}). Luật đánh dấu ca UT còn hiệu lực mà phần kỳ vọng và các bước không có từ nội dung nào chung với bất kỳ bước \texttt{Then} nào của kịch bản (đã bỏ giá trị trong ngoặc kép và \texttt{<placeholder>}). Lý do: ca kiểm đúng đối tượng của kịch bản thường nhắc lại ít nhất một từ của bước kiểm tra. Luật chỉ gợi ý cho người review, không chặn ca nào.
+
+\textbf{Kết quả trên 415 ca đã gán nhãn.} Luật báo 153 ca. 102 ca trong số đó có nhãn \texttt{khong\_\allowbreak{}kiem\_\allowbreak{}duoc}, tức bắt được 102/107 ca không kiểm được (95,3\%). Độ chính xác là 102/153 (66,7\%): 51 ca bị báo còn lại (33,3\%) có nhãn khác, nằm ở 4 feature: \texttt{v2algodclient\_\allowbreak{}responses} 22, \texttt{hdr-\allowbreak{}header-\allowbreak{}footer} 12, \texttt{txt-\allowbreak{}parfmt-\allowbreak{}props} 9, \texttt{doc-\allowbreak{}settings} 8. Đây là những ca diễn đạt bằng từ khác với bước \texttt{Then}, nên người review phải gạt đi khoảng một phần ba số cảnh báo. Khi viết lại luật theo mô tả, không dùng mã của công cụ (\texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}utq01/\allowbreak{}do\_\allowbreak{}utq01.\allowbreak{}py}), số bắt được vẫn là 102/107, nhưng số báo nhầm chỉ còn 29; 22 ca chênh đều ở \texttt{v2algodclient\_\allowbreak{}responses}. Như vậy số bắt được ổn định, còn số báo nhầm phụ thuộc vào chi tiết cài đặt luật.
+
+\textbf{Vì sao chỉ là trần lợi ích.}
+- Luật được chọn sau khi xem nhãn và được đo trên chính 415 ca đó, nên 102/107 là độ khớp trên dữ liệu dùng để chọn luật, chưa phải độ chính xác trên đặc tả mới.
+- Nhãn dùng để đối chiếu do một người duyệt, phần lớn theo nhóm, với κ = 0,63 (Bảng 6.3).
+- Về tác dụng lên test, nhiều nhất luật chỉ giúp bỏ hết ca UT không kiểm được của một instance, tức đưa đề bài về đúng nhánh A. Ở 7 instance mà mọi ca UT đều không kiểm được, KillComplete của A là 71\% và của A+ là 43\% (Bảng 6.5): bỏ đặc tả thì tối đa lấy lại được mức của A, không vượt A. Nhóm 7 instance này được chia sau khi xem số, và 2 instance trong đó bị chặn hạn mức ở A+ lượt 2, nên phần lấy lại được còn là ước lượng lạc quan.
+- Theo bản viết lại, luật báo hết đặc tả ở 7 instance, trùng 6 với nhóm trên. Instance còn lại (\texttt{doc-\allowbreak{}settings.\allowbreak{}feature:18}) bị báo hết dù có ca kiểm được. Nếu luật chặn chứ không gợi ý, instance này sẽ mất cả phần đặc tả có ích.
+
+\textbf{Trạng thái.} Luật đang ở mức gợi ý trong công cụ; nhóm quyết định giữ mức này ngày 15/12. Chưa đo luật trên đặc tả UT nào ngoài 415 ca nói trên.
 
 \subsection{Trả lời}\label{trux1ea3-lux1eddi}
 
-Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh \textbf{chủ yếu lặp lại kịch bản} (71,3\% số ca) và \textbf{một phần tư không kiểm được} (25,8\%); phần thêm mới chỉ có 11 ca biên (2,7\%) và không có ca lỗi nào. Đưa đặc tả này cho agent \textbf{chưa làm test bắt lỗi tốt hơn}: KillComplete trung bình của A+ bằng A (46,7\%), và khác biệt nằm trong mức dao động giữa hai lượt. Để đặc tả UT có ích cho việc sinh test, công cụ cần (1) viết ca biên và ca lỗi mà kịch bản chưa có, thay vì diễn đạt lại Examples; (2) kiểm đúng đối tượng của kịch bản; (3) có bước kiểm tra ca UT trước khi dùng, ví dụ chính bộ kiểm chứng ở phần sau của chương.
+Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh \textbf{chủ yếu lặp lại kịch bản} (71,3\% số ca) và \textbf{một phần tư không kiểm được} (25,8\%); phần thêm mới chỉ có 11 ca biên (2,7\%) và không có ca lỗi nào. Khi đưa đặc tả này cho agent, \textbf{chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt}: KillComplete trung bình của cả hai là 46,7\%. Để đặc tả UT có ích cho việc sinh test, công cụ cần (1) viết ca biên và ca lỗi mà kịch bản chưa có, thay vì diễn đạt lại Examples; (2) kiểm đúng đối tượng của kịch bản; (3) có bước kiểm tra ca UT trước khi dùng, ví dụ chính bộ kiểm chứng ở phần sau của chương.
 
 \subsection{Giới hạn}\label{giux1edbi-hux1ea1n}
 
 \begin{itemize}
 \tightlist
 \item
-  Nhãn do AI đề xuất và một người duyệt; độ tin cậy ở mức vừa phải (κ = 0,63). Người mã hoá lại phần mẫu vừa đã góp ý codebook ngày 23/11, nên không hoàn toàn độc lập với người viết codebook. Luật về kỳ vọng nói lại Examples được thêm sau khi thấy các ca lệch.
+  Nhãn do AI đề xuất và một người duyệt; 391/415 ca được duyệt theo nhóm chứ không duyệt từng ca như quy tắc 8 yêu cầu (chỉ 24 ca đầu, 24 ca quan trọng và 9 ca lệch được đọc từng ca). Độ tin cậy ở mức vừa phải (κ = 0,63). Người mã hoá lại phần mẫu vừa đã góp ý codebook ngày 23/11, nên không hoàn toàn độc lập với người viết codebook. Luật về kỳ vọng nói lại Examples được thêm sau khi thấy các ca lệch.
 \item
   Chỉ hai dự án mã nguồn mở và kịch bản Gherkin; tài liệu RF, DD và mã của bộ phận thuộc NDA nên không dùng được. Đây là đánh giá công cụ của bộ phận trên benchmark công khai, không phải triển khai tại doanh nghiệp.
 \item
-  A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại. So sánh A với A+ là mô tả, không có phép kiểm định đăng ký trước.
+  A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại. So sánh A với A+ là mô tả, không có phép kiểm định đăng ký trước; cách so với mức dao động cũng chọn sau khi xem số.
 \item
   Phép nối nhãn với kết quả (\texttt{ut\_\allowbreak{}vs\_\allowbreak{}aplus.\allowbreak{}md}) là quan sát sau khi xem số, số nhóm nhỏ.
+\item
+  Luật UTQ-01 được chọn sau khi xem nhãn và chỉ đo trên 415 ca dùng để chọn luật; chưa đo ngoài mẫu.
 \end{itemize}
 
 \section{Lượt xác nhận bộ kiểm chứng (BG-09)}\label{lux1b0ux1ee3t-xuxe1c-nhux1eadn-bux1ed9-kiux1ec3m-chux1ee9ng-bg-09}
 
 \subsection{Phương pháp}\label{phux1b0ux1a1ng-phuxe1p-1}
 
-Từ quan sát hậu nghiệm trên dữ liệu cũ, nhóm đóng băng giao thức BG-08 trước khi sinh test mới. Thử nghiệm xác nhận chỉ can thiệp G2/G4, không đánh giá toàn bộ bốn cổng. Mẫu gồm 40 instance (20 mỗi project) chọn bằng hash sau loại ID đã dùng; held-out theo instance, không theo feature/repo. Hai nhánh cùng đặc tả UT mới từ công cụ BA tạo sinh: control sinh một lần; gates sinh độc lập rồi kiểm tĩnh, sandbox trên code đúng (G2), và kiểm mẫu mutation (G4). Mỗi cổng cho tối đa một lần sửa, kiểm lại G2 sau sửa; G4 dùng cùng mẫu 10 mutant đã khóa, không đưa mutant ngoài mẫu vào feedback. Candidate cuối được giữ kể cả còn cảnh báo. Cùng model gpt-6.1-sol, Codex 0.161.0, high cho sinh/sửa, medium cho BA.
+Từ phân tích thăm dò trên dữ liệu cũ, nhóm xác định và cố định giao thức BG-08 trước khi sinh test mới. Thử nghiệm xác nhận chỉ khảo sát can thiệp qua cổng 2 và cổng 4 (G2/G4), không đánh giá toàn bộ bốn cổng. Mẫu ban đầu gồm 40 đơn vị kiểm thử (instance), 20 đơn vị mỗi dự án, chọn bằng hàm băm sau khi loại các ID đã sử dụng. Đây là mẫu chưa dùng theo ID instance (held-out), không phải tập tệp feature hay dự án hoàn toàn mới. Hai nhánh cùng sử dụng đặc tả UT mới từ công cụ BA tạo sinh: nhánh đối chứng (control) sinh test một lần; nhánh qua cổng (gates) sinh độc lập rồi kiểm tĩnh và chạy test trên mã đúng trong môi trường cô lập (sandbox, G2), sau đó kiểm bằng một mẫu đột biến (G4). Mỗi cổng cho tối đa một lần sửa test; sau sửa, test được kiểm lại qua G2. G4 dùng cùng mẫu 10 đột biến đã cố định, không đưa đột biến ngoài mẫu vào thông tin phản hồi. Bản test cuối (candidate) được giữ kể cả khi còn cảnh báo. Cả hai nhánh sử dụng mô hình gpt-6.1-sol, Codex 0.161.0, mức suy luận high khi sinh/sửa test và medium cho công cụ BA.
 
-Chỉ số chính KC\_\allowbreak{}ngoài đòi hỏi pass và diệt hết mutant trong effective pool trừ mẫu feedback; lỗi test tính 0, outcome hạ tầng chưa xác định không được tự tính 0. Kiểm định hoán dấu hai phía theo cụm feature; KTC 95\% bootstrap cụm phân tầng theo project, 10.000 lần. Hai instance thuộc feature BA chạm trần bị loại đối xứng theo quyết định đã duyệt; mẫu cuối 38 cặp. Hai call recovery lỗi ở feature khác bị cách ly, vẫn tính chi phí vật lý; ngoại lệ ngân sách hợp lệ đã được duyệt.
+Chỉ số chính KC\_\allowbreak{}ngoài yêu cầu test chạy đạt trên mã đúng và diệt tất cả đột biến trong tập đột biến hiệu dụng (effective pool) trừ mẫu dùng làm phản hồi. Test trượt được tính KC\_\allowbreak{}ngoài bằng 0; kết quả chưa xác định do lỗi hạ tầng không được tự quy thành 0. Nhóm dùng kiểm định hoán dấu hai phía theo cụm tệp feature và khoảng tin cậy (KTC) 95\% bootstrap cụm phân tầng theo dự án, 10.000 lần. Hai instance thuộc một feature mà công cụ BA chạm trần số lượt gọi bị loại đối xứng theo quyết định đã duyệt; mẫu phân tích cuối gồm 38 cặp thuộc 13 cụm feature, trong đó 7 cụm có tổng chênh lệch KC\_\allowbreak{}ngoài khác 0. Hai lượt gọi lỗi trong quá trình khôi phục (call recovery) ở feature khác được cách ly, vẫn tính chi phí thực tế phát sinh; ngoại lệ ngân sách đã được duyệt.
 
 \subsection{Kết quả -- cải thiện quan sát được}\label{kux1ebft-quux1ea3-cux1ea3i-thiux1ec7n-quan-suxe1t-ux111ux1b0ux1ee3c}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrr@{}}
+\caption{Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates}\tabularnewline
+\toprule\noalign{}
+Chỉ số & Control & Gates \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Chỉ số & Control & Gates \\
 \midrule\noalign{}
@@ -172,25 +211,26 @@ Chỉ số & Control & Gates \\
 \bottomrule\noalign{}
 \endlastfoot
 Pass & 33/38 & 38/38 \\
-KC toàn pool (mô tả) & 15/38 & 24/38 \\
+KC toàn tập đột biến (mô tả) & 15/38 & 24/38 \\
 KC\_\allowbreak{}ngoài (chính) & 15/38 & 24/38 \\
-Recall ngoài mẫu trên test pass & 82,35\% (n=33) & 97,05\% (n=38) \\
+Recall ngoài mẫu trên test chạy đạt & 82,35\% (n=33) & 97,05\% (n=38) \\
 \end{longtable}
-}
 
-Hiệu KC\_\allowbreak{}ngoài +23,68 điểm \% (9 cải thiện, 29 giữ nguyên, không suy giảm), p=0,015625, KTC 95\% {[}+11,11; +36,84{]}. Duy kiểm chứng độc lập, khớp số chính; cận trên bootstrap 36,67 khi duyệt cụm theo thứ tự khác, tái lập 36,84 khi sắp tên như Việt. Giữ số Việt, không đổi kết luận. KC\_\allowbreak{}ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo project. Cùng với Pass tăng từ 33/38 lên 38/38 và recall ngoài mẫu trên các test pass tăng từ 82,35\% (n=33) lên 97,05\% (n=38), kết quả phù hợp với việc lợi ích của quy trình không giới hạn ở mẫu mutant được dùng làm feedback; feedback làm lộ một phần mã nên chưa tách được hai khả năng (xem giới hạn).
+Hiệu KC\_\allowbreak{}ngoài là +23,68 điểm phần trăm (9 cặp cải thiện, 29 giữ nguyên, không suy giảm), p=0,015625, KTC 95\% {[}+11,11; +36,84{]}. Phép tính độc lập của WS7 khớp số chính; cận trên KTC là 36,67 khi duyệt cụm theo thứ tự khác và tái lập 36,84 khi dùng cùng thứ tự với WS6. Nhóm giữ KTC theo phép tính WS6; kết luận không đổi. KC\_\allowbreak{}ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo dự án. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu (tỷ lệ diệt đột biến ngoài mẫu) trung bình trên các test chạy đạt tăng từ 82,35\% (n=33) lên 97,05\% (n=38), với hai tập test chạy đạt khác nhau. Kết quả phù hợp với khả năng lợi ích của quy trình không chỉ giới hạn ở mẫu đột biến dùng làm phản hồi; tuy nhiên, thông tin phản hồi cũng làm lộ một phần mã hoặc hành vi mã (xem giới hạn).
 
-Trên thang sinh → nối → thực thi → oracle, G2 xử lý lỗi nối/thực thi (6 test trượt ban đầu); G4 hướng tới thiếu kiểm tra hành vi (cảnh báo G4 giảm từ 15/38 trước sửa xuống 2/38 ở candidate cuối, cùng mẫu mutant). Đây không phải phép phân rã nhân quả hiệu ứng. Cảnh báo tĩnh ban đầu 2/38, cả hai nằm trong 6 lỗi runtime. FPR benchmark trên candidate cuối 0/24 ở gates là hệ quả định nghĩa pool; FPR trước sửa và FDR hợp đồng chưa đủ dữ liệu/nhãn, giữ NA. Không quảng bá độ đúng nghiệp vụ.
+Trên thang sinh → nối → thực thi → oracle, G2 phát hiện 6 test trượt trên mã đúng và kích hoạt sửa; kiểm tĩnh ban đầu chỉ cảnh báo 2/38 test, cả hai thuộc 6 test trượt trong sandbox. G4 hướng tới thiếu kiểm tra hành vi: cảnh báo giảm từ 15/38 trước sửa xuống 2/38 trên bản test cuối, trên cùng mẫu đột biến. Đây là kết quả mô tả, không phải phép kiểm độc lập về hiệu lực cảnh báo. Tỷ lệ dương tính giả theo benchmark (FPR) trên bản test cuối là 0/24 ở nhánh qua cổng, một hệ quả của định nghĩa tập đột biến. FPR trước sửa và tỷ lệ cảnh báo sai theo hợp đồng nghiệp vụ (FDR) chưa đủ dữ liệu hoặc nhãn, nên không xác định (NA).
+
+Phân tích hậu nghiệm theo đường sửa dùng biên bản chấm (receipt) trước và sau sửa của máy chính, đối chiếu KC\_\allowbreak{}ngoài cuối của từng cặp. Trong 38 cặp, 6 chỉ qua sửa G2 (4 cải thiện), 15 chỉ qua sửa G4 (5 cải thiện), không có cặp qua sửa cả hai và 17 không qua sửa (0 cải thiện). Theo dự án, python-docx có 5 cặp cải thiện, đều thuộc đường chỉ sửa G4; algorand-sdk có 4 cặp cải thiện, đều thuộc đường chỉ sửa G2. Đây là phân tích mô tả sau khi xem số, không có phép kiểm định mới và không tách được hiệu quả nhân quả của từng cổng. Các nhóm đường sửa được hình thành theo kết quả kiểm tra ban đầu, không được phân bổ ngẫu nhiên.
 
 \subsection{Chi phí và giới hạn}\label{chi-phuxed-vuxe0-giux1edbi-hux1ea1n}
 
-Chi phí model quan sát control 5.539.572 token, gates 9.026.788 (+63\% xấp xỉ), còn một session gates thiếu token; BA dùng chung 4.170.233 token quan sát, không tính hai lần, hai dòng lỗi ghi 0 chưa chứng minh không tiêu token. Thời gian full evaluation 3.664,65 s và 4.754,50 s; thêm 6.814,42 s chạy cổng theo receipt. Đây không phải wall-clock toàn lượt.
+Tổng số token sinh/sửa quan sát được là 5.539.572 ở nhánh đối chứng và 9.026.788 ở nhánh qua cổng (cao hơn khoảng 63\%); còn một phiên mô hình ở nhánh qua cổng thiếu số token. Chi phí BA dùng chung là 4.170.233 token quan sát được, không tính hai lần; hai dòng lỗi ghi 0 token không chứng minh các lượt gọi đó không tiêu token. Thời gian chấm toàn tập lần lượt là 3.664,65 s và 4.754,50 s; nhánh qua cổng có thêm 6.814,42 s chạy cổng theo biên bản chấm. Đây là tổng thời lượng các lượt chạy, không phải thời gian thực tế từ đầu đến cuối thí nghiệm.
 
 \subsection{Trả lời phần RQ4 về bộ kiểm chứng}\label{trux1ea3-lux1eddi-phux1ea7n-rq4-vux1ec1-bux1ed9-kiux1ec3m-chux1ee9ng}
 
-Có bằng chứng cải thiện KC\_\allowbreak{}ngoài với quy trình G2/G4 + sửa + feedback trên mẫu xác nhận, đồng thời Pass và recall quan sát cải thiện; đánh đổi là token sinh/sửa quan sát cao hơn khoảng 63\% và thêm thời gian chạy cổng. Không quy hiệu quả riêng cho G2 hoặc G4; diff mutation làm lộ một phần code cho gates. Chưa chứng minh hiệu quả trên module doanh nghiệp, chỉ một model và hai project. BG-10 đánh giá khả năng áp dụng riêng, không suy diễn kết quả phiếu trước khi có.
+Có bằng chứng cải thiện KC\_\allowbreak{}ngoài với quy trình G2/G4 kèm sửa và phản hồi trên mẫu xác nhận; Pass và recall quan sát cũng cải thiện, đổi lại số token sinh/sửa quan sát cao hơn khoảng 63\% và có thêm chi phí chạy cổng. Hai nhánh đều có đặc tả UT; do không có nhánh qua cổng nhưng thiếu UT nên chưa tách được giá trị riêng của đặc tả. G2 không trực tiếp cung cấp toàn bộ mã nguồn như nhánh B của E1, nhưng việc chạy test trên mã đúng trong sandbox và trả nhật ký lỗi cho agent là một kênh lộ thông tin về hành vi mã. Điều này phù hợp với C1 về vai trò của khả năng chạy thử test, bên cạnh kênh lộ một phần mã qua bản sai khác đột biến (diff) của G4. Phân bố đường sửa nêu trên không chứng minh cơ chế riêng của từng cổng. Nhánh đối chứng chỉ sinh một lần còn nhánh qua cổng có tối đa hai lượt sửa và tiêu nhiều token hơn; giao thức BG-09 không có đối chứng cùng ngân sách để tách tác dụng của số lần thử khỏi thông tin phản hồi. Kết quả giới hạn ở một mô hình và hai dự án, chưa chứng minh hiệu quả trên module doanh nghiệp. BG-10 đánh giá khả năng áp dụng riêng, không suy diễn kết quả phiếu trước khi có.
 
-Nguồn: ../xac\_\allowbreak{}nhan/giao\_\allowbreak{}thuc.md, ../xac\_\allowbreak{}nhan/ket\_\allowbreak{}qua.md; biên bản đối chiếu WS7. Tái lập: ../xac\_\allowbreak{}nhan/analyze\_\allowbreak{}final.py. Bản nháp WS6, chờ rà soát BG-12.
+Nguồn: ../xac\_\allowbreak{}nhan/giao\_\allowbreak{}thuc.md, ../xac\_\allowbreak{}nhan/ket\_\allowbreak{}qua.md; biên bản đối chiếu WS7. Tái lập: ../xac\_\allowbreak{}nhan/analyze\_\allowbreak{}final.py và ../xac\_\allowbreak{}nhan/repair\_\allowbreak{}paths.py (phân tích mô tả bổ sung).
 
 \section{Đặc tả UT trên tài liệu yêu cầu dạng PRD (DevBench)}\label{ux111ux1eb7c-tux1ea3-ut-truxean-tuxe0i-liux1ec7u-yuxeau-cux1ea7u-dux1ea1ng-prd-devbench}
 

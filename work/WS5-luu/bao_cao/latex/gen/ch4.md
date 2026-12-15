@@ -60,10 +60,17 @@ KC chặt hơn Pass nhiều. Nó không đo "test đúng nghiệp vụ"; nó đo
 
 ## Thống kê
 
-- **Đơn vị phân tích là instance**, ghép cặp giữa hai nhánh trên cùng instance. Instance cùng file feature có thể tương quan, nên các khoảng tin cậy và phép hoán vị lấy **file feature làm cụm**.
-- **E1 (A so với B):** phép chính là McNemar chính xác **từng lượt** cho Pass và KC (`PLAN.md` mục 5), kèm KTC 95% bootstrap theo cụm. Phép gộp hai lượt là **phân tích phụ, không định trước** (*sau khi xem số*).
-- **y1-mo-rong và BG-09:** phép chính là hoán dấu theo cụm feature, hai phía, alpha 0,05. Tính chính xác khi số cụm khác 0 đủ nhỏ, nếu không thì 100.000 lần. KTC 95% bootstrap cụm trong từng project, 10.000 lần. Seed ghi trong giao thức.
-- **Một chỉ số chính cho mỗi giao thức.** Chỉ số phụ chỉ mô tả, không thêm p. Không hiệu chỉnh đa so sánh vì các p phụ không dùng để kết luận.
+Mỗi thí nghiệm dùng phép của giao thức và script riêng, ghi dưới đây đúng như script. Chung cho mọi thí nghiệm: **đơn vị phân tích là instance**, ghép cặp giữa hai nhánh trên cùng instance; instance cùng file feature có thể tương quan, nên bootstrap và hoán dấu lấy **file feature làm cụm**.
+
+| Thí nghiệm | Phép chính | Khoảng tin cậy | Phần mô tả hoặc phụ | Script |
+|---|---|---|---|---|
+| E1 (A so với B, 2 lượt) | McNemar chính xác hai phía **từng lượt, cho cả Pass và KC** (`PLAN.md` mục 5): bốn phép, không hiệu chỉnh đa so sánh | KTC 95% bootstrap cụm feature, **phân tầng theo project**, 10.000 lần, seed 20261118 | Phép gộp hai lượt: *sau khi xem số* | `tools/e1/analyze.py` |
+| y1-mo-rong (E2p so với E2o) | Hoán dấu theo cụm feature, hai phía, trên hiệu M1; chính xác nếu tối đa 20 cụm khác 0, nếu không 100.000 lần, seed 20261128 | KTC 95% bootstrap cụm feature, **lấy mẫu trên toàn bộ cụm, không chia project**, 10.000 lần, seed 20261128 | McNemar riêng cho mutant_1 (độ nhạy); trượt trên code đúng và chép lỗi chỉ đếm | `work/WS1-hoang/y1-mo-rong/tinh.py`, `tinh_m2.py` |
+| BG-09 (gates so với control) | Hoán dấu theo cụm feature, hai phía, trên hiệu KC_ngoài; chính xác nếu tối đa 20 cụm khác 0, nếu không 100.000 lần, seed 20261207 | KTC 95% bootstrap cụm feature **trong từng project**, 10.000 lần, seed 20261207, thứ hạng 250 và 9750 | Pass, recall, cảnh báo cổng, báo động giả, chi phí: *mô tả* | `work/WS6-viet/xac_nhan/pipeline.py`, `analyze_final.py`; kiểm chứng `work/WS7-duy/bg09/kiem_chung.py` |
+| A+ so với mức dao động (45 instance) | Không có phép chính định trước. Đếm instance khác nhau giữa các cặp lượt; McNemar chỉ để đọc chiều; hoán vị trong từng instance 100.000 lần, seed 20261124 | – | Toàn bộ *sau khi xem số* | `work/WS7-duy/aplus_vs_noise.py` |
+| RQ3, P(KC \| pass) và AUC | Không kiểm định | – | *mô tả* | `work/WS7-duy/bao_cao/rq3_so.py` |
+
+- **Chỉ số chính.** y1-mo-rong và BG-09 mỗi giao thức có một chỉ số chính (M1, KC_ngoài); chỉ số phụ chỉ mô tả, không thêm p. E1 khác: giao thức E1 kiểm cả Pass và KC ở từng lượt, nên có bốn p; nhóm không hiệu chỉnh đa so sánh và viết kết quả KC từng lượt là "chưa đạt p < 0,05".
 - **Cách viết kết quả:** p ≥ 0,05 thì viết "chưa phát hiện khác biệt" kèm KTC, không viết "không có tác dụng" hay "tương đương".
 - **Loại bằng chứng:** mọi kết quả ghi một trong ba nhãn của `EXPERIMENTS.md`: *theo giao thức* (giao thức commit trước khi sinh hoặc chấm), *mô tả* (đếm, mã hoá, không kiểm định), *sau khi xem số* (phép hay cách chia chọn sau khi thấy kết quả, chỉ là gợi ý).
 

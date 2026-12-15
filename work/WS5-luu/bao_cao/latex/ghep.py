@@ -11,7 +11,7 @@ Script chỉ ghép, không sửa nội dung của ai. Các việc nó làm với
   - chọn mục theo danh sách CHUONG bên dưới, bỏ mục meta (BO_MUC);
   - bỏ số đánh tay ở đề mục (LaTeX tự đánh), dời cấp đề mục cho khớp chương;
   - đổi dòng "*Bảng X.Y. ...*" thành đầu đề bảng thật (đánh số tự động theo chương);
-  - thay hình Mermaid AS-IS bằng hình TikZ dùng chung với slide.
+  - thay hình Mermaid bằng hình TikZ theo đầu đề: TO-BE dùng TikZ của Hào, còn lại là AS-IS (dùng chung với slide).
 Mọi chỗ lệch (số bảng viết tay khác số tự động, mục chỉ có 1 tiểu mục, tên công ty...)
 được ghi vào gen/canh_bao.md để comment lên #54, không tự sửa.
 """
@@ -27,6 +27,8 @@ ROOT = HERE.parents[3]
 GEN = HERE / "gen"
 TIKZ_SRC = ROOT / "work/WS5-luu/hien_trang/as_is.tikz"  # dùng chung với slide BG-19
 TIKZ_AS_IS = "gen/as_is.tikz"  # chép vào gen/ để thư mục latex/ tự đủ (Overleaf)
+TO_BE_SRC = ROOT / "work/WS4-hao/bao_cao/hinh/to_be.tikz"  # Hình 1.2 của Hào (#105)
+TIKZ_TO_BE = "gen/to_be.tikz"
 BIB = ROOT / "work/WS2-hien/refs.bib"
 
 # Mục meta của PR, không đưa vào báo cáo (ghi lại trong canh_bao.md)
@@ -217,6 +219,15 @@ def md_inline_to_tex(text):
     return r.stdout.strip()
 
 
+def hinh_tikz(tikz, ten):
+    """Khối LaTeX cho một hình TikZ, đầu đề ở dưới hình."""
+    cap = md_inline_to_tex(ten)
+    short = md_inline_to_tex(ten.split(". ")[0])
+    return ["```{=latex}", r"\begin{figure}[htbp]", r"\centering",
+            rf"\resizebox{{\textwidth}}{{!}}{{\input{{{tikz}}}}}",
+            rf"\caption[{short}]{{{cap}}}", r"\end{figure}", "```"]
+
+
 def dau_de(md, so_chuong, noi):
     """Đổi dòng đầu đề viết tay thành đầu đề thật; kiểm số viết tay với số tự động."""
     lines = md.splitlines()
@@ -239,11 +250,16 @@ def dau_de(md, so_chuong, noi):
                 continue
             dem["Hình"] += 1
             kiem_so(m, so_chuong, dem["Hình"], noi)
-            cap = md_inline_to_tex(m.group(3).rstrip("*").strip())
-            short = md_inline_to_tex(m.group(3).split(". ")[0].rstrip("*").strip())
-            out += ["```{=latex}", r"\begin{figure}[htbp]", r"\centering",
-                    rf"\resizebox{{\textwidth}}{{!}}{{\input{{{TIKZ_AS_IS}}}}}",
-                    rf"\caption[{short}]{{{cap}}}", r"\end{figure}", "```"]
+            if "TO-BE" not in m.group(3):
+                tikz = TIKZ_AS_IS
+            elif TO_BE_SRC.exists():
+                tikz = TIKZ_TO_BE
+            else:
+                warn(noi, f"chưa có {TO_BE_SRC.relative_to(ROOT)}; giữ nguyên khối Mermaid TO-BE")
+                out.append(ln)
+                i += 1
+                continue
+            out += hinh_tikz(tikz, m.group(3).rstrip("*").strip())
             i = k + 1
             continue
         m = DAU_DE.match(ln.strip())
@@ -339,6 +355,8 @@ def main():
     (GEN / "phu_luc.tex").write_text("% Phụ lục: chưa có\n", encoding="utf-8")
     shutil.copy(BIB, GEN / "refs.bib")
     shutil.copy(TIKZ_SRC, GEN / "as_is.tikz")
+    if TO_BE_SRC.exists():
+        shutil.copy(TO_BE_SRC, GEN / "to_be.tikz")
     kiem_trich_dan(all_md)
 
     if "--no-pdf" not in sys.argv:

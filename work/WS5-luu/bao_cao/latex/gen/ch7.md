@@ -10,9 +10,9 @@
 
 **Pass chưa đủ để tin test bắt lỗi (RQ3).** Trong các test E1 đã đạt, khoảng một nửa đạt KC (P(KC | pass) 54–58% ở E1, `rq3_so.py`, chương 5.3). Khoảng cách Pass–KC là lý do nhóm thêm cổng 4.
 
-**Đặc tả UT một mình chưa giúp; đặc tả UT kèm bộ kiểm chứng thì có (RQ4, C4).** Trên 45 instance, chưa phát hiện A+ khác A nhiều hơn mức hai lượt cùng nhánh tự khác nhau (*sau khi xem số*). Ở lượt xác nhận BG-09 trên 38 cặp chưa dùng, quy trình cổng 2 + cổng 4 + sửa có giới hạn nâng KC_ngoài từ 15/38 lên 24/38 (+9/38). Không cặp nào kém đi. p = 0,0156 (hoán dấu theo cụm, chính xác), KTC 95% [+11,1; +36,8] điểm (*theo giao thức*; số của Việt, Duy đối chiếu độc lập và khớp). Hiệu này là của **cả quy trình**, không tách được phần của từng cổng. Nó đi kèm chi phí token của nhánh gates cao hơn control (nguồn: `ket_qua.md` mục 4; Duy không kiểm độc lập phần chi phí).
+**Với đặc tả UT, chưa phát hiện khác biệt vượt mức dao động; quy trình kiểm và sửa sau sinh thì cải thiện KC_ngoài (RQ4, C4).** Trên 45 instance, chưa phát hiện A+ khác A nhiều hơn mức hai lượt cùng nhánh tự khác nhau (*sau khi xem số*). Cỡ mẫu này chỉ phát hiện được khác biệt từ khoảng 13 điểm trở lên (`aplus_vs_noise.md`), nên đây không phải bằng chứng đặc tả UT không giúp. Ở lượt xác nhận BG-09 trên 38 cặp chưa dùng, quy trình cổng 2 + cổng 4 + sửa có giới hạn nâng KC_ngoài từ 15/38 lên 24/38 (+9/38). Không cặp nào kém đi. p = 0,0156 (hoán dấu theo cụm, chính xác), KTC 95% [+11,1; +36,8] điểm (*theo giao thức*; số của Việt, Duy đối chiếu độc lập và khớp). Hiệu này là của **cả quy trình**, không tách được phần của từng cổng. Nó đi kèm chi phí token của nhánh gates cao hơn control (nguồn: `ket_qua.md` mục 4; Duy không kiểm độc lập phần chi phí).
 
-Đọc chung: đặc tả tốt hơn không tự làm test bắt lỗi tốt hơn. Phần lớn thất bại nằm ở khâu nối, và khoảng cách Pass–KC chỉ thu hẹp khi có vòng phản hồi chạy test trên code thật và trên mutant. Đây là cơ sở để đề xuất bộ kiểm chứng thay vì đề xuất sửa đặc tả.
+Đọc chung: phần lớn thất bại nằm ở khâu nối, và trong dữ liệu này khoảng cách Pass–KC thu hẹp khi có vòng phản hồi chạy test trên code thật và trên mutant. BG-09 so hai nhánh **đều dùng A+**, nên nó chỉ cho biết quy trình G2/G4 kèm sửa cải thiện KC_ngoài so với A+ sinh một lần; nhóm không có phép so trực tiếp giữa "kiểm và sửa sau sinh" với "đặc tả chi tiết hơn". Vì vậy đề xuất bộ kiểm chứng dựa trên kết quả BG-09, không dựa trên một phép so với việc sửa đặc tả.
 
 ## Bài học: nhóm tự sửa kết luận RQ1 của lần báo cáo 1
 
@@ -28,7 +28,7 @@ Bài học có ba ý:
 
 Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận phát triển trên benchmark công khai, không phải kết quả triển khai tại doanh nghiệp. Với giới hạn đó, kết quả gợi ý ba điều:
 
-- Đầu tư vào khâu kiểm và sửa sau sinh (cổng 2: kiểm tĩnh và chạy thử trên code đúng; cổng 4: chấm mutation có chọn lọc) cho hiệu quả rõ hơn việc làm đặc tả UT chi tiết hơn.
+- Khâu kiểm và sửa sau sinh (cổng 2: kiểm tĩnh và chạy thử trên code đúng; cổng 4: chấm mutation có chọn lọc) cải thiện KC_ngoài so với A+ sinh một lần (BG-09, *theo giao thức*). Nhóm không so khâu này với việc làm đặc tả UT chi tiết hơn, nên không xếp hạng hai hướng.
 - Pass không đủ làm tiêu chí nghiệm thu test do agent sinh. Cần ít nhất một phép đo khả năng bắt lỗi, như mutation trên mẫu nhỏ.
 - Bộ kiểm chứng tốn thêm token và thời gian chấm. Bộ phận cần cân chi phí này với giá trị của lỗi bắt thêm. Đánh giá của người phát triển công cụ (BG-10) là ý kiến của một người, không đại diện cho cả bộ phận.
 
@@ -39,12 +39,12 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 - **KC phụ thuộc test của lập trình viên.** KC chỉ tính mutant mà test gốc diệt được, nên test bắt được lỗi mà test gốc bỏ sót thì không được tính thêm.
 - **Mutant không phải lỗi thật.** Mutant do công cụ sinh tự động; tỷ lệ diệt mutant không đồng nghĩa với tỷ lệ bắt lỗi thật.
 - **Báo động giả và chép lỗi là đại lượng gián tiếp.** "Trượt trên code đúng" được dùng như báo động giả. Nhãn chép lỗi và nhãn nguyên nhân trượt do AI đề xuất; ở y1-mo-rong chỉ một người duyệt.
-- **Mã hoá ca UT:** đồng thuận κ = 0,632 trước thống nhất (51 ca), vừa qua ngưỡng 0,6; phần Aplus2 riêng là 0,579 (nguồn: `work/WS3-thuyanh/agreement.md`).
+- **Mã hoá ca UT:** đồng thuận giữa người mã hoá chỉ ở mức vừa phải trước khi thống nhất, và phần mẫu vừa thấp hơn phần pilot (số và KTC ở mục 6.x.4, chương 6).
 
 ### Hợp lệ nội tại (internal)
 
 - **A và A+ khác máy, tài khoản và ngày chạy.** Một phần chênh lệch có thể đến từ môi trường. A+ lượt 2 có 6/45 instance bị chặn hạn mức rồi sinh lại.
-- **Phân tích sau khi xem số.** Các phép so A+ với mức dao động, quan sát cổng 1, cổng 2, cổng 4 và sửa `context.table` trên dữ liệu cũ đều chọn sau khi thấy kết quả. Chúng chỉ là trần lợi ích hoặc gợi ý, không phải hiệu quả. Cổng 1 (Pass A+ 57,1% → 85,7%) là ước lượng lạc quan vì 7 instance được chọn sau khi thấy A+ kém ở đó.
+- **Phân tích sau khi xem số.** Các phép so A+ với mức dao động, quan sát cổng 1, cổng 2, cổng 4 và sửa `context.table` trên dữ liệu cũ đều chọn sau khi thấy kết quả. Chúng chỉ là trần lợi ích hoặc gợi ý, không phải hiệu quả. Cổng 1 là ước lượng lạc quan vì 7 instance được chọn sau khi thấy A+ kém ở đó (`work/WS1-hoang/quan_sat/cong1.md`).
 - **BG-09:**
   - Phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S_i, nên nhánh gates thấy một phần mã bị che. Chỉ số chính chỉ tính mutant ngoài S_i, nhưng việc lộ mã vẫn là một threat.
   - Hiệu đo được là của cả quy trình cổng + sửa + phản hồi, không tách được cho từng cổng.
