@@ -21,7 +21,7 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 
 **Mã hoá.** Mỗi ca được gán một trong 5 nhãn, so với kịch bản gốc (`codebook.md`):
 
-*Bảng 6.A.1. Năm nhãn mã hoá ca UT*
+*Bảng 6.1. Năm nhãn mã hoá ca UT*
 
 | Nhãn | Nghĩa |
 |---|---|
@@ -39,7 +39,7 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 ## 6.x.3. Kết quả: đặc tả UT thêm được gì
 
-*Bảng 6.A.2. Nhãn của 415 ca UT theo lô*
+*Bảng 6.2. Nhãn của 415 ca UT theo lô*
 
 | Nhãn | Pilot (86) | Mẫu vừa (329) | Tổng (415) |
 |---|---:|---:|---:|
@@ -59,7 +59,7 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 ## 6.x.4. Kết quả: nhãn tin được tới đâu
 
-*Bảng 6.A.3. Đồng thuận mã hoá trên 51 ca, trước thống nhất*
+*Bảng 6.3. Đồng thuận mã hoá trên 51 ca, trước thống nhất*
 
 | Phần | Người mã hoá lại | Số ca | Trùng | Cohen's kappa | KTC 95% |
 |---|---|---:|---:|---:|---|
@@ -71,7 +71,7 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 ## 6.x.5. Kết quả: A+ so với A
 
-*Bảng 6.A.4. Pass và KillComplete của A và A+ trên 45 instance mẫu vừa*
+*Bảng 6.4. Pass và KillComplete của A và A+ trên 45 instance mẫu vừa*
 
 | Chỉ số (45 instance) | A lượt 1 | A lượt 2 | A+ lượt 1 | A+ lượt 2 |
 |---|---:|---:|---:|---:|
@@ -82,7 +82,7 @@ Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance 
 
 Nối nhãn ca UT với kết quả từng instance (`ut_vs_aplus.md`; bản làm thay của anh Hoàng tính bằng script riêng, số khớp):
 
-*Bảng 6.A.5. KillComplete theo nhóm instance, nối nhãn ca UT với kết quả (quan sát sau khi xem số)*
+*Bảng 6.5. KillComplete theo nhóm instance, nối nhãn ca UT với kết quả (quan sát sau khi xem số)*
 
 | Nhóm instance (45, mẫu vừa) | Số instance | KC A | KC A+ |
 |---|---:|---:|---:|
