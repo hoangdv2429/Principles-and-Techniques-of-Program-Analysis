@@ -5,7 +5,7 @@ Khoảng 2 phút. Slide viết bằng lời thường, thuật ngữ chỉ dùng
 ## Slide 1 · Công cụ viết thêm ca kiểm tra: có gì mới? (~30 giây)
 
 > Kịch bản gốc giống như một đề bài có sẵn vài ví dụ. Công cụ BA tạo sinh đọc đề đó rồi viết thêm 415 ca kiểm tra, gọi là ca UT.
-> Em đọc từng ca và hỏi: ca này có thêm được câu hỏi mới nào so với đề không?
+> Với mỗi ca, nhóm hỏi: ca này có thêm được câu hỏi mới nào so với đề không? AI đề xuất nhãn, em duyệt: 24 ca từng ca, còn lại theo nhóm.
 > Có 2 kiểu thêm mới thật sự: thêm tình huống đúng mới, và thêm đầu vào sai mới.
 > Còn lại là không thêm gì: chép lại ví dụ có sẵn, không chấm được hoặc hỏi lệch đề, hoặc trả lời ngược với đề.
 
@@ -29,4 +29,4 @@ Khoảng 2 phút. Slide viết bằng lời thường, thuật ngữ chỉ dùng
 - **"Giống em 42/51 ca" là bao nhiêu kappa?** Cohen's kappa 0,63 (pilot 0,80; A+ mẫu vừa 0,58): mức đồng thuận vừa phải, chưa cao. Người mã hoá lại phần A+ mẫu vừa có góp ý codebook trước đó nên không hoàn toàn độc lập. 7/9 ca lệch là ca có kỳ vọng nói lại Examples nhưng viết vòng vo; em thêm luật vào codebook mục 4.5 và giữ nhãn của mình cho cả 9 ca, có ghi lý do. Kappa giữ số đo trước khi thống nhất.
 - **"Bắt được hết lỗi cài thử" là gì?** Chỉ số KillComplete: bộ test giết được mọi mutant. Số 47% tính trên 45 instance A+ mẫu vừa, mỗi nhánh 2 lượt.
 - **4 trường hợp có đủ để kết luận không?** Không, nên chỉ mô tả, không kiểm định.
-- **AI chấm có thiên lệch không?** AI chỉ đề xuất nhãn, em đặt luật và duyệt cả 415 ca; người chấm lại làm tay, không dùng AI.
+- **AI chấm có thiên lệch không?** AI chỉ đề xuất nhãn, em đặt luật và duyệt: 24 ca từng ca, 391 ca theo nhóm; người chấm lại làm tay, không dùng AI.

@@ -30,6 +30,7 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `kiem_hinh3.py`, `kiem_hinh3.md` | BG-17 | 13/12 | Xong: đo lại cột Codex/Sol trên ảnh Hình 3 (trang 13), khớp số đọc từ vector, chênh ≤ 0,3 điểm |
 | `bao_ve/` (`slides.pptx`, `loi_noi.md`, `make_data.py`, `make_slides.js`) | BG-19 | 14/12 | Nháp 3 slide và lời nói khoảng 1 phút 30 giây; PR hạn tối 16/12 |
 | `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
+| `utq01/do_utq01.py`, `utq01/utq01_doi_chieu.md` | P1 (#54) | 15/12 | Viết lại luật UTQ-01 theo mô tả, không gọi mã công cụ; đối chiếu với `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`: bắt 102/107 như công cụ, báo nhầm 29 so với 51 (chênh 22 ca ở `v2algodclient_responses`). Số dùng cho mục UTQ-01 của `bao_cao/ch6.md` |
 | `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
 | `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) |
@@ -65,6 +66,7 @@ python3 work/WS3-thuyanh/doi_chieu_bai_goc.py         # BG-17, cần pdfplumber
 python3 work/WS3-thuyanh/kiem_hinh3.py                # BG-17 kiểm lại trên ảnh, cần pdftoppm, Pillow, numpy
 python3 work/WS3-thuyanh/sample.py [Aplus2]           # chọn mẫu cho Hiền (chỉ chạy một lần)
 python3 work/WS3-thuyanh/agreement.py                  # cần ut_recode.csv (Hiền) và ut_recode_Aplus2.csv (anh Hoàng) trên main
+python3 work/WS3-thuyanh/utq01/do_utq01.py           # mục UTQ-01 chương 6; chỉ chạy trên 415 ca đã có nhãn
 ```
 
 Lưu ý: `--csv` ghi đè các dòng `Aplus,tbl-cell-access`, kể cả cột `duyet_boi`. Sau khi đã duyệt thì không chạy lại với `--csv`.
@@ -139,7 +141,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 ## Đóng góp (gợi ý cho bảng CRediT)
 
-- **Thuỳ Anh:** Methodology (bộ mã và các luật ranh giới), Validation và Data curation (chốt nhãn 415 ca, 9 ca lệch, 73 dòng Việc 6), Visualization (slide). Chi tiết ở mục "Ai làm gì".
+- **Thuỳ Anh:** Methodology (bộ mã và các luật ranh giới), Validation và Data curation (chốt nhãn 415 ca: 24 ca từng ca, 391 ca theo nhóm; 9 ca lệch; 73 dòng Việc 6), Visualization (slide). Chi tiết ở mục "Ai làm gì".
 - **Software:** AI hỗ trợ (các script trong thư mục này).
 - **Bản làm thay:** ngày 02/12 anh Hoàng làm thay Việc 3, 5, 6 ở `work/WS1-hoang/thay-thuyanh/` vì nhánh lúc đó còn là bản 24/11. Cùng ngày Thuỳ Anh hoàn thành bản riêng (PR #25, gộp 03/12). `DECISIONS.md` (03/12) ghi bản trong `work/WS3-thuyanh/` là bản chính thức.
 
@@ -153,6 +155,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | Nháp xong 12/12 ở `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Thuỳ Anh duyệt trước 16/12, gửi Hiền ghép 5.1.3 |
 | BG-15 | Tự ghi vai trò CRediT | Gợi ý ở mục "Đóng góp" |
 | BG-19 | Slide và lời nói phần mình | Có `bao_cao/`; chỉnh khi có lịch |
+| P1 (#54, 15/12) | Đoạn UTQ-01 trong chương 6 (cùng anh Hoàng) | Nháp 15/12: mục "Luật gợi ý UTQ-01 trong công cụ" ở `bao_cao/ch6.md`. Đo ngoài mẫu trên đặc tả BG-09: chờ anh Hoàng đồng ý |
 
 ## Việc chưa làm được
 
@@ -163,4 +166,4 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 - Script và bảng số: AI viết.
 - Nhãn 415 ca UT: AI đề xuất; Thuỳ Anh duyệt và chốt (24 ca từng ca, 391 ca theo nhóm).
-- Nháp chương 5.1, 6, slide, tóm tắt 6 bài BG-06, CRediT: AI soạn; Thuỳ Anh duyệt.
+- Nháp chương 5.1, 6 (cả mục UTQ-01), slide, tóm tắt 6 bài BG-06, CRediT: AI soạn; Thuỳ Anh duyệt.
