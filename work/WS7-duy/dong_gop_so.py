@@ -179,9 +179,26 @@ def c4():
     return out
 
 
+# ---------------------------------------------------------------- BG-09 (C2, C4)
+def bg09():
+    """Chạy lại kiem_chung.py của Duy (BG-09, đọc receipt gốc) vào file tạm, lấy số chính."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "kiem_chung.json"
+        subprocess.run([sys.executable, "-I", "-B", str(ROOT / "work/WS7-duy/bg09/kiem_chung.py"), "--out", str(out)],
+                       capture_output=True, text=True, check=True, cwd=ROOT)
+        k = json.loads(out.read_text(encoding="utf-8"))
+    assert k["label"] == "CHÍNH THỨC" and k["n_complete"] == k["n_target"]
+    s, dc = k["summary"], k["diff_counts"]
+    return dict(n=k["n_complete"], c_kc=s["control"]["kc_out"], g_kc=s["gates"]["kc_out"],
+                c_pass=s["control"]["pass"], g_pass=s["gates"]["pass"],
+                better=dc.get("1", 0), same=dc.get("0", 0), worse=dc.get("-1", 0),
+                diff=k["diff"], lo=k["ci95"][0], hi=k["ci95"][1], p=k["perm"]["p"],
+                nz=k["perm"]["clusters_nonzero"], ncl=k["perm"]["clusters"])
+
+
 # ---------------------------------------------------------------- render
 def render():
-    a, b, c, d = c1(), c2(), c3(), c4()
+    a, b, c, d, e = c1(), c2(), c3(), c4(), bg09()
     L = []
     P, K = a["Pass"], a["KC"]
     L += ["### Số C1 (E1 hai lượt, 180 instance; 80 file feature)", "",
@@ -210,7 +227,14 @@ def render():
         x = d[nm]
         L.append(f"| {nm} | {x['A1']}/45 | {x['A2']}/45 | {x['P1']}/45 | {x['P2']}/45 |")
     L += ["", f"- Ca UT trong đặc tả (bỏ trùng theo feature và `test_id`): {d['ut_cases']}, trong {d['ut_files']} file `DOC-TEST_UT-*.json`.",
-          f"- `aplus_vs_noise.py --check` {'đạt' if d['noise_check'] else 'KHÔNG đạt'} (các số khác của A+ lấy từ `aplus_vs_noise.md`)."]
+          f"- `aplus_vs_noise.py --check` {'đạt' if d['noise_check'] else 'KHÔNG đạt'} (các số khác của A+ lấy từ `aplus_vs_noise.md`).",
+          "", f"### Số BG-09 (C2, C4; {e['n']} cặp, Duy tính lại bằng `bg09/kiem_chung.py`)", "",
+          f"- KC_ngoài: control {e['c_kc']}/{e['n']}, gates {e['g_kc']}/{e['n']}; hiệu {pts(e['diff'])} điểm; "
+          f"tốt hơn / không đổi / kém đi: {e['better']} / {e['same']} / {e['worse']}.",
+          f"- Hoán dấu theo cụm feature (chính xác, {e['nz']}/{e['ncl']} cụm khác 0): p = {str(e['p']).replace('.', ',')}.",
+          f"- KTC 95% (cluster bootstrap trong project, thứ tự cụm theo `heldout.ids`): [{pts(e['lo'])}; {pts(e['hi'])}] điểm. "
+          "`ket_qua.md` ghi [+11,11; +36,84] (thứ tự cụm theo tên feature); chênh cận trên giải thích ở `bg09/doi_chieu.md`.",
+          f"- Pass: control {e['c_pass']}/{e['n']}, gates {e['g_pass']}/{e['n']}."]
     return "\n".join(L)
 
 
