@@ -92,6 +92,22 @@ DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào th
 
 **Giới hạn.** Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1 (`results/Aplus2`), còn lượt lặp `Aplus2r2` nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
 
+### Đối chiếu với bài Req2Test-Bench gốc
+
+
+Nhánh A của nhóm cùng cấu hình với bài gốc (agent Codex, model Sol, view giấu code) nhưng cho KillComplete 47,8% (E1 lượt 1), cao hơn con số 31,3% bài gốc báo cho Codex/Sol. Hai số này không so trực tiếp được: số của bài là trung bình không trọng số trên 8 dự án, còn nhóm chỉ dùng 2 dự án.
+
+| | Pass@1 | KillComplete@1 |
+|---|---:|---:|
+| Bài gốc, Codex/Sol, trung bình 8 dự án | 73,5% | 31,3% |
+| Bài gốc, Codex/Sol, gộp đúng 2 dự án của nhóm (theo cỡ mẫu của nhóm) | 85,1% | 52,9% |
+| Nhóm, nhánh A, lượt 1 (180 instance) | 87,8% | 47,8% |
+| Nhóm, nhánh A, lượt 2 (180 instance) | 88,3% | 50,0% |
+
+Theo từng dự án, KillComplete của bài gốc là 56,1% ở python-docx và 45,9% ở Algorand SDK, đứng thứ 1 và thứ 3 trong 8 dự án. Hai dự án nhóm dùng nằm trong nhóm dễ nhất, và trên đúng hai dự án đó cấu hình của nhóm **không cao hơn** bài gốc. Khi trích 47,8%, cần ghi kèm "trên 2 dự án python-docx và algorand-sdk". Cấu hình pass cao nhất của bài gốc (Codex với DeepSeek-V4.1-Flash: Pass 82,8%, KillComplete 33,8%) không phải cấu hình nhóm dùng.
+
+**Nguồn số.** `doi_chieu_bai_goc.py` (ra `doi_chieu_bai_goc.md`, BG-17). Số theo dự án của bài gốc đọc từ toạ độ cột trong Hình 3 (hình vector, trang 13), đã kiểm bằng trung bình 8 dự án in trong bài và đo lại trên ảnh của hình (`kiem_hinh3.py`, chênh không quá 0,3 điểm). Khác phiên bản: bài dùng Codex CLI 0.157.1 với GPT-6 Sol, nhóm dùng Codex 0.161.0 với gpt-6.1-sol. Loại bằng chứng: *mô tả*.
+
 ## RQ2 – Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản
 
 ### Phương pháp

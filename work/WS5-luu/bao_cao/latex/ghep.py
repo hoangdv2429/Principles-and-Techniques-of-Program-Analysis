@@ -11,6 +11,8 @@ Script chỉ ghép, không sửa nội dung của ai. Các việc nó làm với
   - chọn mục theo danh sách CHUONG bên dưới, bỏ mục meta (BO_MUC);
   - bỏ số đánh tay ở đề mục (LaTeX tự đánh), dời cấp đề mục cho khớp chương;
   - đổi dòng "*Bảng X.Y. ...*" thành đầu đề bảng thật (đánh số tự động theo chương);
+  - ghép phụ lục (PHU_LUC) vào gen/phu_luc.tex, đánh chữ A, B, ...;
+  - bỏ dòng ghi chú "*Nháp: ...*" của người viết (ghi vào canh_bao.md);
   - thay hình Mermaid bằng hình TikZ theo đầu đề: TO-BE dùng TikZ của Hào, còn lại là AS-IS (dùng chung với slide).
 Mọi chỗ lệch (số bảng viết tay khác số tự động, mục chỉ có 1 tiểu mục, tên công ty...)
 được ghi vào gen/canh_bao.md để comment lên #54, không tự sửa.
@@ -67,6 +69,7 @@ CHUONG = [
     ]),
     ("Kết quả", [
         Phan("work/WS2-hien/bao_cao/ch5_1.md", dich=1, tieu_de="Kết quả RQ1"),
+        Phan("work/WS3-thuyanh/bao_cao/ch5_1.md", chon=["5.1.5"], dich=1),  # BG-17, cuối 5.1
         Phan("work/WS6-viet/bao_cao/ch5_2.md"),
         Phan("work/WS7-duy/bao_cao/ch5_3.md", dich=1, tieu_de="Kết quả RQ3"),
     ]),
@@ -86,13 +89,20 @@ CHUONG = [
     ]),
 ]
 
+# Phụ lục, đánh chữ A, B, ... sau \appendix trong main.tex
+PHU_LUC = [
+    ("Bảng đóng góp thành viên (CRediT) và khai báo sử dụng công cụ AI", [
+        Phan("work/WS7-duy/bao_cao/phu_luc_credit_ai.md"),
+    ]),
+]
+
 # Quy tắc 9: không tên công ty, tên công cụ, đường dẫn repo công cụ (mẫu như bg14/tim_ten.py)
 TEN_CAM = re.compile(r"\bfpt\b|f-?soft|\bjes\b|master[-_ ]?ba|thanhpt", re.I)
-CON_SOT = re.compile(r"xo[áa] khi ghép|TODO|\[Chèn|chưa gộp|viết —|\[ghi khi xong\]", re.I)
+CON_SOT = re.compile(r"xo[áa] khi ghép|TODO|\[Chèn|chưa gộp|viết —|\[ghi khi xong\]|\[chờ", re.I)
 XOA = re.compile(r"xo[áa] khi ghép", re.I)
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
-SO_DE_MUC = re.compile(r"^(?:Chương\s+)?(?:\d+|x|D)(?:\.(?:\d+|x|D))*\.?\s*(?:[–·:-]\s*)?")
-DAU_DE = re.compile(r"^\*{1,2}(Bảng|Hình)\s+(\d+(?:\.[\dA-Za-z]+)*)\.?\**\s*(.*)$")
+SO_DE_MUC = re.compile(r"^(?:Chương\s+)?(?:\d+|x|D|[A-Z](?=\.\d))(?:\.(?:\d+|x|D))*\.?\s*(?:[–·:-]\s*)?")
+DAU_DE = re.compile(r"^\*{1,2}(Bảng|Hình)\s+((?:\d+|[A-Z])(?:\.[\dA-Za-z]+)*)\.?\**\s*(.*)$")
 
 canh_bao = []
 
@@ -188,6 +198,9 @@ def doc_phan(p: Phan):
             warn(p.file, f"không tìm thấy mục {p.chon}")
         lines = picked
     lines = bo_muc_meta(lines, p.file)
+    for ln in [l for l in lines if l.startswith("*Nháp:")]:
+        warn(p.file, f"bỏ dòng ghi chú nháp: {ln[:60]}")
+    lines = [l for l in lines if not l.startswith("*Nháp:")]
     if p.chen:
         mark, src, a, b = p.chen
         k = next((k for k, l in enumerate(lines) if l.startswith(mark)), None)
@@ -338,21 +351,22 @@ def kiem_trich_dan(all_md):
 
 def main():
     GEN.mkdir(exist_ok=True)
-    inputs, all_md = [], ""
-    for n, (ten, phan) in enumerate(CHUONG, 1):
+    all_md = ""
+    phan_chinh = [(f"ch{n}", n, ten, phan) for n, (ten, phan) in enumerate(CHUONG, 1)]
+    phu_luc = [(f"pl{chr(64 + n)}", chr(64 + n), ten, phan) for n, (ten, phan) in enumerate(PHU_LUC, 1)]
+    for tep, so, ten, phan in phan_chinh + phu_luc:
         md = f"# {ten}\n\n" + "\n".join(doc_phan(p) for p in phan)
-        md = dau_de(md, n, f"chương {n}")
-        kiem_cau_truc(md, n)
-        kiem_noi_dung(md, n)
+        md = dau_de(md, so, f"chương {so}")
+        kiem_cau_truc(md, so)
+        kiem_noi_dung(md, so)
         all_md += md
-        (GEN / f"ch{n}.md").write_text(md, encoding="utf-8")
-        subprocess.run(["pandoc", str(GEN / f"ch{n}.md"), "-f", "markdown", "-t", "latex",
+        (GEN / f"{tep}.md").write_text(md, encoding="utf-8")
+        subprocess.run(["pandoc", str(GEN / f"{tep}.md"), "-f", "markdown", "-t", "latex",
                         "--top-level-division=chapter", "--wrap=preserve",
-                        "--lua-filter", str(HERE / "loc.lua"), "-o", str(GEN / f"ch{n}.tex")],
+                        "--lua-filter", str(HERE / "loc.lua"), "-o", str(GEN / f"{tep}.tex")],
                        check=True)
-        inputs.append(f"\\input{{gen/ch{n}}}")
-    (GEN / "chuong.tex").write_text("\n".join(inputs) + "\n", encoding="utf-8")
-    (GEN / "phu_luc.tex").write_text("% Phụ lục: chưa có\n", encoding="utf-8")
+    (GEN / "chuong.tex").write_text("".join(f"\\input{{gen/{t}}}\n" for t, *_ in phan_chinh), encoding="utf-8")
+    (GEN / "phu_luc.tex").write_text("".join(f"\\input{{gen/{t}}}\n" for t, *_ in phu_luc), encoding="utf-8")
     shutil.copy(BIB, GEN / "refs.bib")
     shutil.copy(TIKZ_SRC, GEN / "as_is.tikz")
     if TO_BE_SRC.exists():
