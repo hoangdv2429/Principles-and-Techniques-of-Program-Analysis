@@ -12,5 +12,5 @@
 - **Số liệu và cách chạy lại (quy tắc 10):**
   - `python3 -I work/WS7-duy/bao_cao/rq3_so.py > work/WS7-duy/bao_cao/rq3_so.md` (số chương 5.3).
   - Số lấy từ `dong_gop_so.py --check`, `stability.py --check`, `aplus_vs_noise.py --check` và `bg09/kiem_chung.py`, chạy từ gốc repo.
-  - Số lấy từ file của người khác được ghi "nguồn: …, Duy chưa tính lại", để kiểm ở vòng BG-12.
+  - Số lấy từ file của người khác: chạy lại script của người đó bằng script của Duy (`rq3_so.py`, `dong_gop_so.py`), hoặc chỉ trỏ sang chương hay file chứa số, không chép (quy tắc 10; sửa 15/12 theo rà soát 14/12).
 - **AI:** Claude Code (Opus 5.5) soạn nháp các chương và viết `rq3_so.py`. Duy duyệt và chịu trách nhiệm bản cuối.
