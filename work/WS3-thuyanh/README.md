@@ -100,9 +100,9 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | Việc | Trạng thái |
 |---|---|
 | 1 · Codebook và 24 ca `tbl-cell-access` | Xong. Codebook đã sửa theo góp ý anh Hoàng (23/11); 24/24 ca đã duyệt |
-| 2 · 62 ca pilot còn lại | Xong. Pilot đã duyệt 86/86 |
+| 2 · 62 ca pilot còn lại | Xong. Pilot đã duyệt 86/86 (24 ca `tbl-cell-access` từng ca, 62 ca theo nhóm A, B) |
 | 3 · Mẫu và đồng thuận | Xong. Kappa trước thống nhất: pilot 0,80, Aplus2 0,58, gộp 0,63 (`agreement.md`); 9 ca lệch đã thống nhất với Hiền (08/12, Hiền đồng ý 9/9) |
-| 4 · 329 ca A+ mẫu vừa | Xong. Đã duyệt 329/329 |
+| 4 · 329 ca A+ mẫu vừa | Xong. Đã duyệt 329/329 theo nhóm (C, D ngày 24/11; E–H ngày 25/11) |
 | 5 · Nối nhãn với kết quả A+ | Xong (`ut_vs_aplus.md`, 02/12). Đối chiếu 12/12 với bản làm thay của anh Hoàng (`work/WS1-hoang/thay-thuyanh/ut_vs_aplus.md`, script riêng): số khớp ở mọi nhóm (4 instance có ca biên KC 50% → 50%; 7 instance chỉ có ca không kiểm được KC 71% → 43%; cả 45 instance KC 47% → 47%, Pass 81% → 79%) |
 | 6 · Rà soát bảng nguyên nhân của Hiền | Xong (02/12). Đồng ý 73/73 nhãn của Hiền, 6 ca ranh giới có ghi chú. Hiền đã trả lời 2 điểm (07/12, `work/WS2-hien/fail_causes.md`): ranh giới `goi_sai_api`/`sai_gia_tri_ky_vong` đã ghi; `Aplus2r2` để ngoài phạm vi theo BG-05 |
 | 7 · Slide M2 | Xong, ở `m2/` |
@@ -131,7 +131,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 | Kết quả | Loại bằng chứng | Ghi chú |
 |---|---|---|
-| 415 ca: 296 lặp Examples, 107 không kiểm được (trong đó 102 kiểm lệch đối tượng), 11 ca biên, 1 mâu thuẫn, 0 ca lỗi | Mô tả, mã hoá theo codebook | Codebook có từ 22/11, thêm luật ranh giới ngày 23/11 trong lúc mã hoá pilot; luật 4.5 thêm ngày 02/12 sau khi đo đồng thuận, không đổi nhãn; AI đề xuất, Thuỳ Anh duyệt 415/415. Lưu ý: 107 là số **không kiểm được**, không phải số kiểm lệch (102). |
+| 415 ca: 296 lặp Examples, 107 không kiểm được (trong đó 102 kiểm lệch đối tượng), 11 ca biên, 1 mâu thuẫn, 0 ca lỗi | Mô tả, mã hoá theo codebook | Codebook có từ 22/11, thêm luật ranh giới ngày 23/11 trong lúc mã hoá pilot; luật 4.5 thêm ngày 02/12 sau khi đo đồng thuận, không đổi nhãn; AI đề xuất, Thuỳ Anh duyệt 415/415 (24 ca từng ca, 391 ca theo nhóm). Lưu ý: 107 là số **không kiểm được**, không phải số kiểm lệch (102). |
 | Đồng thuận: trùng 42/51, κ = 0,63 (pilot 0,80; Aplus2 0,58) | Theo thiết kế: mẫu chọn trước (`sample.py`, seed 20261118), mã hoá lại độc lập | Mức **vừa phải**. Người mã hoá lại phần Aplus2 có góp ý codebook nên không hoàn toàn độc lập. κ đo trước khi thống nhất. |
 | Thống nhất 9 ca lệch, thêm luật 4.5 (02/12) | Sau khi xem số | Luật thêm sau khi thấy ca lệch; không đổi nhãn nào; không tính lại κ. |
 | Việc 5: 4/58 instance có ca biên, A+ bằng A ở cả 4; KC A = A+ = 47% (45 instance) | Quan sát mô tả, sau khi xem số | Không có giao thức viết trước; nhóm nhỏ, không kiểm định, không kết luận nhân quả. |
@@ -161,4 +161,6 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 ## Phần AI làm
 
-Script và nháp văn bản có AI hỗ trợ; Thuỳ Anh duyệt và chịu trách nhiệm nội dung.
+- Script và bảng số: AI viết.
+- Nhãn 415 ca UT: AI đề xuất; Thuỳ Anh duyệt và chốt (24 ca từng ca, 391 ca theo nhóm).
+- Nháp chương 5.1, 6, slide, tóm tắt 6 bài BG-06, CRediT: AI soạn; Thuỳ Anh duyệt.
