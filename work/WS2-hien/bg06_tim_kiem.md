@@ -80,7 +80,7 @@ Hai bài chọn: `wang2026reag` (ASE 2026) và `bodicoat2025oracle` (AIware 2025
 | 8 | 2501.17461 | AugmenTest: Enhancing Tests with LLM-Driven Oracles | ICST 2025 | Dự phòng: trùng TOGA |
 | 9 | 2510.25297 | Understanding LLM-Generated Property-Based Tests | AIware 2025 | Dự phòng: phạm vi hẹp |
 | 10 | 2607.05031 | LLM-Based Test Oracles: Source-of-Authority Taxonomy (SLR) | IEEE Access 2026 | Dự phòng: trùng Barr |
-| 11 | 2607.10277 | From Business Requirements to Test Assertions | không có | Loại: preprint |
+| 11 | 2607.10277 | From Business Requirements to Test Assertions | không có | Loại: preprint (bổ sung vào related work ngày 15/12/2026 vì sát RQ1; Hiền đã tự mở và xác nhận bài có thật; không tính vào 12 bài đã chọn) |
 | 12 | 2606.08588 | LLM vs. Human Unit Tests: Fault Detection on Real Python Bugs | không có | Loại: preprint |
 | 13 | 2604.25862 | RESTestBench: REST API Test Cases from NL Requirements | không có | Loại: preprint |
 | 14 | 2610.14629 | Executable but Unfaithful: Mock, Stub, Assertion Generation | không có | Loại: preprint |
