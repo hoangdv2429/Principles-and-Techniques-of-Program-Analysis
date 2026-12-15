@@ -1,6 +1,6 @@
 # Nghiên cứu liên quan (TASK WS2, Việc 1; BG-01)
 
-Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01), 10/12/2026 (BG-06), 12/12/2026 (ghép 6 bài Thuỳ Anh), 13/12/2026 (đọc lại [10], [14], [16]).
+Người làm: Nguyễn Thị Thu Hiền. Ngày: 23/11/2026; cập nhật 07/12/2026 (BG-01), 10/12/2026 (BG-06), 12/12/2026 (ghép 6 bài Thuỳ Anh), 13/12/2026 (đọc lại [10], [14], [16]), 15/12/2026 (thêm preprint Ma & Eisty).
 
 Trạng thái: **bản hợp nhất** — thay cho `related_work_draft.md` (đã bỏ ngày 07/12/2026). File gồm bản viết (mục 1–4), bảng đối chiếu RQ (mục 5) và danh mục bài kèm nguồn kiểm chứng (phụ lục A).
 
@@ -8,7 +8,7 @@ Thay đổi ngày 07/12/2026 theo BG-01 (`BAN_GIAO.md`): bỏ hẳn RQ4 cũ (lan
 
 Quy ước:
 
-- Trích dẫn dùng khoá trong `refs.bib` (22 mục, đã đối chiếu Crossref và arXiv API ngày 23/11/2026).
+- Trích dẫn dùng khoá trong `refs.bib` (39 mục, đã đối chiếu Crossref và arXiv API; cập nhật 15/12/2026).
 - "Nguồn tóm tắt" ở phụ lục A ghi AI dựa vào đâu để viết câu đóng góp: `abstract arXiv`, `paper` (toàn văn Hiền gửi), hoặc `chỉ tên bài` (chưa có tóm tắt, phải đọc rồi viết lại).
 - Trích bản đăng tạp chí; bản arXiv chỉ để đọc miễn phí và có thể khác bản đăng.
 - Theo `AGENTS.md` quy tắc 9: gọi đối tác là "công ty", gọi công cụ là "công cụ BA tạo sinh".
@@ -37,7 +37,7 @@ BDD đưa yêu cầu về dạng kịch bản Given–When–Then. Ánh xạ h�
 
 Một hướng khác sinh đặc tả kiểm thử thay vì code test. Milchevski et al. \cite{milchevski2025multistep} xây trợ lý sinh đặc tả kiểm thử mức hệ thống trong ngành ô tô, đi qua các sản phẩm trung gian như kỹ sư test vẫn làm: thiết kế test, kịch bản, mục đích test, rồi đặc tả gồm tiền điều kiện, các bước và kết quả mong đợi. Thêm ví dụ đặc tả tương tự làm ROUGE-L tăng khoảng 30 điểm, nhưng BERTScore và điểm do LLM chấm tăng ít hơn nhiều; người dùng ước lượng tiết kiệm 30–40% thời gian. Đặc tả sinh ra được so với tài liệu lịch sử và được người dùng chấm, không được chạy thành test.
 
-Req2Test-Bench \cite{qi2026req2test} là bài duy nhất trong mảng này chấm test sinh từ yêu cầu bằng khả năng phát hiện lỗi. Benchmark có 5.086 instance lấy từ artefact BDD của 8 dự án mã nguồn mở. Agent nhận một kịch bản Gherkin cùng chữ ký các hàm cần kiểm (thân hàm bị che), phải sinh test hoàn chỉnh, và đạt kill-complete khi test diệt mọi mutant mà test gốc của lập trình viên diệt được. Cấu hình tốt nhất cho test chạy đạt ở 82,8% instance nhưng chỉ 33,8% đạt kill-complete. DevEval \cite{li2024deveval} mở rộng đánh giá ra cả vòng đời phát triển, từ thiết kế tới kiểm thử nghiệm thu và kiểm thử đơn vị, với chuỗi tài liệu gần với chuỗi tài liệu thiết kế của công ty.
+Về oracle sinh từ yêu cầu, Ma và Eisty \cite{ma2026requirements} sinh oracle Java trực tiếp từ yêu cầu nghiệp vụ viết tay trên 10 lỗi thật của Defects4J Lang, không cho mô hình thấy mã nguồn hay cặp vào–ra ví dụ; oracle sinh ra khớp yêu cầu tốt hơn khớp hành vi hệ thống đang kiểm, độ chính xác dao động mạnh theo lỗi và mô hình, còn quan hệ với độ kỹ thuật hay độ mơ hồ của yêu cầu chưa rõ (nghiên cứu thí điểm, preprint). Req2Test-Bench \cite{qi2026req2test} là bài duy nhất trong mảng này chấm test sinh từ yêu cầu bằng khả năng phát hiện lỗi. Benchmark có 5.086 instance lấy từ artefact BDD của 8 dự án mã nguồn mở. Agent nhận một kịch bản Gherkin cùng chữ ký các hàm cần kiểm (thân hàm bị che), phải sinh test hoàn chỉnh, và đạt kill-complete khi test diệt mọi mutant mà test gốc của lập trình viên diệt được. Cấu hình tốt nhất cho test chạy đạt ở 82,8% instance nhưng chỉ 33,8% đạt kill-complete. DevEval \cite{li2024deveval} mở rộng đánh giá ra cả vòng đời phát triển, từ thiết kế tới kiểm thử nghiệm thu và kiểm thử đơn vị, với chuỗi tài liệu gần với chuỗi tài liệu thiết kế của công ty.
 
 **Khoảng trống → RQ1, E1+.** Ngoài Req2Test-Bench, test và đặc tả sinh từ yêu cầu chỉ được đánh giá bằng độ đúng cú pháp, độ giống tài liệu có sẵn hoặc cảm nhận của người dùng; khi test hỏng, nguyên nhân mới được phân loại thô \cite{ferreira2025acceptance}. Req2Test-Bench thì chỉ có một chế độ thông tin. RQ1 hỏi: khi đặc tả được chuyển thành test chạy được, test đạt điều kiện nghiệm thu tới đâu, và hỏng ở bậc nào trên thang sinh → biên dịch → gắn bước → thực thi → assertion → đạt. E1+ đánh giá đặc tả UT do công cụ BA tạo sinh bằng kill-completeness thay vì độ giống tài liệu.
 
@@ -341,3 +341,10 @@ Mười hai bài dưới đây bổ sung hai mảng còn thiếu (oracle, sinh t
   - Đóng góp: hướng dẫn case study trong kỹ nghệ phần mềm: mục tiêu có thể là thăm dò, mô tả, giải thích hoặc cải tiến; thiết kế, thu thập dữ liệu, phân tích và báo cáo; kèm checklist được suy ra có hệ thống từ các checklist sẵn có và đánh giá qua nghiên cứu sinh và mạng lưới nghiên cứu.
   - Liên hệ: phương pháp — chương 4 và phần threats cho case study DevBench và BG-10.
   - Ghi chú: bài phương pháp, không có số thực nghiệm. Đã đối chiếu toàn văn; Hiền duyệt 12/12/2026.
+
+### 10.4. Bổ sung sau sàng lọc (preprint, 15/12/2026)
+
+- [x] **Ma, Eisty, From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs (arXiv:2607.10277, 2026)** — `ma2026requirements`, arXiv:2607.10277. **Preprint**, không có bản đăng (đã xét ở BG-06, mục sàng lọc #11); bổ sung ngày 15/12/2026 vì sát RQ1, không tính vào 12 bài BG-06. Nguồn tóm tắt: abstract arXiv (đọc 15/12/2026).
+  - Đóng góp: đề xuất quy trình sinh oracle từ yêu cầu nghiệp vụ không cần mã nguồn hay cặp vào–ra ví dụ; trên 10 lỗi thật của Defects4J Lang, 5 LLM (DeepSeek-V3, Gemma-3n, Llama-3, Mistral-7B, Qwen-3) sinh oracle Java và được chấm theo hai đích (khớp oracle dẫn từ yêu cầu REQ và khớp hệ thống đang kiểm SUT); oracle khớp REQ hơn khớp SUT, độ chính xác dao động theo lỗi và mô hình, tương quan với thuộc tính yêu cầu yếu và KTC rộng; là nghiên cứu thí điểm.
+  - Liên hệ: RQ1 — cùng hướng chuyển yêu cầu thành oracle/assertion; khác ở chỗ đề tài sinh cả test từ kịch bản Gherkin và chấm bằng Pass, KillComplete trên mutant, còn bài chỉ chấm oracle ở mức từng oracle.
+  - Ghi chú: preprint chưa qua phản biện, không dùng lấy số cho phân tích chính; dùng làm bối cảnh cho hướng yêu cầu → oracle. Hiền đã tự mở bài, xác nhận bài có thật và duyệt câu tóm tắt ngày 15/12/2026.

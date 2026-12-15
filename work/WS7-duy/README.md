@@ -10,21 +10,22 @@
 
 ## Giai đoạn cuối (`BAN_GIAO.md`, từ 08/12/2026)
 
-Trạng thái cập nhật 08/12/2026. Việc điều phối: gộp PR bằng merge commit sau 5 phép kiểm, báo Hoàng mỗi tối 3 dòng, họp 15 phút hai lần mỗi tuần (biên bản ở `hop/`, chưa có buổi nào).
+Trạng thái cập nhật 15/12/2026 (theo lịch nộp 19/12 ở `#54`). Việc điều phối: kiểm nhánh và gộp PR bằng merge commit sau 5 phép kiểm, báo Hoàng mỗi tối 3 dòng, biên bản ở `hop/`.
 
-| Mã | Hạn | Việc của Duy | Trạng thái 08/12 | Còn phải làm |
+| Mã | Hạn (#54) | Việc của Duy | Trạng thái 15/12 | Còn phải làm |
 |---|---|---|---|---|
-| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | **xong 09/12.** `README.md`, `PLAN.md` (#31); related work của Hiền (#28); 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` thêm ghi chú "bản cũ" theo ý Hoàng | – |
-| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | **xong 09/12.** 28 dòng, `python3 -I work/WS7-duy/check_experiments.py` đạt; Duy đã đọc lại cột loại bằng chứng | Khi BG-08, BG-09, BG-10 có kết quả thì cập nhật 3 dòng cuối |
-| BG-18 | 10/12 | Chốt số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại | xong 08/12: **6/45**, đều algorand-sdk. `bg18_quota.py` đối chiếu 3 nguồn (`quota_events.tsv`, `run_agent.log`, `gen_status.json`), khớp | `DECISIONS.md` 21/11 ghi 4 là sai: đã đính chính bằng dòng 08/12, dòng cũ giữ nguyên. Chạy lại: `python3 -I work/WS7-duy/bg18_quota.py` |
-| BG-04 | 11/12 | `dong_gop.md` (C1–C4, ma trận đo hai tầng) | **nháp xong 11/12** (`dong_gop.md`, `dong_gop_so.py --check` khớp) | Gửi Hoàng xem câu chữ một lần; chờ BG-09 để thay phần "trần lợi ích" của C2, C4 |
-| BG-08 | 11/12 | Cùng Việt viết giao thức lượt xác nhận cổng 2 và 4 | Việt đã mở PR #29, chưa ai duyệt | Đọc `giao_thuc.md` và nêu ý kiến; nhắn máy chính xác nhận chấm được 40 instance và mẫu mutant k=10; Hoàng duyệt rồi mới gộp (Duy không gộp thay) |
-| BG-09 | sinh 16/12, phân tích 20/12 | Kiểm chứng độc lập số chính | chờ BG-08 gộp | Tự tính số chính từ dữ liệu gốc trước khi mở `ket_qua.md` của Việt; gửi yêu cầu chấm cho máy chính (nhánh, run-id, hạn) |
-| BG-11 | nháp 20/12 | Chương 3 (RQ, đóng góp), 4, 5.3, 7 | chưa làm | Duy tự viết, `work/WS7-duy/bao_cao/chX.md`; cần BG-01 đến BG-05 |
-| BG-12 | 22/12 | Rà soát cách viết số liệu từng chương theo checklist mục 6 | chờ BG-11 | |
-| BG-15 | 24/12 | Gom bảng CRediT và khai báo AI (`credit.md`) | chưa làm | Mỗi người tự ghi; cả nhóm xác nhận trong buổi họp |
-| BG-14 | 27/12 | Làm sạch repo, tag `v1.0-report` (cùng Lưu) | chưa làm | |
-| BG-13, BG-19 | 26/12, khi có lịch | Phần của Duy trong bản arXiv và slide bảo vệ | chưa làm | |
+| BG-01 | 09/12 | Sửa `README.md`, `PLAN.md` mục 5 sang bộ RQ1–RQ4 | **xong 09/12** (#31) | – |
+| BG-02 | 10/12 | `EXPERIMENTS.md` ở gốc repo | **xong** (#31; cập nhật BG-08/09/10 ở `#99`), `check_experiments.py` đạt | Cập nhật dòng BG-10 khi có phiếu P1 / mốc 12:00 18/12 |
+| BG-18 | 10/12 | Chốt số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại | **xong 08/12:** **6/45** (`bg18_quota.py`, 3 nguồn khớp) | – |
+| BG-04 | 13/12 | `dong_gop.md` (C1–C4, ma trận đo hai tầng) | **xong** (#43; cập nhật BG-09 ở `#99`, `dong_gop_so.py --check` đạt) | – |
+| BG-08 | 11/12 | Cùng Việt rà giao thức lượt xác nhận cổng 2 và 4 | **xong 09/12** (#29) | – |
+| BG-09 | 14/12 | Kiểm chứng độc lập số chính | **xong 14/12** (`bg09/kiem_chung.py`, `bg09/doi_chieu.md`, #82) | – |
+| BG-11 | 16/12 | Chương 3 (3.1, 3.3), 4, 5.3, 7 (`bao_cao/`) | **xong P0 15/12** (#99 + cập nhật threat 7.4.2–7.4.3, đầu đề 5 bảng, `phu_luc_credit_ai.md`) | Rà theo bản PDF ghép mới của Lưu |
+| BG-12 | 16–18/12 | Rà soát cách viết số liệu từng chương theo checklist mục 6 | **vòng 1 xong 15/12** (`bg12/ra_soat_vong1.md`) | Rà vòng cuối trước 12:00 18/12 (kèm ch8, BG-10) |
+| BG-15 | 16/12 | Gom bảng CRediT và khai báo AI (`credit.md`, `bao_cao/phu_luc_credit_ai.md`) | **bản gom 6/7 người xong 15/12** (#100 + phụ lục báo cáo) | Chờ Hoàng tự ghi, chốt dòng "[ghi khi xong]" và xác nhận nhóm trước 18/12 |
+| BG-14 | 16–18/12 | `make_tables.sh`, làm sạch repo, tag `v1.0-report` (cùng Lưu) | **`make_tables.sh` xong 15/12** (#100, 25/26 đạt; chờ `#104` và `#106`) | Chạy lại 26/26; cùng Lưu dựng repo công bố một commit và tag `v1.0-report` ngày 18/12 |
+| BG-19 | 16/12 | Slide bảo vệ và lời nói phần Duy (`bao_ve/`) | **xong 15/12** (#100) | Tập dượt theo lịch Hoàng báo |
+| BG-13 | 18/12 | Phần tiếng Anh của Duy cho bản arXiv (`arxiv/`) | **nháp xong 15/12** (5 mục + README) | Rà cùng Hoàng khi ghép bản arXiv chung (nộp 19/12) |
 
 Gộp PR từ 08/12: #28 (Hiền, BG-01 và BG-05, `597b67b`) và #30 (Thuỳ Anh, BG-16 và BG-17, `53748fe`). Số trong #30 kiểm lại: `agreement.py` và KC theo dự án của nhánh A khớp. Chưa kiểm: số theo dự án của bài gốc ở BG-17 (cần `pdfplumber` và PDF).
 
@@ -42,3 +43,4 @@ Chỉ cần Python 3 (thư viện chuẩn). Không chạy benchmark hay Codex.
 - Việc 4: Claude Code đọc deck chung, soạn lời nói cho slide 9, 13, 15, 21; đối chiếu các số do Duy tự làm với `stability.md`, `ops.md`, `aplus_vs_noise.md` (khớp), rồi soạn `m2/script.md`. Duy đã đọc và dùng bản này khi trình bày M2.
 - Việc 3: Claude Code chọn định nghĩa, viết `aplus_vs_noise.py`, chạy ra số, đối chiếu số đạt với `report.md` của benchmark (khớp) và soạn `aplus_vs_noise.md`. Phép độ nhạy bỏ instance bị chặn hạn mức rồi sinh lại là hậu kiểm, thêm sau khi xem số. Duy đã đọc và duyệt định nghĩa, các bảng và phần đọc kết quả (24/11/2026).
 - Giai đoạn cuối (08/12): Claude Code viết `bg18_quota.py` và `check_experiments.py`, dựng `EXPERIMENTS.md` từ README các thư mục thí nghiệm, mốc commit (`git log`) và giờ sinh (`run_agent.log`), sửa `PLAN.md` mục 5 theo bộ RQ đã duyệt, kiểm 5 phép cho PR #28 và #30 (chạy lại `fail_causes.py`, `agreement.py`, và tự tính KC theo dự án từ `instances.jsonl`). Duy cần tự xác nhận trước khi gộp: cột "Loại bằng chứng" trong `EXPERIMENTS.md`, và đối chiếu số 6/45 của BG-18 với `results/Aplus2r2/`.
+- Giai đoạn cuối (14–15/12): trợ lý AI (Claude Code và Antigravity) hỗ trợ soạn nháp các chương báo cáo (`bao_cao/`), bổ sung threat 7.4.2–7.4.3 và đầu đề bảng, dựng `bg14/make_tables.sh`, gom bảng CRediT (`credit.md`, `bao_cao/phu_luc_credit_ai.md`), quét và soạn biên bản BG-12 vòng 1 (`bg12/`), soạn slide/lời nói `bao_ve/` và bản nháp tiếng Anh BG-13 (`arxiv/`). Duy kiểm lại số liệu bằng script, duyệt từng tệp và chịu trách nhiệm bản cuối.

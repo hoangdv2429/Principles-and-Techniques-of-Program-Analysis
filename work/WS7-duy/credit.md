@@ -11,10 +11,10 @@ Bản này chỉ gom, không viết thay. Vai trò của từng người lấy n
 | Đỗ Việt Hoàng | chưa có | – | **Hoàng tự ghi** vai trò và phần AI (máy chính). Duy không ghi thay |
 | Lê Hoàng Duy | mục 3 của file này | Duy tự ghi 15/12 | BG-12, BG-13, BG-14, BG-19 ghi khi xong |
 | Nguyễn Thị Thu Hiền | `work/WS2-hien/bg15_credit.md` | Hiền duyệt 12/12 | Đầu file còn ghi "hạn 24/12" (hạn cũ); sửa khi cập nhật lần sau |
-| Đinh Thuỳ Anh | `work/WS3-thuyanh/bg15_credit.md` | nháp 12/12 | Dòng Data curation ghi "duyệt và chốt nhãn 415/415 ca UT"; theo `ch6.md` và README sau #98 thì 24 ca duyệt từng ca, 391 ca duyệt theo nhóm. Sửa cho khớp |
+| Đinh Thuỳ Anh | `work/WS3-thuyanh/bg15_credit.md` | cập nhật 15/12 (#103) | Đã sửa dòng Data curation (24 ca từng ca, 391 ca theo nhóm) |
 | Đoàn Chính Hào | `work/WS4-hao/credit_hao.md` | cập nhật 14/12 | Không có chỗ lệch |
-| Ngô Văn Tấn Lưu | `work/WS5-luu/credit_luu.md` | cập nhật 14/12 (#92) | 4 dòng "[cập nhật khi xong]": ghép Word (BG-11), tổng hợp phiếu (BG-10), repo công bố (BG-14), arXiv (BG-13); Lưu báo trước 18/12 |
-| Trần Tuấn Việt | `work/WS6-viet/bg15_credit.md` | bản 15/12, trong PR #97 (chưa gộp) | Gom theo bản ở nhánh `ws6-viet`; nếu #97 đổi thì gom lại |
+| Ngô Văn Tấn Lưu | `work/WS5-luu/credit_luu.md` | cập nhật 14/12 (#92) | 4 dòng "[cập nhật khi xong]": ghép LaTeX/Word (BG-11), tổng hợp phiếu (BG-10), repo công bố (BG-14), arXiv (BG-13); Lưu báo trước 18/12 |
+| Trần Tuấn Việt | `work/WS6-viet/bg15_credit.md` | cập nhật 15/12 (#97, #101 đã gộp) | Đã khớp trên `main` |
 
 ## 2. Ma trận CRediT
 
@@ -51,9 +51,9 @@ Kiểm theo quy tắc BG-15 ("người chỉ duyệt nhãn không đứng tên �
 | Validation | Kiểm chứng độc lập độ ổn định 2 lượt E1 (tính trước, đối chiếu `E1rep` sau); BG-18 chốt 6/45 từ 3 nguồn; BG-09 tự tính số chính từ receipt gốc trước khi mở `ket_qua.md`, ghi biên bản đối chiếu (#82); chạy lại script của người khác (`fail_causes.py`, `tinh.py`, `e1_dat_chua_kc.py`, `cong4.py`); kiểm nhánh trước khi gộp | AI viết script và soạn biên bản; Duy xem số và chỗ lệch |
 | Formal analysis | Bảng vận hành (token, thời gian, hạn mức); A+ so với mức dao động (*sau khi xem số*); P(KC \| pass) và AUC cho RQ3 | AI chọn định nghĩa ban đầu, viết script, soạn nháp; Duy duyệt |
 | Data curation | `EXPERIMENTS.md` (BG-02); gói gán nhãn E2 mù lượt (seed và hash công bố trước, dựng lại khớp sau khi nhãn chốt) | AI dựng bảng từ README, `git log`, log chạy; Duy đọc lại cột loại bằng chứng |
-| Writing – original draft | Đóng góp C1–C4 và ma trận đo (`dong_gop.md`, BG-04); chương 3 mục 3.1, 3.3; chương 4; chương 5.3; chương 7; lời nói slide M2 (`m2/script.md`) | AI soạn nháp; Duy duyệt từng chương (14/12) |
-| Writing – review & editing | Sửa chương 4, 5.3, 7 và `dong_gop.md` theo rà soát 14/12 (#99); BG-12 rà cách viết số liệu: *[ghi khi xong, hạn 18/12]* | AI sửa theo danh sách rà soát; Duy duyệt |
-| Project administration | Điều phối từ 08/12: kiểm và gộp PR, cập nhật `BAN_GIAO.md`, `EXPERIMENTS.md`, `DECISIONS.md`; gửi yêu cầu chấm cho máy chính (BG-09); gom CRediT (BG-15); BG-14 cùng Lưu: *[ghi khi xong, hạn 18/12]* | AI kiểm nhánh, soạn dòng trạng thái và tin nhắn; Duy quyết và gửi |
+| Writing – original draft | Đóng góp C1–C4 và ma trận đo (`dong_gop.md`, BG-04); chương 3 mục 3.1, 3.3; chương 4; chương 5.3; chương 7; lời nói slide M2 (`m2/script.md`); slide và lời nói bảo vệ BG-19 (`bao_ve/`, #100); phụ lục CRediT và khai báo AI (`bao_cao/phu_luc_credit_ai.md`); phần tiếng Anh BG-13 (`arxiv/`): *[cập nhật khi gộp]* | AI soạn nháp; Duy duyệt từng chương và slide |
+| Writing – review & editing | Sửa chương 4, 5.3, 7 và `dong_gop.md` theo rà soát 14/12 (#99) và đánh giá lần 2 (15/12); BG-12 rà cách viết số liệu vòng 1 (`bg12/ra_soat_vong1.md`), vòng cuối: *[ghi khi xong trước 12:00 18/12]* | AI sửa theo danh sách rà soát và hỗ trợ kiểm chéo; Duy duyệt |
+| Project administration | Điều phối từ 08/12: kiểm và gộp PR, cập nhật `BAN_GIAO.md`, `EXPERIMENTS.md`, `DECISIONS.md`; gửi yêu cầu chấm cho máy chính (BG-09); gom CRediT (BG-15); BG-14 `make_tables.sh` (#100) và dựng repo công bố cùng Lưu: *[ghi khi xong, hạn 18/12]* | AI kiểm nhánh, soạn dòng trạng thái và tin nhắn; Duy quyết và gửi |
 
 Không nhận: Conceptualization (C1–C4 do Hoàng chốt 07/12); Methodology của BG-08 (Việt thiết kế, Hoàng duyệt; Duy chỉ kiểm bản sửa và điều phối máy chính).
 
@@ -76,9 +76,8 @@ Chờ Hoàng bổ sung phần máy chính (đóng gói lô, chấm mutation, phi
 ## 5. Việc tiếp theo
 
 1. Hoàng tự ghi phần của mình.
-2. Thuỳ Anh sửa dòng Data curation; Hiền sửa hạn ở đầu file (không bắt buộc).
-3. Lưu và Duy điền các dòng "[ghi khi xong]" trước 18/12.
-4. Cả nhóm xác nhận ma trận ở buổi họp; Duy ghi ngày xác nhận vào đầu file.
+2. Lưu và Duy điền các dòng "[ghi khi xong]" trước 18/12.
+3. Cả nhóm xác nhận ma trận ở buổi họp; Duy ghi ngày xác nhận vào đầu file và đồng bộ sang `bao_cao/phu_luc_credit_ai.md`.
 
 ## Phần dùng AI
 
