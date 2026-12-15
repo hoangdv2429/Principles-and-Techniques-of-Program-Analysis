@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(/codex-home/**)",
+      "Edit(/codex-home/**)",
+      "Read(**/auth.json)",
+      "Edit(**/auth.json)",
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(git push origin *:main*)"
+    ],
+    "ask": [
+      "Edit(/results/**)",
+      "Edit(/tools/**)",
+      "Edit(/*.md)",
+      "Edit(/.gitignore)",
+      "Edit(/.claude/**)",
+      "Bash(codex *)",
+      "Bash(*/codex *)",
+      "Bash(*gen_only.sh*)",
+      "Bash(*batch_run.sh*)",
+      "Bash(*pilot_run.sh*)",
+      "Bash(*devbench_run.sh*)",
+      "Bash(*pipeline.sh*)",
+      "Bash(*eval_aplus2.sh*)",
+      "Bash(*mb.sh*)",
+      "Bash(*masterba_codex.py*)",
+      "Bash(*tools/overnight/*)",
+      "Bash(*tools/e1/*)",
+      "Bash(*tools/e2/*)",
+      "Bash(req2test *)",
+      "Bash(*/req2test *)",
+      "Bash(docker *)",
+      "Bash(*/docker *)",
+      "Bash(*setup-root.sh*)",
+      "Bash(git commit --amend*)",
+      "Bash(git rebase *)",
+      "Bash(git merge *)",
+      "Bash(git push *)",
+      "Bash(gh pr merge *)"
+    ]
+  }
+}
