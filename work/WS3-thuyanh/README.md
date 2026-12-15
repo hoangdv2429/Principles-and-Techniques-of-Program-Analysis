@@ -141,7 +141,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 ## Đóng góp (gợi ý cho bảng CRediT)
 
-- **Thuỳ Anh:** Methodology (bộ mã và các luật ranh giới), Validation và Data curation (chốt nhãn 415 ca, 9 ca lệch, 73 dòng Việc 6), Visualization (slide). Chi tiết ở mục "Ai làm gì".
+- **Thuỳ Anh:** Methodology (bộ mã và các luật ranh giới), Validation và Data curation (chốt nhãn 415 ca: 24 ca từng ca, 391 ca theo nhóm; 9 ca lệch; 73 dòng Việc 6), Visualization (slide). Chi tiết ở mục "Ai làm gì".
 - **Software:** AI hỗ trợ (các script trong thư mục này).
 - **Bản làm thay:** ngày 02/12 anh Hoàng làm thay Việc 3, 5, 6 ở `work/WS1-hoang/thay-thuyanh/` vì nhánh lúc đó còn là bản 24/11. Cùng ngày Thuỳ Anh hoàn thành bản riêng (PR #25, gộp 03/12). `DECISIONS.md` (03/12) ghi bản trong `work/WS3-thuyanh/` là bản chính thức.
 
