@@ -48,6 +48,39 @@ Báo kèm từng cách: số cặp tốt hơn, kém hơn so với G và so với
 - Nếu B2 < G ≤ B2max: chọn theo Pass không đủ; muốn bằng gates phải biết mutant, tức chính là feedback của cổng 4.
 - Nếu B2 ≥ G: phần lớn lợi ích có thể đến từ số lần thử; ghi đúng như vậy vào threat 7.4.2.
 
+## Kết quả (15/12/2026, sau khi chấm)
+
+Chấm full pool 21 lượt sinh đầu của gates: 8 run `BG09B2-<lô>-gates-initial-full-20261215`, tất cả rc=0, tổng 1.949 giây (`runs/`). `tinh.py` dựng lại đúng số đã công bố trước khi tính (control 15/38, gates 24/38, Pass control 33/38) và dừng nếu một mutant ngoài mẫu thiếu outcome. Không có mutant nào thiếu.
+
+| Cách đọc | KC_ngoài | python-docx (20) | algorand-sdk (18) | Gates tốt hơn / kém hơn |
+|---|---:|---:|---:|---:|
+| C1: control (mẫu 1) | 15/38 | 7 | 8 | 9 / 0 |
+| C2: lượt sinh đầu của gates (mẫu 2) | 13/38 | 6 | 7 | 11 / 0 |
+| B2: sinh hai lần, chọn theo Pass | 15/38 | 7 | 8 | 9 / 0 |
+| B2max: tốt nhất trong hai mẫu (cận trên) | 15/38 | 7 | 8 | 9 / 0 |
+| G: gates cuối | **24/38** | 12 | 12 | – |
+
+Pass: mẫu 1 33/38, mẫu 2 32/38.
+
+Token quan sát: hai lần sinh một lần 11.431.513 (5.539.572 + 5.891.941), gates tổng 9.026.788. Hai lần sinh tốn nhiều token hơn bộ cổng.
+
+**Đọc theo quy tắc viết trước:** B2max < G. Ở mọi instance mà lượt sinh đầu của gates đạt KC_ngoài, control cũng đạt, nên chọn thế nào trong hai mẫu cũng không vượt 15/38. Cả 9 cặp gates tốt hơn control đều là instance mà **không mẫu sinh một lần nào** đạt KC_ngoài. Trên mẫu này, phần tăng của BG-09 không giải thích được bằng việc sinh thêm một lần, kể cả khi chi phí token của hai lần sinh còn cao hơn bộ cổng.
+
+**Không suy ra:** đây là sau khi xem số, một lượt, 38 cặp, không kiểm định. Chỉ so với hai lần sinh, chưa so với ba lần trở lên. Không tách cổng 2 với cổng 4. Cổng 2 và cổng 4 đều trả thông tin về code đúng cho agent, nên phần tăng vẫn là của cả quy trình có feedback, không phải của riêng việc "kiểm".
+
+Câu dùng được ở mục giới hạn và khi bảo vệ (mô tả): "Trong 38 cặp, lấy thêm một lần sinh một lần độc lập (lượt sinh đầu của nhánh gates) và chọn bản tốt nhất, kể cả khi biết hết mutant, KC_ngoài vẫn là 15/38, so với 24/38 của bộ cổng, trong khi hai lần sinh tốn 11,4 triệu token so với 9,0 triệu của bộ cổng. Phân tích sau khi xem số, không kiểm định."
+
+## Chạy lại (từ gốc repo)
+
+```sh
+python3 -I -B work/WS1-hoang/bg09-best2/lam_dau_vao.py     # dựng đầu vào 21 instance (inputs/)
+bash work/WS1-hoang/bg09-best2/chay.sh                      # chấm full pool trên máy có môi trường chấm (khoảng 33 phút)
+python3 -I -B work/WS1-hoang/bg09-best2/tinh.py             # bảng trên, ghi ket_qua.json
+python3 -I -B work/WS1-hoang/bg09-best2/tinh.py --check     # kiểm ket_qua.json khớp
+```
+
+Không có môi trường chấm thì vẫn chạy được `tinh.py`: outcome đã commit ở `runs/` và `../bg09-may-chinh/runs/`.
+
 ## Giới hạn
 
 - Sau khi xem số, một lượt, 38 cặp; không kiểm định.
