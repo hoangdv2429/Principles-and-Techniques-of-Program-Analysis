@@ -1,6 +1,6 @@
 # Chương 2. Công trình liên quan và khoảng trống
 
-Người viết: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 12/12/2026 · Trạng thái: **bản nháp** (hạn nháp 20/12). Bản đầy đủ của các mục nằm ở `work/WS2-hien/related_work.md`; chương này rút gọn cho báo cáo, giữ nguyên cách trích.
+Người viết: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 15/12/2026 · Trạng thái: **bản nháp** (hạn nháp 15/12). Bản đầy đủ của các mục nằm ở `work/WS2-hien/related_work.md`; chương này rút gọn cho báo cáo, giữ nguyên cách trích.
 
 Chương này đi qua bốn mảng nghiên cứu mà đề tài dựa vào. Mỗi mảng kết thúc bằng khoảng trống mà một câu hỏi nghiên cứu (RQ) của đề tài nhắm tới.
 
@@ -68,4 +68,4 @@ Năm công trình đối chiếu: Req2Test-Bench, Konstantinou và cộng sự, 
 | RQ3 | Quan hệ độ phủ, mutation, lỗi thật với test do người viết \cite{schwartz2018investigating, zhu2021kill} và test do LLM sinh từ code \cite{zhao2026coverage} | Test sinh từ yêu cầu khi không thấy cài đặt, đo bằng KillComplete |
 | RQ4 | Đặc tả và test do LLM sinh được đánh giá trong công nghiệp bằng độ giống tài liệu, người chấm, cảm nhận và ước lượng thời gian của người dùng \cite{milchevski2025multistep, ferreira2025acceptance, hassani2026law}, hoặc bằng coverage và Pass trên bộ test có sẵn \cite{harman2025mutation, nan2025intut} | Đặc tả UT chạy thành test, chấm bằng KillComplete, kèm chi phí bộ kiểm chứng và đánh giá của người phát triển công cụ |
 
-> **Giới hạn tìm tài liệu:** chuỗi truy vấn chỉ chạy trên arXiv và Crossref (nhóm không có quyền truy cập Scopus/IEEE/ACM); 12 bài bổ sung được chọn từ 1.046 kết quả thô và đã kiểm metadata. Khi có quyền truy cập, cần chạy lại ba nguồn còn lại trước khi chốt bản cuối.
+> **Giới hạn tìm tài liệu:** chuỗi truy vấn chỉ chạy trên arXiv và Crossref (nhóm không có quyền truy cập Scopus/IEEE/ACM). Trong 12 bài bổ sung, 7 bài bắt buộc, 3 bài chọn theo khoảng trống và 2 bài từ sàng lọc 1.046 kết quả thô (527 bản ghi sau khi bỏ trùng); metadata cả 12 đã kiểm. Khi có quyền truy cập, cần chạy lại ba nguồn còn lại trước khi chốt bản cuối.

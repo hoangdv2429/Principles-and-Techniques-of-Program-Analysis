@@ -1,6 +1,6 @@
 # Chương 3. Câu hỏi nghiên cứu, triết lý và đóng góp
 
-Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 13/12/2026 · Trạng thái: nháp; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
+Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 15/12/2026 · Trạng thái: nháp; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
 
 ## 3.1. Bốn câu hỏi nghiên cứu
 
@@ -18,7 +18,7 @@ Sai số không chỉ đến từ ngẫu nhiên. Nhãn benchmark ghi 100% lượ
 
 ### 3.2.2. Bác bỏ được
 
-Theo Popper \cite{popper1959logic}, một giả thuyết chỉ có nội dung khoa học nếu nêu được quan sát nào sẽ bác bỏ nó. Với "đặc tả UT giúp test bắt lỗi", điều kiện viết trước là: nếu khác biệt KillComplete giữa A+ và A không vượt mức hai lượt A tự khác nhau thì kết luận là "chưa phát hiện được", không phải "A+ không giúp gì" (`work/WS7-duy/aplus_vs_noise.md`; điều kiện đã ghi trong `work/WS7-duy/TASK.md` Việc 3, commit 20/11/2026, trước khi có kết quả Aplus2). BG-08 viết trước: chỉ khi p < 0,05 và hiệu > 0 mới nói "có bằng chứng cải thiện" (`work/WS6-viet/xac_nhan/giao_thuc.md` mục 6). Điều kiện viết sau khi đã thấy số chỉ là thăm dò (`work/WS1-hoang/quan_sat/README.md`).
+Theo Popper \cite{popper1959logic}, một giả thuyết chỉ có nội dung khoa học nếu nêu được quan sát nào sẽ bác bỏ nó. Điều kiện viết trước của BG-08 là: chỉ khi p < 0,05 và hiệu > 0 mới nói "có bằng chứng cải thiện" (`work/WS6-viet/xac_nhan/giao_thuc.md` mục 6). Với "đặc tả UT giúp test bắt lỗi", phép so A+ với mức dao động của A được định nghĩa **sau khi xem số** (`EXPERIMENTS.md`, dòng "A+ so với mức dao động"; `work/WS7-duy/aplus_vs_noise.md`), nên đây là phân tích thăm dò, không phải điều kiện viết trước; kết luận "chưa phát hiện được" từ phép so này chỉ có giá trị mô tả. Điều kiện viết sau khi đã thấy số chỉ là thăm dò (`work/WS1-hoang/quan_sat/README.md`).
 
 ### 3.2.3. Đăng ký trước và khoá phân tích
 
@@ -26,7 +26,7 @@ Cần phân biệt hai cơ chế. **Đăng ký trước khi sinh**: y1-mo-rong c
 
 ### 3.2.4. Bộ kiểm chứng bốn cổng theo Design Science Research
 
-Theo Hevner và cộng sự \cite{hevner2004design} và Peffers và cộng sự \cite{peffers2007design}, một artifact được đánh giá bằng cách trình diễn trên bài toán thật rồi đo. Vấn đề: 72/73 lượt trượt hỏng ở khâu nối hoặc gọi API; đây là nút chặn đầu tiên, còn phép kiểm ở bước trượt của các ca đó chưa được thực hiện (BG-05). Mục tiêu: giảm lỗi nối, tăng KillComplete, đo được chi phí. Thiết kế: bốn cổng — lọc đặc tả (1), luật tĩnh và sandbox (2), ràng buộc oracle ở prompt (3), chấm mẫu mutation k = 10 (4); cổng 2 và 4 có bản đóng băng trong `work/WS6-viet/xac_nhan/gates.py`. Trình diễn trên dữ liệu cũ: `work/WS1-hoang/quan_sat/` cho biết trần lợi ích; cổng 1 trên 7 instance được chọn sau khi thấy A+ kém ở đó nên là ước lượng lạc quan. Sẽ đánh giá trên dữ liệu mới: BG-09 trên 40 instance đăng ký trước (sinh 16/12, phân tích 20/12, với điều kiện BG-08 đã gộp và được duyệt trước phiên model đầu tiên), trong đó 2 instance `v2algodclient_responses.feature:55` và `:95` không có đặc tả UT vì công cụ BA chạm trần 20 lượt gọi, nên còn 38 cặp; và BG-10 với người phát triển công cụ ở bộ phận (1 người, dự kiến 23/12). Kết quả âm vẫn là kết quả: nếu cổng không cải thiện KillComplete ngoài mẫu thì artifact bị bác bỏ ở dạng hiện tại.
+Theo Hevner và cộng sự \cite{hevner2004design} và Peffers và cộng sự \cite{peffers2007design}, một artifact được đánh giá bằng cách trình diễn trên bài toán thật rồi đo. Vấn đề: 72/73 lượt trượt hỏng ở khâu nối hoặc gọi API; đây là nút chặn đầu tiên, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework (BG-05). Mục tiêu: giảm lỗi nối, tăng KillComplete, đo được chi phí. Thiết kế: bốn cổng — lọc đặc tả (1), luật tĩnh và sandbox (2), ràng buộc oracle ở prompt (3), chấm mẫu mutation k = 10 (4); cổng 2 và 4 có bản đóng băng trong `work/WS6-viet/xac_nhan/gates.py`. Trình diễn trên dữ liệu cũ: `work/WS1-hoang/quan_sat/` cho biết trần lợi ích; cổng 1 trên 7 instance được chọn sau khi thấy A+ kém ở đó nên là ước lượng lạc quan. Sẽ đánh giá trên dữ liệu mới: BG-09 trên 40 instance đăng ký trước (sinh 16/12, phân tích 20/12, với điều kiện BG-08 đã gộp và được duyệt trước phiên model đầu tiên), trong đó 2 instance `v2algodclient_responses.feature:55` và `:95` không có đặc tả UT vì công cụ BA chạm trần 20 lượt gọi, nên còn 38 cặp; và BG-10 với người phát triển công cụ ở bộ phận (1 người, dự kiến 23/12). Kết quả âm vẫn là kết quả: nếu cổng không cải thiện KillComplete ngoài mẫu thì artifact bị bác bỏ ở dạng hiện tại.
 
 ### 3.2.5. Tam giác hoá
 
