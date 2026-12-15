@@ -36,14 +36,14 @@ python3 work/WS5-luu/bao_cao/latex/ghep.py            # ghép, kiểm, ra main.p
 python3 work/WS5-luu/bao_cao/latex/ghep.py --no-pdf   # chỉ ghép và kiểm
 ```
 
-Thứ tự chương và file nguồn nằm ở danh sách `CHUONG` đầu `ghep.py`. Thư mục `latex/` tự đủ, nên có thể nén cả thư mục, tải lên Overleaf và chọn XeLaTeX.
+Thứ tự chương và file nguồn nằm ở danh sách `CHUONG` đầu `ghep.py`; phụ lục ở danh sách `PHU_LUC` (Phụ lục A: CRediT và khai báo AI, từ `work/WS7-duy/bao_cao/phu_luc_credit_ai.md`). Thư mục `latex/` tự đủ, nên có thể nén cả thư mục, tải lên Overleaf và chọn XeLaTeX.
 
 ## Cho người viết chương
 
 - Viết markdown như cũ trong thư mục của mình. Không đánh số đề mục, bảng, hình bằng tay cũng được: LaTeX tự đánh. Nếu đã đánh thì `ghep.py` bỏ số ở đề mục, còn số bảng, hình khác số tự động thì ghi vào `gen/canh_bao.md`.
 - Đầu đề bảng: một dòng `*Bảng X.Y. Tên bảng*` ngay trên bảng. Bảng không có đầu đề sẽ bị báo.
 - Trích dẫn: `\cite{khoa}` với khoá trong `work/WS2-hien/refs.bib`.
-- Script tự bỏ: tiêu đề cấp 1 của file, dòng "Người viết ...", khối ghi chú "xoá khi ghép", và các mục "Phần dùng AI", "Nguồn số". Phần dùng AI đi vào mục CRediT (BG-15).
+- Script tự bỏ: tiêu đề cấp 1 của file, dòng "Người viết ...", khối ghi chú "xoá khi ghép", dòng ghi chú bắt đầu bằng "*Nháp:", và các mục "Phần dùng AI", "Nguồn số". Phần dùng AI đi vào Phụ lục A (CRediT và khai báo AI, BG-15).
 
 ## Dùng AI
 
@@ -56,4 +56,4 @@ AI (Claude Code) viết `ghep.py`, `loc.lua` và khung LaTeX theo template IT540
 - Hình 1.1 (AS-IS) vẽ một hàng ngang nên bị thu nhỏ cho vừa khổ dọc; chữ trong hình nhỏ hơn cỡ 13 mà hướng dẫn yêu cầu. Cần vẽ lại thành hai hàng nếu giảng viên soi.
 - Danh mục tài liệu theo kiểu `unsrtnat` (ghi "and", liệt kê đủ tác giả), chưa đúng mẫu "và cộng sự" của hướng dẫn. TeX Live bản basic trên máy không có `IEEEtran.bst`.
 - Chưa có phép kiểm quy cách trên PDF như `kiem_quy_cach.py` của bản Word; `ghep.py` mới kiểm cấu trúc đề mục, đầu đề bảng, số bảng, tên cấm, trích dẫn và dòng tràn lề.
-- Chương 8 (Hoàng) và mục BG-10 (Hào) chưa có file, đang để chỗ trống.
+- Chương 8 (Hoàng) chưa có file, đang để chỗ trống.
