@@ -77,11 +77,37 @@ Tin 2 bản kéo sớm: dùng nguyên văn tin 2 dưới đây, chỉ đổi câ
 
 ---
 
+## Tin 2 · bản gửi thật (Hoàng gửi 16/12; thay cho các bản tin 2 ở trên)
+
+Gói không gửi qua tệp đính kèm: P1 đã có quyền đọc repo, nên tin chỉ trỏ tới nhánh tạm `ws1-hoang-bg10-gui`, thư mục `work/WS1-hoang/temp/bg10_goi_P1/`. Sáu tệp trong đó chép nguyên từ `work/WS4-hao/pilot/goi/` và `work/WS4-hao/pilot/phieu_danh_gia.md` trên `main`; máy chính dựng lại gói từ `main` ngày 15/12 (`chon_ca.py`, `dung_goi.py`) và ra giống hệt. Nhánh tạm giữ tới khi nhận phiếu, không gộp. Khi gửi thật, Hoàng ghi tên công cụ thay cho "[tên công cụ]".
+
+> [Anh/chị] ơi, em xin lỗi vì gửi hơi muộn so với hẹn ạ.
+>
+> Em có làm một survey ngắn cho [anh/chị], mô tả các cổng kiểm chứng như hôm trước em đã trao đổi với [anh/chị] trong buổi họp, kèm kết quả thực nghiệm khi áp dụng các cổng này lên đặc tả UT do [tên công cụ] sinh ra.
+>
+> [Anh/chị] checkout giúp em branch `ws1-hoang-bg10-gui` ở repo em đã add [anh/chị] vào, thư mục `work/WS1-hoang/temp/bg10_goi_P1/` (hoặc xem trên web).
+>
+> [Anh/chị] đọc theo thứ tự số giúp em:
+> - `01_giai_thich.md`: hai cổng kiểm gì, chỉ số chính là gì (khoảng 5 phút).
+> - `02_so_lieu.md`: số tổng hợp trên 38 cặp, có cả phần cải thiện, giới hạn và chi phí.
+> - `04_chon_ca.md`, `05_ca_N1.md`, `06_ca_N3.md`: 2 ca minh hoạ, chọn theo quy tắc nhóm em ghi từ trước khi có kết quả.
+> - `03_phieu_danh_gia.md`: phiếu để [anh/chị] điền. Phiếu có 4 câu chấm điểm 1–5, 3 câu hỏi mở và một ô đồng ý cho nhóm dùng câu trả lời ở dạng ẩn danh. Câu M2 (khi nào chặn, khi nào chỉ cảnh báo) [anh/chị] đã trả lời hôm 14/12 rồi, nên chỉ cần ghi "như câu 1", hoặc bổ sung nếu muốn ạ.
+>
+> [Anh/chị] điền thẳng vào file rồi gửi lại em qua tin nhắn là được ạ, không cần push lên repo. Nhờ [anh/chị] gửi giúp em trước 10:00 sáng thứ Sáu 18/12 để nhóm kịp đưa vào báo cáo.
+>
+> Các câu hỏi là về bộ kiểm chứng nhóm em thêm vào, không phải đánh giá chất lượng công cụ. Ý kiến của [anh/chị] được ghi ẩn danh, là ý kiến cá nhân, không đại diện cho bộ phận.
+>
+> Nếu có gì chưa rõ [anh/chị] cứ bảo lại em ạ. Em cảm ơn [anh/chị] nhiều!
+
+**Tin 3 (tuỳ chọn, chưa gửi):** nhờ P1 chạy thử CLI ngoại tuyến (`work/WS6-viet/gates_offline/replay.py`) trên dữ liệu BG-09 công khai, tách khỏi phiếu. Chỉ gửi sau khi #108 và #111 gộp vào `main` (#54, 16/12). Ghi đúng điều P1 xác nhận; P1 không chạy thì không ghi.
+
+---
+
 ## Nhật ký (Hoàng điền)
 
 | Ngày | Việc | Kết quả |
 |---|---|---|
 | 14/12 | Gửi tin 1 (bản kéo sớm) | đã gửi |
 | 14/12 | P1 trả lời 7 câu hỏi bổ sung | P1 trả lời câu 1, 5, 7 (`../phong_van/bien_ban_phong_van.md` mục 8); câu 2, 3, 4, 6 Hoàng trả lời, nguồn [H] (`../phong_van/tra_loi_bo_sung_H_14-12.md`) |
-| | Gửi tin 2 kèm gói | |
+| 16/12 | Gửi tin 2 (bản gửi thật ở trên), gói trên nhánh tạm `ws1-hoang-bg10-gui` | đã gửi; hạn phiếu 10:00 18/12, mốc dự phòng 12:00 18/12 (`quyet_dinh.md` mục 4) |
 | | Nhận phiếu | |
