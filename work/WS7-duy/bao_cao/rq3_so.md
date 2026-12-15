@@ -22,3 +22,14 @@
 BG-09 control: P(KC_ngoài | pass) = 15/33
 
 BG-09 gates: P(KC_ngoài | pass) = 24/38
+
+5.3.4, mutant sống của test đạt chưa KC ở E1 (chạy lại `e1_dat_chua_kc.py` mục 3):
+
+| Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
+|---|---|---|
+| tự dựng tài liệu | 3351 (94%) | 214 (6%) |
+| mở tài liệu mẫu | 43 (61%) | 28 (39%) |
+| algorand-sdk | 887 (68%) | 422 (32%) |
+| python-docx, gộp hai nhóm | 3394/3636 (93,3%) | 242 (6,7%) |
+
+5.3.5, cổng 4 trên dữ liệu cũ (chạy lại `cong4.py`, dòng Tổng): 1429 lượt đạt, 650 không KC; k = 10: cảnh báo / chi phí = 50% / 8%

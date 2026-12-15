@@ -82,7 +82,7 @@ Tầng benchmark: dữ liệu công khai, chạy được lại. Tầng bộ ph�
 | Mức dao động giữa lượt | benchmark | số instance mà hai lượt cùng nhánh cho kết quả 0/1 khác nhau | RQ2, RQ4 | `stability.md`, `aplus_vs_noise.md` | Đếm, kappa, McNemar, hoán vị; mô tả |
 | Độ nhạy và chi phí cổng | benchmark, **chỉ dữ liệu mới** | độ nhạy: tỷ lệ lượt không KC bị cảnh báo; chi phí: số mutant chạy so với chạy hết | RQ3, RQ4 | BG-09 (k = 10); dữ liệu cũ chỉ để mô tả | Hiệu KC ngoài mẫu `gates − control`, hoán dấu theo cụm, bootstrap |
 | Chi phí vận hành | benchmark | token, số lượt gọi, thời gian sinh và chấm, phần trăm hạn mức mỗi 10 instance | RQ4 | `ops.md`, `ops_table.csv`, `timings.tsv`, `quota*.tsv`, `llm_calls.tsv` | Mô tả; hạn mức là số cộng dồn nên lấy chênh lệch |
-| Hiệu quả tại bộ phận | bộ phận | Likert 5 mức (độ tin, hữu ích của báo cáo cổng, chi phí chấp nhận được, khả năng đưa vào quy trình) và 3 câu hỏi mở | RQ4 | BG-10 (`work/WS4-hao/pilot/`, chưa có) | Mô tả; 1 người đánh giá, không khái quát |
+| Hiệu quả tại bộ phận | bộ phận | Likert 5 mức (độ tin, hữu ích của báo cáo cổng, chi phí chấp nhận được, khả năng đưa vào quy trình) và 3 câu hỏi mở | RQ4 | BG-10 (`work/WS4-hao/pilot/`, chờ phiếu) | Mô tả; 1 người đánh giá, không khái quát |
 
 ## Phần dùng AI
 
