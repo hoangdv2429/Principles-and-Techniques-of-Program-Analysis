@@ -31,7 +31,7 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 | `mau_thuan` | Kỳ vọng trái với kịch bản: cài đặt đúng theo kịch bản sẽ trượt ca này |
 | `khong_kiem_duoc` | Không viết được assert cụ thể về đúng đối tượng kịch bản kiểm |
 
-Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `mau_thuan` > `ca_loi` > `ca_bien` > `lap_examples`: ca không kiểm được thì phần "thêm" cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca. Thuỳ Anh đặt bộ nhãn và các luật ranh giới, rồi duyệt: 24 ca đầu (feature `tbl-cell-access`) duyệt từng ca (22/11); 391 ca còn lại duyệt theo nhóm, sau khi đọc lý do chung và độ chắc chắn AI ghi cho từng nhóm (362 ca ngày 24–25/11, 29 ca ranh giới ngày 25/11). Sau đó Thuỳ Anh đọc lại từng ca 24 ca quan trọng (07/12, đồng ý 24/24) và xét lại 9 ca lệch cùng Hiền (BG-16).
+Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `mau_thuan` > `ca_loi` > `ca_bien` > `lap_examples`: ca không kiểm được thì phần "thêm" cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca. Thuỳ Anh đặt bộ nhãn và các luật ranh giới, rồi duyệt: 24 ca đầu (feature `tbl-cell-access`) duyệt từng ca (22/11); 391 ca còn lại duyệt theo nhóm, sau khi đọc lý do chung và độ chắc chắn AI ghi cho từng nhóm (362 ca ngày 24/11, 29 ca ranh giới ngày 25/11). Sau đó Thuỳ Anh đọc lại từng ca 24 ca quan trọng (07/12, đồng ý 24/24) và xét lại 9 ca lệch cùng Hiền (BG-16).
 
 **Độ tin cậy của nhãn.** Chọn trước một mẫu 51 ca (`sample.py`, seed 20261118, phân tầng theo feature): 10 ca pilot do Hiền mã hoá lại, 41 ca mẫu vừa do anh Hoàng mã hoá lại; làm tay, không dùng AI, không xem nhãn của Thuỳ Anh. Đo Cohen's kappa, KTC 95% bằng bootstrap theo ca.
 
