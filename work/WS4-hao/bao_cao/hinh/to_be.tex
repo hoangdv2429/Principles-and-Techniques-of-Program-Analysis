@@ -1,0 +1,9 @@
+% Bản đứng riêng để xem thử và xuất PNG cho slide. Báo cáo LaTeX \input trực tiếp to_be.tikz.
+\documentclass[border=4mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold]
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,calc,fit,backgrounds}
+\begin{document}
+\input{to_be.tikz}
+\end{document}
