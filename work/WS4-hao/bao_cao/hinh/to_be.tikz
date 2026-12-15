@@ -67,6 +67,6 @@
 % ---------- Chú thích
 \node[font=\footnotesize, text=slate, align=left, anchor=north west]
   at ([yshift=-1.75cm]C2.south west)
-  {\textcolor{amber}{\rule{8pt}{8pt}} phần TO-BE thêm vào so với AS-IS.\quad
+  {\textcolor{amber}{\rule{8pt}{8pt}} phần TO-BE thêm vào so với AS-IS.\\
    Cổng chạy tự động, TL xem kết quả. Cổng 1 gợi ý cho người review; cổng 2--4 cảnh báo.};
 \end{tikzpicture}
