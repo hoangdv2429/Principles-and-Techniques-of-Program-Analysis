@@ -59,7 +59,7 @@
 \draw[go] (RVC) -- (NT);
 
 % ---------- Kết quả các cổng
-\draw[warn] (C1.north) -- node[lbl, right=1pt, text=amber] {chặn} (C1.north |- RVD.south);
+\draw[warn] (C1.north) -- node[lbl, right=1pt, text=amber] {gợi ý} (C1.north |- RVD.south);
 \draw[back] (RVD.east) -| node[lbl, pos=0.75, right=1pt] {duyệt} (AG.north);
 \draw[back] ([xshift=4mm]C2.north) -- ++(0,0.6) -| node[lbl, pos=0.25, below=1pt] {lỗi nối: agent sửa một lần} ([xshift=-5mm]AG.south);
 \draw[warn] (C3.south) -- ++(0,-0.75) -| node[lbl, pos=0.28, below=1pt, text=amber] {cảnh báo: test bị chỉnh theo code} ([xshift=-4mm]RVC.south);
@@ -68,5 +68,5 @@
 \node[font=\footnotesize, text=slate, align=left, anchor=north west]
   at ([yshift=-1.75cm]C2.south west)
   {\textcolor{amber}{\rule{8pt}{8pt}} phần TO-BE thêm vào so với AS-IS.\quad
-   Cổng chạy tự động, TL xem kết quả. Ngưỡng: chặn khi đặc tả có thể sai; cảnh báo khi nguồn chuẩn không bị ảnh hưởng.};
+   Cổng chạy tự động, TL xem kết quả. Cổng 1 gợi ý cho người review; cổng 2--4 cảnh báo.};
 \end{tikzpicture}
