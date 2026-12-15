@@ -3,6 +3,7 @@
 
 Chạy từ gốc repo:  python work/WS2-hien/ch5_1_so_lieu.py
 Chỉ đọc instances.jsonl và fail_causes.csv; không gọi model, không chấm lại.
+Chỉ dùng thư viện chuẩn (không cần scipy).
 """
 import csv
 import glob
@@ -10,16 +11,32 @@ import io
 import json
 import os
 import sys
-
-from scipy.stats import beta
+from math import comb
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+def binom_cdf(k, n, p):
+    if k < 0:
+        return 0.0
+    return sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(0, min(k, n) + 1))
+
+
+def _bisect(f, lo=0.0, hi=1.0, it=200):
+    # f don dieu giam theo p, tim p sao cho f(p) = 0
+    for _ in range(it):
+        mid = (lo + hi) / 2
+        if f(mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
 def cp(k, n, alpha=0.05):
-    """Khoảng tin cậy Clopper-Pearson."""
-    lo = 0.0 if k == 0 else beta.ppf(alpha / 2, k, n - k + 1)
-    hi = 1.0 if k == n else beta.ppf(1 - alpha / 2, k + 1, n - k)
+    """Khoang tin cay Clopper-Pearson, chi dung thu vien chuan."""
+    lo = 0.0 if k == 0 else _bisect(lambda p: alpha / 2 - (1 - binom_cdf(k - 1, n, p)))
+    hi = 1.0 if k == n else _bisect(lambda p: binom_cdf(k, n, p) - alpha / 2)
     return lo, hi
 
 
