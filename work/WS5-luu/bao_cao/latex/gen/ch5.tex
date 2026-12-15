@@ -2,37 +2,41 @@
 
 \section{Kết quả RQ1}\label{kux1ebft-quux1ea3-rq1}
 
-RQ1: khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? Dữ liệu: E1 hai lượt, A+ (pilot và mẫu vừa), DevBench (dẫn chiếu chương 6).
+Câu hỏi RQ1 đặt ra là: khi tác tử chuyển yêu cầu thành test chạy được, test trượt ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle và với tỷ lệ bao nhiêu? Dữ liệu được phân tích gồm E1 hai lượt, A+ (pilot và mẫu vừa) và DevBench (dẫn chiếu ở chương 6).
 
-Số và KTC trong mục này tính bằng \texttt{python work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}ch5\_\allowbreak{}1\_\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}py} (đọc \texttt{instances.\allowbreak{}jsonl} của E1/E1r2 và \texttt{fail\_\allowbreak{}causes.\allowbreak{}csv}; không gọi model, không chấm lại).
+Các số liệu và khoảng tin cậy trong mục này được tính bằng \texttt{python work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}ch5\_\allowbreak{}1\_\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}py}, đọc từ \texttt{instances.\allowbreak{}jsonl} của E1/E1r2 và \texttt{fail\_\allowbreak{}causes.\allowbreak{}csv}; không gọi mô hình và không chấm lại.
 
-\subsection{Thang đo và cách gán khâu}\label{thang-ux111o-vuxe0-cuxe1ch-guxe1n-khuxe2u}
+\subsection{Thang đo và cách xác định khâu hỏng}\label{thang-ux111o-vuxe0-cuxe1ch-xuxe1c-ux111ux1ecbnh-khuxe2u-hux1ecfng}
 
-Năm khâu, xét theo bước trượt đầu tiên:
+Đề tài xác định năm khâu theo bước trượt đầu tiên:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Sinh}: agent không sinh được test (không có tệp, hết phiên, lỗi định dạng đầu ra).
+  \textbf{Sinh:} tác tử không sinh được test (không có tệp, hết phiên, lỗi định dạng đầu ra).
 \item
-  \textbf{Biên dịch}: test không biên dịch được (cú pháp, kiểu).
+  \textbf{Biên dịch:} test không biên dịch được (cú pháp, kiểu).
 \item
-  \textbf{Nối}: test biên dịch nhưng gọi sai API/framework/SDK --- sai tên hoặc chữ ký, dùng thuộc tính reserved, thiếu setup, sai thứ tự side effect.
+  \textbf{Nối:} test biên dịch được nhưng gọi sai API/framework/SDK --- sai tên hoặc chữ ký, dùng thuộc tính dành riêng, thiếu thiết lập, sai thứ tự tác động phụ.
 \item
-  \textbf{Thực thi}: test chạy nhưng lỗi môi trường, fixture, timeout, hạ tầng.
+  \textbf{Thực thi:} test chạy được nhưng lỗi do môi trường, fixture, timeout hoặc hạ tầng.
 \item
-  \textbf{Oracle}: test chạy tới chỗ kiểm nhưng kỳ vọng sai --- hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi code.
+  \textbf{Oracle:} test chạy đến bước kiểm tra nhưng kỳ vọng sai --- hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi của mã nguồn.
 \end{enumerate}
 
-Quy tắc: chỉ xét bước trượt đầu tiên; khi một ca vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ ở \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}md} mục 2--3.
+Quy tắc phân loại chỉ xét bước trượt đầu tiên; khi một trường hợp vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ được trình bày trong \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}md} mục 2--3.
 
-\subsection{E1: Pass@1 và phân bố theo khâu}\label{e1-pass1-vuxe0-phuxe2n-bux1ed1-theo-khuxe2u}
+\subsection{Kết quả E1: Pass@1 và phân bố theo khâu}\label{kux1ebft-quux1ea3-e1-pass1-vuxe0-phuxe2n-bux1ed1-theo-khuxe2u}
 
-E1 có 180 cặp instance, hai nhánh A (giấu code) và B (thấy code), mỗi nhánh hai lượt.
+E1 gồm 180 cặp instance với hai nhánh A (che mã nguồn) và B (thấy mã nguồn), mỗi nhánh được chạy hai lượt.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llrl@{}}
+\caption{Kết quả Pass@1 của E1 theo lượt và nhánh.}\tabularnewline
+\toprule\noalign{}
+Lượt & Nhánh & Pass@1 & KTC 95\% (chính xác) \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Lượt & Nhánh & Pass@1 & KTC 95\% (chính xác) \\
 \midrule\noalign{}
@@ -44,34 +48,45 @@ Lượt & Nhánh & Pass@1 & KTC 95\% (chính xác) \\
 2 & A & 159/180 = 88,3\% & {[}82,7; 92,6{]} \\
 2 & B & 171/180 = 95,0\% & {[}90,7; 97,7{]} \\
 \end{longtable}
-}
 
-Cả 59 lượt trượt của E1 đều có nhãn benchmark là \texttt{assertion\_\allowbreak{}failure}: A lượt 1 là 22, B lượt 1 là 7, A lượt 2 là 21, B lượt 2 là 9. Nhưng đọc từng ca theo thang trên cho kết quả khác: \textbf{chỉ 1 ca ở khâu oracle} (hằng số datetime thiếu \texttt{tzinfo}), phần còn lại đều hỏng ở khâu nối hoặc gọi API. Không có ca nào hỏng ở khâu sinh, biên dịch hay thực thi.
+Toàn bộ 59 lượt trượt của E1 đều được nhãn benchmark ghi là \texttt{assertion\_\allowbreak{}failure}: nhánh A lượt 1 có 22, nhánh B lượt 1 có 7, nhánh A lượt 2 có 21 và nhánh B lượt 2 có 9. Tuy nhiên, khi đọc từng trường hợp theo thang khâu, kết quả khác biệt: \textbf{chỉ có 1 trường hợp ở khâu oracle} (hằng số datetime thiếu \texttt{tzinfo}), còn lại đều trượt ở khâu nối hoặc gọi API. Không có trường hợp nào trượt ở khâu sinh, biên dịch hay thực thi.
 
-Ba nhóm lỗi nối chiếm phần lớn:
+Ba nhóm lỗi nối chiếm phần lớn số lượt trượt:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Dùng \texttt{context.\allowbreak{}table} --- thuộc tính reserved của behave (59 ca toàn bộ phạm vi 73, trong đó E1 có 50).} Test gán \texttt{context.\allowbreak{}table = .\allowbreak{}.\allowbreak{}.\allowbreak{}} để giữ bảng giữa các bước; behave đặt lại theo từng bước nên bước sau nhận \texttt{None}, rồi gọi \texttt{.\allowbreak{}cell}, \texttt{.\allowbreak{}rows}, \texttt{.\allowbreak{}style}, \texttt{.\allowbreak{}add\_\allowbreak{}row}\ldots{} và trượt.
+  \textbf{Dùng \texttt{context.\allowbreak{}table} --- thuộc tính dành riêng của behave (59/73 trường hợp toàn phạm vi, trong đó E1 có 50).} Test gán \texttt{context.\allowbreak{}table = .\allowbreak{}.\allowbreak{}.\allowbreak{}} để lưu bảng giữa các bước; behave đặt lại thuộc tính này theo từng bước nên bước sau nhận giá trị \texttt{None}, sau đó test gọi \texttt{.\allowbreak{}cell}, \texttt{.\allowbreak{}rows}, \texttt{.\allowbreak{}style}, \texttt{.\allowbreak{}add\_\allowbreak{}row}\ldots{} và trượt.
 \item
-  \textbf{Gọi \texttt{getRequestUrl()} trước \texttt{execute()} (6 ca toàn phạm vi 73, trong đó E1 có 2).} SDK ghép path hai lần; đúng ra chỉ cần \texttt{execute()} rồi đọc path ở mock server hoặc dùng \texttt{TestingUtils.\allowbreak{}verifyPathUrls}.
+  \textbf{Gọi \texttt{getRequestUrl()} trước \texttt{execute()} (6/73 trường hợp toàn phạm vi, trong đó E1 có 2).} SDK ghép đường dẫn hai lần; cách đúng là chỉ gọi \texttt{execute()} rồi đọc đường dẫn tại mock server hoặc sử dụng \texttt{TestingUtils.\allowbreak{}verifyPathUrls}.
 \item
-  \textbf{Setter boolean với giá trị \texttt{false} vẫn thêm tham số (4 ca toàn phạm vi 73, trong đó E1 có 3).} Kỳ vọng lấy đúng từ Examples nhưng test dùng setter thay vì bỏ tham số.
+  \textbf{Gọi setter boolean với giá trị \texttt{false} (4/73 trường hợp toàn phạm vi, trong đó E1 có 3).} Kỳ vọng được lấy đúng từ Examples nhưng test dùng setter thay vì bỏ tham số khỏi lời gọi.
 \end{itemize}
 
-\textbf{Loại bằng chứng:} Pass và KTC của E1 là \emph{theo giao thức} (E1 thiết kế trước); phân bố khâu hỏng là \emph{mô tả} (đọc từng ca; Hiền phân loại, Thuỳ Anh rà soát 73/73).
+\textbf{Loại bằng chứng:} Pass@1 và khoảng tin cậy của E1 là \emph{theo giao thức} (E1 được thiết kế trước); phân bố theo khâu hỏng là \emph{mô tả} (đọc từng trường hợp; Hiền phân loại, Thuỳ Anh rà soát độc lập 73/73).
 
 \subsection{A+ (Thuỳ Anh viết)}\label{a-thuux1ef3-anh-viux1ebft}
 
 Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và E1r2.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}@{}}
+\caption{Kết quả Pass@1 và KillComplete@1 của A+ và các nhánh đối chứng.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Lô
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nhánh
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pass@1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+KillComplete@1
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Lô
@@ -92,7 +107,6 @@ Mẫu vừa (45) & B lượt 1 / lượt 2 & 42/45 = 93,3\% / 42/45 = 93,3\% & 2
 Pilot (13) & A lượt 1 / lượt 2 & 7/13 = 53,8\% / 8/13 = 61,5\% & 3/13 = 23,1\% / 5/13 = 38,5\% \\
 Pilot (13) & \textbf{A+} & \textbf{7/13 = 53,8\%} & \textbf{3/13 = 23,1\%} \\
 \end{longtable}
-}
 
 Pass của A+ bằng A trên cả hai lô (mẫu vừa: 1 instance A+ đạt mà A lượt 1 trượt, 1 instance ngược lại) và vẫn thấp hơn B khoảng 11 điểm. So sánh KillComplete giữa A và A+ để ở chương 6.
 
@@ -118,38 +132,45 @@ A+ có \textbf{14 lượt trượt} (pilot 6, mẫu vừa 8), cả 14 đều h�
 
 \subsection{Trả lời RQ1}\label{trux1ea3-lux1eddi-rq1}
 
-Gộp E1 hai lượt và A+: \textbf{72/73 lượt trượt hỏng ở khâu nối hoặc gọi API = 98,6\% (KTC 95\% chính xác {[}92,6; 99,97{]})}. Phạm vi: E1 hai lượt (59 ca) và A+ pilot + mẫu vừa (14 ca); người phân loại: Hiền; người rà soát độc lập: Thuỳ Anh, đồng ý 73/73 (\texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}review\_\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}md}). Trên thang 5 khâu (đơn vị: ca trượt): sinh 0 --- biên dịch 0 --- nối 72 --- thực thi 0 --- oracle 1.
+Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), \textbf{72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6\% (khoảng tin cậy 95\% chính xác {[}92,6; 99,97{]})}. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73 (\texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}review\_\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}md}). Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 --- biên dịch 0 --- nối 72 --- thực thi 0 --- oracle 1.
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrrrr@{}}
+\caption{Phân bố khâu hỏng khi gộp E1 hai lượt và A+.}\tabularnewline
 \toprule\noalign{}
-Phạm vi & Số ca trượt & Khâu nối/gọi API & Khâu oracle & Tỷ lệ nối \\
+Phạm vi & Số lượt trượt & Khâu nối/gọi API & Khâu oracle & Tỷ lệ nối \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Phạm vi & Số lượt trượt & Khâu nối/gọi API & Khâu oracle & Tỷ lệ nối \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
 Gộp E1 (2 lượt) + A+ (pilot + mẫu vừa) & 73 & 72 & 1 & 98,6\% \\
 \end{longtable}
-}
 
-\textbf{Loại bằng chứng:} \emph{mô tả} --- tổng hợp E1 hai lượt và A+ (A+ chạy khác máy, tài khoản, ngày; xem 5.1.3).
+\textbf{Loại bằng chứng:} \emph{mô tả} --- tổng hợp từ E1 hai lượt và A+ (A+ được chạy trên máy, tài khoản và ngày khác; xem 5.1.3).
 
-DevBench là case study riêng ở chương 6 (Hào), không gộp vào 72/73. Trên 52 ca UT của 2 repo (idcenter 20, java\_\allowbreak{}heap 32), cả 52 ca biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT gắn với thành phần code không có (đều ở java\_\allowbreak{}heap); 40 ca thực thi, 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy 12/14 ca không đạt dừng ở nối, 2/14 ở oracle --- cùng hướng với 72/73 nhưng là \textbf{mô tả}, không gộp; số và cách đếm ở \texttt{work/\allowbreak{}WS4-\allowbreak{}hao/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}md}, chi tiết mục 6.D.3.
+DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java\_\allowbreak{}heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java\_\allowbreak{}heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle --- cùng hướng với 72/73 nhưng chỉ mang tính \textbf{mô tả} và không được gộp; số liệu và cách đếm được trình bày tại \texttt{work/\allowbreak{}WS4-\allowbreak{}hao/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}md}, chi tiết ở mục 6.3.3.
 
-\textbf{Đọc kết quả.} Nút chặn đầu tiên là nối test vào framework/API: 72/73 ca trượt ở khâu này. Ở 72 ca đó, bước trượt là bước gọi API nên phép kiểm của bước đó chưa được thực hiện; dữ liệu \textbf{không cho phép kết luận oracle mạnh hay yếu} --- chỉ cho biết lỗi nối che mất phần kiểm ở bước đó. Nhãn benchmark ghi 100\% là \texttt{assertion\_\allowbreak{}failure}, nên nếu chỉ đọc nhãn sẽ kết luận sai là lỗi oracle; đọc từng ca mới thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh + sandbox).
+\textbf{Diễn giải kết quả.} Điểm nghẽn đầu tiên là khâu nối test vào framework/API: 72/73 trường hợp trượt dừng ở khâu này. Ở 72 trường hợp đó, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework; một số trường hợp vẫn tiến tới bước kiểm tra (6 ca \texttt{context.\allowbreak{}table} trượt ở assertion và 2 ca so sánh chuỗi URL thô), nên không thể khẳng định rằng phép kiểm tra chưa được thực hiện trong mọi trường hợp. Dữ liệu \textbf{không cho phép kết luận oracle mạnh hay yếu}: phần lớn lỗi nối che khuất phần kiểm tra, trong khi các trường hợp tiến tới bước kiểm tra đều trượt vì kỳ vọng gắn với cách gọi API/framework sai. Nhãn benchmark ghi 100\% là \texttt{assertion\_\allowbreak{}failure}; nếu chỉ dựa vào nhãn sẽ kết luận sai rằng lỗi nằm ở oracle, còn việc đọc từng trường hợp cho thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh và sandbox).
 
-\textbf{Giới hạn.} Hai dự án (python-docx, algorand-sdk), một model (gpt-6.1-sol qua Codex), một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt, Thuỳ Anh rà soát; con số 72/73 chỉ dùng A+ mẫu vừa lượt 1 (\texttt{results/\allowbreak{}Aplus2}), lượt lặp \texttt{Aplus2r2} ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này, không khái quát cho mọi bộ sinh test.
+\textbf{Giới hạn.} Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1 (\texttt{results/\allowbreak{}Aplus2}), còn lượt lặp \texttt{Aplus2r2} nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
 
 \section{RQ2 -- Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản}\label{rq2-ux1ea3nh-hux1b0ux1edfng-cux1ee7a-muxe3-nguux1ed3n-vuxe0-chux1ec9-dux1eabn-ux1b0u-tiuxean-kux1ecbch-bux1ea3n}
 
 \subsection{Phương pháp}\label{phux1b0ux1a1ng-phuxe1p}
 
-E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar ghép cặp từng lượt. Phép gộp hai lượt và bootstrap theo feature được bổ sung sau khi xem số, không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
+E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95\% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5 và script tools/e1/analyze.py. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
 
 \subsection{Kết quả E1}\label{kux1ebft-quux1ea3-e1}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}llrrr@{}}
+\caption{Kết quả Pass@1 và KillComplete@1 của E1 theo từng lượt}\tabularnewline
+\toprule\noalign{}
+Chỉ số & Lượt & A & B & McNemar p \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Chỉ số & Lượt & A & B & McNemar p \\
 \midrule\noalign{}
@@ -161,14 +182,17 @@ Pass & 2 & 159/180 & 171/180 & \textless0,001 \\
 KC & 1 & 86/180 & 94/180 & 0,096 \\
 KC & 2 & 90/180 & 99/180 & 0,064 \\
 \end{longtable}
-}
 
 Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1\% lên 95,6\% (+7,5 điểm \%, KTC 95\% {[}+3,5; +12,3{]}); KC tăng từ 48,9\% lên 53,6\% (+4,7 điểm \%, KTC {[}+0,6; +9,0{]}). Pass tăng rõ ở cả hai lượt; KC tăng ít hơn, từng lượt chưa đạt ngưỡng p\textless0,05. Trên thang sinh → biên dịch → nối → thực thi → oracle, bằng chứng nổi bật ở khâu nối/thực thi, không đủ để quy lợi ích riêng cho oracle. Ô B-norun bổ sung theo giao thức, sơ bộ trên 45 instance python-docx: Pass A/B-norun/B lần lượt 84,4/84,4/94,4\%; KC 46,7/40,0/55,6\%. B-norun không có phiên chạy test thành công; kết quả gợi ý vai trò của khả năng chạy thử, không tách được mọi cơ chế trên toàn benchmark.
 
 \subsection{Kết quả E2}\label{kux1ebft-quux1ea3-e2}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrrr@{}}
+\caption{Kết quả E2 trên workspace có lỗi và đối chứng}\tabularnewline
+\toprule\noalign{}
+Chỉ số & Workspace có lỗi & Đối chứng & p \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Chỉ số & Workspace có lỗi & Đối chứng & p \\
 \midrule\noalign{}
@@ -179,14 +203,17 @@ Chép lỗi & 0/30 & 0/30 & 1 \\
 Diệt lỗi cài & 26/30 & 30/30 & 0,125 \\
 KC (mô tả) & 15/30 & 20/30 & --- \\
 \end{longtable}
-}
 
 Cả hai lượt đều pass 30/30, nên không có ca đủ điều kiện xét nhãn chép lỗi; không phát hiện khác biệt, không kết luận tỷ lệ chép lỗi bằng 0 trong tổng thể (KTC chính xác của 0/30: {[}0;11,6{]}\%). Mẫu chọn lọc, khác máy, tài khoản và ngày chạy; 16/30 mutant thuộc ReturnValue. Không xác minh được agent đã đọc đúng đoạn mutant. Bốn ca mất khả năng diệt lỗi dù vẫn pass, cho thấy pass không đủ đánh giá oracle.
 
 \subsection{Kết quả mở rộng: ưu tiên kịch bản}\label{kux1ebft-quux1ea3-mux1edf-rux1ed9ng-ux1b0u-tiuxean-kux1ecbch-bux1ea3n}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lrr@{}}
+\caption{Kết quả nghiên cứu mở rộng với chỉ dẫn ưu tiên kịch bản}\tabularnewline
+\toprule\noalign{}
+Chỉ số & E2o & E2p \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Chỉ số & E2o & E2p \\
 \midrule\noalign{}
@@ -197,7 +224,6 @@ M1 & 245/320 & 280/320 \\
 Trượt trên code đúng & 20/320 & 25/320 \\
 M2 chép lỗi & 0/320 & 0/320 \\
 \end{longtable}
-}
 
 M1 tăng 10,9 điểm \% (KTC 95\% {[}+5,4; +16,6{]}, p=0,0007, hoán dấu hai phía theo cụm feature). Đơn vị là cặp đợt--instance, không phải 320 instance khác nhau; có 173 instance. M2 mô tả từ nhãn AI đề xuất trên gói ẩn nhánh, Hoàng duyệt; không kiểm định M2. Báo động giả theo quy ước trượt trên code đúng tăng từ 20 lên 25; không đồng nhất mọi ca trượt với sai oracle.
 
@@ -205,7 +231,7 @@ M1 tăng 10,9 điểm \% (KTC 95\% {[}+5,4; +16,6{]}, p=0,0007, hoán dấu hai 
 
 Cho thấy code đi kèm lợi ích rõ ở khả năng chạy test, nhưng lợi ích KC nhỏ hơn và không đủ tách ảnh hưởng riêng của oracle. Với code có lỗi, E2 chưa phát hiện khác biệt về chép lỗi hoặc diệt lỗi ở mẫu nhỏ; nghiên cứu mở rộng cho thấy chỉ dẫn ưu tiên kịch bản tăng M1, đồng thời cần theo dõi test trượt trên code đúng. Không suy rộng sang model khác hay lỗi thực tế chưa đo.
 
-Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong\_\allowbreak{}gop.md; work/WS2-hien/e2\_\allowbreak{}results.md; work/WS1-hoang/y-kien-1-2/ket\_\allowbreak{}qua.md; work/WS1-hoang/y1-mo-rong/ket\_\allowbreak{}qua.txt và ket\_\allowbreak{}qua\_\allowbreak{}m2.txt. Tái lập: so\_\allowbreak{}lieu.py. Bản nháp WS6, chờ Hoàng và Duy rà soát.
+Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong\_\allowbreak{}gop.md; work/WS2-hien/e2\_\allowbreak{}results.md; work/WS1-hoang/y-kien-1-2/ket\_\allowbreak{}qua.md; work/WS1-hoang/y1-mo-rong/ket\_\allowbreak{}qua.txt và ket\_\allowbreak{}qua\_\allowbreak{}m2.txt. Tái lập: so\_\allowbreak{}lieu.py.
 
 \section{Kết quả RQ3}\label{kux1ebft-quux1ea3-rq3}
 
@@ -271,10 +297,14 @@ Hạn chế khi áp dụng: \texttt{coverage\_\allowbreak{}j} là độ giống 
 
 \subsection{Mutant sống chủ yếu vì test không chạy tới}\label{mutant-sux1ed1ng-chux1ee7-yux1ebfu-vuxec-test-khuxf4ng-chux1ea1y-tux1edbi}
 
-Với test đạt mà chưa KC ở E1 (nguồn: \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}phan-\allowbreak{}tich-\allowbreak{}ca/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}md} mục 3; Duy chưa tính lại; \emph{sau khi xem số}):
+Với test đạt mà chưa KC ở E1 (\texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}phan-\allowbreak{}tich-\allowbreak{}ca/\allowbreak{}e1\_\allowbreak{}dat\_\allowbreak{}chua\_\allowbreak{}kc.\allowbreak{}py} mục 3, chạy lại qua \texttt{rq3\_\allowbreak{}so.\allowbreak{}py}; \emph{sau khi xem số}):
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}lll@{}}
+\caption{Phân loại mutant sống theo vùng trên các test đạt mà chưa KC ở E1 (\texttt{e1\_\allowbreak{}dat\_\allowbreak{}chua\_\allowbreak{}kc.\allowbreak{}py}, sau khi xem số).}\tabularnewline
+\toprule\noalign{}
+Nhóm & Không chạy tới & Chạy tới mà không bị kiểm \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Nhóm & Không chạy tới & Chạy tới mà không bị kiểm \\
 \midrule\noalign{}
@@ -284,7 +314,6 @@ Nhóm & Không chạy tới & Chạy tới mà không bị kiểm \\
 python-docx & 3394/3636 (93,3\%) & 242 (6,7\%) \\
 algorand-sdk & 887 (68\%) & 422 (32\%) \\
 \end{longtable}
-}
 
 \begin{itemize}
 \tightlist
@@ -298,7 +327,7 @@ algorand-sdk & 887 (68\%) & 422 (32\%) \\
 
 \subsection{Cổng 4 trên dữ liệu chưa dùng (BG-09)}\label{cux1ed5ng-4-truxean-dux1eef-liux1ec7u-chux1b0a-duxf9ng-bg-09}
 
-Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50\% lượt không KC, với chi phí khoảng 8\% số mutant phải chạy (\texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}quan\_\allowbreak{}sat/\allowbreak{}cong4.\allowbreak{}md}; Duy chưa tính lại; \emph{sau khi xem số}).
+Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50\% lượt không KC, với chi phí khoảng 8\% số mutant phải chạy (\texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}quan\_\allowbreak{}sat/\allowbreak{}cong4.\allowbreak{}py}, dòng Tổng, chạy lại qua \texttt{rq3\_\allowbreak{}so.\allowbreak{}py}; \emph{sau khi xem số}).
 
 Ở lượt xác nhận BG-09 (\emph{theo giao thức}), trên 38 cặp chưa dùng:
 

@@ -10,9 +10,9 @@
 
 \textbf{Pass chưa đủ để tin test bắt lỗi (RQ3).} Trong các test E1 đã đạt, khoảng một nửa đạt KC (P(KC \textbar{} pass) 54--58\% ở E1, \texttt{rq3\_\allowbreak{}so.\allowbreak{}py}, chương 5.3). Khoảng cách Pass--KC là lý do nhóm thêm cổng 4.
 
-\textbf{Đặc tả UT một mình chưa giúp; đặc tả UT kèm bộ kiểm chứng thì có (RQ4, C4).} Trên 45 instance, chưa phát hiện A+ khác A nhiều hơn mức hai lượt cùng nhánh tự khác nhau (\emph{sau khi xem số}). Ở lượt xác nhận BG-09 trên 38 cặp chưa dùng, quy trình cổng 2 + cổng 4 + sửa có giới hạn nâng KC\_\allowbreak{}ngoài từ 15/38 lên 24/38 (+9/38). Không cặp nào kém đi. p = 0,0156 (hoán dấu theo cụm, chính xác), KTC 95\% {[}+11,1; +36,8{]} điểm (\emph{theo giao thức}; số của Việt, Duy đối chiếu độc lập và khớp). Hiệu này là của \textbf{cả quy trình}, không tách được phần của từng cổng. Nó đi kèm chi phí token của nhánh gates cao hơn control (nguồn: \texttt{ket\_\allowbreak{}qua.\allowbreak{}md} mục 4; Duy không kiểm độc lập phần chi phí).
+\textbf{Với đặc tả UT, chưa phát hiện khác biệt vượt mức dao động; quy trình kiểm và sửa sau sinh thì cải thiện KC\_\allowbreak{}ngoài (RQ4, C4).} Trên 45 instance, chưa phát hiện A+ khác A nhiều hơn mức hai lượt cùng nhánh tự khác nhau (\emph{sau khi xem số}). Cỡ mẫu này chỉ phát hiện được khác biệt từ khoảng 13 điểm trở lên (\texttt{aplus\_\allowbreak{}vs\_\allowbreak{}noise.\allowbreak{}md}), nên đây không phải bằng chứng đặc tả UT không giúp. Ở lượt xác nhận BG-09 trên 38 cặp chưa dùng, quy trình cổng 2 + cổng 4 + sửa có giới hạn nâng KC\_\allowbreak{}ngoài từ 15/38 lên 24/38 (+9/38). Không cặp nào kém đi. p = 0,0156 (hoán dấu theo cụm, chính xác), KTC 95\% {[}+11,1; +36,8{]} điểm (\emph{theo giao thức}; số của Việt, Duy đối chiếu độc lập và khớp). Hiệu này là của \textbf{cả quy trình}, không tách được phần của từng cổng. Nó đi kèm chi phí token của nhánh gates cao hơn control (nguồn: \texttt{ket\_\allowbreak{}qua.\allowbreak{}md} mục 4; Duy không kiểm độc lập phần chi phí).
 
-Đọc chung: đặc tả tốt hơn không tự làm test bắt lỗi tốt hơn. Phần lớn thất bại nằm ở khâu nối, và khoảng cách Pass--KC chỉ thu hẹp khi có vòng phản hồi chạy test trên code thật và trên mutant. Đây là cơ sở để đề xuất bộ kiểm chứng thay vì đề xuất sửa đặc tả.
+Đọc chung: phần lớn thất bại nằm ở khâu nối, và trong dữ liệu này khoảng cách Pass--KC thu hẹp khi có vòng phản hồi chạy test trên code thật và trên mutant. BG-09 so hai nhánh \textbf{đều dùng A+}, nên nó chỉ cho biết quy trình G2/G4 kèm sửa cải thiện KC\_\allowbreak{}ngoài so với A+ sinh một lần; nhóm không có phép so trực tiếp giữa ``kiểm và sửa sau sinh'' với ``đặc tả chi tiết hơn''. Vì vậy đề xuất bộ kiểm chứng dựa trên kết quả BG-09, không dựa trên một phép so với việc sửa đặc tả.
 
 \section{Bài học: nhóm tự sửa kết luận RQ1 của lần báo cáo 1}\label{buxe0i-hux1ecdc-nhuxf3m-tux1ef1-sux1eeda-kux1ebft-luux1eadn-rq1-cux1ee7a-lux1ea7n-buxe1o-cuxe1o-1}
 
@@ -38,7 +38,7 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 \begin{itemize}
 \tightlist
 \item
-  Đầu tư vào khâu kiểm và sửa sau sinh (cổng 2: kiểm tĩnh và chạy thử trên code đúng; cổng 4: chấm mutation có chọn lọc) cho hiệu quả rõ hơn việc làm đặc tả UT chi tiết hơn.
+  Khâu kiểm và sửa sau sinh (cổng 2: kiểm tĩnh và chạy thử trên code đúng; cổng 4: chấm mutation có chọn lọc) cải thiện KC\_\allowbreak{}ngoài so với A+ sinh một lần (BG-09, \emph{theo giao thức}). Nhóm không so khâu này với việc làm đặc tả UT chi tiết hơn, nên không xếp hạng hai hướng.
 \item
   Pass không đủ làm tiêu chí nghiệm thu test do agent sinh. Cần ít nhất một phép đo khả năng bắt lỗi, như mutation trên mẫu nhỏ.
 \item
@@ -58,7 +58,7 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 \item
   \textbf{Báo động giả và chép lỗi là đại lượng gián tiếp.} ``Trượt trên code đúng'' được dùng như báo động giả. Nhãn chép lỗi và nhãn nguyên nhân trượt do AI đề xuất; ở y1-mo-rong chỉ một người duyệt.
 \item
-  \textbf{Mã hoá ca UT:} đồng thuận κ = 0,632 trước thống nhất (51 ca), vừa qua ngưỡng 0,6; phần Aplus2 riêng là 0,579 (nguồn: \texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}agreement.\allowbreak{}md}).
+  \textbf{Mã hoá ca UT:} đồng thuận giữa người mã hoá chỉ ở mức vừa phải trước khi thống nhất, và phần mẫu vừa thấp hơn phần pilot (số và KTC ở mục 6.1.4, chương 6).
 \end{itemize}
 
 \subsection{Hợp lệ nội tại (internal)}\label{hux1ee3p-lux1ec7-nux1ed9i-tux1ea1i-internal}
@@ -68,14 +68,16 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 \item
   \textbf{A và A+ khác máy, tài khoản và ngày chạy.} Một phần chênh lệch có thể đến từ môi trường. A+ lượt 2 có 6/45 instance bị chặn hạn mức rồi sinh lại.
 \item
-  \textbf{Phân tích sau khi xem số.} Các phép so A+ với mức dao động, quan sát cổng 1, cổng 2, cổng 4 và sửa \texttt{context.\allowbreak{}table} trên dữ liệu cũ đều chọn sau khi thấy kết quả. Chúng chỉ là trần lợi ích hoặc gợi ý, không phải hiệu quả. Cổng 1 (Pass A+ 57,1\% → 85,7\%) là ước lượng lạc quan vì 7 instance được chọn sau khi thấy A+ kém ở đó.
+  \textbf{Phân tích sau khi xem số.} Các phép so A+ với mức dao động, quan sát cổng 1, cổng 2, cổng 4 và sửa \texttt{context.\allowbreak{}table} trên dữ liệu cũ đều chọn sau khi thấy kết quả. Chúng chỉ là trần lợi ích hoặc gợi ý, không phải hiệu quả. Cổng 1 là ước lượng lạc quan vì 7 instance được chọn sau khi thấy A+ kém ở đó (\texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}quan\_\allowbreak{}sat/\allowbreak{}cong1.\allowbreak{}md}).
 \item
   \textbf{BG-09:}
 
   \begin{itemize}
   \tightlist
   \item
-    Phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S\_\allowbreak{}i, nên nhánh gates thấy một phần mã bị che. Chỉ số chính chỉ tính mutant ngoài S\_\allowbreak{}i, nhưng việc lộ mã vẫn là một threat.
+    \textbf{Chênh lệch ngân sách sinh và thiếu đối chứng cùng ngân sách.} Nhánh gates có tối đa hai phiên sửa bổ sung và tiêu thụ tổng token quan sát cao hơn khoảng 63\% so với control (còn một phiên lỗi thiếu ghi nhận token; chi tiết ở mục 6.2). Thí nghiệm không có nhánh đối chứng cùng ngân sách (ví dụ control sinh hai lần rồi chọn bản đạt), nên chưa tách được phần lợi ích thuần tuý của việc tăng số lần thử/ngân sách khỏi lợi ích của phản hồi cổng.
+  \item
+    \textbf{Kênh lộ hành vi mã nguồn qua cổng 2 và cổng 4.} Không chỉ phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S\_\allowbreak{}i, mà cổng 2 cũng chạy test trên mã nguồn đúng trong sandbox và trả lỗi về cho agent. Do đó cổng 2 là một kênh lộ hành vi mã nguồn (gần với cơ chế chạy test ở nhánh B của E1), không chỉ riêng diff mutant. Chỉ số chính chỉ tính mutant ngoài S\_\allowbreak{}i, nhưng cả hai kênh lộ thông tin này vẫn là mối đe doạ đối với tính hợp lệ nội tại.
   \item
     Hiệu đo được là của cả quy trình cổng + sửa + phản hồi, không tách được cho từng cổng.
   \item
@@ -98,7 +100,7 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
 \item
   \textbf{Đầu vào là Gherkin.} Yêu cầu thật ở bộ phận là tài liệu văn xuôi (RF, DD) thuộc NDA, không dùng được. DevBench với PRD chỉ là bước đầu theo hướng này.
 \item
-  \textbf{Tầng bộ phận} chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật.
+  \textbf{Tầng bộ phận và vai trò kép của người đánh giá.} Phần đánh giá tại bộ phận chỉ có một người đánh giá trên kết quả benchmark công khai, không có pilot trên module thật. Ngoài cỡ mẫu nhỏ, nguồn thông tin tầng bộ phận đến từ các cá nhân có lợi ích gắn trực tiếp với công cụ và đề tài: P1 vừa là người phát triển chính của công cụ BA tạo sinh vừa là người đánh giá duy nhất ở BG-10; trong nhóm nghiên cứu, cùng một thành viên (nguồn \texttt{[H]}) vừa phỏng vấn, vừa cung cấp trả lời bổ sung cho các câu hỏi hiện trạng, vừa xây dựng luật gợi ý UTQ-01. Vì vậy, kết quả tầng bộ phận chỉ có giá trị như ý kiến chuyên gia tham khảo, không phải xác nhận độc lập về hiệu quả triển khai tại doanh nghiệp.
 \end{itemize}
 
 \subsection{Hợp lệ kết luận (conclusion)}\label{hux1ee3p-lux1ec7-kux1ebft-luux1eadn-conclusion}

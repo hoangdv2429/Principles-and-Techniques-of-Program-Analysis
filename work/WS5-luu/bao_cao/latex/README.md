@@ -12,7 +12,7 @@ Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-1
 | `main.tex`, `preamble.tex`, `info.tex`, `phan_dau/` | Khung báo cáo: bìa, lời cam đoan, mục lục, danh mục bảng, hình, từ viết tắt, các chương, phụ lục, tài liệu tham khảo. Cấu trúc file theo template LaTeX Lưu đã dùng ở môn IT5408 |
 | `ghep.py` | Ghép markdown của từng người thành `gen/chN.tex`, kiểm, rồi chạy `latexmk` |
 | `loc.lua` | Bộ lọc pandoc: cho xuống dòng trong tên file dài, bỏ link tới file trong repo |
-| `gen/` | Do `ghep.py` sinh, không sửa tay: `chN.md` (markdown đã ghép), `chN.tex`, `canh_bao.md` (danh sách chỗ lệch để báo người viết), bản sao `refs.bib` của Hiền và hình AS-IS |
+| `gen/` | Do `ghep.py` sinh, không sửa tay: `chN.md` (markdown đã ghép), `chN.tex`, `canh_bao.md` (danh sách chỗ lệch để báo người viết), bản sao `refs.bib` của Hiền, hình AS-IS và hình TO-BE (chép từ `work/WS4-hao/bao_cao/hinh/to_be.tikz` của Hào) |
 
 ## Quy cách đã cài (hướng dẫn tiểu luận, mục III.1)
 

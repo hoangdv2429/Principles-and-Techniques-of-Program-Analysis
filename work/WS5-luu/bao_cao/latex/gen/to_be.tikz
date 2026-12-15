@@ -1,0 +1,72 @@
+% Hình TO-BE (Hình 1.2): quy trình đề xuất với bộ kiểm chứng 4 cổng.
+% Nguồn nội dung: work/WS4-hao/khao_sat/to_be.md (bản 14/12/2026).
+% Cùng kiểu Hình 1.1 (AS-IS) của Lưu: work/WS5-luu/bao_cao/latex/gen/as_is.tikz (màu, khối, mũi tên).
+% Vẽ hai hàng để chữ không bị thu nhỏ khi đặt vào khổ A4 dọc.
+% Cần: tikz với các thư viện positioning, shapes.geometric, arrows.meta, calc, fit, backgrounds.
+\definecolor{ink}{HTML}{1F2A30}
+\definecolor{forest}{HTML}{1B4D3E}
+\definecolor{mint}{HTML}{EAF2EE}
+\definecolor{amber}{HTML}{D98E04}
+\definecolor{slate}{HTML}{5B7083}
+\definecolor{cream}{HTML}{FFF6E5}
+\begin{tikzpicture}[
+  font=\small, color=ink, node distance=0.75cm,
+  doc/.style={draw=forest, fill=mint, rounded corners=3pt, line width=0.9pt,
+              minimum width=2.5cm, minimum height=1.25cm, align=center},
+  ext/.style={doc, draw=slate, fill=white},
+  gate/.style={diamond, draw=amber, fill=cream, line width=1.1pt, aspect=1.45,
+               inner sep=1pt, align=center, font=\footnotesize},
+  grp/.style={draw=forest, rounded corners=4pt, line width=0.8pt, inner sep=6pt},
+  per/.style={font=\footnotesize, align=center, inner sep=2pt},
+  go/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=ink},
+  back/.style={-{Stealth[length=2mm]}, dashed, draw=slate, line width=0.8pt},
+  warn/.style={-{Stealth[length=2.2mm]}, line width=0.9pt, draw=amber},
+  lbl/.style={font=\footnotesize, text=slate, fill=white, inner sep=1pt},
+]
+% ---------- Hàng 1: tài liệu, cổng 1, review tài liệu, agent sinh test
+\node[ext] (RF) {RF\\yêu cầu\\khách hàng};
+\node[doc, right=of RF, minimum width=3.3cm] (BA) {Công cụ BA tạo sinh\\BRD, SRS, BD, DD,\\đặc tả UT};
+\node[gate, right=0.9cm of BA] (C1) {Cổng 1\\đặc tả};
+\node[doc, right=1.3cm of C1] (AG) {Agent\\sinh test};
+
+% Vòng review tài liệu (cho kết quả cổng 1), đặt trên hàng 1
+\node[per, above=1.45cm of BA.north east, anchor=south] (BAr) {BA};
+\node[per, right=0.45cm of BAr] (BAL) {BA lead};
+\node[per, right=0.45cm of BAL] (TLd) {TL};
+\node[per, right=0.45cm of TLd] (KHd) {khách hàng};
+\draw[go] (BAr) -- (BAL); \draw[go] (BAL) -- (TLd); \draw[go] (TLd) -- (KHd);
+\node[grp, fit=(BAr)(KHd), label={[font=\footnotesize\bfseries, text=forest]above:Review tài liệu}] (RVD) {};
+
+% ---------- Hàng 2: cổng 2, 3, 4, review UT code, bộ test
+\node[gate, below=2.3cm of RF.south east, anchor=north] (C2) {Cổng 2\\nối};
+\node[gate, right=1.05cm of C2] (C3) {Cổng 3\\assertion};
+\node[gate, right=1.05cm of C3] (C4) {Cổng 4\\bắt lỗi};
+\node[per, right=2.9cm of C4, yshift=0.45cm] (DEV) {dev bước DD};
+\node[per, below=0.12cm of DEV] (TST) {tester};
+\node[per, below=0.12cm of TST] (TLc) {TL xem kết quả};
+\node[per, below=0.12cm of TLc] (KHc) {khách hàng};
+\node[grp, fit=(DEV)(TST)(TLc)(KHc), label={[font=\footnotesize\bfseries, text=forest]above:Review UT code}] (RVC) {};
+\node[doc, right=0.8cm of RVC] (NT) {Đưa vào\\bộ test};
+
+% ---------- Luồng chính
+\draw[go] (RF) -- (BA);
+\draw[go] (BA) -- (C1);
+\draw[go] (C1) -- node[lbl, above=1pt] {ca đạt} (AG);
+\draw[go] (AG.south) -- ++(0,-0.9) -| (C2.north);
+\draw[go] (C2) -- node[lbl, above=1pt] {chạy được} (C3);
+\draw[go] (C3) -- node[lbl, above=1pt] {đạt} (C4);
+\draw[warn] (C4) -- node[lbl, above=1pt, text=amber, align=center] {kết quả; cảnh báo\\nếu còn mutant sống} (RVC.west |- C4);
+\draw[go] (RVC) -- (NT);
+
+% ---------- Kết quả các cổng
+\draw[warn] (C1.north) -- node[lbl, right=1pt, text=amber] {gợi ý} (C1.north |- RVD.south);
+\draw[back] (RVD.east) -| node[lbl, pos=0.75, right=1pt] {duyệt} (AG.north);
+\draw[back] ([xshift=4mm]C2.north) -- ++(0,0.6) -| node[lbl, pos=0.25, below=1pt] {lỗi nối: agent sửa một lần} ([xshift=-5mm]AG.south);
+\draw[warn] (C3.south) -- ++(0,-0.75) -| node[lbl, pos=0.28, below=1pt, text=amber] {cảnh báo: test bị chỉnh theo code} ([xshift=-4mm]RVC.south);
+
+% ---------- Chú thích
+\node[font=\footnotesize, text=slate, align=left, anchor=north west]
+  at ([yshift=-1.75cm]C2.south west)
+  {\textcolor{amber}{\rule{8pt}{8pt}} phần TO-BE thêm vào so với AS-IS.\\
+   Cổng chạy tự động, TL xem kết quả. Cổng 1 gợi ý cho người review; cổng 2--4 cảnh báo.};
+\end{tikzpicture}

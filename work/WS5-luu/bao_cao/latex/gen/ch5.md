@@ -4,25 +4,27 @@
 
 
 
-RQ1: khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? Dữ liệu: E1 hai lượt, A+ (pilot và mẫu vừa), DevBench (dẫn chiếu chương 6).
+Câu hỏi RQ1 đặt ra là: khi tác tử chuyển yêu cầu thành test chạy được, test trượt ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle và với tỷ lệ bao nhiêu? Dữ liệu được phân tích gồm E1 hai lượt, A+ (pilot và mẫu vừa) và DevBench (dẫn chiếu ở chương 6).
 
-Số và KTC trong mục này tính bằng `python work/WS2-hien/ch5_1_so_lieu.py` (đọc `instances.jsonl` của E1/E1r2 và `fail_causes.csv`; không gọi model, không chấm lại).
+Các số liệu và khoảng tin cậy trong mục này được tính bằng `python work/WS2-hien/ch5_1_so_lieu.py`, đọc từ `instances.jsonl` của E1/E1r2 và `fail_causes.csv`; không gọi mô hình và không chấm lại.
 
-### Thang đo và cách gán khâu
+### Thang đo và cách xác định khâu hỏng
 
-Năm khâu, xét theo bước trượt đầu tiên:
+Đề tài xác định năm khâu theo bước trượt đầu tiên:
 
-1. **Sinh**: agent không sinh được test (không có tệp, hết phiên, lỗi định dạng đầu ra).
-2. **Biên dịch**: test không biên dịch được (cú pháp, kiểu).
-3. **Nối**: test biên dịch nhưng gọi sai API/framework/SDK — sai tên hoặc chữ ký, dùng thuộc tính reserved, thiếu setup, sai thứ tự side effect.
-4. **Thực thi**: test chạy nhưng lỗi môi trường, fixture, timeout, hạ tầng.
-5. **Oracle**: test chạy tới chỗ kiểm nhưng kỳ vọng sai — hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi code.
+1. **Sinh:** tác tử không sinh được test (không có tệp, hết phiên, lỗi định dạng đầu ra).
+2. **Biên dịch:** test không biên dịch được (cú pháp, kiểu).
+3. **Nối:** test biên dịch được nhưng gọi sai API/framework/SDK — sai tên hoặc chữ ký, dùng thuộc tính dành riêng, thiếu thiết lập, sai thứ tự tác động phụ.
+4. **Thực thi:** test chạy được nhưng lỗi do môi trường, fixture, timeout hoặc hạ tầng.
+5. **Oracle:** test chạy đến bước kiểm tra nhưng kỳ vọng sai — hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi của mã nguồn.
 
-Quy tắc: chỉ xét bước trượt đầu tiên; khi một ca vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ ở `work/WS2-hien/fail_causes.md` mục 2–3.
+Quy tắc phân loại chỉ xét bước trượt đầu tiên; khi một trường hợp vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ được trình bày trong `work/WS2-hien/fail_causes.md` mục 2–3.
 
-### E1: Pass@1 và phân bố theo khâu
+### Kết quả E1: Pass@1 và phân bố theo khâu
 
-E1 có 180 cặp instance, hai nhánh A (giấu code) và B (thấy code), mỗi nhánh hai lượt.
+E1 gồm 180 cặp instance với hai nhánh A (che mã nguồn) và B (thấy mã nguồn), mỗi nhánh được chạy hai lượt.
+
+Table: Kết quả Pass@1 của E1 theo lượt và nhánh.
 
 | Lượt | Nhánh | Pass@1 | KTC 95% (chính xác) |
 |---|---|---:|---|
@@ -31,20 +33,22 @@ E1 có 180 cặp instance, hai nhánh A (giấu code) và B (thấy code), mỗi
 | 2 | A | 159/180 = 88,3% | [82,7; 92,6] |
 | 2 | B | 171/180 = 95,0% | [90,7; 97,7] |
 
-Cả 59 lượt trượt của E1 đều có nhãn benchmark là `assertion_failure`: A lượt 1 là 22, B lượt 1 là 7, A lượt 2 là 21, B lượt 2 là 9. Nhưng đọc từng ca theo thang trên cho kết quả khác: **chỉ 1 ca ở khâu oracle** (hằng số datetime thiếu `tzinfo`), phần còn lại đều hỏng ở khâu nối hoặc gọi API. Không có ca nào hỏng ở khâu sinh, biên dịch hay thực thi.
+Toàn bộ 59 lượt trượt của E1 đều được nhãn benchmark ghi là `assertion_failure`: nhánh A lượt 1 có 22, nhánh B lượt 1 có 7, nhánh A lượt 2 có 21 và nhánh B lượt 2 có 9. Tuy nhiên, khi đọc từng trường hợp theo thang khâu, kết quả khác biệt: **chỉ có 1 trường hợp ở khâu oracle** (hằng số datetime thiếu `tzinfo`), còn lại đều trượt ở khâu nối hoặc gọi API. Không có trường hợp nào trượt ở khâu sinh, biên dịch hay thực thi.
 
-Ba nhóm lỗi nối chiếm phần lớn:
+Ba nhóm lỗi nối chiếm phần lớn số lượt trượt:
 
-- **Dùng `context.table` — thuộc tính reserved của behave (59 ca toàn bộ phạm vi 73, trong đó E1 có 50).** Test gán `context.table = ...` để giữ bảng giữa các bước; behave đặt lại theo từng bước nên bước sau nhận `None`, rồi gọi `.cell`, `.rows`, `.style`, `.add_row`… và trượt.
-- **Gọi `getRequestUrl()` trước `execute()` (6 ca toàn phạm vi 73, trong đó E1 có 2).** SDK ghép path hai lần; đúng ra chỉ cần `execute()` rồi đọc path ở mock server hoặc dùng `TestingUtils.verifyPathUrls`.
-- **Setter boolean với giá trị `false` vẫn thêm tham số (4 ca toàn phạm vi 73, trong đó E1 có 3).** Kỳ vọng lấy đúng từ Examples nhưng test dùng setter thay vì bỏ tham số.
+- **Dùng `context.table` — thuộc tính dành riêng của behave (59/73 trường hợp toàn phạm vi, trong đó E1 có 50).** Test gán `context.table = ...` để lưu bảng giữa các bước; behave đặt lại thuộc tính này theo từng bước nên bước sau nhận giá trị `None`, sau đó test gọi `.cell`, `.rows`, `.style`, `.add_row`… và trượt.
+- **Gọi `getRequestUrl()` trước `execute()` (6/73 trường hợp toàn phạm vi, trong đó E1 có 2).** SDK ghép đường dẫn hai lần; cách đúng là chỉ gọi `execute()` rồi đọc đường dẫn tại mock server hoặc sử dụng `TestingUtils.verifyPathUrls`.
+- **Gọi setter boolean với giá trị `false` (4/73 trường hợp toàn phạm vi, trong đó E1 có 3).** Kỳ vọng được lấy đúng từ Examples nhưng test dùng setter thay vì bỏ tham số khỏi lời gọi.
 
-**Loại bằng chứng:** Pass và KTC của E1 là *theo giao thức* (E1 thiết kế trước); phân bố khâu hỏng là *mô tả* (đọc từng ca; Hiền phân loại, Thuỳ Anh rà soát 73/73).
+**Loại bằng chứng:** Pass@1 và khoảng tin cậy của E1 là *theo giao thức* (E1 được thiết kế trước); phân bố theo khâu hỏng là *mô tả* (đọc từng trường hợp; Hiền phân loại, Thuỳ Anh rà soát độc lập 73/73).
 
 ### A+ (Thuỳ Anh viết)
 
 
 Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và E1r2.
+
+Table: Kết quả Pass@1 và KillComplete@1 của A+ và các nhánh đối chứng.
 
 | Lô | Nhánh | Pass@1 | KillComplete@1 |
 |---|---|---:|---:|
@@ -72,27 +76,31 @@ A+ có **14 lượt trượt** (pilot 6, mẫu vừa 8), cả 14 đều hỏng �
 
 ### Trả lời RQ1
 
-Gộp E1 hai lượt và A+: **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API = 98,6% (KTC 95% chính xác [92,6; 99,97])**. Phạm vi: E1 hai lượt (59 ca) và A+ pilot + mẫu vừa (14 ca); người phân loại: Hiền; người rà soát độc lập: Thuỳ Anh, đồng ý 73/73 (`work/WS3-thuyanh/review_fail_causes.md`). Trên thang 5 khâu (đơn vị: ca trượt): sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1.
+Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6% (khoảng tin cậy 95% chính xác [92,6; 99,97])**. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73 (`work/WS3-thuyanh/review_fail_causes.md`). Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1.
 
-| Phạm vi | Số ca trượt | Khâu nối/gọi API | Khâu oracle | Tỷ lệ nối |
+Table: Phân bố khâu hỏng khi gộp E1 hai lượt và A+.
+
+| Phạm vi | Số lượt trượt | Khâu nối/gọi API | Khâu oracle | Tỷ lệ nối |
 |---|---:|---:|---:|---:|
 | Gộp E1 (2 lượt) + A+ (pilot + mẫu vừa) | 73 | 72 | 1 | 98,6% |
 
-**Loại bằng chứng:** *mô tả* — tổng hợp E1 hai lượt và A+ (A+ chạy khác máy, tài khoản, ngày; xem 5.1.3).
+**Loại bằng chứng:** *mô tả* — tổng hợp từ E1 hai lượt và A+ (A+ được chạy trên máy, tài khoản và ngày khác; xem 5.1.3).
 
-DevBench là case study riêng ở chương 6 (Hào), không gộp vào 72/73. Trên 52 ca UT của 2 repo (idcenter 20, java_heap 32), cả 52 ca biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT gắn với thành phần code không có (đều ở java_heap); 40 ca thực thi, 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy 12/14 ca không đạt dừng ở nối, 2/14 ở oracle — cùng hướng với 72/73 nhưng là **mô tả**, không gộp; số và cách đếm ở `work/WS4-hao/bao_cao/so_lieu.md`, chi tiết mục 6.D.3.
+DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java_heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java_heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle — cùng hướng với 72/73 nhưng chỉ mang tính **mô tả** và không được gộp; số liệu và cách đếm được trình bày tại `work/WS4-hao/bao_cao/so_lieu.md`, chi tiết ở mục 6.3.3.
 
-**Đọc kết quả.** Nút chặn đầu tiên là nối test vào framework/API: 72/73 ca trượt ở khâu này. Ở 72 ca đó, bước trượt là bước gọi API nên phép kiểm của bước đó chưa được thực hiện; dữ liệu **không cho phép kết luận oracle mạnh hay yếu** — chỉ cho biết lỗi nối che mất phần kiểm ở bước đó. Nhãn benchmark ghi 100% là `assertion_failure`, nên nếu chỉ đọc nhãn sẽ kết luận sai là lỗi oracle; đọc từng ca mới thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh + sandbox).
+**Diễn giải kết quả.** Điểm nghẽn đầu tiên là khâu nối test vào framework/API: 72/73 trường hợp trượt dừng ở khâu này. Ở 72 trường hợp đó, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework; một số trường hợp vẫn tiến tới bước kiểm tra (6 ca `context.table` trượt ở assertion và 2 ca so sánh chuỗi URL thô), nên không thể khẳng định rằng phép kiểm tra chưa được thực hiện trong mọi trường hợp. Dữ liệu **không cho phép kết luận oracle mạnh hay yếu**: phần lớn lỗi nối che khuất phần kiểm tra, trong khi các trường hợp tiến tới bước kiểm tra đều trượt vì kỳ vọng gắn với cách gọi API/framework sai. Nhãn benchmark ghi 100% là `assertion_failure`; nếu chỉ dựa vào nhãn sẽ kết luận sai rằng lỗi nằm ở oracle, còn việc đọc từng trường hợp cho thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh và sandbox).
 
-**Giới hạn.** Hai dự án (python-docx, algorand-sdk), một model (gpt-6.1-sol qua Codex), một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt, Thuỳ Anh rà soát; con số 72/73 chỉ dùng A+ mẫu vừa lượt 1 (`results/Aplus2`), lượt lặp `Aplus2r2` ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này, không khái quát cho mọi bộ sinh test.
+**Giới hạn.** Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1 (`results/Aplus2`), còn lượt lặp `Aplus2r2` nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
 
 ## RQ2 – Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản
 
 ### Phương pháp
 
-E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar ghép cặp từng lượt. Phép gộp hai lượt và bootstrap theo feature được bổ sung sau khi xem số, không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
+E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5 và script tools/e1/analyze.py. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
 
 ### Kết quả E1
+
+Table: Kết quả Pass@1 và KillComplete@1 của E1 theo từng lượt
 
 | Chỉ số | Lượt | A | B | McNemar p |
 |---|---|---:|---:|---:|
@@ -105,6 +113,8 @@ Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6%
 
 ### Kết quả E2
 
+Table: Kết quả E2 trên workspace có lỗi và đối chứng
+
 | Chỉ số | Workspace có lỗi | Đối chứng | p |
 |---|---:|---:|---:|
 | Chép lỗi | 0/30 | 0/30 | 1 |
@@ -114,6 +124,8 @@ Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6%
 Cả hai lượt đều pass 30/30, nên không có ca đủ điều kiện xét nhãn chép lỗi; không phát hiện khác biệt, không kết luận tỷ lệ chép lỗi bằng 0 trong tổng thể (KTC chính xác của 0/30: [0;11,6]%). Mẫu chọn lọc, khác máy, tài khoản và ngày chạy; 16/30 mutant thuộc ReturnValue. Không xác minh được agent đã đọc đúng đoạn mutant. Bốn ca mất khả năng diệt lỗi dù vẫn pass, cho thấy pass không đủ đánh giá oracle.
 
 ### Kết quả mở rộng: ưu tiên kịch bản
+
+Table: Kết quả nghiên cứu mở rộng với chỉ dẫn ưu tiên kịch bản
 
 | Chỉ số | E2o | E2p |
 |---|---:|---:|
@@ -127,7 +139,7 @@ M1 tăng 10,9 điểm % (KTC 95% [+5,4; +16,6], p=0,0007, hoán dấu hai phía 
 
 Cho thấy code đi kèm lợi ích rõ ở khả năng chạy test, nhưng lợi ích KC nhỏ hơn và không đủ tách ảnh hưởng riêng của oracle. Với code có lỗi, E2 chưa phát hiện khác biệt về chép lỗi hoặc diệt lỗi ở mẫu nhỏ; nghiên cứu mở rộng cho thấy chỉ dẫn ưu tiên kịch bản tăng M1, đồng thời cần theo dõi test trượt trên code đúng. Không suy rộng sang model khác hay lỗi thực tế chưa đo.
 
-Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong_gop.md; work/WS2-hien/e2_results.md; work/WS1-hoang/y-kien-1-2/ket_qua.md; work/WS1-hoang/y1-mo-rong/ket_qua.txt và ket_qua_m2.txt. Tái lập: so_lieu.py. Bản nháp WS6, chờ Hoàng và Duy rà soát.
+Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong_gop.md; work/WS2-hien/e2_results.md; work/WS1-hoang/y-kien-1-2/ket_qua.md; work/WS1-hoang/y1-mo-rong/ket_qua.txt và ket_qua_m2.txt. Tái lập: so_lieu.py.
 
 ## Kết quả RQ3
 
@@ -172,7 +184,9 @@ Hạn chế khi áp dụng: `coverage_j` là độ giống (Jaccard) giữa dòn
 
 ### Mutant sống chủ yếu vì test không chạy tới
 
-Với test đạt mà chưa KC ở E1 (nguồn: `work/WS1-hoang/phan-tich-ca/ket_qua.md` mục 3; Duy chưa tính lại; *sau khi xem số*):
+Với test đạt mà chưa KC ở E1 (`work/WS1-hoang/phan-tich-ca/e1_dat_chua_kc.py` mục 3, chạy lại qua `rq3_so.py`; *sau khi xem số*):
+
+Table: Phân loại mutant sống theo vùng trên các test đạt mà chưa KC ở E1 (`e1_dat_chua_kc.py`, sau khi xem số).
 
 | Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
 |---|---|---|
@@ -185,7 +199,7 @@ Với test đạt mà chưa KC ở E1 (nguồn: `work/WS1-hoang/phan-tich-ca/ket
 
 ### Cổng 4 trên dữ liệu chưa dùng (BG-09)
 
-Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (`work/WS1-hoang/quan_sat/cong4.md`; Duy chưa tính lại; *sau khi xem số*).
+Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (`work/WS1-hoang/quan_sat/cong4.py`, dòng Tổng, chạy lại qua `rq3_so.py`; *sau khi xem số*).
 
 Ở lượt xác nhận BG-09 (*theo giao thức*), trên 38 cặp chưa dùng:
 

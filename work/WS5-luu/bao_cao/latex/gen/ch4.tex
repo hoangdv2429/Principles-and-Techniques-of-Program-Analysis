@@ -8,7 +8,7 @@ Chương này mô tả phần thiết kế dùng chung cho RQ1--RQ4: benchmark, 
 
 Nhóm dùng hai project: \textbf{python-docx} (Python, behave) và \textbf{algorand-sdk} (Java, Cucumber). Project thứ ba của benchmark (Kapua) bị bỏ vì máy chạy không đủ tài nguyên (\texttt{PLAN.\allowbreak{}md} mục 4). Vì vậy mọi kết luận trên Req2Test-Bench chỉ đúng cho hai project này (xem 7.4).
 
-\textbf{DevBench} (repo DevEval, commit \texttt{bb593c1f}) là case study bổ sung, dùng 2 repo Java (\texttt{idcenter}, \texttt{java\_\allowbreak{}heap}). Đầu vào ở đây là PRD dạng văn xuôi, không phải Gherkin. Phần này trình bày ở chương 6 (6.D) và không gộp vào số của Req2Test-Bench (\texttt{DECISIONS.\allowbreak{}md}, 14/12).
+\textbf{DevBench} (repo DevEval, commit \texttt{bb593c1f}) là case study bổ sung, dùng 2 repo Java (\texttt{idcenter}, \texttt{java\_\allowbreak{}heap}). Đầu vào ở đây là PRD dạng văn xuôi, không phải Gherkin. Phần này trình bày ở chương 6 (mục 6.3) và không gộp vào số của Req2Test-Bench (\texttt{DECISIONS.\allowbreak{}md}, 14/12).
 
 \section{Nhánh và thí nghiệm}\label{nhuxe1nh-vuxe0-thuxed-nghiux1ec7m}
 
@@ -18,7 +18,7 @@ Mỗi thí nghiệm chỉ đổi một biến so với nhánh đối chứng. Bi
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Các thí nghiệm, cỡ mẫu và loại bằng chứng (chi tiết ở \texttt{EXPERIMENTS.\allowbreak{}md}).}\tabularnewline
+\caption{Các nhánh so sánh trong các thí nghiệm.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Nhánh
@@ -49,13 +49,27 @@ B-buggy (E2, E2o, E2p) & như B nhưng code có một mutant đã cài; E2p thê
 control / gates & A+ sinh một lần / A+ qua cổng 2, cổng 4 và tối đa hai phiên sửa & BG-09 \\
 \end{longtable}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Các thí nghiệm, cỡ mẫu và loại bằng chứng (chi tiết ở \texttt{EXPERIMENTS.\allowbreak{}md}).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thí nghiệm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+So sánh
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mẫu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chọn mẫu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Loại bằng chứng của phép chính
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Thí nghiệm
@@ -78,7 +92,6 @@ y-kien-1-2 & B-norun so với A, B & 45 instance python-docx, 1 lượt & theo g
 y1-mo-rong & E2p so với E2o & 320 cặp instance--mutant, ba đợt & theo giao thức \texttt{86d2e2d} & \emph{theo giao thức} \\
 BG-09 & gates so với control & 38 cặp (python-docx 20, algorand-sdk 18), 13 file feature; 40 chọn trước, 2 bị loại đối xứng & SHA256 cố định, chỉ instance chưa dùng & \emph{theo giao thức} (\texttt{giao\_\allowbreak{}thuc.\allowbreak{}md}, gộp \texttt{2e0602f}) \\
 \end{longtable}
-}
 
 E1 là thí nghiệm nền: phần lớn câu trả lời RQ1--RQ3 dựa trên nó. Các thí nghiệm sau đều thêm một biến vào E1. Lượt lặp (E1r2, Aplus2r2) dùng để đo mức dao động (4.6), không phải để tăng cỡ mẫu.
 
@@ -98,11 +111,21 @@ E1 là thí nghiệm nền: phần lớn câu trả lời RQ1--RQ3 dựa trên n
 
 \section{Chỉ số}\label{chux1ec9-sux1ed1}
 
-{\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Định nghĩa các chỉ số chính và phụ theo RQ.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Chỉ số
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Định nghĩa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+RQ
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Chỉ số
@@ -125,22 +148,61 @@ P(KC \textbar{} pass), AUC & xác suất KC trong các instance đã đạt; AUC
 KC\_\allowbreak{}ngoài & (BG-09) đạt và diệt mọi mutant trong G\_\allowbreak{}i  S\_\allowbreak{}i, với S\_\allowbreak{}i là 10 mutant cổng 4 đã thấy & RQ3, RQ4 \\
 Chi phí & token, số lượt gọi, thời gian sinh và chấm, thời gian chờ hạn mức & RQ4 \\
 \end{longtable}
-}
 
 KC chặt hơn Pass nhiều. Nó không đo ``test đúng nghiệp vụ''; nó đo test bắt được các lỗi mà bộ test của lập trình viên bắt được. Mutant là lỗi sinh tự động, không phải lỗi thật (7.4).
 
 \section{Thống kê}\label{thux1ed1ng-kuxea}
 
+Mỗi thí nghiệm dùng phép của giao thức và script riêng, ghi dưới đây đúng như script. Chung cho mọi thí nghiệm: \textbf{đơn vị phân tích là instance}, ghép cặp giữa hai nhánh trên cùng instance; instance cùng file feature có thể tương quan, nên bootstrap và hoán dấu lấy \textbf{file feature làm cụm}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Phép kiểm định chính, khoảng tin cậy và phần mô tả theo từng thí nghiệm.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thí nghiệm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phép chính
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Khoảng tin cậy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phần mô tả hoặc phụ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thí nghiệm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phép chính
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Khoảng tin cậy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phần mô tả hoặc phụ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E1 (A so với B, 2 lượt) & McNemar chính xác hai phía \textbf{từng lượt, cho cả Pass và KC} (\texttt{PLAN.\allowbreak{}md} mục 5): bốn phép, không hiệu chỉnh đa so sánh & KTC 95\% bootstrap cụm feature, \textbf{phân tầng theo project}, 10.000 lần, seed 20261118 & Phép gộp hai lượt: \emph{sau khi xem số} & \texttt{tools/\allowbreak{}e1/\allowbreak{}analyze.\allowbreak{}py} \\
+y1-mo-rong (E2p so với E2o) & Hoán dấu theo cụm feature, hai phía, trên hiệu M1; chính xác nếu tối đa 20 cụm khác 0, nếu không 100.000 lần, seed 20261128 & KTC 95\% bootstrap cụm feature, \textbf{lấy mẫu trên toàn bộ cụm, không chia project}, 10.000 lần, seed 20261128 & McNemar riêng cho mutant\_\allowbreak{}1 (độ nhạy); trượt trên code đúng và chép lỗi chỉ đếm & \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}tinh.\allowbreak{}py}, \texttt{tinh\_\allowbreak{}m2.\allowbreak{}py} \\
+BG-09 (gates so với control) & Hoán dấu theo cụm feature, hai phía, trên hiệu KC\_\allowbreak{}ngoài; chính xác nếu tối đa 20 cụm khác 0, nếu không 100.000 lần, seed 20261207 & KTC 95\% bootstrap cụm feature \textbf{trong từng project}, 10.000 lần, seed 20261207, thứ hạng 250 và 9750 & Pass, recall, cảnh báo cổng, báo động giả, chi phí: \emph{mô tả} & \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}pipeline.\allowbreak{}py}, \texttt{analyze\_\allowbreak{}final.\allowbreak{}py}; kiểm chứng \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg09/\allowbreak{}kiem\_\allowbreak{}chung.\allowbreak{}py} \\
+A+ so với mức dao động (45 instance) & Không có phép chính định trước. Đếm instance khác nhau giữa các cặp lượt; McNemar chỉ để đọc chiều; hoán vị trong từng instance 100.000 lần, seed 20261124 & -- & Toàn bộ \emph{sau khi xem số} & \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}aplus\_\allowbreak{}vs\_\allowbreak{}noise.\allowbreak{}py} \\
+RQ3, P(KC \textbar{} pass) và AUC & Không kiểm định & -- & \emph{mô tả} & \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}rq3\_\allowbreak{}so.\allowbreak{}py} \\
+\end{longtable}
+
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Đơn vị phân tích là instance}, ghép cặp giữa hai nhánh trên cùng instance. Instance cùng file feature có thể tương quan, nên các khoảng tin cậy và phép hoán vị lấy \textbf{file feature làm cụm}.
-\item
-  \textbf{E1 (A so với B):} phép chính là McNemar chính xác \textbf{từng lượt} cho Pass và KC (\texttt{PLAN.\allowbreak{}md} mục 5), kèm KTC 95\% bootstrap theo cụm. Phép gộp hai lượt là \textbf{phân tích phụ, không định trước} (\emph{sau khi xem số}).
-\item
-  \textbf{y1-mo-rong và BG-09:} phép chính là hoán dấu theo cụm feature, hai phía, alpha 0,05. Tính chính xác khi số cụm khác 0 đủ nhỏ, nếu không thì 100.000 lần. KTC 95\% bootstrap cụm trong từng project, 10.000 lần. Seed ghi trong giao thức.
-\item
-  \textbf{Một chỉ số chính cho mỗi giao thức.} Chỉ số phụ chỉ mô tả, không thêm p.~Không hiệu chỉnh đa so sánh vì các p phụ không dùng để kết luận.
+  \textbf{Chỉ số chính.} y1-mo-rong và BG-09 mỗi giao thức có một chỉ số chính (M1, KC\_\allowbreak{}ngoài); chỉ số phụ chỉ mô tả, không thêm p.~E1 khác: giao thức E1 kiểm cả Pass và KC ở từng lượt, nên có bốn p; nhóm không hiệu chỉnh đa so sánh và viết kết quả KC từng lượt là ``chưa đạt p \textless{} 0,05''.
 \item
   \textbf{Cách viết kết quả:} p ≥ 0,05 thì viết ``chưa phát hiện khác biệt'' kèm KTC, không viết ``không có tác dụng'' hay ``tương đương''.
 \item
@@ -175,7 +237,7 @@ Hệ quả: không đọc chênh lệch giữa hai nhánh ở từng instance t�
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption{Ma trận đo (theo \texttt{dong\_\allowbreak{}gop.\allowbreak{}md}, cập nhật sau BG-09).}\tabularnewline
+\caption{Ma trận đo hai tầng (theo \texttt{dong\_\allowbreak{}gop.\allowbreak{}md}, cập nhật sau BG-09).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Chỉ số
