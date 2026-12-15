@@ -71,3 +71,15 @@ Nói thẳng là điểm yếu về tái lập, và việc dựng môi trường
 - mọi số trong báo cáo có script trong thư mục người làm, và đã được thầy chạy lại.
 
 **Chỗ còn yếu.** Mục CRediT/AI chưa có trong PDF 14/12; phải có trước khi nộp.
+
+## Câu 9 (nhóm tự thêm). Vì sao BG-09 chỉ chạy cổng 2 và 4, không chạy cổng 1 và 3?
+
+**Trả lời ngắn.** Lý do chính là hạn mức và lịch. BG-09 chỉ có hạn mức của một tài khoản và phải xong trước hạn nộp 19/12. Giao thức BG-08 yêu cầu một chỉ số chính và một phép kiểm định, nên nhóm giữ hai nhánh: không cổng, và có cổng 2 + 4. Muốn tách từng cổng thì phải thêm nhánh, tốn gấp mấy lần hạn mức, và mỗi nhánh có ít cặp hơn. Hai cổng còn lại đã có hoặc sẽ có cách đo riêng:
+- **Cổng 3** nhắm vào trường hợp code có thể sai (agent bẻ assertion theo code lỗi). BG-09 sinh test trên code đúng và đo bằng mutant không đưa cho agent, nên cổng 3 không có gì để bắt. Dạng prompt của cổng 3 ("kịch bản là chuẩn, code có thể sai") đã đo theo giao thức ở y1-mo-rong: M1 245 → 280/320 (+10,9 điểm), đổi lại báo động giả 20 → 25/320 (C3). Phần "cờ test bị chỉnh theo code" chưa có cài đặt.
+- **Cổng 1** lọc đặc tả UT, nằm ở công cụ BA chứ không ở vòng sinh test. Nếu thêm vào nhánh gates thì hai nhánh khác cả đầu vào lẫn phản hồi. Trên dữ liệu cũ, cổng 1 chỉ đưa A+ về mức A (7/45 instance, trần lợi ích). Với 38 cặp, số ca cổng 1 kích hoạt quá ít để đo KC. Phép thử đúng cho cổng 1 là luật UTQ-01 có báo đúng đặc tả kém không: đo ngoài mẫu trên 50 ca của 7 feature BG-09, nhãn gán mù (Thuỳ Anh, hạn 17/12).
+
+**Nguồn:** `work/WS6-viet/xac_nhan/giao_thuc.md` ("Không có cổng 1 trong can thiệp"); `BAN_GIAO.md` BG-08; `work/WS1-hoang/y1-mo-rong/giao_thuc.md`; `work/WS1-hoang/quan_sat/README.md` (cổng 1); mục 6.1.6.
+
+**Chỗ yếu:**
+- Lý do hạn mức và lịch không ghi trong giao thức BG-08 lúc viết; Hoàng xác nhận ngày 15/12.
+- Kết luận BG-09 là về cặp cổng 2 + 4. Không nói được gì về cả bốn cổng chạy cùng nhau.
