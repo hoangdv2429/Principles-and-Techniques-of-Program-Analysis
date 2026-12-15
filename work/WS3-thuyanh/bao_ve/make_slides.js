@@ -100,7 +100,7 @@ async function icon(Comp, color) {
   // ---------- Slide 2: A so với A+ ----------
   {
     const s = pres.addSlide({ masterName: "NOI_DUNG", sectionTitle: "Phần Thuỳ Anh" });
-    s.addText("Thêm đặc tả UT chưa giúp AI bắt lỗi tốt hơn", { placeholder: "title" });
+    s.addText("Chưa phát hiện A+ khác A vượt mức dao động", { placeholder: "title" });
     const v = (k) => +(100 * D.kc[k] / D.n_inst).toFixed(1);
     s.addChart(pres.charts.BAR, [
       { name: "A (chỉ kịch bản)", labels: ["Lượt 1", "Lượt 2"], values: [v("A1"), v("A2")] },

@@ -8,10 +8,10 @@ Khoảng 1 phút 30 giây cho 3 slide. Mỗi slide một đoạn; phần trong d
 > Mỗi ô trên hình là một ca. Màu xám là chép lại ví dụ có sẵn: 296 ca, tức 7 trên 10 ca. Màu cam là không kiểm được: 107 ca, phần lớn vì kịch bản kiểm đường dẫn URL mà ca UT lại kiểm nội dung trả về.
 > Phần thêm mới thật sự chỉ có 11 ca biên, không có ca lỗi mới nào. Hiền và anh Hoàng chấm lại tay 51 ca, trùng 42 ca, mức đồng thuận vừa phải; 9 ca lệch đã được thống nhất với Hiền.
 
-## Slide 2 · Thêm đặc tả UT chưa giúp AI bắt lỗi tốt hơn (~35 giây)
+## Slide 2 · Chưa phát hiện A+ khác A vượt mức dao động (~35 giây)
 
 > Nhóm cho AI viết test theo hai cách: A chỉ có kịch bản, A+ có thêm các ca UT này. Mỗi cách chạy hai lượt.
-> Tính trung bình hai lượt, tỉ lệ test bắt hết lỗi cài thử của A và A+ bằng nhau, đều 46,7%; tỉ lệ test chạy đạt cũng gần nhau, 81,1% và 78,9%. Khi chỉ chạy lại cùng một cách, đã có 2 đến 10 instance đổi kết quả, nên chênh lệch giữa A và A+ nằm trong mức dao động này.
+> Tính trung bình hai lượt, tỉ lệ test bắt hết lỗi cài thử của A và A+ bằng nhau, đều 46,7%; tỉ lệ test chạy đạt cũng gần nhau, 81,1% và 78,9%. Khi chỉ chạy lại cùng một cách, đã có 2 đến 10 instance đổi kết quả, nên chênh lệch giữa A và A+ nằm trong mức dao động này: chưa phát hiện khác biệt vượt mức dao động.
 > Đây là so sánh mô tả, vì hai cách chạy khác máy, khác ngày. Còn khi test trượt, cả 14 lượt trượt của A+ đều hỏng ở khâu nối test vào framework, giống A. Đặc tả UT nói cần kiểm gì, chứ không nói cách gọi framework.
 
 ## Slide 3 · Để đặc tả UT có ích, công cụ cần làm thêm ba việc (~20 giây)
