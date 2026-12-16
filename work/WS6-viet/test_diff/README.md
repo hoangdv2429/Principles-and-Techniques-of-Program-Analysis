@@ -55,4 +55,31 @@ python3 -B work/WS6-viet/test_diff/analyze_diff.py --count
 
 Chỉ sau khi rc=0 và đủ 21/21 nhãn đã duyệt thì lưu bảng chính, ghi số vào README và mục 6.2. Script xuất bảng theo từng đường sửa, KC delta và giao của hai, số ca "chỉ API", nhóm RISK_ASSERT theo nhận định kịch bản. Nhiều nhãn một ca nên số nhãn không cộng thành cỡ mẫu. Không viết câu kết luận 6.2 dựa trên đề xuất chưa duyệt.
 
-**Trạng thái hiện tại:** đầy đủ bản đề xuất 21 ca, chưa có duyệt người thật, chưa có kết quả đếm đã nghiệm thu. Giữ draft.
+**Trạng thái hiện tại (16/12):** Việt đã duyệt 21/21 nhãn trong cuộc trao đổi với AI (duyệt riêng 7 ca RISK_ASSERT sau khi xem phân tích trước/sau và yêu cầu, xác nhận ca 18 thu hẹp phạm vi kiểm tra; sau đó đồng ý từng nhãn được trình bày cho 14 ca còn lại). AI ghi đúng xác nhận của Việt vào các cột cuối và `duyet_boi`, giữ nguyên các cột đề xuất. Chưa chạy script đếm trên máy Việt; PR giữ draft.
+
+## Bảng đối chiếu nhãn đã duyệt — chờ chạy script
+
+Các số dưới đây là phép đếm trực tiếp các nhãn đã xác nhận và đối chiếu đường sửa/đelta từ dữ liệu đã đọc qua GitHub API; **chưa phải output đã tái lập của analyze_diff.py**. Không dùng trong báo cáo chính trước khi chạy và kiểm script.
+
+| Loại | G2-only (6) | G4-only (15) | Tổng (21) | KC cải thiện (9) | KC giữ nguyên (12) |
+|---|---:|---:|---:|---:|---:|
+| API | 2 | 9 | 11 | 6 | 5 |
+| FIXTURE | 1 | 12 | 13 | 5 | 8 |
+| ADD_ASSERT | 3 | 9 | 12 | 3 | 9 |
+| RISK_ASSERT | 5 | 2 | 7 | 5 | 2 |
+| OTHER | 0 | 0 | 0 | 0 | 0 |
+| Chỉ API | 1 | 1 | 2 | 1 | 1 |
+
+Trong 7 RISK_ASSERT: 3 phù hợp, 3 chưa đủ bằng chứng, 1 lệch yêu cầu (ca 18, `algorand-sdk/features/unit/v2indexerclient_paths.feature:171`, G2-only, delta KC ngoài mẫu +1). Ca này bỏ thực thi query và việc kiểm đường dẫn request được ghi nhận, chỉ kiểm URL được dựng. Nhận định là phạm vi kiểm tra hẹp hơn so với kịch bản, không phải bằng chứng độc lập rằng mutant cụ thể lọt hay cổng 2 gây ra thay đổi. Nhãn phù hợp ở ca 03 có điều kiện về ID fixture, chưa xác minh độc lập fixture. Các nhãn không đồng nhất với số ca chắc chắn làm yếu oracle; nhiều nhãn một ca.
+
+### Chốt phép đếm trên máy Việt
+
+```sh
+python3 -B work/WS6-viet/test_diff/analyze_diff.py --count > work/WS6-viet/test_diff/summary.json
+```
+
+Chỉ commit `summary.json` khi lệnh thành công và số khớp; nếu khác thì đọc lỗi và giữ nguyên số thực tế. Sau đó mới bổ sung đoạn 6.2 và tự đọc trước Ready for review.
+
+### Bản nháp đoạn 6.2 (chỉ chèn sau khi tái lập)
+
+*Phân tích mô tả sau khi xem số:* Đối chiếu 21 bản test có thay đổi giữa lượt sinh đầu và bản cuối cho thấy 12 ca bổ sung điều kiện kiểm tra và 7 ca thay đổi kỳ vọng hoặc cách kiểm tra có khả năng ảnh hưởng ngữ nghĩa (các loại có thể chồng lấn); trong nhóm sau, đối chiếu kịch bản cho 3 ca phù hợp, 3 ca chưa đủ bằng chứng và 1 ca thu hẹp phạm vi kiểm từ request thực thi sang URL dựng. Ca thu hẹp vẫn thuộc nhóm tăng KC ngoài mẫu, cho thấy chỉ số diệt mutant không bảo đảm tự thân việc bảo toàn yêu cầu; đây là mô tả hậu nghiệm, chưa phải phép đo hoặc triển khai cổng 3 và không quy kết tác động riêng từng cổng.
