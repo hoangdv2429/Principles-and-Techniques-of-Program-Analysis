@@ -214,9 +214,11 @@ In a descriptive post-hoc comparison, two available independent one-shot candida
 
 Observed generation/repair tokens increased from 5.54 to 9.03 million (approximately 63% higher), with one gates session missing token counts; shared BA expenditure was 4.17 million observed tokens, with incomplete accounting, and must not be counted twice. The final-candidate benchmark false-positive rate was 0/24 in the gates arm by construction of the mutant pool; it is not independent evidence of business-oracle correctness. The pre-repair false-positive rate and contract-level false-discovery estimates remain unavailable. The result estimates the complete G2/G4 repair-and-feedback procedure conditional on access to UT specifications, not individual gate effects or the incremental value of UT specifications; no gates-without-UT arm was included. G2 execution feedback exposes behavioral information about correct code, consistent with C1, while G4 mutation diffs reveal some implementation information. With one generation attempt in the control and up to two repairs in the intervention, no protocol-specified budget-matched control separates the effect of additional attempts from gate-specific feedback. Industrial effectiveness and generalization beyond the two projects and one model remain unestablished.
 
-## 6 Industrial Assessment
+## 6 Case Study and Department Assessment
 
-> **[CHƯA CÓ: Hào, `work/WS4-hao/arxiv/`]** DevBench case study and BG-10 assessment by the department (~300 words of the ~700)
+> **[CHƯA CÓ: Hào, `work/WS4-hao/arxiv/`]** case study: UT specifications from prose PRDs (DevBench)
+
+> **[CHƯA CÓ: Hào, `work/WS4-hao/arxiv/`]** department assessment of the verification gates (BG-10)
 
 ## 7 Discussion
 

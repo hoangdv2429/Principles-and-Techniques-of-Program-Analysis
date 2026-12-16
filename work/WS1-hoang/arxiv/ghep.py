@@ -63,9 +63,13 @@ BO_CUC = [
          "RQ4, UT specifications: coding of 415 UT cases, A+ vs A, UTQ-01 (~800 words)", r"."),
     ]),
     (None, [("file", "work/WS6-viet/arxiv/verification_gates.md", 0)]),
-    ("Industrial Assessment", [
+    # Thứ tự theo Hào (#125): DevBench trước, đánh giá của bộ phận sau. Tên mục không ghi
+    # "Industrial" vì cả hai phần đều trên benchmark công khai.
+    ("Case Study and Department Assessment", [
         ("thumuc", "work/WS4-hao/arxiv", 1, "Hào",
-         "DevBench case study and BG-10 assessment by the department (~300 words of the ~700)", r"."),
+         "case study: UT specifications from prose PRDs (DevBench)", r"devbench"),
+        ("thumuc", "work/WS4-hao/arxiv", 1, "Hào",
+         "department assessment of the verification gates (BG-10)", r"."),
     ]),
     (None, [("file", "work/WS7-duy/arxiv/discussion_threats.md", 0)]),
     (None, [("file", "work/WS1-hoang/arxiv/conclusion.md", 0)]),
