@@ -55,11 +55,11 @@ python3 -B work/WS6-viet/test_diff/analyze_diff.py --count
 
 Chỉ sau khi rc=0 và đủ 21/21 nhãn đã duyệt thì lưu bảng chính, ghi số vào README và mục 6.2. Script xuất bảng theo từng đường sửa, KC delta và giao của hai, số ca "chỉ API", nhóm RISK_ASSERT theo nhận định kịch bản. Nhiều nhãn một ca nên số nhãn không cộng thành cỡ mẫu. Không viết câu kết luận 6.2 dựa trên đề xuất chưa duyệt.
 
-**Trạng thái hiện tại (16/12):** Việt đã duyệt 21/21 nhãn trong cuộc trao đổi với AI (duyệt riêng 7 ca RISK_ASSERT sau khi xem phân tích trước/sau và yêu cầu, xác nhận ca 18 thu hẹp phạm vi kiểm tra; sau đó đồng ý từng nhãn được trình bày cho 14 ca còn lại). AI ghi đúng xác nhận của Việt vào các cột cuối và `duyet_boi`, giữ nguyên các cột đề xuất. Chưa chạy script đếm trên máy Việt; PR giữ draft.
+**Trạng thái hiện tại (16/12):** Việt đã duyệt 21/21 nhãn trong cuộc trao đổi với AI (duyệt riêng 7 ca RISK_ASSERT sau khi xem phân tích trước/sau và yêu cầu, xác nhận ca 18 thu hẹp phạm vi kiểm tra; sau đó đồng ý từng nhãn được trình bày cho 14 ca còn lại). AI ghi đúng xác nhận của Việt vào các cột cuối và `duyet_boi`, giữ nguyên các cột đề xuất. Việt đã chạy script đếm trên máy local và commit output `summary.json` tại `6c33eed8`; PR giữ draft.
 
-## Bảng đối chiếu nhãn đã duyệt — chờ chạy script
+## Bảng đối chiếu nhãn đã duyệt — đã tái lập
 
-Các số dưới đây là phép đếm trực tiếp các nhãn đã xác nhận và đối chiếu đường sửa/đelta từ dữ liệu đã đọc qua GitHub API; **chưa phải output đã tái lập của analyze_diff.py**. Không dùng trong báo cáo chính trước khi chạy và kiểm script.
+Các số dưới đây khớp output `analyze_diff.py --count` do Việt chạy và lưu tại `summary.json` (commit `6c33eed8`). Delta KC là gates cuối trừ control.
 
 | Loại | G2-only (6) | G4-only (15) | Tổng (21) | KC cải thiện (9) | KC giữ nguyên (12) |
 |---|---:|---:|---:|---:|---:|
@@ -80,6 +80,6 @@ python3 -B work/WS6-viet/test_diff/analyze_diff.py --count > work/WS6-viet/test_
 
 Chỉ commit `summary.json` khi lệnh thành công và số khớp; nếu khác thì đọc lỗi và giữ nguyên số thực tế. Sau đó mới bổ sung đoạn 6.2 và tự đọc trước Ready for review.
 
-### Bản nháp đoạn 6.2 (chỉ chèn sau khi tái lập)
+### Nội dung đưa vào mục 6.2
 
-*Phân tích mô tả sau khi xem số:* Đối chiếu 21 bản test có thay đổi giữa lượt sinh đầu và bản cuối cho thấy 12 ca bổ sung điều kiện kiểm tra và 7 ca thay đổi kỳ vọng hoặc cách kiểm tra có khả năng ảnh hưởng ngữ nghĩa (các loại có thể chồng lấn); trong nhóm sau, đối chiếu kịch bản cho 3 ca phù hợp, 3 ca chưa đủ bằng chứng và 1 ca thu hẹp phạm vi kiểm từ request thực thi sang URL dựng. Ca thu hẹp vẫn thuộc nhóm tăng KC ngoài mẫu, cho thấy chỉ số diệt mutant không bảo đảm tự thân việc bảo toàn yêu cầu; đây là mô tả hậu nghiệm, chưa phải phép đo hoặc triển khai cổng 3 và không quy kết tác động riêng từng cổng.
+Phân tích mô tả hậu nghiệm trên 21 candidate thay đổi giữa bản đầu và bản cuối (nhãn do AI đề xuất, Việt duyệt qua trao đổi) ghi nhận 11 ca sửa API, 13 ca sửa fixture, 12 ca thêm assertion và 7 ca thay đổi kỳ vọng hoặc cách kiểm có nguy cơ ảnh hưởng ngữ nghĩa; các nhãn có thể chồng lấn, chỉ 2 ca mang duy nhất nhãn API. Trong 7 ca cần xem xét, 3 được đánh giá phù hợp (một ca còn điều kiện về ID fixture), 3 chưa đủ bằng chứng và 1 lệch yêu cầu: bỏ kiểm request thực thi để chỉ kiểm URL được dựng. Ca lệch vẫn có KC_ngoài cuối cao hơn control; quan sát này minh họa giới hạn của KC trong việc bảo đảm ngữ nghĩa yêu cầu, không chứng minh tác động riêng của cổng 2 hay hiệu lực của cổng 3.
