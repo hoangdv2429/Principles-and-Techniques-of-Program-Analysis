@@ -7,7 +7,7 @@ Phụ lục này tổng hợp đóng góp của các thành viên nhóm M3 theo 
 Ký hiệu trong bảng: \textbf{x} = thành viên tự ghi nhận vai trò; \textbf{không} = thành viên ghi rõ không nhận vai trò theo quy tắc tách bạch vai trò duyệt nhãn khỏi phân tích; ô trống = không ghi nhận. Cột của Đỗ Việt Hoàng để trống chờ chính chủ tự xác nhận trước khi chốt bản nộp cuối.
 
 \begin{longtable}[]{@{}llllllll@{}}
-\caption{Ma trận đóng góp của các thành viên nhóm M3 theo chuẩn CRediT (bản gom ngày 15/12/2026).}\tabularnewline
+\caption{Ma trận đóng góp của các thành viên nhóm M3 theo chuẩn CRediT (bản gom ngày 16/12/2026).}\tabularnewline
 \toprule\noalign{}
 Vai trò CRediT & Hoàng & Duy & Hiền & Thuỳ Anh & Hào & Lưu & Việt \\
 \midrule\noalign{}
@@ -22,7 +22,7 @@ Conceptualization & & & x & & & & \\
 Methodology & & & x & x & x & & x \\
 Software & & x & & & x & x & x \\
 Validation & & x & x & x & x & x & x \\
-Formal analysis & & x & x & & không & x (chờ phiếu) & x \\
+Formal analysis & & x & x & & không & x (BG-10) & x \\
 Investigation & & & x & & x & x & x \\
 Resources & & & & & & x & \\
 Data curation & & x & x & x & x & x & x \\
@@ -33,7 +33,7 @@ Supervision & & & & & & & \\
 Project administration & & x & không & & x (BG-10) & & \\
 \end{longtable}
 
-\emph{Ghi chú quy tắc phân vai:} người chỉ duyệt nhãn do AI đề xuất không đứng tên ở vai trò \emph{Formal analysis} (Hào ghi ``không'' cho nhãn \texttt{dac\_\allowbreak{}ta\_\allowbreak{}dung\_\allowbreak{}prd} và mã hoá biên bản; Thuỳ Anh ghi nhãn ca UT ở \emph{Data curation}; Hiền nhận \emph{Formal analysis} cho tính tỷ lệ khâu hỏng và KTC bằng script; phần \emph{Formal analysis} của Lưu ở BG-10 sẽ gỡ bỏ nếu tới 12:00 ngày 18/12 chưa có phiếu đánh giá từ bộ phận).
+\emph{Ghi chú quy tắc phân vai:} người chỉ duyệt nhãn do AI đề xuất không đứng tên ở vai trò \emph{Formal analysis} (Hào ghi ``không'' cho nhãn \texttt{dac\_\allowbreak{}ta\_\allowbreak{}dung\_\allowbreak{}prd} và mã hoá biên bản; Thuỳ Anh ghi nhãn ca UT ở \emph{Data curation}; Hiền nhận \emph{Formal analysis} cho tính tỷ lệ khâu hỏng và KTC bằng script; Lưu giữ vai trò \emph{Formal analysis} cho tổng hợp phiếu đánh giá BG-10 sau khi phiếu P1 đã về ngày 16/12/2026).
 
 \section{Khai báo sử dụng công cụ AI chung của nhóm}\label{khai-buxe1o-sux1eed-dux1ee5ng-cuxf4ng-cux1ee5-ai-chung-cux1ee7a-nhuxf3m}
 
@@ -55,7 +55,7 @@ Các nguyên tắc kiểm soát tính trung thực được áp dụng xuyên su
 \item
   \textbf{Kiểm chứng số liệu tái lập:} mọi con số đưa vào báo cáo đều có script tương ứng trong kho mã của người đứng tên, chạy lại trực tiếp trên dữ liệu thực nghiệm mà không gọi mô hình; bảng tổng hợp \texttt{make\_\allowbreak{}tables.\allowbreak{}sh} chạy lại toàn bộ chuỗi kiểm tra.
 \item
-  \textbf{Người duyệt mọi nhãn và đo đồng thuận độc lập:} mọi nhãn phân loại do AI đề xuất (73 ca trượt RQ1, 415 ca đặc tả UT, nhãn chép lỗi M2, mã hoá biên bản phỏng vấn) đều do thành viên phụ trách duyệt; riêng phần mã hoá lại 51 ca UT để đo đồng thuận liên người đánh giá (κ) được thực hiện hoàn toàn thủ công, không dùng AI và không xem nhãn của người kia.
+  \textbf{Người duyệt mọi nhãn và đo đồng thuận độc lập:} mọi nhãn phân loại do AI đề xuất (73 ca trượt RQ1, 415 ca đặc tả UT, nhãn chép lỗi M2, mã hoá biên bản phỏng vấn) đều do thành viên phụ trách duyệt (415 ca UT: 24 ca duyệt từng ca, 391 ca theo nhóm; xem mục 6.1.8); riêng phần mã hoá lại 51 ca UT để đo đồng thuận liên người đánh giá (κ) được thực hiện hoàn toàn thủ công, không dùng AI và không xem nhãn của người kia.
 \item
   \textbf{Trách nhiệm học thuật:} mỗi thành viên tự rà soát mã nguồn, chạy lại script, đối chiếu kết quả với dữ liệu gốc, duyệt câu chữ và chịu trách nhiệm cho phần việc đứng tên mình.
 \end{itemize}
