@@ -64,7 +64,7 @@ Gắn với RQ4. Nguồn: Aplus, Aplus2, Aplus2r2, 415 ca UT, BG-09.
 | Mã hoá ca UT | 415 ca UT trong 18 file đặc tả; đồng thuận 51 ca κ = 0,632 ("vừa phải"), lệch 9 ca trước, 0 sau thống nhất (κ 1,000 sau thống nhất cao do cách tính) | *mô tả* |
 | Bộ kiểm chứng 4 cổng, dữ liệu cũ | cổng 1, 2, 4 và sửa `context.table` chỉ là trần lợi ích (xem C2); cổng 4 chỉ mô tả | *sau khi xem số* |
 | Bộ kiểm chứng, dữ liệu mới (BG-09) | Chỉ số chính KC_ngoài `gates − control` trên **38 cặp** (`v2algodclient_responses` :55 và :95 bị loại, #38): 15/38 → 24/38, **+23,7 điểm**, p = 0,015625, KTC 95% [+11,1; +36,8] (`ket_qua.md`; Duy tính lại khớp, trừ cận trên +36,7 do thứ tự cụm, `bg09/doi_chieu.md`). Cả hai nhánh đều dùng A+, nên đây là so quy trình kiểm/sửa với sinh một lần, không phải so với đặc tả chi tiết hơn | *theo giao thức* (KC_ngoài); Pass, báo động giả, chi phí là *mô tả* |
-| Đánh giá của người phát triển công cụ (BG-10) | gói gửi P1 dựng xong 14/12 (`work/WS4-hao/pilot/goi/`, #85); chưa có phiếu. 12:00 18/12 chưa có phiếu thì báo cáo ghi kế hoạch duyệt trước. Chỉ 1 người đánh giá, không khái quát cho cả bộ phận | chưa có; sẽ là *mô tả* |
+| Đánh giá của người phát triển công cụ (BG-10) | gói gửi P1 ngày 16/12 (`work/WS4-hao/pilot/goi/`, #85); phiếu P1 đã về 16/12 (`work/WS1-hoang/bg10/phieu_p1.md`, #113): L1–L4 = 5, 5, 4, 5, đủ M1–M3, đồng ý dùng ẩn danh (2 ca: N1, N3). Dùng bản A; chỉ 1 người đánh giá, không khái quát cho cả bộ phận | *mô tả* |
 
 Câu chữ an toàn: không viết "đặc tả UT không giúp gì" hay "làm kém đi". Giữ câu khác máy, tài khoản và ngày chạy giữa A và A+. Ở algorand-sdk, A+ thấy thêm các scenario khác của cùng feature qua đặc tả UT, nên khác biệt ở project này không chỉ do đặc tả UT.
 
@@ -82,7 +82,7 @@ Tầng benchmark: dữ liệu công khai, chạy được lại. Tầng bộ ph�
 | Mức dao động giữa lượt | benchmark | số instance mà hai lượt cùng nhánh cho kết quả 0/1 khác nhau | RQ2, RQ4 | `stability.md`, `aplus_vs_noise.md` | Đếm, kappa, McNemar, hoán vị; mô tả |
 | Độ nhạy và chi phí cổng | benchmark, **chỉ dữ liệu mới** | độ nhạy: tỷ lệ lượt không KC bị cảnh báo; chi phí: số mutant chạy so với chạy hết | RQ3, RQ4 | BG-09 (k = 10); dữ liệu cũ chỉ để mô tả | Hiệu KC ngoài mẫu `gates − control`, hoán dấu theo cụm, bootstrap |
 | Chi phí vận hành | benchmark | token, số lượt gọi, thời gian sinh và chấm, phần trăm hạn mức mỗi 10 instance | RQ4 | `ops.md`, `ops_table.csv`, `timings.tsv`, `quota*.tsv`, `llm_calls.tsv` | Mô tả; hạn mức là số cộng dồn nên lấy chênh lệch |
-| Hiệu quả tại bộ phận | bộ phận | Likert 5 mức (độ tin, hữu ích của báo cáo cổng, chi phí chấp nhận được, khả năng đưa vào quy trình) và 3 câu hỏi mở | RQ4 | BG-10 (`work/WS4-hao/pilot/`, chờ phiếu) | Mô tả; 1 người đánh giá, không khái quát |
+| Hiệu quả tại bộ phận | bộ phận | Likert 5 mức (độ tin, hữu ích của báo cáo cổng, chi phí chấp nhận được, khả năng đưa vào quy trình) và 3 câu hỏi mở | RQ4 | BG-10 (`work/WS4-hao/pilot/`, `work/WS1-hoang/bg10/phieu_p1.md`) | Mô tả; 1 người đánh giá, không khái quát |
 
 ## Phần dùng AI
 

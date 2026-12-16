@@ -8,7 +8,7 @@ Phụ lục này tổng hợp đóng góp của các thành viên nhóm M3 theo 
 
 Ký hiệu trong bảng: **x** = thành viên tự ghi nhận vai trò; **không** = thành viên ghi rõ không nhận vai trò theo quy tắc tách bạch vai trò duyệt nhãn khỏi phân tích; ô trống = không ghi nhận. Cột của Đỗ Việt Hoàng để trống chờ chính chủ tự xác nhận trước khi chốt bản nộp cuối.
 
-*Bảng A.1. Ma trận đóng góp của các thành viên nhóm M3 theo chuẩn CRediT (bản gom ngày 15/12/2026).*
+*Bảng A.1. Ma trận đóng góp của các thành viên nhóm M3 theo chuẩn CRediT (bản gom ngày 16/12/2026).*
 
 | Vai trò CRediT | Hoàng | Duy | Hiền | Thuỳ Anh | Hào | Lưu | Việt |
 |---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Ký hiệu trong bảng: **x** = thành viên tự ghi nhận vai trò; **không
 | Methodology | | | x | x | x | | x |
 | Software | | x | | | x | x | x |
 | Validation | | x | x | x | x | x | x |
-| Formal analysis | | x | x | | không | x (chờ phiếu) | x |
+| Formal analysis | | x | x | | không | x (BG-10) | x |
 | Investigation | | | x | | x | x | x |
 | Resources | | | | | | x | |
 | Data curation | | x | x | x | x | x | x |
@@ -26,7 +26,7 @@ Ký hiệu trong bảng: **x** = thành viên tự ghi nhận vai trò; **không
 | Supervision | | | | | | | |
 | Project administration | | x | không | | x (BG-10) | | |
 
-*Ghi chú quy tắc phân vai:* người chỉ duyệt nhãn do AI đề xuất không đứng tên ở vai trò *Formal analysis* (Hào ghi "không" cho nhãn `dac_ta_dung_prd` và mã hoá biên bản; Thuỳ Anh ghi nhãn ca UT ở *Data curation*; Hiền nhận *Formal analysis* cho tính tỷ lệ khâu hỏng và KTC bằng script; phần *Formal analysis* của Lưu ở BG-10 sẽ gỡ bỏ nếu tới 12:00 ngày 18/12 chưa có phiếu đánh giá từ bộ phận).
+*Ghi chú quy tắc phân vai:* người chỉ duyệt nhãn do AI đề xuất không đứng tên ở vai trò *Formal analysis* (Hào ghi "không" cho nhãn `dac_ta_dung_prd` và mã hoá biên bản; Thuỳ Anh ghi nhãn ca UT ở *Data curation*; Hiền nhận *Formal analysis* cho tính tỷ lệ khâu hỏng và KTC bằng script; Lưu giữ vai trò *Formal analysis* cho tổng hợp phiếu đánh giá BG-10 sau khi phiếu P1 đã về ngày 16/12/2026).
 
 ## A.2. Khai báo sử dụng công cụ AI chung của nhóm
 
@@ -38,7 +38,7 @@ Nhóm phân biệt rạch ròi hai vai trò của mô hình AI trong đề tài:
 Các nguyên tắc kiểm soát tính trung thực được áp dụng xuyên suốt:
 
 - **Kiểm chứng số liệu tái lập:** mọi con số đưa vào báo cáo đều có script tương ứng trong kho mã của người đứng tên, chạy lại trực tiếp trên dữ liệu thực nghiệm mà không gọi mô hình; bảng tổng hợp `make_tables.sh` chạy lại toàn bộ chuỗi kiểm tra.
-- **Người duyệt mọi nhãn và đo đồng thuận độc lập:** mọi nhãn phân loại do AI đề xuất (73 ca trượt RQ1, 415 ca đặc tả UT, nhãn chép lỗi M2, mã hoá biên bản phỏng vấn) đều do thành viên phụ trách duyệt; riêng phần mã hoá lại 51 ca UT để đo đồng thuận liên người đánh giá (κ) được thực hiện hoàn toàn thủ công, không dùng AI và không xem nhãn của người kia.
+- **Người duyệt mọi nhãn và đo đồng thuận độc lập:** mọi nhãn phân loại do AI đề xuất (73 ca trượt RQ1, 415 ca đặc tả UT, nhãn chép lỗi M2, mã hoá biên bản phỏng vấn) đều do thành viên phụ trách duyệt (415 ca UT: 24 ca duyệt từng ca, 391 ca theo nhóm; xem mục 6.1.8); riêng phần mã hoá lại 51 ca UT để đo đồng thuận liên người đánh giá (κ) được thực hiện hoàn toàn thủ công, không dùng AI và không xem nhãn của người kia.
 - **Trách nhiệm học thuật:** mỗi thành viên tự rà soát mã nguồn, chạy lại script, đối chiếu kết quả với dữ liệu gốc, duyệt câu chữ và chịu trách nhiệm cho phần việc đứng tên mình.
 
 ## A.3. Tóm tắt phạm vi sử dụng công cụ AI theo từng thành viên
