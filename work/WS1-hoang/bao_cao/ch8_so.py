@@ -4,6 +4,9 @@ Tính trực tiếp từ dữ liệu gốc trong repo (chỉ đọc):
   - E1, E1r2: results/E1*/runs/E1-<nhánh>-<project>-cNN/<project>/th/instances.jsonl
   - A+ pilot, mẫu vừa, lượt 2: results/Aplus*/runs/*/*/th/instances.jsonl
   - Nhãn nguyên nhân lượt trượt: work/WS2-hien/fail_causes.csv (Hiền phân loại, Thuỳ Anh rà soát)
+  - BG-09: chạy lại work/WS6-viet/xac_nhan/analyze_final.py (của Việt, chỉ in JSON); token từ model_cost_observed.csv
+  - Hai lần sinh (#102): work/WS1-hoang/bg09-best2/ket_qua.json, kiểm bằng tinh.py --check
+  - BG-10 (#113): work/WS1-hoang/bg10/phieu_p1.md; CLI v0.3 (#111): work/WS6-viet/gates_offline/replay_result/summary.json
 Chạy lại script của chính Hoàng (y1-mo-rong/tinh.py, tinh_m2.py; y-kien-1-2/tinh_y_kien_2.py) trong bản sao
 tạm, rồi đọc file kết quả các script đó sinh ra; không ghi vào thư mục gốc.
 
@@ -155,6 +158,54 @@ def rq4(d):
     return out
 
 
+# ---------- RQ4 · lượt xác nhận BG-09, hai lần sinh (#102), BG-10, CLI ----------
+def bg09():
+    """Số chính BG-09: chạy lại analyze_final.py của Việt (chỉ in JSON, không ghi file), token từ CSV đã commit,
+    phân tích hai lần sinh của Hoàng (#102, tinh.py --check), phiếu P1 (#113), bản chạy lại CLI (#111)."""
+    xn = ROOT / "work/WS6-viet/xac_nhan"
+    r = subprocess.run([sys.executable, "-I", "-B", str(xn / "analyze_final.py")], cwd=ROOT, check=True,
+                       capture_output=True, text=True)
+    a = json.loads(r.stdout)
+    o = {"n": a["n"], "cl": a["clusters"], "cl_act": a["active_clusters"], "d": a["delta"], "p": a["p"],
+         "lo": a["ci95"][0], "hi": a["ci95"][1], "tot": a["discordant"].get("1", 0),
+         "kem": a["discordant"].get("-1", 0), "bang": a["discordant"].get("0", 0),
+         "g2_tinh": a["initial_static_warnings"], "g2_fail": a["initial_G2"]["test_failure"],
+         "g4_truoc": a["pre_G4_repair_warnings"], "g4_cuoi": a["arms"]["gates"]["sample_warnings_final"],
+         "gate_s": a["machine"]["gates"]["gate_seconds"]}
+    for arm in ("control", "gates"):
+        x = a["arms"][arm]
+        o[arm] = dict(pas=x["pass"], kc=x["KC_outside"])
+    tok, miss = collections.Counter(), collections.Counter()
+    with open(xn / "model_cost_observed.csv", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            tok[row["arm"]] += int(row["total_tokens"])
+            miss[row["arm"]] += int(row["missing_token_sessions"])
+    o["tok"], o["tok_miss"] = dict(tok), dict(miss)
+
+    b2 = ROOT / "work/WS1-hoang/bg09-best2"
+    if not (b2 / "ket_qua.json").exists():
+        sys.exit("Thiếu work/WS1-hoang/bg09-best2/ (PR #102): gộp #102 trước khi chạy script này.")
+    chk = subprocess.run([sys.executable, "-I", "-B", str(b2 / "tinh.py"), "--check"], cwd=ROOT, check=True,
+                         capture_output=True, text=True).stdout
+    k = json.loads((b2 / "ket_qua.json").read_text(encoding="utf-8"))
+    o["b2"] = dict(k["tong"], tok=k["token"], same=chk.strip() == "khớp", tot_hon=k["G_so_voi"]["B2max"]["tot_hon"])
+    assert k["tong"]["C1"] == o["control"]["kc"] and k["tong"]["G"] == o["gates"]["kc"], "#102 lệch BG-09"
+
+    ph = ROOT / "work/WS1-hoang/bg10/phieu_p1.md"
+    if not ph.exists():
+        sys.exit("Thiếu work/WS1-hoang/bg10/phieu_p1.md (PR #113): gộp #113 trước khi chạy script này.")
+    t = ph.read_text(encoding="utf-8")
+    o["likert"] = dict(re.findall(r"^\| (L\d) \| [^|]+ \| (\d) \|", t, re.M))
+    assert sorted(o["likert"]) == ["L1", "L2", "L3", "L4"], o["likert"]
+    o["dong_y"] = "> [x] Tôi đồng ý" in t
+
+    rp = json.loads((ROOT / "work/WS6-viet/gates_offline/replay_result/summary.json").read_text(encoding="utf-8"))
+    o["cli"] = dict(n=rp["cohort"], g2=rp["replay"]["G2"], g4=rp["replay"]["G4"],
+                    khop=rp["replay"] == rp["reference"] and not (rp["g2_mismatch"] or rp["g4_mismatch"]
+                                                                  or rp["g4_inconclusive"]))
+    return o
+
+
 # ---------- RQ2: script của Hoàng (y1-mo-rong, y-kien-1-2), chạy trong bản sao tạm ----------
 def hoang_scripts():
     with tempfile.TemporaryDirectory() as t0:
@@ -204,7 +255,7 @@ def hoang_scripts():
 
 def render():
     d = load_e1()
-    e1, r1, r3, r4, h = rq2_e1(d), rq1(d), rq3(d), rq4(d), hoang_scripts()
+    e1, r1, r3, r4, h, g = rq2_e1(d), rq1(d), rq3(d), rq4(d), hoang_scripts(), bg09()
     L = ["# Bảng số chương 8", "", "Sinh bởi `ch8_so.py`. Không sửa tay.", ""]
     L += ["## RQ1", "",
           f"- Lượt trượt trong phạm vi (E1 hai lượt hai nhánh + A+ pilot + A+ mẫu vừa): {r1['n']} "
@@ -246,6 +297,32 @@ def render():
         for run in (1, 2):
             x = r4[(name, run)]
             L.append(f"| {name} | {run} | {x['A']}/{r4['n']} | {x['P']}/{r4['n']} | {x['oa']} | {x['op']} |")
+    n, c, gt, b2 = g["n"], g["control"], g["gates"], g["b2"]
+    tc, tg = g["tok"]["control"], g["tok"]["gates"]
+    L += ["", f"## RQ4 · BG-09 ({n} cặp, chạy lại `work/WS6-viet/xac_nhan/analyze_final.py`)", "",
+          "| Chỉ số | Control | Gates |", "|---|---|---|",
+          f"| Pass | {c['pas']}/{n} | {gt['pas']}/{n} |",
+          f"| KC_ngoài (chính) | {c['kc']}/{n} | {gt['kc']}/{n} |", "",
+          f"- Hiệu gates − control: {sgn(100 * g['d'])} điểm; tốt hơn {g['tot']}, kém đi {g['kem']}, không đổi {g['bang']}",
+          f"- p (hoán dấu theo cụm, chính xác, {g['cl_act']}/{g['cl']} cụm có chênh) = {vn(g['p'], 4)}; "
+          f"KTC 95% [{sgn(100 * g['lo'])}; {sgn(100 * g['hi'])}]",
+          f"- Cổng 2 tĩnh ban đầu cảnh báo {g['g2_tinh']}/{n}; chạy trên code đúng trượt {g['g2_fail']}/{n}. "
+          f"Cổng 4 cảnh báo {g['g4_truoc']}/{n} trước sửa, {g['g4_cuoi']}/{n} trên bản cuối",
+          f"- Token sinh/sửa quan sát: control {tc}, gates {tg} (thiếu token {g['tok_miss'].get('gates', 0)} phiên); "
+          f"gates cao hơn {vn(100 * (tg / tc - 1), 0)}%",
+          f"- Giây chạy cổng (receipt máy chính): {vn(g['gate_s'], 2)}", "",
+          "## RQ4 · Hai lần sinh một lần so với bộ cổng (#102, sau khi xem số)", "",
+          f"- KC_ngoài: control {b2['C1']}/{n}; lượt sinh đầu của gates {b2['C2']}/{n}; chọn theo Pass {b2['B2']}/{n}; "
+          f"tốt nhất trong hai {b2['B2max']}/{n}; gates {b2['G']}/{n}; gates tốt hơn B2max ở {b2['tot_hon']} cặp",
+          f"- Token: hai lần sinh {b2['tok']['hai_lan_sinh']} ({vn(b2['tok']['hai_lan_sinh'] / 1e6)} triệu); "
+          f"gates {b2['tok']['gates_tong']} ({vn(b2['tok']['gates_tong'] / 1e6)} triệu)",
+          f"- `tinh.py --check` khớp `ket_qua.json`: {'có' if b2['same'] else 'KHÔNG'}", "",
+          "## RQ4 · BG-10 (phiếu P1, `work/WS1-hoang/bg10/phieu_p1.md`)", "",
+          "- Likert: " + ", ".join(f"{k} = {v}" for k, v in sorted(g["likert"].items())),
+          f"- Đồng ý dùng ẩn danh: {'có' if g['dong_y'] else 'KHÔNG'}", "",
+          "## Gói tối thiểu bộ kiểm chứng (CLI v0.3, chạy lại ngoại tuyến, `replay_result/summary.json`)", "",
+          f"- Cảnh báo tĩnh cổng 2: {g['cli']['g2']}/{g['cli']['n']}; cảnh báo cổng 4: {g['cli']['g4']}/{g['cli']['n']}; "
+          f"khớp số tham chiếu BG-09, không ID lệch: {'có' if g['cli']['khop'] else 'KHÔNG'}"]
     return "\n".join(L) + "\n"
 
 
@@ -255,8 +332,9 @@ def main():
     print(txt)
     if "--check" in sys.argv:
         ch8 = (HERE / "ch8.md").read_text(encoding="utf-8")
+        ch8 = "\n".join(l for l in ch8.splitlines() if not l.startswith("> **Ghi chú khi ghép"))  # ghi chú bị xoá khi ghép
         nums = set(re.findall(r"(?<![\w/`.-])[+−-]?\d+(?:,\d+)?%?(?:/\d+)?", ch8))
-        tab = txt + "".join(f" {n} " for n in ("38", "34", "0,05"))  # 38/34 cặp: giao thức BG-09; 0,05: ngưỡng
+        tab = txt + " 0,05 "  # 0,05: ngưỡng alpha của giao thức
         miss = sorted(n for n in nums if n not in tab and not re.fullmatch(r"\d{1,2}|20\d\d|\d{1,2}/12", n))
         print("Số trong ch8.md không có trong bảng số:", miss or "không")
         sys.exit(1 if miss else 0)

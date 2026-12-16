@@ -49,3 +49,31 @@ Sinh bởi `ch8_so.py`. Không sửa tay.
 | Pass | 2 | 36/45 | 34/45 | 4 | 2 |
 | KC | 1 | 20/45 | 23/45 | 1 | 4 |
 | KC | 2 | 22/45 | 19/45 | 5 | 2 |
+
+## RQ4 · BG-09 (38 cặp, chạy lại `work/WS6-viet/xac_nhan/analyze_final.py`)
+
+| Chỉ số | Control | Gates |
+|---|---|---|
+| Pass | 33/38 | 38/38 |
+| KC_ngoài (chính) | 15/38 | 24/38 |
+
+- Hiệu gates − control: +23,7 điểm; tốt hơn 9, kém đi 0, không đổi 29
+- p (hoán dấu theo cụm, chính xác, 7/13 cụm có chênh) = 0,0156; KTC 95% [+11,1; +36,8]
+- Cổng 2 tĩnh ban đầu cảnh báo 2/38; chạy trên code đúng trượt 6/38. Cổng 4 cảnh báo 15/38 trước sửa, 2/38 trên bản cuối
+- Token sinh/sửa quan sát: control 5539572, gates 9026788 (thiếu token 1 phiên); gates cao hơn 63%
+- Giây chạy cổng (receipt máy chính): 6814,42
+
+## RQ4 · Hai lần sinh một lần so với bộ cổng (#102, sau khi xem số)
+
+- KC_ngoài: control 15/38; lượt sinh đầu của gates 13/38; chọn theo Pass 15/38; tốt nhất trong hai 15/38; gates 24/38; gates tốt hơn B2max ở 9 cặp
+- Token: hai lần sinh 11431513 (11,4 triệu); gates 9026788 (9,0 triệu)
+- `tinh.py --check` khớp `ket_qua.json`: có
+
+## RQ4 · BG-10 (phiếu P1, `work/WS1-hoang/bg10/phieu_p1.md`)
+
+- Likert: L1 = 5, L2 = 5, L3 = 4, L4 = 5
+- Đồng ý dùng ẩn danh: có
+
+## Gói tối thiểu bộ kiểm chứng (CLI v0.3, chạy lại ngoại tuyến, `replay_result/summary.json`)
+
+- Cảnh báo tĩnh cổng 2: 2/38; cảnh báo cổng 4: 15/38; khớp số tham chiếu BG-09, không ID lệch: có
