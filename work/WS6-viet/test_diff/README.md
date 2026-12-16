@@ -1,0 +1,34 @@
+# BG-09 · So khác biệt test trước và sau sửa
+
+Trần Tuấn Việt (WS6), 16/12/2026. Kế hoạch và quy tắc gán nhãn **viết trước khi gán nhãn**, theo [quyết định #54](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/54#issuecomment-7741342509). AI ChatGPT hỗ trợ script, diff và đề xuất nhãn; Việt tự duyệt từng ca, ghi `duyet_boi`. Hạn tối 17/12.
+
+## Phạm vi và đầu vào
+
+Mô tả hậu nghiệm, không kiểm định, không suy nguyên nhân cải thiện của từng cổng. Chỉ dùng 38 cặp BG-09 đã khóa (loại đúng hai ID đã duyệt); chọn **tất cả** candidate gates có bản đầu khác bản cuối, dự kiến 21/38, đối chiếu đường sửa đã xác nhận bởi `xac_nhan/repair_paths.py` (dự kiến G2-only 6, G4-only 15, cả hai 0). Không thay giao thức, không chọn theo KC, không chạy runner/mutation/model.
+
+Đầu vào: lịch và hai bản prediction trong `xac_nhan/bg09/predictions/`, candidate đầu `candidates/<lô>-initial.jsonl` (riêng python-docx-b01: `initial/python-docx-b01/gates/resolved.predictions.jsonl`), cuối `candidates/<lô>-final-gates.jsonl`. So toàn bộ map path → nội dung trong trường files, kể cả thêm/xóa file; không so metadata hay thứ tự file. Script xuất unified diff từng ID, kèm hash hai map chuẩn hóa để tái lập. Đường sửa và delta KC ngoài mẫu lấy từ script `repair_paths.py` đọc receipt đã khóa; kiểm tập ID sửa và số 21 khớp. Delta là gates cuối trừ control, **không phải** trước/sau sửa của cùng candidate.
+
+## Codebook (đơn vị: một candidate; nhiều nhãn khi phù hợp)
+
+| Mã | Loại | Quy tắc |
+|---|---|---|
+| API | Nối framework/gọi API | Sửa import, binding, receiver, đường gọi, chữ ký API, cách lấy giá trị hoặc thực thi thao tác; nếu điều kiện kiểm giữ nguyên về nghĩa. Nếu là nhãn duy nhất thì ghi “chỉ API”. Không tự xếp sửa logic assertion vào API. |
+| FIXTURE | Fixture/dữ liệu chuẩn bị | Đổi cách tạo đối tượng, trạng thái ban đầu, mock, dữ liệu test hoặc thiết lập tiền điều kiện. Phân biệt giá trị đầu vào với giá trị mong đợi của assertion. |
+| ADD_ASSERT | Thêm assertion | Bổ sung điều kiện kiểm thực sự mới (không chỉ đổi cú pháp hoặc chuyển vị trí); ghi điều kiện mới. |
+| RISK_ASSERT | Đổi kỳ vọng / bỏ hoặc nới assertion | Đổi giá trị mong đợi, đối tượng/thuộc tính kiểm theo cách làm đổi nghĩa, bỏ điều kiện kiểm, giảm độ chặt, thay bằng kiểm yếu/tự so, bỏ qua bước hoặc nuốt lỗi có thể bỏ qua assertion. Ghi rõ assertion trước/sau, kể cả khi sửa là đúng. |
+| OTHER | Khác | Thay đổi không thuộc các loại trên; ghi rõ ví dụ (tổ chức lại, chú thích, logic khác). |
+
+Gán theo nội dung diff và ngữ nghĩa test, không theo số mutant diệt được. Mỗi nhãn cần căn cứ ở một hunk cụ thể. Có thể vừa ADD_ASSERT vừa RISK_ASSERT (thêm và bỏ điều kiện khác nhau), hoặc API/FIXTURE cùng các loại assertion. Không gọi “chỉ API” nếu có nhãn khác. Nếu không phân biệt được ngữ nghĩa, ghi rõ không chắc và yêu cầu Việt đối chiếu thủ công; không suy diễn là oracle yếu đi chỉ từ cú pháp.
+
+Đối với mọi ca RISK_ASSERT, đối chiếu kịch bản/Examples đúng instance, ghi nguồn cụ thể (file, dòng hoặc đoạn/Examples), kỳ vọng trước/sau và đánh giá `phu_hop`, `lech`, hoặc `chua_du_bang_chung`. Không suy rằng test mạnh hơn chỉ vì KC tăng; nếu không có kịch bản gốc trong repo thì ghi chưa đủ, cần Việt mở nguồn đã được phép. Các ca ngoài loại này ghi `khong_ap_dung`.
+
+## Quy trình và bảng đếm
+
+1. Commit README/codebook trước. Sinh diff toàn bộ 38, chọn 21 khác biệt, kiểm đúng tập đường sửa. Không sửa file dữ liệu gốc.
+2. AI đề xuất nhãn, căn cứ và đánh giá RISK_ASSERT từng ID; lưu riêng đề xuất, chưa có `duyet_boi`. Việt tự đọc diff và kịch bản, điền nhãn cuối, đánh giá cuối và `duyet_boi` cho từng ca. Không dùng AI thay duyệt; không điền sẵn tên người duyệt.
+3. Script đếm theo nhãn, đường G2-only/G4-only và delta (cải thiện/giữ nguyên; nếu có giảm ghi rõ), mẫu số từng nhóm; tổng nhãn có thể lớn hơn 21. Báo riêng "chỉ API", số RISK_ASSERT theo đánh giá kịch bản. Chỉ xuất bảng chính khi 21/21 ca có người duyệt và trường cuối hợp lệ. Không đổi nhãn dựa trên kết quả.
+4. Việt bổ sung 2–3 câu vào 6.2 cạnh đoạn đường sửa sau duyệt. Đây là *mô tả hậu nghiệm so diff*, chưa phải triển khai/đánh giá cổng 3 hay bằng chứng nhân quả.
+
+## Trạng thái
+
+Kế hoạch đã viết trước khi gán nhãn; chưa sinh diff, chưa có nhãn hay số đếm. Không chạy LLM thực nghiệm, runner, benchmark hoặc mutation. Chỉ sửa trong WS6 và PR riêng, không merge.
