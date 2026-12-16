@@ -114,7 +114,9 @@ Mỗi repo chạy 2 lượt trên bản sao sạch lấy từ git của DevEval:
 | BG-07 | [`khao_sat/ma_hoa_chu_de.md`](khao_sat/ma_hoa_chu_de.md): khung mã hoá chủ đề, 15 mã định trước, Bảng 1 đã điền; [`khao_sat/doi_chieu_as_is.md`](khao_sat/doi_chieu_as_is.md): đối chiếu hình AS-IS của Lưu (chuyển cho Lưu 11/12, issue #41) với TO-BE và bảng mã hoá; [`khao_sat/to_be.md`](khao_sat/to_be.md): TO-BE 4 cổng; [`khao_sat/cau_hoi_bo_sung.md`](khao_sat/cau_hoi_bo_sung.md): 7 câu nhờ Hoàng hỏi bổ sung | 07/12/2026; điền từ biên bản 11/12; mã hoá 12/12 | Mã hoá xong 12/12: AI đề xuất mã cho từng đơn vị, **Hào duyệt và sửa từng mã** (phụ lục, Bảng 2, 3); đối chiếu AS-IS xong (mục 3: không có điểm cần Lưu sửa), vòng IT/ST không vẽ; 7 câu bổ sung đã gửi Hoàng 12/12; ô ngưỡng chặn, ngoại lệ của TO-BE biên bản không nêu |
 | BG-15 | [`credit_hao.md`](credit_hao.md): vai trò CRediT và khai báo AI | 07/12/2026 | nháp, Hào sửa rồi gửi Duy |
 | BG-10 | [`pilot/`](pilot/README.md): phiếu đánh giá (Likert 4 ý, 3 câu mở), quy tắc chọn ca | 11/12/2026, duyệt 12/12 | phiếu và quy tắc đã duyệt (`8bfcb8e`, trước kết quả BG-09); chờ BG-09 và Hoàng quyết cách làm 15/12 (#47) |
-| BG-10 | [`bao_cao/ch6_bg10.md`](bao_cao/ch6_bg10.md): mục 6.4, đánh giá của P1 trên gói BG-10 | 14/12/2026, sửa 15/12 | khung; mục 6.4.2 đã điền (chép câu kết `ket_qua.md` mục 5); 6.4.3 có bản A (có phiếu) và bản B (dự phòng), chọn lúc 12:00 18/12 |
+| BG-10 | [`bao_cao/ch6_bg10.md`](bao_cao/ch6_bg10.md): mục 6.4, đánh giá của P1 trên gói BG-10 | 14/12/2026, sửa 15/12, 16/12 | 16/12: viết 6.4.3 và 6.4.5 từ phiếu P1 (`work/WS1-hoang/bg10/phieu_p1.md`), bỏ bản dự phòng; ch1 mục 1.6 chọn đoạn có phiếu |
+| BG-19 | [`bao_ve/`](bao_ve/README.md): 4 slide (bối cảnh, TO-BE, DevBench, BG-10) và lời nói | 16/12/2026 | nháp, chờ Hào đọc lại và tập nói |
+| BG-13 | [`arxiv/`](arxiv/README.md): phần tiếng Anh (bối cảnh công ty, DevBench, BG-10), khoảng 940 từ | 16/12/2026 | nháp, chờ Hào đọc lại; Hoàng ghép |
 
 **Chạy lại số của chương 6** (chỉ cần Python 3, từ gốc repo):
 
