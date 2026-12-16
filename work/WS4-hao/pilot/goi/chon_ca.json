@@ -1,0 +1,42 @@
+{
+  "nguon": "work/WS4-hao/pilot/goi/cap.tsv",
+  "nguon_sha256": "c01454e18515d1617498e4cb5e507d82ba66dfa51b0d5fe49d1938ea7ebca637",
+  "so_cap": 38,
+  "quy_tac": "work/WS4-hao/pilot/README.md (commit 8bfcb8e)",
+  "nhom": [
+    {
+      "nhom": "N1",
+      "dieu_kien": "gates đạt KC_ngoài, control không",
+      "cho_p1_thay": "cổng giúp",
+      "so_ca": 9,
+      "ca_chon": "python-docx/features/txt-font-props.feature:62",
+      "khoa_sha256": "1b27646c0059dd6ff4dd883e2100363457c580f31cdcf46998f529b758a4528a"
+    },
+    {
+      "nhom": "N2",
+      "dieu_kien": "control đạt KC_ngoài, gates không",
+      "cho_p1_thay": "cổng không giúp hoặc làm hại",
+      "so_ca": 0,
+      "ca_chon": null,
+      "khoa_sha256": null,
+      "ghi_chu": "không có ca"
+    },
+    {
+      "nhom": "N3",
+      "dieu_kien": "cả hai không đạt KC_ngoài, gates còn cảnh báo cổng 4",
+      "cho_p1_thay": "cổng báo đúng nhưng sửa chưa được",
+      "so_ca": 2,
+      "ca_chon": "python-docx/features/txt-parfmt-props.feature:118",
+      "khoa_sha256": "4a98f4b18e7d577f16453c8b2af433bb46b50959d4aab767b132f19e30f716bb"
+    },
+    {
+      "nhom": "N4",
+      "dieu_kien": "cảnh báo giả của cổng 4 theo hợp đồng scenario (giao thức BG-08 mục 5, định nghĩa 2; nhãn Việt đã duyệt)",
+      "cho_p1_thay": "cái giá của cổng 4",
+      "so_ca": null,
+      "ca_chon": null,
+      "khoa_sha256": null,
+      "ghi_chu": "chưa có nhãn hợp đồng scenario được duyệt: không xác định được nhóm"
+    }
+  ]
+}

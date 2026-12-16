@@ -2,6 +2,8 @@
 
 Người viết: Đỗ Việt Hoàng · Ngày: 07/12/2026 · Trạng thái repo lúc viết: `main` `4b0cca0`.
 
+**Cập nhật 13/12: nhóm nộp 19/12; hạn ở mục 4 theo lịch #54 (hạn cũ trong ngoặc); các hạn 20–27/12 cũ không còn dùng.**
+
 Từ 08/12, **Lê Hoàng Duy điều phối nhóm** thay Hoàng. Hoàng đi làm thủ tục xin chữ ký và dấu cho biên bản ghi nhận của bộ phận, vẫn trả lời tin nhắn nhưng chậm. **Máy chính vẫn chạy phần việc của Hoàng** trong thời gian này (mục 2). File này là nguồn việc chính của giai đoạn cuối: mỗi người tìm mã việc có tên mình ở mục 4 và làm như việc trong `TASK.md`.
 
 Cách dùng với Claude Code hoặc Codex: mở ở gốc repo, nói *"Đọc `BAN_GIAO.md`, làm việc BG-xx của tôi."* AI tự nạp `AGENTS.md`; mọi quy tắc cũ vẫn giữ.
@@ -76,26 +78,26 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 |---|---|---|---|---|---|---|
 | BG-01 | P0 | Chốt 4 RQ, sửa ở mọi nơi | Duy, Hiền | 09/12 | – | **Xong 09/12.** RQ4 Hoàng duyệt 07/12; related work (#28), `README.md` gốc và `PLAN.md` mục 5 (#31) đã sửa; 2 chỗ RQ4 cũ ở `work/WS1-hoang/m2/` ghi chú là bản cũ theo ý Hoàng (giữ nguyên bản đã trình bày) |
 | BG-02 | P0 | `EXPERIMENTS.md` ở gốc repo | Duy | 10/12 | – | **Xong 09/12.** `EXPERIMENTS.md` 28 dòng, `check_experiments.py` đạt; Duy đã đọc lại cột loại bằng chứng. Cập nhật 3 dòng BG-08, 09, 10 khi có kết quả |
-| BG-03 | P0 | Mục triết lý và phương pháp luận | Hiền | 11/12 | – | |
-| BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 11/12 | BG-02 | C1–C4 Hoàng chốt 07/12. Nháp xong 11/12 (`work/WS7-duy/dong_gop.md`, số kiểm bằng `dong_gop_so.py`); chờ Hoàng xem câu chữ |
+| BG-03 | P0 | Mục triết lý và phương pháp luận | Hiền | 11/12 | – | **Xong**, gộp #39 (12/12) |
+| BG-04 | P0 | Đóng góp C1–C4, bảng loại bằng chứng | Duy | 13/12 (cũ: 11/12) | BG-02 | **Xong 13/12**: #43 gộp (`work/WS7-duy/dong_gop.md`, số kiểm bằng `dong_gop_so.py`); Hoàng duyệt phần còn lại ở comment #43 (12/12) |
 | BG-05 | P0 | Một con số RQ1 chính thức | Hiền | 09/12 | – | Xong 08/12, gộp #28. Duy chạy lại `fail_causes.py`: 72/73 |
-| BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | |
-| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12). Bảng hiện trạng xong 11/12 (Lưu, #40). Hình AS-IS chuyển từ Hào sang Lưu 11/12 (issue #41), xong 11/12 (#44), chờ Hào đối chiếu. Còn: mã hoá chủ đề, TO-BE (Hào) |
-| BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | |
-| BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh 16/12, phân tích 20/12 | BG-08 gộp; máy chính chấm | |
-| BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | 23/12 | BG-09; Hoàng gửi gói và thu ý kiến | Hoàng chốt cách làm 07/12 |
-| BG-11 | P0 | Viết các chương báo cáo | theo mục 5 | nháp 20/12 | BG-01 đến BG-05 | |
-| BG-12 | P0 | Rà soát cách viết số liệu từng chương | Duy | 22/12 | BG-11 | |
-| BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | 26/12 | BG-11 | |
-| BG-14 | P0 | Làm sạch repo, Zenodo, tag | Lưu, Duy; Hoàng đăng Zenodo | 27/12 | – | |
-| BG-15 | P0 | Bảng đóng góp CRediT và khai báo AI | mỗi người; Duy gom | 24/12 | – | |
+| BG-06 | P0 | Từ khoá, chuỗi truy vấn, 8–12 bài mới, `refs.bib` | Hiền, Thuỳ Anh | 13/12 | – | **Xong 12/12**, gộp #42 (12 bài) |
+| BG-07 | P0 | Khảo sát hiện trạng, AS-IS/TO-BE | Hào, Lưu | 13/12 | Biên bản phỏng vấn của Hoàng | Hoàng đã phỏng vấn (09/12, một buổi chung; người phát triển công cụ trả lời về công cụ). Biên bản ẩn danh: `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (P1 đồng ý 09/12). Bảng hiện trạng xong 11/12 (Lưu, #40). Hình AS-IS chuyển từ Hào sang Lưu 11/12 (issue #41), xong 11/12 (#44), chờ Hào đối chiếu. Còn: mã hoá chủ đề, TO-BE (Hào) . Phần của Hào gộp #46 (đối chiếu AS-IS, #55); #41 chờ Hào đóng. Hoàng gửi P1 7 câu hỏi bổ sung 14/12 |
+| BG-08 | P0 | Giao thức lượt xác nhận cổng 2 và 4 | Việt, Duy | 11/12 | Hoàng duyệt | **Xong**, gộp #29 (09/12) |
+| BG-09 | P0 | Chạy lượt xác nhận và phân tích | Việt; Duy kiểm chứng | sinh xong tối 15/12; `ket_qua.md` muộn nhất trưa 17/12 (trong nửa ngày sau lô cuối chấm); script Duy 14/12, đối chiếu tối 17/12 (cũ: sinh 16/12, phân tích 20/12) | BG-08 gộp; máy chính chấm | **Xong 14/12.** `work/WS6-viet/xac_nhan/ket_qua.md` (#83): 38 cặp, KC_ngoài control 15/38, gates 24/38, hiệu +9/38, p = 0,0156, KTC [+11,1; +36,8] điểm; có báo động giả và chi phí. Duy đối chiếu độc lập: số chính khớp, cận trên KTC lệch ở thập phân thứ ba do thứ tự bootstrap (`work/WS7-duy/bg09/doi_chieu.md`, #82; `ket_qua.md` dẫn tới biên bản qua #84). Chờ Hoàng duyệt cuối |
+| BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | gói gửi P1 chiều 17/12; phiếu 10:00 18/12 (cũ: 23/12) | BG-09; Hoàng gửi gói và thu ý kiến | (Hoàng quyết 13/12) 12:00 18/12 chưa có phiếu thì báo cáo ghi BG-10 là kế hoạch duyệt trước (`8bfcb8e`); phiếu về muộn đưa vào bản arXiv. Chi tiết `work/WS1-hoang/bg10/quyet_dinh.md` (#63) |
+| BG-11 | P0 | Viết các chương báo cáo | theo mục 5 | nháp PR tối 15/12 (chương không phụ thuộc BG-09); sửa theo rà soát tối 17/12 (cũ: nháp 20/12) | BG-01 đến BG-05 | **Đang hoàn thiện (15/12):** ch1–ch7 đã có nháp trên `main` và PR; Lưu chuyển ghép LaTeX (`#92`, `ghep.py`). Đã sửa rà soát 14/12 + đánh giá lần 2: Việt (`#101`), Thuỳ Anh (`#103`), Duy (`#99`, đợt 15/12); chờ sửa nhỏ trước khi gộp: Hiền (`#104`), Hào (`#105`), Lưu (dãn dòng 1,5 + Hình 1.2), Hoàng (ch8 `#61`) |
+| BG-12 | P0 | Rà soát cách viết số liệu từng chương | Duy | vòng 1 từ 16/12; xong trước 12:00 18/12 (cũ: 22/12) | BG-11 | **Vòng 1 xong 15/12** (`work/WS7-duy/bg12/ra_soat_vong1.md`): rà ch1–ch7 + PR `#104`/`#105`, phát hiện thiếu ghép mục 5.1.5 (BG-17) và Phụ lục CRediT/AI vào `ghep.py`. Vòng cuối trước 12:00 18/12 (kèm ch8 và BG-10) |
+| BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | PR phần tiếng Anh tối 18/12; Hoàng nộp arXiv 19/12, cùng ngày nộp báo cáo (cũ: 21/12, 26/12) | BG-11 | Viết ở `work/WS<n>-<tên>/arxiv/<phần>.md` (xem #54). (Hoàng quyết 15/12) arXiv dời lên 19/12. **Đã có nháp:** Việt (`#97`, `#107`), Hiền (`#104`), Duy (`work/WS7-duy/arxiv/`, 15/12); chờ Thuỳ Anh, Hào, Lưu, Hoàng ghép |
+| BG-14 | P0 | Làm sạch repo, Zenodo, tag | Lưu, Duy; Hoàng đăng Zenodo | danh sách 16/12; repo công bố một commit tối 18/12; tag 18/12; DOI Zenodo 18/12 sau tag (cũ: 20/12, 27/12) | – | (Hoàng quyết 15/12) Repo này giữ riêng tư; Hoàng tạo repo công khai riêng để nộp từ bản một commit sạch. Danh sách của Lưu: `work/WS5-luu/bg14/` (#71). `make_tables.sh` của Duy (#100): 25/26 đạt trên `main` (chờ `#104` bỏ scipy và `#106` sort `cong4.py` để đạt 26/26) |
+| BG-15 | P0 | Bảng đóng góp CRediT và khai báo AI | mỗi người; Duy gom | gửi Duy và Duy gom 16/12 (cũ: 24/12) | – | **Bản gom 15/12** (`work/WS7-duy/credit.md`, `#100`; phụ lục báo cáo `bao_cao/phu_luc_credit_ai.md`): đủ 6/7 thành viên (Thuỳ Anh đã sửa 24/391 ở `#103`, Việt gộp `#97`/`#101`); chờ Hoàng tự ghi và cả nhóm xác nhận trong buổi họp |
 | BG-16 | P1 | Thống nhất 9 ca mã hoá lệch | Thuỳ Anh, Hiền | 12/12 | – | Xong 08/12, gộp #30. Kappa 0,632 trước, 1,000 sau thống nhất (cao do cách tính) |
-| BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 14/12 | – | Xong 08/12, gộp #30. Số nhóm khớp khi tính lại; số theo dự án của bài gốc (đọc từ Hình 3) chưa ai kiểm lại trên PDF |
+| BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 15/12 (kiểm trên PDF) (cũ: 14/12) | – | **Xong 13/12.** Gộp #30 (08/12): số nhóm khớp khi tính lại. Gộp #60 (13/12): Thuỳ Anh kiểm lại số theo dự án trên ảnh Hình 3 của PDF bài gốc (`work/WS3-thuyanh/kiem_hinh3.md`), khớp số đọc từ vector, chênh tối đa 0,3 điểm (python-docx Pass 87,9%, KC 56,0%; Algorand SDK Pass 78,2%, KC 45,7%) |
 | BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | Xong 08/12: **6/45** (`work/WS7-duy/bg18_quota.py`, 3 nguồn khớp); dòng 21/11 của `DECISIONS.md` ghi 4 là sai, đã đính chính; ghi ở `EXPERIMENTS.md` |
-| BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | khi có lịch | BG-11 | |
-| BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 15/12 | BG-06 | |
+| BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | PR tối 16/12; phần BG-09 và BG-10 tối 18/12 (cũ: khi có lịch) | BG-11 | **Đang gom (15/12):** đã có slide/lời nói của Lưu (`#89`/`#92`), Thuỳ Anh (`#98`/`#103`), Việt (`#97`/`#101`), Duy (`#100`), Hiền (`#104`); chờ Hào và phần BG-10 (18/12) |
+| BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 14/12 (cũ: 15/12) | BG-06 | |
 | BG-21 | P2 | ~~Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin~~ | Hào | – | – | bỏ 07/12: RF, DD thuộc NDA |
-| BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | Hoàng quyết sau BG-09 (khoảng 20/12) |
+| BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | **Hướng phát triển** (Hoàng quyết 13/12): không chạy trước khi nộp; nêu ở chương 7 (threats: chỉ một model) và chương 8 |
 | BG-23 | P0 | Ghi rõ công cụ BA là sản phẩm nội bộ của công ty hay dự án cá nhân | Hoàng | 10/12 | – | xong 07/12: sản phẩm của bộ phận (`DECISIONS.md`) |
 
 ### BG-01 · Chốt 4 RQ (Duy, Hiền)
@@ -326,11 +328,11 @@ Danh sách "đủ để nộp" của giảng viên, kèm mã việc. Duy đánh 
 
 - [ ] Báo cáo tiểu luận theo mẫu và bản thảo arXiv 10–12 trang (BG-11, BG-13)
 - [ ] 4 RQ thống nhất ở mọi nơi, có RQ về triển khai tại công ty, mỗi RQ có câu trả lời có số (BG-01, chương 8)
-- [ ] Mục triết lý khoa học; đóng góp C1–C4 gắn RQ và bằng chứng (BG-03, BG-04)
+- [x] Mục triết lý khoa học; đóng góp C1–C4 gắn RQ và bằng chứng (BG-03, BG-04)
 - [ ] Mỗi kết quả ghi loại bằng chứng; câu "KC tăng có ý nghĩa" đã sửa; số RQ1 thống nhất (BG-02, BG-05, BG-12)
-- [ ] Bảng từ khoá, chuỗi truy vấn, ≥ 8 bài bổ sung; `refs.bib` đủ (BG-06)
+- [x] Bảng từ khoá, chuỗi truy vấn, ≥ 8 bài bổ sung; `refs.bib` đủ (BG-06)
 - [ ] Số liệu hiện trạng tại bộ phận, hình AS-IS/TO-BE (BG-07)
-- [ ] Kết quả xác nhận bộ kiểm chứng trên dữ liệu chưa dùng (BG-08, BG-09)
+- [x] Kết quả xác nhận bộ kiểm chứng trên dữ liệu chưa dùng (BG-08, BG-09)
 - [ ] Pilot tại bộ phận kèm biên bản xác nhận, hoặc ghi rõ phạm vi mô phỏng (BG-10, biên bản của Hoàng)
 - [ ] Repo đã làm sạch tên công ty và công cụ; có `EXPERIMENTS.md`, DOI dữ liệu, tag (BG-02, BG-14)
 - [ ] Bảng đóng góp CRediT đúng phần việc từng người, có khai báo AI (BG-15)

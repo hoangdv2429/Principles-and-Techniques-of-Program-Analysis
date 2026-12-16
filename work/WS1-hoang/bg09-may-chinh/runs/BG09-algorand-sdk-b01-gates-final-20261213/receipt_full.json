@@ -1,0 +1,132 @@
+{
+ "schema": "bg09-full-receipt/1",
+ "request": {
+  "path": "work/WS6-viet/xac_nhan/bg09/requests/algorand-sdk-b01-gates-full.json",
+  "sha256": "cea54b9a51f897fc329b58daebefd252d391e677ae823d3dd35125fd62c88bb3"
+ },
+ "run_id": "BG09-algorand-sdk-b01-gates-final-20261213",
+ "batch": "algorand-sdk-b01",
+ "arm": "gates",
+ "project": "algorand-sdk",
+ "command": [
+  ".venv/bin/req2test",
+  "evaluate",
+  "--predictions",
+  "work/WS6-viet/xac_nhan/bg09/predictions/candidates/algorand-sdk-b01-final-gates.jsonl",
+  "--project",
+  "algorand-sdk",
+  "--instances",
+  "work/WS6-viet/xac_nhan/bg09/inputs/algorand-sdk-b01.effective.ids",
+  "--run-id",
+  "BG09-algorand-sdk-b01-gates-final-20261213",
+  "--workers",
+  "3",
+  "--metrics",
+  "all"
+ ],
+ "start_utc": "2026-12-13T06:35:28Z",
+ "end_utc": "2026-12-13T06:54:14Z",
+ "seconds": 1125.99,
+ "rc": 0,
+ "inputs_sha256_checked": {
+  "predictions": {
+   "expected": "a70cfffebf163ca8c28dc64000ec96f28824dcd86e0e99258df6801a24913ba4",
+   "actual": "a70cfffebf163ca8c28dc64000ec96f28824dcd86e0e99258df6801a24913ba4"
+  },
+  "ids": {
+   "expected": "27d60e407f242f3bb96cf26d5d50675977b99e5ad359a4ccf49a29988a2e72bf",
+   "actual": "27d60e407f242f3bb96cf26d5d50675977b99e5ad359a4ccf49a29988a2e72bf"
+  },
+  "sample": {
+   "expected": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef",
+   "actual": "79e714195a0b545374d39422136641f04bcdda7c1845bfa88bb301b2da20c6ef"
+  },
+  "pools": {
+   "expected": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152",
+   "actual": "c80c82b518f768da973cf745f99f4f4bd2a6f8c7475ccd48b3ab60b09c66c152"
+  },
+  "pool_sources": {
+   "expected": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e",
+   "actual": "469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "final_lock": {
+   "expected": "75d0988a65a46fc92c7a4384991a18d1d0a4773077ece3b3cbf5c1e42e9b0b4e",
+   "actual": "75d0988a65a46fc92c7a4384991a18d1d0a4773077ece3b3cbf5c1e42e9b0b4e"
+  }
+ },
+ "runtime_sha256": {
+  "predictions.norm.jsonl": "f72e6700c265244dedd6f471aaf2119ef0e3c894fcaf34b0a549442d6d79102a",
+  "full_receipt.py": "ffecfca6324f80acd664d0087e4d06d184cbf8a42e8e4b7aca9f1a7f00d404c6"
+ },
+ "instances": [
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:25",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 37,
+   "mutation_outcomes": {
+    "failed": 37
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:45",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": false,
+   "mutation_pairs": 44,
+   "mutation_outcomes": {
+    "failed": 40,
+    "passed": 4
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:290",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 38,
+   "mutation_outcomes": {
+    "failed": 38
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:238",
+   "outcome": "pass",
+   "passed": true,
+   "kill_complete_full_pool": true,
+   "mutation_pairs": 36,
+   "mutation_outcomes": {
+    "failed": 36
+   },
+   "pairs_in_S_i": 10,
+   "S_i_size": 10
+  }
+ ],
+ "mutation_pairs_total": 155,
+ "cost_machine_seconds": {
+  "gates_runs": [
+   {
+    "run_id": "BG09-algorand-sdk-b01-gates-after-g2-g2-20261212",
+    "seconds": 177.92
+   },
+   {
+    "run_id": "BG09-algorand-sdk-b01-gates-after-g2-g4-20261213",
+    "seconds": 614.71
+   },
+   {
+    "run_id": "BG09-algorand-sdk-b01-gates-initial-g2-20261212",
+    "seconds": 190.11
+   }
+  ],
+  "gates_total": 982.74,
+  "full": 1125.99
+ },
+ "note": "KC trong instances.jsonl là trên toàn bộ G_i. Chỉ số chính của giao thức dùng G_i trừ S_i; mutation.jsonl có outcome từng cặp để tính. Máy chính không tính chỉ số chính."
+}

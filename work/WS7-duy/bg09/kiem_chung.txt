@@ -1,0 +1,17 @@
+Khung: heldout 40, loại 2, mục tiêu 38 cặp
+Hash: pools c80c82b518f7 sample 79e714195a0b heldout 7a289a912b94
+Run final dùng: 16
+
+== Số chính (CHÍNH THỨC): 38/38 cặp ==
+  control  Pass 33/38  KC_ngoài 15/38  KC_toàn_G 15/38  recall_ngoài(TB trên 33 pass) 0.8235
+  gates    Pass 38/38  KC_ngoài 24/38  KC_toàn_G 24/38  recall_ngoài(TB trên 38 pass) 0.9705
+  Chênh theo cặp: +1=9  0=29  -1=0
+  Hiệu KC_ngoài (gates − control) = +0.2368  (+9/38)
+  Hoán dấu cụm feature (exact, 7/13 cụm khác 0): p = 0.015625
+  KTC 95% bootstrap cụm trong project: [+0.1111, +0.3667]
+  Kết luận theo luật viết trước: có bằng chứng cải thiện KC_ngoài
+  [algorand-sdk] n=18  KC_ngoài control 8 gates 12  Pass control 13 gates 18
+  [python-docx] n=20  KC_ngoài control 7 gates 12  Pass control 20 gates 20
+  Độ nhạy 40 cặp (2 ID loại tính 0 ở cả hai nhánh): hiệu = +0.2250
+
+Ghi work/WS7-duy/bg09/kiem_chung.json

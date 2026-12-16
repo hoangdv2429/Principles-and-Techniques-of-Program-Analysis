@@ -1,8 +1,8 @@
 # Chương 1 · Bối cảnh tại công ty và hiện trạng
 
-Người viết: Hào, Lưu (BAN_GIAO BG-11) · Nháp mục 1.1, 1.2, 1.6 ngày 09/12/2026; sửa theo biên bản phỏng vấn và câu chữ RQ4 mới, thêm mục 1.3 (theo bảng của Lưu), 1.4, 1.5 ngày 11/12/2026 · AI (Claude Code) soạn nháp theo yêu cầu của Hào, từ `DECISIONS.md` (07/12, 09/12 và 10/12/2026), `PLAN.md` mục 5, biên bản phỏng vấn ẩn danh `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (gọi tắt [B]), slide báo cáo tiến độ lần 1 (gọi tắt [S1]) và cấu trúc đầu ra của công cụ trong `results/`; Hào duyệt từng câu. Dàn ý và nguồn từng mục ở [`ch1_dan_y.md`](ch1_dan_y.md).
+Người viết: Hào, Lưu (BAN_GIAO BG-11) · Nháp mục 1.1, 1.2, 1.6 ngày 09/12/2026; sửa theo biên bản phỏng vấn và câu chữ RQ4 mới, thêm mục 1.3 (theo bảng của Lưu), 1.4, 1.5 ngày 11/12/2026; chèn chủ đề vào 1.4 ngày 12/12/2026; chia phần với Lưu, bỏ chữ mục 1.3, 1.4 cũ ngày 13/12/2026; sửa mục 1.5 theo vòng review UT code [H câu 3] và theo trả lời bổ sung [B §8 câu 1; H câu 2, 3] ngày 14/12/2026 · AI (Claude Code) soạn nháp theo yêu cầu của Hào, từ `DECISIONS.md` (07/12, 09/12 và 10/12/2026), `PLAN.md` mục 5, biên bản phỏng vấn ẩn danh `work/WS1-hoang/phong_van/bien_ban_phong_van.md` (gọi tắt [B]), slide báo cáo tiến độ lần 1 (gọi tắt [S1]) và cấu trúc đầu ra của công cụ trong `results/`; Hào duyệt từng câu. Dàn ý và nguồn từng mục ở [`ch1_dan_y.md`](ch1_dan_y.md).
 
-> **Ghi chú khi ghép (xoá khi ghép):** chưa chia phần với Lưu; hình AS-IS là của Lưu (`work/WS5-luu/hien_trang/as_is.md`, `DECISIONS.md` 11/12), chữ mục 1.4 đã đối chiếu với hình đó ([`doi_chieu_as_is.md`](../khao_sat/doi_chieu_as_is.md)); mục 1.3 viết từ bảng hiện trạng của Lưu (`work/WS5-luu/hien_trang/`, 11/12), Lưu có thể viết lại mục này. Chương này không có con số tự tính; các số ở mục 1.3–1.5 là câu trả lời ghi trong biên bản, chép nguyên, không suy thêm.
+> **Ghi chú khi ghép (xoá khi ghép):** chia phần với Lưu (Lưu đề xuất, Hào đồng ý 13/12/2026): **Lưu** giữ mục 1.3 và 1.4 (`work/WS5-luu/bao_cao/ch1_1.3.md`, `ch1_1.4.md`, thay hai mục này của bản nháp cũ); **Hào** giữ mục 1.1, 1.2, 1.5, 1.6 và đoạn sáu chủ đề trong mục 1.4. Đánh số theo Lưu: Bảng 1.1 (mục 1.3), Hình 1.1 và Bảng 1.2 (mục 1.4), Hình 1.2 là TO-BE (mục 1.5). Hào đã đối chiếu bản của Lưu với biên bản và `khao_sat/cau_hoi_bo_sung.md` (13/12): không có chỗ lệch. Chương này không có con số tự tính; các số ở mục 1.3–1.5 là câu trả lời ghi trong biên bản, chép nguyên, không suy thêm.
 
 ## 1.1 Bộ phận và công cụ BA tạo sinh
 
@@ -26,44 +26,59 @@ Mọi kết quả trong báo cáo là **đánh giá công cụ của bộ phận
 
 ## 1.3 Hiện trạng có số liệu
 
-Nhóm hỏi bộ phận bốn chỉ số hiện trạng. Bảng 1.x chép các câu trả lời từ biên bản [B §3], theo bảng hiện trạng của Lưu (`work/WS5-luu/hien_trang/bang_hien_trang.md`); số nào biên bản không có thì ghi "không có".
-
-*Bảng 1.x. Bốn chỉ số hiện trạng do bộ phận trả lời*
-
-| Chỉ số | Trả lời | Loại | Nguồn |
-|---|---|---|---|
-| Số dự án hoặc module đang dùng công cụ | 1 dự án nội bộ | có số | [B §3] |
-| Thời gian viết đặc tả UT | 3–8 ngày công cho mỗi UT | có số (khoảng) | [B §3; §2 câu 1] |
-| Thời gian viết UT code thủ công | tính bằng tuần, không có số cụ thể | không có số | [B §3] |
-| Tỷ lệ ca UT bị sửa khi review | khoảng 10% | ước lượng | [B §3; §2 câu 2] |
-| Lỗi lọt qua UT trong 3 tháng | chưa đo | chưa đo | [B §3] |
-
-Ba điểm cần đọc kèm bảng. Thứ nhất, công cụ mới dùng trên một dự án nội bộ phục vụ chính việc phát triển công cụ, chưa dùng cho dự án của khách hàng. Thứ hai, viết đặc tả UT tốn công: 3–8 ngày công cho mỗi UT, và theo câu trả lời về câu 1, mỗi màn hình tính theo tuần, màn hình quan trọng có thể tới cả tháng [B §2]. Biên bản không nói "mỗi UT" là một màn hình, một module hay một tài liệu đặc tả. Thứ ba, tỷ lệ sửa khi review là ước lượng của người được phỏng vấn (§3 ghi "khoảng 10%", câu 2 ghi "thường dưới 10%"), và bộ phận chưa đo lỗi lọt qua UT; lỗi lọt chỉ được mô tả định tính ở mục 1.4.
-
-Vì vậy, bảng này chỉ cho biết bộ phận thấy chi phí viết đặc tả UT ở mức nào; nó không đủ để tính mức tiết kiệm khi dùng công cụ.
+*Mục này dùng bản của Lưu: [`work/WS5-luu/bao_cao/ch1_1.3.md`](../../WS5-luu/bao_cao/ch1_1.3.md) (Bảng 1.1).*
 
 ## 1.4 Quy trình hiện tại (AS-IS)
 
-Nhóm phỏng vấn bộ phận một buổi trực tuyến khoảng 1 giờ ngày 09/12/2026. Biên bản là ghi chép của người phỏng vấn, đã ẩn danh; P1 đồng ý cho dùng nội dung [B §1]. Phần quy trình tài liệu lấy thêm từ mô tả khái quát mà nhóm đã trình bày ở báo cáo tiến độ lần 1, vì buổi phỏng vấn không đi lại các bước này [B §4].
+*Mục này dùng bản của Lưu: [`work/WS5-luu/bao_cao/ch1_1.4.md`](../../WS5-luu/bao_cao/ch1_1.4.md) (Hình 1.1, Bảng 1.2). Đoạn dưới đây là phần của Hào, chèn nguyên vào chỗ Lưu để trống ở cuối mục 1.4.*
 
-*Hình 1.x. Quy trình hiện tại (AS-IS)*: hình của Lưu, `work/WS5-luu/hien_trang/as_is.md` (BG-07, chuyển cho Lưu 11/12).
+Mã hoá chủ đề 27 đơn vị của biên bản ([`ma_hoa_chu_de.md`](../khao_sat/ma_hoa_chu_de.md), Bảng 3; mã do AI đề xuất, một người duyệt) cho sáu chủ đề:
 
-Ở bộ phận, tài liệu đi theo chuỗi RF (yêu cầu khách hàng) → BRD, SRS → thiết kế cơ bản → thiết kế chi tiết và đặc tả UT [S1 slide 3, 32], mỗi bước do một team phụ trách, và mỗi tài liệu qua vòng review của BA lead, trưởng nhóm (TL) và khách hàng [S1 slide 4; B §4]. Đặc tả UT và UT code do người làm kết hợp với AI viết, chia theo nhóm phát triển và theo giai đoạn; công cụ hỗ trợ là hệ thống quản lý công việc, kho mã nguồn và trợ lý lập trình AI [B §2 câu 1, §4]. Đặc tả UT được dùng như tài liệu để người đọc review: UT dùng để làm gì, luồng nghiệp vụ nào, hành vi nào cần kiểm [B §2 câu 4]. Công cụ BA tạo sinh viết được chuỗi tài liệu tới đặc tả UT nhưng chưa sinh code hay test [S1 slide 3, 32], và mới được dùng ở 1 dự án nội bộ của bộ phận [B §3].
+1. **Viết UT tốn công, chỉ có ước lượng:** tính bằng ngày công đến tuần cho mỗi màn hình, có khi cả tháng; người làm kết hợp với AI; không có số đo [B §2 câu 1, §3, §4].
+2. **Chất lượng UT được kiểm qua luồng review của người:** không có bước kiểm riêng; tỷ lệ sửa là ước lượng; nếu dùng bộ kiểm chứng thì TL chạy và kết quả đi theo luồng review cũ [B §2 câu 2, §3, §4, §5].
+3. **Lỗi lọt là ca biên và lệch nghiệp vụ, chưa đo** [B §2 câu 3, §3].
+4. **Chưa có tiêu chí tin test do AI sinh:** chỉ dựa vào chạy đạt và độ phủ; cả 4 cổng được xem là hữu ích [B §2 câu 5, §5].
+5. **Đưa vào quy trình phụ thuộc khách hàng và ưu tiên hiện tại:** khách hàng phải đồng ý quy trình mới; bộ phận ưu tiên làm được trước; chi phí token chưa ước tính [B §2 câu 6, §5, §6].
+6. **Công cụ trong quy trình hiện tại:** công cụ BA tạo sinh dùng ở 1 dự án nội bộ; đặc tả UT là tài liệu cho review [B §2 câu 4, §3, §4].
 
-Bốn điểm của hiện trạng liên quan trực tiếp tới đề tài:
-
-- **Không có bước kiểm riêng** đặc tả UT so với điều kiện nghiệm thu; việc này nằm trong từng vòng review [B §4].
-- **Bằng chứng để tin test** hiện chỉ là chạy đạt và độ phủ; bộ phận chưa đánh giá thế nào là một bộ UT chất lượng [B §2 câu 5].
-- **Lỗi lọt qua UT** thường là edge case và trường hợp kiểu fuzzy test bị bỏ sót, cùng lệch cách hiểu nghiệp vụ giữa các module; chúng được phát hiện ở IT, ST rồi bổ sung ngược vào UT [B §2 câu 3].
-- **Ưu tiên hiện tại** của bộ phận là làm cho quy trình chạy được trước, chưa tính tới đánh giá chất lượng đầu ra, vì bộ phận đang trong giai đoạn phát triển và chuyển đổi [B §6].
-
-*[Chèn chủ đề từ Bảng 3 của `ma_hoa_chu_de.md` khi Hào mã hoá xong.]*
+Chủ đề 1, 2, 5, 6 có trong hình AS-IS; chủ đề 3 (vòng IT/ST) không vẽ, chỉ nêu ở đây; chủ đề 4 là chỗ TO-BE thay đổi (mục 1.5) ([`doi_chieu_as_is.md`](../khao_sat/doi_chieu_as_is.md) mục 3).
 
 ## 1.5 Quy trình đề xuất (TO-BE)
 
-*Hình 1.y. Quy trình đề xuất (TO-BE) với bộ kiểm chứng 4 cổng*: xem `work/WS4-hao/khao_sat/to_be.md`.
+```mermaid
+flowchart LR
+    RF[RF<br/>yêu cầu khách hàng] --> BA[Công cụ BA tạo sinh<br/>BRD, SRS, BD, DD, đặc tả UT]
+    BA --> C1{Cổng 1<br/>đặc tả}
+    C1 -- ca đạt --> AG[Agent sinh test]
+    C1 -- gợi ý cho người review --> RVD
+    AG --> C2{Cổng 2<br/>nối}
+    C2 -- lỗi nối --> AG
+    C2 -- chạy được --> C3{Cổng 3<br/>assertion}
+    C3 -- cờ test bị chỉnh theo code --> RVC
+    C3 -- đạt --> C4{Cổng 4<br/>đạt → bắt lỗi}
+    C4 -- mutant sống --> RVC
+    C4 -- không cảnh báo --> RVC
 
-Quy trình đề xuất giữ nguyên chuỗi tài liệu và luồng review, và chèn bộ kiểm chứng 4 cổng giữa đặc tả UT và test do agent sinh: cổng 1 kiểm đặc tả, cổng 2 kiểm test có nối đúng framework và API, cổng 3 kiểm assertion có bị chỉnh theo code, cổng 4 kiểm test đạt có bắt được lỗi. Biên bản ghi ý kiến cho cả bộ kiểm chứng, không theo từng cổng: cả 4 cổng đều hữu ích để đánh giá chất lượng bộ UT đã sinh; TL là người chạy; kết quả đi ngược theo luồng review cũ BA → BA lead → TL → review với khách hàng; điều kiện để đưa vào quy trình là khách hàng đồng ý dùng quy trình sản xuất mới [B §5]. Buổi phỏng vấn không nêu ngưỡng chặn và cách xử lý ngoại lệ của từng cổng. Chi tiết từng cổng và kết quả đo ở chương 6.
+    subgraph RVD[Review tài liệu: đặc tả UT]
+        direction LR
+        BAr[BA] --> BAL[BA lead]
+        BAL --> TLd[TL]
+        TLd --> KHd[Review với khách hàng]
+    end
+    subgraph RVC[Review UT code]
+        direction LR
+        DEV[Dev bước DD] ~~~ TST[Tester]
+        TST ~~~ TLc[TL<br/>xem kết quả các cổng]
+        TLc ~~~ KHc[Khách hàng]
+    end
+    RVD --> AG
+    RVC --> NT[Đưa vào bộ test]
+```
+*Hình 1.2. Quy trình đề xuất (TO-BE) với bộ kiểm chứng 4 cổng*
+
+<!-- Khi ghép LaTeX: thay khối Mermaid trên bằng hình TikZ work/WS4-hao/bao_cao/hinh/to_be.tikz (cùng kiểu Hình 1.1; bảng chi tiết từng cổng ở work/WS4-hao/khao_sat/to_be.md). -->
+
+Quy trình đề xuất giữ nguyên chuỗi tài liệu và luồng review, và chèn bộ kiểm chứng 4 cổng giữa đặc tả UT và test do agent sinh: cổng 1 kiểm đặc tả, cổng 2 kiểm test có nối đúng framework và API, cổng 3 kiểm assertion có bị chỉnh theo code, cổng 4 kiểm test đạt có bắt được lỗi. Biên bản ghi ý kiến cho cả bộ kiểm chứng, không theo từng cổng: cả 4 cổng đều hữu ích để đánh giá chất lượng bộ UT đã sinh; TL là người chạy; kết quả đi ngược theo luồng review cũ BA → BA lead → TL → review với khách hàng; điều kiện để đưa vào quy trình là khách hàng đồng ý dùng quy trình sản xuất mới [B §5]. Trong AS-IS, UT code có vòng review riêng gồm dev của bước DD, tester, TL và khách hàng [H câu 3]. Vì vậy, trên Hình 1.2, kết quả cổng 1 (kiểm đặc tả UT, là tài liệu) đi theo vòng review tài liệu, còn kết quả cổng 2–4 (kiểm test, tức UT code) đi theo vòng review UT code. Cách chia này là nhóm đọc [B §5] cùng [H câu 3], đang chờ người được phỏng vấn xác nhận. Trả lời bổ sung ngày 14/12 làm rõ ba điểm. Người được phỏng vấn cho biết khi đặc tả có dấu hiệu chưa rõ hoặc có thể sai thì phải dừng lại để người đủ thẩm quyền đọc và duyệt; khi nguồn chuẩn không bị ảnh hưởng thì chỉ cần cảnh báo, vì đã có harness ngăn sai sót lan rộng [B §8 câu 1]. Nhóm áp dụng mức cảnh báo cho cổng 2–4. Với cổng 1, nhóm giữ mức gợi ý cho người review, chưa chặn (quyết định ngày 15/12), vì luật kiểm đặc tả hiện báo nhầm khoảng một phần ba số cảnh báo và chưa được đo ngoài mẫu (mục 6.1.6); chỉ chuyển sang chặn khi đo ngoài mẫu cho tỷ lệ báo nhầm thấp. Theo [H câu 3], cổng chạy tự động và TL xem kết quả; khi cổng báo sai hoặc người dùng không đồng ý, người phụ trách task thảo luận với team, kết luận và chịu trách nhiệm [H câu 2]. Hai ý sau là hiểu biết nội bộ của thành viên nhóm, không phải lời người được phỏng vấn. Chi tiết từng cổng và kết quả đo ở chương 6.
 
 ## 1.6 Phạm vi và giới hạn của bối cảnh
 
@@ -71,6 +86,12 @@ Quy trình đề xuất giữ nguyên chuỗi tài liệu và luồng review, v�
 
 **Khoảng cách giữa đầu vào thí nghiệm và tài liệu thật.** Kịch bản Gherkin có cấu trúc Given/When/Then; tài liệu RF thật của bộ phận có thể khác về định dạng và mức chi tiết. Nhóm không đối chiếu được hai loại (việc này đã bỏ vì cùng lý do bảo mật). Phần DevBench, với đầu vào là PRD dạng văn xuôi, chỉ thu hẹp một phần khoảng cách này. Chương 7 bàn thêm.
 
-**Phỏng vấn.** Chỉ có một buổi phỏng vấn chung với hai người, và nội dung về công cụ chủ yếu từ một người (P1, người phát triển chính công cụ); nhóm không phỏng vấn thêm. Biên bản là ghi chép của người phỏng vấn, không có câu trích nguyên văn; ngoài số dự án dùng công cụ, các số ở mục 1.3 là khoảng ước lượng hoặc đơn vị thô (ngày công, tuần), không phải số đo. Một người mã hoá chủ đề, nên không có số đồng thuận. Kết quả ở mục 1.3–1.5 mô tả cách bộ phận, qua P1, thấy quy trình, không khái quát cho cả bộ phận hay công ty.
+**Phỏng vấn.** Chỉ có một buổi phỏng vấn chung với hai người, và nội dung về công cụ chủ yếu từ một người (P1, người phát triển chính công cụ); nhóm không phỏng vấn thêm. Biên bản là ghi chép của người phỏng vấn, không có câu trích nguyên văn; ngoài số dự án dùng công cụ, các số ở mục 1.3 là khoảng ước lượng hoặc đơn vị thô (ngày công, tuần), không phải số đo. Mã chủ đề do AI đề xuất và một người duyệt, nên không có số đồng thuận. Kết quả ở mục 1.3–1.5 mô tả cách bộ phận, qua P1, thấy quy trình, không khái quát cho cả bộ phận hay công ty.
 
-**Đánh giá tại bộ phận.** Không có pilot trên module thật. Thay vào đó, người phát triển công cụ (P1) đánh giá gói kết quả của lượt xác nhận trên repo mã nguồn mở, và báo cáo gọi phần này là "đánh giá của người dùng bộ phận trên benchmark công khai". *[Kiểm khi chốt: biên bản ghi nhận của bộ phận đã có (09/12, `BAN_GIAO.md` mục 7) và gói BG-10 gửi cho P1 (`DECISIONS.md` 09/12). Câu này chỉ giữ khi P1 trả ý kiến về gói BG-10; nếu không thì thay bằng "đánh giá trên benchmark công khai, mô phỏng quy trình của công ty".]*
+**Nguồn [H].** Một số ý ở mục 1.3–1.5 (một câu về hiện trạng; ai chạy bộ kiểm chứng, xử lý ngoại lệ, vòng review theo cổng) dựa trên trả lời bổ sung của Hoàng, ghi là [H], không phải lời P1. Hoàng vừa là người phỏng vấn, vừa là nguồn [H], vừa viết luật UTQ-01 của công cụ, nên các ý [H] là hiểu biết nội bộ của một người có lợi ích gắn với kết quả, chưa được bộ phận xác nhận độc lập.
+
+> **Ghi chú khi ghép (xoá khi ghép):** đoạn "Đánh giá tại bộ phận" dưới đây chọn **một** trong hai bản, cùng bản đã chọn ở mục 6.4.3 (`ch6_bg10.md`): bản A nếu có phiếu của P1 lúc 12:00 T6 18/12/2026, không thì bản B (`work/WS1-hoang/bg10/quyet_dinh.md` mục 4).
+
+**Đánh giá tại bộ phận (bản A, có phiếu).** Không có pilot trên module thật. Thay vào đó, người phát triển công cụ (P1) đánh giá gói kết quả của lượt xác nhận trên repo mã nguồn mở (mục 6.4), và báo cáo gọi phần này là "đánh giá của người dùng bộ phận trên benchmark công khai". P1 vừa là người phát triển chính công cụ, vừa là người đánh giá duy nhất, nên đây là ý kiến chuyên gia có lợi ích gắn với công cụ, không phải xác nhận độc lập.
+
+**Đánh giá tại bộ phận (bản B, không có phiếu).** Không có pilot trên module thật. Đánh giá của người phát triển công cụ (P1) trên gói kết quả lượt xác nhận được thiết kế và duyệt trước khi có kết quả (mục 6.4), nhưng tại thời điểm nộp chưa có phiếu trả lời; báo cáo chỉ có đánh giá trên benchmark công khai, mô phỏng quy trình của công ty. Bộ phận đã ký biên bản xác nhận cho đề tài (09/12, `BAN_GIAO.md` mục 7).

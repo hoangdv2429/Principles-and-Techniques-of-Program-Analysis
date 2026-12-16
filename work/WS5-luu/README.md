@@ -11,8 +11,14 @@ Người làm: Ngô Văn Tấn Lưu · Nhánh: `ws5-luu` · Việc chi tiết: [
 | 4 | `junit_hao/`: số chính thức cho JUnit của Hào, so với bản đối chiếu của Hào | 30/11/2026 | xong; khớp 52/52 ca và độ phủ |
 | 5 | `m2/slides.pdf`, `m2/loi_noi.md` (slide và lời nói M2) | 21/11/2026 | xong |
 | BG-07 | `hien_trang/bang_hien_trang.md` (bảng 4 chỉ số hiện trạng từ biên bản phỏng vấn; xem `hien_trang/README.md`) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #40 |
-| BG-07 (issue #41) | `hien_trang/as_is.md` (hình AS-IS và bảng các bước, từ biên bản §4, §6 và slide báo cáo lần 1) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #44. Hào đối chiếu 12/12/2026: không có điểm cần sửa (`work/WS4-hao/khao_sat/doi_chieu_as_is.md` §3) |
+| BG-07 (issue #41) | `hien_trang/as_is.md` (hình AS-IS và bảng các bước, từ biên bản §4, §6 và slide báo cáo lần 1) | 11/12/2026 | Lưu đã duyệt 11/12/2026; gộp #44. Hào đối chiếu 12/12/2026: không có điểm cần sửa (`work/WS4-hao/khao_sat/doi_chieu_as_is.md` §3); 13/12/2026 sửa theo trả lời bổ sung của Hoàng (4 điểm chưa rõ: review tuần tự, tài liệu bị trả lại, review UT code, cách viết UT code). 14/12/2026 đối chiếu trả lời bổ sung của P1 (biên bản §8): không câu nào về hình, giữ nguyên; `bang_hien_trang.md`, mục 1.3 và slide 1 BG-19 sửa theo câu 5, 7 |
 | BG-11 chương 1 | `bao_cao/ch1_1.3.md` (mục 1.3 hiện trạng có số liệu), `bao_cao/ch1_1.4.md` (mục 1.4 AS-IS: hình, bảng các bước, điểm nguồn không nêu) | 12/12/2026 | nháp, thay mục 1.3 và 1.4 trong `work/WS4-hao/bao_cao/ch1.md` khi ghép |
+| BG-11 khung Word (#48) | `bao_cao/bao_cao.docx` (khung báo cáo, đủ đề mục chương 1–8 theo bảng BG-11), `mau/kiem_quy_cach.py` (kiểm quy cách tự động) | 13/12/2026 | khung xong; ghép chương từ 15/12. Cần mở bằng Word, cập nhật field để xem mục lục và ngắt trang |
+| BG-11 bản ghép LaTeX (#48) | `bao_cao/latex/` (`ghep.py` ghép markdown của cả nhóm bằng pandoc, ra `main.pdf`; danh sách chỗ lệch ở `gen/canh_bao.md`) | 14/12/2026 | bản ghép đầu, đủ chương 1–7 đã gộp, chương 8 và mục BG-10 để trống. Đổi từ Word sang LaTeX: Hoàng đồng ý 14/12. AI viết script và khung; Lưu kiểm PDF |
+| BG-14 (#48) | `bg14/README.md` (danh sách file còn tên và đề xuất dữ liệu tách sang Zenodo), `bg14/tim_ten.py`, `bg14/du_lieu_nang.py` và các file `.tsv` | 13/12/2026 | gửi Duy (hạn 16/12). Chỉ liệt kê, chưa sửa file gốc. AI viết script và soạn danh sách; Lưu duyệt. Thư mục `bg14/` là tài liệu nội bộ, loại khỏi bản công bố |
+| BG-10 (#54) | `bg10/tong_hop.md` (khung tổng hợp phiếu đánh giá của P1, chưa có số) | 14/12/2026 | khung xong, trễ so với hạn 14:00 14/12; Hào chép sang `work/WS4-hao/pilot/tong_hop.md`. Điền khi Hoàng chuyển phiếu (hạn phiếu 12:00 15/12). AI dựng khung theo `work/WS4-hao/pilot/phieu_danh_gia.md` và `work/WS1-hoang/bg10/quyet_dinh.md` mục 4; Lưu duyệt |
+| BG-19 (#54) | `bao_ve/slides.pptx` (3 slide: hiện trạng, AS-IS, dữ liệu nền DevBench), `bao_ve/loi_noi.md`, `bao_ve/make_slides.py` | 14/12/2026 | xong bản đầu, PR trước tối 16/12; Hoàng ghép. Số do script đọc từ `bao_cao/ch1_1.3.md`, `build_baseline.csv`, `junit_hao/so_sanh_ca_ut.csv`. AI viết script, vẽ hình, soạn nháp lời nói; Lưu duyệt |
+| BG-15 | `credit_luu.md` (vai trò CRediT và khai báo AI của Lưu) | 13/12/2026, cập nhật 14/12/2026 | gửi Duy (hạn 15/12). Còn 4 dòng "[cập nhật khi xong]" (ghép Word, tổng hợp phiếu BG-10, repo công bố BG-14, arXiv BG-13), báo Duy khi xong. AI soạn từ README, `DECISIONS.md` và lịch sử commit; Lưu duyệt |
 
 ## BG-11 · Chương 1, mục 1.3 và 1.4
 
@@ -119,12 +125,17 @@ Trang ví dụ là Chương 5, mục 5.1 "Dữ liệu nền DevBench". Trang nà
 
 ```bash
 python3 work/WS5-luu/mau/make_figure.py     # vẽ Hình 5.1 từ build_baseline.csv (cần xelatex, pdftoppm)
-python3 work/WS5-luu/mau/make_template.py   # sinh mau_bao_cao.docx, chỉ dùng thư viện chuẩn Python
+python3 work/WS5-luu/mau/make_template.py   # sinh mau_bao_cao.docx và bao_cao/bao_cao.docx, chỉ dùng thư viện chuẩn Python
+python3 work/WS5-luu/mau/kiem_quy_cach.py   # kiểm quy cách cả hai file; thoát mã 1 nếu có mục không đạt
+python3 work/WS5-luu/mau/xuat_pdf.py        # xuất bao_cao/bao_cao.pdf (cần LibreOffice), đã cập nhật mục lục
 ```
 
 - [`mau/make_template.py`](mau/make_template.py) ghép XML của file Word (styles, numbering, field) rồi nén thành `.docx`. Không cần cài `python-docx`.
 - [`mau/make_figure.py`](mau/make_figure.py) sinh [`mau/gen/hinh_do_phu.tex`](mau/gen/hinh_do_phu.tex) (TikZ, chữ Times New Roman 13), rồi xuất ra [`mau/hinh_do_phu.png`](mau/hinh_do_phu.png) ở 300 dpi.
 - Chạy lại cho ra file giống hệt từng byte (đã kiểm tra bằng md5).
+- Từ 13/12/2026 script sinh thêm `bao_cao/bao_cao.docx`: cùng style, bìa có tên đề tài (lấy từ `README.md` của repo), lời cam đoan, mục lục, danh mục bảng, hình, từ viết tắt, rồi chương 1–8 theo bảng `BAN_GIAO.md` BG-11. Mỗi chương có một đoạn ghi người viết và file nguồn, xoá khi ghép. Mục cấp 2 chỉ có ở chương đã có nháp (1, 2, 3, 5). `mau_bao_cao.docx` không đổi (cùng SHA-256 trước và sau khi sửa script).
+- [`mau/kiem_quy_cach.py`](mau/kiem_quy_cach.py) đọc XML trong `.docx` và kiểm: Times New Roman 13; dãn dòng 1,5; khổ A4 và lề 3,5 / 3 / 2,5 / 2,5 cm ở mọi section; số trang giữa chân trang; đề mục tối đa 4 cấp; có lời cam đoan; đầu đề bảng ở trên, hình ở dưới; số bảng, hình theo chương; tài liệu tham khảo dạng [n]. Đã thử trên một bản cố ý làm sai 4 chỗ (dãn dòng, lề trái, đề mục cấp 5, bảng thiếu đầu đề): script báo đủ 4 chỗ. Không kiểm được trích dẫn [x,y,z] trong thân bài và mục lục sau khi cập nhật field: phải mở Word xem.
+- [`mau/xuat_pdf.py`](mau/xuat_pdf.py) xuất PDF bằng LibreOffice (`brew install --cask libreoffice`) để xem bản ghép mà không cần Word. Chế độ headless không tự cập nhật mục lục, và Python đi kèm LibreOffice bị macOS chặn khi chạy riêng, nên script cài macro `m3_xuat_pdf.py` vào hồ sơ người dùng LibreOffice (`~/Library/Application Support/LibreOffice/4/user/Scripts/python/`) rồi để `soffice` chạy macro: cập nhật field và mục lục hai lượt, xuất PDF. File PDF không commit, chạy lại để có. Đã xem bản xuất ngày 13/12: bìa, lời cam đoan, mục lục đủ chương 1–8 và mục cấp 2, số trang La Mã ở phần đầu và số thường từ chương 1.
 
 ### Ghi chú
 
@@ -194,5 +205,7 @@ latexmk -xelatex slides.tex
 Claude Code đã giúp viết `Dockerfile`, `jacoco.init.gradle`, `run_in_container.sh`, `build.sh`, `parse_results.py`, slide M2 (`m2/make_data.py`, `m2/slides.tex`), bản nháp lời nói `m2/loi_noi.md` và README này. Người làm tự chạy lại `build.sh`, đọc log và kiểm tra bảng trước khi mở PR.
 
 Việc 3: Claude Code viết `mau/make_template.py`, `mau/make_figure.py`, nội dung mẫu (lời cam đoan, chữ ở trang ví dụ, danh mục tài liệu) và mục này của README. Người làm mở mẫu bằng Word để kiểm tra quy cách trước khi gộp.
+
+BG-11 khung Word (13/12/2026): Claude Code thêm phần sinh `bao_cao/bao_cao.docx` vào `mau/make_template.py`, viết `mau/kiem_quy_cach.py` và thử nó trên bản cố ý làm sai; tên chương và mục lấy từ `BAN_GIAO.md` BG-11 và các nháp chương đã có; viết `mau/xuat_pdf.py`. Lưu xem bản PDF và duyệt.
 
 Việc 4: Claude Code thêm biến `EXTRA_SRC`, `OUT_CSV`, `LOG_DIR` vào `build.sh`, viết `junit_hao/run.sh`, `parse_junit.py`, `so_sanh.py` và mục này của README. Người làm xem log và đối chiếu số trước khi mở PR.

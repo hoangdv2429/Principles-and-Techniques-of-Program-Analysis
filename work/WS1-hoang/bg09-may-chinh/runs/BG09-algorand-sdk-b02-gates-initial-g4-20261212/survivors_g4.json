@@ -1,0 +1,83 @@
+{
+ "schema": "bg09-g4-survivors/1",
+ "run_id": "BG09-algorand-sdk-b02-gates-initial-g4-20261212",
+ "receipt_sha256": "244876cc98c54d50c749f3259d799638c4665470ebf2bca3cf66ccf995981438",
+ "manifest_digest": "03b9f816320674247e319cf4e13d76f7833ee434fec7841c2db0a071686a4c52",
+ "note": "Chỉ mutant sống trong S_i (10 mutant đã khoá). Không có mutant ngoài mẫu.",
+ "instances": [
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:124",
+   "warning": true,
+   "survived": 2,
+   "survivors": [
+    {
+     "mutant_id": "3ab3886db95d08d9",
+     "file": "src/main/java/com/algorand/algosdk/v2/client/common/Response.java",
+     "start": [
+      41,
+      9
+     ],
+     "end": [
+      41,
+      23
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/main/java/com/algorand/algosdk/v2/client/common/Response.java:41\n+++ b/src/main/java/com/algorand/algosdk/v2/client/common/Response.java:41\n-return jsonStr;\n+return null;\n"
+    },
+    {
+     "mutant_id": "f085dc1f27fc17ff",
+     "file": "src/main/java/com/algorand/algosdk/v2/client/model/Transaction.java",
+     "start": [
+      69,
+      27
+     ],
+     "end": [
+      69,
+      28
+     ],
+     "operator": "NegateConditional",
+     "diff": "--- a/src/main/java/com/algorand/algosdk/v2/client/model/Transaction.java:69\n+++ b/src/main/java/com/algorand/algosdk/v2/client/model/Transaction.java:69\n-!=\n+==\n"
+    }
+   ]
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:219",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_paths.feature:204",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2algodclient_paths.feature:185",
+   "warning": false,
+   "survived": 0,
+   "survivors": []
+  },
+  {
+   "instance_id": "algorand-sdk/features/unit/v2indexerclient_responses.feature:15",
+   "warning": true,
+   "survived": 1,
+   "survivors": [
+    {
+     "mutant_id": "289f4d413f3ff19a",
+     "file": "src/main/java/com/algorand/algosdk/v2/client/model/Enums.java",
+     "start": [
+      236,
+      21
+     ],
+     "end": [
+      236,
+      29
+     ],
+     "operator": "ReturnValue",
+     "diff": "--- a/src/main/java/com/algorand/algosdk/v2/client/model/Enums.java:236\n+++ b/src/main/java/com/algorand/algosdk/v2/client/model/Enums.java:236\n-return t;\n+return null;\n"
+    }
+   ]
+  }
+ ]
+}

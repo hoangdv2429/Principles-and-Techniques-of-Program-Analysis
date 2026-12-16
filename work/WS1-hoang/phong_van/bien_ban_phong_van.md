@@ -59,3 +59,22 @@ Người phỏng vấn: Đỗ Việt Hoàng · Ngày phỏng vấn: 09/12/2026 �
 
 - Chỉ có **1 buổi, 2 người, nội dung về công cụ chủ yếu từ 1 người**. Báo cáo ghi đúng như vậy, không khái quát cho cả bộ phận.
 - Câu 1–6 đều có trả lời. Trong 4 số liệu: 3 có số (tỷ lệ sửa là ước lượng), 1 chưa đo. Bảng hiện trạng ghi đúng các trạng thái này, không ước đoán thêm (BAN_GIAO BG-07).
+
+## 8. Trả lời bổ sung của P1 (14/12)
+
+Nhóm gửi P1 7 câu hỏi bổ sung cùng tin 1 ngày 14/12 (`work/WS1-hoang/bg10/thu_p1.md`; danh sách câu hỏi do Hào gom ở `work/WS4-hao/khao_sat/cau_hoi_bo_sung.md`). **P1 trả lời câu 1, 5 và 7.** Hoàng chép lại, chỉ sửa lỗi gõ và viết đủ chữ viết tắt, không đổi ý. P1 đồng ý cho dùng câu trả lời ở dạng ẩn danh, như đã ghi trong tin 1.
+
+| # | Câu hỏi | Trả lời của P1 |
+|---|---|---|
+| 1 | Với mỗi cổng kiểm tra, khi nào nên chặn (không cho đi tiếp), khi nào chỉ cảnh báo? | Khi có dấu hiệu spec chưa rõ ràng hoặc có thể sai: bắt buộc phải dừng lại và có người đủ thẩm quyền đọc và duyệt. Khi source of truth không bị ảnh hưởng thì có thể chỉ cảnh báo, vì sẽ có harness ngăn chặn sai sót lan rộng. |
+| 5 | "3–8 ngày công cho mỗi UT": một UT ở đây là một màn hình, một module hay một tài liệu đặc tả UT? | Một UT cho một feature của module. |
+| 7 | Tỷ lệ ca UT bị sửa khi review là "khoảng 10%" hay "thường dưới 10%"? | Khoảng 10%. |
+
+**Câu 2, 3, 4 và 6 không phải lời P1.** Hoàng trả lời các câu này từ hiểu biết nội bộ (nguồn [H]), ghi riêng ở `tra_loi_bo_sung_H_14-12.md`. Không trích các câu đó như lời người được phỏng vấn.
+
+Ghi chú cho người dùng biên bản (Hào, Lưu):
+- Câu 5 trả lời điểm chưa rõ số 1 trong ch1 mục 1.3: đơn vị của "3–8 ngày công cho mỗi UT" là **một UT cho một feature của module** [B §8 câu 5].
+- Câu 7 chốt điểm chưa rõ số 3: giữ "**khoảng 10%**" (vẫn là ước lượng) [B §8 câu 7]. Câu "thường dưới 10% sau khi review với khách hàng" ở §2 câu 2 giữ nguyên trong biên bản như lời nói trong buổi phỏng vấn.
+- Câu 1 điền ô "ngưỡng chặn" của TO-BE (`work/WS4-hao/khao_sat/to_be.md`): chặn và cần người có thẩm quyền duyệt khi đặc tả có thể sai; chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1].
+- Vẫn là ý kiến của một người (P1), không đại diện cho cả bộ phận (§7).
+

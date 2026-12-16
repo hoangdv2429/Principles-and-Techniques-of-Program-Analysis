@@ -25,3 +25,7 @@ Danh mục này chỉ ghi sản phẩm của lượt rà soát hiện tại, kh�
 - Bộ sản phẩm, nguồn dữ liệu, cách chạy lại và khai báo AI: [xac_nhan/README.md](xac_nhan/README.md).
 - [Giao thức chờ Hoàng duyệt](xac_nhan/giao_thuc.md), [pipeline và tái lập](xac_nhan/HUONG_DAN.md).
 - Đã kiểm dữ liệu cũ, chọn 40 instance chưa dùng theo ID và khóa mẫu mutant từ metadata kit. Chỉ kiểm ngoại tuyến, chưa sinh test hay tiêu hạn mức model thí nghiệm. Chưa thực hiện BG-09; cần Hoàng duyệt và merge main.
+
+## BG-09 và nháp bàn giao 14/12/2026
+
+Kết quả và tái lập: [ket_qua.md](xac_nhan/ket_qua.md), [analyze_final.py](xac_nhan/analyze_final.py). Việt chạy lại với export local; Duy kiểm độc lập. Nháp [BG-11](bao_cao/README.md), [BG-15](bg15_credit.md), [BG-19](bao_ve/README.md), [BG-13](arxiv/README.md) do ChatGPT hỗ trợ soạn từ nguồn repo, chờ Việt duyệt và BG-12. Không chạy thêm benchmark. BG-10 chờ gói Hào.

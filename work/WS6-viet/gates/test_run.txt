@@ -1,0 +1,20 @@
+test_bad_config_fails_before_execution (test_gates.GatesTest.test_bad_config_fails_before_execution) ... ok
+test_baseline_failure (test_gates.GatesTest.test_baseline_failure) ... ok
+test_baseline_infrastructure_is_unknown (test_gates.GatesTest.test_baseline_infrastructure_is_unknown) ... ok
+test_cli_report_and_no_overwrite (test_gates.GatesTest.test_cli_report_and_no_overwrite) ... ok
+test_default_offline (test_gates.GatesTest.test_default_offline) ... ok
+test_framework_and_threshold (test_gates.GatesTest.test_framework_and_threshold) ... ok
+test_mutant_warning (test_gates.GatesTest.test_mutant_warning) ... ok
+test_no_warning (test_gates.GatesTest.test_no_warning) ... ok
+test_real_subprocess_protocol_synthetic (test_gates.GatesTest.test_real_subprocess_protocol_synthetic) ... ok
+test_receipt_cli_round_trip (test_gates.GatesTest.test_receipt_cli_round_trip) ... ok
+test_receipt_missing_is_unknown (test_gates.GatesTest.test_receipt_missing_is_unknown) ... ok
+test_receipt_rejects_changed_test (test_gates.GatesTest.test_receipt_rejects_changed_test) ... ok
+test_receipt_rejects_nonpassing_baseline_with_outcomes (test_gates.GatesTest.test_receipt_rejects_nonpassing_baseline_with_outcomes) ... ok
+test_sample (test_gates.GatesTest.test_sample) ... ok
+test_unknown (test_gates.GatesTest.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.920s
+
+OK

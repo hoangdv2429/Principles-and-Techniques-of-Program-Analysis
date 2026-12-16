@@ -1,0 +1,183 @@
+\chapter{Công trình liên quan và khoảng trống}\label{cuxf4ng-truxecnh-liuxean-quan-vuxe0-khoux1ea3ng-trux1ed1ng}
+
+Chương này trình bày bốn mảng nghiên cứu mà đề tài dựa vào. Mỗi mảng kết thúc bằng một khoảng trống nghiên cứu mà một câu hỏi nghiên cứu (RQ) của đề tài hướng tới.
+
+\section{Cách tìm và chọn tài liệu}\label{cuxe1ch-tuxecm-vuxe0-chux1ecdn-tuxe0i-liux1ec7u}
+
+Quy trình tìm kiếm sử dụng năm nhóm từ khoá (Bảng 2.1) và sáu chuỗi truy vấn trên arXiv ngày 10/12/2026, thu được 1.046 kết quả thô. Sau khi gộp và loại trùng theo mã arXiv, còn 527 bản ghi. Tiêu chí nhận/loại được xác định trước khi sàng lọc: nghiên cứu phải đáp ứng đủ bốn điều kiện nhận (bảo đảm yêu cầu về thời gian xuất bản, mức liên quan, khả năng nối với ít nhất một RQ và không trùng với các tài liệu đã có) và bị loại nếu chỉ là preprint, không liên quan đến sinh test/oracle, chỉ sửa/đọc/tóm tắt test, nằm ngoài phạm vi hoặc trùng hướng với công trình đã có. Kết quả sàng lọc lần lượt còn 222 bản ghi sau bước đọc tiêu đề và 149 bản ghi sau bước đọc tóm tắt. Tiếp theo, 20 ứng viên sát nhất được kiểm tra bản đăng; 10 công trình có bản đăng và 2 công trình được chọn bổ sung cho hai khoảng trống còn lại. Cùng với 7 tài liệu bắt buộc và 3 công trình chọn theo khoảng trống (tra cứu Crossref, 08--10/12/2026), bộ tài liệu bổ sung gồm 12 công trình; quy trình chi tiết ở \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}bg06\_\allowbreak{}tim\_\allowbreak{}kiem.\allowbreak{}md}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Năm nhóm từ khoá dùng cho chuỗi truy vấn.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhóm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Khái niệm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Từ khoá tiếng Anh
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhóm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Khái niệm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Từ khoá tiếng Anh
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. Bài toán & Từ yêu cầu/đặc tả sinh test; BDD/Gherkin & \texttt{test generation}, \texttt{test case generation}, \texttt{requirement}, \texttt{specification}, \texttt{Gherkin}, \texttt{BDD}, \texttt{acceptance test} \\
+2. Tác tử & LLM agent sinh test, chạy được code, tự sửa & \texttt{LLM}, \texttt{large language model}, \texttt{agent}, \texttt{code agent}, \texttt{tool use}, \texttt{execution feedback}, \texttt{repair} \\
+3. Oracle & Oracle/assertion, hành vi mong đợi so với thực tế & \texttt{test oracle}, \texttt{oracle problem}, \texttt{assertion generation}, \texttt{expected behavior}, \texttt{oracle classification} \\
+4. Đo chất lượng & Mutation, coverage, phát hiện lỗi, benchmark & \texttt{mutation testing}, \texttt{mutation score}, \texttt{kill}, \texttt{fault detection}, \texttt{coverage}, \texttt{benchmark}, \texttt{Pass@1} \\
+5. Công nghiệp & Triển khai, chi phí, người dùng & \texttt{industrial}, \texttt{industry}, \texttt{deployment}, \texttt{adoption}, \texttt{cost}, \texttt{developer study} \\
+\end{longtable}
+
+\textbf{Quy trình sàng lọc tài liệu.} Nguồn 1: 7 tài liệu bắt buộc → giữ 7. Nguồn 2: chọn theo khoảng trống (Crossref) 4 → loại 1 preprint → giữ 3. Nguồn 3: arXiv 6 truy vấn → 1.046 kết quả thô → 527 bản ghi duy nhất → 222 sau bước đọc tiêu đề → 149 sau bước đọc tóm tắt → 20 ứng viên kiểm tra bản đăng → 10 có bản đăng → chọn bổ sung 2. \textbf{Tổng giữ lại: 12 công trình (7 + 3 + 2).} Các truy vấn chỉ chạy được trên arXiv và Crossref do nhóm không có quyền truy cập Scopus, IEEE Xplore và ACM Digital Library; hạn chế này được nêu ở cuối chương.
+
+\section{Thông tin mà bộ sinh test được tiếp cận (RQ2)}\label{thuxf4ng-tin-muxe0-bux1ed9-sinh-test-ux111ux1b0ux1ee3c-tiux1ebfp-cux1eadn-rq2}
+
+Tổng quan của Liang và cộng sự \cite{liang2026llmtestgen} trên 95 nguồn phân loại nghiên cứu sinh test bằng mô hình ngôn ngữ lớn theo bốn chiều: mục tiêu kiểm thử, thông tin mô hình được tiếp cận khi sinh, cơ chế sinh và bằng chứng chất lượng. Hai nhận xét của tổng quan này là cơ sở cho đề tài. Thứ nhất, các loại bằng chứng không thể thay thế cho nhau: một test chạy được, có độ phủ cao hoặc khớp với bản cài đặt tham chiếu vẫn chưa chứng minh oracle đúng với yêu cầu. Thứ hai, khi bộ sinh được xem mã nguồn, nó có thể chép hành vi của mã nguồn, kể cả hành vi sai, vào oracle.
+
+Phần lớn nghiên cứu sinh unit test cho phép bộ sinh xem mã nguồn. Walczak và cộng sự \cite{walczak2026impact} cho thấy việc bổ sung docstring cải thiện độ đủ của test rõ hơn so với việc thêm toàn bộ phần cài đặt; chain-of-thought đạt tới 96,3\% branch coverage nhưng mutation score trung bình chỉ 57\%. MuTAP \cite{dakhel2024effective} đưa các mutant còn sống vào prompt để sinh test diệt chúng. A3Test \cite{alagarsamy2024a3test} bổ sung kiến thức về assertion và kiểm tra chữ ký test, làm số test đúng tăng 147\% so với AthenaTest. Cả ba công trình đều giả định mã nguồn là đầu vào sẵn có và đúng.
+
+Hai nghiên cứu gần đây loại bỏ giả định mã nguồn đúng. Huang và cộng sự \cite{huang2026incorrect} so sánh năm kiểu prompt trên 11 mô hình; so với mô tả kèm mã nguồn sai, mô tả kèm mã nguồn đúng làm độ chính xác của test cao hơn 57\%, độ phủ cao hơn 12\% và tỷ lệ phát hiện lỗi cao hơn 24\%. Zhao và cộng sự \cite{zhao2026misguidance} định nghĩa lại ``test bị dẫn sai'' là test đạt trên bản lỗi nhưng hỏng trên bản đã sửa; trên 318 phương thức lỗi của Defects4J, việc đưa mã nguồn lỗi thay cho bản đã sửa làm số test bị dẫn sai tăng từ 16,46 lên 137,69. Cách khắc phục mà nhóm tác giả đề xuất là thay mã nguồn bằng docstring đặc tả do LLM sinh.
+
+\textbf{Khoảng trống → RQ2.} Các công trình trên sinh unit test cho từng hàm, với đầu vào là đề bài hoặc một phương thức kèm ngữ cảnh lớp. Trong phạm vi các công trình đã khảo sát, chưa có nghiên cứu nào đo cùng hiện tượng khi tác tử làm việc trên toàn kho mã, có thể thực thi mã trong lúc sinh và lấy kết quả mong đợi từ kịch bản yêu cầu. RQ2 đặt câu hỏi: khi cho tác tử thấy mã nguồn, khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi như thế nào, kể cả khi mã nguồn đã được cài lỗi?
+
+\section{Sinh test và đặc tả kiểm thử từ yêu cầu (RQ1)}\label{sinh-test-vuxe0-ux111ux1eb7c-tux1ea3-kiux1ec3m-thux1eed-tux1eeb-yuxeau-cux1ea7u-rq1}
+
+Sinh test từ yêu cầu ngôn ngữ tự nhiên là hướng nghiên cứu lâu đời. Ánh xạ hệ thống của Navarro và Ibarra \cite{navarro2026automatic} trên 61 nghiên cứu (2004--2024) cho thấy đầu vào chủ yếu là yêu cầu viết tự do và mức độ tự động hoá phần lớn chỉ ở mức trung bình; chỉ số được báo cáo nhiều nhất là precision, thường được định nghĩa là tỷ lệ test đúng cú pháp; mutation score chỉ xuất hiện ở 6 nghiên cứu. Trước thời kỳ LLM, CiRA \cite{fischbach2023automatic} trích các câu điều kiện trong yêu cầu để sinh tập test nghiệm thu tối thiểu, đạt 71,8\% trong 578 test viết tay tại ba đối tác công nghiệp. Alagarsamy và cộng sự \cite{alagarsamy2025enhancing} tinh chỉnh GPT-3.5 để sinh test từ văn bản yêu cầu, đạt 67,09\% mức khớp yêu cầu và 61,7\% code coverage, nhưng không đánh giá khả năng diệt mutant.
+
+BDD biểu diễn yêu cầu dưới dạng kịch bản Given--When--Then. Binamungu và Maro \cite{binamungu2023bdd} chỉ ra rằng trong 166 nghiên cứu còn thiếu các thước đo chất lượng cho đặc tả BDD và ít nghiên cứu có góc nhìn công nghiệp. Hassani và cộng sự \cite{hassani2026law} cho 10 người đánh giá 60 kịch bản Gherkin do LLM sinh; điểm đánh giá cao nhưng vẫn tồn tại thiếu sót, chi tiết bịa đặt và ý định lẫn lộn. Ferreira và cộng sự \cite{ferreira2025acceptance} xây dựng chuỗi hoàn chỉnh trong công nghiệp, từ user story đến Gherkin rồi sinh script Cypress; 60\% test phản ánh đúng kịch bản ngay từ đầu và 92\% sau khi bổ sung ngữ cảnh hoặc sửa chữa nhỏ.
+
+Một hướng tiếp cận khác là sinh đặc tả kiểm thử thay vì mã kiểm thử. Milchevski và cộng sự \cite{milchevski2025multistep} xây dựng trợ lý sinh đặc tả kiểm thử mức hệ thống trong ngành ô tô, đi qua các sản phẩm trung gian tương tự quy trình của kỹ sư kiểm thử. Trong phạm vi các công trình đã khảo sát, Req2Test-Bench \cite{qi2026req2test} là công trình duy nhất trong mảng này đánh giá test sinh từ yêu cầu bằng khả năng phát hiện lỗi: 5.086 instance từ các artefact BDD của 8 dự án mã nguồn mở; cấu hình tốt nhất đạt 82,8\% pass nhưng chỉ 33,8\% kill-complete. DevEval \cite{li2024deveval} mở rộng đánh giá sang toàn bộ vòng đời phát triển. Ở cấp độ oracle, Ma và Eisty \cite{ma2026requirements} sinh mã oracle Java trực tiếp từ yêu cầu nghiệp vụ viết tay cho 10 lỗi thật của Defects4J Lang mà không cho mô hình xem mã nguồn hay các cặp vào--ra mẫu; oracle sinh ra khớp với yêu cầu cao hơn so với hành vi của hệ thống đang kiểm, độ chính xác dao động mạnh theo lỗi và theo mô hình, còn quan hệ với mức độ kỹ thuật hay độ mơ hồ của yêu cầu chưa rõ (nghiên cứu thí điểm, preprint).
+
+\textbf{Khoảng trống → RQ1.} Trong phạm vi các công trình đã khảo sát, ngoài Req2Test-Bench, test và đặc tả sinh từ yêu cầu chủ yếu được đánh giá bằng độ đúng cú pháp, độ giống với tài liệu có sẵn hoặc cảm nhận của người dùng; khi test trượt, nguyên nhân mới chỉ được phân loại thô \cite{ferreira2025acceptance}. RQ1 đặt câu hỏi: khi đặc tả được chuyển thành test chạy được, test đạt điều kiện nghiệm thu đến đâu và trượt ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle?
+
+\section{Đo chất lượng của test (RQ3)}\label{ux111o-chux1ea5t-lux1b0ux1ee3ng-cux1ee7a-test-rq3}
+
+Độ phủ cho biết mã nguồn đã được thực thi nhưng không cho biết kết quả đã được kiểm tra. Schwartz và cộng sự \cite{schwartz2018investigating} chạy bộ test của lập trình viên có độ phủ câu lệnh từ 80\% trở lên trên 163.919 mutant của 10 chương trình Java và nhận thấy tỷ lệ diệt mutant khác biệt rõ theo loại lỗi; các loại lỗi khó diệt chủ yếu làm sai trạng thái bên trong bằng một giá trị sai, do đó oracle phải đủ mạnh. Zhu và cộng sự \cite{zhu2021kill} tiếp cận từ phía mã nguồn sản phẩm: các chỉ số về khả năng quan sát, đặc biệt là việc test có gọi trực tiếp phương thức hay không, tương quan với mutation score mạnh hơn các chỉ số chất lượng mã nguồn thông thường. Ba và cộng sự \cite{ba2026metamorphic} đề xuất Metamorphic Coverage, nhạy hơn line coverage 4 lần và rẻ hơn mutation testing 359 lần.
+
+Đối với test do LLM sinh, Zhao và cộng sự \cite{zhao2026coverage} lặp lại hai nghiên cứu kinh điển trên hơn 100.000 test của 11 LLM cho Defects4J. Khi mã nguồn đưa vào là bản đúng và so sánh giữa các mô hình, độ phủ và raw mutation score tương quan từ vừa đến mạnh với tỷ lệ phát hiện lỗi thật; trong cùng một mô hình, tương quan yếu; khi mã nguồn có lỗi, độ phủ không còn cho biết test có phát hiện được lỗi đó hay không. Tổng quan của Papadakis và cộng sự \cite{papadakis2019mutation} trên hơn 400 nghiên cứu đưa ra bảy điểm thực hành tốt khi sử dụng mutation trong thí nghiệm có kiểm soát, trong đó có việc giải thích lựa chọn toán tử và nêu rõ có dựa vào giả định chương trình sạch hay không.
+
+\textbf{Khoảng trống → RQ3.} Quan hệ giữa độ phủ và khả năng diệt mutant đã được nghiên cứu đối với test do người viết và test do LLM sinh từ mã nguồn, nhưng chưa được nghiên cứu đối với test do tác tử sinh từ kịch bản yêu cầu mà không thấy phần cài đặt. RQ3 đặt câu hỏi: trong các test đã chạy đạt, Pass và độ phủ có dự báo được KillComplete hay không?
+
+\section{Đặc tả UT và triển khai trong công nghiệp (RQ4)}\label{ux111ux1eb7c-tux1ea3-ut-vuxe0-triux1ec3n-khai-trong-cuxf4ng-nghiux1ec7p-rq4}
+
+Các công cụ sinh đặc tả và test đã được áp dụng trong thực tế: Milchevski và cộng sự \cite{milchevski2025multistep}, Ferreira và cộng sự \cite{ferreira2025acceptance} và CiRA \cite{fischbach2023automatic}. Điểm đáng chú ý là cách các công trình đánh giá kết quả sinh ra. Milchevski và cộng sự so sánh đặc tả với tài liệu lịch sử bằng ROUGE-L, BERTScore và điểm do LLM chấm, sau đó phỏng vấn 10 kỹ sư; người dùng ước lượng tiết kiệm 30--40\% thời gian nhưng đây là ước lượng chủ quan. Ferreira và cộng sự đối chiếu thủ công từng test case với Gherkin, báo cáo chi phí 0,12 € mỗi script và phỏng vấn 16 lập trình viên; chỉ một test trượt tình cờ mới phát hiện lỗi thật. CiRA đánh giá bằng tỷ lệ test sinh ra được giữ lại trong bộ test viết tay.
+
+Ở quy mô công nghiệp, các báo cáo từ Meta cho thấy LLM đã được sử dụng để cải thiện bộ test thực tế. TestGen-LLM \cite{alshahwan2024testgen} sinh test bổ sung cho bộ test của lập trình viên rồi lọc theo các tiêu chí đo được: 75\% test build được, 57\% pass ổn định, 25\% tăng coverage và 73\% đề xuất được nhận vào production. ACH \cite{harman2025mutation} sinh một số ít mutant nhắm vào lỗi chưa bị phát hiện rồi sinh test để diệt chúng; áp dụng trên 10.795 lớp Kotlin Android, công cụ sinh 9.095 mutant và 571 test. TestPilot \cite{schafer2024empirical} sinh unit test JavaScript từ chữ ký, phần cài đặt và ví dụ docstring, đạt trung vị 70,2\% statement và 52,8\% branch coverage trên 25 gói npm. ChatUniTest \cite{chen2024chatunittest} bổ sung vòng generation--validation--repair; IntUT \cite{nan2025intut} đưa test intention gồm đầu vào, hành vi mock và kết quả mong đợi vào prompt, tăng 94\% branch coverage trên ba dự án Java công nghiệp.
+
+Về oracle, Barr và cộng sự \cite{barr2015oracle} đặt bài toán phân biệt hành vi mong đợi với hành vi quan sát được. Wang và cộng sự \cite{wang2026reag} sinh oracle nghiệm thu từ yêu cầu cho phần mềm dựa trên LLM, đạt 3,91/5 trong một nghiên cứu tình huống công nghiệp. Về sinh oracle, Konstantinou và cộng sự \cite{konstantinou2024oracles} nhận thấy oracle do LLM sinh trên 24 kho mã Java chủ yếu bám theo hành vi thực tế của mã nguồn nên khó phát hiện lỗi; TOGA \cite{dinella2022toga} sinh oracle ngoại lệ và assertion từ ngữ cảnh hàm; Bodicoat và cộng sự \cite{bodicoat2025oracle} cho thấy việc bổ sung cả lớp cần kiểm vào prompt làm tăng độ chính xác của oracle. Cả ba công trình đánh giá oracle ở mức từng oracle; đề tài này đánh giá KillComplete của toàn bộ test và đo riêng hiện tượng chép lỗi (E2). Về phương pháp, Runeson và Höst \cite{runeson2009guidelines} là khung tham chiếu cho nghiên cứu tình huống ở chương 4.
+
+\textbf{Khoảng trống → RQ4.} Các công trình trong mảng này đánh giá đặc tả và test do LLM sinh bằng độ giống với tài liệu lịch sử, điểm đánh giá của LLM, cảm nhận và ước lượng thời gian của người dùng, hoặc bằng coverage và Pass trên bộ test có sẵn. Trong phạm vi các công trình đã khảo sát, chưa có nghiên cứu nào chạy đặc tả UT thành test rồi đánh giá bằng khả năng diệt đúng tập mutant mà test gốc diệt được, cũng chưa có nghiên cứu nào đo chi phí của một chuỗi cổng kiểm chứng và thu thập đánh giá của người phát triển công cụ. RQ4 đặt câu hỏi: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test phát hiện lỗi tốt hơn không, chi phí là bao nhiêu và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng như thế nào?
+
+\section{So sánh với năm công trình gần nhất}\label{so-suxe1nh-vux1edbi-nux103m-cuxf4ng-truxecnh-gux1ea7n-nhux1ea5t}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\caption{So sánh đề tài với năm công trình gần nhất.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Req2Test-Bench
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Konstantinou et al.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TestGen-LLM
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ACH (Meta)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWT-Bench
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đề tài
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tiêu chí
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Req2Test-Bench
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Konstantinou et al.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TestGen-LLM
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ACH (Meta)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWT-Bench
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đề tài
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Đầu vào} & Kịch bản Gherkin + chữ ký hàm (thân hàm bị che) & Mã nguồn hàm + tài liệu & Test người viết có sẵn + mã nguồn & Mã nguồn + mutant theo một vấn đề quan tâm & Issue thật + repo & Kịch bản Gherkin + đặc tả UT của công cụ BA (A+); nhánh A giấu mã nguồn, nhánh B thấy mã nguồn \\
+\textbf{Oracle} & Tác tử tự viết assertion; chấm bằng test gốc & LLM sinh/phân loại oracle (ngoại lệ, assertion) & Giữ oracle của test có sẵn, sinh thêm test & Test sinh ra phải diệt mutant & Test vàng của bản sửa & Lấy từ kịch bản; E2 đo việc oracle chép hành vi mã nguồn lỗi \\
+\textbf{Cách đo} & Pass và kill-completeness trên mutant của test gốc & Độ chính xác oracle + khả năng phát hiện lỗi thật & Build, pass, coverage & Số mutant bị diệt, số test, chi phí & Tỷ lệ tái hiện issue + thay đổi coverage; test làm bộ lọc bản sửa & Pass@1, KillComplete@1, tỷ lệ theo khâu, tỷ lệ chép lỗi, chi phí cổng \\
+\textbf{Có đo trên mã nguồn lỗi?} & Có mutant, không có lỗi thật & Có (hành vi thực tế so với mong đợi) & Không (cải thiện coverage) & Có mutant sinh theo vấn đề, không phải lỗi thật & Có (issue và bản sửa thật) & Có: E2 và y1-mo-rong cài mutant; E2 đo oracle chép lỗi (0/30 ca) \\
+\textbf{Bối cảnh công nghiệp?} & Không (8 dự án mã nguồn mở) & Không (24 repo Java) & Có (Meta, Instagram/Facebook) & Có (Meta, 7 nền tảng) & Không (repo GitHub) & Chưa có kết quả. BG-10 (một người phát triển công cụ tại bộ phận, trên benchmark công khai): gói gửi 15/12, hạn phiếu 10:00 18/12 \\
+\textbf{Điểm khác biệt} & Cùng benchmark nhưng chỉ có một chế độ thông tin và không có đặc tả UT & Oracle sinh từ mã nguồn, không từ yêu cầu; không có bộ cổng & Bắt đầu từ test có sẵn, không từ kịch bản & Mutation dẫn hướng sinh test; đề tài dùng mutation để chấm & Có bản sửa đúng và test vàng; đề tài không có & Chuỗi yêu cầu → đặc tả UT → test, có 4 cổng và đo chi phí; kết quả âm vẫn được báo cáo \\
+\end{longtable}
+
+\begin{quote}
+\textbf{Ghi chú ô E2 (0/30):} tỷ lệ 0/30 phản ánh việc không có test nào trượt trên mã nguồn đúng, nên không có trường hợp nào để xét hiện tượng chép lỗi; điều này không có nghĩa là oracle đã được kiểm chứng. Chi tiết xem \texttt{e2\_\allowbreak{}results.\allowbreak{}md}.
+\end{quote}
+
+Năm công trình đối chiếu gồm Req2Test-Bench, Konstantinou và cộng sự, TestGen-LLM, ACH của Meta và SWT-Bench. Ba khác biệt chính của đề tài là: (1) giữ kịch bản làm chuẩn và đo riêng hiện tượng oracle chép hành vi mã nguồn lỗi; (2) phân tách khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle; (3) lượng hoá chi phí của bộ kiểm chứng và thu thập đánh giá của người phát triển công cụ, dù quy mô công nghiệp nhỏ hơn các báo cáo của Meta.
+
+\section{Tóm tắt chương}\label{tuxf3m-tux1eaft-chux1b0ux1a1ng}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Tóm tắt khoảng trống nghiên cứu theo từng câu hỏi nghiên cứu.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Câu hỏi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đã có
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Còn thiếu
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Câu hỏi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đã có
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Còn thiếu
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RQ1 & Test và đặc tả sinh từ yêu cầu, chấm bằng cú pháp, độ giống tài liệu, cảm nhận người dùng \cite{navarro2026automatic, ferreira2025acceptance, milchevski2025multistep}; một benchmark chấm bằng kill-completeness \cite{qi2026req2test} & Khâu hỏng trên thang kết quả \\
+RQ2 & Mã nguồn sai làm oracle chép lỗi khi sinh unit test từ mã nguồn \cite{huang2026incorrect, zhao2026misguidance} & Cùng hiện tượng khi đầu vào là kịch bản yêu cầu và tác tử chạy được mã nguồn \\
+RQ3 & Quan hệ giữa độ phủ, mutation và lỗi thật với test do người viết \cite{schwartz2018investigating, zhu2021kill} và test do LLM sinh từ mã nguồn \cite{zhao2026coverage} & Test sinh từ yêu cầu khi không thấy phần cài đặt, đo bằng KillComplete \\
+RQ4 & Đặc tả và test do LLM sinh được đánh giá trong công nghiệp bằng độ giống tài liệu, người chấm, cảm nhận và ước lượng thời gian của người dùng \cite{milchevski2025multistep, ferreira2025acceptance, hassani2026law}, hoặc bằng coverage và Pass trên bộ test có sẵn \cite{harman2025mutation, nan2025intut} & Đặc tả UT chạy thành test, chấm bằng KillComplete, kèm chi phí bộ kiểm chứng và đánh giá của người phát triển công cụ \\
+\end{longtable}
+
+\begin{quote}
+\textbf{Hạn chế của quá trình tìm kiếm tài liệu:} các chuỗi truy vấn chỉ chạy trên arXiv và Crossref do nhóm không có quyền truy cập Scopus, IEEE Xplore và ACM Digital Library. Trong 12 công trình bổ sung, có 7 tài liệu bắt buộc, 3 công trình chọn theo khoảng trống và 2 công trình từ sàng lọc 1.046 kết quả thô (527 bản ghi sau khi loại trùng); metadata của cả 12 công trình đã được kiểm chứng. Ngoài 12 công trình trên, chương này dẫn thêm một bản preprint (Ma và Eisty, arXiv:2607.10277) được bổ sung vì liên quan trực tiếp đến RQ1 và không tính vào 12 công trình đã chọn. Khi có quyền truy cập, cần chạy lại ba nguồn còn lại trước khi hoàn thiện bản cuối.
+\end{quote}
