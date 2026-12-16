@@ -110,4 +110,4 @@ Gói không gửi qua tệp đính kèm: P1 đã có quyền đọc repo, nên t
 | 14/12 | Gửi tin 1 (bản kéo sớm) | đã gửi |
 | 14/12 | P1 trả lời 7 câu hỏi bổ sung | P1 trả lời câu 1, 5, 7 (`../phong_van/bien_ban_phong_van.md` mục 8); câu 2, 3, 4, 6 Hoàng trả lời, nguồn [H] (`../phong_van/tra_loi_bo_sung_H_14-12.md`) |
 | 16/12 | Gửi tin 2 (bản gửi thật ở trên), gói trên nhánh tạm `ws1-hoang-bg10-gui` | đã gửi; hạn phiếu 10:00 18/12, mốc dự phòng 12:00 18/12 (`quyet_dinh.md` mục 4) |
-| | Nhận phiếu | |
+| 16/12 | Nhận phiếu (trước hạn 10:00 18/12) | P1 trả lời đủ L1–L4 (5, 5, 4, 5), M1–M3 và đồng ý cho dùng ở dạng ẩn danh; chép nguyên ở `phieu_p1.md`. Dùng bản A của `quyet_dinh.md` mục 4, không cần câu dự phòng |
