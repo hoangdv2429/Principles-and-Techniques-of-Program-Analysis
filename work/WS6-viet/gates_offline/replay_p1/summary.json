@@ -1,0 +1,22 @@
+{
+  "evidence": "offline integration check, descriptive; no test or mutation execution",
+  "cli_commit": "511e0049b776d287aeca38fd4872f93843787610",
+  "cli_blob": "1a9446cbea001299d5bf37f96eec2fdb3b71dd1a",
+  "python": "3.15.3",
+  "cohort": 38,
+  "reference": {
+    "G2": 2,
+    "G4": 15
+  },
+  "replay": {
+    "G2": 2,
+    "G4": 15
+  },
+  "g2_mismatch": [],
+  "g4_mismatch": [],
+  "g4_inconclusive": [],
+  "sample_reviews": {
+    "python-docx": "python-docx/features/cmt-mutations.feature:42",
+    "algorand-sdk": "algorand-sdk/features/unit/v2algodclient_paths.feature:120"
+  }
+}
