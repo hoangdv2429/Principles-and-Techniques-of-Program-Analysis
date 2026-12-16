@@ -99,7 +99,7 @@ Gói không gửi qua tệp đính kèm: P1 đã có quyền đọc repo, nên t
 >
 > Nếu có gì chưa rõ [anh/chị] cứ bảo lại em ạ. Em cảm ơn [anh/chị] nhiều!
 
-**Tin 3 (tuỳ chọn, chưa gửi):** nhờ P1 chạy thử CLI ngoại tuyến (`work/WS6-viet/gates_offline/replay.py`) trên dữ liệu BG-09 công khai, tách khỏi phiếu. Chỉ gửi sau khi #108 và #111 gộp vào `main` (#54, 16/12). Ghi đúng điều P1 xác nhận; P1 không chạy thì không ghi.
+**Tin 3 (tuỳ chọn, đã gửi 16/12 sau khi #108, #111 gộp):** nhờ P1 chạy thử CLI ngoại tuyến (`work/WS6-viet/gates_offline/replay.py`) trên dữ liệu BG-09 công khai, tách khỏi phiếu. Chỉ gửi sau khi #108 và #111 gộp vào `main` (#54, 16/12). Ghi đúng điều P1 xác nhận; P1 không chạy thì không ghi.
 
 ---
 
@@ -111,3 +111,5 @@ Gói không gửi qua tệp đính kèm: P1 đã có quyền đọc repo, nên t
 | 14/12 | P1 trả lời 7 câu hỏi bổ sung | P1 trả lời câu 1, 5, 7 (`../phong_van/bien_ban_phong_van.md` mục 8); câu 2, 3, 4, 6 Hoàng trả lời, nguồn [H] (`../phong_van/tra_loi_bo_sung_H_14-12.md`) |
 | 16/12 | Gửi tin 2 (bản gửi thật ở trên), gói trên nhánh tạm `ws1-hoang-bg10-gui` | đã gửi; hạn phiếu 10:00 18/12, mốc dự phòng 12:00 18/12 (`quyet_dinh.md` mục 4) |
 | 16/12 | Nhận phiếu (trước hạn 10:00 18/12) | P1 trả lời đủ L1–L4 (5, 5, 4, 5), M1–M3 và đồng ý cho dùng ở dạng ẩn danh; chép nguyên ở `phieu_p1.md`. Dùng bản A của `quyet_dinh.md` mục 4, không cần câu dự phòng |
+| 16/12 | Gửi tin 3 (chạy thử CLI ngoại tuyến, tách khỏi phiếu) | đã gửi sau khi #108, #111 gộp; lệnh `replay.py --out work/WS6-viet/gates_offline/replay_p1` trên `main` |
+| 16/12 | Nhận kết quả tin 3 | P1 gửi kết quả chạy, Hoàng commit nguyên 6 tệp vào `work/WS6-viet/gates_offline/replay_p1/` (`d9d6dcc`). `summary.json`: Python 3.15.3 (khác máy chính), CLI commit `511e004`, cohort 38, G2 2/38 và G4 15/38 khớp số tham chiếu, `g2_mismatch`, `g4_mismatch`, `g4_inconclusive` rỗng. Máy chính chạy cùng lệnh trên `f1cbdc8` (Python 3.12.11): 6 tệp trùng từng byte, trừ dòng phiên bản Python. Tệp không ghi commit checkout hay thời gian chạy của P1; không suy đoán. Nhận xét của P1 về hai `review.md`: chưa có |
