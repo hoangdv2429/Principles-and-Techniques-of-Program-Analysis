@@ -77,3 +77,7 @@ Sinh bởi `ch8_so.py`. Không sửa tay.
 ## Gói tối thiểu bộ kiểm chứng (CLI v0.3, chạy lại ngoại tuyến, `replay_result/summary.json`)
 
 - Cảnh báo tĩnh cổng 2: 2/38; cảnh báo cổng 4: 15/38; khớp số tham chiếu BG-09, không ID lệch: có
+
+## 8.5 · CLI do người của bộ phận (P1) chạy lại (`replay_p1/summary.json`)
+
+- Python 3.15.3; cảnh báo cổng 2: 2/38; cảnh báo cổng 4: 15/38; khớp số tham chiếu BG-09, không ID lệch: có

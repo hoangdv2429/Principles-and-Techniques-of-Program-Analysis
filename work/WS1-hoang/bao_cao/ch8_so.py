@@ -7,6 +7,7 @@ Tính trực tiếp từ dữ liệu gốc trong repo (chỉ đọc):
   - BG-09: chạy lại work/WS6-viet/xac_nhan/analyze_final.py (của Việt, chỉ in JSON); token từ model_cost_observed.csv
   - Hai lần sinh (#102): work/WS1-hoang/bg09-best2/ket_qua.json, kiểm bằng tinh.py --check
   - BG-10 (#113): work/WS1-hoang/bg10/phieu_p1.md; CLI v0.3 (#111): work/WS6-viet/gates_offline/replay_result/summary.json
+  - CLI do P1 chạy lại (tin 3, d9d6dcc): work/WS6-viet/gates_offline/replay_p1/summary.json
 Chạy lại script của chính Hoàng (y1-mo-rong/tinh.py, tinh_m2.py; y-kien-1-2/tinh_y_kien_2.py) trong bản sao
 tạm, rồi đọc file kết quả các script đó sinh ra; không ghi vào thư mục gốc.
 
@@ -199,10 +200,13 @@ def bg09():
     assert sorted(o["likert"]) == ["L1", "L2", "L3", "L4"], o["likert"]
     o["dong_y"] = "> [x] Tôi đồng ý" in t
 
-    rp = json.loads((ROOT / "work/WS6-viet/gates_offline/replay_result/summary.json").read_text(encoding="utf-8"))
-    o["cli"] = dict(n=rp["cohort"], g2=rp["replay"]["G2"], g4=rp["replay"]["G4"],
+    def replay(thu_muc):
+        rp = json.loads((ROOT / "work/WS6-viet/gates_offline" / thu_muc / "summary.json").read_text(encoding="utf-8"))
+        return dict(n=rp["cohort"], g2=rp["replay"]["G2"], g4=rp["replay"]["G4"], python=rp["python"],
                     khop=rp["replay"] == rp["reference"] and not (rp["g2_mismatch"] or rp["g4_mismatch"]
                                                                   or rp["g4_inconclusive"]))
+    o["cli"] = replay("replay_result")  # Việt chạy (#111)
+    o["cli_p1"] = replay("replay_p1")   # P1 chạy theo tin 3 (d9d6dcc, nhật ký work/WS1-hoang/bg10/thu_p1.md)
     return o
 
 
@@ -322,7 +326,11 @@ def render():
           f"- Đồng ý dùng ẩn danh: {'có' if g['dong_y'] else 'KHÔNG'}", "",
           "## Gói tối thiểu bộ kiểm chứng (CLI v0.3, chạy lại ngoại tuyến, `replay_result/summary.json`)", "",
           f"- Cảnh báo tĩnh cổng 2: {g['cli']['g2']}/{g['cli']['n']}; cảnh báo cổng 4: {g['cli']['g4']}/{g['cli']['n']}; "
-          f"khớp số tham chiếu BG-09, không ID lệch: {'có' if g['cli']['khop'] else 'KHÔNG'}"]
+          f"khớp số tham chiếu BG-09, không ID lệch: {'có' if g['cli']['khop'] else 'KHÔNG'}", "",
+          "## 8.5 · CLI do người của bộ phận (P1) chạy lại (`replay_p1/summary.json`)", "",
+          f"- Python {g['cli_p1']['python']}; cảnh báo cổng 2: {g['cli_p1']['g2']}/{g['cli_p1']['n']}; "
+          f"cảnh báo cổng 4: {g['cli_p1']['g4']}/{g['cli_p1']['n']}; "
+          f"khớp số tham chiếu BG-09, không ID lệch: {'có' if g['cli_p1']['khop'] else 'KHÔNG'}"]
     return "\n".join(L) + "\n"
 
 
