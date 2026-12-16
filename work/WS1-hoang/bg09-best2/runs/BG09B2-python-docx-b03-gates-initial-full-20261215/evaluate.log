@@ -1,0 +1,19 @@
+== python-docx/th: 1 instance(s), 1 prediction(s)
+env: bringing up 3 worker(s) for python-docx
+== env python-docx: environment e290851bf in /home/linux_system/.req2test/envs/python-docx/e290851bf (K=3)
+== env python-docx: worker plan + provision
+== env python-docx: gold control python-docx/features/api-open-document.feature:13 on 3 workers
+== env python-docx: environment e290851bf is up and qualified (3 workers)
+execute: 1 instances, 0 already done, 1 to run on 1 worker(s)
+[1/1] python-docx/features/txt-font-props.feature:62 -> passed (1.0s/item)
+execute: worker 0: 1 instance(s), outcomes {'passed': 1}
+mutate: baseline of 1 passing instance(s)
+mutate: 1 passing instance(s), 153 G pairs, 0 already done, 153 to run
+mutate: worker 0: 51 pair(s), killed=14 survived=37 dropped=0, 51.7 s
+mutate: worker 1: 51 pair(s), killed=14 survived=37 dropped=0, 51.8 s
+mutate: worker 2: 51 pair(s), killed=17 survived=34 dropped=0, 51.1 s
+python-docx/th: stages done in 68 s
+python-docx/th: pass 1/1, kill_complete 0/1, API F1 (passing) 0.3636363636363636, coverage J (passing) 0.24661246612466126
+SUBSET run: not every instance of the split was evaluated, so its values are not comparable to the leaderboard
+wrote /home/linux_system/.req2test/runs/BG09B2-python-docx-b03-gates-initial-full-20261215/summary.json and /home/linux_system/.req2test/runs/BG09B2-python-docx-b03-gates-initial-full-20261215/report.md
+note: this home's rootless Docker daemon keeps running for the next run; stop it with `req2test env stop-daemon`
