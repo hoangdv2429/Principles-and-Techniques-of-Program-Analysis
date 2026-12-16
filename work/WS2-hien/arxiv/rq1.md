@@ -1,41 +1,18 @@
 ## RQ1: Where do requirement-generated tests fail?
 
-### Stage scale and attribution
+### Stage ladder and attribution
 
-We assign each failing run to the first stage where it fails:
-
-1. **Generation:** the agent produces no test file, runs out of session budget, or returns a malformed output.
-2. **Compilation:** the test does not compile (syntax, types).
-3. **Wiring:** the test compiles but calls the framework, SDK, or API incorrectly — wrong name or signature, use of a reserved attribute, missing setup, or wrong order of side effects.
-4. **Execution:** the test runs but fails due to environment, fixture, timeout, or infrastructure errors.
-5. **Oracle:** the test reaches its checks but expects the wrong outcome — misunderstanding the requirement, a wrong constant or format, or copying the behaviour of the code.
-
-Only the first failing step is considered. When a case both calls an API incorrectly and has a wrong expectation, the wiring error takes precedence because it is the direct cause. Full definitions and examples are in `work/WS2-hien/fail_causes.md` (§2–3).
+Each failing run is assigned to the first failing stage: generation (no test file, exhausted budget, malformed output), compilation (syntax/type errors), binding (wrong name/signature, reserved attribute, missing setup, or wrong side-effect order when calling the framework, SDK, or API), execution (environment/fixture/timeout/infrastructure), or oracle (reaches checks with the wrong outcome: requirement misunderstanding, wrong constant/format, or copied code behaviour). A binding error takes precedence over a wrong expectation; definitions and examples are in `work/WS2-hien/fail_causes.md` (§2–3).
 
 ### E1 results
 
-E1 contains 180 paired instances for branches A (code hidden) and B (code visible), with two runs per branch. Pass@1 and exact 95% Clopper–Pearson intervals are:
+E1 has 180 paired instances for arm A (implementation hidden) and arm B (visible), two runs each. Pass@1 (exact 95% Clopper–Pearson CI): run 1 A 158/180 = 87.8% [82.1; 92.2], B 173/180 = 96.1% [92.2; 98.4]; run 2 A 159/180 = 88.3% [82.7; 92.6], B 171/180 = 95.0% [90.7; 97.7]. All 59 failing runs are labelled `assertion_failure` (run 1: A 22, B 7; run 2: A 21, B 9), yet case reading finds only one oracle failure (a datetime constant without `tzinfo`); the other 58 fail at binding or API calls, none at generation, compilation, or execution.
 
-| Run | Branch | Pass@1 | 95% CI |
-|---|---|---:|---|
-| 1 | A | 158/180 = 87.8% | [82.1; 92.2] |
-| 1 | B | 173/180 = 96.1% | [92.2; 98.4] |
-| 2 | A | 159/180 = 88.3% | [82.7; 92.6] |
-| 2 | B | 171/180 = 95.0% | [90.7; 97.7] |
+Three binding families dominate: `context.table`, a reserved behave attribute reset per step, so later steps receive `None` and fail on `.cell`, `.rows`, `.style`, `.add_row`, etc. (59 of 73 cases, 50 in E1); `getRequestUrl()` before `execute()`, duplicating the SDK path (6 of 73, 2 in E1); and boolean setters adding a parameter when false (4 of 73, 3 in E1). **Evidence type:** E1 Pass@1/CIs are protocol-specified; stage distribution is descriptive (manual reading; Hiền classified, Thuỳ Anh independently agreed on 73/73).
 
-All 59 failing runs of E1 carry the benchmark label `assertion_failure` (run 1: A 22, B 7; run 2: A 21, B 9). Reading each case along the stage scale tells a different story: only one case fails at the oracle stage (a datetime constant without `tzinfo`); all remaining cases fail at the wiring or API-call stage. No case stops at generation, compilation, or execution.
+### A+ results: UT specifications from a generative BA tool
 
-Three wiring error families dominate:
-
-- **Using `context.table` — a reserved attribute of behave (59 of all 73 cases, 50 in E1).** The test assigns a table to `context.table` to keep it between steps; behave resets this attribute per step, so later steps receive `None` and fail when calling `.cell`, `.rows`, `.style`, `.add_row`, and so on.
-- **Calling `getRequestUrl()` before `execute()` (6 of 73, 2 in E1).** The SDK duplicates the path; the test should call `execute()` and read the path at the mock server or use `TestingUtils.verifyPathUrls`.
-- **Boolean setters that still add a parameter when set to false (4 of 73, 3 in E1).** The expected value comes from the Examples table, but the test calls a setter instead of omitting the parameter.
-
-**Evidence type.** Pass and CIs of E1 are protocol-based (E1 was designed beforehand); the failure-stage distribution is descriptive (all cases were read manually; Hiền classified them and Thuỳ Anh independently reviewed and agreed on 73/73).
-
-### A+ results: UT specifications from the generative BA tool
-
-The A+ branch keeps the A task (code hidden) and adds one information source: UT specifications generated from the scenario by the department's generative BA tool. There are two batches: a pilot of 13 instances (3 features, one run) and a 45-instance sample (15 features; python-docx 24, algorand-sdk 21). Branches A and B take the same instances from E1 and E1r2.
+A+ keeps the implementation-hidden A task and adds UT specifications generated from the scenario by a generative BA tool. Batches: pilot 13 instances (3 features, one run) and sample 45 instances (15 features; python-docx 24, algorand-sdk 21); arms A and B use the same instances from E1 and E1r2.
 
 | Batch | Branch | Pass@1 | KillComplete@1 |
 |---|---|---:|---:|
@@ -45,24 +22,16 @@ The A+ branch keeps the A task (code hidden) and adds one information source: UT
 | Pilot (13) | A run 1 / run 2 | 7/13 = 53.8% / 8/13 = 61.5% | 3/13 = 23.1% / 5/13 = 38.5% |
 | Pilot (13) | **A+** | **7/13 = 53.8%** | **3/13 = 23.1%** |
 
-A+ has 14 failing runs (pilot 6, sample 8), and all 14 fail at the wiring/API-call stage (`goi_sai_api`), with none at the oracle stage. They fall into the same three families found in E1: `context.table` (9 cases, python-docx), `getRequestUrl()` before `execute()` (4 cases, algorand-sdk), and boolean setters with false (1 case, algorand-sdk). Across the generation → compilation → wiring → execution → oracle scale, every A+ failure stops at wiring.
+A+ has 14 failing runs (pilot 6, sample 8), all at binding (`goi_sai_api`), none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). Every A+ failure stops at binding on the five-stage ladder.
 
-**Why more detailed UT specifications still fail at wiring.** UT specifications describe what behaviour to check (inputs, expectations), not how to call the framework. None of the 415 UT cases mentions `context` in behave or `getRequestUrl()` (searching `input`, `expected`, `steps`, `precondition`); "execute" appears only as an ordinary verb in a step. Coding of the 415 UT cases shows that 296/415 (71.3%) merely repeat the scenario Examples, adding no information the agent did not already have. On the two `*_paths` features of algorand-sdk, the UT specifications check a different object than the scenario (the scenario checks URL paths, the UT case checks returned content), so they do not help the agent check paths correctly; the two failing runs in the sample (`v2algodclient_paths.feature:34`, `:58`) occur in exactly these features.
-
-**Reading.** Adding UT specifications does not change the RQ1 bottleneck: in A+ as in A and B, the first failure is wiring the test to the framework/API (14/14). What helps at this stage is letting the agent see the code or run the test (branch B, gate 2), not a more detailed behaviour description.
+UT specifications describe what behaviour to check, not how to call the framework. None of the 415 UT cases mentions `context` in behave or `getRequestUrl()` (searching `input`, `expected`, `steps`, `precondition`); "execute" is only an ordinary step verb. In coding, 296/415 (71.3%) merely repeat scenario Examples. On the two `*_paths` features, UT cases check a different object than the scenario (URL paths vs. returned content); the two sample failures (`v2algodclient_paths.feature:34`, `:58`) lie there. Adding UT specifications does not change the bottleneck (14/14 binding); seeing the implementation or running tests (branch B, gate 2) helps, not more detailed behaviour text.
 
 ### Answer to RQ1
 
-Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at wiring or API calls = 98.6% (exact 95% CI [92.6; 99.97])**. Scope: E1 two runs (59 cases) and A+ pilot + sample (14 cases); classifier: Hiền; independent reviewer: Thuỳ Anh, agreement on 73/73 (`work/WS3-thuyanh/review_fail_causes.md`). On the five-stage scale, out of 73 failing runs: generation 0 — compilation 0 — wiring 72 — execution 0 — oracle 1.
+Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at binding or API calls = 98.6% (exact 95% CI [92.6; 99.97])**. Scope: E1 two runs (59 cases) and A+ pilot + sample (14 cases); classifier Hiền; independent reviewer Thuỳ Anh agreed on 73/73 (`work/WS3-thuyanh/review_fail_causes.md`). Five-stage ladder over 73 failures: generation 0 — compilation 0 — binding 72 — execution 0 — oracle 1. **Evidence type:** descriptive — aggregate of E1 two runs and A+ (different machine, account, and date).
 
-| Scope | Failing runs | Wiring/API | Oracle | Wiring rate |
-|---|---:|---:|---:|---:|
-| E1 (2 runs) + A+ (pilot + sample) | 73 | 72 | 1 | 98.6% |
+DevBench (PRD-style requirements) is a separate RQ4 case study (Hào), not merged into 72/73. Of 52 UT cases from two repositories (idcenter 20, java_heap 32), all compile; 12 stop at binding because the UT specification refers to non-existent components (all java_heap); 40 execute, 38 satisfy the oracle, and 2 fail at oracle due to PRD contradictions (idcenter). Thus 12/14 non-passing cases stop at binding and 2/14 at oracle—same direction, descriptive and separate (`work/WS4-hao/bao_cao/so_lieu.md`, §6.3.3).
 
-**Evidence type:** descriptive — aggregate of E1 two runs and A+ (A+ ran on a different machine, account, and date; see A+ section).
+**Interpretation.** The first bottleneck is binding: 72/73 failing runs stop there, direct cause classified as API/framework call error. Some still reach checks (6 `context.table` fail at an assertion, 2 compare raw URL strings), so checking was not absent everywhere. The data **do not allow a conclusion about oracle strength**: binding errors hide most checking, and cases reaching checks fail because expectations depend on the wrong API/framework call. The benchmark labels all failures `assertion_failure`; trusting labels alone would blame the oracle, whereas reading cases shows 72/73 binding errors. This underpins C2 and gate 2 (static rules plus sandbox).
 
-A separate case study on DevBench (PRD-style requirement documents) is reported in the RQ4 chapter (Hào) and is not merged into 72/73. On the 52 UT cases from two repositories (idcenter 20, java_heap 32), all 52 compile; 12 stop at wiring because the UT specification refers to code components that do not exist (all in java_heap); 40 execute, 38 satisfy the oracle, and 2 fail at the oracle because of contradictions in the PRD (idcenter). Thus 12/14 non-passing cases stop at wiring and 2/14 at the oracle — the same direction as 72/73, but **descriptive** and separate; numbers and counting rules are in `work/WS4-hao/bao_cao/so_lieu.md`, section 6.3.3.
-
-**Interpretation.** The first bottleneck is wiring the test to the framework/API: 72/73 failing runs stop there. For these 72 cases the direct cause is classified as an API/framework call error; some still reach the checking step (6 `context.table` cases fail at an assertion and 2 compare raw URL strings), so one cannot say that checking was never performed in every case. The data **do not allow a conclusion about whether the oracle is strong or weak**: wiring errors hide most checking, and the cases that reach checks fail because expectations depend on the wrong way of calling the API/framework. The benchmark labels all failures `assertion_failure`; trusting only the label would conclude wrongly that the oracle is the problem, whereas reading the cases shows 72/73 are wiring errors. This is the basis for C2 and for gate 2 (static rules plus sandbox).
-
-**Limitations.** Two projects (python-docx, algorand-sdk), one model (gpt-6.1-sol via Codex), one to two runs per branch; labels were proposed by AI, approved by Hiền, and independently reviewed by Thuỳ Anh; the 72/73 figure uses only the first A+ sample run (`results/Aplus2`), while the repeated run `Aplus2r2` is outside scope. The conclusion concerns how tests are written within this scope and does not generalize to all test generators.
+**Limitations.** Two projects (python-docx, algorand-sdk), one model (gpt-6.1-sol via Codex), one to two runs per arm; labels AI-proposed, approved by Hiền, independently reviewed by Thuỳ Anh; 72/73 uses only the first A+ sample run (`results/Aplus2`), with `Aplus2r2` outside scope. The conclusion is scoped to test writing and does not generalize to all test generators.
