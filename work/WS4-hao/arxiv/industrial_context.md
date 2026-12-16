@@ -2,7 +2,7 @@
 
 The study was conducted with a software development department at a company that is building a generative BA tool. From customer requirements (RF), the tool drafts requirements and design documents and traceable UT, IT and ST specifications; each UT specification case records inputs, steps, expected results and the requirement it verifies. A coding agent then writes executable tests from the requirements, with or without the UT specification. The department's question is RQ4: whether UT specifications help agent-written tests detect faults, at what cost, and what must be checked before a passing test is trusted.
 
-**Sources.** One joint interview with two department members, mainly the tool's primary developer (P1) [B]; follow-up answers by P1 [B §8] and by a team member working in the department [H], which is internal knowledge rather than P1's statement. Company documents and code are under NDA, so all results evaluate the department's tool on public benchmarks, not an enterprise deployment.
+**Sources.** One joint interview with two department members, mainly the tool's primary developer (P1) [B]; follow-up answers by P1 [B §8] and by a team member working in the department [H], which is internal knowledge rather than P1's statement. We cite the anonymised interview record as [B] and the follow-up note as [H]; both are in the replication package. Company documents and code are under NDA, so all results evaluate the department's tool on public benchmarks, not an enterprise deployment.
 
 **AS-IS.** Each document is reviewed by the BA lead, team lead (TL) and customer before the next step; UT code has its own review loop (DD developer, tester, TL, customer) [H]. No step checks UT specifications against acceptance criteria [B §4].
 
