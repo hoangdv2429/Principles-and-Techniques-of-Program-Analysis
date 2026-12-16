@@ -1,6 +1,6 @@
 # Chương 8. Kết luận
 
-> **Ghi chú khi ghép (xoá khi ghép):** bản 16/12/2026, có đủ BG-09 và BG-10. Mọi số trong chương này do `ch8_so.py` sinh (bảng ở `ch8_so.md`). Script cần `work/WS1-hoang/bg09-best2/` (PR #102) và `work/WS1-hoang/bg10/phieu_p1.md` (PR #113) trên `main`: gộp hai PR đó trước chương này.
+> **Ghi chú khi ghép (xoá khi ghép):** bản 16/12/2026, có đủ BG-09 và BG-10. Mọi số trong chương này do `ch8_so.py` sinh (bảng ở `ch8_so.md`). Script đọc thêm `work/WS1-hoang/bg09-best2/` và `work/WS1-hoang/bg10/phieu_p1.md` (đã có trên `main`).
 
 Đề tài hỏi một câu thực tế: agent LLM chuyển yêu cầu và đặc tả UT thành test chạy được thì test đó có bắt được lỗi không, và công ty cần gì để tin nó. Mỗi câu trả lời dưới đây ghi loại bằng chứng: *theo giao thức* (phép phân tích ghi trước khi có số), *mô tả*, hay *sau khi xem số*.
 
@@ -48,9 +48,9 @@
 ## 8.2. Điều công ty có thể dùng ngay
 
 - **Cho agent chạy test.** Đây là phần lợi ích rõ nhất (RQ2). Thấy code mà không chạy được test thì không hơn che code.
-- **Không dừng ở Pass.** Khoảng một nửa test đạt vẫn để mutant sống (RQ3). Cần một bước kiểm khả năng bắt lỗi, như cổng 4 trên mẫu mutant; ở BG-09 bước này cùng một lượt sửa nâng KC_ngoài từ 15/38 lên 24/38.
+- **Không dừng ở Pass.** Khoảng một nửa test đạt vẫn để mutant sống (RQ3). Cần thêm một bước kiểm khả năng bắt lỗi.
 - **Đọc lại khâu thất bại, không tin nhãn tự động.** Nhãn `assertion_failure` che lỗi nối (RQ1).
-- **Thử bộ kiểm chứng ở chế độ cảnh báo trước.** Gói tối thiểu (CLI v0.3, `work/WS6-viet/gates/`) kiểm tĩnh cổng 2, nhập kết quả cổng 4 từ môi trường chấm có sẵn, và in báo cáo Markdown cho người review. Chạy lại ngoại tuyến trên dữ liệu BG-09 ra đúng 2/38 cảnh báo tĩnh và 15/38 cảnh báo cổng 4 như lượt xác nhận (kiểm tích hợp, *mô tả*); chưa chạy với adapter thật của bộ phận. Theo ý kiến người đánh giá, chỉ chặn khi thay đổi đụng tới đặc tả hay nguồn chuẩn, còn lại cảnh báo. Ở bộ phận, pool mutant không được lọc bằng test có sẵn nên sẽ có mutant tương đương; vì vậy nhóm đề xuất cổng 4 chỉ cảnh báo, không chặn. Cổng 1 (luật UTQ-01) chỉ gợi ý cho người review, vì chưa đo ngoài mẫu (mục 6.1.6).
+- **Thử bộ kiểm chứng ở chế độ cảnh báo trước.** Gói tối thiểu (CLI v0.3, `work/WS6-viet/gates/`) gom kết quả cổng 2 và cổng 4 thành một báo cáo Markdown cho người review. Chạy lại ngoại tuyến trên dữ liệu BG-09 ra đúng số cảnh báo của lượt xác nhận (kiểm tích hợp, *mô tả*); chưa chạy với adapter thật của bộ phận. Theo ý kiến người đánh giá, chỉ chặn khi thay đổi đụng tới đặc tả hay nguồn chuẩn, còn lại cảnh báo. Cổng 1 (luật UTQ-01) chỉ gợi ý cho người review, vì chưa đo ngoài mẫu (mục 6.1.6).
 
 ## 8.3. Giới hạn chính
 

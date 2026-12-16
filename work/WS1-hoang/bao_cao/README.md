@@ -2,7 +2,7 @@
 
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4).
 - **Tệp:** `ch8.md` (chương), `ch8_so.py` (sinh mọi số), `ch8_so.md` (bảng số do script ghi, không sửa tay).
-- **Trạng thái:** đủ bốn RQ, chờ Hoàng duyệt câu chữ. **Gộp sau #102 và #113:** script đọc `work/WS1-hoang/bg09-best2/` và `work/WS1-hoang/bg10/phieu_p1.md`, thiếu thì dừng và báo PR cần gộp.
+- **Trạng thái:** đủ bốn RQ, chờ Hoàng duyệt câu chữ. Script đọc `work/WS1-hoang/bg09-best2/` (#102) và `work/WS1-hoang/bg10/phieu_p1.md` (#113), cả hai đã gộp 16/12; thiếu thì script dừng và báo.
 
 ## Đầu vào (chỉ đọc)
 
@@ -17,7 +17,7 @@
 | RQ4: token BG-09 | `work/WS6-viet/xac_nhan/model_cost_observed.csv` (cộng theo nhánh) |
 | RQ4: hai lần sinh so với bộ cổng | `work/WS1-hoang/bg09-best2/ket_qua.json`, kiểm bằng `tinh.py --check` (#102) |
 | RQ4: phiếu BG-10 (L1–L4) | `work/WS1-hoang/bg10/phieu_p1.md` (#113) |
-| 8.2: CLI chạy lại ngoại tuyến (2/38, 15/38) | `work/WS6-viet/gates_offline/replay_result/summary.json` (#111) |
+| 8.2: CLI chạy lại ngoại tuyến (số cảnh báo khớp BG-09) | `work/WS6-viet/gates_offline/replay_result/summary.json` (#111) |
 
 Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
 
@@ -32,7 +32,7 @@ Chỉ cần Python 3 (thư viện chuẩn). Không gọi model, không dựng m�
 
 ## Đối chiếu
 
-Mọi số khớp `work/WS7-duy/dong_gop.md` (BG-04) và `results/E1/RESULTS.md`, `results/E1r2/RESULTS.md` (P(KC | pass) 54,4% và 57,3%; AUC 0,87 và 0,89 ở dòng "Gộp / A+B"). Số BG-09 khớp `work/WS6-viet/xac_nhan/ket_qua.md` và mục 7.1 của Duy (p 0,0156, KTC [+11,1; +36,8]). Chạy lại 16/12 trên `main` (`bcc7272`) gộp thử #102 và #113: `--check` đạt, bảng số phần RQ1–RQ3 và A+ không đổi so với 13/12.
+Mọi số khớp `work/WS7-duy/dong_gop.md` (BG-04) và `results/E1/RESULTS.md`, `results/E1r2/RESULTS.md` (P(KC | pass) 54,4% và 57,3%; AUC 0,87 và 0,89 ở dòng "Gộp / A+B"). Số BG-09 khớp `work/WS6-viet/xac_nhan/ket_qua.md` và mục 7.1 của Duy (p 0,0156, KTC [+11,1; +36,8]). Chạy lại 16/12 trên nhánh đã gộp `main` (`e29af43`, có #102 và #113): `--check` đạt, bảng số phần RQ1–RQ3 và A+ không đổi so với 13/12.
 
 ## Phần dùng AI
 
