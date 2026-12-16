@@ -1,6 +1,6 @@
 # Verification gates — minimal review wrapper (WS6, v0.3)
 
-15/12/2026 · Trần Tuấn Việt (WS6); implementation and documentation drafted with ChatGPT, pending human review and acceptance. This is a portable review prototype, not a validated industrial implementation or a change to the frozen BG-09 procedure. Python 3.9+, standard library only. No model calls or benchmark executions. Default mode is static-only, with no execution of generated code.
+15/12/2026 · Trần Tuấn Việt (WS6); implementation and documentation drafted with ChatGPT, reviewed and merged via PR #108. This is a portable review prototype, not a validated industrial implementation or a change to the frozen BG-09 procedure. Python 3.10+ (documented supported version for this prototype; unit tests verified on Python 3.12), standard library only. No model calls or benchmark executions. Default mode is static-only, with no execution of generated code.
 
 ## One-command review
 
