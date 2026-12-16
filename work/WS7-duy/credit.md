@@ -26,7 +26,7 @@ x = người đó tự ghi vai trò này. "không" = người đó ghi rõ khôn
 | Methodology | | | x | x | x | | x |
 | Software | | x | | | x | x | x |
 | Validation | | x | x | x | x | x | x |
-| Formal analysis | | x | x | | không (nhãn `dac_ta_dung_prd`, mã hoá biên bản) | x (BG-10, chờ phiếu) | x |
+| Formal analysis | | x | x | | không (nhãn `dac_ta_dung_prd`, mã hoá biên bản) | x (BG-10) | x |
 | Investigation | | | x | | x | x | x |
 | Resources | | | | | | x | |
 | Data curation | | x | x | x | x | x | x |
@@ -41,7 +41,7 @@ Kiểm theo quy tắc BG-15 ("người chỉ duyệt nhãn không đứng tên �
 - Hào ghi "không" cho Formal analysis ở hai chỗ chỉ duyệt nhãn: đúng quy tắc.
 - Thuỳ Anh không ghi Formal analysis; nhãn UT ghi ở Data curation: đúng quy tắc.
 - Hiền ghi Formal analysis cho tỷ lệ theo khâu 72/73 và KTC (tính bằng script), không phải cho việc duyệt nhãn: giữ. Nhãn `fail_causes` do AI đề xuất, Hiền duyệt 73/73, đã ghi ở phần AI của Hiền.
-- Lưu ghi Formal analysis cho khung tổng hợp phiếu BG-10, phần điền số còn chờ phiếu. Nếu 12:00 18/12 chưa có phiếu thì bỏ dấu x này.
+- Lưu giữ vai trò Formal analysis cho tổng hợp phiếu BG-10 vì phiếu P1 đã về ngày 16/12/2026 (`work/WS1-hoang/bg10/phieu_p1.md`, #113).
 
 ## 3. Phần của Duy
 

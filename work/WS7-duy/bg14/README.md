@@ -6,6 +6,14 @@ Người làm: Lê Hoàng Duy · 15/12/2026 · Việc: BG-14 (`BAN_GIAO.md` mụ
 - **Làm gì:** chạy 26 script số liệu của cả nhóm (RQ1–RQ4, độ ổn định, vận hành, đóng góp, `EXPERIMENTS.md`). Script có `--check` thì tự so với file đã commit. Script ghi lại file kết quả thì cuối cùng `git diff` cho biết file nào đổi. Không gọi model, không chạy benchmark, không chấm mutation, không dùng mạng.
 - **Đầu vào:** chỉ file trong repo. `PYTHONHASHSEED=0`.
 
+## Lần chạy thử 16/12 (bản sao sạch của `main` `e29af43` sau #104 và #106, máy Duy)
+
+**26/26 bước đạt, 0 bước lỗi**; chạy hết khoảng 1 phút 10 giây. Sau khi chạy, **không file nào đã commit bị đổi nội dung** (kể cả `cong4.md`).
+
+Bổ sung vào danh sách làm sạch BG-14 (gửi Lưu, từ rà soát #96 ngày 16/12):
+- `work/WS1-hoang/cong1-cong-cu/README.md` nhắc đường dẫn thư mục `masterba` và câu `"PR draft #84 ở repo công cụ"`.
+- `work/WS1-hoang/cong1-cong-cu/do_cong1.py` dòng 14–15 import module nội bộ của công cụ.
+
 ## Lần chạy thử 15/12 (bản sao sạch của `main` `07afe1a`, máy Duy)
 
 25/26 bước đạt; chạy hết khoảng 2,5 phút. Sau khi chạy, chỉ một file đổi nội dung.
