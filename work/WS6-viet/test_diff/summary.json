@@ -1,0 +1,274 @@
+{
+  "evidence": "descriptive post-hoc diff; no test execution or causal attribution",
+  "cohort_eligible": 38,
+  "changed": 21,
+  "human_reviewed": 21,
+  "all": {
+    "n": 21,
+    "labels": {
+      "API": 11,
+      "FIXTURE": 13,
+      "ADD_ASSERT": 12,
+      "RISK_ASSERT": 7,
+      "OTHER": 0
+    },
+    "api_only": 2,
+    "risk_assessment": {
+      "phu_hop": 3,
+      "lech": 1,
+      "chua_du_bang_chung": 3
+    }
+  },
+  "by_path": {
+    "G2_only": {
+      "n": 6,
+      "labels": {
+        "API": 2,
+        "FIXTURE": 1,
+        "ADD_ASSERT": 3,
+        "RISK_ASSERT": 5,
+        "OTHER": 0
+      },
+      "api_only": 1,
+      "risk_assessment": {
+        "phu_hop": 1,
+        "lech": 1,
+        "chua_du_bang_chung": 3
+      }
+    },
+    "G4_only": {
+      "n": 15,
+      "labels": {
+        "API": 9,
+        "FIXTURE": 12,
+        "ADD_ASSERT": 9,
+        "RISK_ASSERT": 2,
+        "OTHER": 0
+      },
+      "api_only": 1,
+      "risk_assessment": {
+        "phu_hop": 2,
+        "lech": 0,
+        "chua_du_bang_chung": 0
+      }
+    },
+    "both": {
+      "n": 0,
+      "labels": {
+        "API": 0,
+        "FIXTURE": 0,
+        "ADD_ASSERT": 0,
+        "RISK_ASSERT": 0,
+        "OTHER": 0
+      },
+      "api_only": 0,
+      "risk_assessment": {
+        "phu_hop": 0,
+        "lech": 0,
+        "chua_du_bang_chung": 0
+      }
+    }
+  },
+  "by_KC_delta": {
+    "improved": {
+      "n": 9,
+      "labels": {
+        "API": 6,
+        "FIXTURE": 5,
+        "ADD_ASSERT": 3,
+        "RISK_ASSERT": 5,
+        "OTHER": 0
+      },
+      "api_only": 1,
+      "risk_assessment": {
+        "phu_hop": 2,
+        "lech": 1,
+        "chua_du_bang_chung": 2
+      }
+    },
+    "unchanged": {
+      "n": 12,
+      "labels": {
+        "API": 5,
+        "FIXTURE": 8,
+        "ADD_ASSERT": 9,
+        "RISK_ASSERT": 2,
+        "OTHER": 0
+      },
+      "api_only": 1,
+      "risk_assessment": {
+        "phu_hop": 1,
+        "lech": 0,
+        "chua_du_bang_chung": 1
+      }
+    },
+    "worse": {
+      "n": 0,
+      "labels": {
+        "API": 0,
+        "FIXTURE": 0,
+        "ADD_ASSERT": 0,
+        "RISK_ASSERT": 0,
+        "OTHER": 0
+      },
+      "api_only": 0,
+      "risk_assessment": {
+        "phu_hop": 0,
+        "lech": 0,
+        "chua_du_bang_chung": 0
+      }
+    }
+  },
+  "by_path_and_KC_delta": {
+    "G2_only": {
+      "improved": {
+        "n": 4,
+        "labels": {
+          "API": 1,
+          "FIXTURE": 1,
+          "ADD_ASSERT": 2,
+          "RISK_ASSERT": 4,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 1,
+          "lech": 1,
+          "chua_du_bang_chung": 2
+        }
+      },
+      "unchanged": {
+        "n": 2,
+        "labels": {
+          "API": 1,
+          "FIXTURE": 0,
+          "ADD_ASSERT": 1,
+          "RISK_ASSERT": 1,
+          "OTHER": 0
+        },
+        "api_only": 1,
+        "risk_assessment": {
+          "phu_hop": 0,
+          "lech": 0,
+          "chua_du_bang_chung": 1
+        }
+      },
+      "worse": {
+        "n": 0,
+        "labels": {
+          "API": 0,
+          "FIXTURE": 0,
+          "ADD_ASSERT": 0,
+          "RISK_ASSERT": 0,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 0,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      }
+    },
+    "G4_only": {
+      "improved": {
+        "n": 5,
+        "labels": {
+          "API": 5,
+          "FIXTURE": 4,
+          "ADD_ASSERT": 1,
+          "RISK_ASSERT": 1,
+          "OTHER": 0
+        },
+        "api_only": 1,
+        "risk_assessment": {
+          "phu_hop": 1,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      },
+      "unchanged": {
+        "n": 10,
+        "labels": {
+          "API": 4,
+          "FIXTURE": 8,
+          "ADD_ASSERT": 8,
+          "RISK_ASSERT": 1,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 1,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      },
+      "worse": {
+        "n": 0,
+        "labels": {
+          "API": 0,
+          "FIXTURE": 0,
+          "ADD_ASSERT": 0,
+          "RISK_ASSERT": 0,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 0,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      }
+    },
+    "both": {
+      "improved": {
+        "n": 0,
+        "labels": {
+          "API": 0,
+          "FIXTURE": 0,
+          "ADD_ASSERT": 0,
+          "RISK_ASSERT": 0,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 0,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      },
+      "unchanged": {
+        "n": 0,
+        "labels": {
+          "API": 0,
+          "FIXTURE": 0,
+          "ADD_ASSERT": 0,
+          "RISK_ASSERT": 0,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 0,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      },
+      "worse": {
+        "n": 0,
+        "labels": {
+          "API": 0,
+          "FIXTURE": 0,
+          "ADD_ASSERT": 0,
+          "RISK_ASSERT": 0,
+          "OTHER": 0
+        },
+        "api_only": 0,
+        "risk_assessment": {
+          "phu_hop": 0,
+          "lech": 0,
+          "chua_du_bang_chung": 0
+        }
+      }
+    }
+  }
+}
