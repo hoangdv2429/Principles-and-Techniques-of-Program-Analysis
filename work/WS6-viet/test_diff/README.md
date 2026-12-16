@@ -32,3 +32,27 @@ Gán theo nội dung diff và ngữ nghĩa test, không theo số mutant diệt 
 ## Trạng thái
 
 Kế hoạch đã viết trước khi gán nhãn; chưa sinh diff, chưa có nhãn hay số đếm. Không chạy LLM thực nghiệm, runner, benchmark hoặc mutation. Chỉ sửa trong WS6 và PR riêng, không merge.
+
+## Bản chuẩn bị duyệt ngày 16/12
+
+Codebook ở commit `3064ffe` trước commit đề xuất nhãn `42daa51`. Qua GitHub API, AI đọc 16 file prediction (8 lô, hai lượt), đối chiếu map file của từng ID, đúng **21/38** có thay đổi. So với receipt G2/G4 lần đầu: đúng tập ID G2-only 6, G4-only 15; đối chiếu delta KC ngoài mẫu theo `work/WS4-hao/pilot/goi/cap.tsv`: 9 cải thiện, 12 giữ nguyên trong 21 ca. Đây là đối chiếu từ tệp có sẵn, không chạy lại chấm. Đường sửa được script tái kiểm ở máy Việt bằng `repair_paths.py` (script phân tích chỉ đọc dữ liệu, đã gộp #101).
+
+- `review.md`: 21 diff xem trước (sinh bằng đối chiếu trực tiếp dữ liệu qua API, không phải output của script Python), kịch bản/Examples trong `xac_nhan/heldout.jsonl` và căn cứ đề xuất từng ca; người duyệt đọc từng mục.
+- `labels.tsv`: cột `proposed_*` là đề xuất AI, cột `final_*` và `duyet_boi` để **trống** trước khi Việt duyệt. Có 7 ca đề xuất RISK_ASSERT cần soi kỹ (không đồng nhất với 7 ca làm yếu oracle). Dự thảo: 3 phù hợp, 3 chưa đủ bằng chứng, 1 lệch yêu cầu; chưa dùng cho báo cáo.
+- `analyze_diff.py`: Python 3, thư viện chuẩn, đọc prediction, kiểm cohort và tập đường sửa, xuất diff với hash map và kịch bản; đếm chỉ khi đủ 21 ca đã duyệt. Script mới chưa được chạy end-to-end; Việt chạy trên checkout đủ dữ liệu. Không gọi LLM, runner hay mutation.
+
+Cách chạy từ gốc repo:
+
+```sh
+python3 -B work/WS6-viet/test_diff/analyze_diff.py > work/WS6-viet/test_diff/diffs.md
+```
+
+Đọc `diffs.md` hoặc bản xem trước `review.md`. Đối với **từng ID**, điền `final_labels` (mã cách nhau bằng dấu chấm phẩy, không thêm khoảng trắng), `final_risk_assessment` (`khong_ap_dung` nếu không có RISK_ASSERT), và `final_risk_basis` nếu có RISK_ASSERT (kịch bản và căn cứ). Ghi `duyet_boi` chỉ sau khi chính Việt thực sự duyệt. Nếu đồng ý với đề xuất, sao chép đúng giá trị tương ứng; nếu không, sửa bằng nhận định của Việt. Cập nhật commit nhãn trước khi chạy đếm.
+
+```sh
+python3 -B work/WS6-viet/test_diff/analyze_diff.py --count
+```
+
+Chỉ sau khi rc=0 và đủ 21/21 nhãn đã duyệt thì lưu bảng chính, ghi số vào README và mục 6.2. Script xuất bảng theo từng đường sửa, KC delta và giao của hai, số ca "chỉ API", nhóm RISK_ASSERT theo nhận định kịch bản. Nhiều nhãn một ca nên số nhãn không cộng thành cỡ mẫu. Không viết câu kết luận 6.2 dựa trên đề xuất chưa duyệt.
+
+**Trạng thái hiện tại:** đầy đủ bản đề xuất 21 ca, chưa có duyệt người thật, chưa có kết quả đếm đã nghiệm thu. Giữ draft.
