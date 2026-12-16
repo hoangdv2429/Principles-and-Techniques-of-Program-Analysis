@@ -3,7 +3,7 @@
 - Tìm và chọn tài liệu: sáu chuỗi truy vấn arXiv → **1.046** kết quả thô → **527** bản ghi sau khi bỏ trùng → sàng tiêu đề, tóm tắt, kiểm bản đăng → **2** bài bổ sung; cộng 7 bài bắt buộc và 3 bài chọn theo khoảng trống = **12** bài (chỉ chạy được arXiv + Crossref).
 - Bốn mảng: bộ sinh test được thấy gì · sinh test và đặc tả từ yêu cầu · đo chất lượng test · đặc tả UT và triển khai trong công nghiệp. Mỗi mảng kết thúc bằng một khoảng trống → RQ1–RQ4.
 - Khoảng trống RQ1: ngoài một benchmark chấm kill-completeness, test sinh từ yêu cầu chủ yếu được chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận; chưa phân tầng khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle.
-- Bảng 2.2 so với các công trình gần nhất: đề tài giữ kịch bản làm chuẩn, tách khâu hỏng, đo oracle chép lỗi, lượng hoá chi phí bộ kiểm chứng; đánh giá tại bộ phận (BG-10) chưa có kết quả.
+- Bảng 2.2 so với các công trình gần nhất: đề tài giữ kịch bản làm chuẩn, tách khâu hỏng, đo oracle chép lỗi, lượng hoá chi phí bộ kiểm chứng; đánh giá tại bộ phận (BG-10) đã có phiếu của một người phát triển công cụ (về ngày 16/12).
 
 Nguồn: `work/WS2-hien/bao_cao/ch2.md`; số do `make_data.py` sinh (đọc `bg06_tim_kiem.md`).
 

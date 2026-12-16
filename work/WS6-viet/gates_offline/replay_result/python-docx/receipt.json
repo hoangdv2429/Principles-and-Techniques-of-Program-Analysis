@@ -1,0 +1,33 @@
+{
+  "schema": "gates-review-receipt/1",
+  "identity": {
+    "framework": "behave",
+    "test_sha256": "c29e9d6f6861cb59bfcf6604a842cbe6a30611e1280b4b429ccd7e2d695ef42d",
+    "project_revision": "BG09-archive:python-docx:469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "sample": [
+    "6b1c7e0587482e65",
+    "c4436f16a0f09ccd",
+    "3b0edc2acfad0017",
+    "28cfc12ae02fbdaa",
+    "82fcb5b47a4cd5d7",
+    "2846dc55da96bae1",
+    "9e098a1a66e7ab12",
+    "84e9120a85795b43",
+    "1ec838c6fbc06249",
+    "cfc1023db5589aa5"
+  ],
+  "baseline": "pass",
+  "outcomes": {
+    "c4436f16a0f09ccd": "killed",
+    "28cfc12ae02fbdaa": "killed",
+    "84e9120a85795b43": "killed",
+    "cfc1023db5589aa5": "killed",
+    "6b1c7e0587482e65": "killed",
+    "82fcb5b47a4cd5d7": "survived",
+    "1ec838c6fbc06249": "survived",
+    "2846dc55da96bae1": "killed",
+    "9e098a1a66e7ab12": "killed",
+    "3b0edc2acfad0017": "survived"
+  }
+}

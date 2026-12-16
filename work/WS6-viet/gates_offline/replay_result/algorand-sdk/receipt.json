@@ -1,0 +1,33 @@
+{
+  "schema": "gates-review-receipt/1",
+  "identity": {
+    "framework": "cucumber",
+    "test_sha256": "0864b19be60e25d5e738b1dac02a52c17b9145ea12da695a8106f56ab8d63e73",
+    "project_revision": "BG09-archive:algorand-sdk:469d755324467a79757ea9c46fdf9c5073ab712127e290fa74055ba263ebce4e"
+  },
+  "sample": [
+    "a983923e899685cb",
+    "7fcb65618485093b",
+    "2a8b8ef1303bb203",
+    "572b30ffcd542045",
+    "d0e4e51526d7cc05",
+    "412b406ee6bdebf4",
+    "4890ea1c565bad8b",
+    "de5bf54e3f394f8b",
+    "f037667c49ca6013",
+    "057f2ded21f04dd1"
+  ],
+  "baseline": "pass",
+  "outcomes": {
+    "d0e4e51526d7cc05": "killed",
+    "2a8b8ef1303bb203": "killed",
+    "de5bf54e3f394f8b": "survived",
+    "412b406ee6bdebf4": "killed",
+    "4890ea1c565bad8b": "killed",
+    "057f2ded21f04dd1": "killed",
+    "7fcb65618485093b": "killed",
+    "a983923e899685cb": "killed",
+    "f037667c49ca6013": "killed",
+    "572b30ffcd542045": "killed"
+  }
+}

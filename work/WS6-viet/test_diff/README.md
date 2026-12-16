@@ -29,11 +29,11 @@ Gán theo nội dung diff và ngữ nghĩa test, không theo số mutant diệt 
 3. Script đếm theo nhãn, đường G2-only/G4-only và delta (cải thiện/giữ nguyên; nếu có giảm ghi rõ), mẫu số từng nhóm; tổng nhãn có thể lớn hơn 21. Báo riêng "chỉ API", số RISK_ASSERT theo đánh giá kịch bản. Chỉ xuất bảng chính khi 21/21 ca có người duyệt và trường cuối hợp lệ. Không đổi nhãn dựa trên kết quả.
 4. Việt bổ sung 2–3 câu vào 6.2 cạnh đoạn đường sửa sau duyệt. Đây là *mô tả hậu nghiệm so diff*, chưa phải triển khai/đánh giá cổng 3 hay bằng chứng nhân quả.
 
-## Trạng thái
+## Trạng thái lúc lập kế hoạch
 
-Kế hoạch đã viết trước khi gán nhãn; chưa sinh diff, chưa có nhãn hay số đếm. Không chạy LLM thực nghiệm, runner, benchmark hoặc mutation. Chỉ sửa trong WS6 và PR riêng, không merge.
+Kế hoạch đã viết trước khi gán nhãn; tại thời điểm đó chưa sinh diff, chưa có nhãn hay số đếm. Không chạy LLM thực nghiệm, runner, benchmark hoặc mutation. Chỉ sửa trong WS6 và PR riêng, không merge.
 
-## Bản chuẩn bị duyệt ngày 16/12
+## Bản chuẩn bị duyệt ngày 16/12 (lịch sử)
 
 Codebook ở commit `3064ffe` trước commit đề xuất nhãn `42daa51`. Qua GitHub API, AI đọc 16 file prediction (8 lô, hai lượt), đối chiếu map file của từng ID, đúng **21/38** có thay đổi. So với receipt G2/G4 lần đầu: đúng tập ID G2-only 6, G4-only 15; đối chiếu delta KC ngoài mẫu theo `work/WS4-hao/pilot/goi/cap.tsv`: 9 cải thiện, 12 giữ nguyên trong 21 ca. Đây là đối chiếu từ tệp có sẵn, không chạy lại chấm. Đường sửa được script tái kiểm ở máy Việt bằng `repair_paths.py` (script phân tích chỉ đọc dữ liệu, đã gộp #101).
 
@@ -55,7 +55,7 @@ python3 -B work/WS6-viet/test_diff/analyze_diff.py --count
 
 Chỉ sau khi rc=0 và đủ 21/21 nhãn đã duyệt thì lưu bảng chính, ghi số vào README và mục 6.2. Script xuất bảng theo từng đường sửa, KC delta và giao của hai, số ca "chỉ API", nhóm RISK_ASSERT theo nhận định kịch bản. Nhiều nhãn một ca nên số nhãn không cộng thành cỡ mẫu. Không viết câu kết luận 6.2 dựa trên đề xuất chưa duyệt.
 
-**Trạng thái hiện tại (16/12):** Việt đã duyệt 21/21 nhãn trong cuộc trao đổi với AI (duyệt riêng 7 ca RISK_ASSERT sau khi xem phân tích trước/sau và yêu cầu, xác nhận ca 18 thu hẹp phạm vi kiểm tra; sau đó đồng ý từng nhãn được trình bày cho 14 ca còn lại). AI ghi đúng xác nhận của Việt vào các cột cuối và `duyet_boi`, giữ nguyên các cột đề xuất. Việt đã chạy script đếm trên máy local và commit output `summary.json` tại `6c33eed8`; PR giữ draft.
+**Trạng thái hiện tại (16/12):** Việt đã duyệt 21/21 nhãn trong cuộc trao đổi với AI (duyệt riêng 7 ca RISK_ASSERT sau khi xem phân tích trước/sau và yêu cầu, xác nhận ca 18 thu hẹp phạm vi kiểm tra; sau đó đồng ý từng nhãn được trình bày cho 14 ca còn lại). AI ghi đúng xác nhận của Việt vào các cột cuối và `duyet_boi`, giữ nguyên các cột đề xuất. Việt đã chạy script đếm trên máy local và commit output `summary.json` tại `6c33eed8`; Kết quả đã được đưa vào nháp 6.2 và arXiv.
 
 ## Bảng đối chiếu nhãn đã duyệt — đã tái lập
 
@@ -83,3 +83,9 @@ Chỉ commit `summary.json` khi lệnh thành công và số khớp; nếu khác
 ### Nội dung đưa vào mục 6.2
 
 Phân tích mô tả hậu nghiệm trên 21 candidate thay đổi giữa bản đầu và bản cuối (nhãn do AI đề xuất, Việt duyệt qua trao đổi) ghi nhận 11 ca sửa API, 13 ca sửa fixture, 12 ca thêm assertion và 7 ca thay đổi kỳ vọng hoặc cách kiểm có nguy cơ ảnh hưởng ngữ nghĩa; các nhãn có thể chồng lấn, chỉ 2 ca mang duy nhất nhãn API. Trong 7 ca cần xem xét, 3 được đánh giá phù hợp (một ca còn điều kiện về ID fixture), 3 chưa đủ bằng chứng và 1 lệch yêu cầu: bỏ kiểm request thực thi để chỉ kiểm URL được dựng. Ca lệch vẫn có KC_ngoài cuối cao hơn control; quan sát này minh họa giới hạn của KC trong việc bảo đảm ngữ nghĩa yêu cầu, không chứng minh tác động riêng của cổng 2 hay hiệu lực của cổng 3.
+
+## Chốt bàn giao 16/12
+
+ChatGPT hỗ trợ đồng bộ với `main` sau #107 và #102, giữ nguyên nhãn đã duyệt, summary và kết quả BG-09. Bổ sung lý do giới hạn G2/G4 từ quyết định #54 ngày 15/12 và đối chiếu hai lần sinh của Hoàng (mô tả hậu nghiệm). Chạy từ gốc repo: `python3 -B work/WS6-viet/test_diff/check_followup.py` để đối chiếu danh sách ca sửa, nhãn cuối, các số tổng và delta KC trong summary với bảng dữ liệu #102; kiểm B2/B2max và token từ tệp kết quả đã commit. Đây là kiểm nhất quán dữ liệu đã xuất, không thay phép chạy `analyze_diff.py --count` hoặc `tinh.py --check` đầy đủ, không chạy runner/mutation/model. Chờ Duy/Hoàng rà PR và Việt tự đọc phần diễn giải cuối trước nộp. Chưa bổ sung nhận định CLI ngoại tuyến theo P1 vì chưa có phản hồi.
+
+Kiểm ChatGPT ngày 16/12: chạy `check_followup.py` trên bản sao tạm của đúng ba tệp nguồn lấy qua GitHub API (`labels.tsv`, `summary.json`, `ket_qua.json` của #102) với Python 3, rc=0; khớp 21 nhãn, các nhóm delta 9/12/0, B2/B2max 15/38, gates 24/38, token 11.431.513/9.026.788. Không phải lần chạy đầy đủ trên checkout của Việt hay biên bản rà độc lập của Duy.
