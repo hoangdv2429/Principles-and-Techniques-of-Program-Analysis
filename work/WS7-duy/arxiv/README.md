@@ -1,7 +1,8 @@
 # BG-13 · Phần tiếng Anh bản thảo arXiv (phần của Duy)
 
 - **Người phụ trách:** Lê Hoàng Duy (WS7).
-- **Ngày:** 15/12/2026 (hạn PR: tối 18/12/2026, theo `#54`).
+- **Ngày:** 15/12/2026; cắt gọn và sửa theo góp ý `#109`/`#54` ngày 16/12/2026 (hạn PR: tối T5 17/12/2026, theo quyết định Hoàng 15/12 trên `#54`).
+- **Độ dài:** đã cắt gọn 5 mục nội dung từ ~4.460 từ xuống ~2.630 từ văn bản (2.749 token `wc -w` tính cả ký hiệu bảng; giữ đủ mọi số liệu, KTC, nguồn và loại bằng chứng; sửa đủ phạm vi `B-norun` ở C1 và Discussion, bổ sung dẫn `#102` `bg09-best2` ở Threats, giữ vai trò *Formal analysis* của Lưu ở BG-10 và ghi rõ 24/391 ca UT ở AI Disclosure).
 - **Phạm vi phân công (`#54`, BG-13):**
   - `introduction_rq_contributions.md`: mục Introduction (RQ1–RQ4, đóng góp C1–C4; ghép cùng bối cảnh của Hào/Lưu).
   - `study_design.md`: mục Study Design (benchmark, nhánh, cấu hình, chỉ số, thống kê từng thí nghiệm, mức dao động, ma trận đo hai tầng, tái lập).
