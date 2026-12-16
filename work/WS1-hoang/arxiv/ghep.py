@@ -32,8 +32,10 @@ BIB = ROOT / "work/WS2-hien/refs.bib"
 CH8_SO = ROOT / "work/WS1-hoang/bao_cao/ch8_so.md"
 
 TITLE = ("Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications "
-         "and Verification Gates in an Industrial Department")
-AUTHORS = "[Tác giả và thứ tự: Hoàng chốt]"
+         "and Verification Gates for Reliable LLM-Generated Tests")  # Hoàng chốt 16/12
+# Thứ tự tác giả Hoàng chốt 16/12.
+AUTHORS = ("Đỗ Việt Hoàng, Lê Hoàng Duy, Trần Tuấn Việt, Ngô Văn Tấn Lưu, Đoàn Chính Hào, Đinh Thuỳ Anh, "
+           "Nguyễn Thị Thu Hiền  \nHanoi University of Science and Technology")
 
 # Bố cục BG-13. Mỗi mục: (tiêu đề hoặc None, danh sách phần).
 # Phần: ("file", đường dẫn, độ lệch heading[, "bỏ heading"])
@@ -243,9 +245,9 @@ def kiem(paper, thieu, bib, khoa):
     canh_bao = []
     for i, line in enumerate(paper.splitlines(), 1):
         if CHU_VIET.search(TEN_NGUOI.sub("", line)) and not line.startswith("> **[CHƯA CÓ") \
-                and "[Signed note" not in line and "[Tác giả" not in line:
+                and "[Signed note" not in line:
             canh_bao.append(f"chữ tiếng Việt ở dòng {i}: {line[:90]}")
-    cho = re.findall(r"\[(?:Signed note|Tác giả)[^\]]*\]", paper)
+    cho = re.findall(r"\[Signed note[^\]]*\]", paper)
     canh_bao += [f"chỗ chờ điền: {c[:80]}" for c in cho]
     return loi, canh_bao
 

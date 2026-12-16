@@ -1,6 +1,7 @@
-# Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications and Verification Gates in an Industrial Department
+# Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications and Verification Gates for Reliable LLM-Generated Tests
 
-[Tác giả và thứ tự: Hoàng chốt]
+Đỗ Việt Hoàng, Lê Hoàng Duy, Trần Tuấn Việt, Ngô Văn Tấn Lưu, Đoàn Chính Hào, Đinh Thuỳ Anh, Nguyễn Thị Thu Hiền  
+Hanoi University of Science and Technology
 
 ## Abstract
 

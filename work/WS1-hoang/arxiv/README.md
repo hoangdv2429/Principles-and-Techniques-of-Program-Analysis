@@ -36,7 +36,7 @@ pandoc work/WS1-hoang/arxiv/paper_pandoc.md --citeproc --bibliography work/WS2-h
 - Đã ghép 12 tệp, 36 trích dẫn đều có trong `refs.bib`, khoảng 7.800 từ. Không vi phạm quy tắc 9. Số của Abstract, Conclusion khớp bảng số chương 8. Abstract 1.665 ký tự (arXiv giới hạn 1.920).
 - Còn thiếu bốn phần: bối cảnh ở Introduction, DevBench và BG-10 (Hào; Lưu phụ phần bối cảnh), RQ4 đặc tả UT (Thuỳ Anh), Data Availability (Lưu). Thêm khoảng 1.800 từ thì bài vào khoảng 9.600 từ: đủ 10–12 trang nếu dàn hai cột, dài hơn nếu một cột.
 - `ghep.py` ghép mọi tệp `*.md` (trừ README) trong `arxiv/` của người chưa nộp. Với Hào: tệp có tên chứa `context`, `boi_canh`, `intro`, `as_is`, `to_be` vào Introduction, các tệp còn lại vào mục Industrial Assessment.
-- Chờ Hoàng: tên bài (đang để đề xuất ở `ghep.py`), danh sách và thứ tự tác giả, câu về biên bản trong `conclusion.md` (điền sau khi ký 18/12). Cột Hoàng trong bảng CRediT của Duy (`credit_ai.md`) chờ Duy gom từ #120.
+- Hoàng chốt 16/12: tên bài và thứ tự tác giả (Hoàng, Duy, Việt, Lưu, Hào, Thuỳ Anh, Hiền), ghi ở đầu `ghep.py`. Còn chờ: câu về biên bản trong `conclusion.md` (điền sau khi ký 18/12). Khi nộp arXiv, ô tác giả trong form nên ghi tên không dấu (ví dụ "Viet Hoang Do"). Cột Hoàng trong bảng CRediT của Duy (`credit_ai.md`) chờ Duy gom từ #120.
 - Lúc đọc lại 18/12 cần thống nhất kiểu viết hoa tiêu đề mục (phần của Hiền, Việt viết hoa đầu câu; phần của Duy viết hoa mọi từ).
 
 ## Phần dùng AI
