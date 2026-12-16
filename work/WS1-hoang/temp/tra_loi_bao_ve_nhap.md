@@ -42,9 +42,9 @@ Vậy phần tăng không đến từ việc thử thêm một lần, mà từ v
 
 ## Câu 5. Ở bộ phận không có test tham chiếu. Cổng 4 dùng pool mutant nào, ngưỡng cảnh báo là gì?
 
-**Trả lời ngắn.** Trên benchmark, pool là các mutant mà test của lập trình viên diệt được, nên loại được mutant tương đương. Ở bộ phận không có lọc đó: pool sẽ là toàn bộ mutant do công cụ mutation sinh (PIT cho Java), và sẽ có mutant tương đương. Vì vậy cổng 4 ở bộ phận chỉ nên **cảnh báo, không chặn**. Mẫu cố định k mutant; mutant sống thì người review xem có phải tương đương không, và ghi lại để lọc dần. Ngưỡng chưa có: P1 chưa nêu, và bảng TO-BE ghi là đề xuất của nhóm chờ bộ phận chốt. Số chi phí BG-09 (khoảng 6.800 giây chạy cổng cho 38 instance) có thể làm mốc ban đầu.
+**Trả lời ngắn.** Trên benchmark, pool là các mutant mà test của lập trình viên diệt được, nên loại được mutant tương đương. Ở bộ phận không có lọc đó: pool sẽ là toàn bộ mutant do công cụ mutation sinh (PIT cho Java), và sẽ có mutant tương đương. Vì vậy cổng 4 ở bộ phận chỉ nên **cảnh báo, không chặn**. Mẫu cố định k mutant; mutant sống thì người review xem có phải tương đương không, và ghi lại để lọc dần. Ngưỡng số chưa có: P1 chỉ nêu nguyên tắc (câu 1 ngày 14/12, nhắc lại ở M2 của phiếu BG-10 ngày 16/12). Theo nguyên tắc đó, việc gì làm thay đổi đặc tả hay nguồn chuẩn thì chặn và cần người duyệt; còn lại chỉ cảnh báo. Cổng 4 không sửa đặc tả nên chỉ cảnh báo. Bảng TO-BE ghi ngưỡng là đề xuất của nhóm, chờ bộ phận chốt. Số chi phí BG-09 (khoảng 6.800 giây chạy cổng cho 38 instance) có thể làm mốc ban đầu.
 
-**Căn cứ.** Định nghĩa KC (chương 4); `work/WS4-hao/khao_sat/to_be.md` (ngưỡng chặn); `ket_qua.md` mục 4 (chi phí máy chính).
+**Căn cứ.** Định nghĩa KC (chương 4); `work/WS4-hao/khao_sat/to_be.md` (ngưỡng chặn); `work/WS1-hoang/phong_van/bien_ban_phong_van.md` mục 8 câu 1 và `work/WS1-hoang/bg10/phieu_p1.md` M2 (#113); `ket_qua.md` mục 4 (chi phí máy chính).
 
 **Chỗ còn yếu.** Chưa thử cổng 4 trên dự án không có test tham chiếu. Phải nói thẳng như vậy.
 
