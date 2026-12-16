@@ -26,7 +26,7 @@ def runs():
             for d in sorted(glob.glob(str(ROOT / p))):
                 d = Path(d)
                 mut = defaultdict(dict)
-                for f in glob.glob(str(d / "mutation/w*.jsonl")):
+                for f in sorted(glob.glob(str(d / "mutation/w*.jsonl"))):
                     for l in open(f):
                         try:
                             r = json.loads(l)
