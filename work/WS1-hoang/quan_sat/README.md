@@ -80,6 +80,7 @@ Không chấm lại; dùng bản ghi mutation đã có của mọi lượt **đ�
 ### Kết quả cổng 4 (`cong4.md`)
 
 - 1429 lượt đạt, 650 lượt không KillComplete. Chạy k mutant ngẫu nhiên mỗi instance: k = 10 bắt 50% lượt không KillComplete với 8% chi phí; k = 20 bắt 66% với 16% chi phí. Không báo nhầm (theo định nghĩa).
+- Sửa 15/12/2026 (Duy phát hiện khi chạy `make_tables.sh`, #100): `cong4.py` duyệt `mutation/w*.jsonl` không sắp xếp, nên thứ tự mutant, và vì thế mẫu `rng.sample`, phụ thuộc máy. Trên máy Duy 6 dòng theo nhóm lệch 1–2 điểm %, dòng Tổng không đổi. Đã bọc `sorted(...)`. Chạy lại trên máy chính: `cong4.md` ra y hệt bản đã commit, không đổi số. Claude Code (máy chính) sửa và chạy lại; Hoàng duyệt.
 - Mutant sống tập trung ở hạ tầng: python-docx `opc/` (đọc gói .docx) chiếm phần lớn; loại `ReturnValue` nhiều nhất ở cả hai project. Quan sát sau khi xem số: một phần "không KillComplete" có thể do mutant ở code mà kịch bản không nhắm tới, nên KillComplete có thể quá chặt nếu dùng làm cổng.
 
 ## Cổng 1 (đặc tả), một dạng: bỏ ca UT `khong_kiem_duoc` (02/12/2026, `cong1.md`)
