@@ -13,7 +13,7 @@ Người phỏng vấn: Đỗ Việt Hoàng · Ngày phỏng vấn: 09/12/2026 �
 
 Đây là **một buổi phỏng vấn chung**, câu trả lời dưới đây ghi chung cho buổi, không tách theo từng người. Phần lớn nội dung về công cụ đến từ P1.
 
-Đồng ý cho dùng nội dung ẩn danh trong báo cáo: **P1 đã đồng ý** (09/12, Hoàng xác nhận).
+Đồng ý cho dùng nội dung ẩn danh trong báo cáo: **P1 và P2 đều đã đồng ý** (P1: ghi ngày 09/12; P2: Hoàng xác nhận, ghi bổ sung ngày 17/12).
 
 ## 2. Sáu câu hỏi gợi ý của giảng viên
 
