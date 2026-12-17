@@ -68,12 +68,12 @@ Chi tiết threats to validity ở chương 7.
 - **Tách phần của từng cổng và của ngân sách.** Một lượt ghi giao thức trước với các nhánh chỉ cổng 2, chỉ cổng 4, đủ hai cổng, và sinh k lần cùng ngân sách token, để biết lợi ích đến từ cổng nào và từ số lần thử bao nhiêu.
 - **Nhãn nghiệp vụ cho cảnh báo cổng 4.** Người hiểu kịch bản gán nhãn cảnh báo đúng hay sai theo hợp đồng, để đo tỷ lệ cảnh báo sai mà benchmark không đo được.
 - **Lưu test theo phiên bản cho cổng 3.** Giữ ảnh chụp (snapshot) test qua từng phiên bản để phát hiện assertion bị chỉnh theo code giữa hai phiên bản, rồi đưa cho người review.
-- **Đo luật UTQ-01 ngoài mẫu** trên đặc tả UT mới, với nhãn gán trước khi xem kết quả của luật.
+- **Đo khả năng bắt của luật UTQ-01 trên dữ liệu mới.** Lần đo đầu trên 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được, nên chưa trả lời được câu này (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
 - **Thử trên module thật của bộ phận** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
 
 ## 8.5. Đóng góp đã chuyển cho bộ phận và biên bản ghi nhận
 
-> **Ghi chú khi ghép (xoá khi ghép):** trưởng bộ phận dự kiến ký biên bản thứ Sáu 18/12/2026. Sau khi ký, Hoàng điền hai chỗ trong ngoặc vuông theo đúng bản đã ký (mục 4 và ô "khả năng áp dụng") và xoá ngoặc. Nếu đến lúc dựng PDF cuối chưa ký thì thay đoạn "Biên bản ghi nhận" bằng: "Biên bản ghi nhận của bộ phận đã được soạn và gửi trưởng bộ phận, chưa ký tại thời điểm nộp; bản ký sẽ nộp bổ sung cho giảng viên."
+> **Ghi chú khi ghép (xoá khi ghép):** đoạn "Biên bản ghi nhận" dưới đây đúng với tình trạng chưa ký. Ký xong thì Hoàng thay bằng đoạn trong `bien_ban_sau_khi_ky.md`, sửa theo đúng bản đã ký.
 
 Đề tài làm trên công cụ BA tạo sinh đang được bộ phận phát triển. Vì tài liệu và mã của bộ phận thuộc NDA, mọi lượt chạy dùng repo mã nguồn mở. Nhóm đã chuyển cho bộ phận ba thứ:
 
@@ -81,6 +81,6 @@ Chi tiết threats to validity ở chương 7.
 - **Công cụ dòng lệnh của bộ kiểm chứng (CLI v0.3).** Công cụ gom kết quả cổng 2 và cổng 4 thành báo cáo Markdown. Một người phát triển công cụ của bộ phận đã tự chạy lại bản ngoại tuyến trên dữ liệu của lượt xác nhận và ra đúng số cảnh báo: 2/38 ở cổng 2, 15/38 ở cổng 4.
 - **Đánh giá của người dùng bộ phận:** L1–L4 = 5, 5, 4, 5 (mục 6.4).
 
-**Biên bản ghi nhận.** Ngày 18/12/2026, trưởng bộ phận ký biên bản xác nhận bốn điều. Một, công cụ là sản phẩm đang được bộ phận phát triển và bộ phận đồng ý cho nhóm thử nghiệm. Hai, nhóm chỉ dùng repo mã nguồn mở, không dùng tài liệu hay mã của bộ phận và khách hàng. Ba, bộ phận đã xem các kết quả chính. Bốn, [bộ phận đã góp ý và đánh giá lượt xác nhận bộ kiểm chứng]. Về khả năng áp dụng, bộ phận chọn "[…]". Bộ phận đồng ý để nhóm công bố số liệu tổng hợp với điều kiện chỉ gọi là "công ty" và "bộ phận". Bản gốc có tên đơn vị và chữ ký, nên được nộp kèm cho giảng viên, không đưa vào repo công bố hay bản arXiv.
+**Biên bản ghi nhận.** Nhóm đã soạn biên bản ghi nhận để trưởng bộ phận xem và ký; tại thời điểm dựng bản này biên bản chưa được ký. Bản ký có tên đơn vị và chữ ký nên sẽ được nộp riêng cho giảng viên, không đưa vào repo công bố hay bản arXiv.
 
-Biên bản xác nhận quá trình làm và phạm vi. Nó không phải số đo hiệu quả trên dự án thật của bộ phận; phần đó vẫn là hướng phát triển (mục 8.4).
+Biên bản chỉ nhằm xác nhận quá trình làm và phạm vi. Nó không phải số đo hiệu quả trên dự án thật của bộ phận; phần đó vẫn là hướng phát triển (mục 8.4).
