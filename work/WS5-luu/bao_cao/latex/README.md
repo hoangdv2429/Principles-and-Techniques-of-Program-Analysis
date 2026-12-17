@@ -19,7 +19,7 @@ Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-1
 | Quy cách | Ở đâu |
 |---|---|
 | Times New Roman 13; cách đoạn trên 6 pt; căn hai bên | `preamble.tex` (máy không có Times New Roman thì dùng TeX Gyre Termes, cùng dáng chữ) |
-| Dãn dòng: **1.2 như template IT5408, không phải 1,5 lines như hướng dẫn** (Lưu chọn 14/12) | `preamble.tex`, dòng `\setstretch{1.2}`; đổi thành `1.5` nếu cần đúng hướng dẫn |
+| Dãn dòng 1,5 theo hướng dẫn (Hoàng chốt 15/12, #54); bảng giữ 1.0 | `preamble.tex`, dòng `\setstretch{1.5}` |
 | A4; lề trên 3,5 cm, dưới 3 cm, trái 2,5 cm, phải 2,5 cm | `preamble.tex`, gói `geometry` |
 | Chương 16 đậm; mục 14 hoa đậm; tiểu mục 14 đậm; tiểu mục con 14 nghiêng; tối đa 4 cấp (4.1.2.3) | `preamble.tex`, gói `titlesec` |
 | Số trang ở giữa, phía dưới; phần đầu đánh i, ii, iii; nội dung đánh từ 1 | `preamble.tex` (`fancyhdr`), `main.tex` |
@@ -29,7 +29,7 @@ Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-1
 
 ## Chạy lại
 
-Cần pandoc (≥ 3), XeLaTeX, latexmk, bibtex. Kéo `main` mới nhất trước, vì script đọc chương từ thư mục của từng người trong bản đang checkout.
+Cần pandoc (≥ 3), XeLaTeX, latexmk, bibtex; Google Chrome để in hình SVG của Việt ra PDF (bản PDF đã sinh nằm trong `gen/`, máy không có Chrome thì dùng lại). Kéo `main` mới nhất trước, vì script đọc chương từ thư mục của từng người trong bản đang checkout.
 
 ```bash
 python3 work/WS5-luu/bao_cao/latex/ghep.py            # ghép, kiểm, ra main.pdf
@@ -51,7 +51,6 @@ AI (Claude Code) viết `ghep.py`, `loc.lua` và khung LaTeX theo template IT540
 
 ## Known gaps / deferred
 
-- Dãn dòng 1.2 (khoảng 18 pt) thấp hơn "1.5 lines" của hướng dẫn (khoảng 22,5 pt). Nếu giảng viên soi quy cách thì đổi `\setstretch{1.2}` thành `1.5`; báo cáo dài thêm khoảng 15 trang.
 
 - Hình 1.1 (AS-IS) vẽ một hàng ngang nên bị thu nhỏ cho vừa khổ dọc; chữ trong hình nhỏ hơn cỡ 13 mà hướng dẫn yêu cầu. Cần vẽ lại thành hai hàng nếu giảng viên soi.
 - Danh mục tài liệu theo kiểu `unsrtnat` (ghi "and", liệt kê đủ tác giả), chưa đúng mẫu "và cộng sự" của hướng dẫn. TeX Live bản basic trên máy không có `IEEEtran.bst`.
