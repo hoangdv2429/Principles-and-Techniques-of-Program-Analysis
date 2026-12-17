@@ -29,7 +29,7 @@ from PIL import Image, ImageFont
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION, XL_TICK_LABEL_POSITION
 from pptx.enum.dml import MSO_THEME_COLOR as TC
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
@@ -45,7 +45,7 @@ ROOT = HERE.parents[3]
 OUT = HERE / "slide_bao_ve.pptx"
 MAU_LAN1 = ROOT / "Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx"
 INFO = ROOT / "work/WS5-luu/bao_cao/latex/info.tex"  # tên đề tài, giảng viên (dùng chung với báo cáo)
-NGAY = "19/12/2026"
+NGAY = "26/12/2026"
 
 NGUOI = {
     "WS1-hoang": "Đỗ Việt Hoàng", "WS2-hien": "Nguyễn Thị Thu Hiền", "WS3-thuyanh": "Đinh Thuỳ Anh",
@@ -55,7 +55,7 @@ NGUOI = {
 W1, W2, W3, W4, W5, W6, W7 = NGUOI
 
 PHAN = {  # 5 phần như lần 1 -> dòng mô tả ở slide Nội dung
-    "1 · Bài toán": "Vấn đề tại bộ phận, hiện trạng và quy trình",
+    "1 · Bài toán": "Vấn đề tại bộ phận, hiện trạng, ý chính",
     "2 · Câu hỏi và cách giải quyết": "4 câu hỏi nghiên cứu, benchmark, thiết kế, quy trình, cách đo",
     "3 · Cơ sở lý thuyết": "Khái niệm Chương 9, ba bài gốc, bốn khoảng trống",
     "4 · Kết quả": "Cải tiến, kết quả RQ1–RQ4, đánh giá của bộ phận",
@@ -70,6 +70,7 @@ THU_TU = [
     ("Mở đầu", W1, "noi_dung", None, "2", None),
     (P1, W4, "bai_toan", 1, "3", [(W4, 1, None)]),
     (P1, W5, "hien_trang_quy_trinh", None, "4", None),
+    (P1, W1, "y_chinh", None, "mới", None),
     (P2, W7, "bon_rq", None, "5", None),
     (P2, W5, "du_lieu", None, "6", None),
     (P2, W7, "thiet_ke", 2, "7", [(W7, 2, None)]),
@@ -122,6 +123,7 @@ BC = {w: f"work/{w}/bao_cao" for w in NGUOI}
 NGUON_SO = {
     "bai_toan": ["data.json"],
     "hien_trang_quy_trinh": [f"work/{W5}/bao_ve/slides.pptx"],
+    "y_chinh": ["work/WS1-hoang/hinh1/hinh1.json", "data.json", f"{BC[W7]}/ch4.md"],
     "du_lieu": [f"{BC[W7]}/ch4.md", f"work/{W5}/bao_ve/slides.pptx", f"{BC[W4]}/ch6_devbench.md"],
     "thiet_ke": [f"work/{W7}/bao_ve/slides.md", f"{BC[W7]}/ch4.md"],
     "quy_trinh": [f"{BC[W7]}/ch4.md", "Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx"],
@@ -839,6 +841,54 @@ def hien_trang_quy_trinh(prs, phan, ws, n, D):
                          b=True, rgb=RED)], tu=15, h_max=1.0)
     chan(s, "Thời gian viết UT code thủ công và lỗi lọt qua UT: bộ phận không có số (bảng đủ ở phụ lục). Nguồn: biên bản phỏng vấn ẩn danh "
             "và trả lời bổ sung, 12/2026. Trình bày khái quát do ràng buộc bảo mật.")
+    return s, []
+
+
+def ghim_bieu_do(ch, x, y, w, h):
+    """Ghim vùng vẽ (tỷ lệ theo khung) để chữ đặt giữa các cột không lệch khi PowerPoint tự dàn."""
+    pa = ch._chartSpace.chart.plotArea
+    for cu in pa.findall(qn("c:layout")):
+        pa.remove(cu)
+    pa.insert(0, etree.fromstring(
+        '<c:layout xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:manualLayout><c:layoutTarget val="inner"/>'
+        '<c:xMode val="edge"/><c:yMode val="edge"/>' + "".join(f'<c:{k} val="{v}"/>' for k, v in zip("xywh", (x, y, w, h)))
+        + "</c:manualLayout></c:layout>"))
+
+
+def y_chinh(prs, phan, ws, n, D):
+    """Câu ý chính và Hình 1 (cùng số với bài báo và báo cáo: work/WS1-hoang/hinh1/hinh1.json)."""
+    h = json.loads((ROOT / "work/WS1-hoang/hinh1/hinh1.json").read_text(encoding="utf-8"))
+    a, b = h["a"], h["b"]
+    s = slide_moi(prs, "1_Section Header", "Ý chính: chạy đạt chưa đủ, phải kiểm rồi sửa", phan, ws)
+    cau = [P(f"Test do agent viết thường chạy đạt mà vẫn sót lỗi. Chạy thử trên code đúng và trên 10 lỗi cài, rồi để agent sửa: số test "
+             f"bắt được mọi lỗi còn lại tăng từ **{b['kc'][0]} lên {b['kc'][1]}** trên {b['n']} cặp, với khoảng {b['token_them_pct']}% "
+             "token nhiều hơn.")]
+    the(s, X0, Y0 - 0.02, X1 - X0, 1.08, cau, vua(cau, X1 - X0 - 2 * LE, 1.08 - 2 * LE_D, 17.5, 14), "hong", MSO_ANCHOR.MIDDLE, ten="Ý chính")
+    w3 = (X1 - X0) / 3
+    chevron(s, [([P(t, b=True)], m) for t, m in (("Agent viết test", GREY), ("Chạy đạt trên code đúng", GREY),
+                                                 ("Bắt được mọi lỗi cần bắt", RED))], Y0 + 1.18, 0.46, 13.5, 0.12)
+
+    def hang(y, cao_, tieu_de, day, mau, gap, ten, ty):
+        dau_muc(s, X0, y, X1 - X0, tieu_de, 13.5)
+        ch = bieu_do(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["Viết", "Đạt", "Bắt đủ lỗi"], day, X0, y + 0.28, X1 - X0, cao_, mau, ten, "0", gap,
+                     den=round(day[0][1][0] * 1.22), chu=13)
+        ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.NONE
+        ghim_bieu_do(ch, 0, 0.01, 1, ty)
+
+    y1, y2 = Y0 + 1.74, Y0 + 3.4
+    hang(y1, 1.3, f"Vấn đề: {a['n']} kịch bản, viết một lần, không kiểm", [("Số test", (a["n"], a["dat"], a["kc"]))], [LINE], 115,
+         "Biểu đồ hao hụt", 0.98)
+    for i, chu in enumerate((f"{a['trot']} trượt: gọi sai API hoặc framework", f"{a['sot']} đạt nhưng sót lỗi")):
+        hop(s, X0 + (i + 1) * w3 - 0.7, y1 + 0.62, 1.4, 0.85, [P(chu, b=True, rgb=RED)], 12, RED, MSO_ANCHOR.MIDDLE, PP_ALIGN.CENTER,
+            f"Hao hụt {i + 1}")
+    hang(y2, 1.6, f"Thêm hai cổng: {b['n']} cặp chưa từng dùng, cùng đặc tả UT",
+         [("Không cổng", (b["n"], b["dat"][0], b["kc"][0])), ("Qua cổng 2, cổng 4 và sửa", (b["n"], b["dat"][1], b["kc"][1]))],
+         [LINE, RED], 190, "Biểu đồ có cổng", 0.79)
+    for i, (dau, chu) in enumerate((("Cổng 2", "chạy trên code đúng"), ("Cổng 4", "chạy trên 10 lỗi cài"))):
+        the(s, X0 + (i + 1) * w3 - 0.62, y2 + 0.68, 1.24, 0.8, [P(dau, b=True), P(chu)], 11.5, "vien", MSO_ANCHOR.MIDDLE, PP_ALIGN.CENTER,
+            dau, sau=0.05)
+    chan(s, "Lỗi cần bắt: mutant mà test của lập trình viên diệt được; hàng dưới không tính 10 mutant đã dùng ở cổng 4. Hai hàng là hai lượt "
+            "chạy khác nhau. Mức tăng là của cả quy trình, không tách được từng cổng.")
     return s, []
 
 

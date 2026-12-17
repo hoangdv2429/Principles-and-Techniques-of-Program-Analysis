@@ -22,6 +22,18 @@ Về số liệu, công cụ đang dùng ở một dự án nội bộ. Viết �
 
 HỎI: Vì sao hai dòng không có số? → Bộ phận chưa đo. Nhóm ghi "không có", không ước đoán; bảng đủ năm dòng ở phụ lục.
 
+### y_chinh
+
+Soạn từ: trang Tóm tắt của báo cáo và Hình 1 (`work/WS1-hoang/hinh1/`).
+
+Em là Hoàng. Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót lỗi, và nếu cho test chạy thử trên code đúng và trên mười lỗi cài rồi để agent sửa, thì số test bắt được mọi lỗi còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
+
+Hàng trên là vấn đề. Trong {n_e1} kịch bản, {pass1_a} test chạy đạt, nhưng chỉ {kc1_a} test bắt được mọi lỗi cần bắt. Hàng dưới là khi thêm hai cổng: cổng 2 chặn chỗ hao hụt thứ nhất, cổng 4 chặn chỗ thứ hai. Cái giá là thêm khoảng {token} phần trăm token.
+
+Hai hàng là hai lượt chạy khác nhau, nên thầy so trong từng hàng, không so cột trên với cột dưới. Phần còn lại của bài giải thích vì sao có các con số này.
+
+HỎI: Bộ kiểm chứng có bốn cổng, sao ở đây chỉ có hai? → Lượt xác nhận chỉ đo cổng 2 và cổng 4, nên nhóm không nói cổng 1 và cổng 3 làm tăng con số này. Cổng 1 đang ở mức gợi ý cho người review. Chỉ dẫn "kịch bản là chuẩn" của cổng 3 được đo riêng trên code có lỗi cài, ở phần kết quả RQ2.
+
 ### bon_rq
 
 Soạn từ: lời nói slide 1 của Duy, bỏ phần kết quả vì các bạn trình bày ở phần 4.
