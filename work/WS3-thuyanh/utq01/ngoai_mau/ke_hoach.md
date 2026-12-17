@@ -40,6 +40,7 @@ Nếu y < 5 thì chỉ báo số đếm x/y, không diễn giải tỷ lệ bắ
 ## Ghi chép bước 2 (17/12, viết khi commit nhãn, trước khi chạy luật)
 
 - AI đề xuất nhãn và lý do cho 50 ca (`nhan_50.csv`, cột `de_xuat_boi` = `ai`): 46 `lap_examples`, 4 `ca_bien` (ca 4, 10, 12, 42), 0 `khong_kiem_duoc`.
-- Thuỳ Anh đọc và duyệt bảng duyệt.
+- Thuỳ Anh đọc bảng duyệt (bản gốc tiếng Anh, kèm một bản AI dịch tóm tắt tiếng Việt để đọc nhanh; bản dịch không đưa lên repo) và nhắn "đã đọc, đồng ý hết" lúc 16:56 17/12. Ca 42 là ca ranh giới: Thuỳ Anh hỏi AI giải thích rồi chọn `ca_bien`.
+- Cột `duyet_boi` do AI nhập theo tin nhắn đó, không phải Thuỳ Anh tự gõ vào tệp.
 - Chưa chạy UTQ-01 và chưa tính trùng từ trên 50 ca này cho tới commit này.
 - Phân tích phụ đã định trước: báo thêm kết quả nếu ca 42 là `khong_kiem_duoc`.
