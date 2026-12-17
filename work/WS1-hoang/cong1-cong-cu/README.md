@@ -14,5 +14,5 @@
   - Mục 7: đề xuất chỗ của cổng 2–4 trong vòng TDD của spec 44 của công cụ; chỉ là đề xuất, không có mã.
   - Đo lại cổng 1 trên nhánh đã gộp: `cong1_ket_qua.md` không đổi.
   - Kiểm ở nhánh công cụ: ruff, mypy đạt; pytest 1599 đạt, độ phủ 96,77%. Máy chính có git 2.25 không hỗ trợ `git init -b`, nên khi chạy test dùng một shim tạm đổi lệnh đó; không sửa mã công cụ.
-  - PR draft #84 ở repo công cụ; chuyển sang sẵn sàng review sau BG-12 (Duy rà, hạn 12:00 18/12). Chủ repo công cụ review và gộp; nhóm không tự gộp.
+  - PR #84 ở repo công cụ: đã chuyển sang chờ review chiều 17/12, chưa gộp. Chủ repo công cụ review và gộp; nhóm không tự gộp.
 - Phần dùng AI: Claude Code (máy chính) đề xuất luật, viết mã luật, test và script đo (đợt 1); gộp `main`, đổi số spec, soạn spec phần 2 và kiểm lại số (đợt 2). Hoàng duyệt phạm vi, kế hoạch và quyết định cổng 1.
