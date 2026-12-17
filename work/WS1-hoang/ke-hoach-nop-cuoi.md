@@ -1,7 +1,7 @@
 # Kế hoạch nộp lần 3 (20/12) và bản cuối (23/12)
 
 - **Người làm:** Đỗ Việt Hoàng, Claude Code (máy chính) soạn. **Ngày:** 17/12/2026.
-- **Trạng thái: đề xuất, chờ Hoàng duyệt.** Chưa ai phải làm theo tới khi Hoàng duyệt và Duy ghi vào `BAN_GIAO.md`.
+- **Trạng thái: Hoàng duyệt chiều 17/12/2026**, cả năm quyết định ở mục 2. Duy ghi phân công và ngoại lệ quyền ghi vào `BAN_GIAO.md`.
 - **Đầu vào:** thông báo TT của thầy (nhận 17/12); hướng dẫn tiểu luận, mục I.4; đánh giá lần 2 của thầy (15/12); trạng thái `main` ở `72dd5f0`.
 - **Đã kiểm hôm nay trên máy chính:** `make_tables.sh` đạt 26/26 bước, không số nào đổi.
 
@@ -18,9 +18,9 @@
 
 Mốc 12:00 18/12 cho nội dung báo cáo **giữ nguyên**. Thời gian có thêm dành cho công cụ, gói tái lập và hồ sơ triển khai.
 
-## 2. Năm quyết định cần Hoàng
+## 2. Năm quyết định (Hoàng duyệt 17/12)
 
-| # | Câu hỏi | Đề xuất | Lý do |
+| # | Câu hỏi | Quyết định | Lý do |
 |---|---|---|---|
 | 1 | Repo nộp dựng thế nào? | **Repo nộp riêng, để riêng tư, mời thầy; giữ lịch sử commit đã lọc** thay cho bản một commit. Không có `BAN_GIAO.md`, `bao_ve/`, `temp/` (như Hoàng quyết 16/12) và tệp kế hoạch này. Nhóm vẫn làm ở repo này; hai tag gắn ở repo nộp. | Thầy chấm đóng góp từng người qua commit, bản một commit làm mất minh chứng đó. Để riêng tư thì chưa phải sửa 748 tệp có tên công cụ; việc đó làm trước khi công khai. |
 | 2 | arXiv, Zenodo, repo công khai? | **Hoãn cả ba** tới khi thầy đồng ý. | Thông báo cấm tự gửi bài trước khi thầy duyệt. DOI Zenodo và repo công khai cũng là công bố và khó rút lại. |
@@ -43,7 +43,7 @@ Không di chuyển hay đổi tên tệp cũ. Thư mục mới chứa sản ph�
 | | Dockerfile DevBench | `INSTALL.md`, Dockerfile cho công cụ | Lưu | tối T7 19/12 |
 | | `make_tables.sh`, `EXPERIMENTS.md` | `REPRODUCE.md` ba mức; `Experiments/` (mục lục); **bảng đối chiếu từng kết luận** | Duy | tối T7 19/12 |
 | | | Cài trên máy sạch, chạy với dữ liệu mới. Người thử không phải người viết. | Thuỳ Anh | 12:00 CN 20/12 |
-| **Thực nghiệm (1,5)** | Chương 4–6, BG-09 | Sửa số bảng `ch5_3.md`; rà BG-12 vòng cuối | Duy | 12:00 T6 18/12 |
+| **Thực nghiệm (1,5)** | Chương 4–6, BG-09 | Số bảng `ch5_3.md` đã sửa, BG-12 vòng cuối đã rà bản 17/12 (#131); còn chốt lại sau khi có câu `ch6.md` dòng 98 và mục 8.5 | Duy | 12:00 T6 18/12 |
 | **Lý thuyết, phương pháp (1,5)** | Chương 2, 3 | Sơ đồ kiến trúc và mô-đun công cụ trong báo cáo | Việt | tối T7 19/12 |
 | **Bài toán, RQ, nhu cầu (1,0)** | Chương 1, 3 | Không có việc mới | – | – |
 | **Triển khai, xác nhận (1,0)** | Phỏng vấn, AS-IS, TO-BE, phiếu P1, P1 chạy CLI | `Industrial_Evaluation/`: hồ sơ triển khai, nhật ký, câu tự xếp mức triển khai | Hào | tối T7 19/12 |
@@ -52,7 +52,7 @@ Không di chuyển hay đổi tên tệp cũ. Thư mục mới chứa sản ph�
 | | | Chuyển sang LaTeX theo 11 phần, 10–12 trang, biên dịch trên Overleaf; `Paper/` | Hoàng, máy chính | nháp tối T7 19/12 |
 | **Bảo vệ từng người (1,0)** | Slide nháp 40 trang (#130) | Đổi ngày sang 26/12; thêm slide công cụ và slide "ca đạt nhưng bỏ sót lỗi"; kịch bản trình diễn | Hoàng; mỗi người đọc lại phần mình | R3: CN 20/12 |
 | **Tổng quan (0,5)** | Chương 2 có từ khoá, sàng lọc | `Reference/` có `references.bib` và tổng quan; thêm bài NameRTS vào danh mục trích của báo cáo | Hiền | T6 18/12 |
-| **Toàn vẹn (0,5)** | Phụ lục CRediT và AI | `CONTRIBUTIONS.md` có link commit, `AI_USAGE.md` | Duy | tối T7 19/12 |
+| **Toàn vẹn (0,5)** | Phụ lục CRediT và AI đủ 7/7 người (#131) | `CONTRIBUTIONS.md` có link commit, `AI_USAGE.md` | Duy | tối T7 19/12 |
 | | Hai bản đánh giá của thầy | `REVIEW_RESPONSE.md`: từng nhận xét, cách xử lý, minh chứng, trạng thái | Hiền | tối T7 19/12 |
 | **Định hướng tiếp** | Mục 8.4 | `Research/`: Research Blueprint 2–3 trang, 7 mục; mỗi người tự đăng ký có tiếp tục hay không | Hiền soạn, Hoàng duyệt | CN 20/12 |
 | **Nộp** | Đã thử lọc lịch sử | Tạo repo nộp, mời thầy, bảng đối chiếu mã commit | Máy chính, Hoàng | T6 18/12 |
@@ -92,15 +92,14 @@ Thông báo chia bốn mức và yêu cầu kết luận đúng với mức đã
 
 Slide nháp #130 đang giả định mức cao nhất. Giả định đó dùng để tập thì được, nhưng **không được nằm trong tag R3**. Muốn viết "đã áp dụng vào quy trình" thì biên bản phải ghi áp dụng cái gì, từ ngày nào, và có minh chứng đi kèm.
 
-**Bổ sung vào biên bản trước khi ký** (mục 5.2 của thông báo):
+**Biên bản (bản bổ sung soạn chiều 17/12, để ngoài repo).** Theo Hoàng:
 
-1. Tên các thành viên thực hiện.
-2. Sản phẩm được đánh giá: bộ kiểm chứng (CLI v0.3) và luật gợi ý UTQ-01.
-3. Thời gian cụ thể: phỏng vấn 09/12, đánh giá và chạy thử 16/12.
-4. Kết quả và nhận xét của bộ phận; nếu chọn "đang áp dụng" thì ghi rõ phần nào, từ khi nào.
-5. Tên đề tài khớp với báo cáo.
-6. Lỗi gõ ở mục 4: "bộ phận kiểm chứng" sửa thành "bộ kiểm chứng".
-7. Mã học viên và số liên hệ còn trống.
+- **Sản phẩm được đánh giá:** các quality gate đi kèm công cụ BA tạo sinh, cùng kết quả thực nghiệm của nhóm.
+- **Thời điểm áp dụng** (nếu người ký chọn "đang áp dụng"): từ 15/12/2026, khi kết quả quality gate được ghi vào repo công cụ (commit `eeb6b36`).
+- Đã thêm: tên thành viên, mốc 09/12 và 16/12, kết quả lượt xác nhận, tên báo cáo. Đã sửa lỗi gõ ở mục 4.
+- Người ký tự điền số liên hệ, ngày ký và tự tích các ô.
+
+Commit `eeb6b36` đang nằm trên nhánh, PR chưa gộp. Để chữ "đang áp dụng" có minh chứng, PR cần được chủ repo công cụ gộp trước 23/12. Nếu chưa gộp thì báo cáo và slide viết là "đã đưa vào repo công cụ, đang chờ gộp".
 
 Bản ký chứa tên thật, nên gửi riêng cho thầy. Trong repo, `Confirmation/` chỉ ghi tình trạng và nội dung đã ẩn danh.
 
@@ -124,4 +123,4 @@ Bản ký chứa tên thật, nên gửi riêng cho thầy. Trong repo, `Confirm
 
 ## Phần dùng AI
 
-Claude Code (Claude Opus 5.5) đọc thông báo, đối chiếu với repo và soạn kế hoạch này ngày 17/12. Hoàng đọc và quyết.
+Claude Code (Claude Opus 5.5) đọc thông báo, đối chiếu với repo và soạn kế hoạch này ngày 17/12. Hoàng duyệt cùng ngày.
