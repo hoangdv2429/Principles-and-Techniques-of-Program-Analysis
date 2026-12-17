@@ -13,7 +13,7 @@ Người phỏng vấn: Đỗ Việt Hoàng · Ngày phỏng vấn: 09/12/2026 �
 
 Đây là **một buổi phỏng vấn chung**, câu trả lời dưới đây ghi chung cho buổi, không tách theo từng người. Phần lớn nội dung về công cụ đến từ P1.
 
-Đồng ý cho dùng nội dung ẩn danh trong báo cáo: **P1 đã đồng ý** (09/12, Hoàng xác nhận).
+Đồng ý cho dùng nội dung ẩn danh trong báo cáo: **P1 và P2 đều đã đồng ý** (P1: ghi ngày 09/12; P2: Hoàng xác nhận, ghi bổ sung ngày 17/12).
 
 ## 2. Sáu câu hỏi gợi ý của giảng viên
 
@@ -78,3 +78,8 @@ Ghi chú cho người dùng biên bản (Hào, Lưu):
 - Câu 1 điền ô "ngưỡng chặn" của TO-BE (`work/WS4-hao/khao_sat/to_be.md`): chặn và cần người có thẩm quyền duyệt khi đặc tả có thể sai; chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1].
 - Vẫn là ý kiến của một người (P1), không đại diện cho cả bộ phận (§7).
 
+## 9. Trao đổi thêm với P1 về chi phí token (Hoàng ghi lại 17/12)
+
+Hoàng kể lại ý của P1 khi trao đổi riêng, không phải trích nguyên văn và không có trong phiếu 16/12: chi phí token chưa phải điều phải quá lo lắng; P1 muốn tập trung vào chất lượng của quy trình và của sản phẩm tạo ra trước. Ngày trao đổi: Hoàng chưa ghi.
+
+Phần "Hoàng đồng ý, và đề xuất các cách giảm chi phí để thử sau" là ý của Hoàng, không phải lời P1.
