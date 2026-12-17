@@ -6,25 +6,25 @@ Phụ lục này tổng hợp đóng góp của các thành viên nhóm M3 theo 
 
 ## A.1. Ma trận đóng góp theo chuẩn CRediT
 
-Ký hiệu trong bảng: **x** = thành viên tự ghi nhận vai trò; **không** = thành viên ghi rõ không nhận vai trò theo quy tắc tách bạch vai trò duyệt nhãn khỏi phân tích; ô trống = không ghi nhận. Cột của Đỗ Việt Hoàng để trống chờ chính chủ tự xác nhận trước khi chốt bản nộp cuối.
+Ký hiệu trong bảng: **x** = thành viên tự ghi nhận vai trò; **không** = thành viên ghi rõ không nhận vai trò theo quy tắc tách bạch vai trò duyệt nhãn khỏi phân tích; ô trống = không ghi nhận. Bảng đã tổng hợp đủ cả 7/7 thành viên sau khi Đỗ Việt Hoàng xác nhận phần tự ghi ngày 16/12/2026 (`work/WS1-hoang/credit_hoang.md`).
 
-*Bảng A.1. Ma trận đóng góp của các thành viên nhóm M3 theo chuẩn CRediT (bản gom ngày 16/12/2026).*
+*Bảng A.1. Ma trận đóng góp của các thành viên nhóm M3 theo chuẩn CRediT (đủ 7/7 thành viên, cập nhật 17/12/2026).*
 
 | Vai trò CRediT | Hoàng | Duy | Hiền | Thuỳ Anh | Hào | Lưu | Việt |
 |---|---|---|---|---|---|---|---|
-| Conceptualization | | | x | | | | |
-| Methodology | | | x | x | x | | x |
-| Software | | x | | | x | x | x |
-| Validation | | x | x | x | x | x | x |
-| Formal analysis | | x | x | | không | x (BG-10) | x |
-| Investigation | | | x | | x | x | x |
-| Resources | | | | | | x | |
-| Data curation | | x | x | x | x | x | x |
-| Writing – original draft | | x | x | x | x | x | x |
-| Writing – review & editing | | x | x | x | | x | x |
-| Visualization | | | x | | x | x | |
-| Supervision | | | | | | | |
-| Project administration | | x | không | | x (BG-10) | | |
+| Conceptualization | x | | x | | | | |
+| Methodology | x | | x | x | x | | x |
+| Software | x | x | | | x | x | x |
+| Validation | x | x | x | x | x | x | x |
+| Formal analysis | x | x | x | | không | x (BG-10) | x |
+| Investigation | x | | x | | x | x | x |
+| Resources | x | | | | | x | |
+| Data curation | x | x | x | x | x | x | x |
+| Writing – original draft | x | x | x | x | x | x | x |
+| Writing – review & editing | x | x | x | x | | x | x |
+| Visualization | x (slide M2) | | x | | x | x | |
+| Supervision | x | | | | | | |
+| Project administration | x | x | không | | x (BG-10) | | |
 
 *Ghi chú quy tắc phân vai:* người chỉ duyệt nhãn do AI đề xuất không đứng tên ở vai trò *Formal analysis* (Hào ghi "không" cho nhãn `dac_ta_dung_prd` và mã hoá biên bản; Thuỳ Anh ghi nhãn ca UT ở *Data curation*; Hiền nhận *Formal analysis* cho tính tỷ lệ khâu hỏng và KTC bằng script; Lưu giữ vai trò *Formal analysis* cho tổng hợp phiếu đánh giá BG-10 sau khi phiếu P1 đã về ngày 16/12/2026).
 
@@ -33,7 +33,7 @@ Ký hiệu trong bảng: **x** = thành viên tự ghi nhận vai trò; **không
 Nhóm phân biệt rạch ròi hai vai trò của mô hình AI trong đề tài:
 
 1. **Mô hình là đối tượng thực nghiệm:** mô hình sinh đặc tả kiểm thử đơn vị (trong công cụ BA tạo sinh), mô hình sinh mã kiểm thử và mô hình thực hiện phiên sửa trong Codex CLI 0.161.0 (`gpt-6.1-sol`) được chạy theo đúng giao thức đã đóng băng để tạo dữ liệu thực nghiệm, không phải trợ lý viết báo cáo.
-2. **Trợ lý AI hỗ trợ nghiên cứu và soạn thảo:** các thành viên sử dụng trợ lý AI (chủ yếu Claude Code / Claude của Anthropic; riêng Trần Tuấn Việt dùng thêm Codex và ChatGPT) để hỗ trợ viết script tính toán, đọc và lọc log thực nghiệm, đề xuất nhãn ban đầu, vẽ biểu đồ/sơ đồ và soạn bản nháp văn bản.
+2. **Trợ lý AI hỗ trợ nghiên cứu và soạn thảo:** các thành viên sử dụng trợ lý AI (chủ yếu Claude Code / Claude của Anthropic; riêng Trần Tuấn Việt dùng thêm Codex và ChatGPT) để hỗ trợ viết script tính toán, đọc và lọc log thực nghiệm, đề xuất nhãn ban đầu, vẽ biểu đồ/sơ đồ và soạn bản nháp văn bản. Riêng máy chính (Claude Code trên WSL của Hoàng) đóng gói lô, chấm mutation cho mọi thí nghiệm và BG-09, và chạy một phiên Codex rà soát repo ngày 14/12 theo ngoại lệ quy tắc 4 (không phải thí nghiệm, không sinh test).
 
 Các nguyên tắc kiểm soát tính trung thực được áp dụng xuyên suốt:
 
@@ -43,10 +43,10 @@ Các nguyên tắc kiểm soát tính trung thực được áp dụng xuyên su
 
 ## A.3. Tóm tắt phạm vi sử dụng công cụ AI theo từng thành viên
 
-- **Đỗ Việt Hoàng (WS1):** *[chờ chính chủ tự điền phần vai trò và khai báo AI trên máy chính trước khi chốt bản cuối]*.
+- **Đỗ Việt Hoàng (WS1):** dùng Claude Code (Anthropic) trên máy chính để đóng gói các lô sinh test, chạy chấm mutation và ghi receipt; viết công cụ chạy và chấm của nhóm, luật UTQ-01 trong nhánh của công cụ BA tạo sinh và các script tính số; cụ thể hoá ý tưởng thí nghiệm của Hoàng thành giao thức; soạn nháp chương 8, tài liệu điều phối và tin nhắn; kiểm nhánh trước khi gộp. Một phiên Codex được dùng một lần để rà soát repo (14/12). RQ1–RQ4 và C1–C4 do Hoàng tự viết và chốt. Hoàng duyệt giao thức, nhãn và câu chữ, tự phỏng vấn bộ phận, tự liên hệ P1 và tự gán tay 41 ca mã hoá lại; Hoàng chịu trách nhiệm cho kết quả cuối. Mọi số trong các thư mục của Hoàng do script trong `work/WS1-hoang/` hoặc `tools/` sinh ra.
 - **Nguyễn Thị Thu Hiền (WS2):** dùng Claude Code soạn nháp phần công trình liên quan, triết lý, chương 2, mục 3.2, mục 5.1, bảng đối chiếu BG-20 và đề xuất nhãn `fail_causes` ban đầu. Hiền duyệt toàn bộ 73/73 nhãn `fail_causes` (Thuỳ Anh rà soát độc lập 73/73), tự mã hoá lại thủ công 10 ca UT pilot không dùng AI và tự kiểm lại mọi con số từ script.
 - **Đinh Thuỳ Anh (WS3):** dùng Claude (Claude Code, claude.ai) đề xuất nhãn ban đầu cho 415 ca UT, viết script kiểm tra, dựng bảng, slide và soạn nháp phần chương 5.1, chương 6 và tóm tắt tài liệu. Thuỳ Anh quyết định bộ mã, luật ranh giới, duyệt chốt 415 ca UT (24 ca duyệt từng ca, 391 ca duyệt theo nhóm), thực hiện rà soát độc lập 73/73 ca trượt và thống nhất 9 ca lệch với Hiền.
 - **Đoàn Chính Hào (WS4):** dùng Claude Code tóm tắt PRD DevBench, đề xuất thang độ rõ và nhãn `dac_ta_dung_prd`, hỗ trợ chuyển ca UT sang 52 phương thức JUnit, viết script đếm, soạn nháp chương 1, chương 6 (DevBench, BG-10), dựng hình TO-BE và đề xuất mã cho 27 đơn vị biên bản phỏng vấn. Hào đọc lại PRD, kiểm nghĩa từng JUnit, duyệt từng nhãn/mã và chịu trách nhiệm bản cuối.
 - **Ngô Văn Tấn Lưu (WS5):** dùng Claude Code viết script build và đo DevBench (Docker/Gradle/JaCoCo), script đo đối chiếu 52 JUnit, script dựng khung báo cáo Word/LaTeX và kiểm quy cách, soạn hình AS-IS, nháp mục 1.3–1.4, slide và script quét tên cho BG-14. Lưu tự chạy lại toàn bộ script, đối chiếu số với nguồn gốc và duyệt câu chữ.
-- **Trần Tuấn Việt (WS6):** dùng Codex và ChatGPT hỗ trợ viết script kiểm dữ liệu E2, pipeline BG-09, script phân tích cuối (`analyze_final.py`) và tái lập RQ2 (`so_lieu.py`), rà log và soạn nháp mục 5.2, mục 6.2, slide và bản tiếng Anh. Việt tự chạy kiểm chứng đầu-cuối các script trên dữ liệu gốc, thực hiện kiểm tra kỹ thuật gói BG-10 và chịu trách nhiệm xác nhận cuối.
+- **Trần Tuấn Việt (WS6):** dùng Codex và ChatGPT hỗ trợ viết script kiểm dữ liệu E2, pipeline BG-09, script phân tích cuối (`analyze_final.py`) và tái lập RQ2 (`so_lieu.py`), biểu đồ, CLI v0.3, script chạy lại ngoại tuyến (`replay.py`), đề xuất nhãn so khác biệt 21 candidate, đối chiếu FPR hậu nghiệm từ outcome lưu trữ và soạn nháp mục 5.2, mục 6.2, slide và bản tiếng Anh. Việt tự chạy kiểm chứng đầu-cuối các script trên dữ liệu gốc, tự chạy replay ngoại tuyến, tự duyệt nhãn 21 candidate, thực hiện kiểm tra kỹ thuật gói BG-10 và chịu trách nhiệm xác nhận cuối.
 - **Lê Hoàng Duy (WS7):** dùng Claude Code (và trợ lý AI trên máy Duy) viết script số liệu vận hành, độ ổn định, so sánh A+ với mức dao động, RQ3, kiểm chứng độc lập BG-09, `make_tables.sh`, đóng gói gán nhãn E2 mù lượt, soạn nháp đóng góp C1–C4, chương 3 (3.1, 3.3), 4, 5.3, 7, phụ lục này và kiểm nhánh điều phối. Duy chạy lại mọi script, đối chiếu số với nguồn gốc, duyệt câu chữ và chịu trách nhiệm bản cuối.
