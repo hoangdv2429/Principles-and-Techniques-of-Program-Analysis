@@ -20,7 +20,7 @@
 | 8.2: CLI chạy lại ngoại tuyến (số cảnh báo khớp BG-09) | `work/WS6-viet/gates_offline/replay_result/summary.json` (#111) |
 | 8.5: CLI do P1 chạy lại | `work/WS6-viet/gates_offline/replay_p1/summary.json` (`d9d6dcc`; nhật ký `work/WS1-hoang/bg10/thu_p1.md`) |
 
-Mục 8.5 tóm nội dung biên bản ghi nhận của bộ phận (bản Hoàng soạn, trưởng bộ phận dự kiến ký 18/12/2026; bản gốc có tên đơn vị nên không đưa vào repo). Hai chỗ trong ngoặc vuông Hoàng điền theo bản đã ký. Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
+Mục 8.5 tóm nội dung biên bản ghi nhận của bộ phận (bản Hoàng soạn, trưởng bộ phận dự kiến ký 18/12/2026; bản gốc có tên đơn vị nên không đưa vào repo). Từ 17/12, `ch8.md` ghi đúng tình trạng chưa ký; đoạn dùng sau khi ký nằm ở `bien_ban_sau_khi_ky.md`, Hoàng đối chiếu với bản ký rồi mới thay vào. Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
 
 ## Chạy lại
 
