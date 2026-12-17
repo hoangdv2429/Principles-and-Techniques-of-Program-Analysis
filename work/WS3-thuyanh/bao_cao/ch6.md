@@ -1,6 +1,6 @@
 # Chương 6 (RQ4) · Phần A+ và đặc tả UT
 
-Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026 · Trạng thái: nháp (hạn nháp 16/12). *Nháp: AI soạn, Thuỳ Anh duyệt.*
+Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026, cập nhật 17/12 · Trạng thái: đã rà BG-12. *AI soạn nháp; Thuỳ Anh đọc và duyệt.*
 
 Phần này trả lời nửa đầu của RQ4: đặc tả UT của công cụ BA tạo sinh, **trước** bộ kiểm chứng, có làm test bắt lỗi tốt hơn không. Phần sau bộ kiểm chứng (BG-09) do Việt viết; phần DevBench và đánh giá tại bộ phận do Hào viết.
 
