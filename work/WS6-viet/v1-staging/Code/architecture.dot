@@ -1,21 +1,24 @@
 digraph V1 {
- graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.30, ranksep=0.36, fontname="DejaVu Sans", labelloc="t", label="Kiến trúc bộ kiểm chứng V1.0"]
+ graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.32, ranksep=0.34, fontname="DejaVu Sans", labelloc="t", label="Kiến trúc bộ kiểm chứng V1.0"]
  node [shape=box, style="rounded,filled", fillcolor="#eef3f7", color="#55718a", fontname="DejaVu Sans", fontsize=11, margin="0.14,0.10"]
  edge [fontname="DejaVu Sans", fontsize=9, color="#55718a"]
  inputs [label="Mã gốc src/ + feature/steps\nManifest mutant có hash"]
- core [label="CLI v0.3 (giữ nguyên)\nG2 kiểm tĩnh · mẫu cố định · G4 tổng hợp", fillcolor="#dcebf3"]
- adapter [label="Adapter Behave 1.3.3\nBản sao mới cho từng lần chạy", fillcolor="#dcebf3"]
- discovery [label="Dry-run\nKiểm discovery / binding"]
- base [label="Baseline: mã gốc\nThực thi Behave"]
+ snapshot [label="Snapshot cố định + hash toàn cây\nKiểm trước / sau, từ chối mutant trùng",fillcolor="#dcebf3"]
+ core [label="Lõi CLI v0.3 không đổi\nG2 kiểm tĩnh · chọn mẫu"]
+ adapter [label="Adapter Behave 1.3.3\nDiscovery và thực thi trên hai bản sao tách biệt", fillcolor="#dcebf3"]
+ base [label="Baseline: discovery + chạy mã gốc\nKiểm toàn vẹn từng bản sao"]
  verdict [shape=diamond, style=filled, fillcolor="#fff3da", label="Baseline\npass?"]
- mutation [label="Áp một mutant có hash\nDry-run + chạy lại cùng scenario"]
- classify [label="0: survived · 10: killed\nKhác: unknown"]
+ mutation [label="Mỗi mutant: patch đúng hash\nDiscovery + chạy cùng scenario tách biệt"]
+ classify [label="0 survived · 10 killed (assertion từ test)\nKhác: unknown"]
  blocked [label="Chặn mutation\nfail / unknown", fillcolor="#fae5df"]
+ receipt [label="Receipt V1.0: hash src/test/manifest\nMẫu + seed/k + policy"]
+ aggregate [label="Lõi v0.3 tổng hợp G4\nKhông đổi logic cổng"]
  output [label="review.md + summary.json + log\nG1/G3: review thủ công", fillcolor="#e0eee3"]
- inputs -> core -> adapter -> discovery -> base -> verdict
+ inputs -> snapshot -> core -> adapter -> base -> verdict
  verdict -> mutation [label="Có"]
  verdict -> blocked [label="Không"]
- mutation -> classify -> output
- blocked -> output
- core -> output [label="static / receipt", style=dashed, constraint=false]
+ mutation -> classify -> receipt
+ blocked -> receipt
+ core -> receipt [label="offline: plan/import", style=dashed, constraint=false]
+ receipt -> aggregate -> output
 }

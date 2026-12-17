@@ -1,6 +1,6 @@
-"""Behave 1.3.3 adapter for trusted, project-local test suites.
+"""Behave 1.3.3 adapter for trusted project-local test suites.
 
-Protocol: 0=actual pass/survivor, 10=assertion failure, 2=unknown.
+Protocol: 0=actual pass/survivor, 10=assertion originating in tests, 2=unknown.
 A temporary copy is NOT a security sandbox. Only run trusted code.
 """
 import argparse
@@ -9,69 +9,109 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
+import signal
+import stat
 import subprocess
 import sys
 import tempfile
 
 BEHAVE_VERSION = "1.3.3"
+ASSERTION_POLICY = "test-tree-leaf-assertion/1"
 UNKNOWN = 2
 
 
-def tree_files(root):
+def tree_entries(root):
     root = Path(root)
     if not root.is_dir() or root.is_symlink():
         raise ValueError(f"not a regular directory: {root}")
-    files = []
+    entries = []
     for p in sorted(root.rglob("*")):
         if p.is_symlink():
             raise ValueError(f"symlink not supported: {p}")
-        if p.is_file():
-            if "__pycache__" not in p.parts and p.suffix != ".pyc":
-                files.append(p)
-        elif not p.is_dir():
+        if "__pycache__" in p.relative_to(root).parts or p.suffix == ".pyc":
+            continue
+        if p.is_file() or p.is_dir():
+            entries.append(p)
+        else:
             raise ValueError(f"nonregular input: {p}")
-    return files
+    return entries
+
+
+def tree_files(root):
+    return [p for p in tree_entries(root) if p.is_file()]
 
 
 def digest(root):
-    rows = [(p.relative_to(root).as_posix(), hashlib.sha256(p.read_bytes()).hexdigest())
-            for p in tree_files(root)]
+    root = Path(root)
+    rows = []
+    for p in tree_entries(root):
+        rel = p.relative_to(root).as_posix()
+        # Include empty directories and executable bits; ignore timestamps/cache files.
+        if p.is_dir():
+            rows.append([rel, "dir"])
+        else:
+            rows.append([rel, "file", stat.S_IMODE(p.stat().st_mode) & 0o111,
+                         hashlib.sha256(p.read_bytes()).hexdigest()])
     return hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()
 
 
 def copy_tree(root, target):
     target.mkdir()
-    for p in tree_files(root):
+    dirs = []
+    for p in tree_entries(root):
         dest = target / p.relative_to(root)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(p, dest)
+        if p.is_dir():
+            dest.mkdir(parents=True, exist_ok=True)
+            dirs.append((p, dest))
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, dest)
+    for p, dest in reversed(dirs):
+        shutil.copystat(p, dest)
+
+
+def load_json(path):
+    def unique(pairs):
+        result = {}
+        for k, v in pairs:
+            if k in result:
+                raise ValueError("duplicate JSON key: " + k)
+            result[k] = v
+        return result
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
 def read_mutants(path):
-    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc = load_json(path)
     if not isinstance(doc, dict) or doc.get("schema") != "behave-local-mutants/1":
         raise ValueError("unsupported mutant manifest")
     rows = doc.get("mutants")
     if not isinstance(rows, list) or not rows:
         raise ValueError("manifest must contain at least one mutant")
-    result = {}
+    result, patches = {}, set()
     for row in rows:
         if not isinstance(row, dict) or any(not isinstance(row.get(k), str)
             for k in ("id", "path", "sha256", "before", "after")):
             raise ValueError("invalid mutant entry")
         ident = row["id"]
         rel = PurePosixPath(row["path"])
-        if not ident or ident in result or rel.is_absolute() or ".." in rel.parts or "\\" in row["path"] or rel.suffix != ".py":
+        if (not ident or ident in result or rel.is_absolute() or ".." in rel.parts
+                or "\\" in row["path"] or ":" in row["path"] or "\x00" in row["path"]
+                or rel.suffix != ".py"):
             raise ValueError("invalid or duplicate mutant ID/path")
         if not row["before"] or row["before"] == row["after"]:
             raise ValueError("mutant must change a nonempty exact match")
         if len(row["sha256"]) != 64 or any(c not in "0123456789abcdef" for c in row["sha256"]):
             raise ValueError("invalid original SHA-256")
-        result[ident] = row
+        patch = (rel.as_posix(), row["before"], row["after"])
+        if patch in patches:
+            raise ValueError("duplicate mutant patch, even with different ID")
+        patches.add(patch)
+        result[ident] = {**row, "path": rel.as_posix()}
     return result
 
 
-def apply_mutant(src, row):
+def mutant_bytes(src, row):
     p = src.joinpath(*PurePosixPath(row["path"]).parts)
     if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(src.resolve()):
         raise ValueError("missing or unsafe mutant target")
@@ -82,44 +122,113 @@ def apply_mutant(src, row):
     if old.count(before) != 1:
         raise ValueError("mutant requires exactly one match")
     new = old.replace(before, after, 1)
-    compile(new, str(p), "exec")  # syntax errors are unknown, never kills
-    p.write_bytes(new)
+    compile(new, str(p), "exec")
+    return p, new
+
+
+def reject_duplicate_results(src, mutants):
+    """Distinct textual patches may create byte-identical mutated source."""
+    seen = set()
+    for row in mutants.values():
+        try:
+            p, new = mutant_bytes(src, row)
+        except (ValueError, OSError, SyntaxError):
+            continue  # invalid selected mutants will be unknown, not counted killed
+        ident = (p.relative_to(src).as_posix(), hashlib.sha256(new).hexdigest())
+        if ident in seen:
+            raise ValueError("two mutants produce identical source bytes")
+        seen.add(ident)
+
+
+def apply_mutant(src, row):
+    p, new = mutant_bytes(src, row)
+    mode = stat.S_IMODE(p.stat().st_mode)
+    try:
+        p.chmod(mode | stat.S_IWUSR)
+        p.write_bytes(new)
+    finally:
+        p.chmod(mode)
+
+
+def kill_tree(proc):
+    """Kill the POSIX process group (Windows best-effort taskkill; not a sandbox)."""
+    if os.name == "posix":
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    elif os.name == "nt":
+        try:
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           timeout=5, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    if proc.poll() is None:
+        proc.kill()
 
 
 def run_behave(work, logs, dry, timeout):
     name = "discovery" if dry else "execution"
     output = logs / (name + ".json")
-    argv = [sys.executable, "-B", "-m", "behave", "--no-color", "--no-snippets",
-            "--format", "json", "--outfile", str(output)]
+    worker = Path(__file__).with_name("behave_worker.py").resolve()
+    argv = [sys.executable, "-B", str(worker), "--no-color", "--no-snippets",
+            "--format", "ws6-evidence", "--outfile", str(output)]
     if dry:
         argv.append("--dry-run")
     argv.append("features")
-    # No inherited credentials, Python paths, or user-level Behave configuration.
-    # PATH is retained to let a trusted interpreter operate. No network sandbox.
     env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "WINDIR", "LANG", "LC_ALL") if k in os.environ}
-    env.update(PYTHONPATH=str(work / "src"), PYTHONDONTWRITEBYTECODE="1",
-               PYTHONUTF8="1", HOME=str(work), USERPROFILE=str(work))
+    env.update(PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1",
+               HOME=str(work), USERPROFILE=str(work))
+    flags = {"start_new_session": True} if os.name == "posix" else (
+        {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {})
+    proc = None
     try:
-        run = subprocess.run(argv, cwd=work, env=env, capture_output=True,
-                             timeout=timeout, check=False)
-        (logs / (name + ".stdout")).write_bytes(run.stdout)
-        (logs / (name + ".stderr")).write_bytes(run.stderr)
-        return run.returncode, json.loads(output.read_text(encoding="utf-8"))
-    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
-        if isinstance(exc, subprocess.TimeoutExpired):
-            (logs / (name + ".stdout")).write_bytes(exc.stdout or b"")
-            (logs / (name + ".stderr")).write_bytes(exc.stderr or b"")
+        proc = subprocess.Popen(argv, cwd=work, env=env, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, **flags)
+        stdout, stderr = proc.communicate(timeout=timeout)
+        (logs / (name + ".stdout")).write_bytes(stdout)
+        (logs / (name + ".stderr")).write_bytes(stderr)
+        return proc.returncode, load_json(output)
+    except subprocess.TimeoutExpired as exc:
+        kill_tree(proc)
+        try:
+            stdout, stderr = proc.communicate(timeout=2)
+        except subprocess.TimeoutExpired:
+            stdout, stderr = exc.stdout or b"", exc.stderr or b""
+            proc.stdout.close()
+            proc.stderr.close()
+            proc.wait(timeout=2)
+        (logs / (name + ".stdout")).write_bytes(stdout)
+        (logs / (name + ".stderr")).write_bytes(stderr)
+        (logs / (name + ".error")).write_text("timed out; attempted process tree termination", encoding="utf-8")
+        return UNKNOWN, None
+    except (OSError, ValueError) as exc:
         (logs / (name + ".error")).write_text(str(exc), encoding="utf-8")
         return UNKNOWN, None
+    finally:
+        if proc is not None:
+            # Also clean up surviving same-group children after a normal exit.
+            if os.name == "posix" or proc.poll() is None:
+                kill_tree(proc)
+            if proc.poll() is None:
+                proc.wait(timeout=2)
 
 
-def scenarios(doc, dry=False):
-    """Require a nonempty complete JSON report; reject unsupported element types."""
+def scenarios(doc, dry=False, expected_features=None):
+    """Background is metadata: the runner includes its steps in each scenario."""
     if not isinstance(doc, list) or not doc:
         raise ValueError("missing feature report")
-    result = {}
+    result, files = {}, set()
     for feature in doc:
-        elements = feature["elements"]
+        file = feature["location"].rsplit(":", 1)[0].replace("\\", "/")
+        if file in files:
+            raise ValueError("duplicate feature report")
+        files.add(file)
+        items = feature["elements"]
+        if any(e.get("type") not in ("scenario", "background") for e in items):
+            raise ValueError("unsupported feature element")
+        elements = [e for e in items if e["type"] == "scenario"]
         if not elements:
             raise ValueError("feature has no scenarios")
         if dry:
@@ -132,15 +241,18 @@ def scenarios(doc, dry=False):
             if feature["status"] != ("failed" if "failed" in statuses else "passed"):
                 raise ValueError("unexpected feature status")
         for scenario in elements:
-            if scenario["type"] != "scenario":
-                raise ValueError("unsupported feature element")
             key = (feature["location"], scenario["location"], scenario["name"])
             if key in result or not scenario["steps"]:
                 raise ValueError("duplicate or empty scenario")
             result[key] = scenario
-    if not result:
-        raise ValueError("no scenarios")
+    if not result or (expected_features is not None and files != expected_features):
+        raise ValueError("missing or unexpected feature/scenario report")
     return result
+
+
+def step_identity(step):
+    # Include table/docstring, source location, type and concrete step text.
+    return {k: v for k, v in step.items() if k not in ("match", "result")}
 
 
 def signature(suite):
@@ -151,17 +263,15 @@ def signature(suite):
             match = step.get("match")
             if not isinstance(match, dict) or not match.get("location") or step.get("result", {}).get("status") != "untested":
                 raise ValueError("discovery did not bind every step")
-            steps.append([step["keyword"], step["name"], match["location"]])
+            steps.append([step_identity(step), match])
         rows.append([list(key), steps])
     return rows
 
 
 def classify(discovered, actual, rc):
-    """Conservative: only fully passed scenarios or explicit assertion failures."""
     if set(discovered) != set(actual):
         return UNKNOWN, "scenario set differs from discovery"
-    assertions = 0
-    executed = 0
+    assertions = executed = 0
     for key, expected in discovered.items():
         scenario = actual[key]
         xs, ys = expected["steps"], scenario["steps"]
@@ -169,22 +279,22 @@ def classify(discovered, actual, rc):
             return UNKNOWN, "step count differs"
         failed = False
         for x, y in zip(xs, ys):
-            if (x["keyword"], x["name"]) != (y["keyword"], y["name"]):
+            if step_identity(x) != step_identity(y):
                 return UNKNOWN, "step identity differs"
             result = y.get("result") or {}
             status = result.get("status")
             if failed and status in (None, "skipped", "untested"):
-                continue  # only after a confirmed assertion in the same scenario
-            if failed or (y.get("match") or {}).get("location") != x["match"]["location"]:
+                continue
+            if failed or y.get("match") != x["match"]:
                 return UNKNOWN, "binding or execution differs"
             if status == "passed":
                 executed += 1
-            elif status == "failed" and str(result.get("error_message", "")).startswith("ASSERT FAILED:"):
+            elif status == "failed" and result.get("assertion_origin") == "test":
                 assertions += 1
                 executed += 1
                 failed = True
             else:
-                return UNKNOWN, f"non-assertion or unexecuted step: {status}"
+                return UNKNOWN, f"non-test assertion, error or unexecuted step: {status}/{result.get('assertion_origin')}"
         if scenario["status"] != ("failed" if failed else "passed"):
             return UNKNOWN, "unexpected scenario status"
     if not executed:
@@ -192,7 +302,7 @@ def classify(discovered, actual, rc):
     if rc == 0 and assertions == 0:
         return 0, "all discovered steps passed"
     if rc == 1 and assertions > 0:
-        return 10, "confirmed assertion failure"
+        return 10, "confirmed assertion originating in test tree"
     return UNKNOWN, "runner exit/result mismatch"
 
 
@@ -200,36 +310,68 @@ def run_case(project, tests, manifest, logdir, baseline_log, mutant, timeout):
     import importlib.metadata
     if importlib.metadata.version("behave") != BEHAVE_VERSION:
         raise ValueError("requires behave==" + BEHAVE_VERSION)
-    # Only conventional features + steps layout; hooks/config/custom runners are out of scope.
     test_files = tree_files(tests)
     if any(p.name == "environment.py" for p in test_files):
         raise ValueError("environment hooks are not supported")
-    if not any(p.suffix == ".feature" for p in test_files):
-        raise ValueError("no feature files")
-    if not (tests / "steps").is_dir():
-        raise ValueError("requires features/steps/")
+    expected = {"features/" + p.relative_to(tests).as_posix() for p in test_files if p.suffix == ".feature"}
+    if not expected or not (tests / "steps").is_dir():
+        raise ValueError("requires feature files and features/steps/")
     src = project / "src"
     mutants = read_mutants(manifest)
     with tempfile.TemporaryDirectory(prefix="ws6-behave-") as tmp:
-        work = Path(tmp)
-        copy_tree(src, work / "src")
-        copy_tree(tests, work / "features")
-        if mutant is not None:
-            if mutant not in mutants:
-                raise ValueError("unknown mutant ID")
-            apply_mutant(work / "src", mutants[mutant])
-        rc, report = run_behave(work, logdir, dry=True, timeout=timeout)
-        if rc != 0:
-            return UNKNOWN, "discovery failed"
-        discovery = scenarios(report, dry=True)
-        sig = signature(discovery)
-        (logdir / "discovery-signature.json").write_text(json.dumps(sig, indent=2), encoding="utf-8")
-        if mutant is not None:
-            ref = json.loads((baseline_log / "discovery-signature.json").read_text(encoding="utf-8"))
-            if sig != ref:
-                return UNKNOWN, "mutant discovery differs from pristine baseline"
-        rc, report = run_behave(work, logdir, dry=False, timeout=timeout)
-        return classify(discovery, scenarios(report), rc)
+        # Dry-run imports steps: never reuse that worktree for actual execution.
+        roots = [Path(tmp) / "discovery", Path(tmp) / "execution"]
+        identities = []
+        for work in roots:
+            work.mkdir()
+            copy_tree(src, work / "src")
+            copy_tree(tests, work / "features")
+            if mutant is not None:
+                if mutant not in mutants:
+                    raise ValueError("unknown mutant ID")
+                apply_mutant(work / "src", mutants[mutant])
+            identities.append([digest(work / "src"), digest(work / "features")])
+        if identities[0] != identities[1]:
+            return UNKNOWN, "discovery/execution snapshots differ"
+        for dry, work, before in zip((True, False), roots, identities):
+            name = "discovery" if dry else "execution"
+            current = [digest(work / "src"), digest(work / "features")]
+            if current != before:
+                (logdir / (name + "-integrity.json")).write_text(json.dumps(
+                    {"before": before, "actual_before": current, "unchanged": False}, indent=2) + "\n", encoding="utf-8")
+                return UNKNOWN, name + " copy changed before execution"
+            rc, report = run_behave(work, logdir, dry=dry, timeout=timeout)
+            after = [digest(work / "src"), digest(work / "features")]
+            (logdir / (name + "-integrity.json")).write_text(json.dumps(
+                {"before": before, "after": after, "unchanged": before == after}, indent=2) + "\n", encoding="utf-8")
+            if before != after:
+                return UNKNOWN, name + " changed source/test copy"
+            if report is None:
+                return UNKNOWN, name + " failed, timed out or produced no report"
+            if dry:
+                if rc != 0:
+                    return UNKNOWN, "discovery failed"
+                discovery = scenarios(report, dry=True, expected_features=expected)
+                sig = signature(discovery)
+                (logdir / "discovery-signature.json").write_text(json.dumps(sig, indent=2), encoding="utf-8")
+                if mutant is not None:
+                    ref = load_json(baseline_log / "discovery-signature.json")
+                    if sig != ref:
+                        return UNKNOWN, "mutant discovery differs from pristine baseline"
+            else:
+                return classify(discovery, scenarios(report, expected_features=expected), rc)
+    return UNKNOWN, "no execution"
+
+
+def record_case(project, tests, manifest, logs, mutant, timeout):
+    logdir = logs / ("baseline" if mutant is None else "mutant-" + hashlib.sha256(mutant.encode()).hexdigest())
+    logdir.mkdir()
+    try:
+        rc, reason = run_case(project, tests, manifest, logdir, logs / "baseline", mutant, timeout)
+    except Exception as exc:
+        rc, reason = UNKNOWN, f"{type(exc).__name__}: {exc}"
+    (logdir / "verdict.json").write_text(json.dumps({"mutant": mutant, "code": rc, "reason": reason}, indent=2) + "\n", encoding="utf-8")
+    return rc
 
 
 def main():
@@ -240,16 +382,11 @@ def main():
     parser.add_argument("--logs", required=True, type=Path)
     parser.add_argument("--mutant")
     parser.add_argument("--timeout", type=int, default=15)
+    parser.add_argument("--trusted", action="store_true")
     a = parser.parse_args()
-    # Stable output names do not use untrusted IDs as filenames.
-    logdir = a.logs / ("baseline" if a.mutant is None else "mutant-" + hashlib.sha256(a.mutant.encode()).hexdigest()[:16])
-    logdir.mkdir()
-    try:
-        rc, reason = run_case(a.project, a.tests, a.manifest, logdir, a.logs / "baseline", a.mutant, a.timeout)
-    except Exception as exc:
-        rc, reason = UNKNOWN, f"{type(exc).__name__}: {exc}"
-    (logdir / "verdict.json").write_text(json.dumps({"mutant": a.mutant, "code": rc, "reason": reason}, indent=2) + "\n", encoding="utf-8")
-    return rc
+    if not a.trusted or a.timeout < 1:
+        parser.error("trusted opt-in and positive timeout required")
+    return record_case(a.project, a.tests, a.manifest, a.logs, a.mutant, a.timeout)
 
 
 if __name__ == "__main__":
