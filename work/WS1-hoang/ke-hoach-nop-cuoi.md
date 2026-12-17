@@ -22,13 +22,15 @@ Mốc 12:00 18/12 cho nội dung báo cáo **giữ nguyên**. Thời gian có th
 
 | # | Câu hỏi | Đề xuất | Lý do |
 |---|---|---|---|
-| 1 | Nộp repo nào? | **Nộp chính repo này**, vẫn riêng tư, gắn cả hai tag ở đây. Bỏ bản "một commit" trong đợt này. | Lịch sử commit là minh chứng đóng góp từng người. Làm sạch tên phải sửa 748 tệp và đổi đường dẫn mà script đang dùng. Đổi lại, thầy đọc được mọi tệp nội bộ, gồm điểm dự kiến trong `BAN_GIAO.md` và bộ hỏi đáp `bao_ve/`. |
+| 1 | Repo nộp dựng thế nào? | **Repo nộp riêng, để riêng tư, mời thầy; giữ lịch sử commit đã lọc** thay cho bản một commit. Không có `BAN_GIAO.md`, `bao_ve/`, `temp/` (như Hoàng quyết 16/12) và tệp kế hoạch này. Nhóm vẫn làm ở repo này; hai tag gắn ở repo nộp. | Thầy chấm đóng góp từng người qua commit, bản một commit làm mất minh chứng đó. Để riêng tư thì chưa phải sửa 748 tệp có tên công cụ; việc đó làm trước khi công khai. |
 | 2 | arXiv, Zenodo, repo công khai? | **Hoãn cả ba** tới khi thầy đồng ý. | Thông báo cấm tự gửi bài trước khi thầy duyệt. DOI Zenodo và repo công khai cũng là công bố và khó rút lại. |
 | 3 | Công cụ V1.0 là gì? | **Bộ kiểm chứng test** (CLI của Việt, nay v0.3). Chỉ thêm một adapter Behave và một dự án mẫu nhỏ để chạy trọn quy trình. | Công cụ BA là sản phẩm của bộ phận, không phải nhóm xây. CLI hiện chưa kèm adapter nào nên chưa chạy thật được trên dữ liệu mới, mà thầy sẽ thử đúng điều này. |
 | 4 | Viết mức triển khai thế nào? | Theo đúng bản ký. Chưa ký thì dùng câu dự phòng ở mục 8.5. | Xem mục 5. |
 | 5 | Ai được ghi vào thư mục gốc mới? | Duy thêm ngoại lệ vào `BAN_GIAO.md`, theo cột "Người" ở mục 3. | `AGENTS.md` chỉ cho ghi trong `work/WS<n>/`. Ngoại lệ ghi ở `BAN_GIAO.md` là đủ. |
 
-**Phải làm ngay, không cần chờ quyết định: mời lại thầy vào repo.** Cả hai lời mời gửi 28/11 đã **hết hạn mà chưa được nhận**, nên hiện thầy chưa có quyền truy cập.
+**Đã thử phương án 1 trên bản chép tạm (17/12):** giữ đủ 673 commit và tác giả, ba mục nội bộ biến khỏi cả lịch sử, `make_tables.sh` 26/26, replay ra 2/38 và 15/38, quét lịch sử không thấy khoá hay tệp đăng nhập. Hai điểm cần xử lý: mã commit đổi, nên các mã đã ghi trong tài liệu (ví dụ commit giao thức BG-09) cần kèm bảng đối chiếu cũ – mới; link tới `BAN_GIAO.md` và issue sẽ không mở được.
+
+**Cần hỏi thầy sớm:** tài khoản GitHub để mời vào repo nộp. Hai lời mời vào repo nhóm hồi 28/11 hết hạn mà chưa được nhận, nên có thể sai tài khoản hoặc thư bị trôi.
 
 ## 3. Còn thiếu gì, ai làm
 
@@ -53,7 +55,8 @@ Không di chuyển hay đổi tên tệp cũ. Thư mục mới chứa sản ph�
 | **Toàn vẹn (0,5)** | Phụ lục CRediT và AI | `CONTRIBUTIONS.md` có link commit, `AI_USAGE.md` | Duy | tối T7 19/12 |
 | | Hai bản đánh giá của thầy | `REVIEW_RESPONSE.md`: từng nhận xét, cách xử lý, minh chứng, trạng thái | Hiền | tối T7 19/12 |
 | **Định hướng tiếp** | Mục 8.4 | `Research/`: Research Blueprint 2–3 trang, 7 mục; mỗi người tự đăng ký có tiếp tục hay không | Hiền soạn, Hoàng duyệt | CN 20/12 |
-| **Nộp** | PDF 99 trang | Dựng lại PDF; xuất bản Word; `Report/` | Lưu | T7 19/12 |
+| **Nộp** | Đã thử lọc lịch sử | Tạo repo nộp, mời thầy, bảng đối chiếu mã commit | Máy chính, Hoàng | T6 18/12 |
+| | PDF 99 trang | Dựng lại PDF; xuất bản Word; `Report/` | Lưu | T7 19/12 |
 | | README gốc | Viết lại theo mục 7 của thông báo | Duy | T7 19/12 |
 
 Slide "ca đạt nhưng bỏ sót lỗi" (thầy nêu riêng cho 1TT) dùng ca `par-access-inner-content.feature:7`. Hai lượt của nhánh B tự dựng tài liệu: test đạt nhưng sót 6 mutant. Hai lượt của nhánh A mở tài liệu mẫu và diệt hết. Nguồn: `phan-tich-ca/ket_qua.md`.
@@ -62,17 +65,17 @@ Slide "ca đạt nhưng bỏ sót lỗi" (thầy nêu riêng cho 1TT) dùng ca `
 
 | Ngày | Phải xong |
 |---|---|
-| **T5 17/12** | Hoàng chốt 5 quyết định và mời lại thầy. Duy ghi phân công. Đủ các phần bài báo. Bổ sung biên bản trước khi ký. |
-| **T6 18/12** | Ký biên bản. 12:00 khoá nội dung báo cáo. Khung thư mục gốc lên `main`. |
+| **T5 17/12** | Hoàng chốt 5 quyết định và hỏi thầy tài khoản GitHub. Duy ghi phân công. Đủ các phần bài báo. Bổ sung biên bản trước khi ký. |
+| **T6 18/12** | Ký biên bản. 12:00 khoá nội dung báo cáo. Khung thư mục gốc lên `main`. Tạo repo nộp và mời thầy. |
 | **T7 19/12** | 12:00 mã V1.0. Tối: tài liệu cài, dùng, tái lập; hồ sơ triển khai; bài báo LaTeX bản đầu. |
-| **CN 20/12** | 12:00 thử trên máy sạch xong. **17:00 ngừng nhận PR.** Máy chính gộp và chạy bộ kiểm. 21:00 gắn tag R3. Gửi thông báo nộp trước 23:00. |
+| **CN 20/12** | 12:00 thử trên máy sạch xong. **17:00 ngừng nhận PR.** Máy chính gộp, chạy bộ kiểm, đẩy sang repo nộp. 21:00 gắn tag R3. Gửi thông báo nộp trước 23:00. |
 | **T2 21/12** | Nhận góp ý. Trong ngày chia việc theo từng dòng của `REVIEW_RESPONSE.md`. |
 | **T3 22/12** | Sửa theo góp ý. Tập bảo vệ và trình diễn lần 1. |
 | **T4 23/12** | 12:00 ngừng nhận PR. 18:00 gắn tag FINAL. Gửi xác nhận cho thầy qua kênh riêng trước 23:00. |
 | **T5–T6 24–25/12** | Tập lần 2 trên máy sẽ dùng. Mỗi người tự giải thích phần mã của mình. Không sửa tag. |
 | **T7 26/12** | Bảo vệ và nghiệm thu. |
 
-**Bộ kiểm trước mỗi tag (máy chính):** test của công cụ đạt; replay ra 2/38 và 15/38; `make_tables.sh` 26/26; bài báo biên dịch được; link trong các tệp gốc không gãy; không có khoá, mật khẩu hay tên người ký; số trong bài báo, báo cáo, slide khớp nhau.
+**Bộ kiểm trước mỗi tag (máy chính):** test của công cụ đạt; replay ra 2/38 và 15/38; `make_tables.sh` 26/26; bài báo biên dịch được; link trong các tệp gốc không gãy; không có khoá, mật khẩu hay tên người ký; số trong bài báo, báo cáo, slide khớp nhau; thầy mở được repo nộp.
 
 **Nếu không kịp 20/12**, được lùi sang bản cuối: bản Word, Dockerfile, Research Blueprint, rút bài báo về đúng 12 trang. Không được lùi: công cụ chạy được trên dự án mẫu, `INSTALL.md`, `USAGE.md`, `REPRODUCE.md`, bảng đối chiếu kết luận, báo cáo PDF.
 
@@ -106,7 +109,7 @@ Bản ký chứa tên thật, nên gửi riêng cho thầy. Trong repo, `Confirm
 - Không thêm thí nghiệm, không chạy model khác (BG-22), không chạy lại BG-09.
 - Không làm adapter Java chạy thật. Ghi là "dự kiến"; phần Java chỉ có replay.
 - Không sửa CLI v0.3 đã khoá hash. V1.0 là bản chép mới trong `Code/`.
-- Không đổi tên thư mục, không làm sạch lịch sử git.
+- Không đổi tên thư mục. Việc xoá tên công ty và công cụ làm trước khi công khai repo, sau khi thầy duyệt phương án công bố.
 - UTQ-01 ngoài mẫu: có kết quả trước 12:00 18/12 thì đưa vào; không thì giữ ở "việc tiếp theo".
 
 ## 7. Rủi ro chính
@@ -116,6 +119,7 @@ Bản ký chứa tên thật, nên gửi riêng cho thầy. Trong repo, `Confirm
 | Việt giữ nhiều việc nhất, ở mục điểm cao nhất | Lưu làm phần cài đặt, Thuỳ Anh làm phần thử. Tối T6 18/12 chưa có adapter thì Hoàng quyết cho máy chính viết nháp, Việt duyệt. |
 | Người ký đổi lịch | Hạn cuối là 23/12. Bản R3 ghi "chưa ký" kèm minh chứng đã gửi. |
 | Công cụ chỉ chạy trên máy người viết | Thử trên máy sạch sáng CN 20/12, còn nửa ngày để sửa. |
+| Thầy chưa nhận được lời mời | Mời từ T6 18/12 và nhờ thầy xác nhận đã mở được, không đợi tới lúc nộp. |
 | Bài báo quá 12 trang | Cắt phần DevBench và chi tiết chi phí sang `Supplementary/`. |
 
 ## Phần dùng AI
