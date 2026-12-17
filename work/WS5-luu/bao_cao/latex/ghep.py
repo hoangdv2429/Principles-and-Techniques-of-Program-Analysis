@@ -13,6 +13,7 @@ Script chỉ ghép, không sửa nội dung của ai. Các việc nó làm với
   - đổi dòng "*Bảng X.Y. ...*" thành đầu đề bảng thật (đánh số tự động theo chương);
   - ghép phụ lục (PHU_LUC) vào gen/phu_luc.tex, đánh chữ A, B, ...;
   - bỏ dòng ghi chú "*Nháp: ...*" của người viết (ghi vào canh_bao.md);
+  - chèn hình SVG của Việt (HINH_SVG) sau bảng đã định, in SVG ra PDF bằng Chrome headless;
   - thay hình Mermaid bằng hình TikZ theo đầu đề: TO-BE dùng TikZ của Hào, còn lại là AS-IS (dùng chung với slide).
 Mọi chỗ lệch (số bảng viết tay khác số tự động, mục chỉ có 1 tiểu mục, tên công ty...)
 được ghi vào gen/canh_bao.md để comment lên #54, không tự sửa.
@@ -32,6 +33,23 @@ TIKZ_AS_IS = "gen/as_is.tikz"  # chép vào gen/ để thư mục latex/ tự đ
 TO_BE_SRC = ROOT / "work/WS4-hao/bao_cao/hinh/to_be.tikz"  # Hình 1.2 của Hào (#105)
 TIKZ_TO_BE = "gen/to_be.tikz"
 BIB = ROOT / "work/WS2-hien/refs.bib"
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"  # in SVG ra PDF
+
+# Hình SVG của Việt (#107): chèn ngay sau bảng có đầu đề chứa `sau_bang`.
+# Vị trí và chú thích lấy từ work/WS6-viet/bao_cao/figures/README.md.
+HINH_SVG = [
+    dict(file="work/WS6-viet/bao_cao/ch5_2.md",
+         sau_bang="Kết quả Pass@1 và KillComplete@1 của E1 theo từng lượt",
+         svg="work/WS6-viet/bao_cao/figures/rq2-e1.svg",
+         ten="So sánh Pass và KillComplete giữa hai nhánh A/B ở từng lượt E1. Mỗi lượt có 180 cặp; "
+             "không gộp hai lượt thành mẫu độc lập. KC từng lượt chưa đạt ngưỡng kiểm định đã định."),
+    dict(file="work/WS6-viet/bao_cao/ch6_bg09.md",
+         sau_bang="Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates",
+         svg="work/WS6-viet/bao_cao/figures/bg09.svg",
+         ten="Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận BG-09. Hai nhánh ghép cặp "
+             "38 instance; KC ngoài mẫu là chỉ số chính; Pass chỉ mô tả. Hình trình bày tỷ lệ biên, "
+             "không thể hiện trực tiếp chuyển đổi của từng cặp."),
+]
 
 # Mục meta của PR, không đưa vào báo cáo (ghi lại trong canh_bao.md)
 BO_MUC = ["Phần dùng AI", "Nguồn số"]
@@ -208,6 +226,7 @@ def doc_phan(p: Phan):
             warn(p.file, "không thấy chỗ đánh dấu để chèn đoạn")
         else:
             lines[k:k + 1] = lay_doan(src, a, b)
+    lines = chen_hinh_svg(lines, p.file)
     out = []
     if p.tieu_de:
         out += [f"## {p.tieu_de}", ""]
@@ -232,13 +251,52 @@ def md_inline_to_tex(text):
     return r.stdout.strip()
 
 
-def hinh_tikz(tikz, ten):
-    """Khối LaTeX cho một hình TikZ, đầu đề ở dưới hình."""
+def hinh(noi_dung, ten):
+    """Khối LaTeX cho một hình, đầu đề ở dưới hình."""
     cap = md_inline_to_tex(ten)
     short = md_inline_to_tex(ten.split(". ")[0])
-    return ["```{=latex}", r"\begin{figure}[htbp]", r"\centering",
-            rf"\resizebox{{\textwidth}}{{!}}{{\input{{{tikz}}}}}",
+    return ["```{=latex}", r"\begin{figure}[htbp]", r"\centering", noi_dung,
             rf"\caption[{short}]{{{cap}}}", r"\end{figure}", "```"]
+
+
+def hinh_tikz(tikz, ten):
+    return hinh(rf"\resizebox{{\textwidth}}{{!}}{{\input{{{tikz}}}}}", ten)
+
+
+def svg_sang_pdf(svg):
+    """In SVG ra PDF vector bằng Chrome headless (khổ giấy đúng cỡ hình). Trả về đường dẫn trong gen/."""
+    out = GEN / (svg.stem + ".pdf")
+    if out.exists() and out.stat().st_mtime >= svg.stat().st_mtime:
+        return out
+    if not Path(CHROME).exists():
+        warn(str(svg.relative_to(ROOT)), "không có Chrome để chuyển SVG sang PDF")
+        return out if out.exists() else None
+    src = svg.read_text(encoding="utf-8")
+    w = re.search(r'width="(\d+)"', src).group(1)
+    h = re.search(r'height="(\d+)"', src).group(1)
+    html = GEN / (svg.stem + ".html")
+    html.write_text(f"<style>@page{{size:{w}px {h}px;margin:0}}body{{margin:0}}</style>{src}", encoding="utf-8")
+    subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                    f"--print-to-pdf={out}", html.as_uri()], capture_output=True, check=True)
+    html.unlink()
+    return out
+
+
+def chen_hinh_svg(lines, file):
+    """Chèn hình SVG ngay sau bảng đã định trong HINH_SVG."""
+    for h in [h for h in HINH_SVG if h["file"] == file]:
+        k = next((k for k, l in enumerate(lines) if DAU_DE.match(l.strip()) and h["sau_bang"] in l), None)
+        pdf = svg_sang_pdf(ROOT / h["svg"])
+        if k is None or pdf is None:
+            warn(file, f"không chèn được hình {h['svg']}")
+            continue
+        j = k + 1
+        while j < len(lines) and not lines[j].lstrip().startswith("|"):
+            j += 1
+        while j < len(lines) and lines[j].lstrip().startswith("|"):
+            j += 1
+        lines[j:j] = [""] + hinh(rf"\includegraphics[width=\textwidth]{{gen/{pdf.name}}}", h["ten"])
+    return lines
 
 
 def dau_de(md, so_chuong, noi):

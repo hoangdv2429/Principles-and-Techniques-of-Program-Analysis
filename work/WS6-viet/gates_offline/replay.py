@@ -169,6 +169,25 @@ def run_one(cli, work, project, iid, initial, candidate, sample, receipt, revisi
     return static_status, g4_status, static_md, review_md, template
 
 
+def load_cli():
+    # Prefer the committed CLI when present. A clean public export has no
+    # historical commit; in that case use only the locked working-tree path.
+    proc = subprocess.run(["git", "show", f"{CLI_COMMIT}:{CLI_PATH}"], cwd=ROOT,
+                          capture_output=True, check=False)
+    if proc.returncode == 0:
+        cli_bytes = proc.stdout
+        source = "git-commit"
+    else:
+        p = (ROOT / CLI_PATH).resolve()
+        require(p.is_relative_to(ROOT) and p.is_file(), "missing/unsafe working-tree CLI v0.3")
+        cli_bytes = p.read_bytes()
+        source = "working-tree"
+    # Both sources must satisfy the very same content lock before execution.
+    blob = hashlib.sha1(f"blob {len(cli_bytes)}\0".encode() + cli_bytes).hexdigest()
+    require(blob == CLI_BLOB, "CLI v0.3 blob mismatch")
+    return cli_bytes, blob, source
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, default=HERE / "replay_result")
@@ -176,10 +195,7 @@ def main():
     require(sys.version_info >= (3, 10), "Python >= 3.10 required")
     out = args.out.resolve()
     require(out.is_relative_to(HERE) and out != HERE and not out.exists(), "choose a new output directory under gates_offline")
-    # Fetch refs before invocation; git show itself never downloads anything.
-    cli_bytes = subprocess.check_output(["git", "show", f"{CLI_COMMIT}:{CLI_PATH}"], cwd=ROOT)
-    blob = hashlib.sha1(f"blob {len(cli_bytes)}\0".encode() + cli_bytes).hexdigest()
-    require(blob == CLI_BLOB, "CLI v0.3 blob mismatch")
+    cli_bytes, blob, cli_source = load_cli()
     frozen = read(WS / "mutant_sample.json")
     require(sha(WS / "effective_pools.jsonl") == frozen["source_sha256"], "effective pool hash")
     pools = index(jsonl(WS / "effective_pools.jsonl"))
@@ -265,7 +281,8 @@ def main():
                 and sum(r["g4_frozen_warning"] for r in rows) == 15, "locked reference count mismatch")
         rows.sort(key=lambda r: r["instance_id"])
         summary = {"evidence": "offline integration check, descriptive; no test or mutation execution",
-                   "cli_commit": CLI_COMMIT, "cli_blob": blob, "python": sys.version.split()[0],
+                   "cli_commit": CLI_COMMIT, "cli_blob": blob, "cli_source": cli_source,
+                   "python": sys.version.split()[0],
                    "cohort": len(rows), "reference": {"G2": 2, "G4": 15},
                    "replay": {"G2": sum(r["g2_cli"] == "warning" for r in rows),
                               "G4": sum(r["g4_cli"] == "warning" for r in rows)},

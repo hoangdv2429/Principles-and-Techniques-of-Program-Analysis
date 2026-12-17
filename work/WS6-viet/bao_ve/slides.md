@@ -1,7 +1,7 @@
 # Slide 1 – RQ2: thấy code giúp test chạy; lợi ích KC nhỏ hơn
 
 - E1 (theo giao thức, 2 lượt, cùng 180 instance): Pass 158→173 và 159→171; KC 86→94 và 90→99. Hai phép kiểm KC riêng chưa đạt p < 0,05.
-- B-norun (sơ bộ, 45 instance python-docx): Pass A/B-norun/B = 84,4/84,4/94,4%; gợi ý vai trò của khả năng chạy thử test, không tách mọi cơ chế.
+- B-norun (sơ bộ, 45 instance python-docx; một lượt, 13 ca sinh đợt sau; A/B trung bình hai lượt): Pass A/B-norun/B = 84,4/84,4/94,4%; gợi ý vai trò của khả năng chạy thử test, không tách mọi cơ chế.
 - E2 (30 cặp chọn lọc, khác môi trường chạy): tất cả pass; diệt lỗi cài 26/30 so với 30/30, p=0,125; không có ca đủ điều kiện xét nhãn chép lỗi.
 - Prompt ưu tiên kịch bản (theo giao thức): M1 245→280/320 (+10,9 điểm %, p=0,0007); trượt trên code đúng 20→25/320, M2 0/320 cả hai nhánh (mô tả; AI đề xuất nhãn, Hoàng duyệt).
 

@@ -1,6 +1,6 @@
 # Chương 8 · Kết luận (BG-11)
 
-- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4).
+- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4; tối 16/12 thêm mục 8.5, đóng góp đã chuyển cho bộ phận và biên bản ghi nhận).
 - **Tệp:** `ch8.md` (chương), `ch8_so.py` (sinh mọi số), `ch8_so.md` (bảng số do script ghi, không sửa tay).
 - **Trạng thái:** đủ bốn RQ, chờ Hoàng duyệt câu chữ. Script đọc `work/WS1-hoang/bg09-best2/` (#102) và `work/WS1-hoang/bg10/phieu_p1.md` (#113), cả hai đã gộp 16/12; thiếu thì script dừng và báo.
 
@@ -18,8 +18,9 @@
 | RQ4: hai lần sinh so với bộ cổng | `work/WS1-hoang/bg09-best2/ket_qua.json`, kiểm bằng `tinh.py --check` (#102) |
 | RQ4: phiếu BG-10 (L1–L4) | `work/WS1-hoang/bg10/phieu_p1.md` (#113) |
 | 8.2: CLI chạy lại ngoại tuyến (số cảnh báo khớp BG-09) | `work/WS6-viet/gates_offline/replay_result/summary.json` (#111) |
+| 8.5: CLI do P1 chạy lại | `work/WS6-viet/gates_offline/replay_p1/summary.json` (`d9d6dcc`; nhật ký `work/WS1-hoang/bg10/thu_p1.md`) |
 
-Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
+Mục 8.5 tóm nội dung biên bản ghi nhận của bộ phận (bản Hoàng soạn, trưởng bộ phận dự kiến ký 18/12/2026; bản gốc có tên đơn vị nên không đưa vào repo). Hai chỗ trong ngoặc vuông Hoàng điền theo bản đã ký. Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
 
 ## Chạy lại
 
@@ -36,4 +37,4 @@ Mọi số khớp `work/WS7-duy/dong_gop.md` (BG-04) và `results/E1/RESULTS.md`
 
 ## Phần dùng AI
 
-Claude Code (Claude Opus 5.5) trên máy chính viết `ch8_so.py` và soạn nháp `ch8.md` theo yêu cầu của Hoàng ngày 13/12, và thêm phần BG-09, BG-10, mục 8.2–8.4 ngày 16/12. Hoàng cần tự đọc và duyệt câu chữ, nhất là câu trả lời RQ4 và mục 8.2, trước khi gộp.
+Claude Code (Claude Opus 5.5) trên máy chính viết `ch8_so.py` và soạn nháp `ch8.md` theo yêu cầu của Hoàng ngày 13/12, và thêm phần BG-09, BG-10, mục 8.2–8.4 ngày 16/12; soạn mục 8.5 từ bản biên bản Hoàng đưa và cho `ch8_so.py` đọc thêm `replay_p1` tối 16/12. Hoàng cần tự đọc và duyệt câu chữ, nhất là câu trả lời RQ4 và mục 8.2, trước khi gộp.

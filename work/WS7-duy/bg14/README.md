@@ -10,9 +10,11 @@ Người làm: Lê Hoàng Duy · 15/12/2026 · Việc: BG-14 (`BAN_GIAO.md` mụ
 
 **26/26 bước đạt, 0 bước lỗi**; chạy hết khoảng 1 phút 10 giây. Sau khi chạy, **không file nào đã commit bị đổi nội dung** (kể cả `cong4.md`).
 
-Bổ sung vào danh sách làm sạch BG-14 (gửi Lưu, từ rà soát #96 ngày 16/12):
+Bổ sung vào danh sách làm sạch BG-14 (gửi Lưu, từ rà soát #96 ngày 16/12 và quyết định 16/12 trên #54):
 - `work/WS1-hoang/cong1-cong-cu/README.md` nhắc đường dẫn thư mục `masterba` và câu `"PR draft #84 ở repo công cụ"`.
 - `work/WS1-hoang/cong1-cong-cu/do_cong1.py` dòng 14–15 import module nội bộ của công cụ.
+- **Ba mục không đưa vào repo công bố (Hoàng quyết 16/12):** `work/WS1-hoang/bao_ve/` (hỏi–đáp bảo vệ, #121), `work/WS1-hoang/temp/` (nhánh tạm), và `BAN_GIAO.md` (chứa điểm sơ bộ và mục tiêu điểm).
+- **Khoá hash của `replay.py` (#128):** 75 tệp trong `work/WS6-viet/gates/gates.py`, `work/WS6-viet/xac_nhan/` và `work/WS1-hoang/bg09-may-chinh/runs/` không được sửa byte nào khi làm sạch (đã quét quy tắc 9 sạch).
 
 ## Lần chạy thử 15/12 (bản sao sạch của `main` `07afe1a`, máy Duy)
 

@@ -75,11 +75,11 @@ Kết quả là đánh giá công cụ BA tạo sinh đang được bộ phận 
   \begin{itemize}
   \tightlist
   \item
-    \textbf{Chênh lệch ngân sách sinh và thiếu đối chứng cùng ngân sách.} Nhánh gates có tối đa hai phiên sửa bổ sung và tiêu thụ tổng token quan sát cao hơn khoảng 63\% so với control (còn một phiên lỗi thiếu ghi nhận token; chi tiết ở mục 6.2). Thí nghiệm không có nhánh đối chứng cùng ngân sách (ví dụ control sinh hai lần rồi chọn bản đạt), nên chưa tách được phần lợi ích thuần tuý của việc tăng số lần thử/ngân sách khỏi lợi ích của phản hồi cổng.
+    \textbf{Chênh lệch ngân sách sinh và thiếu đối chứng cùng ngân sách.} Nhánh gates có tối đa hai phiên sửa bổ sung và tiêu thụ tổng token quan sát cao hơn khoảng 63\% so với control (còn một phiên lỗi thiếu ghi nhận token; chi tiết ở mục 6.2). Thí nghiệm không có nhánh đối chứng cùng ngân sách định trước (ví dụ control sinh hai lần rồi chọn bản đạt), nên chưa tách được phần lợi ích thuần tuý của việc tăng số lần thử/ngân sách khỏi lợi ích của phản hồi cổng. Một phân tích bổ sung \emph{sau khi xem số} (\texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}}, \#102, không kiểm định) so sánh bộ cổng với phương án sinh một lần hai lượt độc lập (gồm \texttt{control} và lượt sinh đầu của \texttt{gates}) rồi chọn bản tốt nhất: kể cả khi biết hết mutant, hai lần sinh vẫn chỉ đạt KC\_\allowbreak{}ngoài 15/38 (tốn 11,4 triệu token quan sát) so với 24/38 của \texttt{gates} (9,0 triệu token); tuy nhiên phép so này là hậu nghiệm, chỉ xét hai lượt sinh và không thay thế đối chứng cùng ngân sách viết trước.
   \item
     \textbf{Kênh lộ hành vi mã nguồn qua cổng 2 và cổng 4.} Không chỉ phiên sửa theo cổng 4 được xem diff của mutant trong mẫu S\_\allowbreak{}i, mà cổng 2 cũng chạy test trên mã nguồn đúng trong sandbox và trả lỗi về cho agent. Do đó cổng 2 là một kênh lộ hành vi mã nguồn (gần với cơ chế chạy test ở nhánh B của E1), không chỉ riêng diff mutant. Chỉ số chính chỉ tính mutant ngoài S\_\allowbreak{}i, nhưng cả hai kênh lộ thông tin này vẫn là mối đe doạ đối với tính hợp lệ nội tại.
   \item
-    Hiệu đo được là của cả quy trình cổng + sửa + phản hồi, không tách được cho từng cổng.
+    Hiệu đo được là của cả quy trình cổng 2 + cổng 4 + sửa + phản hồi, không tách được cho từng cổng. BG-09 chỉ chạy cặp cổng 2 và 4 chủ yếu do giới hạn hạn mức tài khoản và lịch nộp (lý do ghi lại sau khi chạy, không có trong giao thức viết trước); cổng 3 đã được khảo sát dạng prompt ở y1-mo-rong (mục 5.2), còn cổng 1 được đo riêng bằng luật gợi ý UTQ-01 (mục 6.1.6).
   \item
     Hai instance bị loại đối xứng vì công cụ BA không xong trong trần lượt gọi. Quyết định này có trước phân tích cuối.
   \item
