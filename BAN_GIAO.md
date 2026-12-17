@@ -2,7 +2,7 @@
 
 Người viết: Đỗ Việt Hoàng · Ngày: 07/12/2026 · Trạng thái repo lúc viết: `main` `4b0cca0`.
 
-**Cập nhật 13/12: nhóm nộp 19/12; hạn ở mục 4 theo lịch #54 (hạn cũ trong ngoặc); các hạn 20–27/12 cũ không còn dùng.**
+**Cập nhật 17/12 (Hoàng duyệt, #132): lịch mới thay lịch 19/12 — nộp R3 23:00 CN 20/12 (`IT5440-R3-20261220`), nộp bản cuối 23:00 T4 23/12 (`IT5440-FINAL-20261223`), bảo vệ dự kiến sáng T7 26/12; mốc 12:00 18/12 cho nội dung báo cáo giữ nguyên. Chi tiết lịch, phân công và ngoại lệ quyền ghi thư mục gốc mới ở mục 9 và `work/WS1-hoang/ke-hoach-nop-cuoi.md`.**
 
 Từ 08/12, **Lê Hoàng Duy điều phối nhóm** thay Hoàng. Hoàng đi làm thủ tục xin chữ ký và dấu cho biên bản ghi nhận của bộ phận, vẫn trả lời tin nhắn nhưng chậm. **Máy chính vẫn chạy phần việc của Hoàng** trong thời gian này (mục 2). File này là nguồn việc chính của giai đoạn cuối: mỗi người tìm mã việc có tên mình ở mục 4 và làm như việc trong `TASK.md`.
 
@@ -88,13 +88,13 @@ P0 = bắt buộc trước khi nộp. P1 = cần để lên A. P2 = điểm cộ
 | BG-10 | P1 | Đánh giá của người dùng bộ phận trên kết quả BG-09 | Hào, Lưu, Việt | gói gửi P1 16/12; phiếu đã về 16/12 (trước hạn 10:00 18/12) | BG-09; Hoàng gửi gói và thu ý kiến | **Xong phần chính (17/12).** Phiếu P1 đã về 16/12 (`#113`, L1–L4 = 5, 5, 4, 5, đủ M1–M3, đồng ý ẩn danh); Lưu tổng hợp xong `tong_hop.md` (`#126`); Hào viết xong 6.4 bản A & 1.6 (`#125`); P1 đã tự chạy lại CLI ngoại tuyến khớp 2/38 và 15/38 (`#118`, `#122`). Chờ biên bản ký của trưởng bộ phận (18/12) cho mục 8.5 (`#119`) |
 | BG-11 | P0 | Viết các chương báo cáo | theo mục 5 | nháp PR tối 15/12 (chương không phụ thuộc BG-09); sửa theo rà soát tối 17/12 (cũ: nháp 20/12) | BG-01 đến BG-05 | **Gần xong (17/12):** ch1–ch8 đã đủ trên `main` (gồm 6.4 `#125`, 8.5 `#119`, Bảng 5.4 `#117`, Bảng 5.5 `#129`, sửa `ch5_3.md` 5.8–5.9 và Phụ lục A đủ 7/7 người). Còn: Thuỳ Anh sửa 1 câu ở `ch6.md:98` (tối 17/12), Lưu dựng lại PDF sau khi PR Duy gộp, và Hoàng điền 2 chỗ `[…]` biên bản ký ở 8.5 (18/12) |
 | BG-12 | P0 | Rà soát cách viết số liệu từng chương | Duy | vòng 1 từ 16/12; xong trước 12:00 18/12 (cũ: 22/12) | BG-11 | **Vòng 1 xong 15/12** (`bg12/ra_soat_vong1.md`); **vòng cuối bản 17/12** (`bg12/ra_soat_vong_cuoi.md`) đã rà đủ ch1–ch8 gồm mục 6.4 và 8.5; chốt cuối trước 12:00 18/12 sau khi Thuỳ Anh sửa `ch6.md:98`, biên bản 8.5 và Lưu dựng PDF mới |
-| BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | PR phần tiếng Anh **tối T5 17/12** (cũ: 18/12); Hoàng ghép 18/12, nộp arXiv 19/12 cùng ngày nộp báo cáo | BG-11 | Viết ở `work/WS<n>-<tên>/arxiv/<phần>.md` (xem #54). Đã trên `main`: Việt (`#107`, `#124`), Hiền (`#115`, 2.573 từ), Duy (`#116`, ~2.630 từ; cập nhật CRediT 7/7), Hào (`#125`). Hoàng đã mở bản ghép nháp (`#123`). Còn: Thuỳ Anh (RQ4 UT) và Lưu (Data availability), hạn tối 17/12 |
-| BG-14 | P0 | Làm sạch repo, Zenodo, tag | Lưu, Duy; Hoàng đăng Zenodo | danh sách 16/12; repo công bố một commit tối 18/12; tag 18/12; DOI Zenodo 18/12 sau tag (cũ: 20/12, 27/12) | – | (Hoàng quyết 15–16/12) Repo này giữ riêng tư; bản công bố một commit sạch loại thêm `work/WS1-hoang/bao_ve/`, `work/WS1-hoang/temp/`, `BAN_GIAO.md`, làm sạch `#96` `cong1-cong-cu/`, và không sửa 75 tệp khoá hash của `replay.py` (`#128`). **`make_tables.sh` đạt 26/26, 0 file đổi** trên `main` (16/12) |
+| BG-13 | P0 | Bản arXiv tiếng Anh 10–12 trang | cả nhóm, Hoàng ghép | PR phần tiếng Anh **tối T5 17/12**; nháp LaTeX `Paper/` tối T7 19/12 (**hoãn tự nộp arXiv** tới khi thầy duyệt, quyết định 17/12) | BG-11 | Viết ở `work/WS<n>-<tên>/arxiv/<phần>.md` (xem #54). Đã trên `main`: Việt (`#107`, `#124`), Hiền (`#115`, 2.573 từ), Duy (`#116`, ~2.630 từ; cập nhật CRediT 7/7), Hào (`#125`). Hoàng đã mở bản ghép nháp (`#123`). Còn: Thuỳ Anh (RQ4 UT) và Lưu (Data availability), hạn tối 17/12. Không tự nộp arXiv trước khi thầy đồng ý (`DECISIONS.md` 17/12) |
+| BG-14 | P0 | Làm sạch repo, Zenodo, tag | Lưu, Duy; Hoàng đăng Zenodo | repo nộp riêng tư lọc lịch sử (T6 18/12); tag R3 20/12, FINAL 23/12 (**hoãn Zenodo & công khai** tới khi thầy duyệt, quyết định 17/12) | – | (Hoàng quyết 17/12, #132) Đổi sang **repo nộp riêng tư giữ lịch sử commit đã lọc** (loại `BAN_GIAO.md`, `work/WS1-hoang/bao_ve/`, `work/WS1-hoang/temp/`, `work/WS1-hoang/ke-hoach-nop-cuoi.md`); hoãn Zenodo và công khai repo tới khi thầy duyệt phương án công bố. Không sửa 75 tệp khoá hash của `replay.py` (`#128`). **`make_tables.sh` đạt 26/26, 0 file đổi** trên `main` |
 | BG-15 | P0 | Bảng đóng góp CRediT và khai báo AI | mỗi người; Duy gom | gửi Duy và Duy gom 16/12 (cũ: 24/12) | – | **Đủ 7/7 thành viên (17/12)** sau `#120` (Hoàng) và `#124` (Việt): đã gom đủ vào `credit.md`, `bao_cao/phu_luc_credit_ai.md` (bỏ placeholder) và `arxiv/credit_ai.md`; chờ cả nhóm xác nhận cuối ở buổi tập tối 18/12 |
 | BG-16 | P1 | Thống nhất 9 ca mã hoá lệch | Thuỳ Anh, Hiền | 12/12 | – | Xong 08/12, gộp #30. Kappa 0,632 trước, 1,000 sau thống nhất (cao do cách tính) |
 | BG-17 | P1 | Đối chiếu số theo dự án với bài Req2Test gốc | Thuỳ Anh | 15/12 (kiểm trên PDF) (cũ: 14/12) | – | **Xong 13/12.** Gộp #30 (08/12): số nhóm khớp khi tính lại. Gộp #60 (13/12): Thuỳ Anh kiểm lại số theo dự án trên ảnh Hình 3 của PDF bài gốc (`work/WS3-thuyanh/kiem_hinh3.md`), khớp số đọc từ vector, chênh tối đa 0,3 điểm (python-docx Pass 87,9%, KC 56,0%; Algorand SDK Pass 78,2%, KC 45,7%) |
 | BG-18 | P1 | Kiểm lại số lượt A+ lượt 2 bị chặn hạn mức | Duy | 10/12 | – | Xong 08/12: **6/45** (`work/WS7-duy/bg18_quota.py`, 3 nguồn khớp); dòng 21/11 của `DECISIONS.md` ghi 4 là sai, đã đính chính; ghi ở `EXPERIMENTS.md` |
-| BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | PR tối 16/12; phần BG-10 **12:00 T6 18/12**; tập bảo vệ **tối 18/12** (bảo vệ T7 19/12) | BG-11 | **Đủ 7/7 phần (17/12):** Lưu (`#92`), Thuỳ Anh (`#103`), Việt (`#101`, `#124`), Duy (`#100`), Hiền (`#115`), Hào (`#125`), hỏi–đáp bảo vệ (`#121`); Hoàng đã mở nháp deck ghép cả nhóm (`#130`), tập tối 18/12 |
+| BG-19 | P0 | Slide bảo vệ và lời nói | mỗi người phần mình; Hoàng ghép | R3: CN 20/12 (đổi ngày sang 26/12, thêm slide công cụ & ca bỏ sót lỗi); tập lần 1 **T3 22/12**, bảo vệ **sáng T7 26/12** | BG-11 | **Đủ 7/7 phần (17/12):** Lưu (`#92`), Thuỳ Anh (`#103`), Việt (`#101`, `#124`), Duy (`#100`), Hiền (`#115`), Hào (`#125`), hỏi–đáp bảo vệ (`#121`); Hoàng đã mở nháp deck ghép cả nhóm (`#130`, cần cập nhật ngày 26/12 và không giả định mức triển khai cao nhất ở R3) |
 | BG-20 | P2 | Bảng "đề tài khác gì" so với 5 công trình gần nhất | Hiền | 14/12 (cũ: 15/12) | BG-06 | |
 | BG-21 | P2 | ~~Đối chiếu một tài liệu RF/DD thật (đã ẩn danh) với kịch bản Gherkin~~ | Hào | – | – | bỏ 07/12: RF, DD thuộc NDA |
 | BG-22 | P2 | Một lượt với model khác, kiểm độ tổng quát của C1, C3 | Việt | 23/12 | BG-09 xong; Hoàng duyệt hạn mức | **Hướng phát triển** (Hoàng quyết 13/12): không chạy trước khi nộp; nêu ở chương 7 (threats: chỉ một model) và chương 8 |
@@ -344,3 +344,36 @@ Danh sách "đủ để nộp" của giảng viên, kèm mã việc. Duy đánh 
 - [ ] Việc P2: BG-20, BG-22 (BG-21 bỏ vì NDA) (làm được việc nào thì ghi việc đó).
 - [ ] `make_tables.sh` dựng lại mọi bảng số mà không gọi model, người ngoài nhóm chạy thử được (BG-14).
 - [ ] Ý kiến 1 mở rộng và các phân tích cổng có mặt trong báo cáo và bản arXiv, đúng loại bằng chứng (BG-11, BG-12).
+
+## 9. Kế hoạch nộp R3 (20/12), bản cuối (23/12) và ngoại lệ quyền ghi thư mục gốc
+
+Cập nhật ngày **17/12/2026** (Hoàng duyệt ở `work/WS1-hoang/ke-hoach-nop-cuoi.md`, #132; Duy điều phối ghi theo quyết định 5 trong `DECISIONS.md` 17/12). Lịch này thay lịch nộp 19/12.
+
+### 9.1. Mốc chính
+
+| Mốc | Việc |
+|---|---|
+| **T5 17/12 (tối)** | Đủ phần bài báo tiếng Anh (Thuỳ Anh, Lưu); chốt 5 quyết định và ngoại lệ quyền ghi thư mục gốc (Duy) |
+| **T6 18/12 (12:00)** | Khoá nội dung báo cáo (BG-12 vòng cuối, câu `ch6.md:98`, mục 8.5); ký biên bản (nếu kịp); tạo repo nộp riêng tư lọc lịch sử và mời giảng viên |
+| **T7 19/12** | **12:00:** hoàn thiện mã V1.0 trong `Code/` (Việt). **Tối 19/12:** hoàn thiện tài liệu cài/dùng/tái lập, hồ sơ triển khai, `REVIEW_RESPONSE.md`, `Report/` (PDF + Word), nháp LaTeX `Paper/`, `CONTRIBUTIONS.md`, `AI_USAGE.md`, `README.md` gốc |
+| **CN 20/12** | **12:00:** Thuỳ Anh hoàn tất cài & thử công cụ trên máy sạch. **17:00 ngừng nhận PR.** **23:00** nộp lần 3, tag `IT5440-R3-20261220` trên repo nộp |
+| **T2 21/12 – T3 22/12** | Nhận góp ý R3 từ giảng viên (21/12); sửa theo góp ý và tập bảo vệ/trình diễn lần 1 (22/12) |
+| **T4 23/12** | **12:00 ngừng nhận PR.** **18:00** gắn tag `IT5440-FINAL-20261223`; gửi xác nhận doanh nghiệp cho giảng viên qua kênh riêng trước **23:00** |
+| **T5–T6 24–25/12** | Tập bảo vệ lần 2 trên máy sẽ dùng (không sửa tag) |
+| **Sáng T7 26/12** | Bảo vệ và nghiệm thu công cụ trực tiếp (dự kiến) |
+
+### 9.2. Phân công và ngoại lệ quyền ghi thư mục gốc (ngoại lệ quy tắc 1 của `AGENTS.md`)
+
+Theo quyết định số 5 ngày 17/12 (`DECISIONS.md`), mỗi thành viên dưới đây **được phép tạo và chỉnh sửa** đúng các thư mục và tệp gốc gắn với tên mình để phục vụ cấu trúc nộp cuối, **bên cạnh** `work/WS<n>-<tên>/`. Quy tắc bảo vệ giữ nguyên: **không di chuyển hay đổi tên tệp cũ**, không sửa thư mục gốc của người khác, không sửa CLI v0.3 đã khoá hash (`work/WS6-viet/gates/`), không đưa tệp đăng nhập hay tên thật của người ký vào repo. Mọi PR vẫn đi qua nhánh cá nhân và kiểm 5 phép trước khi gộp.
+
+| Người | Thư mục / tệp gốc được phép ghi (ngoại lệ quy tắc 1) | Nội dung chính | Hạn |
+|---|---|---|---|
+| **Trần Tuấn Việt** | `Code/`, `USAGE.md` | Mã V1.0 chép từ CLI v0.3 + adapter Behave + dự án mẫu + test + bảng chức năng xong/thử nghiệm/dự kiến; hướng dẫn dùng & 3 kịch bản (thường, biên, không kết luận được); sơ đồ kiến trúc công cụ cho báo cáo | `Code/`: 12:00 T7 19/12 · `USAGE.md` & sơ đồ: tối T7 19/12 |
+| **Ngô Văn Tấn Lưu** | `INSTALL.md`, `Dockerfile` (cho công cụ), `Report/` | Hướng dẫn cài đặt và Dockerfile cho công cụ V1.0; dựng lại PDF sau `#131` và đặt bản PDF + bản Word vào `Report/` | Tối T7 19/12 |
+| **Lê Hoàng Duy** | `REPRODUCE.md`, `Experiments/`, `CONTRIBUTIONS.md`, `AI_USAGE.md`, `README.md` (gốc) | Hướng dẫn tái lập 3 mức (`REPRODUCE.md`); mục lục `Experiments/` trỏ về dữ liệu cũ + bảng đối chiếu từng kết luận; `CONTRIBUTIONS.md` có link commit; `AI_USAGE.md`; viết lại `README.md` gốc theo mục 7 thông báo | Tối T7 19/12 (BG-12 vòng cuối: 12:00 T6 18/12) |
+| **Đoàn Chính Hào** | `Industrial_Evaluation/` | Hồ sơ triển khai, khảo sát, AS-IS/TO-BE, thử nghiệm, đánh giá và phần tự xếp mức triển khai theo mục 5 của `ke-hoach-nop-cuoi.md` (chưa ghi "đã áp dụng vào quy trình" khi chưa có biên bản ký) | Tối T7 19/12 |
+| **Nguyễn Thị Thu Hiền** | `Reference/`, `REVIEW_RESPONSE.md`, `Research/` | `Reference/` (`references.bib`, tổng quan, thêm bài NameRTS vào trích dẫn báo cáo); `REVIEW_RESPONSE.md` (đối chiếu 2 đợt đánh giá của thầy); nháp Research Blueprint 2–3 trang (7 mục) trong `Research/` | `Reference/`: T6 18/12 · `REVIEW_RESPONSE.md`: tối T7 19/12 · `Research/`: CN 20/12 |
+| **Đinh Thuỳ Anh** | *(làm trong `work/WS3-thuyanh/`, hoặc thêm biên bản thử máy sạch vào `Code/` nếu Việt dẫn chiếu)* | Phần arXiv RQ4 đặc tả UT (tối 17/12); sửa câu `ch6.md:98` và UTQ-01 ngoài mẫu nếu kịp (12:00 18/12); cài và thử công cụ trên máy sạch theo `INSTALL.md` với 3 kịch bản + 1 đầu vào tự chọn | 12:00 CN 20/12 (thử máy sạch) |
+| **Đỗ Việt Hoàng / Máy chính** | `Paper/`, `Confirmation/`, `Supplementary/`, `Presentation/` | Chuyển bài báo sang LaTeX 10–12 trang (`Paper/`); tình trạng và nội dung ẩn danh biên bản xác nhận (`Confirmation/`, bản ký thật gửi riêng); phụ lục cắt bớt nếu bài báo vượt 12 trang (`Supplementary/`); slide ghép bảo vệ (`Presentation/`); dựng repo nộp riêng tư lọc lịch sử, mời giảng viên, chạy bộ kiểm và gắn tag | Nháp `Paper/` tối T7 19/12; repo nộp T6 18/12; tag R3 20/12, FINAL 23/12 |
+
+*Lưu ý chung:* Hoãn tự nộp arXiv, đăng Zenodo và công khai repo tới khi giảng viên duyệt (`DECISIONS.md` 17/12). Bản Data Availability của Lưu viết theo hướng công bố sau khi được duyệt, chưa ghi DOI.
