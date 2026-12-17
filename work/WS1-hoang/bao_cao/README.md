@@ -31,6 +31,19 @@ python3 -I -B work/WS1-hoang/bao_cao/ch8_so.py --check   # mọi số trong ch8.
 
 Chỉ cần Python 3 (thư viện chuẩn). Không gọi model, không dựng môi trường chấm, không ghi ra ngoài thư mục này.
 
+## Trang Tóm tắt (`tom_tat.tex`, 17/12/2026)
+
+Một trang đặt ở đầu báo cáo: vấn đề, khoảng trống, ý chính (một câu), hình 1, kết quả, phạm vi. Câu về khoảng trống lấy từ mục 2.6 và bảng 2.3 của Hiền. AI trên máy chính soạn nháp, chờ Hoàng duyệt câu chữ.
+
+Cách ghép vào bản LaTeX (phần của Lưu, đã dựng thử trong bản sao tạm: đúng một trang, số La Mã ii):
+
+1. `ghep.py` chép `work/WS1-hoang/bao_cao/tom_tat.tex` vào `phan_dau/` và `work/WS1-hoang/hinh1/hinh1_vi.tikz` vào `gen/`, như đang làm với `as_is.tikz`.
+2. Thêm `\input{phan_dau/tom_tat}` vào `main.tex`, ngay sau `\input{phan_dau/loi_cam_doan}`.
+
+```sh
+python3 -I -B work/WS1-hoang/bao_cao/tom_tat_kiem.py   # mọi số trong trang phải có trong ch8_so.md hoặc hinh1.json
+```
+
 ## Đối chiếu
 
 Mọi số khớp `work/WS7-duy/dong_gop.md` (BG-04) và `results/E1/RESULTS.md`, `results/E1r2/RESULTS.md` (P(KC | pass) 54,4% và 57,3%; AUC 0,87 và 0,89 ở dòng "Gộp / A+B"). Số BG-09 khớp `work/WS6-viet/xac_nhan/ket_qua.md` và mục 7.1 của Duy (p 0,0156, KTC [+11,1; +36,8]). Chạy lại 16/12 trên nhánh đã gộp `main` (`e29af43`, có #102 và #113): `--check` đạt, bảng số phần RQ1–RQ3 và A+ không đổi so với 13/12.
