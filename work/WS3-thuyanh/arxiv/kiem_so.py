@@ -78,6 +78,20 @@ can += [("báo", f"it flags {cc_flag} cases"),
 r7 = re.search(r"\| Mọi ca đều không kiểm được \| (\d+) \| (\d+)% \| (\d+)% \|", (W / "ut_vs_aplus.md").read_text(encoding="utf-8"))
 can += [("7 instance", f"on the {r7[1]} instances whose UT cases are all untestable, KC is {r7[2]}% for A and {r7[3]}% for A+")]
 
+# UTQ-01 ngoài mẫu (50 ca, bước 3)
+km = (W / "utq01/ngoai_mau/ket_qua.md").read_text(encoding="utf-8")
+pb = dict((k, int(v)) for k, v in re.findall(r"`(\w+)` (\d+)", km.split("Phân bố nhãn:")[1].split("\n")[0]))
+chinh = km.split("**Kết quả chính")[1].split("**Phân tích phụ")[0]
+kb = re.search(r"\| Luật báo \| (\d+) \| (\d+) \|", chinh)
+kk = re.search(r"\| Luật không báo \| (\d+) \| (\d+) \|", chinh)
+n50 = sum(map(int, kb.groups())) + sum(map(int, kk.groups()))
+so = ["no", "one", "two", "three", "four", "five", "six"]
+can += [("mẫu ngoài", f"We drew {n50} UT cases"),
+        ("phân bố ngoài mẫu", f"{pb.get('lap_examples', 0)} cases restating Examples, {pb.get('ca_bien', 0)} new boundary cases and "
+                              f"{so[pb.get('khong_kiem_duoc', 0)]} untestable case"),
+        ("báo ngoài mẫu", f"The rule flagged {int(kb[1]) + int(kb[2])}/{n50} cases, and that flag was a false alarm"
+                          if (int(kb[1]), int(kb[2])) == (0, 1) else "<kết quả ngoài mẫu đổi, sửa câu>")]
+
 thieu = [(t, s) for t, s in can if s not in text]
 for t, s in can:
     print(("OK   " if (t, s) not in thieu else "THIẾU"), t, "|", s)

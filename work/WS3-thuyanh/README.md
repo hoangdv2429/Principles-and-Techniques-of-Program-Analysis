@@ -31,6 +31,8 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `bao_ve/` (`slides.pptx`, `loi_noi.md`, `make_data.py`, `make_slides.js`) | BG-19 | 14/12 | Nháp 3 slide và lời nói khoảng 1 phút 30 giây; PR hạn tối 16/12 |
 | `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
 | `utq01/do_utq01.py`, `utq01/utq01_doi_chieu.md` | P1 (#54) | 15/12 | Viết lại luật UTQ-01 theo mô tả, không gọi mã công cụ; đối chiếu với `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`: bắt 102/107 như công cụ, báo nhầm 29 so với 51 (chênh 22 ca ở `v2algodclient_responses`). Số dùng cho mục UTQ-01 của `bao_cao/ch6.md` |
+| `utq01/ngoai_mau/` (`chon_mau.py`, `mau_50.csv`, `ke_hoach.md`, `nhan_50.csv`, `lam_bang_duyet.py`, `bang_duyet.md`, `chay_luat.py`, `ket_qua.md`) | P1 (#54) | 16–17/12 | UTQ-01 ngoài mẫu: 50 ca chọn trước (bước 1, 16/12), nhãn AI đề xuất, Thuỳ Anh duyệt (bước 2, 17/12), rồi mới chạy luật (bước 3). Kết quả: 46 `lap_examples`, 4 `ca_bien`, 0 `khong_kiem_duoc`; luật báo 1/50, là báo nhầm. Cách duyệt ghi ở `ke_hoach.md` |
+| `arxiv/` (`rq4_ut_specs.md`, `kiem_so.py`) | BG-13 | 17/12 | Phần tiếng Anh RQ4 (đặc tả UT); `kiem_so.py` kiểm 33/33 số với nguồn |
 | `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
 | `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) |
@@ -67,6 +69,8 @@ python3 work/WS3-thuyanh/kiem_hinh3.py                # BG-17 kiểm lại trên
 python3 work/WS3-thuyanh/sample.py [Aplus2]           # chọn mẫu cho Hiền (chỉ chạy một lần)
 python3 work/WS3-thuyanh/agreement.py                  # cần ut_recode.csv (Hiền) và ut_recode_Aplus2.csv (anh Hoàng) trên main
 python3 work/WS3-thuyanh/utq01/do_utq01.py           # mục UTQ-01 chương 6; chỉ chạy trên 415 ca đã có nhãn
+python3 work/WS3-thuyanh/utq01/ngoai_mau/chay_luat.py # UTQ-01 trên 50 ca ngoài mẫu (sau khi nhãn đã commit)
+python3 work/WS3-thuyanh/arxiv/kiem_so.py             # kiểm số bản arXiv RQ4
 ```
 
 Lưu ý: `--csv` ghi đè các dòng `Aplus,tbl-cell-access`, kể cả cột `duyet_boi`. Sau khi đã duyệt thì không chạy lại với `--csv`.
@@ -167,3 +171,5 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 - Script và bảng số: AI viết.
 - Nhãn 415 ca UT: AI đề xuất; Thuỳ Anh duyệt và chốt (24 ca từng ca, 391 ca theo nhóm).
 - Nháp chương 5.1, 6 (cả mục UTQ-01), slide, tóm tắt 6 bài BG-06, CRediT: AI soạn; Thuỳ Anh duyệt.
+- Nhãn 50 ca UTQ-01 ngoài mẫu: AI đề xuất; Thuỳ Anh duyệt (17/12), cột `duyet_boi` do AI nhập theo tin nhắn của Thuỳ Anh.
+- Bản tiếng Anh RQ4 (`arxiv/`): AI soạn từ chương 6; Thuỳ Anh duyệt.
