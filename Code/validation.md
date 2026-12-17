@@ -34,3 +34,11 @@ ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv 
 Re-audit tách riêng chạy lại các probe trên code sau sửa, ngoài bộ test trên: Background, Rule/tags, dry-run pollution, mutation reset, patch duplicate, path placeholder, SUT assertion, timeout child, empty directory, table, docstring assertion nhiều dòng, Unicode/space path, dash-ID và feature ẩn. Tất cả cho kết quả trên. Probe receipt lịch sử vẫn thể hiện giới hạn trước đây; entrypoint receipt V1.0 mới đã kiểm regression riêng. CRLF được kiểm qua Git checkout test và test hash drift. Test dự án Python clamp khác fixture discount đã giữ nguyên.
 
 **Giới hạn:** G1/G3 manual, Java adapter chưa có, không tự sinh mutant, không chấm lại BG-09, không chạy model. Hash kiểm tính nhất quán trước/sau, không chứng minh không có thay đổi thoáng qua rồi hoàn nguyên. Chỉ chạy trusted input trong môi trường cho phép; không phải sandbox. Process group POSIX được kiểm thực tế; Windows taskkill best effort chưa kiểm trên máy Windows, không bảo đảm tiến trình tự tách group. Assertion từ thư viện ngoài test tree được phân loại unknown bảo thủ; cần người review nếu muốn mở rộng chính sách. V1.0 receipt kiểm binding, không xác thực người tạo evidence. Nghiệm thu độc lập trên máy sạch còn cần thực hiện.
+
+## Kiểm sau chuyển thư mục chính thức (17/12)
+
+ChatGPT trên môi trường thử riêng Linux Python 3.12.16, cài đúng toàn bộ dependency khóa trong venv mới. Đối chiếu 26/26 blob tệp V1.0 từ staging trước khi bổ sung tài liệu; blob `gates.py` giữ nguyên `1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`.
+- Từ `Code/`, `python -B -m unittest -v test_gates test_behave_adapter`: 51/51 PASS (21.207 s).
+- Từ gốc repo mô phỏng, `python -B Code/run_demo.py --out <thư-mục-mới>`: 3/3 PASS.
+- Nhập lại receipt normal từ thư mục gốc: G2 pass, G4 warning, sample/outcomes và các trường summary khác khớp với bản chạy thực; chỉ `adapter` và `evidence` khác theo đúng nguồn bằng chứng (external receipt). Không chạy Behave khi nhập receipt.
+- Đây là kiểm kỹ thuật sau di chuyển, không thay nghiệm thu máy sạch của Thuỳ Anh. Không sửa dữ liệu, không chạy model hay chấm lại benchmark. Log bổ sung trong `test_run.txt`.
