@@ -1,17 +1,31 @@
-# Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications and Verification Gates for Reliable LLM-Generated Tests
+# Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications and Verification Gates
 
 Đỗ Việt Hoàng, Lê Hoàng Duy, Trần Tuấn Việt, Ngô Văn Tấn Lưu, Đoàn Chính Hào, Đinh Thuỳ Anh, Nguyễn Thị Thu Hiền  
 Hanoi University of Science and Technology
 
 ## Abstract
 
-Coding agents can turn requirements into executable tests, but a test that passes is not necessarily a test that detects faults. We evaluate agent-generated behaviour tests for a company department that develops a generative BA tool, which writes unit-test (UT) specifications from requirements. On two Req2Test-Bench projects with one model, we ask where generated tests fail, what drives their fault detection, and what the department would need to trust them. RQ1: 72/73 failing runs break when binding to APIs and frameworks, although the benchmark labels every failure an assertion failure. RQ2: showing the implementation raises Pass@1 in two replicated runs (158→173 and 159→171 of 180); a preliminary ablation suggests the gain comes from executing tests rather than reading code, and per-run KillComplete@1 gains are not significant. RQ3: among passing tests, only 54.4% and 57.3% kill every developer-killed mutant. RQ4: for UT specifications alone, no difference beyond run-to-run variability was detected, but two verification gates, execution on correct code and mutation feedback, raised outside-sample KillComplete from 15/38 to 24/38 on held-out pairs in a confirmatory run whose protocol was committed before generation (exact p = 0.0156; 95% CI [+11.1, +36.8] percentage points), at about 63% more generation tokens. In a post-hoc comparison, the better of two independent one-shot generations stayed at 15/38. A tool developer at the department rated the gated workflow favourably and reproduced the gate reports offline. Every result is tagged as protocol-specified, descriptive, or post-hoc, and every number is reproduced by committed scripts.
+Tests written by LLM agents often pass without catching faults. On 180 scenarios from two Req2Test-Bench projects, 158 agent-written tests passed on correct code, but only 86 caught every seeded fault that the developers' own tests catch. Apart from Req2Test-Bench, the work we surveyed mostly scores requirement-derived tests by syntax, similarity or user perception; none scores unit-test (UT) specifications by the faults the resulting tests detect, together with the cost of checking those tests. We study this for a company department that develops a generative BA tool writing such specifications. Our approach runs each test on correct code and on ten seeded faults, then lets the agent repair it. In a confirmatory run on 38 held-out scenarios, with the protocol committed before generation, this raised the number of tests catching all remaining reference faults from 15 to 24 (exact p = 0.0156; 95% CI [+11.1, +36.8] percentage points), at about 63% more generation tokens. Generating twice and keeping the better test stayed at 15 (post hoc). Three further results show why checks are needed: 72 of 73 failing runs break at API or framework binding; showing the agent the implementation raises the pass rate in two runs (158→173 and 159→171 of 180) without a significant per-run gain in fault detection; and UT specifications alone showed no difference beyond run-to-run variability. The gain belongs to the whole check-and-repair workflow and was measured with one model on two open-source projects. A tool developer at the department rated it favourably and reproduced the check reports offline.
+
+**Keywords:** test generation, LLM agents, requirements, unit-test specifications, mutation testing, verification gates
 
 ## 1 Introduction
 
-> **[CHƯA CÓ: Hào (Lưu), `work/WS4-hao/arxiv/`]** context: the department, AS-IS/TO-BE (anonymised), the problem (~400 words of the ~700)
+### 1.1 Industrial Context
 
-### 1.1 Research Questions and Contributions
+The study was conducted with a software development department at a company that is building a generative BA tool. From customer requirements (RF), the tool drafts requirements and design documents and traceable UT, IT and ST specifications; each UT specification case records inputs, steps, expected results and the requirement it verifies. A coding agent then writes executable tests from the requirements, with or without the UT specification. The department's question is RQ4: whether UT specifications help agent-written tests detect faults, at what cost, and what must be checked before a passing test is trusted.
+
+**Sources.** One joint interview with two department members, mainly the tool's primary developer (P1) [B]; follow-up answers by P1 [B §8] and by a team member working in the department [H], which is internal knowledge rather than P1's statement. We cite the anonymised interview record as [B] and the follow-up note as [H]; both are in the replication package. Company documents and code are under NDA, so all results evaluate the department's tool on public benchmarks, not an enterprise deployment.
+
+**AS-IS.** Each document is reviewed by the BA lead, team lead (TL) and customer before the next step; UT code has its own review loop (DD developer, tester, TL, customer) [H]. No step checks UT specifications against acceptance criteria [B §4].
+
+**TO-BE.** We propose inserting four verification gates between the UT specification and agent-written tests while keeping both review loops: G1 checks the specification, G2 binding to framework and API, G3 assertions adjusted to the code, and G4 whether passing tests detect faults. G1 results return to the document review loop and G2–G4 results to the UT-code review loop; this split is our reading of [B §5] and [H], not yet confirmed by P1. Gates run automatically and the TL reviews results [H]. P1 would *block* when a specification is unclear or possibly wrong and only *warn* when the source of truth is unaffected [B §8]. We keep G1 *advisory* because the UTQ-01 rule still produces 51 false flags among 153 and has not been evaluated out of sample; G2–G4 warn. Adoption requires customer agreement [B §5].
+
+**The main result in one sentence.** Tests written by an LLM agent often pass without catching faults; running them on correct code and on a few seeded faults, then letting the agent repair them, raised the share that catch all the remaining faults from 15/38 to 24/38, at about 63% more generation tokens. Figure 1 shows where tests are lost and where the two gates act.
+
+![**Figure 1.** From a passing test to a test that detects faults. (a) First run, scenario-only input: 22 of 180 tests fail on correct code, all through wrong API or framework calls, and 72 pass but leave at least one reference fault undetected. (b) Confirmatory run on 38 held-out scenarios, both arms with UT specifications; the last column excludes the ten seeded faults used by Gate 4. A reference fault is a mutant killed by the developers' own test. The two panels come from different runs and should not be compared column by column.](../hinh1/hinh1_en.png)
+
+### 1.2 Research Questions and Contributions
 
 We evaluate agent-based test generation along an eight-stage outcome ladder: *specification → generation → compilation → binding → execution → assertion → pass (Pass@1) → fault detection (KillComplete@1)*. We address four research questions spanning public benchmarks (RQ1–RQ3) and industrial applicability (RQ4):
 
@@ -165,7 +179,7 @@ DevBench (PRD-style requirements) is a separate RQ4 case study (Hào), not merge
 
 ### 4.2 RQ2: Code visibility and specification-prioritized prompting
 
-Across two paired E1 runs on the same 180 instances, code visibility improved Pass@1 (158/180 to 173/180 and 159/180 to 171/180), while KillComplete (KC) increased more modestly (86/180 to 94/180 and 90/180 to 99/180); neither run-specific KC comparison reached the prespecified significance threshold (p=0.096 and 0.064). A post-hoc pooled analysis estimated gains of 7.5 percentage points in Pass (95% CI [3.5, 12.3]) and 4.7 in KC (95% CI [0.6, 9.0]). The primary E1 comparisons used two-sided exact McNemar tests within each run, with project-stratified feature-cluster bootstrap confidence intervals. In the preliminary B-norun comparison on 45 python-docx instances, Pass was 84.4%, 84.4%, and 94.4% for A, B-norun, and B, respectively; the corresponding KC rates were 46.7%, 40.0%, and 55.6%. B-norun had no successful test-execution session. This suggests a role for execution feedback but does not isolate the mechanisms across the full benchmark.
+Across two paired E1 runs on the same 180 instances, code visibility improved Pass@1 (158/180 to 173/180 and 159/180 to 171/180), while KillComplete (KC) increased more modestly (86/180 to 94/180 and 90/180 to 99/180); neither run-specific KC comparison reached the prespecified significance threshold (p=0.096 and 0.064). A post-hoc pooled analysis estimated gains of 7.5 percentage points in Pass (95% CI [3.5, 12.3]) and 4.7 in KC (95% CI [0.6, 9.0]). The primary E1 comparisons used two-sided exact McNemar tests within each run, with project-stratified feature-cluster bootstrap confidence intervals. In the preliminary B-norun comparison on 45 python-docx instances, Pass was 84.4%, 84.4%, and 94.4% for A, B-norun, and B, respectively; the corresponding KC rates were 46.7%, 40.0%, and 55.6%. A and B are means over both E1 runs on those same instances, whereas B-norun used one run (13/45 instances generated in a later quota-separated session with the same configuration). B-norun had no successful test-execution session. This suggests a role for execution feedback but does not isolate the mechanisms across the full benchmark.
 
 In E2, all 30 tests in each arm passed on correct code; seeded-fault detection was 26/30 in the mutated-workspace arm versus 30/30 in the correct-workspace arm (p=0.125). No test met the prerequisite for fault-copy labeling, so the zero observed counts do not establish the absence of fault copying in the population. The sample was selected from instances for which B passed and killed the selected mutant in both E1 runs; 16 of the 30 mutants were ReturnValue mutants. Different execution environments and the absence of verified evidence that the agent read the mutated statement further limit inference. The four missed seeded faults despite passing on correct code illustrate why executability alone is not evidence of an adequate oracle.
 
@@ -212,13 +226,38 @@ A descriptive post-hoc comparison of the 21 changed candidates (AI-proposed labe
 
 In a descriptive post-hoc comparison, two available independent one-shot candidates (control and the initial gates candidate, before feedback, with the same A+ task and UT specification) were selected by Pass, breaking ties in favor of control. Outside-sample KillComplete remained 15/38, even with oracle selection by the better KC of the two (an upper bound), versus 24/38 for final gates. Two one-shot generations used 11.43 million observed tokens versus 9.03 million for gates (one gates session has missing token counts). On this sample, one extra generation alone did not account for the improvement; this comparison was not protocol-specified or budget-matched, does not cover three or more attempts, and does not isolate gate effects.
 
-Observed generation/repair tokens increased from 5.54 to 9.03 million (approximately 63% higher), with one gates session missing token counts; shared BA expenditure was 4.17 million observed tokens, with incomplete accounting, and must not be counted twice. The final-candidate benchmark false-positive rate was 0/24 in the gates arm by construction of the mutant pool; it is not independent evidence of business-oracle correctness. The pre-repair false-positive rate and contract-level false-discovery estimates remain unavailable. The result estimates the complete G2/G4 repair-and-feedback procedure conditional on access to UT specifications, not individual gate effects or the incremental value of UT specifications; no gates-without-UT arm was included. G2 execution feedback exposes behavioral information about correct code, consistent with C1, while G4 mutation diffs reveal some implementation information. With one generation attempt in the control and up to two repairs in the intervention, no protocol-specified budget-matched control separates the effect of additional attempts from gate-specific feedback. Industrial effectiveness and generalization beyond the two projects and one model remain unestablished.
+Observed generation/repair tokens increased from 5.54 to 9.03 million (approximately 63% higher), with one gates session missing token counts; shared BA expenditure was 4.17 million observed tokens, with incomplete accounting, and must not be counted twice. The final-candidate benchmark false-positive rate was 0/24 in the gates arm by construction of the mutant pool; it is not independent evidence of business-oracle correctness. The pre-G4-repair benchmark false-positive rate was unavailable in the original BG-09 analysis; a descriptive post-hoc cross-check of archived BG-09 and #102 outcomes yields 0/19, with no sample/full-pool outcome discrepancies. This remains a consequence of the benchmark definition; contract-level false-discovery estimates remain unavailable. The result estimates the complete G2/G4 repair-and-feedback procedure conditional on access to UT specifications, not individual gate effects or the incremental value of UT specifications; no gates-without-UT arm was included. G2 execution feedback exposes behavioral information about correct code, consistent with C1, while G4 mutation diffs reveal some implementation information. With one generation attempt in the control and up to two repairs in the intervention, no protocol-specified budget-matched control separates the effect of additional attempts from gate-specific feedback. Industrial effectiveness and generalization beyond the two projects and one model remain unestablished.
 
 ## 6 Case Study and Department Assessment
 
-> **[CHƯA CÓ: Hào, `work/WS4-hao/arxiv/`]** case study: UT specifications from prose PRDs (DevBench)
+### 6.1 Case Study: UT Specifications from Prose PRDs (DevBench)
 
-> **[CHƯA CÓ: Hào, `work/WS4-hao/arxiv/`]** department assessment of the verification gates (BG-10)
+Req2Test-Bench inputs are structured Gherkin scenarios, whereas real requirements are usually prose. We therefore ran the generative BA tool on the PRDs of two DevBench Java repositories (`idcenter`, `java_heap`), selected among five for PRD clarity and for tests that need no external services, and translated its 52 UT specification cases into JUnit (AI-assisted, reviewed by one author). *Descriptive.*
+
+| Repo | Generated | Compiled | **Bound** | Executed | **Passed** |
+|---|---|---|---|---|---|
+| idcenter | 20 | 20 | 20 | 20 | 18 |
+| java_heap | 32 | 32 | 20 | 20 | 20 |
+| Total | 52 | 52 | **40** | 40 | **38** |
+
+**Binding, not the oracle, is the main failure stage.** All 12 unbound cases (java_heap) require components absent from the implementation: the tool turned the PRD's performance-measurement goals into functional modules with their own interfaces. **Both oracle failures sit on a PRD contradiction the tool had detected.** For `idcenter`, the PRD says the command generates *N* IDs but also that a count of 100 yields a 200-line file. The tool raised this as an open question at the SRS stage, yet the UT specification silently chose "exactly N IDs" and kept the cases active. Overall, 43/52 cases agree with the PRD. Line coverage rose by 19.8 points (idcenter) and 27.0 points (java_heap), but mutation testing was not run, so fault detection is unknown.
+
+As on Req2Test-Bench, where 72/73 failing runs broke at API or framework calls, 12/14 non-passing DevBench cases stop at binding, through a different mechanism: the specification is written from the PRD before any code exists. The counts use different units, so only the direction is comparable. Limitations: two small repositories, one tool run each, and a single human reviewer of the AI-proposed labels.
+
+### 6.2 Department Assessment
+
+To address the last part of RQ4, the tool's primary developer (P1) reviewed a package of BG-09 results on public benchmarks: aggregate numbers copied from the result report, including both the improvement and the roughly 63% higher observed generation-and-repair token cost, plus two illustrative cases selected by a rule committed before results existed. P1 answered a five-point Likert form and three open questions on 16 December 2026 and consented to anonymous use. *Descriptive; one respondent.*
+
+| Item | Statement about the verification gates | Score |
+|---|---|---|
+| L1 | I trust gated tests more than one-shot tests | 5 |
+| L2 | Gate reports are useful to test reviewers | 5 |
+| L3 | The added cost (waiting time, tokens) is acceptable | 4 |
+| L4 | The gates could be adopted in the department's process | 5 |
+
+All four items were rated agree or strongly agree. P1 recommended keeping all four gates (M1); this is an opinion, since BG-09 and the package measured only G2 and G4. P1 would require human review for decisions that change the specification or source of truth (M2), consistent with the earlier interview answer [B §8], without per-gate thresholds. P1 expected gates to reduce token use indirectly through faster fault tracing (L2); the measured BG-09 cost was higher, so we report this as an expectation next to the measurement. Adoption (L4) was conditioned on having a project ready to use an AI-based process (M3).
+
+**Limitations.** P1 develops the BA tool and may favor it; the form therefore asked about the verification gates, not tool quality. One respondent, two cases and public artifacts provide preliminary expert opinion, not independent industrial validation. No case where gates hurt existed (empty N2 group), and contract-level false alarms were not labeled (N4 undetermined).
 
 ## 7 Discussion
 
@@ -248,7 +287,7 @@ Within public-benchmark scope (not a production enterprise deployment), three st
 
 ## 9 Conclusion
 
-We asked whether tests that a coding agent writes from requirements and UT specifications detect faults, and what a department needs before trusting them. Four answers emerge.
+We asked whether tests that a coding agent writes from requirements and UT specifications detect faults, and what a department needs before trusting them. The short answer: passing is not enough, and checking each test by execution and by a few seeded faults, then letting the agent repair it, helps. Four findings support this.
 
 - **Failures concentrate at binding (RQ1).** 72/73 failing runs stop at API or framework binding, so failure analyses should read the failing stage instead of trusting benchmark outcome labels.
 - **The benefit of seeing code comes from executing tests (RQ2).** Pass@1 rises consistently; fault detection rises less, and in a preliminary ablation, disabling execution removed the gain.
@@ -267,24 +306,25 @@ We asked whether tests that a coding agent writes from requirements and UT speci
 
 ## Author Contributions (CRediT) and AI Usage Disclosure
 
-Contributions follow CRediT based on self-declared roles audited against repository artifacts. Members who only reviewed AI-proposed labels do not claim *Formal analysis* for labeling. *(Đỗ Việt Hoàng's column is left blank pending self-declaration before submission.)*
+Contributions follow CRediT based on self-declared roles from all seven team members audited against repository artifacts. Members who only reviewed AI-proposed labels do not claim *Formal analysis* for labeling.
 
 | CRediT Role | Hoàng | Duy | Hiền | Thuỳ Anh | Hào | Lưu | Việt |
 |---|---|---|---|---|---|---|---|
-| Conceptualization | | | x | | | | |
-| Methodology | | | x | x | x | | x |
-| Software | | x | | | x | x | x |
-| Validation | | x | x | x | x | x | x |
-| Formal analysis | | x | x | | no | x (BG-10) | x |
-| Investigation | | | x | | x | x | x |
-| Resources | | | | | | x | |
-| Data curation | | x | x | x | x | x | x |
-| Writing – original draft | | x | x | x | x | x | x |
-| Writing – review & editing | | x | x | x | | x | x |
-| Visualization | | | x | | x | x | |
-| Project administration | | x | no | | x (BG-10) | | |
+| Conceptualization | x | | x | | | | |
+| Methodology | x | | x | x | x | | x |
+| Software | x | x | | | x | x | x |
+| Validation | x | x | x | x | x | x | x |
+| Formal analysis | x | x | x | | no | x (BG-10) | x |
+| Investigation | x | | x | | x | x | x |
+| Resources | x | | | | | x | |
+| Data curation | x | x | x | x | x | x | x |
+| Writing – original draft | x | x | x | x | x | x | x |
+| Writing – review & editing | x | x | x | x | | x | x |
+| Visualization | x (M2) | | x | | x | x | |
+| Supervision | x | | | | | | |
+| Project administration | x | x | no | | x (BG-10) | | |
 
-**AI Usage Disclosure.** We separate *experimental subjects*—the LLM inside the generative BA tool (`gpt-6.1-sol`, `medium`) and the coding agent (`Codex CLI 0.161.0`, `gpt-6.1-sol`, `high`) executed under frozen protocols—from *research assistants* (Claude / Claude Code; one member also used Codex and ChatGPT) used to draft offline scripts, parse logs, propose initial qualitative labels, and draft text. Every reported number is reproduced offline by committed scripts (`make_tables.sh`) without calling any LLM. All AI-proposed labels (73 failure causes, 415 UT cases—24 reviewed individually and 391 in groups—M2 checks, interview codes) were reviewed by human authors; the 51-case inter-rater recoding ($\kappa$) was performed entirely manually and blinded without AI. Each author verified scripts and outputs and takes full responsibility for their sections.
+**AI Usage Disclosure.** We separate *experimental subjects*—the LLM inside the generative BA tool (`gpt-6.1-sol`, `medium`) and the coding agent (`Codex CLI 0.161.0`, `gpt-6.1-sol`, `high`) executed under frozen protocols—from *research assistants* (Claude / Claude Code; one member also used Codex and ChatGPT) used to draft offline scripts, parse logs, propose initial qualitative labels, and draft text. On the primary host, Claude Code packaged run batches, executed mutation scoring across all experiments and BG-09, and ran one read-only Codex audit session (Dec 14; not an experiment). Every reported number is reproduced offline by committed scripts (`make_tables.sh`) without calling any LLM. All AI-proposed labels (73 failure causes, 415 UT cases—24 reviewed individually and 391 in groups—M2 checks, interview codes, 21 BG-09 repair diffs) were reviewed by human authors; the 51-case inter-rater recoding ($\kappa$) was performed entirely manually and blinded without AI. Each author verified scripts and outputs and takes full responsibility for their sections.
 
 ## References
 

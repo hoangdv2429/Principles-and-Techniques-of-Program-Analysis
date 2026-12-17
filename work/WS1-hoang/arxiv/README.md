@@ -3,6 +3,7 @@
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 16/12/2026.
 - **Tệp:**
   - `abstract.md`, `conclusion.md`: phần Hoàng viết theo bố cục BG-13 (#54, 13/12). Dịch ý từ chương 8 (`work/WS1-hoang/bao_cao/ch8.md`, cả mục 8.5 ở #119).
+  - `figure1.md`: một câu kết quả chính và Hình 1 (`work/WS1-hoang/hinh1/`), đặt trong Introduction, trước phần RQ của Duy.
   - `ghep.py`: ghép phần tiếng Anh của cả nhóm theo bố cục BG-13 và kiểm.
   - `paper.md`: bản ghép do `ghep.py` sinh, không sửa tay. Phần chưa nộp hiện thành khung "[CHƯA CÓ …]".
 - **Đầu vào (chỉ đọc):** `work/WS<n>-<tên>/arxiv/*.md` của Hiền, Việt, Duy (đã trên `main`), Hào, Thuỳ Anh, Lưu (khi nộp; hạn PR tối 17/12); `work/WS2-hien/refs.bib`; `work/WS1-hoang/bao_cao/ch8_so.md`; mẫu tìm tên của `work/WS5-luu/bg14/tim_ten.py`.
@@ -21,15 +22,23 @@ Sáu phép kiểm của `--check`:
 1. phần còn thiếu;
 2. quy tắc 9, dùng chính mẫu tìm của Lưu nên tệp này không chép tên;
 3. khoá `\cite` có trong `refs.bib`;
-4. quy tắc 10 cho phần của Hoàng: mọi số trong `abstract.md`, `conclusion.md` có trong `ch8_so.md`;
+4. quy tắc 10 cho phần của Hoàng: mọi số trong `abstract.md`, `figure1.md`, `conclusion.md` có trong `ch8_so.md`; Abstract không quá 1.920 ký tự;
 5. chữ tiếng Việt sót (trừ tên người);
 6. chỗ chờ điền trong ngoặc vuông.
 
-Dựng PDF trên máy có pandoc và LaTeX (máy chính không có):
+Dựng PDF trên máy có pandoc 2.11 trở lên và LaTeX (máy chính có xelatex nhưng pandoc 2.5, chưa có `--citeproc`):
 
 ```sh
 pandoc work/WS1-hoang/arxiv/paper_pandoc.md --citeproc --bibliography work/WS2-hien/refs.bib -o paper.pdf
 ```
+
+## Trạng thái 17/12
+
+- Abstract viết lại theo thứ tự vấn đề, khoảng trống, cách làm, kết quả; thêm Keywords. Ý về khoảng trống lấy từ mục Background của Hiền.
+- Tên bài bỏ "for Reliable LLM-Generated Tests": kết quả chưa đủ để nói "reliable". Phần còn lại giữ như Hoàng chốt 16/12. Chờ Hoàng xác nhận.
+- Đã có phần của Hào. Còn thiếu RQ4 đặc tả UT (Thuỳ Anh, #137 đang chờ gộp) và Data Availability (Lưu).
+- **Độ dài:** dựng thử một cột, chữ 10 pt, lề 2,2 cm thì được 14 trang khi còn thiếu hai phần trên. Yêu cầu là 10–12 trang, nên phải cắt hoặc dàn hai cột.
+- `paper.md` còn mã nội bộ (BG-09, tên thư mục) trong phần của các thành viên; đề xuất thay bằng tên dễ hiểu ở #54.
 
 ## Trạng thái 16/12
 

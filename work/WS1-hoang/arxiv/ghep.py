@@ -10,8 +10,8 @@ Kiểm (--check, trả mã 1 nếu có lỗi):
   1. phần còn thiếu;
   2. quy tắc 9: dùng chính mẫu tìm của Lưu (work/WS5-luu/bg14/tim_ten.py), không chép tên vào đây;
   3. mọi khoá \\cite có trong work/WS2-hien/refs.bib;
-  4. quy tắc 10 cho phần của Hoàng (abstract.md, conclusion.md): mọi số có trong bảng số chương 8
-     (work/WS1-hoang/bao_cao/ch8_so.md, do ch8_so.py sinh);
+  4. quy tắc 10 cho phần của Hoàng (abstract.md, figure1.md, conclusion.md): mọi số có trong bảng số chương 8
+     (work/WS1-hoang/bao_cao/ch8_so.md, do ch8_so.py sinh); Abstract không quá 1920 ký tự (giới hạn của arXiv);
   5. chữ tiếng Việt sót trong văn bản (trừ tên người);
   6. chỗ còn để trong ngoặc vuông chờ điền.
 
@@ -32,7 +32,7 @@ BIB = ROOT / "work/WS2-hien/refs.bib"
 CH8_SO = ROOT / "work/WS1-hoang/bao_cao/ch8_so.md"
 
 TITLE = ("Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications "
-         "and Verification Gates for Reliable LLM-Generated Tests")  # Hoàng chốt 16/12
+         "and Verification Gates")  # Hoàng chốt 16/12; 17/12 bỏ "for Reliable LLM-Generated Tests" vì nói quá kết quả
 # Thứ tự tác giả Hoàng chốt 16/12.
 AUTHORS = ("Đỗ Việt Hoàng, Lê Hoàng Duy, Trần Tuấn Việt, Ngô Văn Tấn Lưu, Đoàn Chính Hào, Đinh Thuỳ Anh, "
            "Nguyễn Thị Thu Hiền  \nHanoi University of Science and Technology")
@@ -48,6 +48,7 @@ BO_CUC = [
         ("thumuc", "work/WS4-hao/arxiv", 1, "Hào (Lưu)",
          "context: the department, AS-IS/TO-BE (anonymised), the problem (~400 words of the ~700)",
          r"context|boi_canh|intro|as_?is|to_?be"),
+        ("file", "work/WS1-hoang/arxiv/figure1.md", 0),
         ("file", "work/WS7-duy/arxiv/introduction_rq_contributions.md", 1),
     ]),
     (None, [("file", "work/WS2-hien/arxiv/background_related_work.md", 0)]),
@@ -228,8 +229,9 @@ def so_cua_hoang():
     bang = CH8_SO.read_text(encoding="utf-8")
     bang = re.sub(r"(\d),(\d)", r"\1.\2", bang) + " 0.05 "
     thieu = []
-    for ten in ("abstract.md", "conclusion.md"):
-        t = re.sub(r"\[[^\]]*\]", "", (HERE / ten).read_text(encoding="utf-8"))  # bỏ chỗ chờ điền
+    for ten in ("abstract.md", "figure1.md", "conclusion.md"):
+        t = (HERE / ten).read_text(encoding="utf-8")
+        t = re.sub(r"\[Signed note[^\]]*\]", "", re.sub(r"\]\([^)]*\)", "]", t))  # bỏ chỗ chờ điền, đường dẫn hình
         for n in sorted(set(SO.findall(t))):
             if re.fullmatch(r"\d{1,2}|20\d\d|\d{1,2}/12", n) or n in bang:
                 continue
@@ -246,6 +248,9 @@ def kiem(paper, thieu, bib, khoa):
                 loi.append(f"quy tắc 9 ({ma}) ở dòng {i} của paper.md")
     loi += [f"khoá trích dẫn không có trong refs.bib: {k}" for k in khoa if k not in bib]
     loi += [f"quy tắc 10, số không có trong ch8_so.md: {s}" for s in so_cua_hoang()]
+    tom_tat = doc("work/WS1-hoang/arxiv/abstract.md").split("\n", 1)[1].split("**Keywords")[0].strip()
+    if len(tom_tat) > 1920:
+        loi.append(f"Abstract dài {len(tom_tat)} ký tự, quá 1920")
     canh_bao = []
     for i, line in enumerate(paper.splitlines(), 1):
         if CHU_VIET.search(TEN_NGUOI.sub("", line)) and not line.startswith("> **[CHƯA CÓ") \
@@ -264,6 +269,7 @@ def main():
     (HERE / "paper.md").write_text(doc_ban, encoding="utf-8")
     if "--pandoc" in sys.argv:
         pd, _ = trich_dan(paper, bib, pandoc=True)
+        pd = pd.replace("hinh1_en.png)", "hinh1_en.pdf)").replace("![**Figure 1.** ", "![")  # LaTeX tự đánh số hình
         (HERE / "paper_pandoc.md").write_text(pd, encoding="utf-8")
     than = re.sub(r"\n## References\n.*", "", doc_ban, flags=re.S)
     tu = len(re.findall(r"\w+", re.sub(r"[|`*#>]", " ", than)))
