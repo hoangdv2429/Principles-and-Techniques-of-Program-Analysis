@@ -1,0 +1,42 @@
+test_bad_config_fails_before_execution (test_gates.GatesTest.test_bad_config_fails_before_execution) ... ok
+test_baseline_failure (test_gates.GatesTest.test_baseline_failure) ... ok
+test_baseline_infrastructure_is_unknown (test_gates.GatesTest.test_baseline_infrastructure_is_unknown) ... ok
+test_cli_report_and_no_overwrite (test_gates.GatesTest.test_cli_report_and_no_overwrite) ... ok
+test_default_offline (test_gates.GatesTest.test_default_offline) ... ok
+test_framework_and_threshold (test_gates.GatesTest.test_framework_and_threshold) ... ok
+test_mutant_warning (test_gates.GatesTest.test_mutant_warning) ... ok
+test_no_warning (test_gates.GatesTest.test_no_warning) ... ok
+test_real_subprocess_protocol_synthetic (test_gates.GatesTest.test_real_subprocess_protocol_synthetic) ... ok
+test_receipt_cli_round_trip (test_gates.GatesTest.test_receipt_cli_round_trip) ... ok
+test_receipt_missing_is_unknown (test_gates.GatesTest.test_receipt_missing_is_unknown) ... ok
+test_receipt_rejects_changed_test (test_gates.GatesTest.test_receipt_rejects_changed_test) ... ok
+test_receipt_rejects_nonpassing_baseline_with_outcomes (test_gates.GatesTest.test_receipt_rejects_nonpassing_baseline_with_outcomes) ... ok
+test_sample (test_gates.GatesTest.test_sample) ... ok
+test_unknown (test_gates.GatesTest.test_unknown) ... ok
+test_assertion_skips_only_later_steps (test_behave_adapter.AdapterIntegration.test_assertion_skips_only_later_steps) ... ok
+test_baseline_assertion_failure_blocks_mutation (test_behave_adapter.AdapterIntegration.test_baseline_assertion_failure_blocks_mutation) ... ok
+test_boundary_all_killed (test_behave_adapter.AdapterIntegration.test_boundary_all_killed) ... ok
+test_compile_error_is_unknown (test_behave_adapter.AdapterIntegration.test_compile_error_is_unknown) ... ok
+test_existing_output_not_overwritten (test_behave_adapter.AdapterIntegration.test_existing_output_not_overwritten) ... ok
+test_hooks_are_unknown (test_behave_adapter.AdapterIntegration.test_hooks_are_unknown) ... ok
+test_new_local_project (test_behave_adapter.AdapterIntegration.test_new_local_project) ... ok
+test_no_scenarios_is_unknown (test_behave_adapter.AdapterIntegration.test_no_scenarios_is_unknown) ... ok
+test_normal_survivor_warning (test_behave_adapter.AdapterIntegration.test_normal_survivor_warning) ... ok
+test_reject_ambiguous_patch (test_behave_adapter.AdapterIntegration.test_reject_ambiguous_patch) ... ok
+test_reject_path_escape (test_behave_adapter.AdapterIntegration.test_reject_path_escape) ... ok
+test_requires_trusted_opt_in (test_behave_adapter.AdapterIntegration.test_requires_trusted_opt_in) ... ok
+test_runtime_error_is_unknown (test_behave_adapter.AdapterIntegration.test_runtime_error_is_unknown) ... ok
+test_timeout_is_unknown (test_behave_adapter.AdapterIntegration.test_timeout_is_unknown) ... ok
+test_undefined_step_is_unknown (test_behave_adapter.AdapterIntegration.test_undefined_step_is_unknown) ... ok
+test_unknown_mutant_hash (test_behave_adapter.AdapterIntegration.test_unknown_mutant_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 11.606s
+
+OK
+G2=pass G4=warning outcomes={'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: normal
+G2=pass G4=no_warning outcomes={'discount-small': 'killed', 'threshold-strict': 'killed'}
+PASS: boundary
+G2=pass G4=inconclusive outcomes={'runtime-error': 'unknown', 'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: unknown

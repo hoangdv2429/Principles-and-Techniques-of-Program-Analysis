@@ -1,0 +1,21 @@
+digraph V1 {
+ graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.30, ranksep=0.36, fontname="DejaVu Sans", labelloc="t", label="Kiến trúc bộ kiểm chứng V1.0"]
+ node [shape=box, style="rounded,filled", fillcolor="#eef3f7", color="#55718a", fontname="DejaVu Sans", fontsize=11, margin="0.14,0.10"]
+ edge [fontname="DejaVu Sans", fontsize=9, color="#55718a"]
+ inputs [label="Mã gốc src/ + feature/steps\nManifest mutant có hash"]
+ core [label="CLI v0.3 (giữ nguyên)\nG2 kiểm tĩnh · mẫu cố định · G4 tổng hợp", fillcolor="#dcebf3"]
+ adapter [label="Adapter Behave 1.3.3\nBản sao mới cho từng lần chạy", fillcolor="#dcebf3"]
+ discovery [label="Dry-run\nKiểm discovery / binding"]
+ base [label="Baseline: mã gốc\nThực thi Behave"]
+ verdict [shape=diamond, style=filled, fillcolor="#fff3da", label="Baseline\npass?"]
+ mutation [label="Áp một mutant có hash\nDry-run + chạy lại cùng scenario"]
+ classify [label="0: survived · 10: killed\nKhác: unknown"]
+ blocked [label="Chặn mutation\nfail / unknown", fillcolor="#fae5df"]
+ output [label="review.md + summary.json + log\nG1/G3: review thủ công", fillcolor="#e0eee3"]
+ inputs -> core -> adapter -> discovery -> base -> verdict
+ verdict -> mutation [label="Có"]
+ verdict -> blocked [label="Không"]
+ mutation -> classify -> output
+ blocked -> output
+ core -> output [label="static / receipt", style=dashed, constraint=false]
+}

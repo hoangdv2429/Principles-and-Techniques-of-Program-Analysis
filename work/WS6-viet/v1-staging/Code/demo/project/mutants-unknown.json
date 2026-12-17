@@ -1,0 +1,26 @@
+{
+  "schema": "behave-local-mutants/1",
+  "mutants": [
+    {
+      "id": "threshold-strict",
+      "path": "discount.py",
+      "sha256": "6f55b363d7b3c62c25417dcd08e272e329b2f8b99f49bac80ae54083b00b3b88",
+      "before": "subtotal >= 100",
+      "after": "subtotal > 100"
+    },
+    {
+      "id": "discount-small",
+      "path": "discount.py",
+      "sha256": "6f55b363d7b3c62c25417dcd08e272e329b2f8b99f49bac80ae54083b00b3b88",
+      "before": "subtotal - 10",
+      "after": "subtotal - 5"
+    },
+    {
+      "id": "runtime-error",
+      "path": "discount.py",
+      "sha256": "6f55b363d7b3c62c25417dcd08e272e329b2f8b99f49bac80ae54083b00b3b88",
+      "before": "return subtotal - 10",
+      "after": "raise RuntimeError('demonstration error')"
+    }
+  ]
+}
