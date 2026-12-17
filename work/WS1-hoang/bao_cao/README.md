@@ -12,7 +12,7 @@
 | RQ2: E1 Pass, KC, McNemar, KTC gộp | `results/E1/`, `results/E1r2/` (cluster bootstrap theo file feature, phân tầng theo project, 10000 lần, seed 20261118 như `tools/e1/analyze.py`) |
 | RQ2: y1-mo-rong, B-norun | chạy lại `work/WS1-hoang/y1-mo-rong/tinh.py`, `tinh_m2.py`, `work/WS1-hoang/y-kien-1-2/tinh_y_kien_2.py` trong bản sao tạm, đọc file kết quả; script kiểm chạy lại ra đúng file đã commit |
 | RQ3: P(KC \| pass), AUC coverage J | `results/E1*/runs/*/*/th/instances.jsonl`, test đã đạt, gộp hai nhánh |
-| RQ4: A so với A+ | `results/Aplus2/`, `results/Aplus2r2/` và nhánh A của E1 trên cùng 45 instance |
+| RQ4: A so với A+ (Pass, KC, coverage J) | `results/Aplus2/`, `results/Aplus2r2/` và nhánh A của E1 trên cùng 45 instance |
 | RQ4: BG-09 (KC_ngoài, Pass, p, KTC, cảnh báo cổng) | chạy lại `work/WS6-viet/xac_nhan/analyze_final.py` của Việt (chỉ in JSON, không ghi file) |
 | RQ4: token BG-09 | `work/WS6-viet/xac_nhan/model_cost_observed.csv` (cộng theo nhánh) |
 | RQ4: hai lần sinh so với bộ cổng | `work/WS1-hoang/bg09-best2/ket_qua.json`, kiểm bằng `tinh.py --check` (#102) |
