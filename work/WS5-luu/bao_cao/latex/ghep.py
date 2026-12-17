@@ -46,7 +46,7 @@ HINH_SVG = [
     dict(file="work/WS6-viet/bao_cao/ch6_bg09.md",
          sau_bang="Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates",
          svg="work/WS6-viet/bao_cao/figures/bg09.svg",
-         ten="Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận BG-09. Hai nhánh ghép cặp "
+         ten="Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận. Hai nhánh ghép cặp "
              "38 instance; KC ngoài mẫu là chỉ số chính; Pass chỉ mô tả. Hình trình bày tỷ lệ biên, "
              "không thể hiện trực tiếp chuyển đổi của từng cặp."),
 ]
