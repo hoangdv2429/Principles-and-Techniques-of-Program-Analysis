@@ -43,7 +43,8 @@ def so_lieu():
     return {
         "a": {"n": len(d), "dat": sum(bool(x["passed"]) for x in d.values()),
               "kc": sum(bool(x["kill_complete"]) for x in d.values()),
-              "trot_goi_sai": sum(v == "goi_sai_api" for v in nhan.values()), "trot": len(trot)},
+              "trot_goi_sai": sum(v == "goi_sai_api" for v in nhan.values()), "trot": len(trot),
+              "sot": sum(bool(x["passed"]) and not x["kill_complete"] for x in d.values())},
         "b": {"n": b["n"], "dat": [c["pass"], g["pass"]], "kc": [c["KC_outside"], g["KC_outside"]], "p": b["p"],
               "token_them_pct": round(100 * (tok_g / tok_c - 1))},
     }
@@ -102,8 +103,8 @@ def tikz(D, nn):
         L.append(r"\fill[hxam] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (x - W / 2, YA, x + W / 2, YA + v * HA))
         L.append(r"\node[anchor=south,font=\lon,inner sep=2pt] at (%.2f,%.3f) {%d};" % (x, YA + v * HA, v))
     m1, m2 = (X[0] + X[1]) / 2, (X[1] + X[2]) / 2
-    L.append(r"\node[mat] at (%.2f,%.2f) {%s};" % (m1, YA + 1.15, t["l1"] % {"x": a["n"] - a["dat"], "why": t["why"]}))
-    L.append(r"\node[mat] at (%.2f,%.2f) {%s};" % (m2, YA + 1.15, t["l2"] % {"x": a["dat"] - a["kc"]}))
+    L.append(r"\node[mat] at (%.2f,%.2f) {%s};" % (m1, YA + 1.15, t["l1"] % {"x": a["trot"], "why": t["why"]}))
+    L.append(r"\node[mat] at (%.2f,%.2f) {%s};" % (m2, YA + 1.15, t["l2"] % {"x": a["sot"]}))
     L.append(r"\draw[hxam,line width=0.4pt] (%.2f,%.2f) -- (%.2f,%.2f);" % (X[0] - W / 2, YA, X[2] + W / 2, YA))
     # (b)
     L.append(r"\node[anchor=west] at (%.2f,%.2f) {%s};" % (X[0] - W / 2 - 0.35, YB + 2.0 + 0.8, t["tb"] % {"n": b["n"]}))
