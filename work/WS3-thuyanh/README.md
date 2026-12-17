@@ -155,20 +155,19 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 |---|---|---|
 | BG-16 | Thống nhất 9 ca lệch, báo κ trước và sau | `agreement.md` có bảng trước/sau; **Xong 08/12.** Trước thống nhất 9 ca lệch, κ 0,632 (số dùng trong báo cáo); Hiền đồng ý 9/9 nhãn của Thuỳ Anh, sau thống nhất 0 ca lệch |
 | BG-17 | Đối chiếu KC theo dự án với bài gốc | Xong (`doi_chieu_bai_goc.md`); kiểm lại trên ảnh Hình 3 ngày 13/12 (`kiem_hinh3.md`): khớp |
-| BG-06 | Đọc một nửa số bài mới | Hiền chia 6 bài (12/12); ghi chú ở `bg06_doc_bai.md`, gửi Hiền 13/12 |
-| BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | Nháp xong 12/12 ở `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Thuỳ Anh duyệt trước 16/12, gửi Hiền ghép 5.1.3 |
-| BG-15 | Tự ghi vai trò CRediT | Gợi ý ở mục "Đóng góp" |
-| BG-19 | Slide và lời nói phần mình | Có `bao_cao/`; chỉnh khi có lịch |
-| P1 (#54, 15/12) | Đoạn UTQ-01 trong chương 6 (cùng anh Hoàng) | Nháp 15/12: mục "Luật gợi ý UTQ-01 trong công cụ" ở `bao_cao/ch6.md`. Đo ngoài mẫu trên đặc tả BG-09: chờ anh Hoàng đồng ý |
+| BG-06 | Đọc một nửa số bài mới | **Xong.** Hiền chia 6 bài (12/12); ghi chú ở `bg06_doc_bai.md` (#56, 13/12) |
+| BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | **Xong** (gộp #56; sửa #98, #103, #137). Nháp 12/12 ở `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Thuỳ Anh duyệt trước 16/12, gửi Hiền ghép 5.1.3 |
+| BG-15 | Tự ghi vai trò CRediT | **Xong.** `bg15_credit.md` (#56, sửa #98); Duy gom vào phụ lục (#131) |
+| BG-19 | Slide và lời nói phần mình | **Xong.** `bao_ve/` (#87, 14/12; sửa #98, #103). Bảo vệ dời sang sáng T7 26/12 |
+| P1 (#54, 15/12) | Đoạn UTQ-01 trong chương 6 (cùng anh Hoàng) | **Xong.** Mục 6.1.6 ở `bao_cao/ch6.md` (#103, gộp 15/12). Đo ngoài mẫu 50 ca: `utq01/ngoai_mau/` (#138, 17/12); kết quả ghi vào 6.1.6 (#137) |
+| BG-12 vòng 1 (16/12) | Đầu đề bảng cho mục 5.1.5 | **Xong.** Bảng 5.4 (#117, gộp 17/12) |
+| #54 (16/12) | Sửa câu `ch6.md` dòng 98: UTQ-01 nằm trên nhánh của công cụ | **Xong** (#137, 17/12) |
+| BG-13 (#54) | Bản arXiv tiếng Anh, RQ4 phần đặc tả UT | **Xong** (#137, 17/12): `arxiv/rq4_ut_specs.md`, kiểm 33/33 số. Phần A+ của RQ1 nằm ở `work/WS2-hien/arxiv/rq1.md` (Hiền) |
+| Kế hoạch nộp cuối (17/12) | Nghiệm thu công cụ trên máy sạch theo `INSTALL.md` | Chưa làm; hạn 12:00 CN 20/12, chờ V1.0 (#133) |
 
 ## Việc chưa làm được
 
 - Nghiệm thu công cụ trên máy sạch theo `INSTALL.md` (3 kịch bản và một đầu vào mới, ghi chỗ vướng), hạn 12:00 CN 20/12; chờ bản V1.0 (#133).
-
-Đã xong (cập nhật 17/12):
-- Rà soát BG-12 vòng 1: đầu đề Bảng 5.4 cho mục 5.1.5 (#117, đã gộp). Câu `ch6.md` dòng 98 theo anh Hoàng: nhánh `ws3-thuyanh-arxiv`.
-- Bản arXiv: phần RQ4 đặc tả UT ở `arxiv/` (nhánh `ws3-thuyanh-arxiv`). Phần A+ của RQ1 nằm trong `work/WS2-hien/arxiv/rq1.md` (Hiền), anh Hoàng chỉ giao Thuỳ Anh phần RQ4 (#54).
-- UTQ-01 ngoài mẫu 50 ca: `utq01/ngoai_mau/` (nhánh `ws3-thuyanh-utq01`).
 
 ## Phần AI làm
 
