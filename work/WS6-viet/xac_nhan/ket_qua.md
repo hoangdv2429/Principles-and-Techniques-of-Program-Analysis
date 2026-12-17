@@ -1,6 +1,6 @@
 # BG-09 — Kết quả lượt xác nhận bộ cổng G2/G4
 
-**Người phụ trách:** Trần Tuấn Việt (WS6). **Ngày:** 14/12/2026. **Trạng thái:** kết quả của Việt, Duy đã kiểm chứng độc lập; bổ sung diễn giải theo yêu cầu Hoàng, chờ duyệt cuối. AI hỗ trợ đọc receipt, viết script, tính toán và soạn tài liệu; Việt chịu trách nhiệm rà soát trước khi nộp.
+**Người phụ trách:** Trần Tuấn Việt (WS6). **Ngày:** 14/12/2026. **Trạng thái:** kết quả của Việt, Duy đã kiểm chứng độc lập; bổ sung diễn giải theo yêu cầu Hoàng, Hoàng duyệt cuối ngày 16/12 (issue #54). AI hỗ trợ đọc receipt, viết script, tính toán và soạn tài liệu; Việt chịu trách nhiệm rà soát trước khi nộp.
 
 ## 1. Thiết kế và phạm vi
 
@@ -42,7 +42,9 @@ G4 trước sửa G4 (sau G2 nếu có): 15/38 cảnh báo, 38/38 mẫu có kế
 | FPR benchmark trước sửa G4 | NA | NA |
 | FDR theo hợp đồng scenario | NA | NA |
 
-FPR benchmark trước sửa ở gates không tính được vì chỉ có slice G4 trước sửa, không có full outcomes tương ứng. Không lấy full outcomes của candidate đã sửa thay thế. Số 0 của FPR cuối là hệ quả của định nghĩa và tính nhất quán của pool, không chứng minh độ đúng nghiệp vụ. Chưa có nhãn hợp đồng được người phụ trách duyệt; 15 cảnh báo gates trước sửa chưa được duyệt theo hợp đồng; không tính FDR, FPR hay độ nhạy nghiệp vụ. Các số trên candidate cuối là mô tả, không phải kiểm định độc lập về hiệu lực cảnh báo.
+Trong phân tích BG-09 ban đầu, FPR benchmark trước sửa ở gates không tính được vì chỉ có slice G4 trước sửa, chưa có full outcomes tương ứng. Không lấy full outcomes của candidate đã sửa thay thế. Số 0 của FPR cuối là hệ quả của định nghĩa và tính nhất quán của pool, không chứng minh độ đúng nghiệp vụ. Chưa có nhãn hợp đồng được người phụ trách duyệt; 15 cảnh báo gates trước sửa chưa được duyệt theo hợp đồng; không tính FDR, FPR hay độ nhạy nghiệp vụ. Các số trên candidate cuối là mô tả, không phải kiểm định độc lập về hiệu lực cảnh báo.
+
+**Bổ sung 16/12 — đối chiếu hậu nghiệm, mô tả (không thay bảng/đầu ra BG-09 ban đầu).** Sau #102, có full outcomes của lượt sinh đầu khác candidate cuối. Dùng receipt G2/G4 khóa và kiểm đúng `files` của candidate trước G4: 15 ca có cảnh báo G4 dùng outcome lượt sinh đầu của #102 (không ca nào đồng thời sửa G2); 23 ca còn lại dùng outcome candidate cuối, chỉ khi nội dung test đúng bằng candidate tại G4. Kiểm hash prediction của receipt G4/final, pool/mẫu khóa, rc, ID, đủ outcome trên toàn effective pool, đối chiếu 380 cặp mutant mẫu với full outcomes (0 mâu thuẫn). Trong 38 ca, 19 full-KC, 0 ca full-KC có cảnh báo: **FPR benchmark trước sửa G4 = 0/19**. Số 0 là hệ quả của định nghĩa với cùng pool và outcome nhất quán, không phải hiệu lực oracle nghiệp vụ; FDR theo hợp đồng vẫn NA. Không tính p mới, không đổi phân tích chính hay chạy chấm mới. #102 lưu đầu vào, rc và outcome nhưng không có receipt hash runtime như BG-09; phép đối chiếu dựa trên test file lưu trong repo và kết quả #102, không khẳng định đã tái chạy. Chạy từ gốc repo: `python3 -B work/WS6-viet/xac_nhan/check_pre_g4.py` (JSON từng ID, nguồn outcome và sai khác). AI ChatGPT chuẩn bị script và chạy kiểm trên bản sao tệp đối chiếu Git blob; Việt và người rà soát xác nhận trước khi gộp.
 
 ## 4. Chi phí
 
@@ -96,4 +98,4 @@ python3 -B work/WS6-viet/xac_nhan/analyze_final.py --cost-export ~/BG09_analysis
 
 Script đọc heldout.ids, effective_pools.jsonl, mutant_sample.json, schedule.json, quyết định loại mẫu và receipt gốc tại work/WS1-hoang/bg09-may-chinh/runs/, kiểm pool/outcome/hash, tính số chính theo thuật toán pipeline.py mà không sửa giao thức đóng băng. Chi phí BA từ bg09/logs/llm_calls.tsv; bảng model từ model_cost_observed.csv, đối chiếu export tùy chọn. Không gọi model hoặc chạy benchmark. Việt đã chạy end-to-end script với --cost-export trên máy cá nhân ngày 14/12/2026; kết quả JSON khớp các số trong báo cáo. Duy và máy chính cũng chạy lại script thành công (rc=0).
 
-**Biên bản kiểm chứng độc lập của Duy:** [doi_chieu.md](../../WS7-duy/bg09/doi_chieu.md), PR #82. Các số chính, p và chỉ số phụ đã đối chiếu đều khớp; cận trên KTC của Duy là 36,67 điểm %, của Việt là 36,84 điểm %, do thứ tự duyệt cụm bootstrap khác nhau (heldout.ids so với thứ tự tên feature). Khi sắp cụm như Việt, Duy tái lập đúng 36,84; giao thức không quy định thứ tự, kết luận không đổi. Giữ KTC của Việt. Duy không kiểm độc lập chi phí và cảnh báo trước sửa. PR #82 và #83 đã gộp; chờ Hoàng duyệt cuối.
+**Biên bản kiểm chứng độc lập của Duy:** [doi_chieu.md](../../WS7-duy/bg09/doi_chieu.md), PR #82. Các số chính, p và chỉ số phụ đã đối chiếu đều khớp; cận trên KTC của Duy là 36,67 điểm %, của Việt là 36,84 điểm %, do thứ tự duyệt cụm bootstrap khác nhau (heldout.ids so với thứ tự tên feature). Khi sắp cụm như Việt, Duy tái lập đúng 36,84; giao thức không quy định thứ tự, kết luận không đổi. Giữ KTC của Việt. Duy không kiểm độc lập chi phí và cảnh báo trước sửa. PR #82 và #83 đã gộp; Hoàng duyệt cuối ngày 16/12 theo cập nhật của Duy tại issue #54.
