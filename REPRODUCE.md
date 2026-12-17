@@ -64,12 +64,14 @@ Chi tiết từng thí nghiệm, mốc commit giao thức và loại bằng ch�
 ### 2.2. Chạy lại ngoại tuyến trên 38 instance của lượt xác nhận BG-09
 
 ```bash
-python3 -B work/WS6-viet/gates_offline/replay.py --out /tmp/r2t_replay_check
+python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offline/replay_check
 ```
 
+*(Lưu ý: script chỉ nhận thư mục đầu ra mới nằm dưới `work/WS6-viet/gates_offline/` và từ chối ghi đè; cần xoá `work/WS6-viet/gates_offline/replay_check` trước khi chạy lại.)*
+
 **Kết quả kỳ vọng** (khoảng 4 giây, không chạy test sinh, không chấm mutant):
-- `summary.json`: cảnh báo tĩnh G2 = **2/38**, cảnh báo G4 trước sửa = **15/38**; ba danh sách sai khác (`g2_mismatch`, `g4_mismatch`, `g4_inconclusive`) đều rỗng.
-- Sáu tệp đầu ra (`instances.tsv`, hai `receipt.json`, hai `review.md` mẫu cho `python-docx` và `algorand-sdk`) khớp từng byte với kết quả đã lưu của nhóm ([`work/WS6-viet/gates_offline/replay_result/`](work/WS6-viet/gates_offline/replay_result/)) và kết quả chạy thử của người phát triển công cụ ở bộ phận ([`work/WS6-viet/gates_offline/replay_p1/`](work/WS6-viet/gates_offline/replay_p1/)).
+- `summary.json`: cảnh báo tĩnh G2 = **2/38**, cảnh báo G4 trước sửa = **15/38**; ba danh sách sai khác (`g2_mismatch`, `g4_mismatch`, `g4_inconclusive`) đều rỗng. Riêng `summary.json` ghi phiên bản Python và `cli_source` nên thay đổi theo máy chạy.
+- Năm tệp đầu ra (`instances.tsv`, hai `receipt.json`, hai `review.md` mẫu cho `python-docx` và `algorand-sdk`) khớp từng byte với kết quả đã lưu của nhóm ([`work/WS6-viet/gates_offline/replay_result/`](work/WS6-viet/gates_offline/replay_result/)) và kết quả chạy thử của người phát triển công cụ ở bộ phận ([`work/WS6-viet/gates_offline/replay_p1/`](work/WS6-viet/gates_offline/replay_p1/)).
 - Script tự kiểm tra SHA-256 của tệp `gates.py` đã khoá hash và hoạt động được cả trên kho mã đầy đủ lịch sử lẫn bản sao một commit (`cli_source`: `git-commit` hoặc `working-tree`).
 
 ### 2.3. Chạy công cụ V1.0 trên dự án mẫu (adapter Behave)
