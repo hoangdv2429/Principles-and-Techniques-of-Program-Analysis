@@ -111,6 +111,7 @@ L = ["# UTQ-01 trên 415 ca UT: đo lại độc lập và đối chiếu", "",
      f"{100 * G[(True, False)] / (G[(True, True)] + G[(True, False)]):.1f}% số ca bị báo; độ chính xác "
      f"{G[(True, True)]}/{G[(True, True)] + G[(True, False)]} ({100 * G[(True, True)] / (G[(True, True)] + G[(True, False)]):.1f}%).",
      f"- Tự đo: báo {t[(True, True)]}/{kk} ca `khong_kiem_duoc`; {bao} ca bị báo, trong đó {t[(True, False)]} ca nhãn khác.",
+     "- Tự đo, ca `khong_kiem_duoc` bị báo (bắt được) theo feature: " + ", ".join(f"{f} {n}" for f, n in Counter(k[1] for k in lab if flag[k] and lab[k] == "khong_kiem_duoc").most_common()) + ".",
      "- Tự đo, ca nhãn khác bị báo theo feature: " + (", ".join(f"{f} {n}" for f, n in fp.most_common()) or "không có") + ".",
      "- Tự đo, ca `khong_kiem_duoc` không bị báo theo feature: " + (", ".join(f"{f} {n}" for f, n in lech.most_common()) or "không có") + ".",
      "- Khớp với công cụ: " + ("có, cả 4 ô." if t == Counter(G) else

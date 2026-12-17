@@ -74,6 +74,12 @@ can += [("báo", f"it flags {cc_flag} cases"),
         ("tự đo", f"also catches {tu_kkd}/{cc_kkd_all} but raises {tu_fp} false alarms"),
         ("chênh 22", f"all {gfp[2]} extra flags of the tool are in one feature (`{gfp[1]}`)")]
 
+bat = dict((f, int(n)) for f, n in re.findall(r"([\w-]+) (\d+)", u.split("bị báo (bắt được) theo feature:")[1].split("\n")[0]))
+paths = {f: n for f, n in bat.items() if f.endswith("_paths")}
+can += [("102 từ *_paths", f"All {sum(bat.values())} catches come from the two `*_paths` features"
+         if len(paths) == 2 and sum(paths.values()) == sum(bat.values()) == cc_kkd else "<bắt không chỉ ở *_paths, sửa câu>"),
+        ("bỏ sót", f"the rule misses the other {['zero','one','two','three','four','five','six'][cc_kkd_all - cc_kkd]} untestable cases")]
+
 # 7 instance mọi ca không kiểm được (Bảng 6.5, KC A và A+)
 r7 = re.search(r"\| Mọi ca đều không kiểm được \| (\d+) \| (\d+)% \| (\d+)% \|", (W / "ut_vs_aplus.md").read_text(encoding="utf-8"))
 can += [("7 instance", f"on the {r7[1]} instances whose UT cases are all untestable, KC is {r7[2]}% for A and {r7[3]}% for A+")]

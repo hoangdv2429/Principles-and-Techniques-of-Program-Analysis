@@ -32,7 +32,7 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
 | `utq01/do_utq01.py`, `utq01/utq01_doi_chieu.md` | P1 (#54) | 15/12 | Viết lại luật UTQ-01 theo mô tả, không gọi mã công cụ; đối chiếu với `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`: bắt 102/107 như công cụ, báo nhầm 29 so với 51 (chênh 22 ca ở `v2algodclient_responses`). Số dùng cho mục UTQ-01 của `bao_cao/ch6.md` |
 | `utq01/ngoai_mau/` (`chon_mau.py`, `mau_50.csv`, `ke_hoach.md`, `nhan_50.csv`, `lam_bang_duyet.py`, `bang_duyet.md`, `chay_luat.py`, `ket_qua.md`) | P1 (#54) | 16–17/12 | UTQ-01 ngoài mẫu: 50 ca chọn trước (bước 1, 16/12), nhãn AI đề xuất, Thuỳ Anh duyệt (bước 2, 17/12), rồi mới chạy luật (bước 3). Kết quả: 46 `lap_examples`, 4 `ca_bien`, 0 `khong_kiem_duoc`; luật báo 1/50, là báo nhầm. Cách duyệt ghi ở `ke_hoach.md` |
-| `arxiv/` (`rq4_ut_specs.md`, `kiem_so.py`) | BG-13 | 17/12 | Phần tiếng Anh RQ4 (đặc tả UT); `kiem_so.py` kiểm 33/33 số với nguồn |
+| `arxiv/` (`rq4_ut_specs.md`, `kiem_so.py`) | BG-13 | 17/12 | Phần tiếng Anh RQ4 (đặc tả UT); `kiem_so.py` kiểm 35/35 số với nguồn |
 | `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
 | `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) |
@@ -162,7 +162,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | P1 (#54, 15/12) | Đoạn UTQ-01 trong chương 6 (cùng anh Hoàng) | **Xong.** Mục 6.1.6 ở `bao_cao/ch6.md` (#103, gộp 15/12). Đo ngoài mẫu 50 ca: `utq01/ngoai_mau/` (#138, 17/12); kết quả ghi vào 6.1.6 (#137) |
 | BG-12 vòng 1 (16/12) | Đầu đề bảng cho mục 5.1.5 | **Xong.** Bảng 5.4 (#117, gộp 17/12) |
 | #54 (16/12) | Sửa câu `ch6.md` dòng 98: UTQ-01 nằm trên nhánh của công cụ | **Xong** (#137, 17/12) |
-| BG-13 (#54) | Bản arXiv tiếng Anh, RQ4 phần đặc tả UT | **Xong** (#137, 17/12): `arxiv/rq4_ut_specs.md`, kiểm 33/33 số. Phần A+ của RQ1 nằm ở `work/WS2-hien/arxiv/rq1.md` (Hiền) |
+| BG-13 (#54) | Bản arXiv tiếng Anh, RQ4 phần đặc tả UT | **Xong** (#137, 17/12): `arxiv/rq4_ut_specs.md`, kiểm 35/35 số. Phần A+ của RQ1 nằm ở `work/WS2-hien/arxiv/rq1.md` (Hiền) |
 | Kế hoạch nộp cuối (17/12) | Nghiệm thu công cụ trên máy sạch theo `INSTALL.md` | Chưa làm; hạn 12:00 CN 20/12, chờ V1.0 (#133) |
 
 ## Việc chưa làm được
