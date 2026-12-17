@@ -163,8 +163,12 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 
 ## Việc chưa làm được
 
-- Sửa chương 5.1.3 và 6 theo rà soát BG-12 của Duy (hạn tối 17/12). Chương 5.1.3 đã ghép vào `work/WS2-hien/bao_cao/ch5_1.md` (gộp #42); chương 6 đã gộp (#56).
-- Bản arXiv tiếng Anh, phần Results RQ1 (A+) và Results RQ4 (A+, đặc tả UT) trong `arxiv/` (PR hạn tối 18/12).
+- Nghiệm thu công cụ trên máy sạch theo `INSTALL.md` (3 kịch bản và một đầu vào mới, ghi chỗ vướng), hạn 12:00 CN 20/12; chờ bản V1.0 (#133).
+
+Đã xong (cập nhật 17/12):
+- Rà soát BG-12 vòng 1: đầu đề Bảng 5.4 cho mục 5.1.5 (#117, đã gộp). Câu `ch6.md` dòng 98 theo anh Hoàng: nhánh `ws3-thuyanh-arxiv`.
+- Bản arXiv: phần RQ4 đặc tả UT ở `arxiv/` (nhánh `ws3-thuyanh-arxiv`). Phần A+ của RQ1 nằm trong `work/WS2-hien/arxiv/rq1.md` (Hiền), anh Hoàng chỉ giao Thuỳ Anh phần RQ4 (#54).
+- UTQ-01 ngoài mẫu 50 ca: `utq01/ngoai_mau/` (nhánh `ws3-thuyanh-utq01`).
 
 ## Phần AI làm
 
