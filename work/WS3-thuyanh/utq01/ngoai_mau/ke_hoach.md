@@ -36,3 +36,11 @@ Nếu y < 5 thì chỉ báo số đếm x/y, không diễn giải tỷ lệ bắ
 - 6/7 feature là python-docx. Trong 415 ca, ca `khong_kiem_duoc` của python-docx ít, nên y có thể nhỏ.
 - AI đề xuất nhãn biết cách luật hoạt động. Để giảm thiên lệch, nhãn dựa vào việc ca UT có kiểm đúng điều kịch bản yêu cầu không, không dựa vào trùng từ; Thuỳ Anh duyệt từng ca.
 - Một người gán nhãn, không đo đồng thuận trên 50 ca này.
+
+## Ghi chép bước 2 (17/12, viết khi commit nhãn, trước khi chạy luật)
+
+- AI đề xuất nhãn và lý do cho 50 ca (`nhan_50.csv`, cột `de_xuat_boi` = `ai`): 46 `lap_examples`, 4 `ca_bien` (ca 4, 10, 12, 42), 0 `khong_kiem_duoc`.
+- Thuỳ Anh đọc bảng duyệt (bản gốc tiếng Anh, kèm một bản AI dịch tóm tắt tiếng Việt để đọc nhanh; bản dịch không đưa lên repo) và nhắn "đã đọc, đồng ý hết" lúc 16:56 17/12. Ca 42 là ca ranh giới: Thuỳ Anh hỏi AI giải thích rồi chọn `ca_bien`.
+- Cột `duyet_boi` do AI nhập theo tin nhắn đó, không phải Thuỳ Anh tự gõ vào tệp.
+- Chưa chạy UTQ-01 và chưa tính trùng từ trên 50 ca này cho tới commit này.
+- Phân tích phụ đã định trước: báo thêm kết quả nếu ca 42 là `khong_kiem_duoc`.
