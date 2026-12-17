@@ -49,6 +49,8 @@ Sinh bởi `ch8_so.py`. Không sửa tay.
 | Pass | 2 | 36/45 | 34/45 | 4 | 2 |
 | KC | 1 | 20/45 | 23/45 | 1 | 4 |
 | KC | 2 | 22/45 | 19/45 | 5 | 2 |
+| Coverage J trung bình (lượt trượt tính 0) | 1 | 0,71 | 0,73 | | |
+| Coverage J trung bình (lượt trượt tính 0) | 2 | 0,72 | 0,64 | | |
 
 ## RQ4 · BG-09 (38 cặp, chạy lại `work/WS6-viet/xac_nhan/analyze_final.py`)
 
