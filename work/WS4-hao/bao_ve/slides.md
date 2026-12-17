@@ -57,6 +57,7 @@ P1 xem gói kết quả BG-09 và 2 ca chọn theo quy tắc ghi trước khi c�
 - **Chặn khi đụng tới đặc tả, nguồn chuẩn**, cần người duyệt (M2), khớp [B §8 câu 1]; không nêu ngưỡng từng cổng.
 - **L2 và chi phí:** P1 kỳ vọng cổng giúp truy lỗi nhanh, gián tiếp giảm token; số đo BG-09: token sinh và sửa của nhánh có cổng **cao hơn khoảng 63%**.
 - **L4 kèm điều kiện** (M3): cần có dự án sẵn sàng dùng quy trình AI.
+- P1 cũng tự chạy lại CLI ngoại tuyến trên dữ liệu BG-09: khớp 2/38 (G2) và 15/38 (G4) với số tham chiếu (mục 6.2; *kiểm tích hợp ngoại tuyến*, không phải bằng chứng hiệu quả).
 - Giới hạn: P1 phát triển công cụ, có lợi ích gắn với công cụ; một người, 2 ca, benchmark công khai; chưa phải xác nhận triển khai tại bộ phận.
 
-Nguồn: `work/WS4-hao/bao_cao/ch6_bg10.md` (mục 6.4); phiếu chép nguyên ở `work/WS1-hoang/bg10/phieu_p1.md`; 63%: `work/WS6-viet/xac_nhan/ket_qua.md` (mục 4, 5).
+Nguồn: `work/WS4-hao/bao_cao/ch6_bg10.md` (mục 6.4); 2/38, 15/38: `work/WS6-viet/gates_offline/replay_p1/`, mục 6.2; phiếu chép nguyên ở `work/WS1-hoang/bg10/phieu_p1.md`; 63%: `work/WS6-viet/xac_nhan/ket_qua.md` (mục 4, 5).

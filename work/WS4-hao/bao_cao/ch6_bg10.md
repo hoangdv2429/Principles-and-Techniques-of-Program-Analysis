@@ -20,7 +20,7 @@ Gói cho P1 thấy kết quả lượt xác nhận BG-09 (mục 6.2) đúng như
 
 Đánh giá của người dùng bộ phận trên benchmark công khai: một người phát triển công cụ ở bộ phận xem 2 ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến của một người, không khái quát cho cả bộ phận.
 
-P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem gói 2 ca (N1, N3). Gói P1 xem giống hệt `../pilot/goi/` (máy chính so ngày 16/12). Hoàng nhận phiếu qua tin nhắn và chép nguyên vào `work/WS1-hoang/bg10/phieu_p1.md`; P1 đánh "ok" vào ô được chọn, bảng dưới ghi thành điểm. P1 đồng ý cho nhóm dùng câu trả lời ở dạng ẩn danh.
+P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem gói 2 ca (N1, N3). Gói P1 xem giống hệt `../pilot/goi/` (máy chính so ngày 16/12). Hoàng nhận phiếu qua tin nhắn và chép nguyên vào `work/WS1-hoang/bg10/phieu_p1.md`; P1 đánh "ok" vào ô được chọn, bảng dưới ghi thành điểm. P1 đồng ý cho nhóm dùng câu trả lời ở dạng ẩn danh. Cùng ngày, P1 tự chạy lại CLI của bộ kiểm chứng ở chế độ ngoại tuyến trên dữ liệu BG-09 và ra đúng số tham chiếu (mục 6.2, *kiểm tích hợp ngoại tuyến, mô tả*); P1 không gửi nhận xét về báo cáo của CLI.
 
 *Bảng 6.10. Ý kiến của P1 về bộ kiểm chứng (1 = rất không đồng ý, 5 = rất đồng ý; lý do chép nguyên văn)*
 
@@ -54,6 +54,7 @@ Theo `quyet_dinh.md` mục 4, cộng các giới hạn của chính phiếu:
 - "Cảnh báo" và "báo đúng" của cổng 4 là theo benchmark (còn mutant sống), chưa phải theo nghiệp vụ.
 - P1 đánh giá trên số tổng hợp và 2 ca của benchmark công khai, không chạy bộ kiểm chứng trên dự án của bộ phận. Câu trả lời ngắn, chỉ có một vòng, nhóm không hỏi lại.
 - Phiếu đi qua Hoàng (người nhận và chép), cũng là thành viên nhóm; điểm chép từ ô "ok" P1 đánh dấu.
+- **Mức triển khai** (bốn mức theo thông báo của học phần, `work/WS1-hoang/ke-hoach-nop-cuoi.md` mục 5): không dùng dữ liệu hay mã của doanh nghiệp (thoả thuận bảo mật); chưa đủ căn cứ cho thực nghiệm trong môi trường doanh nghiệp, vì hồ sơ chưa ghi P1 chạy CLI ở môi trường nào; có người dùng thực tế tham gia, ở quy mô một người (P1 đánh giá gói và tự chạy lại CLI, đều trên dữ liệu công khai); chưa có bằng chứng tích hợp vào quy trình đang vận hành, vì luật UTQ-01 còn ở PR nháp, chưa gộp vào công cụ (mục 8.5).
 
 ## 6.4.5 Trả lời cho RQ4
 

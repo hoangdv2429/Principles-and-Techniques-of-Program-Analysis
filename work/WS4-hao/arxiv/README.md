@@ -1,6 +1,6 @@
 # BG-13 · Phần tiếng Anh bản thảo arXiv (phần của Hào)
 
-- **Người làm:** Đoàn Chính Hào (WS4). **Ngày:** 16/12/2026 (hạn PR tối T5 17/12/2026, #54, #47).
+- **Người làm:** Đoàn Chính Hào (WS4). **Ngày:** 16/12/2026 (gộp #125). Theo quyết định 17/12, chưa nộp arXiv tới khi thầy đồng ý; bài báo vẫn ghép (#123).
 - **Phạm vi (#54, 15/12):** bối cảnh công ty (AS-IS/TO-BE, ẩn danh), DevBench, BG-10. Khoảng 940 từ (Hoàng gợi ý khoảng 700; Hoàng cắt khi ghép nếu cần).
 
 | File | Mục | Nguồn tiếng Việt |
