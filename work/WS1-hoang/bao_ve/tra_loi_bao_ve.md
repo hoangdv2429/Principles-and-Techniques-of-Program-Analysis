@@ -54,9 +54,10 @@ Vậy phần tăng không đến từ việc thử thêm một lần, mà từ v
 
 ## Câu 6. UTQ-01 báo nhầm 51/153. Người review còn đọc cảnh báo không? Đã đo trên dữ liệu chưa dùng chưa?
 
-**Trả lời.** Độ chính xác khoảng 2/3 (102/153), bắt 102/107 ca không kiểm được. Luật được chọn **sau khi xem nhãn**, nên đây là trần, không phải số xác nhận. Chính vì thế UTQ-01 chỉ ở mức **gợi ý**: không chặn, không gửi ngược cho người viết UT (spec 45 mục 6). Chưa đo trên dữ liệu chưa dùng. Cách đo không tốn hạn mức là gán nhãn đặc tả UT mới của 13 feature BG-09 (người gán chưa xem kết quả UTQ-01), rồi chạy luật **[nếu kịp trước 19/12 thì thay câu này bằng số]**.
+**Trả lời.** Độ chính xác khoảng 2/3 (102/153), bắt 102/107 ca không kiểm được. Luật được chọn **sau khi xem nhãn**, nên đây là trần, không phải số xác nhận. Cả 102 ca bắt được đều nằm ở hai feature `*_paths` của algorand-sdk, cùng một kiểu lệch đối tượng; năm ca còn lại luật bỏ sót. Vì thế UTQ-01 chỉ ở mức **gợi ý**: không chặn, không gửi ngược cho người viết UT.
+Đã đo trên 50 ca chưa dùng (17/12): chọn mẫu trước, gán nhãn, rồi mới chạy luật. Mẫu không có ca nào không kiểm được, nên vẫn **chưa biết** luật bắt được bao nhiêu trên dữ liệu mới. Luật báo 1/50 ca, và ca đó là báo nhầm. Phép đo dùng bản viết lại của luật, không phải mã của công cụ.
 
-**Căn cứ.** `work/WS1-hoang/cong1-cong-cu/README.md`; spec 45 (PR #84 trên repo công cụ, nháp).
+**Căn cứ.** `work/WS3-thuyanh/utq01/utq01_doi_chieu.md`; `work/WS3-thuyanh/utq01/ngoai_mau/ket_qua.md` (#138); `work/WS1-hoang/cong1-cong-cu/README.md`; spec 45 mục 6 (PR #84 trên repo công cụ, đang chờ review).
 
 ## Câu 7. Ai trong nhóm chạy lại BG-09 được mà không cần máy chính của Hoàng?
 

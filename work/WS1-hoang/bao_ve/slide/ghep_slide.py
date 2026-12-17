@@ -1033,7 +1033,7 @@ def to_be(prs, phan, ws, n, D):
     pic.name = "Hình TO-BE"
     pic._element.nvPicPr.cNvPr.set("descr", "Quy trình đề xuất (TO-BE) với bộ kiểm chứng 4 cổng")
     thanh(s, Y0 + h + 0.12, [P("**Giữ nguyên** chuỗi tài liệu và hai vòng review; cổng chạy tự động, TL xem kết quả."),
-                             P("**Mức can thiệp:** cổng 1 gợi ý (luật UTQ-01 còn báo nhầm 51/153, chưa đo ngoài mẫu); cổng 2–4 cảnh báo.")],
+                             P("**Mức can thiệp:** cổng 1 gợi ý (luật UTQ-01 còn báo nhầm 51/153, chưa rõ khả năng bắt trên dữ liệu mới); cổng 2–4 cảnh báo.")],
           tu=13.5, h_max=0.85)
     chan(s, "Việc chia cổng theo hai vòng review là nhóm đọc từ phỏng vấn, chưa được người phát triển công cụ xác nhận. Chi tiết ở phụ lục.", 6.6, 0.22)
     return s, []

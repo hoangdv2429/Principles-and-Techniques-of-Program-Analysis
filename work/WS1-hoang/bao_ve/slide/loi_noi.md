@@ -126,7 +126,7 @@ HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói n
 
 ### ke_hoach
 
-Bước tiếp theo là chạy với model khác, tách phần đóng góp của từng cổng, đo luật gợi ý ngoài mẫu, và đo trên module thật khi có thoả thuận về dữ liệu.
+Bước tiếp theo là chạy với model khác, tách phần đóng góp của từng cổng, đo khả năng bắt của luật gợi ý trên dữ liệu mới, và đo trên module thật khi có thoả thuận về dữ liệu.
 
 Ba giới hạn chính: một model và hai dự án mã nguồn mở, mutant là lỗi cài tự động chứ chưa phải lỗi thật; kết quả của bộ kiểm chứng là của cả quy trình, không tách được từng cổng; và ở bộ phận mới có một người chấm phiếu, cũng là người phát triển công cụ.
 

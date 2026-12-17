@@ -83,7 +83,6 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 
 - Biên bản ký ngày 18/12: xem mục đầu.
 - Bài gốc thứ ba, NameRTS (arXiv:2605.25356), chưa có trong danh mục của báo cáo, nên trên slide không có số. Hiền và Lưu bổ sung thì chạy lại `tai_lieu.py`.
-- Câu 6 của `../tra_loi_bao_ve.md` (UTQ-01 ngoài mẫu): có số thì sửa ở đó rồi ghép lại.
 
 ## Phần dùng AI
 
