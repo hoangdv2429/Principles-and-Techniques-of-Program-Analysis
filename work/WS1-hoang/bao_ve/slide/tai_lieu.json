@@ -1,142 +1,182 @@
 [
  [
   "[1]",
-  "Y. Liang và cộng sự, “LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence,” arXiv:2610.05001, 2026."
+  "Y. Liang và cộng sự, “LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence,” arXiv:2610.05001, 2026.",
+  "Bài gốc · RQ2"
  ],
  [
   "[2]",
-  "J. Walczak, P. Tomalak, A. Laskowski, “Impact of code context and prompting strategies on automated unit test generation with modern general-purpose large language models,” Journal of Systems and Software, vol. 237, 112834, 2026."
+  "J. Walczak, P. Tomalak, A. Laskowski, “Impact of code context and prompting strategies on automated unit test generation with modern general-purpose large language models,” Journal of Systems and Software, vol. 237, 112834, 2026.",
+  "RQ2"
  ],
  [
   "[3]",
-  "A. Moradi Dakhel và cộng sự, “Effective test generation using pre-trained Large Language Models and mutation testing,” Information and Software Technology, vol. 171, 107468, 2024."
+  "A. Moradi Dakhel và cộng sự, “Effective test generation using pre-trained Large Language Models and mutation testing,” Information and Software Technology, vol. 171, 107468, 2024.",
+  "RQ2"
  ],
  [
   "[4]",
-  "S. Alagarsamy, C. Tantithamthavorn, A. Aleti, “A3Test: Assertion-Augmented Automated Test case generation,” Information and Software Technology, vol. 176, 107565, 2024."
+  "S. Alagarsamy, C. Tantithamthavorn, A. Aleti, “A3Test: Assertion-Augmented Automated Test case generation,” Information and Software Technology, vol. 176, 107565, 2024.",
+  "RQ2"
  ],
  [
   "[5]",
-  "D. Huang và cộng sự, “Measuring the Influence of Incorrect Code on Test Generation,” Proc. IEEE/ACM 48th International Conference on Software Engineering (ICSE '26), pp. 156–168, 2026."
+  "D. Huang và cộng sự, “Measuring the Influence of Incorrect Code on Test Generation,” Proc. IEEE/ACM 48th International Conference on Software Engineering (ICSE '26), pp. 156–168, 2026.",
+  "RQ2"
  ],
  [
   "[6]",
-  "J. Zhao, S. Zhou, E. Cohen, “Evaluating and Mitigating the Misguidance Effect of Buggy Code in LLM-Generated Unit Tests,” Proc. ACM on Software Engineering, vol. 3, ISSTA113, 2026."
+  "J. Zhao, S. Zhou, E. Cohen, “Evaluating and Mitigating the Misguidance Effect of Buggy Code in LLM-Generated Unit Tests,” Proc. ACM on Software Engineering, vol. 3, ISSTA113, 2026.",
+  "RQ2"
  ],
  [
   "[7]",
-  "J. Navarro, R. Ibarra, “Automatic test case generation using natural language processing: A systematic mapping study,” Information and Software Technology, vol. 189, 107929, 2026."
+  "J. Navarro, R. Ibarra, “Automatic test case generation using natural language processing: A systematic mapping study,” Information and Software Technology, vol. 189, 107929, 2026.",
+  "RQ1"
  ],
  [
   "[8]",
-  "J. Fischbach và cộng sự, “Automatic creation of acceptance tests by extracting conditionals from requirements: NLP approach and case study,” Journal of Systems and Software, vol. 197, 111549, 2023."
+  "J. Fischbach và cộng sự, “Automatic creation of acceptance tests by extracting conditionals from requirements: NLP approach and case study,” Journal of Systems and Software, vol. 197, 111549, 2023.",
+  "RQ1, RQ4"
  ],
  [
   "[9]",
-  "S. Alagarsamy và cộng sự, “Enhancing large language models for text-to-testcase generation,” Journal of Systems and Software, vol. 230, 112531, 2025."
+  "S. Alagarsamy và cộng sự, “Enhancing large language models for text-to-testcase generation,” Journal of Systems and Software, vol. 230, 112531, 2025.",
+  "RQ1"
  ],
  [
   "[10]",
-  "L. P. Binamungu, S. Maro, “Behaviour driven development: A systematic mapping study,” Journal of Systems and Software, vol. 203, 111749, 2023."
+  "L. P. Binamungu, S. Maro, “Behaviour driven development: A systematic mapping study,” Journal of Systems and Software, vol. 203, 111749, 2023.",
+  "RQ1"
  ],
  [
   "[11]",
-  "S. Hassani, M. Sabetzadeh, D. Amyot, “From law to Gherkin: A human-centred quasi-experiment on the quality of LLM-generated behavioral specifications from food-safety regulations,” Information and Software Technology, vol. 195, 108122, 2026."
+  "S. Hassani, M. Sabetzadeh, D. Amyot, “From law to Gherkin: A human-centred quasi-experiment on the quality of LLM-generated behavioral specifications from food-safety regulations,” Information and Software Technology, vol. 195, 108122, 2026.",
+  "RQ1"
  ],
  [
   "[12]",
-  "M. Ferreira và cộng sự, “Acceptance Test Generation with Large Language Models: An Industrial Case Study,” 2025 IEEE/ACM International Conference on Automation of Software Test (AST), pp. 1–11, 2025."
+  "M. Ferreira và cộng sự, “Acceptance Test Generation with Large Language Models: An Industrial Case Study,” 2025 IEEE/ACM International Conference on Automation of Software Test (AST), pp. 1–11, 2025.",
+  "RQ1, RQ4"
  ],
  [
   "[13]",
-  "D. Milchevski và cộng sự, “Multi-Step Generation of Test Specifications using Large Language Models for System-Level Requirements,” Proc. 63rd Annual Meeting of the Association for Computational Linguistics (Volume 6: Industry Track), pp. 132–146, 2025."
+  "D. Milchevski và cộng sự, “Multi-Step Generation of Test Specifications using Large Language Models for System-Level Requirements,” Proc. 63rd Annual Meeting of the Association for Computational Linguistics (Volume 6: Industry Track), pp. 132–146, 2025.",
+  "RQ1, RQ4"
  ],
  [
   "[14]",
-  "B. Qi và cộng sự, “Benchmarking LLM Agents for Behaviorally Adequate Test Generation from Software Requirements,” arXiv:2610.36584, 2026."
+  "B. Qi và cộng sự, “Benchmarking LLM Agents for Behaviorally Adequate Test Generation from Software Requirements,” arXiv:2610.36584, 2026.",
+  "Benchmark chính"
  ],
  [
   "[15]",
-  "B. Li và cộng sự, “Prompting Large Language Models to Tackle the Full Software Development Lifecycle: A Case Study,” arXiv:2403.08604, 2024."
+  "B. Li và cộng sự, “Prompting Large Language Models to Tackle the Full Software Development Lifecycle: A Case Study,” arXiv:2403.08604, 2024.",
+  "Case study"
  ],
  [
   "[16]",
-  "T. Ma, N. U. Eisty, “From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs,” arXiv:2607.10277, 2026."
+  "T. Ma, N. U. Eisty, “From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs,” arXiv:2607.10277, 2026.",
+  "RQ1"
  ],
  [
   "[17]",
-  "A. Schwartz và cộng sự, “Investigating faults missed by test suites achieving high code coverage,” Journal of Systems and Software, vol. 144, pp. 106–120, 2018."
+  "A. Schwartz và cộng sự, “Investigating faults missed by test suites achieving high code coverage,” Journal of Systems and Software, vol. 144, pp. 106–120, 2018.",
+  "RQ3"
  ],
  [
   "[18]",
-  "Q. Zhu, A. Zaidman, A. Panichella, “How to kill them all: An exploratory study on the impact of code observability on mutation testing,” Journal of Systems and Software, vol. 173, 110864, 2021."
+  "Q. Zhu, A. Zaidman, A. Panichella, “How to kill them all: An exploratory study on the impact of code observability on mutation testing,” Journal of Systems and Software, vol. 173, 110864, 2021.",
+  "RQ3"
  ],
  [
   "[19]",
-  "J. Ba, Y. Jiang, M. Rigger, “Metamorphic Coverage,” Proc. ACM on Software Engineering, vol. 3, ISSTA013, 2026."
+  "J. Ba, Y. Jiang, M. Rigger, “Metamorphic Coverage,” Proc. ACM on Software Engineering, vol. 3, ISSTA013, 2026.",
+  "Bài gốc · RQ3"
  ],
  [
   "[20]",
-  "J. Zhao, S. Zhou, E. Cohen, “Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study),” Proc. ACM on Software Engineering, vol. 3, ISSTA002, 2026."
+  "J. Zhao, S. Zhou, E. Cohen, “Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study),” Proc. ACM on Software Engineering, vol. 3, ISSTA002, 2026.",
+  "RQ3"
  ],
  [
   "[21]",
-  "M. Papadakis và cộng sự, “Mutation Testing Advances: An Analysis and Survey,” Advances in Computers, vol. 112, pp. 275–378, 2019."
+  "M. Papadakis và cộng sự, “Mutation Testing Advances: An Analysis and Survey,” Advances in Computers, vol. 112, pp. 275–378, 2019.",
+  "RQ3"
  ],
  [
   "[22]",
-  "N. Alshahwan và cộng sự, “Automated Unit Test Improvement using Large Language Models at Meta,” Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024), pp. 185–196, 2024."
+  "N. Alshahwan và cộng sự, “Automated Unit Test Improvement using Large Language Models at Meta,” Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024), pp. 185–196, 2024.",
+  "RQ4"
  ],
  [
   "[23]",
-  "M. Harman và cộng sự, “Mutation-Guided LLM-based Test Generation at Meta,” Proc. 33rd ACM International Conference on the Foundations of Software Engineering (FSE 2025), pp. 180–191, 2025."
+  "M. Harman và cộng sự, “Mutation-Guided LLM-based Test Generation at Meta,” Proc. 33rd ACM International Conference on the Foundations of Software Engineering (FSE 2025), pp. 180–191, 2025.",
+  "RQ4"
  ],
  [
   "[24]",
-  "M. Schäfer và cộng sự, “An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation,” IEEE Transactions on Software Engineering, vol. 50, pp. 85–105, 2024."
+  "M. Schäfer và cộng sự, “An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation,” IEEE Transactions on Software Engineering, vol. 50, pp. 85–105, 2024.",
+  "RQ4"
  ],
  [
   "[25]",
-  "Y. Chen và cộng sự, “ChatUniTest: A Framework for LLM-Based Test Generation,” Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024), pp. 572–576, 2024."
+  "Y. Chen và cộng sự, “ChatUniTest: A Framework for LLM-Based Test Generation,” Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024), pp. 572–576, 2024.",
+  "RQ4"
  ],
  [
   "[26]",
-  "Z. Nan và cộng sự, “Test Intention Guided LLM-Based Unit Test Generation,” Proc. 47th International Conference on Software Engineering (ICSE 2025), pp. 1026–1038, 2025."
+  "Z. Nan và cộng sự, “Test Intention Guided LLM-Based Unit Test Generation,” Proc. 47th International Conference on Software Engineering (ICSE 2025), pp. 1026–1038, 2025.",
+  "RQ4"
  ],
  [
   "[27]",
-  "E. T. Barr và cộng sự, “The Oracle Problem in Software Testing: A Survey,” IEEE Transactions on Software Engineering, vol. 41, pp. 507–525, 2015."
+  "E. T. Barr và cộng sự, “The Oracle Problem in Software Testing: A Survey,” IEEE Transactions on Software Engineering, vol. 41, pp. 507–525, 2015.",
+  "RQ4"
  ],
  [
   "[28]",
-  "F. Wang và cộng sự, “Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software,” Proc. 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026), pp. 3993–4005, 2026."
+  "F. Wang và cộng sự, “Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software,” Proc. 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026), pp. 3993–4005, 2026.",
+  "RQ4"
  ],
  [
   "[29]",
-  "M. Konstantinou, R. Degiovanni, M. Papadakis, “Can we find bugs using LLM-generated oracles?,” arXiv:2410.21136, 2024."
+  "M. Konstantinou, R. Degiovanni, M. Papadakis, “Can we find bugs using LLM-generated oracles?,” arXiv:2410.21136, 2024.",
+  "RQ4"
  ],
  [
   "[30]",
-  "E. Dinella và cộng sự, “TOGA: A Neural Method for Test Oracle Generation,” Proc. 44th International Conference on Software Engineering (ICSE 2022), pp. 2130–2141, 2022."
+  "E. Dinella và cộng sự, “TOGA: A Neural Method for Test Oracle Generation,” Proc. 44th International Conference on Software Engineering (ICSE 2022), pp. 2130–2141, 2022.",
+  "RQ4"
  ],
  [
   "[31]",
-  "A. Bodicoat, G. Jahangirova, V. Terragni, “Understanding LLM-Driven Test Oracle Generation,” 2025 2nd IEEE/ACM International Conference on AI-powered Software (AIware), pp. 29–39, 2025."
+  "A. Bodicoat, G. Jahangirova, V. Terragni, “Understanding LLM-Driven Test Oracle Generation,” 2025 2nd IEEE/ACM International Conference on AI-powered Software (AIware), pp. 29–39, 2025.",
+  "RQ4"
  ],
  [
   "[32]",
-  "P. Runeson, M. Höst, “Guidelines for Conducting and Reporting Case Study Research in Software Engineering,” Empirical Software Engineering, vol. 14, pp. 131–164, 2009."
+  "P. Runeson, M. Höst, “Guidelines for Conducting and Reporting Case Study Research in Software Engineering,” Empirical Software Engineering, vol. 14, pp. 131–164, 2009.",
+  "RQ4"
  ],
  [
   "[33]",
-  "K. R. Popper, “The Logic of Scientific Discovery,” Routledge, 2002."
+  "K. R. Popper, “The Logic of Scientific Discovery,” Routledge, 2002.",
+  "Triết lý"
  ],
  [
   "[34]",
-  "A. R. Hevner và cộng sự, “Design Science in Information Systems Research,” MIS Quarterly, vol. 28, pp. 75–105, 2004."
+  "A. R. Hevner và cộng sự, “Design Science in Information Systems Research,” MIS Quarterly, vol. 28, pp. 75–105, 2004.",
+  "Triết lý"
  ],
  [
   "[35]",
-  "K. Peffers và cộng sự, “A Design Science Research Methodology for Information Systems Research,” Journal of Management Information Systems, vol. 24, pp. 45–77, 2007."
+  "K. Peffers và cộng sự, “A Design Science Research Methodology for Information Systems Research,” Journal of Management Information Systems, vol. 24, pp. 45–77, 2007.",
+  "Triết lý"
+ ],
+ [
+  "",
+  "Y. Wang, M. Pradel, Z. Liu, “Names Are All You Need: Effective and Safe Regression Test Selection for Python,” arXiv:2605.25356, 2026.",
+  "Bài gốc"
  ]
 ]

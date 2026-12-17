@@ -7,4 +7,4 @@
 - **Còn chờ:** câu 6 (số UTQ-01 ngoài mẫu của Thuỳ Anh), câu 10 (ô "khả năng áp dụng" của biên bản ký 18/12).
 - **Phần dùng AI:** Claude Code (máy chính) soạn nháp từ repo; Hoàng đọc, sửa và duyệt trước khi dùng.
 - **Không đưa vào repo công bố (BG-14, Hoàng quyết 16/12):** thư mục này là tài liệu nội bộ của nhóm; chỉ để trong repo nhóm (riêng tư).
-- **`slide/` (17/12):** slide bảo vệ ghép của cả nhóm, theo mẫu và mạch trình bày của slide báo cáo lần 1; xem `slide/README.md`.
+- **`slide/` (17/12):** slide bảo vệ ghép của cả nhóm, theo mẫu và đúng luồng slide của báo cáo lần 1; biên bản của bộ phận đang là giả định tới khi có bản ký; xem `slide/README.md`.
