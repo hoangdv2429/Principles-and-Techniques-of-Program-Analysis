@@ -61,7 +61,7 @@
 - Nhãn nguyên nhân và nhãn chép lỗi do AI đề xuất, người duyệt; nhãn chép lỗi chỉ một người duyệt.
 - Lượt xác nhận đo hiệu của cả quy trình cổng, sửa và phản hồi, không tách được từng cổng. Giao thức không có đối chứng cùng ngân sách; phép so với hai lần sinh là sau khi xem số. Cảnh báo cổng 4 chưa có nhãn nghiệp vụ, nên chưa biết tỷ lệ cảnh báo sai theo hợp đồng kịch bản.
 - Đánh giá tại bộ phận chỉ có một người, cũng là người phát triển công cụ, nên chỉ là ý kiến chuyên gia tham khảo.
-- Chi phí token của bộ kiểm chứng chưa được tối ưu. Khi trao đổi với Hoàng, người phát triển công cụ cho rằng chi phí token chưa phải điều đáng lo nhất lúc này, nên tập trung vào chất lượng của quy trình và của sản phẩm trước [B §9]. Hoàng đồng ý với thứ tự này; các cách giảm chi phí để lại mục 8.4.
+- Chi phí token của bộ kiểm chứng chưa được tối ưu. Khi trao đổi thêm với Hoàng ngày 17/12/2026, người thứ hai của bộ phận trong buổi phỏng vấn (P2) cho rằng chi phí token chưa phải điều đáng lo nhất lúc này, nên tập trung vào chất lượng của quy trình và của sản phẩm trước (biên bản phỏng vấn, mục 9). Hoàng đồng ý với thứ tự này; các cách giảm chi phí để lại mục 8.4.
 
 Chi tiết threats to validity ở chương 7.
 
