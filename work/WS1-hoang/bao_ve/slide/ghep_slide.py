@@ -1336,7 +1336,7 @@ def bien_ban(prs, phan, ws, n, D):
             ten=f"Xác nhận {i + 1}")
     the(s, X0, Y0 + 4.48, X1 - X0, 0.85, [P("Ý kiến của bộ phận về khả năng áp dụng", b=True, k=0.75), P(f"“{b['kha_nang_ap_dung']}”", b=True)], 18, "do",
         MSO_ANCHOR.MIDDLE, ten="Khả năng áp dụng", sau=0.05)
-    chan(s, "Biên bản xác nhận quá trình làm và phạm vi, không phải số đo hiệu quả trên dự án thật. Bản gốc có tên đơn vị và chữ ký, nộp kèm cho giảng viên.")
+    chan(s, f"{b['pham_vi_ap_dung']}. Biên bản không phải số đo hiệu quả trên dự án thật. Bản gốc có tên đơn vị và chữ ký, nộp kèm cho giảng viên.")
     return s, []
 
 
