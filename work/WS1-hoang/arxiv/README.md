@@ -1,10 +1,12 @@
 # BG-13 · Ghép bản arXiv (phần của Hoàng)
 
-- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 16/12/2026.
+- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 16/12/2026; 19/12/2026 (bố cục 11 phần, `latex.py`, `confirmation.md`).
 - **Tệp:**
   - `abstract.md`, `conclusion.md`: phần Hoàng viết theo bố cục BG-13 (#54, 13/12). Dịch ý từ chương 8 (`work/WS1-hoang/bao_cao/ch8.md`, cả mục 8.5 ở #119).
   - `figure1.md`: một câu kết quả chính và Hình 1 (`work/WS1-hoang/hinh1/`), đặt trong Introduction, trước phần RQ của Duy.
   - `ghep.py`: ghép phần tiếng Anh của cả nhóm theo bố cục BG-13 và kiểm.
+  - `confirmation.md`: mục "Department Confirmation" (biên bản ký 18/12/2026).
+  - `latex.py`: sinh `Paper/LaTeX/` và `Paper/Manuscript.pdf` từ bản ghép.
   - `paper.md`: bản ghép do `ghep.py` sinh, không sửa tay. Phần chưa nộp hiện thành khung "[CHƯA CÓ …]".
 - **Đầu vào (chỉ đọc):** `work/WS<n>-<tên>/arxiv/*.md` của Hiền, Việt, Duy (đã trên `main`), Hào, Thuỳ Anh, Lưu (khi nộp; hạn PR tối 17/12); `work/WS2-hien/refs.bib`; `work/WS1-hoang/bao_cao/ch8_so.md`; mẫu tìm tên của `work/WS5-luu/bg14/tim_ten.py`.
 
@@ -31,6 +33,13 @@ Dựng PDF trên máy có pandoc 2.11 trở lên và LaTeX (máy chính có xela
 ```sh
 pandoc work/WS1-hoang/arxiv/paper_pandoc.md --citeproc --bibliography work/WS2-hien/refs.bib -o paper.pdf
 ```
+
+## Trạng thái 19/12
+
+- **Bố cục đổi theo 11 phần của thông báo TT (17/12).** Thêm hai mục: "Proposed Method and System Architecture" (Việt) và quan hệ với bài Req2Test gốc trong "Experimental Design" (Thuỳ Anh). Gộp "Results" với "Discussion" của Duy. Đổi "Case Study and Department Assessment" thành "Industrial Evaluation", vì đã có biên bản ký.
+- **Phần của Hoàng:** thêm `confirmation.md`, mục "Department Confirmation" dịch từ mục 8.5 chương 8 theo biên bản ký 18/12. `conclusion.md` đã điền câu về biên bản và sửa câu UTQ-01 (đã đo 50 ca ngoài mẫu, chưa biết khả năng bắt). Phép kiểm số áp dụng cả cho `confirmation.md`.
+- **LaTeX:** `latex.py` sinh `Paper/LaTeX/` (IEEEtran hai cột, pdflatex) và `Paper/Manuscript.pdf`. Hiện 13 trang, quá giới hạn 12; xem `Paper/README.md`.
+- `ghep.py --check` báo lỗi cho tới khi Việt và Thuỳ Anh nộp hai phần mới.
 
 ## Trạng thái 17/12
 

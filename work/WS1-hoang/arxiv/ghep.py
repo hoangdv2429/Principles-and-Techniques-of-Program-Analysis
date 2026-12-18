@@ -10,7 +10,7 @@ Kiểm (--check, trả mã 1 nếu có lỗi):
   1. phần còn thiếu;
   2. quy tắc 9: dùng chính mẫu tìm của Lưu (work/WS5-luu/bg14/tim_ten.py), không chép tên vào đây;
   3. mọi khoá \\cite có trong work/WS2-hien/refs.bib;
-  4. quy tắc 10 cho phần của Hoàng (abstract.md, figure1.md, conclusion.md): mọi số có trong bảng số chương 8
+  4. quy tắc 10 cho phần của Hoàng (abstract.md, figure1.md, conclusion.md, confirmation.md): mọi số có trong bảng số chương 8
      (work/WS1-hoang/bao_cao/ch8_so.md, do ch8_so.py sinh); Abstract không quá 1920 ký tự (giới hạn của arXiv);
   5. chữ tiếng Việt sót trong văn bản (trừ tên người);
   6. chỗ còn để trong ngoặc vuông chờ điền.
@@ -37,11 +37,15 @@ TITLE = ("Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation 
 AUTHORS = ("Đỗ Việt Hoàng, Lê Hoàng Duy, Trần Tuấn Việt, Ngô Văn Tấn Lưu, Đoàn Chính Hào, Đinh Thuỳ Anh, "
            "Nguyễn Thị Thu Hiền  \nHanoi University of Science and Technology")
 
-# Bố cục BG-13. Mỗi mục: (tiêu đề hoặc None, danh sách phần).
+# Bố cục theo 11 phần của thông báo TT (17/12/2026): Title/Authors; Abstract+Keywords; Introduction+RQs+
+# Contributions; Background & Related Work; Proposed Method and System Architecture; Experimental Design;
+# Results and Discussion; Industrial Case Study/Evaluation; Threats; Conclusion; References. Đổi 19/12 từ bố cục
+# BG-13 (#54, 13/12 và 15/12/2026). Mỗi mục: (tiêu đề hoặc None, danh sách phần).
 # Phần: ("file", đường dẫn, độ lệch heading[, "bỏ heading"])
+#     | ("muc", đường dẫn, độ lệch, tên mục "##"): chỉ lấy một mục "##" của tệp
 #     | ("thumuc", thư mục, độ lệch, người, mô tả, mẫu tên tệp)
 #  - độ lệch heading: +1 nghĩa là "##" của tệp thành "###" (tệp là một phần con của mục);
-#  - "thumuc": lấy mọi *.md trừ README.md trong thư mục của người chưa nộp, theo thứ tự tên tệp.
+#  - "thumuc": lấy mọi *.md trừ README.md có tên khớp mẫu, theo thứ tự tên tệp; chưa có thì để khung.
 BO_CUC = [
     (None, [("file", "work/WS1-hoang/arxiv/abstract.md", 0)]),
     ("Introduction", [
@@ -52,27 +56,39 @@ BO_CUC = [
         ("file", "work/WS7-duy/arxiv/introduction_rq_contributions.md", 1),
     ]),
     (None, [("file", "work/WS2-hien/arxiv/background_related_work.md", 0)]),
-    ("Study Design", [
+    ("Proposed Method and System Architecture", [
+        ("thumuc", "work/WS6-viet/arxiv", 1, "Việt",
+         "the proposed four-gate verification method and the architecture of the gate runner V1.0 "
+         "(CLI core, Behave adapter, inputs and outputs; figure from Code/architecture.svg), "
+         "~300-400 words, file work/WS6-viet/arxiv/architecture.md", r"architecture"),
+    ]),
+    ("Experimental Design", [
         ("file", "work/WS7-duy/arxiv/study_design.md", 0, "bỏ heading"),
         ("file", "work/WS2-hien/arxiv/philosophy_methodology.md", 1),
+        ("thumuc", "work/WS3-thuyanh/arxiv", 1, "Thuỳ Anh",
+         "relation to the original Req2Test-Bench study: what is inherited, what was changed, and which results "
+         "are comparable with the original paper (per-project figures), ~200-300 words, "
+         "file work/WS3-thuyanh/arxiv/original_study.md", r"original"),
     ]),
-    ("Results", [
+    ("Results and Discussion", [
         ("file", "work/WS2-hien/arxiv/rq1.md", 1),
         ("file", "work/WS6-viet/arxiv/rq2.md", 1),
         ("file", "work/WS7-duy/arxiv/rq3.md", 1),
         ("thumuc", "work/WS3-thuyanh/arxiv", 1, "Thuỳ Anh",
          "RQ4, UT specifications: coding of 415 UT cases, A+ vs A, UTQ-01 (~800 words)", r"."),
+        ("file", "work/WS6-viet/arxiv/verification_gates.md", 1),
+        ("muc", "work/WS7-duy/arxiv/discussion_threats.md", 1, "Discussion"),
     ]),
-    (None, [("file", "work/WS6-viet/arxiv/verification_gates.md", 0)]),
-    # Thứ tự theo Hào (#125): DevBench trước, đánh giá của bộ phận sau. Tên mục không ghi
-    # "Industrial" vì cả hai phần đều trên benchmark công khai.
-    ("Case Study and Department Assessment", [
+    # Thứ tự theo Hào (#125): DevBench trước, đánh giá của bộ phận sau, rồi biên bản ký 18/12.
+    # 19/12: đổi tên mục thành "Industrial Evaluation" theo thông báo, vì đã có biên bản ký.
+    ("Industrial Evaluation", [
         ("thumuc", "work/WS4-hao/arxiv", 1, "Hào",
          "case study: UT specifications from prose PRDs (DevBench)", r"devbench"),
         ("thumuc", "work/WS4-hao/arxiv", 1, "Hào",
          "department assessment of the verification gates (BG-10)", r"."),
+        ("file", "work/WS1-hoang/arxiv/confirmation.md", 1),
     ]),
-    (None, [("file", "work/WS7-duy/arxiv/discussion_threats.md", 0)]),
+    (None, [("muc", "work/WS7-duy/arxiv/discussion_threats.md", 0, "Threats to Validity")]),
     (None, [("file", "work/WS1-hoang/arxiv/conclusion.md", 0)]),
     ("Data Availability", [
         ("thumuc", "work/WS5-luu/arxiv", 1, "Lưu",
@@ -105,6 +121,14 @@ def lech_heading(text, lech, bo_dau=False):
     return "\n".join(out).strip("\n")
 
 
+def lay_muc(text, ten):
+    """Lấy mục "## ten" (tới mục "##" kế tiếp) của một tệp."""
+    m = re.search(rf"^## {re.escape(ten)}\s*$.*?(?=^## |\Z)", text, flags=re.S | re.M)
+    if not m:
+        raise SystemExit(f"không thấy mục '## {ten}'")
+    return m.group(0).strip("\n")
+
+
 def ghep():
     khoi, thieu, nguon = [f"# {TITLE}", "", AUTHORS, ""], [], []
     for tieu_de, phan in BO_CUC:
@@ -116,6 +140,12 @@ def ghep():
                 bo = len(p) > 3
                 khoi += [lech_heading(doc(path), lech, bo), ""]
                 nguon.append(path)
+                continue
+            if p[0] == "muc":
+                path, lech, ten = p[1], p[2], p[3]
+                khoi += [lech_heading(lay_muc(doc(path), ten), lech), ""]
+                if path not in nguon:
+                    nguon.append(path)
                 continue
             _, thu_muc, lech, nguoi, mo_ta, mau = p
             tep = sorted(f for f in (ROOT / thu_muc).glob("*.md")
@@ -229,7 +259,7 @@ def so_cua_hoang():
     bang = CH8_SO.read_text(encoding="utf-8")
     bang = re.sub(r"(\d),(\d)", r"\1.\2", bang) + " 0.05 "
     thieu = []
-    for ten in ("abstract.md", "figure1.md", "conclusion.md"):
+    for ten in ("abstract.md", "figure1.md", "conclusion.md", "confirmation.md"):
         t = (HERE / ten).read_text(encoding="utf-8")
         t = re.sub(r"\[Signed note[^\]]*\]", "", re.sub(r"\]\([^)]*\)", "]", t))  # bỏ chỗ chờ điền, đường dẫn hình
         for n in sorted(set(SO.findall(t))):
