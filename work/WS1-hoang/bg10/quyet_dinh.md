@@ -8,7 +8,7 @@ BG-10 là **đánh giá của người dùng bộ phận trên benchmark công k
 
 | Phần | Trạng thái 13/12 |
 |---|---|
-| Biên bản xác nhận của bộ phận | **Chưa ký** (đính chính 16/12: bản 13/12 ghi nhầm là đã ký). Hoàng đã soạn biên bản ghi nhận; trưởng bộ phận dự kiến ký thứ Sáu 18/12/2026. Bản gốc có tên đơn vị nên giữ ngoài repo |
+| Biên bản xác nhận của bộ phận | **Đã ký 18/12/2026** (cập nhật 18/12; đính chính 16/12: bản 13/12 ghi nhầm là đã ký, khi đó chưa ký). Mọi ô ở mức cao nhất; nội dung ẩn danh ở `Confirmation/README.md` và `ch8.md` mục 8.5. Bản gốc có tên đơn vị nên giữ ngoài repo |
 | Phiếu đánh giá, quy tắc chọn ca | Hào duyệt 12/12 (`8bfcb8e`), **chưa lên `main`**: Hào chưa mở PR (#47) |
 | Gói gửi P1 (`work/WS4-hao/pilot/goi/`) | Chưa có; cần kết quả BG-09 |
 | Phiếu trả lời, tổng hợp | Chưa có |
@@ -22,7 +22,7 @@ Hai điều kiện cứng:
 **Làm BG-10, gửi gói cho P1 chiều T5 17/12, nhận phiếu trước 10:00 T6 18/12. Không có phiếu đúng hạn thì báo cáo ghi BG-10 là kế hoạch đã duyệt trước, chưa có kết quả.**
 
 Lý do:
-- Biên bản xác nhận dự kiến ký 18/12 (đính chính 16/12, xem bảng mục 1); thêm ý kiến của P1 trên kết quả thật làm phần "hiệu quả tại bộ phận" của RQ4 có dữ liệu, thay vì chỉ có kế hoạch.
+- Biên bản xác nhận dự kiến ký 18/12 (đính chính 16/12, xem bảng mục 1; đã ký đúng ngày 18/12); thêm ý kiến của P1 trên kết quả thật làm phần "hiệu quả tại bộ phận" của RQ4 có dữ liệu, thay vì chỉ có kế hoạch.
 - Phiếu ngắn (4 ý Likert, 3 câu mở) và tối đa 4 ca, P1 đọc được trong khoảng 30–45 phút.
 - Rủi ro chỉ là thời gian của P1; phương án dự phòng không làm hỏng báo cáo.
 

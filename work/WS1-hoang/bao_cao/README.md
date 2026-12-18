@@ -1,6 +1,6 @@
 # Chương 8 · Kết luận (BG-11)
 
-- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4; tối 16/12 thêm mục 8.5, đóng góp đã chuyển cho bộ phận và biên bản ghi nhận).
+- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4; tối 16/12 thêm mục 8.5, đóng góp đã chuyển cho bộ phận và biên bản ghi nhận); 18/12/2026 (mục 8.5 theo biên bản đã ký).
 - **Tệp:** `ch8.md` (chương), `ch8_so.py` (sinh mọi số), `ch8_so.md` (bảng số do script ghi, không sửa tay).
 - **Trạng thái:** đủ bốn RQ, chờ Hoàng duyệt câu chữ. Script đọc `work/WS1-hoang/bg09-best2/` (#102) và `work/WS1-hoang/bg10/phieu_p1.md` (#113), cả hai đã gộp 16/12; thiếu thì script dừng và báo.
 
@@ -20,7 +20,7 @@
 | 8.2: CLI chạy lại ngoại tuyến (số cảnh báo khớp BG-09) | `work/WS6-viet/gates_offline/replay_result/summary.json` (#111) |
 | 8.5: CLI do P1 chạy lại | `work/WS6-viet/gates_offline/replay_p1/summary.json` (`d9d6dcc`; nhật ký `work/WS1-hoang/bg10/thu_p1.md`) |
 
-Mục 8.5 tóm nội dung biên bản ghi nhận của bộ phận (bản Hoàng soạn, trưởng bộ phận dự kiến ký 18/12/2026; bản gốc có tên đơn vị nên không đưa vào repo). Từ 17/12, `ch8.md` ghi đúng tình trạng chưa ký; đoạn dùng sau khi ký nằm ở `bien_ban_sau_khi_ky.md`, Hoàng đối chiếu với bản ký rồi mới thay vào. Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
+Mục 8.5 tóm nội dung biên bản ghi nhận của bộ phận. **Trưởng bộ phận ký ngày 18/12/2026**, tích mức cao nhất ở mọi ô: đồng ý góp ý và đánh giá lượt xác nhận (ý 4); khả năng áp dụng "đã hoặc đang áp dụng vào quy trình", tính từ 15/12/2026; đồng ý công bố số liệu tổng hợp ẩn danh. Hoàng báo kết quả ký ngày 18/12; máy chính điền đoạn ở `ch8.md` theo bản nháp biên bản Hoàng đã soạn (bản bổ sung 17/12, để ngoài repo vì có tên thật). Bản gốc có tên đơn vị và chữ ký, nộp riêng cho giảng viên, không đưa vào repo. Phần ẩn danh ở `Confirmation/README.md`. Câu "chủ repo chưa gộp PR" đúng tới 18/12; PR được gộp thì sửa câu đó. Câu "A+ không khác A nhiều hơn mức dao động" trích từ `work/WS7-duy/aplus_vs_noise.md` (của Duy), không phải số của chương này. Ý trả lời mở của phiếu BG-10 (M1–M3) tóm từ `phieu_p1.md`; diễn giải đầy đủ ở mục 6.4 của Hào.
 
 ## Chạy lại
 
