@@ -9,6 +9,8 @@
   - Commit benchmark: `EXTERNAL.md` (Req2Test-Bench v1.1.0 `c0d7138`, DevEval `bb593c1f`).
   - Phần không chia sẻ được và giới hạn sinh lại: `work/WS1-hoang/ke-hoach-nop-cuoi.md` mục 2, biên bản phỏng vấn ẩn danh (P1 đồng ý cho dùng nội dung), phiếu P1 (đồng ý dùng ẩn danh).
   - Đổi tên tệp, thư mục có tên trước khi công khai: `work/WS5-luu/bg14/README.md`.
+- **Sửa 18/12 theo rà soát của máy chính (#48, 17/12):** ghi phiên bản Python (`make_tables.sh` chạy được trên 3.8 và 3.12; `replay.py` cần 3.10 trở lên); "participants" số nhiều vì buổi phỏng vấn có hai người và cả hai đồng ý.
+- **Gộp phần của Việt (18/12):** ý chính của `work/WS6-viet/arxiv/data_availability_ws6.md` (#142): dữ liệu, script giữ nguyên đường dẫn; tên tệp từng kết quả nằm ở phụ lục dữ liệu và mã nguồn của báo cáo (Phụ lục B). Không chép tên thư mục WS6 hay đường dẫn vào bài.
 - **Kiểm:** quy tắc 9 bằng mẫu của `work/WS5-luu/bg14/tim_ten.py` (không có); không có chữ tiếng Việt, không có ngoặc vuông chờ điền.
 - **Phần dùng AI:** Claude Code soạn nháp tiếng Anh từ các nguồn trên và chạy các phép kiểm; Lưu đọc lại và chịu trách nhiệm bản cuối.
 - **Phần bối cảnh ở Introduction:** Hào đã viết (`work/WS4-hao/arxiv/industrial_context.md`, #125, dùng hình AS-IS của Lưu); Lưu không viết tệp riêng.
