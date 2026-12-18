@@ -31,8 +31,10 @@ ROOT = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, ca
 BIB = ROOT / "work/WS2-hien/refs.bib"
 CH8_SO = ROOT / "work/WS1-hoang/bao_cao/ch8_so.md"
 
-TITLE = ("Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications "
-         "and Verification Gates")  # Hoàng chốt 16/12; 17/12 bỏ "for Reliable LLM-Generated Tests" vì nói quá kết quả
+TITLE = ("Toward More Reliable Agent-Generated Tests from Requirements: Failure Analysis and Verification Gates")
+# Hoàng chọn 19/12 (phương án C). "Toward" làm nhẹ chữ "reliable"; Abstract định nghĩa reliable là bắt được lỗi mà
+# test của nhà phát triển bắt, không chỉ chạy đạt. Tên cũ: 16/12 "... for Reliable LLM-Generated Tests";
+# 17/12 "Do Agent-Generated Tests Catch Faults? Requirement-to-Test Generation with UT Specifications and Verification Gates".
 # Thứ tự tác giả Hoàng chốt 16/12.
 AUTHORS = ("Đỗ Việt Hoàng, Lê Hoàng Duy, Trần Tuấn Việt, Ngô Văn Tấn Lưu, Đoàn Chính Hào, Đinh Thuỳ Anh, "
            "Nguyễn Thị Thu Hiền  \nHanoi University of Science and Technology")

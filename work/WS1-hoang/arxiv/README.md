@@ -44,7 +44,7 @@ pandoc work/WS1-hoang/arxiv/paper_pandoc.md --citeproc --bibliography work/WS2-h
 ## Trạng thái 17/12
 
 - Abstract viết lại theo thứ tự vấn đề, khoảng trống, cách làm, kết quả; thêm Keywords. Ý về khoảng trống lấy từ mục Background của Hiền.
-- Tên bài bỏ "for Reliable LLM-Generated Tests": kết quả chưa đủ để nói "reliable". Phần còn lại giữ như Hoàng chốt 16/12. Chờ Hoàng xác nhận.
+- Tên bài bỏ "for Reliable LLM-Generated Tests": kết quả chưa đủ để nói "reliable". Phần còn lại giữ như Hoàng chốt 16/12. Chờ Hoàng xác nhận. **19/12: Hoàng chọn tên mới** "Toward More Reliable Agent-Generated Tests from Requirements: Failure Analysis and Verification Gates"; Abstract thêm một câu định nghĩa "reliable" là bắt được lỗi mà test của nhà phát triển bắt, không chỉ chạy đạt.
 - Đã có phần của Hào. Còn thiếu RQ4 đặc tả UT (Thuỳ Anh, #137 đang chờ gộp) và Data Availability (Lưu).
 - **Độ dài:** dựng thử một cột, chữ 10 pt, lề 2,2 cm thì được 14 trang khi còn thiếu hai phần trên. Yêu cầu là 10–12 trang, nên phải cắt hoặc dàn hai cột.
 - `paper.md` còn mã nội bộ (BG-09, tên thư mục) trong phần của các thành viên; đề xuất thay bằng tên dễ hiểu ở #54.

@@ -151,7 +151,7 @@ def ky_tu(tex):
 
 def main_tex(tom_tat, tu_khoa):
     tac_gia = [khong_dau(t.strip()) for t in ghep.AUTHORS.split("  \n")[0].split(",")]
-    tg = r" \and ".join(tac_gia)
+    tg = ", ".join(tac_gia[:4]) + r",\\" + ", ".join(tac_gia[4:])  # hai dòng căn giữa; \and làm IEEEtran tách cột
     td = khong_dau(ghep.TITLE)
     tom = pandoc(khong_dau(tom_tat)).strip()
     kw = khong_dau(tu_khoa).rstrip(".").replace(";", ",")
