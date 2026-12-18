@@ -79,7 +79,7 @@ def main():
     e1, bg = read_counts(args.report_dir)
     figures = {
         'rq2-e1.svg': chart('RQ2: E1 theo từng lượt', [(f'{m} – lượt {r}', e1[m, r]) for m in ('Pass', 'KC') for r in ('1', '2')], ('A: che mã', 'B: thấy mã'), 'Nguồn: Bảng 5.5; mỗi lượt 180 cặp. Độ dài thanh là tỷ lệ.'),
-        'bg09.svg': chart('BG-09: lượt xác nhận G2/G4', [('Pass', bg['Pass']), ('KC ngoài mẫu', bg['KC_ngoài (chính)'])], ('Đối chứng', 'Qua cổng'), 'Nguồn: Bảng 6.6; 38 cặp. KC ngoài mẫu là chỉ số chính.'),
+        'bg09.svg': chart('Lượt xác nhận G2/G4', [('Pass', bg['Pass']), ('KC ngoài mẫu', bg['KC_ngoài (chính)'])], ('Đối chứng', 'Qua cổng'), 'Nguồn: Bảng 6.6; 38 cặp. KC ngoài mẫu là chỉ số chính.'),
     }
     if not args.check:
         args.out_dir.mkdir(parents=True, exist_ok=True)
