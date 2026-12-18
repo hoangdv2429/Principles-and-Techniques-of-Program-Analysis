@@ -320,7 +320,8 @@ def run_case(project, tests, manifest, logdir, baseline_log, mutant, timeout):
     mutants = read_mutants(manifest)
     with tempfile.TemporaryDirectory(prefix="ws6-behave-") as tmp:
         # Dry-run imports steps: never reuse that worktree for actual execution.
-        roots = [Path(tmp) / "discovery", Path(tmp) / "execution"]
+        root = Path(tmp).resolve()
+        roots = [root / "discovery", root / "execution"]
         identities = []
         for work in roots:
             work.mkdir()

@@ -5,7 +5,7 @@ from gates import review, sample_mutants, markdown
 
 class GatesTest(unittest.TestCase):
     def setUp(self):
-        self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name); self.tests=self.root/'tests'; self.tests.mkdir(); (self.tests/'steps.py').write_text('context.table = []\n')
+        self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name).resolve(); self.tests=self.root/'tests'; self.tests.mkdir(); (self.tests/'steps.py').write_text('context.table = []\n')
         self.cfg={'static_rules':['reserved_context_attribute'],'k':2,'mutant_pool':['a','b','c'],'baseline_command':['baseline'],'mutant_command':['mutant','{mutant}']}
     def tearDown(self): self.tmp.cleanup()
     def test_default_offline(self):

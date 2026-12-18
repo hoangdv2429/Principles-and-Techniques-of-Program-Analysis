@@ -65,7 +65,7 @@ def main():
     # Verify the entire snapshot against the originals, including feature files and manifest.
     inputs = input_hashes(project, tests, manifest)
     with tempfile.TemporaryDirectory(prefix="ws6-v1-snapshot-") as tmp:
-        root = Path(tmp)
+        root = Path(tmp).resolve()
         sp, st, sm = root / "project", root / "tests", root / "mutants.json"
         sp.mkdir()
         adapter.copy_tree(project / "src", sp / "src")
