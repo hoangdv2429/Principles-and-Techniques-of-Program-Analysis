@@ -1,13 +1,14 @@
-# Reference · Tài liệu tham khảo
+# Reference · Tài liệu tham khảo và tổng quan
 
-29 tài liệu nhóm đã trích trong hai lần báo cáo tiến độ (19/11 và 25/11/2026). Số thứ tự [n] giống số trong slide.
+Danh mục nền gồm 29 tài liệu nhóm đã trích trong hai lần báo cáo tiến độ (19/11 và 25/11/2026), do Đỗ Việt Hoàng lập ngày 28/11/2026; các bảng bên dưới được giữ nguyên (số thứ tự [n] theo slide báo cáo tiến độ). Cập nhật cho bản nộp cuối: Nguyễn Thị Thu Hiền, 18/12/2026.
 
-- **File PDF:** [`pdf/`](pdf/), tên file là `<số>_<khoá BibTeX>.pdf`.
-- **BibTeX:** [`work/WS2-hien/refs.bib`](../work/WS2-hien/refs.bib), có 22 mục ([1]–[16], [22]–[27]). Các mục [17]–[21], [28], [29] chưa có trong `refs.bib`.
-- **Tóm tắt từng bài và liên hệ với đề tài:** [`work/WS2-hien/related_work.md`](../work/WS2-hien/related_work.md)
+- **BibTeX dùng trong báo cáo:** [`references.bib`](references.bib) — 39 khoá, đồng bộ với `work/WS2-hien/refs.bib` (18/12/2026): 22 khoá của hai báo cáo tiến độ, 12 bài bổ sung BG-06, 3 tài liệu phương pháp BG-03 (Popper, Hevner, Peffers), Braun & Clarke (BG-07) và preprint Ma & Eisty (15/12/2026).
+- **Tổng quan tài liệu:** [`tong_quan.md`](tong_quan.md) — bốn mảng nghiên cứu, khoảng trống RQ1–RQ4, vị trí đề tài và danh mục 12 bài bổ sung BG-06.
+- **File PDF:** [`pdf/`](pdf/), tên file là `<số>_<khoá BibTeX>.pdf` (26 file của danh mục nền 29 tài liệu).
+- **Tóm tắt từng bài và nguồn kiểm chứng:** [`work/WS2-hien/related_work.md`](../work/WS2-hien/related_work.md), [`work/WS2-hien/bg06_bai_moi.md`](../work/WS2-hien/bg06_bai_moi.md).
 - **Thông báo, hướng dẫn của giảng viên:** [`thong-bao/`](thong-bao/)
 
-Các PDF chỉ để nhóm và giảng viên đọc. Repo để chế độ riêng tư, không công khai. Bản arXiv có thể khác bản đăng tạp chí; khi trích dẫn thì dùng thông tin của bản đăng (xem `refs.bib`).
+Các PDF chỉ để nhóm và giảng viên đọc. Repo ở chế độ riêng tư, không công khai. Bản arXiv có thể khác bản đăng tạp chí; khi trích dẫn thì dùng thông tin của bản đăng (xem `references.bib`).
 
 ## Danh mục
 
@@ -72,6 +73,37 @@ Cột PDF: **có** nghĩa là file đã có trong `pdf/`. **chưa** nghĩa là b
 | Bài | Lý do | PDF |
 |---|---|---|
 | X. He và cộng sự, "From What to How: Bridging User Requirements with Software Development Using LLMs" (DesBench, arXiv 2602.13611) | Ứng viên benchmark, bị loại vì chưa công bố dữ liệu (slide báo cáo 1) | có (`x_he2026desbench.pdf`) |
+
+## Bổ sung cho báo cáo cuối
+
+Các tài liệu dưới đây không nằm trong danh mục nền 29 tài liệu của hai báo cáo tiến độ nhưng có trong `references.bib` của báo cáo cuối. PDF của nhóm bài BG-06 chưa có trong `pdf/`; nguồn tra cứu ở `work/WS2-hien/bg06_bai_moi.md` và `work/WS2-hien/related_work.md`.
+
+### 12 bài bổ sung BG-06
+
+| # | Khoá | Bài | Venue / nguồn | Người đọc |
+|---|---|---|---|---|
+| 1 | `konstantinou2024oracles` | Can we find bugs using LLM-generated oracles? | arXiv 2410.21136 (preprint) | Thuỳ Anh |
+| 2 | `alshahwan2024testgen` | Automated Unit Test Improvement using LLMs at Meta (TestGen-LLM) | FSE 2024 Companion, 10.1145/3663529.3663839 | Thuỳ Anh |
+| 3 | `schafer2024empirical` | An Empirical Evaluation of Using LLMs for Automated Unit Test Generation (TestPilot) | TSE 50(1), 2024, 10.1109/TSE.2023.3334955 | Thuỳ Anh |
+| 4 | `mundler2024swtbench` | SWT-Bench | NeurIPS 2024, arXiv 2406.12952 | Thuỳ Anh |
+| 5 | `dinella2022toga` | TOGA: A Neural Method for Test Oracle Generation | ICSE 2022, 10.1145/3510003.3510141 | Thuỳ Anh |
+| 6 | `bodicoat2025oracle` | Understanding LLM-Driven Test Oracle Generation | AIware 2025, 10.1109/AIWARE69974.2025.00011 | Thuỳ Anh |
+| 7 | `barr2015oracle` | The Oracle Problem in Software Testing: A Survey | TSE 41(5), 2015, 10.1109/TSE.2014.2372785 | Hiền |
+| 8 | `harman2025mutation` | Mutation-Guided LLM-based Test Generation at Meta (ACH) | FSE 2025, 10.1145/3696630.3728544 | Hiền |
+| 9 | `runeson2009guidelines` | Guidelines for Conducting and Reporting Case Study Research in SE | EMSE 14(2), 2009, 10.1007/s10664-008-9102-8 | Hiền |
+| 10 | `chen2024chatunittest` | ChatUniTest: A Framework for LLM-Based Test Generation | FSE 2024 Companion, 10.1145/3663529.3663801 | Hiền |
+| 11 | `nan2025intut` | Test Intention Guided LLM-Based Unit Test Generation (IntUT) | ICSE 2025, 10.1109/ICSE55347.2025.00243 | Hiền |
+| 12 | `wang2026reag` | Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software (REAG) | ASE 2026, 10.1145/3832783.3834491 | Hiền |
+
+### Tài liệu bổ sung khác
+
+| Khoá | Tài liệu | Dùng ở |
+|---|---|---|
+| `popper1959logic` | Popper, The Logic of Scientific Discovery | Triết lý khoa học, chương 3.2 |
+| `hevner2004design` | Hevner và cộng sự, Design Science in Information Systems Research | Mục 3.2.4 |
+| `peffers2007design` | Peffers và cộng sự, A Design Science Research Methodology for Information Systems Research | Mục 3.2.4 |
+| `braun2006thematic` | Braun và Clarke, Using Thematic Analysis in Psychology | BG-07 (Hào); chưa trích trong báo cáo |
+| `ma2026requirements` | Ma và Eisty, From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs (arXiv 2607.10277, preprint) | Mục 2.3 (bổ sung 15/12/2026, ngoài 12 bài BG-06) |
 
 ## Cách lấy file
 

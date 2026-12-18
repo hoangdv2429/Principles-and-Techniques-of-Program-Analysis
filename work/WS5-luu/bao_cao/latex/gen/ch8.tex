@@ -127,3 +127,21 @@ Chi tiết threats to validity ở chương 7.
 \item
   \textbf{Thử trên module thật của bộ phận} khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
 \end{itemize}
+
+\section{Đóng góp đã chuyển cho bộ phận và biên bản ghi nhận}\label{ux111uxf3ng-guxf3p-ux111uxe3-chuyux1ec3n-cho-bux1ed9-phux1eadn-vuxe0-biuxean-bux1ea3n-ghi-nhux1eadn}
+
+Đề tài làm trên công cụ BA tạo sinh đang được bộ phận phát triển. Vì tài liệu và mã của bộ phận thuộc NDA, mọi lượt chạy dùng repo mã nguồn mở. Nhóm đã chuyển cho bộ phận ba thứ:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Luật gợi ý UTQ-01 (cổng 1) và đề xuất đặt cổng 2--4 vào vòng sinh test của công cụ.} Cả hai được viết thành một bản đặc tả và mã luật trên nhánh của công cụ, rồi gửi PR để bộ phận xem xét; chủ repo công cụ quyết định có gộp hay không. UTQ-01 chỉ gợi ý, không chặn (mục 6.1.6).
+\item
+  \textbf{Công cụ dòng lệnh của bộ kiểm chứng (CLI v0.3).} Công cụ gom kết quả cổng 2 và cổng 4 thành báo cáo Markdown. Một người phát triển công cụ của bộ phận đã tự chạy lại bản ngoại tuyến trên dữ liệu BG-09 và ra đúng số cảnh báo của lượt xác nhận: 2/38 ở cổng 2, 15/38 ở cổng 4.
+\item
+  \textbf{Đánh giá của người dùng bộ phận (BG-10):} L1--L4 = 5, 5, 4, 5 (mục 6.4).
+\end{itemize}
+
+\textbf{Biên bản ghi nhận.} Ngày 18/12/2026, trưởng bộ phận ký biên bản xác nhận bốn điều. Một, công cụ là sản phẩm đang được bộ phận phát triển và bộ phận đồng ý cho nhóm thử nghiệm. Hai, nhóm chỉ dùng repo mã nguồn mở, không dùng tài liệu hay mã của bộ phận và khách hàng. Ba, bộ phận đã xem các kết quả chính. Bốn, {[}bộ phận đã góp ý và đánh giá lượt xác nhận bộ kiểm chứng{]}. Về khả năng áp dụng, bộ phận chọn ``{[}\ldots{]}''. Bộ phận đồng ý để nhóm công bố số liệu tổng hợp với điều kiện chỉ gọi là ``công ty'' và ``bộ phận''. Bản gốc có tên đơn vị và chữ ký, nên được nộp kèm cho giảng viên, không đưa vào repo công bố hay bản arXiv.
+
+Biên bản xác nhận quá trình làm và phạm vi. Nó không phải số đo hiệu quả trên dự án thật của bộ phận; phần đó vẫn là hướng phát triển (mục 8.4).

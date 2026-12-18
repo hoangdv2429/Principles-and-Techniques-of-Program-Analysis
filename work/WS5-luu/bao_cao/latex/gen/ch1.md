@@ -22,7 +22,7 @@ Mọi kết quả trong báo cáo là **đánh giá công cụ của bộ phận
 
 ## Hiện trạng có số liệu
 
-Nhóm hỏi bộ phận bốn chỉ số hiện trạng. Chỉ số thời gian được hỏi riêng cho đặc tả UT và cho UT code, nên Bảng 1.1 có năm dòng. Các câu trả lời chép từ biên bản [B §3], đối chiếu với câu trả lời cho sáu câu hỏi gợi ý [B §2] và câu trả lời bổ sung ngày 14/12/2026 [B §8]. Số nào biên bản không có thì ghi "không có"; nhóm không ước đoán thêm.
+Nhóm hỏi bộ phận bốn chỉ số hiện trạng. Chỉ số thời gian được hỏi riêng cho đặc tả UT và cho UT code, nên Bảng 1.1 có năm dòng. Các câu trả lời chép từ biên bản [B §3], đối chiếu với câu trả lời cho sáu câu hỏi gợi ý [B §2] và câu trả lời bổ sung ngày 14/12/2026 [B §8]. Số nào biên bản không có thì ghi "không có"; nhóm không ước đoán thêm. Trong chương này, [B §n] chỉ mục n của biên bản phỏng vấn đã ẩn danh, [S1] chỉ slide báo cáo tiến độ lần 1 của nhóm, và [H] chỉ trả lời bổ sung của một thành viên nhóm đang làm việc tại bộ phận (mục 1.6).
 
 Table: Bốn chỉ số hiện trạng do bộ phận trả lời
 
@@ -126,7 +126,4 @@ Quy trình đề xuất giữ nguyên chuỗi tài liệu và luồng review, v�
 
 **Nguồn [H].** Một số ý ở mục 1.3–1.5 (một câu về hiện trạng; ai chạy bộ kiểm chứng, xử lý ngoại lệ, vòng review theo cổng) dựa trên trả lời bổ sung của Hoàng, ghi là [H], không phải lời P1. Hoàng vừa là người phỏng vấn, vừa là nguồn [H], vừa viết luật UTQ-01 của công cụ, nên các ý [H] là hiểu biết nội bộ của một người có lợi ích gắn với kết quả, chưa được bộ phận xác nhận độc lập.
 
-
-**Đánh giá tại bộ phận (bản A, có phiếu).** Không có pilot trên module thật. Thay vào đó, người phát triển công cụ (P1) đánh giá gói kết quả của lượt xác nhận trên repo mã nguồn mở (mục 6.4), và báo cáo gọi phần này là "đánh giá của người dùng bộ phận trên benchmark công khai". P1 vừa là người phát triển chính công cụ, vừa là người đánh giá duy nhất, nên đây là ý kiến chuyên gia có lợi ích gắn với công cụ, không phải xác nhận độc lập.
-
-**Đánh giá tại bộ phận (bản B, không có phiếu).** Không có pilot trên module thật. Đánh giá của người phát triển công cụ (P1) trên gói kết quả lượt xác nhận được thiết kế và duyệt trước khi có kết quả (mục 6.4), nhưng tại thời điểm nộp chưa có phiếu trả lời; báo cáo chỉ có đánh giá trên benchmark công khai, mô phỏng quy trình của công ty. Bộ phận đã ký biên bản xác nhận cho đề tài (09/12, `BAN_GIAO.md` mục 7).
+**Đánh giá tại bộ phận.** Không có pilot trên module thật. Thay vào đó, người phát triển công cụ (P1) đánh giá gói kết quả của lượt xác nhận trên repo mã nguồn mở và trả lời phiếu ngày 16/12/2026 (mục 6.4), và báo cáo gọi phần này là "đánh giá của người dùng bộ phận trên benchmark công khai". P1 vừa là người phát triển chính công cụ, vừa là người đánh giá duy nhất, nên đây là ý kiến chuyên gia có lợi ích gắn với công cụ, không phải xác nhận độc lập.

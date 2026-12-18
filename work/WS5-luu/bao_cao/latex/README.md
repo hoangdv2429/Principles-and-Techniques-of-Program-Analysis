@@ -55,4 +55,3 @@ AI (Claude Code) viết `ghep.py`, `loc.lua` và khung LaTeX theo template IT540
 - Hình 1.1 (AS-IS) vẽ một hàng ngang nên bị thu nhỏ cho vừa khổ dọc; chữ trong hình nhỏ hơn cỡ 13 mà hướng dẫn yêu cầu. Cần vẽ lại thành hai hàng nếu giảng viên soi.
 - Danh mục tài liệu theo kiểu `unsrtnat` (ghi "and", liệt kê đủ tác giả), chưa đúng mẫu "và cộng sự" của hướng dẫn. TeX Live bản basic trên máy không có `IEEEtran.bst`.
 - Chưa có phép kiểm quy cách trên PDF như `kiem_quy_cach.py` của bản Word; `ghep.py` mới kiểm cấu trúc đề mục, đầu đề bảng, số bảng, tên cấm, trích dẫn và dòng tràn lề.
-- Chương 8 (Hoàng) chưa có file, đang để chỗ trống.
