@@ -60,6 +60,21 @@ class AdapterIntegration(unittest.TestCase):
         self.check("normal", "mutants.json", "pass", "warning",
                    {"threshold-strict": "survived", "discount-small": "killed"})
 
+    def test_symlinked_temp_directory(self):
+        from unittest.mock import patch
+
+        real = self.root.resolve() / "real-tmp"
+        real.mkdir()
+        alias = real.with_name("tmp-link")
+        try:
+            alias.symlink_to(real, target_is_directory=True)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest(f"directory symlinks unavailable: {exc}")
+        # The subprocess must inherit the alias, not its canonical path.
+        with patch.dict(os.environ, {"TMPDIR": str(alias)}):
+            self.check("normal", "mutants.json", "pass", "warning",
+                       {"threshold-strict": "survived", "discount-small": "killed"})
+
     def test_boundary_all_killed(self):
         self.check("boundary", "mutants.json", "pass", "no_warning",
                    {"threshold-strict": "killed", "discount-small": "killed"})
