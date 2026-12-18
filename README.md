@@ -47,20 +47,22 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | Tệp / Thư mục | Nội dung |
 |---|---|
 | [`REPRODUCE.md`](REPRODUCE.md) | Hướng dẫn tái lập 3 mức (bảng số offline, công cụ CLI/V1.0, đầu-cuối) |
-| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Sổ đăng ký 29 thí nghiệm và phân tích (commit giao thức, đường dẫn, loại bằng chứng) |
+| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Sổ đăng ký 30 thí nghiệm và phân tích (commit giao thức, đường dẫn, loại bằng chứng) |
 | [`Experiments/`](Experiments/) | Mục lục thực nghiệm và [`BANG_DOI_CHIEU_KET_LUAN.md`](Experiments/BANG_DOI_CHIEU_KET_LUAN.md) |
 | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) | Bảng đóng góp CRediT đủ 7/7 thành viên và minh chứng commit |
 | [`AI_USAGE.md`](AI_USAGE.md) | Khai báo sử dụng mô hình thực nghiệm và trợ lý AI của cả nhóm |
+| [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | Bảng giải trình đối chiếu các nhận xét đánh giá của giảng viên |
 | [`DECISIONS.md`](DECISIONS.md) | Nhật ký các quyết định phương pháp và điều phối theo ngày |
-| [`Code/`](Code/) | Bản đồ mã nguồn và công cụ kiểm chứng V1.0 (cùng `INSTALL.md`, `USAGE.md`, `Dockerfile` trong gói nộp R3) |
+| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 51 test) và hướng dẫn sử dụng |
+| [`Report/`](Report/) | Bản PDF báo cáo tiểu luận hoàn chỉnh ([`bao_cao_1TT_M3.pdf`](Report/bao_cao_1TT_M3.pdf)) |
 | [`Paper/`](Paper/) | Bài báo tiếng Anh (LaTeX 10–12 trang; chưa nộp arXiv trước khi giảng viên duyệt) |
 | [`Presentation/`](Presentation/) | Slide các đợt báo cáo tiến độ và bảo vệ |
-| [`Reference/`](Reference/) | Tài liệu tham khảo và thông báo môn học |
+| [`Reference/`](Reference/) | Tài liệu tham khảo (`references.bib` 39 mục), tổng quan và thông báo môn học |
 | [`results/`](results/) | Dữ liệu thô của các lượt chạy (E1, E1r2, E1rep, A+, E2, DevBench) |
 | [`tools/`](tools/) | Script vận hành sinh test và chấm mutation |
 | [`work/`](work/) | Không gian làm việc theo thành viên (`WS1-hoang` đến `WS7-duy`), bản ghép báo cáo PDF tại [`work/WS5-luu/bao_cao/latex/main.pdf`](work/WS5-luu/bao_cao/latex/main.pdf) |
 
-*(Các mục nộp bổ sung cho đợt R3 20/12 như `Report/`, `Industrial_Evaluation/`, `REVIEW_RESPONSE.md`, `Research/`, `Confirmation/` được bổ sung trực tiếp vào gốc kho mã theo kế hoạch phân công.)*
+*(Các mục nộp còn lại cho đợt R3 20/12 như `INSTALL.md`, `Dockerfile`, `Industrial_Evaluation/`, `Research/`, `Confirmation/` đang được các thành viên bổ sung vào gốc kho mã theo tiến độ R3.)*
 
 ## 5. Nhóm thực hiện và quy trình đảm bảo toàn vẹn
 

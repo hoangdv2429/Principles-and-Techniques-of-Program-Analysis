@@ -7,7 +7,7 @@ Thư mục này đóng vai trò **mục lục tập trung** và **bảng đối 
 ## 1. Tài liệu cốt lõi trong thư mục này
 
 - [`BANG_DOI_CHIEU_KET_LUAN.md`](BANG_DOI_CHIEU_KET_LUAN.md): bảng nối từng kết luận chính (RQ1–RQ4, C1–C4) với số liệu, loại bằng chứng, dữ liệu gốc, script tái lập và giới hạn bắt buộc đọc kèm.
-- [`../EXPERIMENTS.md`](../EXPERIMENTS.md): sổ đăng ký đầy đủ 29 thí nghiệm và phân tích (mốc commit giao thức, đường dẫn kết quả, loại bằng chứng — kiểm tự động bằng `python3 work/WS7-duy/check_experiments.py`).
+- [`../EXPERIMENTS.md`](../EXPERIMENTS.md): sổ đăng ký đầy đủ 30 thí nghiệm và phân tích (mốc commit giao thức, đường dẫn kết quả, loại bằng chứng — kiểm tự động bằng `python3 work/WS7-duy/check_experiments.py`).
 - [`../REPRODUCE.md`](../REPRODUCE.md): hướng dẫn tái lập theo 3 mức.
 
 ## 2. Mục lục dữ liệu và phân tích theo từng thí nghiệm
