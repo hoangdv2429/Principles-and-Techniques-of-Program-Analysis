@@ -1,0 +1,33 @@
+\chapter{Dữ liệu và mã nguồn}\label{dux1eef-liux1ec7u-vuxe0-muxe3-nguux1ed3n}
+
+Đường dẫn tính từ gốc repo. Phụ lục này là phần WS6 đề nghị ghép vào phụ lục dữ liệu và mã nguồn chung; không đổi tên các tệp hoặc thư mục thực nghiệm. Dữ liệu, phép tính và nhật ký đã có được giữ nguyên.
+
+\section{RQ2 --- Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản}\label{rq2-ux1ea3nh-hux1b0ux1edfng-cux1ee7a-muxe3-nguux1ed3n-vuxe0-chux1ec9-dux1eabn-ux1b0u-tiuxean-kux1ecbch-bux1ea3n}
+
+\begin{itemize}
+\tightlist
+\item
+  Hai lượt E1, kết quả cặp: \texttt{results/\allowbreak{}E1rep/\allowbreak{}RESULTS.\allowbreak{}md}; phép tính theo giao thức: \texttt{tools/\allowbreak{}e1/\allowbreak{}analyze.\allowbreak{}py}; đối chiếu: \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}dong\_\allowbreak{}gop.\allowbreak{}md}.
+\item
+  E2: \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}e2\_\allowbreak{}results.\allowbreak{}md}; nhánh không chạy thử: \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y-\allowbreak{}kien-\allowbreak{}1-\allowbreak{}2/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}md}; thí nghiệm chỉ dẫn ``kịch bản là chuẩn'': \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}txt} và \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}ket\_\allowbreak{}qua\_\allowbreak{}m2.\allowbreak{}txt}.
+\item
+  Tái lập RQ2 từ gốc: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}py}.
+\end{itemize}
+
+\section{Lượt xác nhận bộ kiểm chứng G2/G4}\label{lux1b0ux1ee3t-xuxe1c-nhux1eadn-bux1ed9-kiux1ec3m-chux1ee9ng-g2g4}
+
+\begin{itemize}
+\tightlist
+\item
+  Giao thức, kết quả và ghi chú hậu nghiệm: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}giao\_\allowbreak{}thuc.\allowbreak{}md}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}md}; biên bản kiểm độc lập: \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg09/\allowbreak{}doi\_\allowbreak{}chieu.\allowbreak{}md}.
+\item
+  Kết quả theo giao thức: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}analyze\_\allowbreak{}final.\allowbreak{}py}; phân tích mô tả theo đường sửa: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}repair\_\allowbreak{}paths.\allowbreak{}py}.
+\item
+  Đối chiếu hậu nghiệm cảnh báo trước sửa G4: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}check\_\allowbreak{}pre\_\allowbreak{}g4.\allowbreak{}py}; chi tiết và phép tái lập phân loại sai khác: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}test\_\allowbreak{}diff/\allowbreak{}summary.\allowbreak{}json}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}test\_\allowbreak{}diff/\allowbreak{}analyze\_\allowbreak{}diff.\allowbreak{}py} (xem hướng dẫn trong README cùng thư mục).
+\item
+  Đối chiếu hai lượt sinh có sẵn: \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}json} và \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}tinh.\allowbreak{}py} với \texttt{-\allowbreak{}-\allowbreak{}check}; kiểm lại bảng số bổ sung: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}test\_\allowbreak{}diff/\allowbreak{}check\_\allowbreak{}followup.\allowbreak{}py}.
+\item
+  Chạy thử ngoại tuyến bởi người phát triển công cụ tại bộ phận: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}gates\_\allowbreak{}offline/\allowbreak{}replay\_\allowbreak{}p1/\allowbreak{}summary.\allowbreak{}json}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}gates\_\allowbreak{}offline/\allowbreak{}replay\_\allowbreak{}p1/\allowbreak{}instances.\allowbreak{}tsv}; nhật ký PR \href{https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/118}{\#118}. Đây là nhập kết quả đã lưu, không phải chạy test/chấm lại.
+\end{itemize}
+
+Hình ngay sau Bảng 5.5 và Bảng 6.6 được sinh từ các dòng bảng bằng \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}figures/\allowbreak{}make\_\allowbreak{}figures.\allowbreak{}py}; dùng \texttt{-\allowbreak{}-\allowbreak{}check} để kiểm SVG mà không ghi lại. Không gọi model, không chấm lại benchmark.

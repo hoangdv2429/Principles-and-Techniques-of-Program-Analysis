@@ -68,6 +68,8 @@ Một hướng tiếp cận khác là sinh đặc tả kiểm thử thay vì mã
 
 Đối với test do LLM sinh, Zhao và cộng sự \cite{zhao2026coverage} lặp lại hai nghiên cứu kinh điển trên hơn 100.000 test của 11 LLM cho Defects4J. Khi mã nguồn đưa vào là bản đúng và so sánh giữa các mô hình, độ phủ và raw mutation score tương quan từ vừa đến mạnh với tỷ lệ phát hiện lỗi thật; trong cùng một mô hình, tương quan yếu; khi mã nguồn có lỗi, độ phủ không còn cho biết test có phát hiện được lỗi đó hay không. Tổng quan của Papadakis và cộng sự \cite{papadakis2019mutation} trên hơn 400 nghiên cứu đưa ra bảy điểm thực hành tốt khi sử dụng mutation trong thí nghiệm có kiểm soát, trong đó có việc giải thích lựa chọn toán tử và nêu rõ có dựa vào giả định chương trình sạch hay không.
 
+Ở hướng truy vết, REST-at \cite{leonquinstedt2026restat} dùng LLM khôi phục liên kết giữa yêu cầu và test thủ công mức hệ thống; trên bộ dữ liệu công nghiệp có quy chuẩn tài liệu, F1 đạt khoảng 93--98\%, nhưng chỉ 57--79\% trên bộ còn lại, và cách viết prompt cùng độ mơ hồ của yêu cầu ảnh hưởng mạnh hơn kích thước mô hình. Ở chiều từ test tới mã nguồn, NameRTS \cite{wang2026namerts} chọn test hồi quy cho Python bằng đồ thị nối tên định danh với phần tử mã nguồn, không cần dựng call graph. Đề tài không làm chọn test hồi quy nhưng kế thừa ý nối test với mã nguồn qua tên: chỉ số API F1 so các hàm mà test sinh ra gọi với các hàm mà test gốc gọi, được đặt cạnh độ phủ Jaccard trong RQ3.
+
 \textbf{Khoảng trống → RQ3.} Quan hệ giữa độ phủ và khả năng diệt mutant đã được nghiên cứu đối với test do người viết và test do LLM sinh từ mã nguồn, nhưng chưa được nghiên cứu đối với test do tác tử sinh từ kịch bản yêu cầu mà không thấy phần cài đặt. RQ3 đặt câu hỏi: trong các test đã chạy đạt, Pass và độ phủ có dự báo được KillComplete hay không?
 
 \section{Đặc tả UT và triển khai trong công nghiệp (RQ4)}\label{ux111ux1eb7c-tux1ea3-ut-vuxe0-triux1ec3n-khai-trong-cuxf4ng-nghiux1ec7p-rq4}
@@ -141,7 +143,7 @@ SWT-Bench
 \textbf{Ghi chú ô E2 (0/30):} tỷ lệ 0/30 phản ánh việc không có test nào trượt trên mã nguồn đúng, nên không có trường hợp nào để xét hiện tượng chép lỗi; điều này không có nghĩa là oracle đã được kiểm chứng. Chi tiết xem \texttt{e2\_\allowbreak{}results.\allowbreak{}md}.
 \end{quote}
 
-Năm công trình đối chiếu gồm Req2Test-Bench, Konstantinou và cộng sự, TestGen-LLM, ACH của Meta và SWT-Bench. Ba khác biệt chính của đề tài là: (1) giữ kịch bản làm chuẩn và đo riêng hiện tượng oracle chép hành vi mã nguồn lỗi; (2) phân tách khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle; (3) lượng hoá chi phí của bộ kiểm chứng và thu thập đánh giá của người phát triển công cụ, dù quy mô công nghiệp nhỏ hơn các báo cáo của Meta.
+Năm công trình đối chiếu gồm Req2Test-Bench \cite{qi2026req2test}, Konstantinou và cộng sự \cite{konstantinou2024oracles}, TestGen-LLM \cite{alshahwan2024testgen}, ACH của Meta \cite{harman2025mutation} và SWT-Bench \cite{mundler2024swtbench}. Ba khác biệt chính của đề tài là: (1) giữ kịch bản làm chuẩn và đo riêng hiện tượng oracle chép hành vi mã nguồn lỗi; (2) phân tách khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle; (3) lượng hoá chi phí của bộ kiểm chứng và thu thập đánh giá của người phát triển công cụ, dù quy mô công nghiệp nhỏ hơn các báo cáo của Meta.
 
 \section{Tóm tắt chương}\label{tuxf3m-tux1eaft-chux1b0ux1a1ng}
 
