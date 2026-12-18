@@ -97,6 +97,8 @@ DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào th
 
 Nhánh A của nhóm cùng cấu hình với bài gốc (agent Codex, model Sol, view giấu code) nhưng cho KillComplete 47,8% (E1 lượt 1), cao hơn con số 31,3% bài gốc báo cho Codex/Sol. Hai số này không so trực tiếp được: số của bài là trung bình không trọng số trên 8 dự án, còn nhóm chỉ dùng 2 dự án.
 
+Table: Pass@1 và KillComplete@1 của nhánh A so với bài Req2Test-Bench gốc (Codex/Sol)
+
 | | Pass@1 | KillComplete@1 |
 |---|---:|---:|
 | Bài gốc, Codex/Sol, trung bình 8 dự án | 73,5% | 31,3% |
@@ -112,7 +114,7 @@ Theo từng dự án, KillComplete của bài gốc là 56,1% ở python-docx v�
 
 ### Phương pháp
 
-E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5 và script tools/e1/analyze.py. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
+E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép *theo giao thức* cho E1 từng lượt là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5 và script tools/e1/analyze.py. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 (*theo giao thức*) là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
 
 ### Kết quả E1
 
@@ -133,7 +135,7 @@ Table: Kết quả Pass@1 và KillComplete@1 của E1 theo từng lượt
 \end{figure}
 ```
 
-Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6% (+7,5 điểm %, KTC 95% [+3,5; +12,3]); KC tăng từ 48,9% lên 53,6% (+4,7 điểm %, KTC [+0,6; +9,0]). Pass tăng rõ ở cả hai lượt; KC tăng ít hơn, từng lượt chưa đạt ngưỡng p<0,05. Trên thang sinh → biên dịch → nối → thực thi → oracle, bằng chứng nổi bật ở khâu nối/thực thi, không đủ để quy lợi ích riêng cho oracle. Ô B-norun bổ sung theo giao thức, sơ bộ trên 45 instance python-docx: Pass A/B-norun/B lần lượt 84,4/84,4/94,4%; KC 46,7/40,0/55,6%. B-norun không có phiên chạy test thành công; kết quả gợi ý vai trò của khả năng chạy thử, không tách được mọi cơ chế trên toàn benchmark.
+Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6% (+7,5 điểm %, KTC 95% [+3,5; +12,3]); KC tăng từ 48,9% lên 53,6% (+4,7 điểm %, KTC [+0,6; +9,0]). Pass tăng rõ ở cả hai lượt; KC tăng ít hơn, từng lượt chưa đạt ngưỡng p<0,05. Trên thang sinh → biên dịch → nối → thực thi → oracle, bằng chứng nổi bật ở khâu nối/thực thi, không đủ để quy lợi ích riêng cho oracle. Ô B-norun bổ sung theo giao thức, sơ bộ trên 45 instance python-docx (B-norun một lượt; A và B lấy trung bình hai lượt E1 trên cùng 45 instance; do hạn mức, 13/45 instance B-norun sinh ở đợt sau với cùng driver, model và cấu hình): Pass A/B-norun/B lần lượt 84,4/84,4/94,4%; KC 46,7/40,0/55,6%. B-norun không có phiên chạy test thành công; kết quả gợi ý vai trò của khả năng chạy thử, không tách được mọi cơ chế trên toàn benchmark.
 
 ### Kết quả E2
 
