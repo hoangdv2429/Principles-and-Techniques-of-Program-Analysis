@@ -9,3 +9,11 @@
 - **Thuật ngữ:** theo bản của Duy và Việt: *UT specifications*, *run-to-run variability*, *KC@1*, *A+ (A + UT specs)*, *Gate 1 (G1)*.
 - **Quy tắc 9:** chỉ dùng *the company*, *the department*, *a generative BA tool*.
 - **Phần AI làm:** AI soạn bản tiếng Anh từ chương 6 đã duyệt và viết `kiem_so.py`; Thuỳ Anh đọc và duyệt.
+
+## Mục "Relation to the Original Req2Test-Bench Study" (19/12/2026)
+
+- **Yêu cầu:** anh Hoàng nhắn ở #54 (00:18 19/12): thông báo của thầy yêu cầu riêng đoạn này cho đề tài mở rộng, 200–300 từ, hạn tối T7 19/12. `ghep.py` của anh Hoàng (#123) đặt tệp này ở mục Experimental Design.
+- **Sản phẩm:** `original_study.md`, 295 từ theo `ghep.py --check`. Gồm ba ý: phần kế thừa từ bài gốc, phần nhóm thay đổi, phạm vi so sánh được.
+- **Đầu vào:** `doi_chieu_bai_goc.md` (sinh bởi `doi_chieu_bai_goc.py`) và `kiem_hinh3.md` (sinh bởi `kiem_hinh3.py`).
+- **Kiểm số (quy tắc 10):** `python3 work/WS3-thuyanh/arxiv/kiem_so_goc.py` từ gốc repo, phải ra `13/13 số khớp`. Script tính lại trung bình 8 dự án, thứ hạng, Pass@1 và KillComplete gộp theo cỡ mẫu của nhóm, kiểm mẫu 180 ca có seed (`results/E1/README.md`), chênh giữa hai cách đọc Hình 3, rồi kiểm từng chuỗi có trong bản arXiv.
+- **Phần AI làm:** AI soạn bản tiếng Anh từ `doi_chieu_bai_goc.md` và viết `kiem_so_goc.py`; Thuỳ Anh đọc và duyệt.
