@@ -81,6 +81,23 @@ def chuan_bi(than):
     return khong_dau("\n".join(out))
 
 
+def hinh_thanh_vien(md, dich):
+    """Hình người khác dẫn bằng tên tệp (ví dụ ![...](architecture.pdf)) trong thư mục arxiv/ của họ:
+    chép vào figures/ và đổi đường dẫn."""
+    def doi(m):
+        ten = m.group(2)
+        if ten.startswith("figures/") or "/" in ten:
+            return m.group(0)
+        tim = sorted(ROOT.glob(f"work/WS*/arxiv/{ten}"))
+        if not tim:
+            raise SystemExit(f"không thấy hình {ten} trong work/WS*/arxiv/")
+        if dich is not None:
+            (dich / "figures").mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(tim[0], dich / "figures" / ten)
+        return f"{m.group(1)}(figures/{ten})"
+    return re.sub(r"(!\[[^\]]*\])\(([^)\s]+)\)", doi, md)
+
+
 def pandoc(md):
     r = subprocess.run(["pandoc", "-f", "markdown-auto_identifiers-implicit_figures+implicit_figures",
                         "-t", "latex", "--wrap=none"], input=md, capture_output=True, text=True)
@@ -121,7 +138,8 @@ def bang(tex):
 
 
 def hinh(tex):
-    """Hình 1 rộng: trải hai cột."""
+    """Hình 1 rộng: trải hai cột; hình khác rộng bằng một cột."""
+    tex = re.sub(r"\\includegraphics\{(figures/(?!hinh1_en)[^}]+)\}", r"\\includegraphics[width=\\columnwidth]{\1}", tex)
     tex = re.sub(r"\\begin\{figure\}\n?\\centering\n?\\includegraphics\{figures/hinh1_en.pdf\}",
                  r"\\begin{figure*}[!t]\n\\centering\n\\includegraphics[width=\\textwidth]{figures/hinh1_en.pdf}", tex)
     return re.sub(r"(figures/hinh1_en.pdf\}.*?)\\end\{figure\}", r"\1\\end{figure*}", tex, flags=re.S)
@@ -192,7 +210,7 @@ def sach_bib(text):
 def sinh(dich):
     md, thieu, nguon = ghep.ghep()
     tom_tat, tu_khoa, than = tach(md)
-    body = ky_tu(hinh(bang(pandoc(chuan_bi(than)))))
+    body = ky_tu(hinh(bang(pandoc(hinh_thanh_vien(chuan_bi(than), dich)))))
     body = "% Sinh bởi work/WS1-hoang/arxiv/latex.py từ các phần work/WS<n>-<tên>/arxiv/*.md. Không sửa tay.\n" + body
     (dich / "figures").mkdir(parents=True, exist_ok=True)
     (dich / "main.tex").write_text(main_tex(tom_tat, tu_khoa), encoding="utf-8")
