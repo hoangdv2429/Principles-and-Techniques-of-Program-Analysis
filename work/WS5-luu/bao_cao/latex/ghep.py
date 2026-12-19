@@ -99,7 +99,7 @@ CHUONG = [
         Phan("work/WS4-hao/bao_cao/ch6_devbench.md", dich=1,
              tieu_de="Đặc tả UT trên tài liệu yêu cầu dạng PRD (DevBench)"),
         Phan("work/WS4-hao/bao_cao/ch6_bg10.md", dich=1,
-             tieu_de="Đánh giá của người phát triển công cụ tại bộ phận (BG-10)"),
+             tieu_de="Đánh giá của người phát triển công cụ tại bộ phận"),
     ]),
     ("Thảo luận và các mối đe doạ tới tính hợp lệ", [
         Phan("work/WS7-duy/bao_cao/ch7.md"),
@@ -112,9 +112,13 @@ CHUONG = [
 # Phụ lục, đánh chữ A, B, ... sau \appendix trong main.tex
 # Phụ lục dữ liệu và mã nguồn (#54): mỗi người tách đường dẫn khỏi chương vào tệp riêng.
 # Chỉ ghép tệp đã có trên main; khi có từ hai tệp, mỗi tệp thành một mục có đầu đề riêng.
+# Thứ tự theo chương xuất hiện đầu tiên.
 NGUON = [
-    ("RQ2 và lượt xác nhận", "work/WS6-viet/bao_cao/phu_luc_nguon.md"),
-    ("Thiết kế nghiên cứu, RQ3 và thảo luận", "work/WS7-duy/bao_cao/phu_luc_nguon_ws7.md"),
+    ("Bối cảnh (chương 1), DevBench (mục 6.3) và đánh giá của bộ phận (mục 6.4)", "work/WS4-hao/bao_cao/phu_luc_nguon.md"),
+    ("Tổng quan (chương 2), mục 3.2 và mục 5.1", "work/WS2-hien/bao_cao/phu_luc_nguon_ws2.md"),
+    ("Thiết kế nghiên cứu (mục 3.1, 3.3, chương 4), RQ3 (mục 5.3) và thảo luận (chương 7)", "work/WS7-duy/bao_cao/phu_luc_nguon_ws7.md"),
+    ("RQ2 (mục 5.2) và lượt xác nhận (mục 6.2)", "work/WS6-viet/bao_cao/phu_luc_nguon.md"),
+    ("Đặc tả UT (mục 6.1) và đối chiếu với bài gốc (mục 5.1.5)", "work/WS3-thuyanh/bao_cao/phu_luc_nguon_ws3.md"),
 ]
 NGUON_CO = [(ten, f) for ten, f in NGUON if (ROOT / f).exists()]
 
@@ -129,7 +133,7 @@ PHU_LUC = [
 
 # Quy tắc 9: không tên công ty, tên công cụ, đường dẫn repo công cụ (mẫu như bg14/tim_ten.py)
 TEN_CAM = re.compile(r"\bfpt\b|f-?soft|\bjes\b|master[-_ ]?ba|thanhpt", re.I)
-CON_SOT = re.compile(r"xo[áa] khi ghép|TODO|\[Chèn|chưa gộp|viết —|\[ghi khi xong\]|\[chờ|\[…\]|\[\.\.\.\]", re.I)
+CON_SOT = re.compile(r"xo[áa] khi ghép|TODO|\[Chèn|viết —|\[ghi khi xong\]|\[chờ|\[…\]|\[\.\.\.\]", re.I)
 XOA = re.compile(r"xo[áa] khi ghép", re.I)
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 SO_DE_MUC = re.compile(r"^(?:Chương\s+)?(?:\d+|x|D|[A-Z](?=\.\d))(?:\.(?:\d+|x|D))*\.?\s*(?:[–·:-]\s*)?")

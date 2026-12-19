@@ -36,7 +36,7 @@ python3 work/WS5-luu/bao_cao/latex/ghep.py            # ghép, kiểm, ra main.p
 python3 work/WS5-luu/bao_cao/latex/ghep.py --no-pdf   # chỉ ghép và kiểm
 ```
 
-Thứ tự chương và file nguồn nằm ở danh sách `CHUONG` đầu `ghep.py`; phụ lục ở danh sách `PHU_LUC` (Phụ lục A: CRediT và khai báo AI, từ `work/WS7-duy/bao_cao/phu_luc_credit_ai.md`; Phụ lục B: dữ liệu và mã nguồn, ghép các tệp `phu_luc_nguon*.md` trong danh sách `NGUON` đã có trên `main`). Trang Tóm tắt chép từ `work/WS1-hoang/bao_cao/tom_tat.tex` (Hình 1: `work/WS1-hoang/hinh1/hinh1_vi.tikz`) vào `phan_dau/`, đặt sau Lời cam đoan. Pandoc đọc markdown với `lists_without_preceding_blankline`, để danh sách viết ngay dưới một dòng chữ (không có dòng trống) vẫn thành danh sách. Thư mục `latex/` tự đủ, nên có thể nén cả thư mục, tải lên Overleaf và chọn XeLaTeX.
+Thứ tự chương và file nguồn nằm ở danh sách `CHUONG` đầu `ghep.py`; phụ lục ở danh sách `PHU_LUC` (Phụ lục A: CRediT và khai báo AI, từ `work/WS7-duy/bao_cao/phu_luc_credit_ai.md`; Phụ lục B: dữ liệu và mã nguồn, ghép các tệp `phu_luc_nguon*.md` của từng người trong danh sách `NGUON`, chỉ tệp đã có trên `main`). Trang Tóm tắt chép từ `work/WS1-hoang/bao_cao/tom_tat.tex` (Hình 1: `work/WS1-hoang/hinh1/hinh1_vi.tikz`) vào `phan_dau/`, đặt sau Lời cam đoan. Pandoc đọc markdown với `lists_without_preceding_blankline`, để danh sách viết ngay dưới một dòng chữ (không có dòng trống) vẫn thành danh sách. Thư mục `latex/` tự đủ, nên có thể nén cả thư mục, tải lên Overleaf và chọn XeLaTeX.
 
 ## Cho người viết chương
 
