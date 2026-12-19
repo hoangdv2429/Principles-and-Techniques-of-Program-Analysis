@@ -97,9 +97,9 @@ Chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ 
 
 ### Luật gợi ý UTQ-01 trong công cụ
 
-**Luật.** Từ nhãn ở trên, nhóm đưa vào công cụ BA tạo sinh một luật gợi ý trong báo cáo chất lượng đặc tả, gọi là UTQ-01 (`work/WS1-hoang/cong1-cong-cu/`). Luật đánh dấu ca UT còn hiệu lực mà phần kỳ vọng và các bước không có từ nội dung nào chung với bất kỳ bước `Then` nào của kịch bản (đã bỏ giá trị trong ngoặc kép và `<placeholder>`). Lý do: ca kiểm đúng đối tượng của kịch bản thường nhắc lại ít nhất một từ của bước kiểm tra. Luật chỉ gợi ý cho người review, không chặn ca nào.
+**Luật.** Từ nhãn ở trên, nhóm viết một luật gợi ý cho báo cáo chất lượng đặc tả trên nhánh của công cụ BA tạo sinh, gọi là UTQ-01, và gửi PR để bộ phận xem xét (`work/WS1-hoang/cong1-cong-cu/`). Luật đánh dấu ca UT còn hiệu lực mà phần kỳ vọng và các bước không có từ nội dung nào chung với bất kỳ bước `Then` nào của kịch bản (đã bỏ giá trị trong ngoặc kép và `<placeholder>`). Lý do: ca kiểm đúng đối tượng của kịch bản thường nhắc lại ít nhất một từ của bước kiểm tra. Luật chỉ gợi ý cho người review, không chặn ca nào.
 
-**Kết quả trên 415 ca đã gán nhãn.** Luật báo 153 ca. 102 ca trong số đó có nhãn `khong_kiem_duoc`, tức bắt được 102/107 ca không kiểm được (95,3%). Độ chính xác là 102/153 (66,7%): 51 ca bị báo còn lại (33,3%) có nhãn khác, nằm ở 4 feature: `v2algodclient_responses` 22, `hdr-header-footer` 12, `txt-parfmt-props` 9, `doc-settings` 8. Đây là những ca diễn đạt bằng từ khác với bước `Then`, nên người review phải gạt đi khoảng một phần ba số cảnh báo. Khi viết lại luật theo mô tả, không dùng mã của công cụ (`work/WS3-thuyanh/utq01/do_utq01.py`), số bắt được vẫn là 102/107, nhưng số báo nhầm chỉ còn 29; 22 ca chênh đều ở `v2algodclient_responses`. Như vậy số bắt được ổn định, còn số báo nhầm phụ thuộc vào chi tiết cài đặt luật.
+**Kết quả trên 415 ca đã gán nhãn.** Luật báo 153 ca. 102 ca trong số đó có nhãn `khong_kiem_duoc`, tức bắt được 102/107 ca không kiểm được (95,3%). Độ chính xác là 102/153 (66,7%): 51 ca bị báo còn lại (33,3%) có nhãn khác, nằm ở 4 feature: `v2algodclient_responses` 22, `hdr-header-footer` 12, `txt-parfmt-props` 9, `doc-settings` 8. Đây là những ca diễn đạt bằng từ khác với bước `Then`, nên người review phải gạt đi khoảng một phần ba số cảnh báo. Khi viết lại luật theo mô tả, không dùng mã của công cụ (`work/WS3-thuyanh/utq01/do_utq01.py`), số bắt được vẫn là 102/107, nhưng số báo nhầm chỉ còn 29; 22 ca chênh đều ở `v2algodclient_responses`. Cả 102 ca bắt được đều nằm ở hai feature `v2algodclient_paths` (64) và `v2indexerclient_paths` (38), cùng một kiểu kiểm lệch đối tượng; 5 ca không kiểm được còn lại (`hdr-header-footer` 4, `doc-settings` 1) luật đều bỏ sót. Hai bản cài đặt ra cùng số bắt được chỉ cho thấy chúng khớp nhau trên hai feature này, không cho thấy tỷ lệ bắt giữ được ở chỗ khác; còn số báo nhầm phụ thuộc vào chi tiết cài đặt luật.
 
 **Vì sao chỉ là trần lợi ích.**
 - Luật được chọn sau khi xem nhãn và được đo trên chính 415 ca đó, nên 102/107 là độ khớp trên dữ liệu dùng để chọn luật, chưa phải độ chính xác trên đặc tả mới.
@@ -107,7 +107,9 @@ Chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ 
 - Về tác dụng lên test, nhiều nhất luật chỉ giúp bỏ hết ca UT không kiểm được của một instance, tức đưa đề bài về đúng nhánh A. Ở 7 instance mà mọi ca UT đều không kiểm được, KillComplete của A là 71% và của A+ là 43% (Bảng 6.5): bỏ đặc tả thì tối đa lấy lại được mức của A, không vượt A. Nhóm 7 instance này được chia sau khi xem số, và 2 instance trong đó bị chặn hạn mức ở A+ lượt 2, nên phần lấy lại được còn là ước lượng lạc quan.
 - Theo bản viết lại, luật báo hết đặc tả ở 7 instance, trùng 6 với nhóm trên. Instance còn lại (`doc-settings.feature:18`) bị báo hết dù có ca kiểm được. Nếu luật chặn chứ không gợi ý, instance này sẽ mất cả phần đặc tả có ích.
 
-**Trạng thái.** Luật đang ở mức gợi ý trong công cụ; nhóm quyết định giữ mức này ngày 15/12. Chưa đo luật trên đặc tả UT nào ngoài 415 ca nói trên.
+**Trạng thái.** Luật nằm trên nhánh của công cụ; PR đang chờ review, chủ repo công cụ chưa nhận vào nhánh chính (mục 8.5). Nhóm quyết định giữ luật ở mức gợi ý ngày 15/12.
+
+**Đo ngoài mẫu (17/12, mô tả).** Lấy 50 ca UT từ 7 feature của BG-09 chưa có trong 415 ca, chọn trước bằng seed cố định; AI đề xuất nhãn, Thuỳ Anh duyệt và commit nhãn trước, rồi mới chạy bản viết lại của luật (`work/WS3-thuyanh/utq01/ngoai_mau/`). Kết quả: 46 ca lặp lại ví dụ, 4 ca biên, không có ca nào không kiểm được. Vì vậy phép đo này **không cho biết luật bắt được bao nhiêu** ca không kiểm được trên dữ liệu mới. Mẫu cũng không có feature `*_paths` nào, vì hai feature này đã nằm trong 415 ca. Luật báo 1/50 ca, và ca đó là báo nhầm (một ca lặp lại ví dụ ở `txt-font-props`). Nếu ca 42 ở ranh giới được xếp là không kiểm được, luật cũng không bắt được ca đó. Phép đo dùng bản viết lại của luật, vốn báo nhầm ít hơn bản của công cụ trên 415 ca, và 6/7 feature là python-docx, nơi ca không kiểm được vốn ít.
 
 ### Trả lời
 
@@ -119,21 +121,21 @@ Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh **ch
 - Chỉ hai dự án mã nguồn mở và kịch bản Gherkin; tài liệu RF, DD và mã của bộ phận thuộc NDA nên không dùng được. Đây là đánh giá công cụ của bộ phận trên benchmark công khai, không phải triển khai tại doanh nghiệp.
 - A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại. So sánh A với A+ là mô tả, không có phép kiểm định đăng ký trước; cách so với mức dao động cũng chọn sau khi xem số.
 - Phép nối nhãn với kết quả (`ut_vs_aplus.md`) là quan sát sau khi xem số, số nhóm nhỏ.
-- Luật UTQ-01 được chọn sau khi xem nhãn và chỉ đo trên 415 ca dùng để chọn luật; chưa đo ngoài mẫu.
+- Luật UTQ-01 được chọn sau khi xem nhãn. Phép đo ngoài mẫu (50 ca) không có ca không kiểm được nào, nên khả năng bắt của luật trên dữ liệu mới vẫn chưa đo được.
 
-## Lượt xác nhận bộ kiểm chứng (BG-09)
+## Lượt xác nhận bộ kiểm chứng
 
 ### Phương pháp
 
-Từ phân tích thăm dò trên dữ liệu cũ, nhóm xác định và cố định giao thức BG-08 trước khi sinh test mới. Thử nghiệm xác nhận chỉ khảo sát can thiệp qua cổng 2 và cổng 4 (G2/G4), không đánh giá toàn bộ bốn cổng. Mẫu ban đầu gồm 40 đơn vị kiểm thử (instance), 20 đơn vị mỗi dự án, chọn bằng hàm băm sau khi loại các ID đã sử dụng. Đây là mẫu chưa dùng theo ID instance (held-out), không phải tập tệp feature hay dự án hoàn toàn mới. Hai nhánh cùng sử dụng đặc tả UT mới từ công cụ BA tạo sinh: nhánh đối chứng (control) sinh test một lần; nhánh qua cổng (gates) sinh độc lập rồi kiểm tĩnh và chạy test trên mã đúng trong môi trường cô lập (sandbox, G2), sau đó kiểm bằng một mẫu đột biến (G4). Mỗi cổng cho tối đa một lần sửa test; sau sửa, test được kiểm lại qua G2. G4 dùng cùng mẫu 10 đột biến đã cố định, không đưa đột biến ngoài mẫu vào thông tin phản hồi. Bản test cuối (candidate) được giữ kể cả khi còn cảnh báo. Cả hai nhánh sử dụng mô hình gpt-6.1-sol, Codex 0.161.0, mức suy luận high khi sinh/sửa test và medium cho công cụ BA.
+Từ phân tích thăm dò trên dữ liệu cũ, nhóm xác định và cố định giao thức của lượt xác nhận trước khi sinh test mới. Thử nghiệm xác nhận chỉ khảo sát can thiệp qua cổng 2 và cổng 4 (G2/G4), không đánh giá toàn bộ bốn cổng. Mẫu ban đầu gồm 40 đơn vị kiểm thử (instance), 20 đơn vị mỗi dự án, chọn bằng hàm băm sau khi loại các ID đã sử dụng. Đây là mẫu chưa dùng theo ID instance (held-out), không phải tập tệp feature hay dự án hoàn toàn mới. Hai nhánh cùng sử dụng đặc tả UT mới từ công cụ BA tạo sinh: nhánh đối chứng (control) sinh test một lần; nhánh qua cổng (gates) sinh độc lập rồi kiểm tĩnh và chạy test trên mã đúng trong môi trường cô lập (sandbox, G2), sau đó kiểm bằng một mẫu đột biến (G4). Mỗi cổng cho tối đa một lần sửa test; sau sửa, test được kiểm lại qua G2. G4 dùng cùng mẫu 10 đột biến đã cố định, không đưa đột biến ngoài mẫu vào thông tin phản hồi. Bản test cuối (candidate) được giữ kể cả khi còn cảnh báo. Cả hai nhánh sử dụng mô hình gpt-6.1-sol, Codex 0.161.0, mức suy luận high khi sinh/sửa test và medium cho công cụ BA.
 
 Chỉ số chính KC_ngoài yêu cầu test chạy đạt trên mã đúng và diệt tất cả đột biến trong tập đột biến hiệu dụng (effective pool) trừ mẫu dùng làm phản hồi. Test trượt được tính KC_ngoài bằng 0; kết quả chưa xác định do lỗi hạ tầng không được tự quy thành 0. Nhóm dùng kiểm định hoán dấu hai phía theo cụm tệp feature và khoảng tin cậy (KTC) 95% bootstrap cụm phân tầng theo dự án, 10.000 lần. Hai instance thuộc một feature mà công cụ BA chạm trần số lượt gọi bị loại đối xứng theo quyết định đã duyệt; mẫu phân tích cuối gồm 38 cặp thuộc 13 cụm feature, trong đó 7 cụm có tổng chênh lệch KC_ngoài khác 0. Hai lượt gọi lỗi trong quá trình khôi phục (call recovery) ở feature khác được cách ly, vẫn tính chi phí thực tế phát sinh; ngoại lệ ngân sách đã được duyệt.
 
-BG-08 cố định phạm vi G2/G4 và một chỉ số chính, một phép kiểm định; nhóm chọn giữ hai nhánh vì hạn mức một tài khoản và lịch nộp, do thêm nhánh để tách cổng cần thêm lượt gọi hoặc giảm số cặp mỗi nhánh (lý do này được Hoàng xác nhận ngày 15/12, ghi bổ sung sau khi viết giao thức). Cổng 1 ở công cụ BA tạo sinh được khảo sát riêng bằng UTQ-01 (mục 6.1.6); hai nhánh BG-09 dùng chung đặc tả UT. Cổng 3 nhắm tới khả năng mã có lỗi, còn BG-09 sinh và chạy test trên mã đúng; dạng chỉ dẫn lấy kịch bản làm chuẩn đã được khảo sát riêng ở y1-mo-rong (mục 5.2, C3), nhưng BG-09 không triển khai phép kiểm ngữ nghĩa độc lập của cổng 3. Vì vậy kết luận chỉ áp dụng cho quy trình G2/G4.
+Giao thức của lượt xác nhận cố định phạm vi G2/G4 và một chỉ số chính, một phép kiểm định; nhóm chọn giữ hai nhánh vì hạn mức một tài khoản và lịch nộp, do thêm nhánh để tách cổng cần thêm lượt gọi hoặc giảm số cặp mỗi nhánh (lý do này được Hoàng xác nhận ngày 15/12, ghi bổ sung sau khi viết giao thức). Cổng 1 ở công cụ BA tạo sinh được khảo sát riêng bằng UTQ-01 (mục 6.1.6); hai nhánh của lượt xác nhận dùng chung đặc tả UT. Cổng 3 nhắm tới khả năng mã có lỗi, còn lượt xác nhận sinh và chạy test trên mã đúng; dạng chỉ dẫn lấy kịch bản làm chuẩn đã được khảo sát riêng trong thí nghiệm chỉ dẫn “kịch bản là chuẩn” (mục 5.2, C3), nhưng lượt xác nhận không triển khai phép kiểm ngữ nghĩa độc lập của cổng 3. Vì vậy kết luận chỉ áp dụng cho quy trình G2/G4.
 
 ### Kết quả – cải thiện quan sát được
 
-Table: Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates
+Table: Kết quả lượt xác nhận trên hai nhánh control và gates
 
 | Chỉ số | Control | Gates |
 |---|---:|---:|
@@ -146,17 +148,19 @@ Table: Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{gen/bg09.pdf}
-\caption[Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận BG-09]{Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận BG-09. Hai nhánh ghép cặp 38 instance; KC ngoài mẫu là chỉ số chính; Pass chỉ mô tả. Hình trình bày tỷ lệ biên, không thể hiện trực tiếp chuyển đổi của từng cặp.}
+\caption[Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận]{Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận. Hai nhánh ghép cặp 38 instance; KC ngoài mẫu là chỉ số chính; Pass chỉ mô tả. Hình trình bày tỷ lệ biên, không thể hiện trực tiếp chuyển đổi của từng cặp.}
 \end{figure}
 ```
 
-Hiệu KC_ngoài là +23,68 điểm phần trăm (9 cặp cải thiện, 29 giữ nguyên, không suy giảm), p=0,015625, KTC 95% [+11,11; +36,84]. Phép tính độc lập của WS7 khớp số chính; cận trên KTC là 36,67 khi duyệt cụm theo thứ tự khác và tái lập 36,84 khi dùng cùng thứ tự với WS6. Nhóm giữ KTC theo phép tính WS6; kết luận không đổi. KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo dự án. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu (tỷ lệ diệt đột biến ngoài mẫu) trung bình trên các test chạy đạt tăng từ 82,35% (n=33) lên 97,05% (n=38), với hai tập test chạy đạt khác nhau. Kết quả phù hợp với khả năng lợi ích của quy trình không chỉ giới hạn ở mẫu đột biến dùng làm phản hồi; tuy nhiên, thông tin phản hồi cũng làm lộ một phần mã hoặc hành vi mã (xem giới hạn).
+Hiệu KC_ngoài là +23,68 điểm phần trăm (9 cặp cải thiện, 29 giữ nguyên, không suy giảm), p=0,015625, KTC 95% [+11,11; +36,84]. Phép tính độc lập của thành viên phụ trách kiểm chứng khớp số chính; cận trên KTC là 36,67 khi duyệt cụm theo thứ tự khác và tái lập 36,84 khi dùng cùng thứ tự với WS6. Nhóm giữ KTC theo phép tính ban đầu; kết luận không đổi. KC_ngoài tăng ở cả python-docx (7/20 → 12/20) và algorand-sdk (8/18 → 12/18), chỉ mô tả theo dự án. Pass tăng từ 33/38 lên 38/38; recall ngoài mẫu (tỷ lệ diệt đột biến ngoài mẫu) trung bình trên các test chạy đạt tăng từ 82,35% (n=33) lên 97,05% (n=38), với hai tập test chạy đạt khác nhau. Kết quả phù hợp với khả năng lợi ích của quy trình không chỉ giới hạn ở mẫu đột biến dùng làm phản hồi; tuy nhiên, thông tin phản hồi cũng làm lộ một phần mã hoặc hành vi mã (xem giới hạn).
 
-Trên thang sinh → nối → thực thi → oracle, G2 phát hiện 6 test trượt trên mã đúng và kích hoạt sửa; kiểm tĩnh ban đầu chỉ cảnh báo 2/38 test, cả hai thuộc 6 test trượt trong sandbox. G4 hướng tới thiếu kiểm tra hành vi: cảnh báo giảm từ 15/38 trước sửa xuống 2/38 trên bản test cuối, trên cùng mẫu đột biến. Đây là kết quả mô tả, không phải phép kiểm độc lập về hiệu lực cảnh báo. Tỷ lệ dương tính giả theo benchmark (FPR) trên bản test cuối là 0/24 ở nhánh qua cổng, một hệ quả của định nghĩa tập đột biến. FPR trước sửa và tỷ lệ cảnh báo sai theo hợp đồng nghiệp vụ (FDR) chưa đủ dữ liệu hoặc nhãn, nên không xác định (NA).
+Trên thang sinh → nối → thực thi → oracle, G2 phát hiện 6 test trượt trên mã đúng và kích hoạt sửa; kiểm tĩnh ban đầu chỉ cảnh báo 2/38 test, cả hai thuộc 6 test trượt trong sandbox. G4 hướng tới thiếu kiểm tra hành vi: cảnh báo giảm từ 15/38 trước sửa xuống 2/38 trên bản test cuối, trên cùng mẫu đột biến. Đây là kết quả mô tả, không phải phép kiểm độc lập về hiệu lực cảnh báo. Tỷ lệ dương tính giả theo benchmark (FPR) trên bản test cuối là 0/24 ở nhánh qua cổng, một hệ quả của định nghĩa tập đột biến. Trong phân tích ban đầu của lượt xác nhận, FPR benchmark trước sửa G4 chưa tính được (NA). Đối chiếu hậu nghiệm, mô tả trên dữ liệu đã lưu của lượt xác nhận và đối chiếu hai lượt sinh cho FPR trước sửa G4 là 0/19 (không mâu thuẫn outcome giữa mẫu G4 và full pool trên các candidate đối chiếu); đây vẫn là hệ quả của định nghĩa benchmark, không chứng minh hiệu lực nghiệp vụ. FDR theo hợp đồng nghiệp vụ vẫn NA do thiếu nhãn.
 
 Phân tích hậu nghiệm theo đường sửa dùng biên bản chấm (receipt) trước và sau sửa của máy chính, đối chiếu KC_ngoài cuối của từng cặp. Trong 38 cặp, 6 chỉ qua sửa G2 (4 cải thiện), 15 chỉ qua sửa G4 (5 cải thiện), không có cặp qua sửa cả hai và 17 không qua sửa (0 cải thiện). Theo dự án, python-docx có 5 cặp cải thiện, đều thuộc đường chỉ sửa G4; algorand-sdk có 4 cặp cải thiện, đều thuộc đường chỉ sửa G2. Đây là phân tích mô tả sau khi xem số, không có phép kiểm định mới và không tách được hiệu quả nhân quả của từng cổng. Các nhóm đường sửa được hình thành theo kết quả kiểm tra ban đầu, không được phân bổ ngẫu nhiên.
 
 Phân tích mô tả hậu nghiệm trên 21 candidate thay đổi giữa bản đầu và bản cuối (nhãn do AI đề xuất, Việt duyệt qua trao đổi) ghi nhận 11 ca sửa API, 13 ca sửa fixture, 12 ca thêm assertion và 7 ca thay đổi kỳ vọng hoặc cách kiểm có nguy cơ ảnh hưởng ngữ nghĩa; các nhãn có thể chồng lấn, chỉ 2 ca mang duy nhất nhãn API. Trong 7 ca cần xem xét, 3 được đánh giá phù hợp (một ca còn điều kiện về ID fixture), 3 chưa đủ bằng chứng và 1 lệch yêu cầu: bỏ kiểm request thực thi để chỉ kiểm URL được dựng. Ca lệch vẫn có KC_ngoài cuối cao hơn control; quan sát này minh họa giới hạn của KC trong việc bảo đảm ngữ nghĩa yêu cầu, không chứng minh tác động riêng của cổng 2 hay hiệu lực của cổng 3.
+
+*Kiểm tích hợp ngoại tuyến, mô tả.* Ngày 16/12/2026, người phát triển công cụ ở bộ phận (không thuộc nhóm nghiên cứu) chạy lại CLI v0.3 bằng Python 3.15.3 trên 38 instance của lượt xác nhận: cảnh báo G2 tĩnh ban đầu 2/38 và G4 trước bước sửa G4 (sau sửa G2 nếu có) 15/38, khớp tham chiếu theo từng ID, không có ca sai khác hay không kết luận được. Lượt chạy chỉ kiểm tĩnh và nhập biên bản chấm đã lưu, không thực thi test, chấm đột biến hay gọi model. Kết quả là bằng chứng người ngoài nhóm đã chạy thử ngoại tuyến, không phải bằng chứng hiệu quả hay triển khai thật tại bộ phận; chưa có thông tin về commit checkout, thời gian chạy hoặc nhận xét của người đánh giá về hai báo cáo mẫu.
 
 ### Chi phí và giới hạn
 
@@ -166,9 +170,9 @@ Một đối chiếu mô tả sau khi xem số của Hoàng lấy hai lượt si
 
 ### Trả lời phần RQ4 về bộ kiểm chứng
 
-Có bằng chứng cải thiện KC_ngoài với quy trình G2/G4 kèm sửa và phản hồi trên mẫu xác nhận; Pass và recall quan sát cũng cải thiện, đổi lại số token sinh/sửa quan sát cao hơn khoảng 63% và có thêm chi phí chạy cổng. Hai nhánh đều có đặc tả UT; do không có nhánh qua cổng nhưng thiếu UT nên chưa tách được giá trị riêng của đặc tả. G2 không trực tiếp cung cấp toàn bộ mã nguồn như nhánh B của E1, nhưng việc chạy test trên mã đúng trong sandbox và trả nhật ký lỗi cho agent là một kênh lộ thông tin về hành vi mã. Điều này phù hợp với C1 về vai trò của khả năng chạy thử test, bên cạnh kênh lộ một phần mã qua bản sai khác đột biến (diff) của G4. Phân bố đường sửa nêu trên không chứng minh cơ chế riêng của từng cổng. Nhánh đối chứng chỉ sinh một lần còn nhánh qua cổng có tối đa hai lượt sửa và tiêu nhiều token hơn; giao thức BG-09 không có đối chứng cùng ngân sách để tách tác dụng của số lần thử khỏi thông tin phản hồi. Kết quả giới hạn ở một mô hình và hai dự án, chưa chứng minh hiệu quả trên module doanh nghiệp. BG-10 đánh giá khả năng áp dụng riêng (mục 6.4).
+Có bằng chứng cải thiện KC_ngoài với quy trình G2/G4 kèm sửa và phản hồi trên mẫu xác nhận; Pass và recall quan sát cũng cải thiện, đổi lại số token sinh/sửa quan sát cao hơn khoảng 63% và có thêm chi phí chạy cổng. Hai nhánh đều có đặc tả UT; do không có nhánh qua cổng nhưng thiếu UT nên chưa tách được giá trị riêng của đặc tả. G2 không trực tiếp cung cấp toàn bộ mã nguồn như nhánh B của E1, nhưng việc chạy test trên mã đúng trong sandbox và trả nhật ký lỗi cho agent là một kênh lộ thông tin về hành vi mã. Điều này phù hợp với C1 về vai trò của khả năng chạy thử test, bên cạnh kênh lộ một phần mã qua bản sai khác đột biến (diff) của G4. Phân bố đường sửa nêu trên không chứng minh cơ chế riêng của từng cổng. Nhánh đối chứng chỉ sinh một lần còn nhánh qua cổng có tối đa hai lượt sửa và tiêu nhiều token hơn; giao thức của lượt xác nhận không có đối chứng cùng ngân sách để tách tác dụng của số lần thử khỏi thông tin phản hồi. Kết quả giới hạn ở một mô hình và hai dự án, chưa chứng minh hiệu quả trên module doanh nghiệp. Khả năng áp dụng được khảo sát riêng qua đánh giá của bộ phận (mục 6.4).
 
-Nguồn: ../xac_nhan/giao_thuc.md, ../xac_nhan/ket_qua.md; biên bản đối chiếu WS7. Tái lập: ../xac_nhan/analyze_final.py và ../xac_nhan/repair_paths.py (phân tích mô tả bổ sung); ../test_diff/summary.json và ../test_diff/analyze_diff.py (phân loại diff hậu nghiệm); ../../WS1-hoang/bg09-best2/ket_qua.json và tinh.py --check (đối chiếu của Hoàng, #102); ../test_diff/check_followup.py kiểm lại bảng số bổ sung từ các tệp kết quả đã commit.
+Nguồn số liệu, biên bản đối chiếu, các phép tính và nhật ký chạy thử ngoại tuyến: xem phần lượt xác nhận trong phụ lục dữ liệu và mã nguồn.
 
 ## Đặc tả UT trên tài liệu yêu cầu dạng PRD (DevBench)
 
@@ -178,7 +182,7 @@ Nguồn: ../xac_nhan/giao_thuc.md, ../xac_nhan/ket_qua.md; biên bản đối ch
 
 ### Mục đích
 
-Ở Req2Test-Bench, yêu cầu đầu vào là kịch bản Gherkin, đã có cấu trúc Given/When/Then. Tài liệu yêu cầu thường gặp hơn là văn xuôi: mục tiêu, mô tả chức năng, tiêu chí nghiệm thu, đôi khi mơ hồ hoặc tự mâu thuẫn. Phần này đánh giá công cụ BA tạo sinh đang được bộ phận phát triển trên benchmark công khai DevBench, với đầu vào là PRD (product requirements document), và hỏi:
+Ở Req2Test-Bench, yêu cầu đầu vào là kịch bản Gherkin, đã có cấu trúc ba bước Given, When, Then. Tài liệu yêu cầu thường gặp hơn là văn xuôi: mục tiêu, mô tả chức năng, tiêu chí nghiệm thu, đôi khi mơ hồ hoặc tự mâu thuẫn. Phần này đánh giá công cụ BA tạo sinh đang được bộ phận phát triển trên benchmark công khai DevBench, với đầu vào là PRD (product requirements document), và hỏi:
 
 - Ca UT trong đặc tả do công cụ sinh, khi chuyển thành JUnit, chạy được và đạt tới đâu, và hỏng ở khâu nào?
 - Đặc tả UT có bám đúng PRD không, nhất là ở chỗ PRD mơ hồ hoặc mâu thuẫn?
@@ -281,7 +285,6 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 
 
 
-
 ### Mục đích và cách làm
 
 Lượt xác nhận BG-09 đo bộ kiểm chứng trên benchmark công khai. Phần này hỏi thêm một câu mà benchmark không trả lời được: người làm việc trong bộ phận đọc kết quả thì thấy bộ kiểm chứng có dùng được không. Đây **không** phải thử nghiệm trên module thật của bộ phận (thoả thuận bảo mật, `DECISIONS.md` 07/12/2026).
@@ -298,35 +301,43 @@ Gói cho P1 thấy kết quả lượt xác nhận BG-09 (mục 6.2) đúng như
 
 ### Kết quả
 
-#### Bản A: có phiếu
+Đánh giá của người dùng bộ phận trên benchmark công khai: một người phát triển công cụ ở bộ phận xem 2 ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến của một người, không khái quát cho cả bộ phận.
 
-Đánh giá của người dùng bộ phận trên benchmark công khai: một người phát triển công cụ ở bộ phận xem *[n]* ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến của một người, không khái quát cho cả bộ phận.
+P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem gói 2 ca (N1, N3). Gói P1 xem giống hệt `../pilot/goi/` (máy chính so ngày 16/12). Hoàng nhận phiếu qua tin nhắn và chép nguyên vào `work/WS1-hoang/bg10/phieu_p1.md`; P1 đánh "ok" vào ô được chọn, bảng dưới ghi thành điểm. P1 đồng ý cho nhóm dùng câu trả lời ở dạng ẩn danh.
 
-Table: Ý kiến của P1 về bộ kiểm chứng (1 = rất không đồng ý, 5 = rất đồng ý)
+Table: Ý kiến của P1 về bộ kiểm chứng (1 = rất không đồng ý, 5 = rất đồng ý; lý do chép nguyên văn)
 
 | # | Ý kiến | Điểm | Lý do P1 ghi |
 |---|---|---|---|
-| L1 | Tin test đã qua các cổng hơn test sinh một lần | *[ ]* | *[ ]* |
-| L2 | Báo cáo của các cổng hữu ích cho người review | *[ ]* | *[ ]* |
-| L3 | Chi phí thêm của các cổng chấp nhận được | *[ ]* | *[ ]* |
-| L4 | Có thể đưa bộ kiểm chứng vào quy trình của bộ phận | *[ ]* | *[ ]* |
+| L1 | Tin test đã qua các cổng hơn test sinh một lần không qua cổng | 5 | "kết quả trên các benchmark public khiến tôi thấy được sự chặt chẽ hơn của các test khi sinh qua các cổng." |
+| L2 | Báo cáo của các cổng hữu ích cho người review test | 5 | "Báo cáo giúp tôi thấy được khi sử dụng các cổng có thể truy lỗi nhanh hơn. từ đó gián tiếp giảm số lượng token và chi phí gọi LLM." |
+| L3 | Chi phí thêm (thời gian chờ, token) của các cổng là chấp nhận được | 4 | "Tôi thấy chấp nhận được. Đây mới là thực nghiêm có thể tối ưu trong quá trình về sau." |
+| L4 | Có thể đưa bộ kiểm chứng vào quy trình của bộ phận | 5 | "Tôi thấy hữu ích" |
 
-- **Giữ, bỏ cổng nào (M1):** *[ý chính, trích từ tong_hop.md]*
-- **Khi nào chặn, khi nào cảnh báo (M2):** *[ý chính]*. Đối chiếu với trả lời bổ sung [B §8 câu 1] và ô "ngưỡng chặn" của Hình 1.2.
-- **Còn thiếu gì để dùng thật (M3):** *[ý chính]*
+**Cải thiện quan sát được.** Cả 4 ý đều ở mức đồng ý trở lên: L1, L2, L4 là 5 (rất đồng ý), L3 là 4 (đồng ý). P1 tin test qua các cổng hơn test sinh một lần, thấy báo cáo của cổng giúp người review truy lỗi nhanh hơn, và cho rằng có thể đưa bộ kiểm chứng vào quy trình của bộ phận.
 
-#### Bản B: không có phiếu đúng hạn
+**Câu hỏi mở** (chép nguyên văn):
 
-Đánh giá tại bộ phận được thiết kế và duyệt trước khi có kết quả lượt xác nhận (phiếu và quy tắc chọn ca, `work/WS4-hao/pilot/`, commit `8bfcb8e`); tại thời điểm nộp chưa có phiếu trả lời. Bộ phận đã ký biên bản xác nhận cho đề tài.
+- **M1. Giữ, bỏ cổng nào?** "Giữ cả 4 cổng vì mỗi cổng có một tác dụng riêng." Đây là ý kiến của P1. BG-09 và gói chỉ đo cổng 2 và cổng 4, nên câu này không phải bằng chứng cho cổng 1 và cổng 3.
+- **M2. Khi nào chặn, khi nào cảnh báo?** "Khi nào nó gây thay đổi đến spec, source of truth thì cần human in the loop cho các critical decision." Câu này khớp trả lời ngày 14/12 [B §8 câu 1]: khi đụng tới đặc tả hay nguồn chuẩn thì chặn và cần người duyệt. P1 không nêu ngưỡng cho từng cổng. Nhóm vẫn giữ cổng 1 ở mức gợi ý cho tới khi đo được tỷ lệ báo nhầm ngoài mẫu (mục 6.1.6, mục 1.5).
+- **M3. Còn thiếu gì để dùng thật?** "Cần có dự án sẵn sàng sử dụng quy trình AI để đưa toàn bộ vào thực tiễn."
+
+**Đặt ý kiến cạnh số đo.**
+
+- **L2 và chi phí.** P1 cho rằng các cổng "gián tiếp giảm số lượng token và chi phí gọi LLM". Đây là kỳ vọng của P1. Số đo trong gói cho thấy ngược lại ở lượt BG-09: tổng token sinh và sửa quan sát của nhánh có cổng cao hơn nhánh không cổng khoảng 63% (mục 6.2). Chưa có số đo nào cho việc truy lỗi nhanh hơn giảm chi phí ở các bước sau.
+- **L3.** P1 chấp nhận chi phí thêm và coi đây là bản thực nghiệm, có thể tối ưu sau. Gói không đo thời gian người review.
+- **L4 kèm điều kiện.** L4 là 5, nhưng ở M3 P1 nêu điều kiện: cần có dự án sẵn sàng dùng quy trình AI. Tức là P1 thấy bộ kiểm chứng đưa được vào quy trình, khi bộ phận có dự án như vậy; hiện chưa có.
 
 ### Giới hạn
 
-Ghi trong cả hai bản (`quyet_dinh.md` mục 4):
+Theo `quyet_dinh.md` mục 4, cộng các giới hạn của chính phiếu:
 
 - P1 là người phát triển công cụ BA tạo sinh, có thể thiên về công cụ của mình. Bộ kiểm chứng là phần nhóm thêm vào, nên L1–L4 hỏi về bộ kiểm chứng, không hỏi về chất lượng công cụ.
 - Một người đánh giá, hai ca minh hoạ, trên benchmark công khai. Nhóm N2 rỗng nên gói không có ca cổng làm hại; nhóm N4 chưa xác định được nên gói chưa cho P1 thấy cái giá của cảnh báo giả theo hợp đồng.
 - "Cảnh báo" và "báo đúng" của cổng 4 là theo benchmark (còn mutant sống), chưa phải theo nghiệp vụ.
+- P1 đánh giá trên số tổng hợp và 2 ca của benchmark công khai, không chạy bộ kiểm chứng trên dự án của bộ phận. Câu trả lời ngắn, chỉ có một vòng, nhóm không hỏi lại.
+- Phiếu đi qua Hoàng (người nhận và chép), cũng là thành viên nhóm; điểm chép từ ô "ok" P1 đánh dấu.
 
 ### Trả lời cho RQ4
 
-*[Một đến hai câu, tô đoạn tương ứng trên thang kết quả của chương 6: bản A đặt ở bậc "người dùng bộ phận đánh giá trên benchmark"; bản B dừng ở bậc "kế hoạch đã duyệt trước". Chờ phiếu.]*
+Phần cuối của RQ4 hỏi người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao. Sau khi xem kết quả BG-09 và 2 ca minh hoạ trên benchmark công khai, P1 đồng ý hoặc rất đồng ý với cả 4 ý về bộ kiểm chứng (5, 5, 4, 5), muốn giữ cả 4 cổng, và thấy có thể đưa vào quy trình khi bộ phận có dự án sẵn sàng dùng quy trình AI. Đây là ý kiến của một người có lợi ích gắn với công cụ, trên benchmark công khai, *mô tả*; chưa phải xác nhận hiệu quả triển khai tại bộ phận.

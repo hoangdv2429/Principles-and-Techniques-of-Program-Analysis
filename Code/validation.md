@@ -1,0 +1,44 @@
+# Kiểm kỹ thuật và re-audit V1.0 — 17/12/2026
+
+ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Việt/nhóm cần xác nhận trước khi nghiệm thu. Không phải test trên máy Việt hoặc máy doanh nghiệp.
+
+- `python -B -m unittest -v test_gates test_behave_adapter`: **51/51 PASS** (15 test gốc v0.3, 36 test adapter, gồm 20 regression mới). Log `test_run.txt`.
+- `python -B run_demo.py --out <new-dir>`: **3/3 PASS**; tất cả dùng Behave thật, không mock verdict. Cùng kết quả trước audit.
+- Normal: G2 pass, G4 warning; discount-small killed, threshold-strict survived.
+- Boundary: G2 pass, G4 no_warning; discount-small killed, threshold-strict killed.
+- Unknown: G2 pass, G4 inconclusive; runtime-error unknown, discount-small killed, threshold-strict survived.
+- CLI gốc v0.3 giữ nguyên Git blob SHA-1 `1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`. Sơ đồ SVG sinh bằng Graphviz từ architecture.dot.
+
+## Các phản ví dụ audit và kết quả sau sửa
+
+| Phản ví dụ | Sau sửa (kiểm thực tế) |
+|---|---|
+| Dry-run tạo marker mà actual dựa vào | Baseline fail và chặn mutation: execution dùng bản sao mới |
+| Step import ghi đè mutant | Mutant thành unknown; G4 inconclusive; có integrity log |
+| Dry-run thay đổi cả bản sao execution | Chặn trước khi chạy execution, unknown |
+| Actual sửa feature | Unknown, digest cuối khác |
+| Actual sửa source gốc | Không tạo summary, báo error.json |
+| Con chạy tiếp sau timeout | Không tạo marker sau timeout; POSIX process group đã dừng |
+| Gherkin Background | Pass/warning như test thường |
+| Rule + tag và feature ẩn; data table | Đủ scenario/binding; kết quả kỳ vọng |
+| Docstring + assertion message nhiều dòng | Cả hai mutant killed, không còn unknown giả |
+| Trùng ID/patch hoặc hai patch tạo cùng bytes | Từ chối manifest trước thực thi (không summary) |
+| Path có token placeholder, khoảng trắng, Unicode và mutant ID bắt đầu bằng dấu trừ | Kết quả thường đúng, không thay thế tham số dạng chuỗi |
+| Thư mục rỗng / source read-only | Bản sao bảo toàn thư mục; patch tạm và khôi phục mode |
+| Git core.autocrlf=true | Checkout mô phỏng bằng Git trên Linux giữ hash demo nhờ .gitattributes |
+| Tệp source tự đổi LF → CRLF | Fail closed: mutant hash mismatch, unknown (không nới kiểm hash) |
+| AssertionError phát sinh từ source | Unknown; worker ghi origin, chỉ assertion leaf trong cây test mới tính killed |
+| Receipt cũ với feature đã thay đổi | Lõi v0.3 lịch sử không đổi; V1.0 receipt mới từ chối thay đổi feature dù steps không đổi |
+| V1.0 offline plan / replay receipt | Không thực thi test; khớp verdict khi binding không đổi; từ chối stale feature |
+
+Re-audit tách riêng chạy lại các probe trên code sau sửa, ngoài bộ test trên: Background, Rule/tags, dry-run pollution, mutation reset, patch duplicate, path placeholder, SUT assertion, timeout child, empty directory, table, docstring assertion nhiều dòng, Unicode/space path, dash-ID và feature ẩn. Tất cả cho kết quả trên. Probe receipt lịch sử vẫn thể hiện giới hạn trước đây; entrypoint receipt V1.0 mới đã kiểm regression riêng. CRLF được kiểm qua Git checkout test và test hash drift. Test dự án Python clamp khác fixture discount đã giữ nguyên.
+
+**Giới hạn:** G1/G3 manual, Java adapter chưa có, không tự sinh mutant, không chấm lại BG-09, không chạy model. Hash kiểm tính nhất quán trước/sau, không chứng minh không có thay đổi thoáng qua rồi hoàn nguyên. Chỉ chạy trusted input trong môi trường cho phép; không phải sandbox. Process group POSIX được kiểm thực tế; Windows taskkill best effort chưa kiểm trên máy Windows, không bảo đảm tiến trình tự tách group. Assertion từ thư viện ngoài test tree được phân loại unknown bảo thủ; cần người review nếu muốn mở rộng chính sách. V1.0 receipt kiểm binding, không xác thực người tạo evidence. Nghiệm thu độc lập trên máy sạch còn cần thực hiện.
+
+## Kiểm sau chuyển thư mục chính thức (17/12)
+
+ChatGPT trên môi trường thử riêng Linux Python 3.12.16, cài đúng toàn bộ dependency khóa trong venv mới. Đối chiếu 26/26 blob tệp V1.0 từ staging trước khi bổ sung tài liệu; blob `gates.py` giữ nguyên `1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`.
+- Từ `Code/`, `python -B -m unittest -v test_gates test_behave_adapter`: 51/51 PASS (21.207 s).
+- Từ gốc repo mô phỏng, `python -B Code/run_demo.py --out <thư-mục-mới>`: 3/3 PASS.
+- Nhập lại receipt normal từ thư mục gốc: G2 pass, G4 warning, sample/outcomes và các trường summary khác khớp với bản chạy thực; chỉ `adapter` và `evidence` khác theo đúng nguồn bằng chứng (external receipt). Không chạy Behave khi nhập receipt.
+- Đây là kiểm kỹ thuật sau di chuyển, không thay nghiệm thu máy sạch của Thuỳ Anh. Không sửa dữ liệu, không chạy model hay chấm lại benchmark. Log bổ sung trong `test_run.txt`.

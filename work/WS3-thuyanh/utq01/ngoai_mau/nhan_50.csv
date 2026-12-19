@@ -1,0 +1,51 @@
+stt,du_an,feature,test_id,nhan,ly_do,de_xuat_boi,duyet_boi
+1,python-docx,cmt-props,TC-UT-0001,lap_examples,Khớp Then dòng 10 (comment_id là mã định danh của comment); giá trị lấy từ fixture như bước Then. Không thêm đầu vào hay kỳ vọng mới.,ai,Thuỳ Anh
+2,python-docx,cmt-props,TC-UT-0003,lap_examples,Khớp Then dòng 20 (initials của tác giả); giá trị lấy từ fixture như bước Then. Không thêm đầu vào hay kỳ vọng mới.,ai,Thuỳ Anh
+3,python-docx,par-access-inner-content,TC-UT-0005,lap_examples,Khớp scenario iter_inner_content (dòng 31–33): trả về run và hyperlink theo thứ tự tài liệu. Đoạn có 2 hyperlink xen 2 run thay cho 3 hyperlink: chỉ thay giá trị cùng loại.,ai,Thuỳ Anh
+4,python-docx,par-access-inner-content,TC-UT-0008,ca_bien,Thêm đoạn văn rỗng cho iter_inner_content; scenario dòng 31–33 chỉ có đoạn có 3 hyperlink. Kỳ vọng cụ thể: không có phần tử nào.,ai,Thuỳ Anh
+5,python-docx,par-access-inner-content,TC-UT-0009,lap_examples,Khớp Examples dòng 14 (no → contains_page_break False); 'absence indication' là nói lại False.,ai,Thuỳ Anh
+6,python-docx,par-access-inner-content,TC-UT-0011,lap_examples,Khớp Examples dòng 16 (two → contains_page_break True).,ai,Thuỳ Anh
+7,python-docx,par-access-inner-content,TC-UT-0017,lap_examples,Khớp Examples dòng 28 (three → hyperlinks dài 3) và Then dòng 22 (chỉ Hyperlink).,ai,Thuỳ Anh
+8,python-docx,par-access-inner-content,TC-UT-0018,lap_examples,Khớp Examples dòng 26 (no hyperlinks → độ dài 0).,ai,Thuỳ Anh
+9,python-docx,par-access-inner-content,TC-UT-0021,lap_examples,Khớp Examples dòng 43 (no → rendered_page_breaks dài 0).,ai,Thuỳ Anh
+10,python-docx,par-access-inner-content,TC-UT-0028,ca_bien,"Thêm đoạn chỉ có run, không có hyperlink, cho paragraph.text; scenario dòng 48–50 chỉ có đoạn có 3 hyperlink. Kỳ vọng cụ thể: chứa 'RunAlpha' và 'RunBeta'.",ai,Thuỳ Anh
+11,python-docx,par-access-inner-content,TC-UT-0030,lap_examples,Khớp scenario paragraph.text (dòng 48–50): text gồm chữ của run và hyperlink; chỉ thay giá trị cùng loại.,ai,Thuỳ Anh
+12,python-docx,par-access-inner-content,TC-UT-0032,ca_bien,"Thêm đoạn chỉ có hyperlink, không có run, cho paragraph.text; scenario dòng 48–50 có cả run và hyperlink. Kỳ vọng cụ thể: chứa 'LinkGamma' và 'LinkDelta'.",ai,Thuỳ Anh
+13,python-docx,sty-latent-props,TC-UT-0002,lap_examples,Khớp Examples dòng 15 (load_count 276) và dòng 30 (gán 240 → 240); gộp hai dòng.,ai,Thuỳ Anh
+14,python-docx,sty-latent-props,TC-UT-0003,lap_examples,Khớp Examples dòng 16 (default_to_hidden True) và dòng 31 (gán False → False); gộp hai dòng.,ai,Thuỳ Anh
+15,python-docx,sty-latent-props,TC-UT-0009,lap_examples,"Khớp Examples dòng 60 (priority 42, gán 24 → 24) và dòng 49 (đọc 42).",ai,Thuỳ Anh
+16,python-docx,sty-latent-props,TC-UT-0010,lap_examples,"Khớp Examples dòng 61 (priority 42, gán None → None) và dòng 49 (đọc 42).",ai,Thuỳ Anh
+17,python-docx,sty-latent-props,TC-UT-0018,lap_examples,"Khớp Examples dòng 98 (quick_style on, gán False → False) và dòng 76 (on → True).",ai,Thuỳ Anh
+18,python-docx,sty-latent-props,TC-UT-0021,lap_examples,"Khớp Examples dòng 101 (unhide_when_used off, gán True → True) và dòng 80 (off → False).",ai,Thuỳ Anh
+19,python-docx,sty-latent-props,TC-UT-0022,lap_examples,"Khớp Examples dòng 102 (unhide_when_used on, gán False → False) và dòng 79 (on → True).",ai,Thuỳ Anh
+20,python-docx,sty-style-props,TC-UT-0003,lap_examples,"Khớp Examples dòng 25 (no style, gán styles['Normal'] → styles['Normal']).",ai,Thuỳ Anh
+21,python-docx,sty-style-props,TC-UT-0007,lap_examples,Khớp Examples dòng 37 (hidden off → False).,ai,Thuỳ Anh
+22,python-docx,sty-style-props,TC-UT-0010,lap_examples,"Khớp Examples dòng 49 (hidden on, gán False → False).",ai,Thuỳ Anh
+23,python-docx,sty-style-props,TC-UT-0016,lap_examples,Khớp scenario Get name (dòng 74–76): đọc ra tên đã biết; giá trị lấy từ fixture như bước Then.,ai,Thuỳ Anh
+24,python-docx,sty-style-props,TC-UT-0017,lap_examples,Khớp scenario Set name (dòng 79–82): gán tên mới rồi đọc ra tên đó.,ai,Thuỳ Anh
+25,python-docx,sty-style-props,TC-UT-0019,lap_examples,Khớp Examples dòng 92 (Sub Normal → Sub Normal).,ai,Thuỳ Anh
+26,python-docx,sty-style-props,TC-UT-0022,lap_examples,"Khớp Examples dòng 104 (Sub Normal, gán Base → Base).",ai,Thuỳ Anh
+27,python-docx,sty-style-props,TC-UT-0027,lap_examples,"Khớp Examples dòng 126 (priority 42, gán 24 → 24).",ai,Thuỳ Anh
+28,python-docx,sty-style-props,TC-UT-0029,lap_examples,Khớp Examples dòng 136 (quick-style on → True).,ai,Thuỳ Anh
+29,python-docx,sty-style-props,TC-UT-0031,lap_examples,Khớp Examples dòng 138 (no setting → False).,ai,Thuỳ Anh
+30,python-docx,sty-style-props,TC-UT-0034,lap_examples,Khớp scenario Get style id (dòng 152–154): đọc ra style id đã biết; giá trị lấy từ fixture như bước Then.,ai,Thuỳ Anh
+31,python-docx,sty-style-props,TC-UT-0036,lap_examples,Khớp scenario Get style type (dòng 163–165): đọc ra kiểu đã biết; giá trị lấy từ fixture như bước Then.,ai,Thuỳ Anh
+32,python-docx,tbl-row-props,TC-UT-0002,lap_examples,Khớp Examples dòng 15 (grid_cols_after 1).,ai,Thuỳ Anh
+33,python-docx,tbl-row-props,TC-UT-0007,lap_examples,Khớp Examples dòng 36 (không đặt height rule → None).,ai,Thuỳ Anh
+34,python-docx,tbl-row-props,TC-UT-0009,lap_examples,Khớp Examples dòng 38 (at least → AT_LEAST).,ai,Thuỳ Anh
+35,python-docx,tbl-row-props,TC-UT-0015,lap_examples,Khớp Examples dòng 61 (2 inches → 1828800).,ai,Thuỳ Anh
+36,python-docx,tbl-row-props,TC-UT-0018,lap_examples,"Khớp Examples dòng 73 (2 inches, gán 2743200 → 2743200).",ai,Thuỳ Anh
+37,python-docx,tbl-row-props,TC-UT-0019,lap_examples,"Khớp Examples dòng 74 (3 inches, gán None → None).",ai,Thuỳ Anh
+38,python-docx,txt-font-props,TC-UT-0002,lap_examples,Gộp đúng 3 dòng Examples 26–28 của Set highlight color.,ai,Thuỳ Anh
+39,python-docx,txt-font-props,TC-UT-0005,lap_examples,Gộp Examples dòng 59–60 (unspecified → None; 14 pt → 177800).,ai,Thuỳ Anh
+40,python-docx,txt-font-props,TC-UT-0006,lap_examples,Gộp đúng 3 dòng Examples 70–72 của Set font size.,ai,Thuỳ Anh
+41,python-docx,txt-font-props,TC-UT-0013,lap_examples,"Cả 6 hàng đều có trong Examples (dòng 132, 135, 137, 140, 143, 146): gán False rồi đọc; gộp nhiều dòng.",ai,Thuỳ Anh
+42,python-docx,txt-font-props,TC-UT-0015,ca_bien,"RANH GIỚI. Thêm tổ hợp mới: thuộc tính kế thừa đang tắt và trạng thái cục bộ ban đầu bật/tắt/kế thừa; scenario dòng 150–153 chỉ có 'Given a run'. Có thể là khong_kiem_duoc vì ca nói kiểm qua 'cơ chế kiểm tra fixture', không qua getter công khai; Thuỳ Anh chọn ca_bien (17/12) sau khi hỏi AI giải thích: kỳ vọng vẫn cụ thể (thuộc tính được bật).",ai,Thuỳ Anh
+43,algorand-sdk,v2indexerclient_responses,TC-UT-0006,lap_examples,"Khớp Examples dòng 33 (LookupAccountTransactions: round 6222956, mảng rỗng).",ai,Thuỳ Anh
+44,algorand-sdk,v2indexerclient_responses,TC-UT-0008,lap_examples,Khớp Examples dòng 43 (LookupBlock: previous block hash).,ai,Thuỳ Anh
+45,algorand-sdk,v2indexerclient_responses,TC-UT-0014,lap_examples,"Khớp Examples dòng 113 (SearchAccounts, searchForAccounts_1: round, len 1, authorizing address tại index 0).",ai,Thuỳ Anh
+46,algorand-sdk,v2indexerclient_responses,TC-UT-0018,lap_examples,"Khớp Examples dòng 122 (SearchForTransactions, searchForTransactions_1: round, len 10, rekey-to tại index 1).",ai,Thuỳ Anh
+47,algorand-sdk,v2indexerclient_responses,TC-UT-0021,lap_examples,"Khớp Examples dòng 122, trùng nội dung với TC-UT-0018 (chỉ khác mục detail design).",ai,Thuỳ Anh
+48,algorand-sdk,v2indexerclient_responses,TC-UT-0022,lap_examples,"Khớp Examples dòng 132 (searchForTransactions_2: round 100, len 1, hbaddress tại index 0).",ai,Thuỳ Anh
+49,algorand-sdk,v2indexerclient_responses,TC-UT-0024,lap_examples,"Khớp Examples dòng 94 (SearchForBlockHeaders: len 6, round 41000001 tại index 1).",ai,Thuỳ Anh
+50,algorand-sdk,v2indexerclient_responses,TC-UT-0025,lap_examples,"Khớp Examples dòng 104 (SearchForAssets: round 6222956, len 3, asset index 5 tại index 0).",ai,Thuỳ Anh

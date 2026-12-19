@@ -1,0 +1,8 @@
+# The demo manifest locks exact source bytes, including LF on Windows checkouts.
+*.py text eol=lf
+*.feature text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.dot text eol=lf
+*.svg text eol=lf

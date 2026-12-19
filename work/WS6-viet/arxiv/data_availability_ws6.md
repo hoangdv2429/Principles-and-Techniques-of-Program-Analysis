@@ -1,0 +1,3 @@
+## Data availability — WS6 contribution for the combined statement
+
+The aggregate results, protocol, data provenance, analysis scripts and figures for RQ2 and the confirmatory run are documented in the accompanying submission repository, notably the WS6 report's data-and-code appendix (`work/WS6-viet/bao_cao/phu_luc_nguon.md`). The code and three reproducibility levels will be indexed in the submission repository's documentation. The archived data, scripts and offline receipts retain their original paths; exact filenames are listed in the appendix. Public release and archival deposition are deferred until approval; no DOI or current public availability is claimed.

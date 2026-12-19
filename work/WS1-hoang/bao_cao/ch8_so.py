@@ -156,6 +156,8 @@ def rq4(d):
             p = {i: bool(ap[run][i][key]) for i in ids}
             out[(name, run)] = dict(A=sum(a.values()), P=sum(p.values()),
                                    oa=sum(a[i] and not p[i] for i in ids), op=sum(p[i] and not a[i] for i in ids))
+    for run in (1, 2):  # coverage J trung bình trên cả 45 instance; lượt trượt không có số, tính 0
+        out[("cov", run)] = [sum(x[i]["coverage_j"] or 0 for i in ids) / len(ids) for x in (d[(run, "A")], ap[run])]
     return out
 
 
@@ -301,6 +303,9 @@ def render():
         for run in (1, 2):
             x = r4[(name, run)]
             L.append(f"| {name} | {run} | {x['A']}/{r4['n']} | {x['P']}/{r4['n']} | {x['oa']} | {x['op']} |")
+    for run in (1, 2):
+        a, p = r4[("cov", run)]
+        L.append(f"| Coverage J trung bình (lượt trượt tính 0) | {run} | {vn(a, 2)} | {vn(p, 2)} | | |")
     n, c, gt, b2 = g["n"], g["control"], g["gates"], g["b2"]
     tc, tg = g["tok"]["control"], g["tok"]["gates"]
     L += ["", f"## RQ4 · BG-09 ({n} cặp, chạy lại `work/WS6-viet/xac_nhan/analyze_final.py`)", "",
