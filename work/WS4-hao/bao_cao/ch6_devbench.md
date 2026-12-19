@@ -1,8 +1,6 @@
 # Chương 6 (phần DevBench): đặc tả UT của công cụ BA tạo sinh trên tài liệu yêu cầu dạng PRD
 
-Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026, rà soát dữ kiện 09/12/2026, thêm bảng thang kết quả và đối chiếu Req2Test-Bench 12/12/2026 · AI (Claude Code) soạn nháp theo yêu cầu của Hào; Hào duyệt từng câu và chịu trách nhiệm bản cuối.
-
-*Đặt ở chương 6, mục 6.3 (Duy chốt 14/12, #47; số mục theo thứ tự ghép của `ghep.py`). Loại bằng chứng: **mô tả** (`EXPERIMENTS.md`); riêng gợi ý luật ở mục 6.3.4 là **sau khi xem số**. Mọi con số lấy từ [`so_lieu.md`](so_lieu.md), sinh bởi [`so_lieu.py`](so_lieu.py).*
+Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026, rà soát dữ kiện 09/12/2026, thêm bảng thang kết quả và đối chiếu Req2Test-Bench 12/12/2026; 19/12/2026 đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) và mục "Nguồn số" theo #54, không đổi số · AI (Claude Code) soạn nháp theo yêu cầu của Hào; Hào duyệt từng câu và chịu trách nhiệm bản cuối.
 
 ## 6.3.1 Mục đích
 
@@ -15,7 +13,7 @@ Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026, rà soát dữ ki
 
 ## 6.3.2 Phương pháp
 
-**Chọn repo.** DevBench (repo DevEval, commit `bb593c1f`) có 5 repo Java, mỗi repo có `docs/PRD.md`. Cả 5 repo build và chạy được test gốc trong Docker JDK 14.0.2 (bảng dữ liệu nền của Lưu, `work/WS5-luu/build_baseline.csv`). Hào chấm độ rõ PRD theo thang 1–3, với chỉ số quyết định là C3(ii): tỷ lệ yêu cầu suy ra được kỳ vọng (oracle) từ PRD cộng ngữ nghĩa chuẩn của khái niệm PRD gọi tên (`prd_review.md`). Thang và điểm do AI đề xuất, Hào duyệt ngày 22/11/2026.
+**Chọn repo.** DevBench (repo DevEval, commit `bb593c1f`) có 5 repo Java, mỗi repo có một tài liệu PRD. Cả 5 repo build và chạy được test gốc trong Docker JDK 14.0.2 (theo bảng dữ liệu nền của Lưu). Hào chấm độ rõ PRD theo thang 1–3, với chỉ số quyết định là C3(ii): tỷ lệ yêu cầu suy ra được kỳ vọng (oracle) từ PRD cộng ngữ nghĩa chuẩn của khái niệm PRD gọi tên. Thang và điểm do AI đề xuất, Hào duyệt ngày 22/11/2026.
 
 *Bảng 6.7. Độ rõ PRD và quyết định chọn repo.*
 
@@ -29,11 +27,11 @@ Người viết: Đoàn Chính Hào · Bản nháp 07/12/2026, rà soát dữ ki
 
 Hai repo được chọn đứng đầu C3(ii) và chạy test không cần dịch vụ ngoài. Chúng khác kiểu nhau: idcenter là bộ sinh ID kèm lệnh dòng lệnh, PRD có tiêu chí nghiệm thu kiểm được; java_heap là hai cấu trúc heap, PRD chỉ gọi tên thao tác, mọi kỳ vọng phải dựa vào ngữ nghĩa chuẩn của heap.
 
-**Đầu vào cho công cụ.** Mỗi repo một file đầu vào: một dòng giới thiệu sản phẩm, rồi chép nguyên văn `docs/PRD.md` (`work/WS4-hao/intake/`). Không sửa chỗ mơ hồ hay mâu thuẫn; phát hiện chúng là việc của công cụ.
+**Đầu vào cho công cụ.** Mỗi repo một file đầu vào: một dòng giới thiệu sản phẩm, rồi chép nguyên văn PRD. Không sửa chỗ mơ hồ hay mâu thuẫn; phát hiện chúng là việc của công cụ.
 
-**Lượt chạy công cụ.** Việt chạy một lượt cho mỗi repo ngày 22/11/2026, model gpt-6.1-sol, mức suy luận medium, 4 giai đoạn (BRD, SRS, thiết kế cơ bản, thiết kế chi tiết kèm đặc tả kiểm thử). Kết quả ở `results/DevBench/`. Công cụ sinh 20 ca UT cho idcenter và 32 ca cho java_heap. Lượt chạy tốn 322.168 token trong 11,7 phút (idcenter) và 306.144 token trong 14,3 phút (java_heap). Trong lượt chạy không ai trả lời câu hỏi của công cụ: log bước SRS ghi `exchanges`, `reasked`, `escalations` đều bằng 0.
+**Lượt chạy công cụ.** Việt chạy một lượt cho mỗi repo ngày 22/11/2026, model gpt-6.1-sol, mức suy luận medium, 4 giai đoạn (BRD, SRS, thiết kế cơ bản, thiết kế chi tiết kèm đặc tả kiểm thử). Công cụ sinh 20 ca UT cho idcenter và 32 ca cho java_heap. Lượt chạy tốn 322.168 token trong 11,7 phút (idcenter) và 306.144 token trong 14,3 phút (java_heap). Trong lượt chạy không ai trả lời câu hỏi của công cụ: log bước SRS ghi `exchanges`, `reasked`, `escalations` đều bằng 0.
 
-**Chuyển ca UT thành JUnit.** Mỗi ca UT thành đúng một phương thức JUnit 5 mang `test_id`. Quy tắc viết trước khi có đặc tả (`TASK.md` Việc 4): không sửa giá trị kỳ vọng cho khớp code; test trượt là kết quả, không phải lỗi cần sửa; chỉ sửa lỗi dịch thuần tuý và ghi lại. Mỗi ca được gán một mức ánh xạ:
+**Chuyển ca UT thành JUnit.** Mỗi ca UT thành đúng một phương thức JUnit 5 mang `test_id`. Quy tắc viết trước khi có đặc tả: không sửa giá trị kỳ vọng cho khớp code; test trượt là kết quả, không phải lỗi cần sửa; chỉ sửa lỗi dịch thuần tuý và ghi lại. Mỗi ca được gán một mức ánh xạ:
 
 - `du`: dịch thẳng;
 - `dien_giai`: phải hiểu thêm một chỗ của đặc tả, cách hiểu ghi kèm;
@@ -44,7 +42,7 @@ AI (Claude Code) dịch 52 ca và đề xuất mức ánh xạ; Hào kiểm ngh�
 
 **Đặc tả có đúng PRD không.** Mỗi ca được gán nhãn `dac_ta_dung_prd`, xét riêng với chuyện test có khớp code: `co` (kỳ vọng lần được về PRD, trực tiếp hoặc qua ngữ nghĩa chuẩn, và không trái PRD), `khong` (đặc tả thêm hành vi PRD không có cơ sở), `khong_ro` (PRD mơ hồ hoặc mâu thuẫn đúng ở chỗ ca kiểm). AI đề xuất nhãn, Hào duyệt từng nhãn (26/11/2026).
 
-**Đo.** Mỗi repo chạy hai lượt trên bản sạch của DevEval: *trước* (chỉ test gốc) và *sau* (test gốc cộng JUnit mới), Gradle và JaCoCo trong Docker JDK 14.0.2, dùng script của Lưu. Số chính thức do Lưu đo (`work/WS5-luu/junit_hao/`); bản đối chiếu của Hào (`run.sh`) khớp 52/52 ca và khớp độ phủ cả 4 lượt. Ca `khong_anh_xa` được tính là không biên dịch, không chạy, không đạt (quy ước; thực tế cả 52 phương thức đều biên dịch được).
+**Đo.** Mỗi repo chạy hai lượt trên bản sạch của DevEval: *trước* (chỉ test gốc) và *sau* (test gốc cộng JUnit mới), Gradle và JaCoCo trong Docker JDK 14.0.2, dùng script của Lưu. Số chính thức do Lưu đo; bản đối chiếu của Hào khớp 52/52 ca và khớp độ phủ cả 4 lượt. Ca `khong_anh_xa` được tính là không biên dịch, không chạy, không đạt (quy ước; thực tế cả 52 phương thức đều biên dịch được).
 
 **Loại bằng chứng:** *mô tả*. Cách đo viết trước khi có đặc tả, nhưng không có giả thuyết hay phép kiểm định viết trước; một lượt công cụ cho mỗi repo.
 
@@ -68,7 +66,7 @@ Lượt *sau* của java_heap, theo cách đếm của JUnit: tổng 34 test, 22
 | java_heap | 32 | 32 | 20 | 20 | 20 | 12, trong đó 12 |
 | Cả hai | 52 | 52 | 40 | 40 | 38 | 14, trong đó 12 |
 
-**Trên thang kết quả** (sinh → biên dịch → nối → thực thi → oracle), hai đoạn có ca rơi là **nối** và **oracle**: 52 ca được sinh và cả 52 phương thức biên dịch được; 12 ca dừng ở khâu nối, vì đặc tả gắn với thành phần code không có; 40 ca thực thi; 2 ca trượt ở khâu oracle; 38 ca đạt (95,0% số ca chạy). Cột "Biên dịch" ở đây là số thực tế (lượt *sau* của Lưu có thêm đúng 20 và 32 test); Bảng 6.8 và `rq1_devbench.csv` theo quy ước TASK.md tính 12 ca `khong_anh_xa` là không biên dịch, nên ghi 40.
+**Trên thang kết quả** (sinh → biên dịch → nối → thực thi → oracle), hai đoạn có ca rơi là **nối** và **oracle**: 52 ca được sinh và cả 52 phương thức biên dịch được; 12 ca dừng ở khâu nối, vì đặc tả gắn với thành phần code không có; 40 ca thực thi; 2 ca trượt ở khâu oracle; 38 ca đạt (95,0% số ca chạy). Cột "Biên dịch" ở đây là số thực tế (lượt *sau* của Lưu có thêm đúng 20 và 32 test); Bảng 6.8 theo quy ước đếm viết trước, tính 12 ca `khong_anh_xa` là không biên dịch, nên ghi 40.
 
 **Kết quả 1. Khâu hỏng chính là nối, không phải oracle.** Cả 12 ca không ánh xạ được đều thuộc java_heap. Đặc tả đòi các thành phần mà code không có: cấu trúc bên trong bước đo hiệu năng (TC-UT-0017, 0018), kho bản ghi thời gian và ràng buộc của bản ghi (0021 đến 0024), module so sánh hiệu năng và công cụ phân tích (0025 đến 0028), module mô tả và so sánh khả năng thao tác (0029, 0030). Code chỉ có hai heap và một lớp đo thời gian trả về bảng tên → thời gian. PRD có đòi đo và so sánh hiệu năng (ví dụ dòng 35: "Implement measurement methods to record the time of insert, delete, and meld operations"), nhưng công cụ biến các mục tiêu đó thành module chức năng có giao diện riêng, trong khi bản cài đặt tham chiếu không làm vậy. Trong 12 ca này, 7 ca vẫn đúng PRD (`co`), 3 ca thêm ràng buộc không có trong PRD (`khong`, TC-UT-0022 đến 0024: kho bản ghi phải loại bản ghi thiếu trường, bản ghi có thao tác "traversal" và bản ghi có cấu trúc "Binary Search Tree"), 2 ca rơi vào chỗ PRD mơ hồ (`khong_ro`).
 
@@ -98,14 +96,16 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 
 - **Quy mô.** 2 repo nhỏ, mỗi repo một lượt công cụ: không đo được mức dao động giữa lượt, không khái quát cho PRD khác. Đây là case study.
 - **Bước dịch do AI làm, một người kiểm.** Mức ánh xạ và nhãn `dac_ta_dung_prd` do AI đề xuất, Hào duyệt; không có người thứ hai gán nhãn độc lập, nên không có số đồng thuận. Người dịch khác có thể xếp một số ca `mot_phan` thành `khong_anh_xa` hoặc ngược lại.
-- **Quy ước đếm.** Trong `rq1_devbench.csv` và Bảng 6.8, ca `khong_anh_xa` được tính là không biên dịch, dù thực tế biên dịch được; Bảng 6.9 dùng số thực tế và xếp 12 ca này vào khâu nối. Lượt *sau* của java_heap phải ghi đủ "tổng 34, bỏ qua 12, 22 chạy và đạt" (`DECISIONS.md`, 01/12/2026).
+- **Quy ước đếm.** Trong Bảng 6.8 và bảng kết quả từng ca, ca `khong_anh_xa` được tính là không biên dịch, dù thực tế biên dịch được; Bảng 6.9 dùng số thực tế và xếp 12 ca này vào khâu nối. Lượt *sau* của java_heap phải ghi đủ "tổng 34, bỏ qua 12, 22 chạy và đạt" (quyết định ngày 01/12/2026).
 - **Chưa có mutation.** Chỉ có độ phủ JaCoCo; không so được với KillComplete ở Req2Test-Bench.
-- **Kỳ vọng phụ thuộc quy ước.** Với java_heap TC-UT-0002 và 0005, lớp `Node` là private nên cây được dựng bằng chuỗi `insert`; kỳ vọng `[7, 4, 2, 9, 5]` ban đầu được dò theo `merge()` của chính code. Khi đối chiếu (26/11/2026), dò bằng thuật toán leftist heap chuẩn cũng ra cùng cây, nên kỳ vọng suy ra được mà không cần code, nhưng vẫn phụ thuộc quy ước không đổi nhánh khi npl bằng nhau (`junit/java_heap/ghi_chu.csv`).
-- **Phụ thuộc thời gian.** ID của idcenter phụ thuộc đồng hồ; bản dịch đầu của TC-UT-0003, 0004 tạo instance mới ngay, nên kết quả phụ thuộc thời điểm chạy. Ngày 25/11/2026 hai ca được sửa để chờ sang mili giây kế tiếp trước khi tạo instance mới, vì một lần khởi động lại thật không xong trong cùng mili giây; kỳ vọng không đổi, và hai ca chuyển từ trượt sang đạt. Số trong chương là sau khi sửa (`junit/idcenter/ghi_chu.csv`).
+- **Kỳ vọng phụ thuộc quy ước.** Với java_heap TC-UT-0002 và 0005, lớp `Node` là private nên cây được dựng bằng chuỗi `insert`; kỳ vọng `[7, 4, 2, 9, 5]` ban đầu được dò theo `merge()` của chính code. Khi đối chiếu (26/11/2026), dò bằng thuật toán leftist heap chuẩn cũng ra cùng cây, nên kỳ vọng suy ra được mà không cần code, nhưng vẫn phụ thuộc quy ước không đổi nhánh khi npl bằng nhau.
+- **Phụ thuộc thời gian.** ID của idcenter phụ thuộc đồng hồ; bản dịch đầu của TC-UT-0003, 0004 tạo instance mới ngay, nên kết quả phụ thuộc thời điểm chạy. Ngày 25/11/2026 hai ca được sửa để chờ sang mili giây kế tiếp trước khi tạo instance mới, vì một lần khởi động lại thật không xong trong cùng mili giây; kỳ vọng không đổi, và hai ca chuyển từ trượt sang đạt. Số trong chương là sau khi sửa.
 - **Đo không mù.** Lưu đã đọc README của Hào trước khi đo; số của Lưu do script riêng đọc thẳng JUnit XML và báo cáo JaCoCo.
 - **Benchmark công khai.** DevEval công khai, nên model có thể đã thấy các repo này khi huấn luyện. Công cụ chỉ nhận PRD, không nhận code, nên ảnh hưởng nếu có là lên cách hiểu PRD.
 
 ## Nguồn số
+
+Mọi con số lấy từ `so_lieu.md`, sinh bởi `python3 -I -B work/WS4-hao/bao_cao/so_lieu.py`. Loại bằng chứng: mô tả (`EXPERIMENTS.md`); riêng gợi ý luật ở mục 6.3.4 là sau khi xem số. Đường dẫn của dữ liệu và mã ở `phu_luc_nguon.md`.
 
 | Số trong chương | Ở đâu trong `so_lieu.md` |
 |---|---|
@@ -113,7 +113,7 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 | 20 và 32 ca UT, token, thời gian, `exchanges`/`reasked`/`escalations` = 0 | "Lượt chạy công cụ BA tạo sinh" |
 | 52/40/38/2/12, 76,9%, 73,1%, 95,0% | "Kết quả từng ca" |
 | Bảng 6.9: 52/52/40/40/38, 12/14 dừng ở nối | "Thang kết quả" |
-| 72/73 của Req2Test-Bench | không tính ở đây: `work/WS2-hien/fail_causes.md` (BG-05) |
+| 72/73 của Req2Test-Bench | không tính ở đây: `work/WS2-hien/fail_causes.md` (phân loại nguyên nhân trượt, RQ1) |
 | 16/12/10 ca đạt theo mức; 43/6/3; 7/3/2 trong 12 ca không ánh xạ; 4 và 5 ca không phải `co` | "Kết quả từng ca", bảng "Mức ánh xạ × `dac_ta_dung_prd`" |
 | REQ-0017, câu hỏi mở nguyên văn, câu hỏi số 1 của java_heap | "Câu hỏi mở ở bước SRS", bảng ca trượt và ca không phải `co` |
 | 20/20, 14/32 ca bị đánh dấu nếu luật dựa trên truy vết | bảng "Nếu đánh dấu cần xác nhận…" |
@@ -121,4 +121,4 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 | Độ phủ và mức tăng (điểm) | "Độ phủ JaCoCo" |
 | Khớp 52/52; 34/22/12 | "Đối chiếu với số chính thức của Lưu" |
 
-Phụ thuộc trong Bảng 6.7 (cột "Phụ thuộc khi chạy test") và các trích dẫn PRD lấy từ `chon_repo.md`, `prd_review.md` và PRD gốc trong DevEval `bb593c1f`.
+Phụ thuộc trong Bảng 6.7 (cột "Phụ thuộc khi chạy test") và các trích dẫn PRD lấy từ `chon_repo.md`, `prd_review.md` và PRD gốc trong DevEval `bb593c1f`. Bảng dữ liệu nền: `work/WS5-luu/build_baseline.csv`. Quy tắc dịch: `work/WS4-hao/TASK.md` Việc 4. Quy ước đếm java_heap: `DECISIONS.md` 01/12/2026. Ghi chú từng ca: `junit/<repo>/ghi_chu.csv`.
