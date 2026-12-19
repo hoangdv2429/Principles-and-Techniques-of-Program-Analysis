@@ -1,6 +1,6 @@
 # Bảng giải trình các nhận xét của giảng viên
 
-Người lập: Nguyễn Thị Thu Hiền (WS2) · Ngày lập: 17/12/2026 · Cập nhật: 18/12/2026 (trạng thái dọn mã nội bộ, phụ lục nguồn và rút gọn bản arXiv của WS2) · Hiền đã duyệt bản cập nhật 18/12/2026 · Đối chiếu với hai bản đánh giá của giảng viên: lần 1 (12/2026) và lần 2 (15/12/2026). Hai bản gốc không được commit lên repo.
+Người lập: Nguyễn Thị Thu Hiền (WS2) · Ngày lập: 17/12/2026 · Cập nhật: 18/12/2026 (trạng thái dọn mã nội bộ, phụ lục nguồn và rút gọn bản arXiv của WS2); 19/12/2026 (bổ sung trạng thái Research/) · Hiền đã duyệt bản cập nhật 18/12/2026 · Đối chiếu với hai bản đánh giá của giảng viên: lần 1 (12/2026) và lần 2 (15/12/2026). Hai bản gốc không được commit lên repo.
 
 - **Báo cáo tiểu luận:** `Report/` — bản đang ghép trên `main`: [`work/WS5-luu/bao_cao/latex/main.pdf`](work/WS5-luu/bao_cao/latex/main.pdf) (bản PDF và Word cuối do Lưu dựng lại sau khi gộp các bản sửa dọn mã nội bộ; hạn PR 18:00 T7 19/12).
 - **Slide bảo vệ:** [Presentation/](Presentation/) — bản ghép nháp 17/12 đang chờ Hoàng duyệt/đưa vào `Presentation/` khi nộp.
@@ -59,4 +59,4 @@ AI hỗ trợ đọc hai bản đánh giá của giảng viên, đối chiếu v
 
 ---
 
-**Đề xuất nghiên cứu tiếp:** `Research/` — Research Blueprint 2–3 trang (7 mục), Hiền soạn, Hoàng duyệt, hạn CN 20/12/2026; chưa có trên `main` tại thời điểm cập nhật 18/12/2026.
+**Đề xuất nghiên cứu tiếp:** `Research/` — Research Blueprint 2–3 trang (7 mục theo mục 8.4 chương 8) và `README.md` có bảng đăng ký cho 7 thành viên tự điền; Hiền soạn ngày 19/12/2026, đang trình Hoàng duyệt (hạn CN 20/12/2026); chưa gộp `main`.
