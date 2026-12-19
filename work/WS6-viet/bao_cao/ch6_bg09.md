@@ -29,6 +29,24 @@ Phân tích mô tả hậu nghiệm trên 21 candidate thay đổi giữa bản 
 
 *Kiểm tích hợp ngoại tuyến, mô tả.* Ngày 16/12/2026, người phát triển công cụ ở bộ phận (không thuộc nhóm nghiên cứu) chạy lại CLI v0.3 bằng Python 3.15.3 trên 38 instance của lượt xác nhận: cảnh báo G2 tĩnh ban đầu 2/38 và G4 trước bước sửa G4 (sau sửa G2 nếu có) 15/38, khớp tham chiếu theo từng ID, không có ca sai khác hay không kết luận được. Lượt chạy chỉ kiểm tĩnh và nhập biên bản chấm đã lưu, không thực thi test, chấm đột biến hay gọi model. Kết quả là bằng chứng người ngoài nhóm đã chạy thử ngoại tuyến, không phải bằng chứng hiệu quả hay triển khai thật tại bộ phận; chưa có thông tin về commit checkout, thời gian chạy hoặc nhận xét của người đánh giá về hai báo cáo mẫu.
 
+**Kiến trúc công cụ kiểm chứng V1.0.** Để người rà soát có thể kiểm tra một bộ test mới, nhóm đóng gói phần kiểm tra của G2 và G4 thành công cụ dòng lệnh độc lập. Sơ đồ dưới đây mô tả phiên bản bàn giao. Lượt chạy ngoại tuyến vừa nêu dùng lõi v0.3. Trong V1.0, bộ nối Behave bổ sung khả năng chạy trực tiếp bộ test Python đáng tin cậy trên máy người dùng. Công cụ không tự sửa test và không cung cấp môi trường cách ly như trong thí nghiệm.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\IfFileExists{gen/architecture-vi.pdf}{%
+\includegraphics[width=0.87\linewidth,height=0.72\textheight,keepaspectratio]{gen/architecture-vi.pdf}%
+}{%
+\includegraphics[width=0.87\linewidth,height=0.72\textheight,keepaspectratio]{../../../WS6-viet/bao_cao/figures/architecture-vi.pdf}%
+}
+\caption{Luồng kiểm chứng của công cụ V1.0. Đường nét đứt biểu diễn cách nhập kết quả đã lưu để rà soát ngoại tuyến.}
+\end{figure}
+```
+
+Công cụ tạo bản sao cố định của mã nguồn, bộ test và danh sách đột biến. Lõi dòng lệnh kiểm tra tĩnh và chọn mẫu. Bộ nối Behave dùng hai bản sao riêng cho bước nhận diện kịch bản và bước thực thi. Nếu test trượt trên mã gốc hoặc chưa xác định được kết quả, công cụ dừng trước khi thử đột biến. Khi test đạt, công cụ chạy lại cùng các kịch bản trên từng bản mã đã cài đột biến. Nếu có kết quả chưa xác định, G4 chưa thể kết luận. Khi có đủ kết quả, G4 cảnh báo nếu tỷ lệ đột biến còn sống vượt ngưỡng cấu hình.
+
+Ở chế độ ngoại tuyến, công cụ đối chiếu thông tin đầu vào, mẫu và chính sách với biên bản được nhập. Cả hai cách đều xuất báo cáo cho người rà soát và bản tóm tắt cho chương trình xử lý. Người rà soát vẫn cần kiểm tra chất lượng đặc tả ở G1 và căn cứ của các kết quả mong đợi ở G3.
+
 ### Chi phí và giới hạn
 
 Tổng số token sinh/sửa quan sát được là 5.539.572 ở nhánh đối chứng và 9.026.788 ở nhánh qua cổng (cao hơn khoảng 63%); còn một phiên mô hình ở nhánh qua cổng thiếu số token. Chi phí BA dùng chung là 4.170.233 token quan sát được, không tính hai lần; hai dòng lỗi ghi 0 token không chứng minh các lượt gọi đó không tiêu token. Thời gian chấm toàn tập lần lượt là 3.664,65 s và 4.754,50 s; nhánh qua cổng có thêm 6.814,42 s chạy cổng theo biên bản chấm. Đây là tổng thời lượng các lượt chạy, không phải thời gian thực tế từ đầu đến cuối thí nghiệm.
