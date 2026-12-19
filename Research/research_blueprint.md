@@ -65,6 +65,14 @@ Các kết quả hiện có bị giới hạn chủ yếu bởi: một model (`g
 
 **Đầu ra.** Báo cáo thử nghiệm tại bộ phận (một hoặc vài module), giới hạn dữ liệu và khuyến nghị có nên mở rộng hoặc chuyển sang chế độ chặn. Lượt xác nhận hiện tại chỉ dùng benchmark công khai nên đây là bước khác về bản chất.
 
+## Đăng ký tiếp tục (cập nhật 19/12/2026)
+
+Theo bảng đăng ký chi tiết ở `Research/README.md`, phản hồi ban đầu:
+
+- **Có đăng ký tiếp tục:** Lê Hoàng Duy (WS7), Đinh Thuỳ Anh (WS3); cả hai chưa chọn hướng cụ thể trong 1–7.
+- **Không đăng ký tiếp tục:** Nguyễn Thị Thu Hiền (WS2), Ngô Văn Tấn Lưu (WS5), Trần Tuấn Việt (WS6).
+- **Chưa điền:** Đỗ Việt Hoàng (WS1), Đoàn Chính Hào (WS4) — để trống trong `Research/README.md` cho từng người tự điền.
+
 ## Điều kiện chung để triển khai
 
 Mọi hướng chỉ bắt đầu sau khi Hoàng duyệt phạm vi, người phụ trách và hạn mức; nếu có thí nghiệm thì phải ghi giao thức trước khi sinh/chấm và giữ phân biệt giữa kết quả *theo giao thức*, *mô tả* và *sau khi xem số*. Các hướng không dùng chung một lần chạy model; từng thành viên tự đăng ký ở `Research/README.md` để tránh trùng việc và trùng hạn mức.

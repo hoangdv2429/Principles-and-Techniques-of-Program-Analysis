@@ -24,20 +24,20 @@ Chi tiết câu hỏi, thiết kế tối thiểu và đầu ra ở `research_bl
 
 ## Bảng đăng ký tiếp tục
 
-Mỗi thành viên tự điền hàng của mình (cột hướng có thể ghi một hoặc nhiều số 1–7; để trống nếu chưa quyết định). Không điền thay người khác.
+Mỗi thành viên tự điền hàng của mình hoặc gửi xác nhận để Hiền ghi đúng nguyên văn vào bảng (cột hướng có thể ghi một hoặc nhiều số 1–7; ghi “Chưa chọn” nếu chưa quyết định hướng cụ thể). Không tự suy đoán hướng thay thành viên.
 
 | Thành viên | Mã WS | Hướng muốn tiếp tục (1–7) | Có tiếp tục? (Có / Không / Chưa quyết định) | Vai trò dự kiến, ghi chú |
 |---|---|---|---|---|
-| Nguyễn Thị Thu Hiền | WS2 | | | |
+| Nguyễn Thị Thu Hiền | WS2 | — | Không | Không đăng ký tiếp tục |
 | Đỗ Việt Hoàng | WS1 | | | |
-| Đinh Thuỳ Anh | WS3 | | | |
+| Đinh Thuỳ Anh | WS3 | Chưa chọn | Có | Đăng ký tiếp tục đề tài sau môn học |
 | Đoàn Chính Hào | WS4 | | | |
-| Ngô Văn Tấn Lưu | WS5 | | | |
-| Trần Tuấn Việt | WS6 | | | |
-| Lê Hoàng Duy | WS7 | | | |
+| Ngô Văn Tấn Lưu | WS5 | — | Không | Không đăng ký tiếp tục |
+| Trần Tuấn Việt | WS6 | — | Không | Không đăng ký tiếp tục nghiên cứu đề tài sau môn học |
+| Lê Hoàng Duy | WS7 | Chưa chọn | Có | Đăng ký làm tiếp đề tài sau môn học |
 
-Ghi chú: bảng để trống cho thành viên tự điền; bản này chưa có đăng ký nào.
+Ghi chú: cập nhật 19/12/2026 — đã ghi nhận phản hồi ban đầu của Hiền, Duy, Thuỳ Anh, Lưu, Việt. Hai hàng của Hoàng, Hào còn để trống để tự điền.
 
 ## Phần dùng AI (quy tắc 11)
 
-AI (Claude Code) hỗ trợ soạn nháp `research_blueprint.md` và `README.md` từ mục 8.4 của `work/WS1-hoang/bao_cao/ch8.md`, các kết quả/giới hạn trong báo cáo và `work/WS1-hoang/ke-hoach-nop-cuoi.md` mục 3; không tự điền bảng đăng ký, không tạo số liệu mới. Nguyễn Thị Thu Hiền kiểm tra, đối chiếu nội dung và chịu trách nhiệm bản trình Hoàng duyệt.
+AI (Claude Code) hỗ trợ soạn nháp `research_blueprint.md` và `README.md` từ mục 8.4 của `work/WS1-hoang/bao_cao/ch8.md`, các kết quả/giới hạn trong báo cáo và `work/WS1-hoang/ke-hoach-nop-cuoi.md` mục 3; ngày 19/12/2026 ghi giúp vào bảng đăng ký phản hồi của Hiền (theo yêu cầu của Hiền) và của Duy, Thuỳ Anh, Lưu, Việt (đã xác nhận); không tự suy đoán hướng 1–7, không tạo số liệu mới. Nguyễn Thị Thu Hiền kiểm tra, đối chiếu nội dung và chịu trách nhiệm bản trình Hoàng duyệt.

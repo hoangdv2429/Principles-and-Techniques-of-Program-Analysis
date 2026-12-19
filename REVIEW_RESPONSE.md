@@ -59,4 +59,4 @@ AI hỗ trợ đọc hai bản đánh giá của giảng viên, đối chiếu v
 
 ---
 
-**Đề xuất nghiên cứu tiếp:** `Research/` — Research Blueprint 2–3 trang (7 mục theo mục 8.4 chương 8) và `README.md` có bảng đăng ký cho 7 thành viên tự điền; Hiền soạn ngày 19/12/2026, đang trình Hoàng duyệt (hạn CN 20/12/2026); chưa gộp `main`.
+**Đề xuất nghiên cứu tiếp:** `Research/` — Research Blueprint 2–3 trang (7 mục theo mục 8.4 chương 8) và `README.md` có bảng đăng ký cho 7 thành viên tự điền; đã ghi nhận phản hồi ban đầu ngày 19/12/2026 của Duy, Thuỳ Anh (Có) và Hiền, Lưu, Việt (Không); Hiền soạn ngày 19/12/2026, đang trình Hoàng duyệt (hạn CN 20/12/2026); chưa gộp `main`.
