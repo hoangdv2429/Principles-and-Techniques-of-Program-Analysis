@@ -281,7 +281,7 @@ Trên PRD văn xuôi của hai repo DevBench, 40/52 ca UT do công cụ BA tạo
 - **Đo không mù.** Lưu đã đọc README của Hào trước khi đo; số của Lưu do script riêng đọc thẳng JUnit XML và báo cáo JaCoCo.
 - **Benchmark công khai.** DevEval công khai, nên model có thể đã thấy các repo này khi huấn luyện. Công cụ chỉ nhận PRD, không nhận code, nên ảnh hưởng nếu có là lên cách hiểu PRD.
 
-## Đánh giá của người phát triển công cụ tại bộ phận (BG-10)
+## Đánh giá của người phát triển công cụ tại bộ phận
 
 
 
