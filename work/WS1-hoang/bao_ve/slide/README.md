@@ -2,7 +2,7 @@
 
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026, ghép lại 20/12/2026.
 - **Sản phẩm:** `slide_bao_ve.pptx`, 42 slide: 30 slide trình bày, 4 slide tài liệu tham khảo, 8 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 17 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
-- **Trạng thái:** nháp, chờ Hoàng duyệt. File chưa được mở bằng PowerPoint; mới kiểm cấu trúc file và xem thử bằng ảnh vẽ gần đúng. Mở bằng PowerPoint xem từng slide trước khi dùng.
+- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 42 slide ngày 20/12. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
 
 ## Biên bản của bộ phận
 
@@ -77,7 +77,7 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 ## Còn chờ
 
 - PR ở repo công cụ chưa gộp. Gộp rồi thì sửa câu tương ứng ở slide 24 (bài của Hào) và 28.
-- Slide 24 dài hơn sau khi Hào thêm hai ý, cỡ chữ phần ý kiến còn 10,5 pt. Cần rút gọn trước khi tập.
+- Duy, Thuỳ Anh: các chỗ cần sửa đã gửi ở #54 ngày 20/12. Sửa xong thì ghép lại.
 - Bài gốc thứ ba, NameRTS, đã có trong danh mục báo cáo; slide 13 và 14 chưa ghi số của bài này. Lưu dựng lại PDF báo cáo thì chạy lại `tai_lieu.py` rồi `ghep_slide.py`.
 
 ## Phần dùng AI
@@ -85,3 +85,7 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 Claude Code (máy chính) viết bốn script, dàn trang, rút gọn slide theo khung lần 1, nháp slide và lời nói của Hoàng cùng các lời nói ghi `[Soạn lại từ …]`. Hoàng đọc, sửa và duyệt; từng bạn duyệt phần mình trình bày. Phần dùng AI của sáu bạn ghi trong README của họ.
 
 **Không đưa vào repo công bố** (như thư mục `bao_ve/`).
+
+## Lỗi đã gặp
+
+Các bản từ 17/12 tới sáng 20/12 bị sai màu: mẫu slide lần 1 nối `bg2` với màu tối và `tx2` với màu sáng, còn script dùng cách nối thông thường, nên nền xám thành đen và chữ đen gần như trắng. `ghep_slide.py` nay đặt lại cách nối (`CLR_MAP`) và `--check` báo lỗi nếu bị ngược.
