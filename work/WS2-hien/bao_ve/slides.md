@@ -20,7 +20,7 @@ Nguồn: `work/WS2-hien/bao_cao/ch3.md`, `triet_ly.md`; số do `make_data.py` s
 
 - Gộp E1 hai lượt (**59** ca trượt) và A+ pilot + mẫu vừa (**14** ca): **73** ca trượt, **72** hỏng ở khâu nối/gọi API = **98,6%** (KTC 95% chính xác **[92,6; 99,97]**), chỉ **1** ca ở oracle.
 - Nhãn benchmark ghi cả 73 ca là `assertion_failure`; đọc từng ca thấy 72 lỗi nối nằm ở: **59** `context.table`, **6** `getRequestUrl()` trước `execute()`, **4** setter boolean false, **2** so chuỗi URL thô, **1** sai kiểu tham số ABI.
-- A+ cũng **14/14** dừng ở nối: đặc tả UT nói cần kiểm gì, không nói cách gọi framework; trong **415** ca UT không ca nào nhắc `context` của behave hay `getRequestUrl()`.
+- A+ cũng **14/14** lượt trượt đã phân loại dừng ở nối (11 lượt trượt của lượt 2 chưa phân loại): đặc tả UT nói cần kiểm gì, không nói cách gọi framework; trong **415** ca UT không ca nào nhắc `context` của behave hay `getRequestUrl()`.
 - DevBench là case study riêng ở chương 6 (mô tả, không gộp vào 72/73): phần lớn ca không đạt cũng dừng ở khâu nối.
 - Giới hạn: hai dự án, một model, một–hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt, Thuỳ Anh rà soát độc lập và đồng ý 73/73.
 
