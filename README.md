@@ -20,7 +20,7 @@ Tiểu luận môn **IT5440 — Nguyên lý và kỹ thuật phân tích chươn
 | **RQ1** | Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? | **72/73 lượt trượt** (98,6%, KTC 95% [92,6; 99,97]; *mô tả*) hỏng ở khâu **nối API/framework** dù nhãn benchmark ghi 100% `assertion_failure`; chỉ 1/73 ở oracle. Trên DevBench (52 ca UT, *mô tả*): 12/14 ca không đạt cũng dừng ở khâu nối. |
 | **RQ2** | Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? | E1 (180 cặp × 2 lượt, *theo giao thức*): thấy code tăng Pass rõ (`158→173`, `159→171`, $p<0,001$); KC từng lượt chưa đạt $p<0,05$ ($p=0,096$ và $0,064$; gộp 2 lượt +4,7 điểm [+0,6; +9,0], *sau khi xem số*). Nhánh thấy code nhưng không được chạy test (45 ca `python-docx`, 1 lượt sơ bộ): không chạy test thì Pass về mức che code (84,4%). Trên code có lỗi (thí nghiệm chỉ dẫn "kịch bản là chuẩn", 320 cặp, *theo giao thức*): chỉ dẫn tăng M1 từ `245/320 → 280/320` (+10,9 điểm, $p=0,0007$), đổi lại trượt trên code đúng tăng `20→25/320`, chép lỗi `0/320` (*mô tả*, 1 người duyệt). |
 | **RQ3** | Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? | Chỉ **54–58%** test đạt ở E1 diệt hết mutant (*mô tả*); AUC của `coverage_j` đạt `0,87–0,91` nhưng cần test tham chiếu. Mutant sống chủ yếu do **test không chạy tới**: `93,3%` (`python-docx`) và `68,0%` (`algorand-sdk`, *sau khi xem số*). |
-| **RQ4** | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Mã hoá 415 ca UT (*mô tả*, $\kappa=0,63$): `71,3%` lặp Examples, `25,8%` không kiểm được. A+ so với A (45 ca × 2 lượt, *sau khi xem số*): chưa phát hiện khác biệt vượt mức dao động (KC TB cùng 46,7%). Qua cổng 2 + cổng 4 kèm sửa (lượt xác nhận trên 38 cặp chưa dùng, *theo giao thức*): `KC_ngoài` tăng `15/38 → 24/38` (+23,7 điểm, $p=0,0156$, KTC [+11,1; +36,8]), đổi lại tăng ~63% token quan sát. Đánh giá của bộ phận (1 người phát triển công cụ, *mô tả*): Likert `5, 5, 4, 5`, kèm điều kiện cần dự án sẵn sàng quy trình AI; và tự chạy lại CLI ngoại tuyến khớp `2/38` (G2), `15/38` (G4). |
+| **RQ4** | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Mã hoá 415 ca UT (*mô tả*, $\kappa=0,63$): `71,3%` lặp Examples, `25,8%` không kiểm được. A+ so với A (45 ca × 2 lượt, *sau khi xem số*): chưa phát hiện khác biệt vượt mức dao động (KC TB cùng 46,7%). Qua cổng 2 + cổng 4 kèm sửa (lượt xác nhận trên 38 cặp chưa dùng, *theo giao thức*): `KC_ngoài` tăng `15/38 → 24/38` (+23,7 điểm, $p=0,0156$, KTC [+11,1; +36,8]), đổi lại tăng ~63% token quan sát. Đánh giá của bộ phận (1 người phát triển công cụ, *mô tả*): Likert `5, 5, 4, 5`, tự chạy lại CLI ngoại tuyến khớp `2/38` (G2), `15/38` (G4). Trưởng bộ phận ký biên bản ghi nhận ngày 18/12/2026 ở mức "đã hoặc đang áp dụng vào quy trình" (tính từ 15/12/2026) trong phạm vi **cổng 1 ở mức gợi ý** (cổng 2–4 là đặc tả và đề xuất; PR ở kho công cụ chưa gộp tới 18/12 — xem [`Confirmation/README.md`](Confirmation/README.md) và [`Industrial_Evaluation/`](Industrial_Evaluation/)). |
 
 Bảng đối chiếu đầy đủ từng kết luận, dữ liệu gốc, script và giới hạn xem tại [`Experiments/BANG_DOI_CHIEU_KET_LUAN.md`](Experiments/BANG_DOI_CHIEU_KET_LUAN.md).
 
@@ -53,7 +53,10 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`AI_USAGE.md`](AI_USAGE.md) | Khai báo sử dụng mô hình thực nghiệm và trợ lý AI của cả nhóm |
 | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | Bảng giải trình đối chiếu các nhận xét đánh giá của giảng viên |
 | [`DECISIONS.md`](DECISIONS.md) | Nhật ký các quyết định phương pháp và điều phối theo ngày |
-| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 51 test) và hướng dẫn sử dụng |
+| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 52 test) và hướng dẫn sử dụng |
+| [`INSTALL.md`](INSTALL.md) & [`Dockerfile`](Dockerfile) | Hướng dẫn cài đặt và Dockerfile chạy công cụ kiểm chứng V1.0 trong môi trường sạch |
+| [`Industrial_Evaluation/`](Industrial_Evaluation/) | Hồ sơ triển khai tại bộ phận (khảo sát, AS-IS/TO-BE, thử nghiệm, đánh giá, nhật ký, bảng tự xếp 4 mức và `kiem_so.py`) |
+| [`Confirmation/`](Confirmation/) | Bản ẩn danh biên bản ghi nhận của bộ phận đã ký ngày 18/12/2026 (bản gốc nộp riêng cho giảng viên) |
 | [`Report/`](Report/) | Bản PDF báo cáo tiểu luận hoàn chỉnh ([`bao_cao_1TT_M3.pdf`](Report/bao_cao_1TT_M3.pdf)) |
 | [`Paper/`](Paper/) | Bài báo tiếng Anh (LaTeX 10–12 trang; chưa nộp arXiv trước khi giảng viên duyệt) |
 | [`Presentation/`](Presentation/) | Slide các đợt báo cáo tiến độ và bảo vệ |
@@ -62,7 +65,7 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`tools/`](tools/) | Script vận hành sinh test và chấm mutation |
 | [`work/`](work/) | Không gian làm việc theo thành viên (`WS1-hoang` đến `WS7-duy`), bản ghép báo cáo PDF tại [`work/WS5-luu/bao_cao/latex/main.pdf`](work/WS5-luu/bao_cao/latex/main.pdf) |
 
-*(Các mục nộp còn lại cho đợt R3 20/12 như `INSTALL.md`, `Dockerfile`, `Industrial_Evaluation/`, `Research/`, `Confirmation/` đang được các thành viên bổ sung vào gốc kho mã theo tiến độ R3.)*
+*(Thư mục `Research/` — Research Blueprint 7 hướng và bảng đăng ký tiếp tục — đang được hoàn thiện và duyệt cho đợt nộp R3 20/12.)*
 
 ## 5. Nhóm thực hiện và quy trình đảm bảo toàn vẹn
 
