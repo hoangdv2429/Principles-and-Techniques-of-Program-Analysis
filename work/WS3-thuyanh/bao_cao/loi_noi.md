@@ -1,5 +1,7 @@
 # Lời nói · slide báo cáo WS3 (02/12)
 
+*Bản cũ, dùng cho báo cáo tiến độ ngày 02/12; không dùng khi bảo vệ. Lời nói bảo vệ ở `../bao_ve/loi_noi.md`.*
+
 Khoảng 2 phút. Slide viết bằng lời thường, thuật ngữ chỉ dùng khi bị hỏi (cuối file). Số trên slide lấy từ `make_data.py`.
 
 ## Slide 1 · Công cụ viết thêm ca kiểm tra: có gì mới? (~30 giây)

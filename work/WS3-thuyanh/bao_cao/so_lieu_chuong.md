@@ -34,6 +34,8 @@ Nhánh A và B lấy đúng các instance này từ E1 (lượt 1) và E1r2 (lư
 
 Hai dòng cuối mỗi chỉ số là **mức dao động giữa hai lượt cùng nhánh**: số instance đổi kết quả chỉ vì chạy lại. Khác biệt A+ so với A nhỏ hơn hoặc bằng mức này thì chưa phát hiện được tác dụng của đặc tả UT.
 
+**Ngưỡng phát hiện với 45 instance.** McNemar chính xác chỉ đạt p < 0,05 khi có ít nhất 6 instance lệch cùng một chiều và 0 instance lệch chiều ngược lại (p = 0,0312; 5/0 cho p = 0,0625). 6/45 là 13,3 điểm phần trăm.
+
 ## 2. A+ pilot (13 instance, 3 feature)
 
 | Chỉ số | A lượt 1 | A lượt 2 | A+ pilot |
@@ -45,9 +47,9 @@ Hai dòng cuối mỗi chỉ số là **mức dao động giữa hai lượt cù
 
 Từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát và đồng ý 73/73). Đã kiểm số dòng A+ khớp số lượt trượt trong `instances.jsonl`.
 
-- Số lượt A+ trượt: 14 (pilot 6, mẫu vừa 8).
+- Số lượt A+ trượt đã phân loại: 14 (pilot 6, mẫu vừa lượt 1: 8). 11 lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại.
 - Theo nhãn: `goi_sai_api` 14.
-- Trong đó 9/14 lượt hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).
+- Trong đó 9/14 lượt đã phân loại hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).
 
 ## 4. Nhãn 415 ca UT (`ut_codes.csv`)
 

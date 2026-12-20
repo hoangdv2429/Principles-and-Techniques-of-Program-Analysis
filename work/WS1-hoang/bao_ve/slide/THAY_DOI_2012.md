@@ -45,6 +45,94 @@ Chưa sửa vì ngoài phạm vi yêu cầu, hoặc là bài của người khá
 - `work/WS2-hien/bao_ve/slides.md` slide 3: "rà soát độc lập". (Slide 2, chép nguyên ở slide 37, đã đổi "đổi một biến" thành "mỗi lần đổi một điều kiện (có thể gồm nhiều yếu tố)".)
 - `work/WS4-hao/bao_ve/slides.md` slide 4, chép nguyên ở slide 24: "cao hơn khoảng 63%", nên là "ít nhất khoảng 63%".
 
+## Soát lại từng câu hỏi nghiên cứu (tối 20/12/2026)
+
+So slide 6 với 17–22 và 25: mỗi câu hỏi có được trả lời đúng bằng chứng không. Hoàng góp ý năm điểm rồi duyệt câu chữ. Không chạy thí nghiệm mới, không gọi model, không chấm lại. Số mới duy nhất (55 và 15) đếm từ kết quả đã lưu bằng `../../ne-loi/dem_ne_loi.py`.
+
+Trạng thái: ở nhánh `ws1-hoang-slide-soat-rq`, chờ Hoàng xem, chưa gộp. Bản trong `Presentation/Bao_ve/` của nhánh này đã dựng lại theo.
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 6 | RQ2, RQ3, RQ4 tách thành các ý a, b, c để slide sau trả lời được từng ý | |
+| 17 | Tiêu đề ghi "đã phân loại"; nêu 11 lượt trượt của A+ lượt 2 nằm ngoài 73; bỏ câu "đặc tả UT không giúp khâu này" | `work/WS3-thuyanh/bao_ve/data.json` |
+| 18 | "Chưa tách được yếu tố nào" đổi thành "Lợi ích gắn với việc chạy được test (sơ bộ)". Thẻ ba thêm nhóm test đạt mà bỏ sót lỗi: 55 → 15/320 | `../../y-kien-1-2/ket_qua.md`, `../../ne-loi/` |
+| 19 | Giải thích AUC; tách "không chạy tới" và "chạy tới mà không kiểm"; ghi đơn vị là lượt mutant sống | `work/WS7-duy/bao_cao/ch5_3.md` |
+| 21 | "46,7% = 46,7%" ghi rõ chưa đủ để kết luận tương đương; so 5,5 với 6,0 instance; mẫu 45 chọn phân tầng | `work/WS7-duy/aplus_vs_noise.md`, `results/Aplus2/README.md` |
+| 22 | Thêm "sinh hai lần, không phản hồi: vẫn 15/38"; còn 14/38 chưa đạt, cổng 4 không cảnh báo 12; 1/9 test tốt hơn bị lệch kịch bản. "≥ 63%" đổi thành "ít nhất khoảng 63%" (số ghi được là 62,95%) | `../../bg09-best2/README.md`, `work/WS6-viet/xac_nhan/ket_qua.md`, `work/WS6-viet/test_diff/README.md` |
+| 25, 27 | Theo các slide trên; câu rút ra viết lại | |
+
+**Người trình bày cần đọc lại:** Duy (6, 19), Hiền (17, 27), Việt (18, 22), Thuỳ Anh (21), Hoàng (25). Lời nói slide 21 vẫn là bài của Thuỳ Anh.
+
+**Còn hở**
+
+- Nhánh "thấy code, không chạy được test" mới có 45 instance của một dự án, một lượt; ô "che code mà chạy được" chưa đo.
+- 55 là số test đạt mà sót lỗi, không phải số ca agent cố ý né. Chữ "né lỗi" dựa trên chú thích của agent trong một số test; 19 nhãn trong `../../ne-loi/binh_luan.csv` do AI đề xuất, **Hoàng chưa duyệt**, nên slide không ghi số 19 hay tỷ lệ của nhóm này.
+- Phép so "sinh hai lần" làm sau khi xem số và chỉ thử hai lần sinh.
+- 11 lượt trượt của A+ lượt 2 chưa phân loại.
+- Bài báo và báo cáo chưa có số 55 → 15.
+
+## Nối tiếp từ M2 (tối 20/12/2026)
+
+Hoàng duyệt cách xếp này tối 20/12: bài bảo vệ đi tiếp từ báo cáo tiến độ 2 (M2, 25/11) thay vì trình bày lại từ đầu. Không chạy thí nghiệm mới, không gọi model, không chấm lại.
+
+**Số slide ở các mục trên là của bản 49 slide.** Bản này có 52 slide: 29 slide trình bày, 4 tài liệu tham khảo, 19 phụ lục.
+
+| Slide mới | Đã đổi | Căn cứ |
+|---|---|---|
+| 4 | Thêm "Từ M2 đến nay": kết luận nào đổi, phần nào mới, phần nào giữ nguyên | bài M2 slide 4, 10–14, 24, 27; `data.json`; `../../ne-loi/ket_qua.json` |
+| 7 | RQ4 ghi "đã cập nhật theo góp ý của thầy" | `REVIEW_RESPONSE.md` dòng "Chốt 4 RQ" |
+| 12 | Gộp ba slide lý thuyết (khái niệm Chương 9, ba bài gốc, từ bài gốc đến thiết kế) | ba slide cũ giữ nguyên ở phụ lục 48, 49, 50 |
+| 16 | KC lượt 2 ghi "gần ngưỡng 0,05, bằng chứng chưa đủ mạnh" | `data.json` |
+| 18 | Thêm một ca cụ thể: hai test cùng đạt, một test sót 6/99 mutant ở cả hai lượt | `ca_sot_loi.py`, `ca_sot_loi.json` |
+| 25 | So với M2 thay cho lần 1 | bài M2 slide 24 |
+| 47 | Quy trình thực nghiệm chuyển từ slide 9 xuống phụ lục | |
+
+Lời nói của slide 5, 6, 7, 8 rút ngắn vì nội dung đã trình bày ở hai lần trước. Tổng thời lượng vẫn khoảng 20 phút.
+
+**Ngưỡng của KC.** p = 0,096 và 0,064. Slide viết "có dấu hiệu tăng", "gần ngưỡng, bằng chứng chưa đủ mạnh", không viết "có ý nghĩa". Lý do: nhóm dùng ngưỡng 0,05 ở mọi phép kiểm, và đổi sang 0,10 sau khi đã thấy số là chọn ngưỡng theo kết quả. Nếu thầy hỏi về ngưỡng 0,10 cho nghiên cứu thăm dò: câu trả lời soạn sẵn ở ghi chú slide 16.
+
+**Câu M2 đã nói lại.** M2 viết KC "tăng có ý nghĩa" theo số gộp hai lượt; phép gộp làm sau khi xem số nên nay không dùng để kết luận. Số không đổi, chỉ đổi cách đọc.
+
+**"Né lỗi" ở slide 16.** Thẻ ba nay có mốc so: cùng 320 lỗi, test đạt mà sót lỗi là 7 khi agent thấy code đúng, 55 khi code có lỗi, 15 khi nhắc "kịch bản là chuẩn". Trong cùng instance và cùng prompt, lỗi đang cài bị sót 55/294, lỗi không cài 10/294. Vì vậy slide gọi hành vi này là "né lỗi", bỏ chữ "hay", và không nói agent cố ý (Hoàng duyệt tối 20/12). Mục "Còn hở" ở trên viết trước khi có mốc so này. Số: `../../ne-loi/ket_qua.json`.
+
+**Người trình bày cần đọc lại:** Hoàng (4, 6, 25), Duy (7, 18; slide quy trình không còn trình bày), Hiền (12), Việt (16), người nói slide 5 và 8.
+
+**Còn hở:** ca ở slide 18 là ca minh hoạ, chọn sau khi xem số; ở ca này nhánh B kém nhánh A, ngược chiều với kết quả chung của RQ2 (ghi chú slide 18 có câu trả lời). README của Thuỳ Anh còn ghi số slide cũ (20, 21, 39), nay là 19, 20, 38.
+
+## Ghép bốn slide mới của Thuỳ Anh (tối 20/12/2026)
+
+Thuỳ Anh làm lại phần RQ4a theo câu hỏi và thứ tự của chương 6 (PR #171). Hoàng duyệt cách ghép: hai slide đầu vào bài chính, hai slide sau vào phụ lục để giữ khoảng 20 phút. Không chạy thí nghiệm mới, không gọi model, không chấm lại.
+
+**Bài nay có 53 slide** (thêm slide 38). Mọi slide phụ lục từ 38 trở đi ở các mục trên tăng thêm một.
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 19 | Lưới 415 ô đổi thành ba thanh 296, 107 và 11 ca; nguyên chữ của Thuỳ Anh | slide 1 của Thuỳ Anh |
+| 20 | Bỏ "46,7% = 46,7%", cặp số 5,5 và 6,0 và biểu đồ. Nay là hai ô A và A+, chênh lệch từ −3 đến +3 instance đặt cạnh 2 và 10 instance đổi khi chạy lại. Giữ câu mẫu 45 chọn phân tầng | slide 2 của Thuỳ Anh, chương 6 mục 6.1.5, `results/Aplus2/README.md` |
+| 38 (mới) | Luật gợi ý UTQ-01, nguyên chữ. Thêm một câu ở chân: 153 cảnh báo là của bản luật trong công cụ, bản nhóm viết lại báo 131 | slide 3 và `data.json` của Thuỳ Anh, mục `utq01_415` |
+| 39 | Trả lời RQ4a và ba việc, nguyên chữ | slide 4 của Thuỳ Anh |
+
+**Người trình bày cần đọc lại:** Thuỳ Anh (20: lời nói rút gọn từ slide 2 và 4). Lời nói slide 19 chép nguyên.
+
+## Bản Hoàng soát và sửa tay (tối 20/12/2026)
+
+Hoàng sửa thẳng trên file pptx 52 slide (nhánh `ws1-hoang-sua-slide`, commit `cebac79`). Các chỗ sửa được đưa vào `ghep_slide.py` để lần ghép sau không mất. Số không đổi.
+
+| Slide | Hoàng sửa |
+|---|---|
+| 4 | Bỏ "bằng chứng chưa đủ mạnh" và "(sơ bộ)" trong bảng; "Giữ nguyên" thành "Không thay đổi" |
+| 5, 6, 15, 17, 18 | Đổi câu ở thanh nhấn hoặc tiêu đề. Slide 18 bỏ dòng chú thích ở chân; nội dung đó còn trong ghi chú |
+| 7 | Viết lại câu hỏi RQ1, RQ2a, RQ3 |
+| 9 | Ô chưa đo ghi lý do: có thể lộ code qua phản hồi |
+| 16 | Bỏ câu nói ô "che code mà chạy được" chưa đo (slide 9 vẫn ghi) |
+| 20 | Câu "Ý nghĩa cho bộ phận"; bỏ chú thích ở chân, chuyển sang ghi chú |
+| 21 | Tách dòng ghi phần token còn thiếu |
+| 24 | RQ1 thêm "Cổng 1 kiểm tra checklist UT"; bỏ câu 11 lượt chưa phân loại (slide 15 vẫn ghi); đổi câu cuối phần Rút ra |
+| 25 | Ẩn khi trình chiếu |
+| 28 | "Kế hoạch phát triển"; viết lại việc 1, 2, 3 |
+
+Slide 20 của Hoàng sửa trên bố cục cũ; ở đây câu chữ đó được đặt vào bố cục mới của Thuỳ Anh. Khi chép có sửa lỗi gõ ("bổ xung", "bao nhiều"). Lời nói slide 5, 7, 20, 28 sửa theo; ghi chú slide 7 thêm câu trả lời về tỷ lệ oracle sai, đếm từ `work/WS2-hien/fail_causes.csv`.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.

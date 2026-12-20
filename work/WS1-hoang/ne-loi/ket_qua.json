@@ -1,0 +1,108 @@
+{
+ "n_cap": 320,
+ "n_instance": 173,
+ "E2o": {
+  "bat": 245,
+  "bo_sot": 55,
+  "truot": 20
+ },
+ "E2p": {
+  "bat": 280,
+  "bo_sot": 15,
+  "truot": 25
+ },
+ "E1_B_code_dung": [
+  {
+   "bat": 300,
+   "bo_sot": 7,
+   "truot": 13
+  },
+  {
+   "bat": 298,
+   "bo_sot": 7,
+   "truot": 15
+  }
+ ],
+ "cung_instance_hai_dot": {
+  "n_instance": 147,
+  "n_luot": 294,
+  "E2o": {
+   "dang_cai": {
+    "bat": 221,
+    "bo_sot": 55,
+    "truot": 18
+   },
+   "khong_cai": {
+    "bat": 266,
+    "bo_sot": 10,
+    "truot": 18
+   }
+  },
+  "E2p": {
+   "dang_cai": {
+    "bat": 255,
+    "bo_sot": 15,
+    "truot": 24
+   },
+   "khong_cai": {
+    "bat": 260,
+    "bo_sot": 10,
+    "truot": 24
+   }
+  }
+ },
+ "B_code_dung_bat": [
+  300,
+  298
+ ],
+ "ca_hai_luot_B_bat": {
+  "n": 289,
+  "E2o": {
+   "bat": 237,
+   "bo_sot": 45,
+   "truot": 7
+  },
+  "E2p": {
+   "bat": 269,
+   "bo_sot": 8,
+   "truot": 12
+  },
+  "theo_du_an": {
+   "python-docx": {
+    "n": 184,
+    "E2o": {
+     "bat": 167,
+     "bo_sot": 14,
+     "truot": 3
+    },
+    "E2p": {
+     "bat": 178,
+     "truot": 4,
+     "bo_sot": 2
+    }
+   },
+   "algorand-sdk": {
+    "n": 105,
+    "E2o": {
+     "bat": 70,
+     "bo_sot": 31,
+     "truot": 4
+    },
+    "E2p": {
+     "bat": 91,
+     "bo_sot": 6,
+     "truot": 8
+    }
+   }
+  },
+  "E2o_bo_sot_thi_E2p": {
+   "bat": 36,
+   "bo_sot": 8,
+   "truot": 1
+  },
+  "E2o_bo_sot_instance_feature": [
+   38,
+   21
+  ]
+ }
+}
