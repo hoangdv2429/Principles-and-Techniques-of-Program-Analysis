@@ -141,9 +141,10 @@ def main():
     md += ["## 3. Khâu hỏng của các lượt A+ trượt (cho mục 5.1)", "",
            f"Từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát và đồng ý 73/73). "
            f"Đã kiểm số dòng A+ khớp số lượt trượt trong `instances.jsonl`.", "",
-           f"- Số lượt A+ trượt: {len(ap_)} (pilot {by_exp.get('Aplus', 0)}, mẫu vừa {by_exp.get('Aplus2', 0)}).",
+           f"- Số lượt A+ trượt đã phân loại: {len(ap_)} (pilot {by_exp.get('Aplus', 0)}, mẫu vừa lượt 1: {by_exp.get('Aplus2', 0)}). "
+           f"{n - cnt(P2, 'passed')} lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại.",
            "- Theo nhãn: " + ", ".join(f"`{k}` {v}" for k, v in labs.most_common()) + ".",
-           f"- Trong đó {ctx}/{len(ap_)} lượt hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).", ""]
+           f"- Trong đó {ctx}/{len(ap_)} lượt đã phân loại hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).", ""]
 
     # 4. Nhãn 415 ca UT
     codes = list(csv.DictReader(open(HERE.parent / "ut_codes.csv", encoding="utf-8")))
