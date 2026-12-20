@@ -42,7 +42,7 @@ Soạn từ: trang Tóm tắt của báo cáo và Hình 1 (`work/WS1-hoang/hinh1
 
 Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót mutant, tức lỗi cài tự động; và nếu cho test qua hai cổng kiểm rồi để agent sửa, thì số test diệt hết các mutant còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
 
-Hàng trên là vấn đề: trong {n_e1} kịch bản, {pass1_a} test chạy đạt nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa, đo chung. Cái giá là thêm ít nhất khoảng {token} phần trăm token. Hai hàng là hai lượt chạy khác nhau, nên xin so trong từng hàng.
+Hàng trên là vấn đề: trong {n_e1} kịch bản, {pass1_a} test chạy đạt nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa, đo chung. Cái giá là thêm khoảng {token} phần trăm token. Hai hàng là hai lượt chạy khác nhau, nên xin so trong từng hàng.
 
 HỎI: Bộ kiểm chứng có bốn cổng, sao ở đây chỉ có hai? → Lượt xác nhận chỉ đo cổng 2 và cổng 4, nên nhóm không nói cổng 1 và cổng 3 làm tăng con số này. Cổng 1 đang ở mức gợi ý cho người review. Chỉ dẫn "kịch bản là chuẩn" của cổng 3 được đo riêng trên code có lỗi cài, ở phần kết quả RQ2.
 
@@ -234,7 +234,7 @@ Có phải chỉ vì được thử thêm không? Nhóm đã kiểm: sinh hai l�
 
 Con số 24 là kết quả chung của cổng, phản hồi và bước sửa; nhóm chưa biết riêng từng cổng đóng góp bao nhiêu. Và qua cổng chưa phải bảo đảm: còn 14 test chưa đạt KC_ngoài, trong đó cổng 4 không cảnh báo 12. Một trong chín test tốt hơn bị đánh giá là lệch kịch bản.
 
-Cái giá: token sinh và sửa tăng ít nhất khoảng {token} phần trăm. Nói "ít nhất" vì một phiên của nhánh có cổng bị lỗi và không có log token. Số này chưa gồm token công cụ BA dùng chung cho hai nhánh và thời gian máy chạy cổng.
+Cái giá: token sinh và sửa tăng khoảng {token} phần trăm. Một phiên của nhánh có cổng bị lỗi và không có log token, nên số này chưa gồm phiên đó. Số này chưa gồm token công cụ BA dùng chung cho hai nhánh và thời gian máy chạy cổng.
 
 HỎI: Cổng nào có tác dụng? → Chưa tách được. Có 6 cặp chỉ sửa sau cổng 2, 4 cặp tốt hơn, và 15 cặp chỉ sửa sau cổng 4, 5 cặp tốt hơn. Nhưng đường sửa do kết quả kiểm quyết định, không phải chia ngẫu nhiên, nên chỉ là mô tả.
 
