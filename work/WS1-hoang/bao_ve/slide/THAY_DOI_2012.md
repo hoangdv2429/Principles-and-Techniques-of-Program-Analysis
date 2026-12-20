@@ -2,7 +2,7 @@
 
 Góp ý dựa trên bản PDF 42 slide (PR #130, commit 3602d96). Bản mới có 49 slide: vẫn 30 slide trình bày, thêm 7 slide phụ lục. Không chạy thí nghiệm mới, không gọi model, không chấm lại. Số mới đều tính từ dữ liệu đã lưu, bằng `thong_ke_them.py`.
 
-Trạng thái: chờ Hoàng duyệt. Chưa đẩy, chưa gộp, chưa công bố.
+Trạng thái: Hoàng duyệt và cho gộp ngày 20/12/2026. Bản trong `Presentation/Bao_ve/` là bản này, bỏ ghi chú người nói (ghi chú có phần trả lời câu hỏi, chỉ dùng nội bộ).
 
 ## Từng góp ý
 

@@ -4,6 +4,7 @@
 |---|---|---|
 | Báo cáo tiến độ 1 | 19/11/2026 | [`Report_1/bao-cao-tien-do-1TT-19-11.pptx`](Report_1/bao-cao-tien-do-1TT-19-11.pptx) |
 | Báo cáo tiến độ 2 (M2) | 25/11/2026 | [`Report_2/bao-cao-tien-do-2-1TT-25-11.pptx`](Report_2/bao-cao-tien-do-2-1TT-25-11.pptx) |
+| Bảo vệ | 26/12/2026 | [`Bao_ve/slide-bao-ve-1TT-26-12.pptx`](Bao_ve/slide-bao-ve-1TT-26-12.pptx), [PDF](Bao_ve/slide-bao-ve-1TT-26-12.pdf) |
 
 Tài liệu tham khảo [1]–[29] trích trong slide: xem [`Reference/`](../Reference/).
 
@@ -16,3 +17,9 @@ Mỗi người trình bày phần mình. Slide viết bằng Beamer, dùng chung
 | Mở đầu, kết luận | Hoàng | [`work/WS1-hoang/m2/`](../work/WS1-hoang/m2/) (`mo_dau.tex`, `ket_luan.tex`, lời nói `loi_noi.md`, ghép cả bộ bằng `ghep.sh`) |
 | Đặc tả UT của công cụ thêm được gì | Thuỳ Anh | [`work/WS3-thuyanh/m2/slides.pdf`](../work/WS3-thuyanh/m2/slides.pdf) |
 | Dữ liệu nền DevBench | Lưu | [`work/WS5-luu/m2/slides.pdf`](../work/WS5-luu/m2/slides.pdf) |
+
+## Slide bảo vệ (26/12/2026)
+
+- **Người làm:** cả nhóm; Hoàng ghép. Tên người trình bày ghi ở chân từng slide. Bản ngày 20/12/2026.
+- **Nội dung:** 49 slide, gồm 30 slide trình bày, 4 slide tài liệu tham khảo, 15 slide phụ lục. Số trên slide lấy từ dữ liệu đã lưu trong repo bằng script.
+- **Phần dùng AI:** Claude Code viết script ghép và kiểm số, dàn trang, soạn nháp câu chữ; Hoàng duyệt.
