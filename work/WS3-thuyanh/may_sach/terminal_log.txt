@@ -1,0 +1,102 @@
+Last login: Wed Dec 16 23:31:23 on ttys000
+dinhthuyanh@MacBook-Air-cua-inh ~ % cd ~ && git clone --depth 1 https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis.git thu-may-sach && cd thu-may-sach && python3 --version
+Cloning into 'thu-may-sach'...
+remote: Enumerating objects: 6751, done.
+remote: Counting objects: 100% (6751/6751), done.
+remote: Compressing objects: 100% (2491/2491), done.
+remote: Total 6751 (delta 3802), reused 6355 (delta 3750), pack-reused 0 (from 0)
+Receiving objects: 100% (6751/6751), 53.55 MiB | 690.00 KiB/s, done.
+Resolving deltas: 100% (3802/3802), done.
+Updating files: 100% (6631/6631), done.
+Python 3.12.1
+dinhthuyanh@MacBook-Air-cua-inh thu-may-sach % python3 -m venv .venv && . .venv/bin/activate && python -m pip install -r Code/requirements.txt
+Collecting behave==1.3.3 (from -r Code/requirements.txt (line 1))
+  Obtaining dependency information for behave==1.3.3 from https://files.pythonhosted.org/packages/63/71/06f74ffed6d74525c5cd6677c97bd2df0b7649e47a249cf6a0c2038083b2/behave-1.3.3-py2.py3-none-any.whl.metadata
+  Downloading behave-1.3.3-py2.py3-none-any.whl.metadata (10 kB)
+Collecting colorama==0.4.6 (from -r Code/requirements.txt (line 2))
+  Obtaining dependency information for colorama==0.4.6 from https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl.metadata
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting cucumber-expressions==20.2.0 (from -r Code/requirements.txt (line 3))
+  Obtaining dependency information for cucumber-expressions==20.2.0 from https://files.pythonhosted.org/packages/68/e6/2b0f3365c7754a04d12c2a590d4f50b60bb1072572cfab66527413fff67a/cucumber_expressions-20.2.0-py3-none-any.whl.metadata
+  Downloading cucumber_expressions-20.2.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting cucumber-tag-expressions==11.2.0 (from -r Code/requirements.txt (line 4))
+  Obtaining dependency information for cucumber-tag-expressions==11.2.0 from https://files.pythonhosted.org/packages/69/17/5205be62917140bde1dc3a8327059d6fc5640f47f29473c504b4017e9a64/cucumber_tag_expressions-11.2.0-py3-none-any.whl.metadata
+  Downloading cucumber_tag_expressions-11.2.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting parse==1.22.4 (from -r Code/requirements.txt (line 5))
+  Obtaining dependency information for parse==1.22.4 from https://files.pythonhosted.org/packages/8f/5f/fbe039e06108eefad9e6b1f7d915a9c73ca0451700c7d48ce05eaa3a2833/parse-1.22.4-py2.py3-none-any.whl.metadata
+  Downloading parse-1.22.4-py2.py3-none-any.whl.metadata (22 kB)
+Collecting parse_type==0.6.6 (from -r Code/requirements.txt (line 6))
+  Obtaining dependency information for parse_type==0.6.6 from https://files.pythonhosted.org/packages/85/8d/eef3d8cdccc32abdd91b1286884c99b8c3a6d3b135affcc2a7a0f383bb32/parse_type-0.6.6-py2.py3-none-any.whl.metadata
+  Downloading parse_type-0.6.6-py2.py3-none-any.whl.metadata (12 kB)
+Collecting six==1.17.0 (from -r Code/requirements.txt (line 7))
+  Obtaining dependency information for six==1.17.0 from https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl.metadata
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading behave-1.3.3-py2.py3-none-any.whl (223 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 223.6/223.6 kB 1.2 MB/s eta 0:00:00
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading cucumber_expressions-20.2.0-py3-none-any.whl (20 kB)
+Downloading cucumber_tag_expressions-11.2.0-py3-none-any.whl (9.8 kB)
+Downloading parse-1.22.4-py2.py3-none-any.whl (21 kB)
+Downloading parse_type-0.6.6-py2.py3-none-any.whl (27 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Installing collected packages: parse, six, cucumber-tag-expressions, cucumber-expressions, colorama, parse_type, behave
+Successfully installed behave-1.3.3 colorama-0.4.6 cucumber-expressions-20.2.0 cucumber-tag-expressions-11.2.0 parse-1.22.4 parse_type-0.6.6 six-1.17.0
+
+[notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+(.venv) dinhthuyanh@MacBook-Air-cua-inh thu-may-sach % cd Code && python -B -m unittest test_gates test_behave_adapter; python -B run_demo.py --out /tmp/v1-demo; cd ..
+....................................................
+----------------------------------------------------------------------
+Ran 52 tests in 18.562s
+
+OK
+G2=pass G4=warning outcomes={'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: normal
+G2=pass G4=no_warning outcomes={'discount-small': 'killed', 'threshold-strict': 'killed'}
+PASS: boundary
+G2=pass G4=inconclusive outcomes={'runtime-error': 'unknown', 'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: unknown
+(.venv) dinhthuyanh@MacBook-Air-cua-inh thu-may-sach % cp ~/Downloads/tao_dau_vao.py . && python3 tao_dau_vao.py && python -B Code/run_review.py --trusted --project thu_moi/project --tests thu_moi/tests --manifest thu_moi/project/mutants.json --out /tmp/thu-moi && cat /tmp/thu-moi/review.md
+Đã tạo thu_moi/ (3 mutant), sha256 = 035da7a7ea6e
+G2=pass G4=warning outcomes={'rate-per-kg': 'killed', 'boundary-2kg': 'survived', 'express-double': 'killed'}
+# Verification review
+
+Prototype; warnings are not proof of correctness.
+
+- Test files inspected: 1
+- G1: not evaluated (UT specification review is separate).
+- G2 static findings: 0; status: no_warning (threshold 1)
+- G2 baseline execution: pass
+- G3: manual oracle review required; no automatic semantic verdict.
+- G4 sample mutation: warning
+- Requested k: 10; evaluated sample: 3; warning if surviving fraction > 0
+- Evidence: trusted local Behave adapter execution, V1.0 snapshot
+- Framework: behave
+- Test SHA-256: 0e19ffb6f03a7b1188dff9b67b1536c5b050a2a4a3f137e5fe34c6e61a2803bb
+- Declared project revision: 58f180aa8387f1084604a1a89b36387ef90bd50d8eb471bc575dcf3382a5b9a5
+- Planned sample IDs: ["rate-per-kg", "boundary-2kg", "express-double"]
+
+## Static findings
+
+| File | Rule | Detail |
+|---|---|---|
+
+## Sample outcomes
+
+| Mutant | Outcome |
+|---|---|
+| rate-per-kg | killed |
+| boundary-2kg | survived |
+| express-double | killed |
+
+Unknown outcomes are not kills. No benchmark KillComplete or independent oracle validity is inferred from a project-local pool.
+
+## Adapter evidence
+
+- src_sha256: `58f180aa8387f1084604a1a89b36387ef90bd50d8eb471bc575dcf3382a5b9a5`
+- tests_tree_sha256: `8eab76f78e570dd9d6cb1ed76ecd10705e6f353fe90d937af6272a6ead00a7a0`
+- manifest_sha256: `80196047a06a07c5085a8f41146d55e572097e15d3a4b7be40e13a42e914604d`
+- Observed survivors: 1; unknowns: 0.
+- Assertion policy: test-tree leaf AssertionError only; no sandbox.
+- See logs/ for discovery, execution, integrity and per-run verdicts.
+(.venv) dinhthuyanh@MacBook-Air-cua-inh thu-may-sach % 

@@ -32,6 +32,8 @@ TIKZ_SRC = ROOT / "work/WS5-luu/hien_trang/as_is.tikz"  # dùng chung với slid
 TIKZ_AS_IS = "gen/as_is.tikz"  # chép vào gen/ để thư mục latex/ tự đủ (Overleaf)
 TO_BE_SRC = ROOT / "work/WS4-hao/bao_cao/hinh/to_be.tikz"  # Hình 1.2 của Hào (#105)
 TIKZ_TO_BE = "gen/to_be.tikz"
+TOM_TAT_SRC = ROOT / "work/WS1-hoang/bao_cao/tom_tat.tex"  # trang Tóm tắt của Hoàng (#139)
+HINH1_SRC = ROOT / "work/WS1-hoang/hinh1/hinh1_vi.tikz"    # Hình 1 trong trang Tóm tắt
 BIB = ROOT / "work/WS2-hien/refs.bib"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"  # in SVG ra PDF
 
@@ -44,9 +46,9 @@ HINH_SVG = [
          ten="So sánh Pass và KillComplete giữa hai nhánh A/B ở từng lượt E1. Mỗi lượt có 180 cặp; "
              "không gộp hai lượt thành mẫu độc lập. KC từng lượt chưa đạt ngưỡng kiểm định đã định."),
     dict(file="work/WS6-viet/bao_cao/ch6_bg09.md",
-         sau_bang="Kết quả lượt xác nhận BG-09 trên hai nhánh control và gates",
+         sau_bang="trên hai nhánh control và gates",  # khớp cả đầu đề cũ và mới (#142)
          svg="work/WS6-viet/bao_cao/figures/bg09.svg",
-         ten="Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận BG-09. Hai nhánh ghép cặp "
+         ten="Tỷ lệ Pass và KillComplete ngoài mẫu phản hồi ở lượt xác nhận. Hai nhánh ghép cặp "
              "38 instance; KC ngoài mẫu là chỉ số chính; Pass chỉ mô tả. Hình trình bày tỷ lệ biên, "
              "không thể hiện trực tiếp chuyển đổi của từng cặp."),
 ]
@@ -97,7 +99,7 @@ CHUONG = [
         Phan("work/WS4-hao/bao_cao/ch6_devbench.md", dich=1,
              tieu_de="Đặc tả UT trên tài liệu yêu cầu dạng PRD (DevBench)"),
         Phan("work/WS4-hao/bao_cao/ch6_bg10.md", dich=1,
-             tieu_de="Đánh giá của người phát triển công cụ tại bộ phận (BG-10)"),
+             tieu_de="Đánh giá của người phát triển công cụ tại bộ phận"),
     ]),
     ("Thảo luận và các mối đe doạ tới tính hợp lệ", [
         Phan("work/WS7-duy/bao_cao/ch7.md"),
@@ -108,15 +110,30 @@ CHUONG = [
 ]
 
 # Phụ lục, đánh chữ A, B, ... sau \appendix trong main.tex
+# Phụ lục dữ liệu và mã nguồn (#54): mỗi người tách đường dẫn khỏi chương vào tệp riêng.
+# Chỉ ghép tệp đã có trên main; khi có từ hai tệp, mỗi tệp thành một mục có đầu đề riêng.
+# Thứ tự theo chương xuất hiện đầu tiên.
+NGUON = [
+    ("Bối cảnh (chương 1), DevBench (mục 6.3) và đánh giá của bộ phận (mục 6.4)", "work/WS4-hao/bao_cao/phu_luc_nguon.md"),
+    ("Tổng quan (chương 2), mục 3.2 và mục 5.1", "work/WS2-hien/bao_cao/phu_luc_nguon_ws2.md"),
+    ("Thiết kế nghiên cứu (mục 3.1, 3.3, chương 4), RQ3 (mục 5.3) và thảo luận (chương 7)", "work/WS7-duy/bao_cao/phu_luc_nguon_ws7.md"),
+    ("RQ2 (mục 5.2) và lượt xác nhận (mục 6.2)", "work/WS6-viet/bao_cao/phu_luc_nguon.md"),
+    ("Đặc tả UT (mục 6.1) và đối chiếu với bài gốc (mục 5.1.5)", "work/WS3-thuyanh/bao_cao/phu_luc_nguon_ws3.md"),
+]
+NGUON_CO = [(ten, f) for ten, f in NGUON if (ROOT / f).exists()]
+
 PHU_LUC = [
     ("Bảng đóng góp thành viên (CRediT) và khai báo sử dụng công cụ AI", [
         Phan("work/WS7-duy/bao_cao/phu_luc_credit_ai.md"),
+    ]),
+    ("Dữ liệu và mã nguồn", [
+        Phan(f, tieu_de=ten, dich=1) if len(NGUON_CO) > 1 else Phan(f) for ten, f in NGUON_CO
     ]),
 ]
 
 # Quy tắc 9: không tên công ty, tên công cụ, đường dẫn repo công cụ (mẫu như bg14/tim_ten.py)
 TEN_CAM = re.compile(r"\bfpt\b|f-?soft|\bjes\b|master[-_ ]?ba|thanhpt", re.I)
-CON_SOT = re.compile(r"xo[áa] khi ghép|TODO|\[Chèn|chưa gộp|viết —|\[ghi khi xong\]|\[chờ", re.I)
+CON_SOT = re.compile(r"xo[áa] khi ghép|TODO|\[Chèn|viết —|\[ghi khi xong\]|\[chờ|\[…\]|\[\.\.\.\]", re.I)
 XOA = re.compile(r"xo[áa] khi ghép", re.I)
 HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
 SO_DE_MUC = re.compile(r"^(?:Chương\s+)?(?:\d+|x|D|[A-Z](?=\.\d))(?:\.(?:\d+|x|D))*\.?\s*(?:[–·:-]\s*)?")
@@ -245,7 +262,7 @@ def doc_phan(p: Phan):
 # ---------- bảng, hình ----------
 
 def md_inline_to_tex(text):
-    r = subprocess.run(["pandoc", "-f", "markdown", "-t", "latex", "--wrap=none",
+    r = subprocess.run(["pandoc", "-f", "markdown+lists_without_preceding_blankline", "-t", "latex", "--wrap=none",
                         "--lua-filter", str(HERE / "loc.lua")],
                        input=text, capture_output=True, text=True, check=True)
     return r.stdout.strip()
@@ -419,7 +436,7 @@ def main():
         kiem_noi_dung(md, so)
         all_md += md
         (GEN / f"{tep}.md").write_text(md, encoding="utf-8")
-        subprocess.run(["pandoc", str(GEN / f"{tep}.md"), "-f", "markdown", "-t", "latex",
+        subprocess.run(["pandoc", str(GEN / f"{tep}.md"), "-f", "markdown+lists_without_preceding_blankline", "-t", "latex",
                         "--top-level-division=chapter", "--wrap=preserve",
                         "--lua-filter", str(HERE / "loc.lua"), "-o", str(GEN / f"{tep}.tex")],
                        check=True)
@@ -429,6 +446,8 @@ def main():
     shutil.copy(TIKZ_SRC, GEN / "as_is.tikz")
     if TO_BE_SRC.exists():
         shutil.copy(TO_BE_SRC, GEN / "to_be.tikz")
+    shutil.copy(TOM_TAT_SRC, HERE / "phan_dau/tom_tat.tex")  # main.tex \input ngay sau Lời cam đoan
+    shutil.copy(HINH1_SRC, GEN / "hinh1_vi.tikz")
     kiem_trich_dan(all_md)
 
     if "--no-pdf" not in sys.argv:

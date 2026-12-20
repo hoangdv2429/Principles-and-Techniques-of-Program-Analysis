@@ -1,0 +1,73 @@
+\chapter{Dữ liệu và mã nguồn}\label{dux1eef-liux1ec7u-vuxe0-muxe3-nguux1ed3n}
+
+\section{Thiết kế nghiên cứu (mục 3.1, 3.3, chương 4), RQ3 (mục 5.3) và thảo luận (chương 7)}\label{thiux1ebft-kux1ebf-nghiuxean-cux1ee9u-mux1ee5c-3.1-3.3-chux1b0ux1a1ng-4-rq3-mux1ee5c-5.3-vuxe0-thux1ea3o-luux1eadn-chux1b0ux1a1ng-7}
+
+Người lập: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026.
+
+\subsection{Bảng đối chiếu nguồn dữ liệu và script cho các chương của WS7}\label{bux1ea3ng-ux111ux1ed1i-chiux1ebfu-nguux1ed3n-dux1eef-liux1ec7u-vuxe0-script-cho-cuxe1c-chux1b0ux1a1ng-cux1ee7a-ws7}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mục báo cáo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nội dung / Bảng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tệp dữ liệu và báo cáo nguồn
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script tái lập (chạy từ gốc kho mã)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Chương 3 (3.1, 3.3 · Bảng 3.1--3.2) & Bộ câu hỏi RQ1--RQ4, đóng góp C1--C4 và loại bằng chứng & \texttt{PLAN.\allowbreak{}md} (mục 5), \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}dong\_\allowbreak{}gop.\allowbreak{}md}, \texttt{EXPERIMENTS.\allowbreak{}md} & \texttt{python3 work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}dong\_\allowbreak{}gop\_\allowbreak{}so.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}; \texttt{python3 -\allowbreak{}I work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg09/\allowbreak{}kiem\_\allowbreak{}chung.\allowbreak{}py} \\
+Chương 4 (4.1--4.3 · Bảng 4.1--4.2) & Cấu hình E1, A+, nhánh không chạy test, chỉ dẫn ``kịch bản là chuẩn'', lượt xác nhận, hạn mức & \texttt{EXPERIMENTS.\allowbreak{}md}, \texttt{DECISIONS.\allowbreak{}md}, \texttt{results/\allowbreak{}E1/\allowbreak{}README.\allowbreak{}md}, \texttt{results/\allowbreak{}Aplus2/\allowbreak{}README.\allowbreak{}md}, \texttt{results/\allowbreak{}*/\allowbreak{}quota\_\allowbreak{}events.\allowbreak{}tsv}; commit giao thức: \texttt{91d5a36} (nhánh không chạy test), \texttt{86d2e2d} (chỉ dẫn ``kịch bản là chuẩn''), \texttt{2e0602f} (lượt xác nhận) & \texttt{python3 work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}check\_\allowbreak{}experiments.\allowbreak{}py}; \texttt{python3 -\allowbreak{}I work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg18\_\allowbreak{}quota.\allowbreak{}py} \\
+Chương 4 (4.5 · Bảng 4.4) & Phép kiểm định và khoảng tin cậy từng thí nghiệm & \texttt{tools/\allowbreak{}e1/\allowbreak{}analyze.\allowbreak{}py} (E1); \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}tinh.\allowbreak{}py}, \texttt{tinh\_\allowbreak{}m2.\allowbreak{}py} (chỉ dẫn ``kịch bản là chuẩn''); \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}pipeline.\allowbreak{}py}, \texttt{analyze\_\allowbreak{}final.\allowbreak{}py} \& \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg09/\allowbreak{}kiem\_\allowbreak{}chung.\allowbreak{}py} (lượt xác nhận); \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}aplus\_\allowbreak{}vs\_\allowbreak{}noise.\allowbreak{}py} (A+ so dao động); \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}rq3\_\allowbreak{}so.\allowbreak{}py} (RQ3) & \texttt{bash work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg14/\allowbreak{}make\_\allowbreak{}tables.\allowbreak{}sh} (chạy lại trọn bộ 26 bước) \\
+Chương 4 (4.6 · Mức dao động) & Độ ổn định hai lượt E1 và mốc so A+ & \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}stability.\allowbreak{}md}, \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}aplus\_\allowbreak{}vs\_\allowbreak{}noise.\allowbreak{}md} & \texttt{python3 work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}stability.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}; \texttt{python3 work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}aplus\_\allowbreak{}vs\_\allowbreak{}noise.\allowbreak{}py -\allowbreak{}-\allowbreak{}check} \\
+Chương 4 (4.7 · Bảng 4.5) & Ma trận đo hai tầng (benchmark và bộ phận) & \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}csv}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}quan\_\allowbreak{}sat/\allowbreak{}cong4.\allowbreak{}md}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}md}, \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}ops.\allowbreak{}md}, \texttt{work/\allowbreak{}WS4-\allowbreak{}hao/\allowbreak{}pilot/\allowbreak{}}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg10/\allowbreak{}phieu\_\allowbreak{}p1.\allowbreak{}md} & \texttt{python3 work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}ops.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}; \texttt{bash work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg14/\allowbreak{}make\_\allowbreak{}tables.\allowbreak{}sh} \\
+Chương 5.3 (5.3.2--5.3.3 · Bảng 5.8) & P(KC \textbar{} pass) và AUC theo project và gộp & \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}rq3\_\allowbreak{}so.\allowbreak{}md}, \texttt{results/\allowbreak{}E1/\allowbreak{}RESULTS.\allowbreak{}md} & \texttt{python3 -\allowbreak{}I work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}rq3\_\allowbreak{}so.\allowbreak{}py} \\
+Chương 5.3 (5.3.4--5.3.5 · Bảng 5.9) & Mutant sống theo vùng và trần cổng 4 trên dữ liệu cũ & \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}phan-\allowbreak{}tich-\allowbreak{}ca/\allowbreak{}e1\_\allowbreak{}dat\_\allowbreak{}chua\_\allowbreak{}kc.\allowbreak{}py}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}quan\_\allowbreak{}sat/\allowbreak{}cong4.\allowbreak{}py} & \texttt{python3 -\allowbreak{}I work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}rq3\_\allowbreak{}so.\allowbreak{}py} (gọi kiểm tra lại cả hai script) \\
+Chương 7 (7.1--7.4) & Tổng hợp kết quả, đính chính RQ1, đối chiếu độc lập lượt xác nhận và phân tích hậu nghiệm hai lần sinh & \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}dong\_\allowbreak{}gop.\allowbreak{}md}, \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg09/\allowbreak{}doi\_\allowbreak{}chieu.\allowbreak{}md}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}m2/\allowbreak{}dan\_\allowbreak{}y\_\allowbreak{}m2.\allowbreak{}md}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}quan\_\allowbreak{}sat/\allowbreak{}cong1.\allowbreak{}md}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}}, \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}giao\_\allowbreak{}thuc.\allowbreak{}md} & \texttt{python3 work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}dong\_\allowbreak{}gop\_\allowbreak{}so.\allowbreak{}py -\allowbreak{}-\allowbreak{}check}; \texttt{python3 -\allowbreak{}I work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}tinh.\allowbreak{}py -\allowbreak{}-\allowbreak{}check} \\
+Phụ lục A (\texttt{phu\_\allowbreak{}luc\_\allowbreak{}credit\_\allowbreak{}ai.\allowbreak{}md}) & Ma trận CRediT đủ 7/7 thành viên và khai báo AI & \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}credit\_\allowbreak{}hoang.\allowbreak{}md}, \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}bg15\_\allowbreak{}credit.\allowbreak{}md}, \texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}bg15\_\allowbreak{}credit.\allowbreak{}md}, \texttt{work/\allowbreak{}WS4-\allowbreak{}hao/\allowbreak{}credit\_\allowbreak{}hao.\allowbreak{}md}, \texttt{work/\allowbreak{}WS5-\allowbreak{}luu/\allowbreak{}credit\_\allowbreak{}luu.\allowbreak{}md}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}bg15\_\allowbreak{}credit.\allowbreak{}md}, \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}credit.\allowbreak{}md}, \texttt{CONTRIBUTIONS.\allowbreak{}md}, \texttt{AI\_\allowbreak{}USAGE.\allowbreak{}md} & Tổng hợp trực tiếp từ 7 tệp tự khai báo \\
+\end{longtable}
+}
+
+\section{RQ2 (mục 5.2) và lượt xác nhận (mục 6.2)}\label{rq2-mux1ee5c-5.2-vuxe0-lux1b0ux1ee3t-xuxe1c-nhux1eadn-mux1ee5c-6.2}
+
+Các đường dẫn dưới đây tính từ thư mục gốc của kho mã nguồn. Để đối chiếu số liệu trong báo cáo, chạy các lệnh tại thư mục này trên dữ liệu và nhật ký đã lưu.
+
+\subsection{RQ2 --- Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản}\label{rq2-ux1ea3nh-hux1b0ux1edfng-cux1ee7a-muxe3-nguux1ed3n-vuxe0-chux1ec9-dux1eabn-ux1b0u-tiuxean-kux1ecbch-bux1ea3n}
+
+\begin{itemize}
+\tightlist
+\item
+  Hai lượt E1, kết quả cặp: \texttt{results/\allowbreak{}E1rep/\allowbreak{}RESULTS.\allowbreak{}md}; phép tính theo giao thức: \texttt{tools/\allowbreak{}e1/\allowbreak{}analyze.\allowbreak{}py}; đối chiếu: \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}dong\_\allowbreak{}gop.\allowbreak{}md}.
+\item
+  E2: \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}e2\_\allowbreak{}results.\allowbreak{}md}; nhánh không chạy thử: \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y-\allowbreak{}kien-\allowbreak{}1-\allowbreak{}2/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}md}; thí nghiệm chỉ dẫn ``kịch bản là chuẩn'': \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}txt} và \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}y1-\allowbreak{}mo-\allowbreak{}rong/\allowbreak{}ket\_\allowbreak{}qua\_\allowbreak{}m2.\allowbreak{}txt}.
+\item
+  Tái lập RQ2 từ gốc: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}py}.
+\end{itemize}
+
+\subsection{Lượt xác nhận bộ kiểm chứng G2/G4}\label{lux1b0ux1ee3t-xuxe1c-nhux1eadn-bux1ed9-kiux1ec3m-chux1ee9ng-g2g4}
+
+\begin{itemize}
+\tightlist
+\item
+  Giao thức, kết quả và ghi chú hậu nghiệm: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}giao\_\allowbreak{}thuc.\allowbreak{}md}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}md}; biên bản kiểm độc lập: \texttt{work/\allowbreak{}WS7-\allowbreak{}duy/\allowbreak{}bg09/\allowbreak{}doi\_\allowbreak{}chieu.\allowbreak{}md}.
+\item
+  Kết quả theo giao thức: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}analyze\_\allowbreak{}final.\allowbreak{}py}; phân tích mô tả theo đường sửa: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}repair\_\allowbreak{}paths.\allowbreak{}py}.
+\item
+  Đối chiếu hậu nghiệm cảnh báo trước sửa G4: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}xac\_\allowbreak{}nhan/\allowbreak{}check\_\allowbreak{}pre\_\allowbreak{}g4.\allowbreak{}py}; chi tiết và phép tái lập phân loại sai khác: \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}test\_\allowbreak{}diff/\allowbreak{}summary.\allowbreak{}json}, \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}test\_\allowbreak{}diff/\allowbreak{}analyze\_\allowbreak{}diff.\allowbreak{}py} (xem hướng dẫn trong README cùng thư mục).
+\item
+  Đối chiếu hai lượt sinh có sẵn: \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}ket\_\allowbreak{}qua.\allowbreak{}json} và \texttt{work/\allowbreak{}WS1-\allowbreak{}hoang/\allowbreak{}bg09-\allowbreak{}best2/\allowbreak{}tinh.\allowbreak{}py} với \texttt{-\allowbreak{}-\allowbreak{}check}; kiểm lại bảng số bổ sung: \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}test\_\allowbreak{}diff/\allowbreak{}check\_\allowbreak{}followup.\allowbreak{}py}.
+\item
+  Trong lần chạy thử ngoại tuyến tại bộ phận, người phát triển công cụ đã nhập lại kết quả có sẵn mà không chạy lại kiểm thử hay chấm lại. Xem kết quả tổng hợp tại \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}gates\_\allowbreak{}offline/\allowbreak{}replay\_\allowbreak{}p1/\allowbreak{}summary.\allowbreak{}json} và chi tiết từng trường hợp tại \texttt{work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}gates\_\allowbreak{}offline/\allowbreak{}replay\_\allowbreak{}p1/\allowbreak{}instances.\allowbreak{}tsv}.
+\end{itemize}
+
+Hình ngay sau Bảng 5.5 và Bảng 6.6 được sinh từ các dòng bảng bằng \texttt{python3 -\allowbreak{}B work/\allowbreak{}WS6-\allowbreak{}viet/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}figures/\allowbreak{}make\_\allowbreak{}figures.\allowbreak{}py}; dùng \texttt{-\allowbreak{}-\allowbreak{}check} để kiểm SVG mà không ghi lại. Không gọi model, không chấm lại benchmark.

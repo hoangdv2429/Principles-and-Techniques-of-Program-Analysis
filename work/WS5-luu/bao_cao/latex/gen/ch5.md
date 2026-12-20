@@ -97,6 +97,8 @@ DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào th
 
 Nhánh A của nhóm cùng cấu hình với bài gốc (agent Codex, model Sol, view giấu code) nhưng cho KillComplete 47,8% (E1 lượt 1), cao hơn con số 31,3% bài gốc báo cho Codex/Sol. Hai số này không so trực tiếp được: số của bài là trung bình không trọng số trên 8 dự án, còn nhóm chỉ dùng 2 dự án.
 
+Table: Pass@1 và KillComplete@1 của nhánh A so với bài Req2Test-Bench gốc (Codex/Sol)
+
 | | Pass@1 | KillComplete@1 |
 |---|---:|---:|
 | Bài gốc, Codex/Sol, trung bình 8 dự án | 73,5% | 31,3% |
@@ -112,7 +114,7 @@ Theo từng dự án, KillComplete của bài gốc là 56,1% ở python-docx v�
 
 ### Phương pháp
 
-E1 so sánh A (che implementation cần kiểm) và B (thấy toàn bộ code) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép chính là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5 và script tools/e1/analyze.py. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. E2 so sánh workspace có cài mutant với đối chứng code đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Nghiên cứu mở rộng y1-mo-rong so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
+Thí nghiệm E1 so sánh A (che phần hiện thực cần kiểm) và B (thấy toàn bộ mã nguồn) trên cùng 180 instance của hai project, lặp hai lượt với cùng cấu hình model. Pass@1 đo khả năng chạy đạt trên code đúng; KillComplete@1 (KC) yêu cầu thêm việc diệt toàn bộ mutant tham chiếu. Phép *theo giao thức* cho E1 từng lượt là McNemar chính xác hai phía, ghép cặp từng lượt cho cả Pass và KC; khoảng tin cậy 95% dùng bootstrap cụm theo tệp feature, phân tầng theo dự án (10.000 lần, seed 20261118), theo mục 4.5. Chỉ phép gộp hai lượt là phân tích bổ sung sau khi xem số; không coi các lượt sinh là các mẫu độc lập. Thí nghiệm E2 so sánh không gian làm việc có cài đột biến với đối chứng mã đúng; cả hai chấm trên code đúng. Mẫu E2 gồm 30 instance mà B đã đạt và diệt mutant chọn ở cả hai lượt E1. Thí nghiệm chỉ dẫn “kịch bản là chuẩn” so sánh E2o (prompt cũ) với E2p (ưu tiên kịch bản làm chuẩn), ghép cặp cùng mutant và cùng điều kiện vận hành trong từng đợt. Chỉ số chính M1 (*theo giao thức*) là đạt trên code đúng và diệt đúng lỗi cài; M2 (chép lỗi) và trượt trên code đúng là chỉ số mô tả.
 
 ### Kết quả E1
 
@@ -133,7 +135,7 @@ Table: Kết quả Pass@1 và KillComplete@1 của E1 theo từng lượt
 \end{figure}
 ```
 
-Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6% (+7,5 điểm %, KTC 95% [+3,5; +12,3]); KC tăng từ 48,9% lên 53,6% (+4,7 điểm %, KTC [+0,6; +9,0]). Pass tăng rõ ở cả hai lượt; KC tăng ít hơn, từng lượt chưa đạt ngưỡng p<0,05. Trên thang sinh → biên dịch → nối → thực thi → oracle, bằng chứng nổi bật ở khâu nối/thực thi, không đủ để quy lợi ích riêng cho oracle. Ô B-norun bổ sung theo giao thức, sơ bộ trên 45 instance python-docx: Pass A/B-norun/B lần lượt 84,4/84,4/94,4%; KC 46,7/40,0/55,6%. B-norun không có phiên chạy test thành công; kết quả gợi ý vai trò của khả năng chạy thử, không tách được mọi cơ chế trên toàn benchmark.
+Gộp hai lượt (phân tích hậu nghiệm), Pass tăng từ 88,1% lên 95,6% (+7,5 điểm %, KTC 95% [+3,5; +12,3]); KC tăng từ 48,9% lên 53,6% (+4,7 điểm %, KTC [+0,6; +9,0]). Pass tăng rõ ở cả hai lượt; KC tăng ít hơn, từng lượt chưa đạt ngưỡng p<0,05. Trên thang sinh → biên dịch → nối → thực thi → oracle, bằng chứng nổi bật ở khâu nối/thực thi, không đủ để quy lợi ích riêng cho oracle. Nhánh thấy mã nhưng không được chạy test (gọi tắt là nhánh không chạy thử) được bổ sung theo giao thức, sơ bộ trên 45 instance python-docx (nhánh không chạy thử có một lượt; A và B lấy trung bình hai lượt E1 trên cùng 45 instance; do hạn mức, 13/45 instance của nhánh không chạy thử được sinh ở đợt sau với cùng trình điều khiển, mô hình và cấu hình): Pass của A, nhánh không chạy thử và B lần lượt 84,4/84,4/94,4%; KC 46,7/40,0/55,6%. Nhánh không chạy thử không có phiên chạy test thành công; kết quả gợi ý vai trò của khả năng chạy thử, không tách được mọi cơ chế trên toàn benchmark.
 
 ### Kết quả E2
 
@@ -163,7 +165,7 @@ M1 tăng 10,9 điểm % (KTC 95% [+5,4; +16,6], p=0,0007, hoán dấu hai phía 
 
 Cho thấy code đi kèm lợi ích rõ ở khả năng chạy test, nhưng lợi ích KC nhỏ hơn và không đủ tách ảnh hưởng riêng của oracle. Với code có lỗi, E2 chưa phát hiện khác biệt về chép lỗi hoặc diệt lỗi ở mẫu nhỏ; nghiên cứu mở rộng cho thấy chỉ dẫn ưu tiên kịch bản tăng M1, đồng thời cần theo dõi test trượt trên code đúng. Không suy rộng sang model khác hay lỗi thực tế chưa đo.
 
-Nguồn: results/E1rep/RESULTS.md; work/WS7-duy/dong_gop.md; work/WS2-hien/e2_results.md; work/WS1-hoang/y-kien-1-2/ket_qua.md; work/WS1-hoang/y1-mo-rong/ket_qua.txt và ket_qua_m2.txt. Tái lập: so_lieu.py.
+Nguồn số liệu và cách tái lập các bảng, phép tính: xem phần RQ2 trong phụ lục dữ liệu và mã nguồn.
 
 ## Kết quả RQ3
 
@@ -184,7 +186,7 @@ Trên thang kết quả, RQ3 là đoạn **đạt (Pass) → bắt được lỗ
 
 ### Pass chưa đủ: khoảng một nửa test đạt chưa bắt hết lỗi
 
-Table: P(KC | pass) và AUC, gộp hai project (`rq3_so.md`).
+Table: P(KC | pass) và AUC, gộp hai project.
 
 | Tập | n pass | P(KC \| pass) | AUC coverage J | AUC API F1 |
 |---|---|---|---|---|
@@ -196,9 +198,9 @@ Table: P(KC | pass) và AUC, gộp hai project (`rq3_so.md`).
 | A+ lượt 2 | 34 | 19/34 (55,9%) | 0,83 | 0,75 |
 
 - Ở E1, chỉ 54–58% test đã đạt diệt hết mutant mà test của lập trình viên diệt được. Mức này gần như không đổi giữa hai nhánh và hai lượt. Thấy code làm nhiều test đạt hơn (RQ2), nhưng không làm test đã đạt mạnh hơn.
-- Theo project, algorand-sdk thấp hơn python-docx ở lượt 1 (A 47,2% so với 58,1%); ở lượt 2 hai project gần nhau hơn (A 54,7% so với 57,5%). Bảng đầy đủ theo project ở `rq3_so.md`.
+- Theo project, algorand-sdk thấp hơn python-docx ở lượt 1 (A 47,2% so với 58,1%); ở lượt 2 hai project gần nhau hơn (A 54,7% so với 57,5%). Bảng đầy đủ theo từng project nằm ở phụ lục nguồn dữ liệu.
 - A+ nằm trong cùng khoảng (55,9–62,2%) trên mẫu nhỏ 45 instance, nên không đọc được chênh lệch so với E1.
-- Số lượt 1 khớp `results/E1/RESULTS.md`, tính độc lập bằng `rq3_so.py`.
+- Số liệu lượt 1 được tính độc lập và đối chiếu khớp với kết quả lưu trữ của E1.
 
 ### Độ phủ dự báo KC khá tốt, nhưng cần test tham chiếu
 
@@ -208,9 +210,9 @@ Hạn chế khi áp dụng: `coverage_j` là độ giống (Jaccard) giữa dòn
 
 ### Mutant sống chủ yếu vì test không chạy tới
 
-Với test đạt mà chưa KC ở E1 (`work/WS1-hoang/phan-tich-ca/e1_dat_chua_kc.py` mục 3, chạy lại qua `rq3_so.py`; *sau khi xem số*):
+Với test đạt mà chưa KC ở E1 (*sau khi xem số*):
 
-Table: Phân loại mutant sống theo vùng trên các test đạt mà chưa KC ở E1 (`e1_dat_chua_kc.py`, sau khi xem số).
+Table: Phân loại mutant sống theo vùng trên các test đạt mà chưa KC ở E1 (sau khi xem số).
 
 | Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
 |---|---|---|
@@ -221,16 +223,16 @@ Table: Phân loại mutant sống theo vùng trên các test đạt mà chưa KC
 - Ở algorand-sdk, gần một phần ba mutant sống nằm trên dòng test đã chạy qua mà không bị kiểm, chủ yếu là thay giá trị trả về và đảo điều kiện.
 - Vì vậy, với hai project này, test hỏng ở khâu bắt lỗi chủ yếu do **thiếu dữ liệu đầu vào và đường đi**, không chủ yếu do **thiếu assertion**. Kết luận này dựa trên phân tích ca làm sau khi xem số, nên chỉ là gợi ý.
 
-### Cổng 4 trên dữ liệu chưa dùng (BG-09)
+### Cổng 4 trên dữ liệu chưa dùng (lượt xác nhận)
 
-Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (`work/WS1-hoang/quan_sat/cong4.py`, dòng Tổng, chạy lại qua `rq3_so.py`; *sau khi xem số*).
+Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo nếu còn mutant sống. Trên dữ liệu cũ, mẫu k = 10 cảnh báo khoảng 50% lượt không KC, với chi phí khoảng 8% số mutant phải chạy (*sau khi xem số*).
 
-Ở lượt xác nhận BG-09 (*theo giao thức*), trên 38 cặp chưa dùng:
+Ở lượt xác nhận (*theo giao thức*), trên 38 cặp chưa dùng:
 
 - P(KC_ngoài | pass): control 15/33, gates 24/38.
 - Gates nâng KC_ngoài 15/38 → 24/38 (+9/38, p = 0,0156, KTC 95% [+11,1; +36,8] điểm). Không cặp nào kém đi.
-- Đây là hiệu của cả quy trình cổng 2, cổng 4 và sửa có giới hạn, không tách riêng cổng 4 (chương 6, BG-09).
+- Đây là hiệu của cả quy trình cổng 2, cổng 4 và sửa có giới hạn, không tách riêng cổng 4 (chương 6, mục 6.2).
 
 ### Trả lời RQ3
 
-Pass không đủ để tin test bắt lỗi: trong các test đã đạt, chỉ khoảng 54–58% (E1) diệt hết mutant của test tham chiếu (*mô tả*). Độ phủ so với test tham chiếu dự báo KC khá tốt (AUC 0,87–0,91), nhưng cần test tham chiếu nên không dùng trực tiếp làm cổng. Mutant sống chủ yếu vì test không chạy tới code: 93,3% ở python-docx, 68% ở algorand-sdk (*sau khi xem số*). Một cổng chấm mutation trên mẫu nhỏ, kèm phiên sửa, đã nâng KC ngoài mẫu trên dữ liệu chưa dùng (BG-09, *theo giao thức*).
+Pass không đủ để tin test bắt lỗi: trong các test đã đạt, chỉ khoảng 54–58% (E1) diệt hết mutant của test tham chiếu (*mô tả*). Độ phủ so với test tham chiếu dự báo KC khá tốt (AUC 0,87–0,91), nhưng cần test tham chiếu nên không dùng trực tiếp làm cổng. Mutant sống chủ yếu vì test không chạy tới code: 93,3% ở python-docx, 68% ở algorand-sdk (*sau khi xem số*). Một cổng chấm mutation trên mẫu nhỏ, kèm phiên sửa, đã nâng KC ngoài mẫu trên dữ liệu chưa dùng (lượt xác nhận, *theo giao thức*).

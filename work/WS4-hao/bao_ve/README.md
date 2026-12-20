@@ -1,6 +1,6 @@
 # BG-19 · Slide bảo vệ, phần của Hào
 
-Người làm: Đoàn Chính Hào · 16/12/2026 (hạn slide 12:00 18/12, #47) · Phần: bối cảnh tại công ty, AS-IS → TO-BE (ch1), case study DevBench (ch6, mục 6.3), theo #54 (13/12); BG-10 (mục 6.4), theo #47 (16/12).
+Người làm: Đoàn Chính Hào · 16/12/2026, sửa 17/12 (bảo vệ dự kiến sáng T7 26/12, #54); sửa 19/12: câu UTQ-01 ngoài mẫu theo Hoàng (#54), biên bản ký 18/12 (slide 4, lời nói, một câu hỏi đáp mới), bỏ mã BG trong slide và lời nói · Phần: bối cảnh tại công ty, AS-IS → TO-BE (ch1), case study DevBench (ch6, mục 6.3), theo #54 (13/12); BG-10 (mục 6.4), theo #47 (16/12).
 
 | File | Nội dung |
 |---|---|
@@ -15,7 +15,7 @@ Người làm: Đoàn Chính Hào · 16/12/2026 (hạn slide 12:00 18/12, #47) �
 python3 work/WS4-hao/bao_cao/so_lieu.py
 ```
 
-Số 51/153 (UTQ-01 báo nhầm) lấy từ `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`, chương 6.1.6 (Thuỳ Anh đối chiếu bằng `work/WS3-thuyanh/utq01/do_utq01.py`); slide chỉ dẫn lại, không tính mới.
+Số 51/153 (UTQ-01 báo nhầm) lấy từ `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`, chương 6.1.6 (Thuỳ Anh đối chiếu bằng `work/WS3-thuyanh/utq01/do_utq01.py`); 50 ca ngoài mẫu và 1/50 báo nhầm lấy từ mục 6.1.6 (`work/WS3-thuyanh/bao_cao/ch6.md`); slide chỉ dẫn lại, không tính mới. Biên bản ký 18/12: `Confirmation/README.md`.
 
 **Câu chữ:** theo checklist `BAN_GIAO.md` mục 6: DevBench là *mô tả*, case study 2 repo; không gọi là triển khai tại doanh nghiệp; cổng 1 ghi đúng mức gợi ý theo quyết định 15/12. Quy tắc 9: chỉ "công ty", "bộ phận", "công cụ BA tạo sinh".
 

@@ -78,8 +78,8 @@ Ghi chú cho người dùng biên bản (Hào, Lưu):
 - Câu 1 điền ô "ngưỡng chặn" của TO-BE (`work/WS4-hao/khao_sat/to_be.md`): chặn và cần người có thẩm quyền duyệt khi đặc tả có thể sai; chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1].
 - Vẫn là ý kiến của một người (P1), không đại diện cho cả bộ phận (§7).
 
-## 9. Trao đổi thêm với P1 về chi phí token (Hoàng ghi lại 17/12)
+## 9. Trao đổi thêm với P2 về chi phí token (sáng 17/12/2026)
 
-Hoàng kể lại ý của P1 khi trao đổi riêng, không phải trích nguyên văn và không có trong phiếu 16/12: chi phí token chưa phải điều phải quá lo lắng; P1 muốn tập trung vào chất lượng của quy trình và của sản phẩm tạo ra trước. Ngày trao đổi: Hoàng chưa ghi.
+Hoàng kể lại ý của P2 khi trao đổi riêng, không phải trích nguyên văn: chi phí token chưa phải điều phải quá lo lắng; P2 muốn tập trung vào chất lượng của quy trình và của sản phẩm tạo ra trước. P2 đồng ý cho nhóm dùng ý này ở dạng ẩn danh (Hoàng xác nhận 17/12).
 
-Phần "Hoàng đồng ý, và đề xuất các cách giảm chi phí để thử sau" là ý của Hoàng, không phải lời P1.
+Phần "Hoàng đồng ý, và đề xuất các cách giảm chi phí để thử sau" là ý của Hoàng, không phải lời P2. Đây không phải nội dung phiếu đánh giá 16/12 của P1.

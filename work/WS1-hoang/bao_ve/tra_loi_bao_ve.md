@@ -98,8 +98,8 @@ Chấm mutation vẫn phụ thuộc một máy; dựng môi trường chấm tr�
 - **Luật UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ**, viết thành spec và mã luật trên nhánh của công cụ, gửi PR để bộ phận xem xét. Chủ repo công cụ quyết định gộp.
 - **CLI v0.3 của bộ kiểm chứng.** Người phát triển công cụ của bộ phận đã tự chạy lại và ra đúng số cảnh báo của lượt xác nhận.
 - **Đánh giá của người dùng bộ phận (BG-10):** L1–L4 = 5, 5, 4, 5; ý kiến M2 thành nguyên tắc "chặn khi đụng đặc tả hoặc nguồn chuẩn, còn lại cảnh báo" trong mục 8.2.
-- **Biên bản ghi nhận** do trưởng bộ phận ký (18/12/2026): xác nhận công cụ là sản phẩm của bộ phận, phạm vi thử nghiệm, bộ phận đã xem kết quả chính, và ý kiến về khả năng áp dụng **[điền ô được tích sau khi lấy bản ký]**.
+- **Biên bản ghi nhận** do trưởng bộ phận ký (18/12/2026): xác nhận công cụ là sản phẩm của bộ phận, phạm vi thử nghiệm, bộ phận đã xem kết quả chính, bộ phận đồng ý góp ý và đánh giá lượt xác nhận, và chọn mức áp dụng cao nhất: "đã hoặc đang áp dụng vào quy trình", tính từ 15/12/2026. Nếu bị hỏi "áp dụng cái gì": cổng 1 đã có mã trong công cụ, ở mức gợi ý; cổng 2–4 mới có đặc tả và đề xuất vị trí, kèm kết quả cổng 2 và 4. Không nói cả bốn cổng đã chạy trong công cụ.
 
 **Căn cứ.** Chương 8 mục 8.5 (#119); `work/WS1-hoang/cong1-cong-cu/README.md`; `work/WS1-hoang/bg10/phieu_p1.md`, `thu_p1.md`; bản gốc biên bản (nộp kèm cho thầy, không ở repo).
 
-**Giới hạn.** Chưa có số đo hiệu quả trên dự án thật của bộ phận (thời gian review, cảnh báo đúng). PR vào repo công cụ chưa được gộp. Đánh giá BG-10 chỉ có một người, cũng là người phát triển công cụ. Bước tiếp theo là chạy CLI ở chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu (mục 8.4).
+**Giới hạn.** Chưa có số đo hiệu quả trên dự án thật của bộ phận (thời gian review, cảnh báo đúng). PR vào repo công cụ chưa được gộp (tới 18/12), dù biên bản tính mức áp dụng từ 15/12. Đánh giá BG-10 chỉ có một người, cũng là người phát triển công cụ. Bước tiếp theo là chạy CLI ở chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu (mục 8.4).

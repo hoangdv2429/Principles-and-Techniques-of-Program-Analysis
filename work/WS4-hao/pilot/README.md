@@ -15,7 +15,7 @@
 | [`chon_ca.py`](chon_ca.py) | Áp quy tắc chọn ca; có lệnh sinh dữ liệu giả để thử | chạy thử trên dữ liệu giả 14/12 (`1c4038f`), rồi trên kết quả thật |
 | [`dung_goi.py`](dung_goi.py) | Dựng tệp số liệu và tệp từng ca của gói | 14/12 |
 | [`goi/`](goi/README.md) | Gói gửi P1: giải thích, số tổng hợp, 2 ca (N1, N3) | chờ Việt kiểm |
-| [`tong_hop.md`](tong_hop.md) | Lưu tổng hợp phiếu trả lời | khung của Lưu (PR #89, 14/12), Hào chép sang; chưa có phiếu |
+| [`tong_hop.md`](tong_hop.md) | Lưu tổng hợp phiếu trả lời | khung của Lưu (PR #89, 14/12), Hào chép sang; Lưu điền từ phiếu P1 ngày 16/12 (#126) |
 
 ## Gói gửi P1 (theo BG-10)
 
@@ -49,6 +49,6 @@ Xếp **38 cặp** instance của BG-09 (hai ID `v2algodclient_responses` :55, :
 - [x] Hào duyệt phiếu và quy tắc chọn ca (12/12/2026); commit trước khi `ket_qua.md` của BG-09 có trên `main`.
 - [x] Viết `chon_ca.py`, chạy thử trên dữ liệu giả (14/12).
 - [x] Chạy trên kết quả thật, dựng `goi/` (14/12): N1 9 ca, N2 0 ca, N3 2 ca, N4 chưa xác định (chưa có nhãn hợp đồng).
-- [ ] Việt kiểm phần kỹ thuật của gói; gửi Hoàng.
-- [ ] Gửi kèm các câu hỏi bổ sung của BG-07 (`../khao_sat/cau_hoi_bo_sung.md`).
-- [ ] Lưu tổng hợp phiếu vào `tong_hop.md`; Hào viết phần BG-10 của chương 6.
+- [x] Việt kiểm phần kỹ thuật của gói (#85); gửi Hoàng.
+- [x] Gửi kèm các câu hỏi bổ sung của BG-07 (`../khao_sat/cau_hoi_bo_sung.md`).
+- [x] Lưu tổng hợp phiếu vào `tong_hop.md` (#126); Hào viết phần BG-10 của chương 6 (mục 6.4, #125). Phiếu về 16/12.

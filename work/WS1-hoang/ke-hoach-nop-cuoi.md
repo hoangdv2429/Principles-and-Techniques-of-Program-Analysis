@@ -81,6 +81,8 @@ Slide "ca đạt nhưng bỏ sót lỗi" (thầy nêu riêng cho 1TT) dùng ca `
 
 ## 5. Biên bản và mức triển khai
 
+> **Cập nhật 18/12/2026: biên bản đã ký.** Trưởng bộ phận ký ngày 18/12, tích mức cao nhất ở mọi ô: ý 4 (góp ý và đánh giá lượt xác nhận), "đã hoặc đang áp dụng vào quy trình" tính từ 15/12/2026, đồng ý công bố số liệu tổng hợp ẩn danh. Mục 8.5 và `Confirmation/` viết theo bản ký. **Còn thiếu một minh chứng:** PR #84 của repo công cụ (commit `eeb6b36`) vẫn chưa gộp; cần chủ repo công cụ gộp trước 23/12, nếu không thì giữ câu "chủ repo chưa gộp PR". Bảng dưới là hiện trạng ngày 17/12, trước khi ký.
+
 Thông báo chia bốn mức và yêu cầu kết luận đúng với mức đã làm. Bằng chứng hiện có:
 
 | Mức | Hiện trạng |
