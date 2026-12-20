@@ -32,7 +32,7 @@ Soạn từ: lời nói slide 1 và 2 của Lưu, rút gọn.
 
 Em là Lưu. Quy trình này thầy đã xem ở lần trước: từ yêu cầu khách hàng qua BRD, SRS, thiết kế, tới đặc tả UT, mỗi bước đều có review. Phần mới là ba con số từ phỏng vấn: viết đặc tả UT mất ba đến tám ngày công cho mỗi feature; khoảng mười phần trăm ca UT bị sửa khi review, đây là ước lượng; và công cụ đang dùng ở một dự án nội bộ.
 
-Điểm quan trọng nhất: không có bước nào kiểm riêng đặc tả UT so với điều kiện nghiệm thu. Đó là chỗ bộ kiểm chứng của nhóm chèn vào.
+Điểm quan trọng nhất: không có bước nào kiểm riêng đặc tả UT so với điều kiện nghiệm thu. Đó là khoảng trống mà bộ kiểm chứng của nhóm bổ sung vào.
 
 HỎI: Vì sao hai dòng không có số? → Bộ phận chưa đo. Nhóm ghi "không có", không ước đoán; bảng đủ năm dòng ở phụ lục.
 
@@ -52,7 +52,9 @@ Soạn từ: lời nói slide 1 của Duy, bỏ phần kết quả vì các bạ
 
 Em là Duy. Bốn câu hỏi dùng chung một thang, từ sinh test, nối vào framework, chạy đạt, tới bắt được lỗi, đo bằng KillComplete.
 
-RQ1 hỏi test hỏng ở khâu nào. RQ2 có hai ý: cho agent thấy code và chạy được test thì Pass và KC thay đổi ra sao; và khi code có lỗi, dặn "kịch bản là chuẩn" thì agent bắt lỗi nhiều hơn, hay chép lỗi, né lỗi. RQ3 hỏi trong các test đã đạt, bao nhiêu test thật sự đạt KC, và vì sao mutant còn sống. RQ4 đã cập nhật theo góp ý của thầy, thành câu hỏi triển khai ở bộ phận, có ba ý: riêng đặc tả UT của công cụ BA tạo sinh có giúp không; thêm kiểm và sửa thì sao, tốn bao nhiêu; và người phát triển công cụ đánh giá ra sao.
+RQ1 hỏi từ đặc tả ra test chạy được, test đạt điều kiện nghiệm thu tới đâu, hỏng ở khâu nào. RQ2 có hai ý: cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao; và khi code có lỗi, dặn "kịch bản là chuẩn" thì agent bắt lỗi nhiều hơn, hay chép lỗi, né lỗi. RQ3 hỏi chỉ số Pass có đủ để tin test không, và coverage dự báo KC tốt đến đâu. RQ4 đã cập nhật theo góp ý của thầy, thành câu hỏi triển khai ở bộ phận, có ba ý: riêng đặc tả UT của công cụ BA tạo sinh có giúp không; thêm kiểm và sửa thì sao, tốn bao nhiêu; và người phát triển công cụ đánh giá ra sao.
+
+HỎI: Tỷ lệ oracle sai thay đổi ra sao khi agent thấy code? → Gần như không có để so. Trong 59 lượt trượt của E1, chỉ một lượt sai giá trị kỳ vọng, ở nhánh A lượt 2; 58 lượt còn lại hỏng ở khâu nối. Vì vậy phần kết quả RQ2 nói bằng Pass và KC. Nhãn do AI đề xuất, Hiền duyệt.
 
 HỎI: RQ4 trước đây là gì, sao đổi? → Ở M2, RQ4 hỏi về lan truyền thay đổi yêu cầu và đang hoãn. Thầy góp ý bỏ câu đó và thêm câu hỏi về triển khai; nhóm chốt bộ bốn câu hỏi ngày 07/12 và dùng thống nhất từ đó.
 
@@ -218,7 +220,9 @@ Câu thứ hai: đưa đặc tả UT cho agent thì test có bắt lỗi tốt h
 
 Trung bình hai lượt, KC của cả hai đều là 46,7%; Pass là 81,1% và 78,9%. Em không nói hai nhánh bằng nhau. A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2, trong khi chỉ chạy lại cùng một nhánh đã đổi 2 instance với A và 10 instance với A+. Chênh lệch nằm trong mức dao động đó, nên em nói: chưa phát hiện khác biệt. Với 45 instance, phép so cũng chỉ thấy được chênh lệch từ khoảng 13 điểm trở lên.
 
-Trả lời ý a của RQ4: đặc tả UT chủ yếu lặp lại kịch bản, và chưa phát hiện nó giúp test bắt lỗi tốt hơn. Để có ích, công cụ cần viết ca biên và ca lỗi mới, kiểm đúng đối tượng mà kịch bản yêu cầu, và kiểm tra ca UT trước khi dùng. Cho việc thứ ba, nhóm đã viết luật gợi ý UTQ-01, số đo ở phụ lục.
+Trả lời ý a của RQ4: đặc tả UT chủ yếu lặp lại kịch bản, và chưa phát hiện nó giúp test bắt lỗi tốt hơn. Với bộ phận, công cụ cần có template cho ca biên và ca lỗi mới, kiểm đúng đối tượng của kịch bản, và cho test qua bộ kiểm chứng. Để lọc ca UT kiểm sai đối tượng, nhóm đã viết luật gợi ý UTQ-01, số đo ở phụ lục.
+
+HỎI: Mẫu 45 instance chọn thế nào, có đại diện không? → Chọn phân tầng theo kết quả nhánh A lượt 1, không đại diện cho 180 instance của E1. Vì vậy phép so này là mô tả, không kiểm định, và cách so với mức dao động được chọn sau khi xem số.
 
 ### bg09
 
@@ -268,7 +272,7 @@ HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói n
 
 Em ghép từng giới hạn với việc cần làm để gỡ nó; các việc bên phải đều chưa làm.
 
-Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên dự án chưa dùng. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận mới có một người chấm phiếu, cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu.
+Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token, và xem sau bao nhiêu vòng lặp thì test ngừng tốt lên. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên nhiều dự án khác. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận, người chấm phiếu cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu.
 
 HỎI: Nếu chỉ làm được một việc thì chọn việc nào? → Năm nhánh cùng trần token, vì nó trả lời thẳng câu bộ phận cần: nên bỏ tiền vào cổng nào, hay chỉ cần sinh thêm vài lần.
 

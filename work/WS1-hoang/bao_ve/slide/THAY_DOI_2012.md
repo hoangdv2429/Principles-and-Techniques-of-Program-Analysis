@@ -109,11 +109,29 @@ Thuỳ Anh làm lại phần RQ4a theo câu hỏi và thứ tự của chương 
 |---|---|---|
 | 19 | Lưới 415 ô đổi thành ba thanh 296, 107 và 11 ca; nguyên chữ của Thuỳ Anh | slide 1 của Thuỳ Anh |
 | 20 | Bỏ "46,7% = 46,7%", cặp số 5,5 và 6,0 và biểu đồ. Nay là hai ô A và A+, chênh lệch từ −3 đến +3 instance đặt cạnh 2 và 10 instance đổi khi chạy lại. Giữ câu mẫu 45 chọn phân tầng | slide 2 của Thuỳ Anh, chương 6 mục 6.1.5, `results/Aplus2/README.md` |
-| 20 | Thanh cuối gom ba việc công cụ cần, trỏ tới slide UTQ-01 | slide 4 của Thuỳ Anh |
 | 38 (mới) | Luật gợi ý UTQ-01, nguyên chữ. Thêm một câu ở chân: 153 cảnh báo là của bản luật trong công cụ, bản nhóm viết lại báo 131 | slide 3 và `data.json` của Thuỳ Anh, mục `utq01_415` |
 | 39 | Trả lời RQ4a và ba việc, nguyên chữ | slide 4 của Thuỳ Anh |
 
 **Người trình bày cần đọc lại:** Thuỳ Anh (20: lời nói rút gọn từ slide 2 và 4). Lời nói slide 19 chép nguyên.
+
+## Bản Hoàng soát và sửa tay (tối 20/12/2026)
+
+Hoàng sửa thẳng trên file pptx 52 slide (nhánh `ws1-hoang-sua-slide`, commit `cebac79`). Các chỗ sửa được đưa vào `ghep_slide.py` để lần ghép sau không mất. Số không đổi.
+
+| Slide | Hoàng sửa |
+|---|---|
+| 4 | Bỏ "bằng chứng chưa đủ mạnh" và "(sơ bộ)" trong bảng; "Giữ nguyên" thành "Không thay đổi" |
+| 5, 6, 15, 17, 18 | Đổi câu ở thanh nhấn hoặc tiêu đề. Slide 18 bỏ dòng chú thích ở chân; nội dung đó còn trong ghi chú |
+| 7 | Viết lại câu hỏi RQ1, RQ2a, RQ3 |
+| 9 | Ô chưa đo ghi lý do: có thể lộ code qua phản hồi |
+| 16 | Bỏ câu nói ô "che code mà chạy được" chưa đo (slide 9 vẫn ghi) |
+| 20 | Câu "Ý nghĩa cho bộ phận"; bỏ chú thích ở chân, chuyển sang ghi chú |
+| 21 | Tách dòng ghi phần token còn thiếu |
+| 24 | RQ1 thêm "Cổng 1 kiểm tra checklist UT"; bỏ câu 11 lượt chưa phân loại (slide 15 vẫn ghi); đổi câu cuối phần Rút ra |
+| 25 | Ẩn khi trình chiếu |
+| 28 | "Kế hoạch phát triển"; viết lại việc 1, 2, 3 |
+
+Slide 20 của Hoàng sửa trên bố cục cũ; ở đây câu chữ đó được đặt vào bố cục mới của Thuỳ Anh. Khi chép có sửa lỗi gõ ("bổ xung", "bao nhiều"). Lời nói slide 5, 7, 20, 28 sửa theo; ghi chú slide 7 thêm câu trả lời về tỷ lệ oracle sai, đếm từ `work/WS2-hien/fail_causes.csv`.
 
 ## Phần dùng AI
 

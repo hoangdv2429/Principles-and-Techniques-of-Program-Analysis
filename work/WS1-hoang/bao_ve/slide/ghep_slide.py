@@ -124,6 +124,8 @@ PHU_LUC_THEM = [
 CHUYEN_PL = {"quy_trinh": W7, "khai_niem": W2, "ba_bai_goc": W2, "thiet_ke_tu_bai_goc": W2}
 GIU_NGUYEN = {"ca_ut_415", "case_devbench", "bg10"}  # slide chính chép nguyên chữ của người làm (trừ tiêu đề)
 
+AN = {"doi_chieu"}  # slide ẩn khi trình chiếu (Hoàng, 20/12): vẫn giữ số trang, không tính giờ, PDF bỏ qua
+
 # Câu hỏi dự kiến -> slide, theo thứ tự câu trong loi_noi.md của từng người (Hoàng: tra_loi_bao_ve.md).
 HOI = {
     W1: ["bg09"] * 5 + ["to_be", "bg09", "cam_on", "bg09", "bien_ban"],
@@ -289,7 +291,9 @@ def runs_md(s):
             out.append((buf, dict(f)))
             buf = ""
     while i < len(s):
-        if s.startswith("**", i):
+        if s.startswith("\\*", i):  # dấu sao thật
+            buf += "*"; i += 2
+        elif s.startswith("**", i):
             day(); f["b"] = not f.get("b"); i += 2
         elif s[i] == "*":
             day(); f["i"] = not f.get("i"); i += 1
@@ -818,7 +822,7 @@ def ba_the(s, o, x=5.95, y=Y0, w=X1 - 5.95, h=1.4, gap=0.14, size=13):
     hs = h if isinstance(h, (list, tuple)) else [h] * len(o)
     for i, ((dau, chu), h) in enumerate(zip(o, hs)):
         kieu = ("hong", "xam", "vien")[i % 3]
-        paras = [P(dau, b=True, rgb=INK if kieu == "xam" else RED, k=1.55 if i == 0 else 1.12), P(chu)]
+        paras = [P(dau, b=True, rgb=INK if kieu == "xam" else RED, k=1.55 if i == 0 else 1.12)] + [P(c) for c in chu.split("\n")]
         sz = vua(paras, w - 2 * LE, h - 2 * LE_D, size, 11)
         the(s, x, y + sum(hs[:i]) + i * gap, w, h, paras, sz, kieu, MSO_ANCHOR.MIDDLE, ten=f"Thẻ {i + 1}", sau=0.12)
     return y + sum(hs) + (len(o) - 1) * gap
@@ -900,17 +904,17 @@ def tu_m2(prs, phan, ws, n, D):
             ("RQ1: khâu hỏng", "58/59 lượt trượt của E1 do cách dùng framework, API; phân loại sơ bộ",
              f"**{d['rq1']}** lượt đã phân loại hỏng ở khâu nối, tính cả A+ (slide {so_slide('ket_qua_rq1')})"),
             ("RQ2: KC khi thấy code, chạy được test", "“Tăng có ý nghĩa”, theo số gộp hai lượt",
-             f"**“Có dấu hiệu tăng”**: từng lượt p = {d['kc1_p']} và {d['kc2_p']}; lượt 2 gần ngưỡng 0,05, bằng chứng chưa đủ mạnh (slide {so_slide('ket_qua_rq2')})"),
+             f"**“Có dấu hiệu tăng”**: từng lượt p = {d['kc1_p']} và {d['kc2_p']}; lượt 2 gần ngưỡng 0,05 (slide {so_slide('ket_qua_rq2')})"),
             ("RQ2: thấy code hay chạy test?", "Mới quan sát từ log, chưa tách được",
-             f"Đã thử riêng (sơ bộ): chỉ thấy code, Pass {nr[1]}%, bằng A; chạy được test, **{nr[2]}%**"),
+             f"Đã thử riêng: chỉ thấy code, Pass {nr[1]}%, bằng A; chạy được test, **{nr[2]}%**"),
             ("RQ2: code có lỗi", "30 ca: không ca nào chép lỗi; 4 test sót lỗi, 3 test có dấu hiệu bị chỉnh",
-             f"{d['n_y1']} cặp, thêm nhắc “kịch bản là chuẩn”: test sót lỗi **{ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}**, bắt lỗi {d['m1_o']} → {d['m1_p']}"),
+             f"{d['n_y1']} cặp, thêm “kịch bản là chuẩn”: test sót lỗi **{ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}**, bắt lỗi {d['m1_o']} → {d['m1_p']}"),
             ("RQ4", "Câu hỏi về lan truyền thay đổi yêu cầu, hoãn",
              f"**Đã cập nhật theo góp ý của thầy:** đặc tả UT và bộ kiểm chứng giúp gì cho bộ phận (slide {so_slide('bon_rq')})"),
             ("Bộ kiểm chứng 4 cổng", "Đề xuất", f"Đã có công cụ dòng lệnh; cổng 2, cổng 4 và sửa: KC_ngoài **{d['kcn_c']} → {d['kcn_g']}/{d['n_bg09']}** (slide {so_slide('bg09')})"),
             ("DevBench (Java)", "Đang dựng JUnit", f"Đã sinh và chạy: 38/52 ca đạt (slide {so_slide('case_devbench')})")]
     y, size = bang(s, [[runs_md(c) for c in r] for r in rows], X0, Y0 - 0.02, X1 - X0, 4.75, [1.9, 2.9, 4.2], tu=13.5, den=12, dem=0.05)
-    thanh(s, y + 0.12, [P("**Giữ nguyên từ M2:** khoảng một nửa test đạt có KC (RQ3); chưa phát hiện đặc tả UT làm tăng KC (RQ4).")], tu=14, h_max=0.6)
+    thanh(s, y + 0.12, [P("**Không thay đổi từ M2:** khoảng một nửa test đạt có KC (RQ3); chưa phát hiện đặc tả UT làm tăng KC (RQ4).")], tu=14, h_max=0.6)
     chan_kc(s, f"p: McNemar từng lượt; phép gộp và {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']} tính sau khi xem số.")
     return s, [size]
 
@@ -923,7 +927,7 @@ def hien_trang_quy_trinh(prs, phan, ws, n, D):
                                    ("khoảng 10%", "ca UT bị sửa khi review (ước lượng)"), ("1 dự án", "nội bộ đang dùng công cụ"))):
         the(s, X0 + i * (cw + 0.15), y, cw, 0.82, [P(so, b=True, rgb=RED, k=1.3), P(chu)], 12.5, anchor=MSO_ANCHOR.MIDDLE,
             can=PP_ALIGN.CENTER, ten=f"Số {i + 1}", sau=0.02)
-    thanh(s, y + 0.94, [P("→ Bộ kiểm chứng của nhóm chèn vào chỗ trống màu đỏ", b=True, rgb=RED)], tu=16, h_max=0.6)
+    thanh(s, y + 0.94, [P("→ Bộ kiểm chứng của nhóm bổ sung vào khoảng trống", b=True, rgb=RED)], tu=16, h_max=0.6)
     chan(s, f"Nguồn: biên bản phỏng vấn ẩn danh, 12/2026; trình bày khái quát do ràng buộc bảo mật. Đủ năm chỉ số: slide {so_pl('hien_trang')}.", 6.56, 0.28)
     return s, []
 
@@ -943,10 +947,10 @@ def y_chinh(prs, phan, ws, n, D):
     """Câu ý chính và Hình 1 (cùng số với bài báo và báo cáo: work/WS1-hoang/hinh1/hinh1.json)."""
     h = json.loads((ROOT / "work/WS1-hoang/hinh1/hinh1.json").read_text(encoding="utf-8"))
     a, b = h["a"], h["b"]
-    s = slide_moi(prs, "1_Section Header", "Ý chính: chạy đạt chưa đủ, phải kiểm rồi sửa", phan, ws)
+    s = slide_moi(prs, "1_Section Header", "Ý chính: chạy đạt chưa đủ, phải kiểm và sửa", phan, ws)
     cau = [P(f"Test do agent viết thường chạy đạt mà vẫn sót mutant. Cho test qua hai cổng kiểm rồi để agent sửa: số test diệt hết "
-             f"mutant còn lại tăng từ **{b['kc'][0]} lên {b['kc'][1]}** trên {b['n']} cặp, đổi lại tốn thêm ít nhất khoảng "
-             f"{b['token_them_pct']}% token.")]
+             f"mutant còn lại tăng từ **{b['kc'][0]} lên {b['kc'][1]}** trên {b['n']} cặp, đổi lại tốn thêm khoảng "
+             f"{b['token_them_pct']}% token so với mốc token sinh.")]
     the(s, X0, Y0 - 0.02, X1 - X0, 1.08, cau, vua(cau, X1 - X0 - 2 * LE, 1.08 - 2 * LE_D, 17.5, 14), "hong", MSO_ANCHOR.MIDDLE, ten="Ý chính")
     w3 = (X1 - X0) / 3
     chevron(s, [([P(t, b=True)], m) for t, m in (("Agent viết test", GREY), ("Chạy đạt trên code đúng", GREY),
@@ -980,11 +984,10 @@ def y_chinh(prs, phan, ws, n, D):
 
 def bon_rq(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Bốn câu hỏi nghiên cứu", phan, ws)
-    o = [("RQ1", "§9.2 · [1]", "Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào, với tỷ lệ bao nhiêu?"),
-         ("RQ2", "§9.8 · [1]", "**a.** Thấy code và chạy được test thay đổi Pass, KC ra sao?\n**b.** Trên code có lỗi, chỉ dẫn “kịch bản là chuẩn” "
+    o = [("RQ1", "§9.2 · [1]", "Đặc tả thành test chạy được: đạt điều kiện nghiệm thu tới đâu, hỏng ở khâu nào?"),
+         ("RQ2", "§9.8 · [1]", "**a.** Cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao?\n**b.** Trên code có lỗi, chỉ dẫn “kịch bản là chuẩn” "
           "thay đổi tỷ lệ bắt lỗi và tỷ lệ chép hoặc né lỗi ra sao?"),
-         ("RQ3", "§9.3–9.5 · [19]", "Trong các test đã đạt, bao nhiêu đạt KC? Độ phủ có giúp nhận ra chúng không?\nMutant sống vì test không chạy tới, "
-          "hay chạy tới mà không kiểm?"),
+         ("RQ3", "§9.3–9.5 · [19]", "Chỉ số Pass có đủ để tin test bắt lỗi? Trong các test đã chạy đạt, coverage dự báo KC tốt đến đâu?"),
          ("RQ4", "đã cập nhật theo góp ý của thầy", "**a.** Đặc tả UT có làm test bắt lỗi tốt hơn không?\n**b.** Thêm kiểm và sửa thì sao, tốn bao nhiêu?\n"
           "**c.** Người phát triển công cụ ở bộ phận đánh giá ra sao?")]
     w, h, gap = 4.41, 1.95, 0.18
@@ -1048,10 +1051,10 @@ def thiet_ke(prs, phan, ws, n, D):
     d = D["so"]
     s = slide_moi(prs, "1_Section Header", "Cách giải quyết: thiết kế thí nghiệm", phan, ws)
     dau_muc(s, X0, Y0 - 0.06, 5.4, "RQ2: B khác A ở hai yếu tố cùng lúc", 14)
-    o_2x2(s, X0, Y0 + 0.24, 5.45, 2.0,
+    o_2x2(s, X0, Y0 + 0.24, 5.45, 2.1,
           [[([P("B", b=True, rgb=RED, k=1.5), P(f"n = {d['n_e1']}, hai lượt")], "hong"),
             ([P("B-norun", b=True, k=1.2), P(f"sơ bộ: n = {d['n_aplus']}, một lượt")], "xam")],
-           [([P("Chưa đo", b=True, rgb=RED), P("cần runner kín")], "trong"), ([P("A", b=True, rgb=RED, k=1.5), P(f"n = {d['n_e1']}, hai lượt")], "hong")]],
+           [([P("Chưa đo", b=True, rgb=RED), P("Có thể bị leak context của code từ phản hồi")], "trong"), ([P("A", b=True, rgb=RED, k=1.5), P(f"n = {d['n_e1']}, hai lượt")], "hong")]],
           ("Chạy được test", "Không chạy được"), ("Thấy code", "Che code"), 12.5)
     dau_muc(s, 6.2, Y0 - 0.06, 3.3, "RQ4: thêm vào A", 14)
     for i, (a, b_) in enumerate((("A+", "A cộng đặc tả UT của công cụ BA"), ("Cổng", "A+ qua cổng 2, cổng 4 và sửa; cả ba đo chung"))):
@@ -1295,7 +1298,7 @@ def ket_qua_rq1(prs, phan, ws, n, D):
     ba_the(s, [("98,6% ở khâu nối", "72/73 lượt; KTC 95% [92,6; 99,97], chưa tính cụm. Phần lớn là một lỗi lặp lại: context.table"),
                ("Nhãn benchmark che khâu hỏng", "Cả 73 lượt mang nhãn assertion_failure; đọc từng ca mới thấy lỗi nối"),
                ("A+ vẫn hỏng ở khâu nối", "14/14 lượt đã phân loại. 11 lượt trượt của A+ lượt 2 chưa phân loại, không nằm trong 73")], h=1.38)
-    thanh(s, Y0 + 4.6, [P("**Ý nghĩa:** đặc tả UT hiện tại không nói cách gọi framework (0/415 ca); agent có thể còn thiếu thông tin này.")], tu=14, h_max=0.7)
+    thanh(s, Y0 + 4.6, [P("**Ý nghĩa:** đặc tả UT hiện tại không nói cách gọi framework (0/415 ca); agent cần thông tin này.")], tu=14, h_max=0.7)
     chan(s, "Mô tả. n gồm 59 lượt trượt của E1 (hai lượt) và 14 của A+; hai dự án, một model. Nhãn do AI đề xuất, Hiền duyệt; Thuỳ Anh xem lại và đồng ý "
             f"73/73 nhưng có thấy nhãn trước đó, nên chưa phải mã hoá mù độc lập (slide {so_pl('nguoi_gan_nhan')}).")
     return s, []
@@ -1322,14 +1325,14 @@ def ket_qua_rq2(prs, phan, ws, n, D):
            h=[0.98, 1.36, 1.78], gap=0.1)
     nr = d["norun"]
     thanh(s, Y0 + 4.42, [P(f"**Lợi ích gắn với việc chạy được test (sơ bộ).** Chỉ thấy code: Pass {nr[1]}%, bằng A. Thấy code và chạy được test: {nr[2]}%. "
-                           f"Thử trên {d['n_aplus']} instance python-docx, một lượt; chưa đo ô “che code mà chạy được”.")], tu=14, h_max=0.8)
+                           f"Thử trên {d['n_aplus']} instance python-docx, một lượt.")], tu=14, h_max=0.8)
     chan_kc(s, f"‡: tính sau khi xem số. A: che thân hàm. B: thấy code, chạy được test. Thống kê: slide {so_pl('thong_ke')}; 2×2: slide {so_pl('hai_nhan_hai')}.")
     return s, []
 
 
 def ket_qua_rq3(prs, phan, ws, n, D):
     tk = D["tk"]
-    s = slide_moi(prs, "1_Section Header", "Kết quả RQ3: chạy đạt chưa đủ để tin test", phan, ws)
+    s = slide_moi(prs, "1_Section Header", "Kết quả RQ3: chạy đạt @Pass chưa đủ để tin test", phan, ws)
     pb, song = tk["phan_bo"], tk["mutant_song_algorand"]
     dau_muc(s, X0, Y0 - 0.04, 5.3, f"E1: n = {tk['kc']['gộp']['n']} instance mỗi nhánh, mỗi lượt", 13.5)
     ch = bieu_do(s, XL_CHART_TYPE.COLUMN_STACKED, [r["cot"] for r in pb],
@@ -1348,7 +1351,7 @@ def ket_qua_rq3(prs, phan, ws, n, D):
     ba_the(s, [("54–58%", "số test đã đạt là đạt KC. Mẫu số là test đã đạt: 86/158, 94/173; lượt 2: 90/159, 99/171"),
                ("Độ phủ giống test tham chiếu thì dễ đạt KC", "AUC 0,87–0,91 (0,5 là ngẫu nhiên). Cần test tham chiếu nên khi dùng thật không làm cổng được"),
                ("KC là thước đo đại diện", "Mutant là lỗi cài tự động; nhóm chưa đối chiếu với lỗi thật")], h=1.4)
-    thanh(s, Y0 + 4.6, [P("**Ý nghĩa:** trước khi tin một test đạt, chấm mutation trên một mẫu nhỏ. Đó là cổng 4 của bộ kiểm chứng.")], tu=14, h_max=0.65)
+    thanh(s, Y0 + 4.6, [P("**Ý nghĩa:** với test đạt, nên chấm mutation trên một mẫu nhỏ. Đó là cổng 4 của bộ kiểm chứng.")], tu=14, h_max=0.65)
     chan_kc(s, f"Tỷ lệ và AUC: mô tả. Phân loại mutant sống: sau khi xem số. KC không tính gì: slide {so_pl('kc_do_gi')}.")
     return s, []
 
@@ -1356,7 +1359,7 @@ def ket_qua_rq3(prs, phan, ws, n, D):
 def ca_sot_loi(prs, phan, ws, n, D):
     """Một ca cụ thể: hai test cùng đạt, một test sót 6 mutant. Số: ca_sot_loi.json."""
     c = json.loads((HERE / "ca_sot_loi.json").read_text(encoding="utf-8"))
-    a, b, nh = c["luot"]["A1"], c["luot"]["B1"], c["python_docx_dat"]
+    a, b = c["luot"]["A1"], c["luot"]["B1"]
     if not c["b_hai_luot_song_trung_nhau"] or any(c["luot"][f"{k}1"][m] != c["luot"][f"{k}2"][m] for k in "AB" for m in ("dat", "kc", "bi_bat")):
         raise SystemExit("ca_sot_loi.json: hai lượt khác nhau, câu chữ trên slide không còn đúng")
     s = slide_moi(prs, "1_Section Header", "Một ca cụ thể: test chạy đạt mà vẫn bỏ sót lỗi", phan, ws)
@@ -1388,16 +1391,14 @@ def ca_sot_loi(prs, phan, ws, n, D):
         P([("Ví dụ ", {}), (f"document.py:{vd['dong']}", {"m": True}), (": hàm ", {}), ("document.paragraphs", {"m": True}), (" bị đổi thành ", {}), ("return None", {"m": True}),
            (". Test A trượt, tức bắt được; test B vẫn đạt, vì không đọc lại đoạn văn từ tài liệu.", {})]),
         P(f"Trong {b['con_song']} mutant: {toi} nằm ở code test B không chạy tới, {b['con_song'] - toi} có chạy tới mà không bị kiểm.")], 13.5, "vien", MSO_ANCHOR.MIDDLE, ten="Lỗi bị sót", sau=0.15)
-    thanh(s, y + 1.34, [P("**Ý nghĩa:** chỉ nhìn “đạt” thì hai test như nhau. Chấm trên mutant mới thấy khác, đó là việc của cổng 4.")], tu=14.5, h_max=0.62)
-    chan_kc(s, f"Ca minh hoạ, chọn sau khi xem số. Trong các test đạt của python-docx ở E1: mở tài liệu mẫu {nh['mo_file_mau']['kc']}/{nh['mo_file_mau']['dat']} đạt KC, "
-               f"tự dựng {nh['tu_dung']['kc']}/{nh['tu_dung']['dat']}.", y=6.35)
+    thanh(s, y + 1.34, [P("**Ý nghĩa:** chỉ nhìn “đạt” thì hai test như nhau. Chấm trên mutant mới thấy khác, đó là cổng 4.")], tu=14.5, h_max=0.62)
     return s, []
 
 
 def a_aplus(prs, phan, ws, n, D):
-    """Slide 2 của Thuỳ Anh (PR #171), dựng theo mẫu chung; thêm ba việc công cụ cần (slide 4) và phạm vi của mẫu."""
+    """Slide 2 của Thuỳ Anh (PR #171), dựng theo mẫu chung; dòng cuối là bản Hoàng sửa tay 20/12. Chú thích ở chân slide gốc chuyển sang ghi chú."""
     s, c = mo_w3(prs, phan, ws, n, D, "Kết quả RQ4: chưa phát hiện khác biệt giữa A+ và A")
-    hoi, a, kc_a, pa_a, ap, kc_p, pa_p, dn, vi_sao, ly_do, nghia, gh = c
+    hoi, a, kc_a, pa_a, ap, kc_p, pa_p, dn, vi_sao, ly_do, nghia, _ = c
     dau_muc(s, X0, Y0 - 0.04, X1 - X0, hoi)
     gap, y, h = 0.18, Y0 + 0.34, 1.12
     w = (X1 - X0 - gap) / 2
@@ -1412,11 +1413,8 @@ def a_aplus(prs, phan, ws, n, D):
     hl = cao(paras, 14.5, X1 - X0)
     hop(s, X0, y, X1 - X0, hl, paras, 14.5, ten="Vì sao chưa phát hiện")
     y = thanh(s, y + hl + 0.1, [P(dam_dau(nghia))], tu=14.5, h_max=0.75)
-    viec = [x for x in chu_w3(D, 4) if not re.fullmatch(r"\d", x)][2:8:2]  # ba việc, bỏ dòng lý do
-    viec = [v[0].lower() + v[1:] for v in viec]
-    thanh(s, y + 0.12, [P(f"**Để đặc tả UT có ích, công cụ cần:** {viec[0]}; {viec[1]}; {viec[2]}, ví dụ bằng luật gợi ý UTQ-01 (slide {so_pl('utq01')}).")],
-          "xam", tu=14, h_max=0.85, ten="Ba việc")
-    chan(s, f"{gh} Mẫu {D['so']['n_aplus']} chọn phân tầng theo kết quả A lượt 1, không đại diện cho {D['so']['n_e1']} instance.", y=6.3, h=0.54)
+    thanh(s, y + 0.16, [P("**Ý nghĩa cho bộ phận:** công cụ cần có template ca biên và ca lỗi mới, kiểm đúng đối tượng của kịch bản, và cho test qua bộ "
+                          "kiểm chứng.")], "xam", tu=14.5, h_max=0.85, ten="Ý nghĩa cho bộ phận")
     return s, []
 
 
@@ -1432,8 +1430,8 @@ def bg09(prs, phan, ws, n, D):
     the(s, X0, Y0 + 3.46, 5.25, 0.9, sl, vua(sl, 5.25 - 2 * LE, 0.9 - 2 * LE_D, 13, 11), "xam", MSO_ANCHOR.MIDDLE, ten="Sinh lại", sau=0.1)
     ba_the(s, [(f"{d['kcn_c']} → {d['kcn_g']}/{d['n_bg09']}", "KC_ngoài +23,68 điểm, KTC 95% [+11,11; +36,84]; hoán dấu theo 13 cụm, p = 0,0156"),
                ("9 cặp hơn, 0 kém, 29 như cũ", "Cả hai dự án cùng tăng: 7 → 12/20 và 8 → 12/18"),
-               (f"Đổi lại: token tăng ít nhất khoảng {d['token']}%", f"Sinh và sửa: {cp['control']['trieu']} → {cp['gates']['trieu']} triệu, thiếu log một phiên. Chưa gồm token "
-                "công cụ BA dùng chung và thời gian chạy cổng")], h=[1.34, 1.2, 1.54])
+               (f"Đổi lại: token tăng ít nhất khoảng {d['token']}%", f"Sinh và sửa: {cp['control']['trieu']} → {cp['gates']['trieu']} triệu.\n"
+                r"\*\* thiếu log một phiên. Chưa gồm token công cụ BA dùng chung và thời gian chạy cổng")], h=[1.34, 1.2, 1.54])
     thanh(s, Y0 + 4.48, [P("**Hai nhánh cùng đặc tả UT:** đây là kết quả chung của cổng, phản hồi và sửa. Còn 14/38 test chưa đạt KC_ngoài, 12 trong đó cổng 4 "
                           "không cảnh báo. 1 trong 9 test tốt hơn bị đánh giá là lệch kịch bản.")], tu=14, h_max=0.8)
     chan_kc(s, f"Pass, token: mô tả. Tách từng cổng: slide {so_pl('tach_cong')}; chi phí: slide {so_pl('chi_phi')}.",
@@ -1446,14 +1444,14 @@ def bon_tra_loi(prs, phan, ws, n, D):
     ne = ne_loi()
     s = slide_moi(prs, "1_Section Header", "Kết quả theo câu hỏi nghiên cứu", phan, ws)
     o = [
-        ("RQ1", "mô tả", d["rq1"], "lượt trượt đã phân loại hỏng ở khâu nối với API và framework. 11 lượt trượt của A+ lượt 2 chưa phân loại."),
+        ("RQ1", "mô tả", d["rq1"], "lượt trượt đã phân loại hỏng ở khâu nối với API và framework.\n→ Cổng 1 kiểm tra checklist UT"),
         ("RQ2", "theo giao thức", f"{d['pass1_a']} → {d['pass1_b']}",
-         f"Pass/{d['n_e1']} khi thấy code và chạy được test (lượt 2: {d['pass2_a']} → {d['pass2_b']}); KC có dấu hiệu tăng. Lợi ích gắn với việc chạy được test (sơ bộ).\n"
-         f"“Kịch bản là chuẩn”: bắt lỗi {d['m1_o']} → {d['m1_p']}/{d['n_y1']}; test đạt mà bỏ sót lỗi {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}."),
+         f"Pass/{d['n_e1']} khi thấy code và chạy được test (lượt 2: {d['pass2_a']} → {d['pass2_b']}); KC có dấu hiệu tăng. Lợi ích gắn với việc chạy được test.\n"
+         f"Thêm “Kịch bản là chuẩn”: bắt lỗi {d['m1_o']} → {d['m1_p']}/{d['n_y1']}; test đạt mà bỏ sót lỗi {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}."),
         ("RQ3", "mô tả", "54–58%", "test đã đạt là đạt KC. Mutant sống chủ yếu vì test không chạy tới."),
         ("RQ4", "theo giao thức", f"{d['kcn_c']} → {d['kcn_g']}",
          f"KC_ngoài/{d['n_bg09']} khi cùng đặc tả UT, thêm cổng và sửa (p = {d['p_bg09']}); token sinh và sửa tăng ít nhất khoảng {d['token']}%.\n"
-         "Đặc tả UT: chưa phát hiện khác biệt (mô tả)."),
+         "Đặc tả UT: chưa phát hiện khác biệt."),
     ]
     w, h, gx, gap = 4.41, 2.02, 0.18, 0.14
     doan = [[P([(rq + "   ", {"b": True, "c": RED}), (so, {"b": True})], k=1.6)] + [P(c) for c in cau.split("\n")] for rq, _, so, cau in o]
@@ -1465,7 +1463,7 @@ def bon_tra_loi(prs, phan, ws, n, D):
         wn = rong(loai, 12, False, False) + 0.35
         vien_thuoc(s, x + w - wn - 0.12, y + 0.13, wn, 0.3, [P(loai)], 12, ten=f"Loại bằng chứng {rq}")
     thanh(s, Y0 + 2 * h + gap + 0.14, [P("Rút ra", b=True, k=0.82), P(
-        "Chạy đạt chưa đủ để tin test. Chỉ thấy code hay sinh lại chưa giúp thêm; chạy, nhận phản hồi rồi sửa mới giúp. Qua cổng vẫn chưa phải bảo đảm.", b=True)],
+        "Chạy đạt chưa đủ để tin test. Chỉ thấy code hay sinh lại chưa giúp thêm; chạy, nhận phản hồi rồi sửa mới giúp. Qua cổng và các vòng lặp phản hồi giúp test tốt hơn.", b=True)],
         "do", 15.5, h_max=1.0)
     chan_kc(s, f"Một model, hai dự án mã nguồn mở; mutant chưa phải lỗi thật. “Chỉ thấy code”: sơ bộ; “sinh lại” và {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}: tính sau khi xem số.")
     return s, []
@@ -1567,12 +1565,12 @@ def ke_hoach(prs, phan, ws, n, D):
     d = D["so"]
     s = slide_moi(prs, "1_Section Header", "Giới hạn và kế hoạch tiếp theo", phan, ws)
     w1, w2 = 4.15, 4.4
-    dau_muc(s, X0, Y0 - 0.06, w1, "Giới hạn hiện tại"); dau_muc(s, X1 - w2, Y0 - 0.06, w2, "Việc tiếp theo (chưa làm)")
-    o = [("RQ2: “thấy code” và “chạy được test” đổi cùng lúc", f"Thí nghiệm 2×2 với runner kín, đủ bốn ô, viết giao thức trước (slide {so_pl('hai_nhan_hai')})"),
-         ("RQ4: cổng 2, cổng 4 và sửa chỉ có kết quả chung", f"Năm nhánh cùng trần token: không cổng, sinh nhiều lần, từng cổng, cả hai (slide {so_pl('tach_cong')})"),
-         ("KC dựa trên mutant, chưa phải lỗi thật", f"Đo trên lỗi có bản sửa thật, như kiểu {so_tl('SWT-Bench')}, và trên dự án chưa dùng"),
+    dau_muc(s, X0, Y0 - 0.06, w1, "Giới hạn hiện tại"); dau_muc(s, X1 - w2, Y0 - 0.06, w2, "Kế hoạch phát triển")
+    o = [("RQ2: “thấy code” và “chạy được test” đổi cùng lúc", "Thí nghiệm 2×2 với runner kín, đủ bốn ô. Đánh giá rõ hơn việc chạy được code tách hẳn với nhìn code"),
+         ("RQ4: cổng 2, cổng 4 và sửa chỉ có kết quả chung", "Năm nhánh cùng trần token: không cổng, sinh nhiều lần, từng cổng, cả hai. Bao nhiêu vòng lặp thì test ngừng tốt lên"),
+         ("KC dựa trên mutant, chưa phải lỗi thật", f"Đo trên lỗi có bản sửa thật, như kiểu {so_tl('SWT-Bench')}, và trên nhiều dự án khác"),
          ("Một model, hai dự án; nhãn do AI đề xuất, người trong nhóm duyệt", "Chạy lại với model khác; hai người ngoài nhóm mã hoá mù, đo κ trước khi thống nhất"),
-         ("Bộ phận: một người chấm phiếu, cũng là người phát triển công cụ", "Chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu; đo thời gian review")]
+         ("Bộ phận: người chấm phiếu cũng là người phát triển công cụ", "Chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu; đo thời gian review")]
     h, gap = 0.98, 0.1
     s1_, s2_ = (min(vua([P(x[k])], w - 2 * LE, h - 2 * LE_D, 14.5, 12) for x in o) for k, w in ((0, w1), (1, w2)))
     for i, (a, b_) in enumerate(o):
@@ -2202,13 +2200,19 @@ def main():
             else:
                 noi, tu, them = khung_[ham]
             giay = len(noi.split()) / 3.3
-            theo[ws] += giay
+            if ham in AN:
+                s._element.set("show", "0")
+            else:
+                theo[ws] += giay
             ghi_chu = f"[Thời lượng gợi ý: {max(5, round(giay / 5) * 5)} giây]\n\n{noi}"
             if tu:
                 ghi_chu += f"\n\n[Soạn lại từ {tu} {goi(ws)} đọc lại trước khi trình bày.]"
-            if i + 1 < len(THU_TU):
-                ws2 = THU_TU[i + 1][1]
-                ghi_chu += f"\n\n[Tiếp theo: slide {i + 2}, {'cùng người nói' if ws2 == ws else NGUOI[ws2]}]"
+            sau = next((k for k in range(i + 1, len(THU_TU)) if THU_TU[k][2] not in AN), None)
+            if ham in AN:
+                ghi_chu = "Slide ẩn, không trình chiếu; mở khi được hỏi.\n\n" + ghi_chu
+            elif sau:
+                ws2 = THU_TU[sau][1]
+                ghi_chu += f"\n\n[Tiếp theo: slide {sau + 1}, {'cùng người nói' if ws2 == ws else NGUOI[ws2]}]"
             if i == 0:
                 ghi_chu += "\n\n" + CHUAN_BI + (f"\n- Slide {', '.join(str(so_slide(h)) for h in sorted(CO_BB, key=so_slide))} đang giả định đã có "
                                                 "biên bản ký ở mức cao nhất: đối chiếu với bản ký thật trước." if gia_dinh else "")
@@ -2231,9 +2235,11 @@ def main():
     prs = Presentation(str(OUT))
     loi = kiem(prs, D)
     co_nhac = any("KIỂM TRƯỚC KHI TRÌNH BÀY" in s.notes_slide.notes_text_frame.text for s in prs.slides if s.has_notes_slide)
+    if [i for i, s in enumerate(prs.slides, 1) if s._element.get("show") == "0"] != sorted(so_slide(h) for h in AN):
+        loi.append("slide ẩn khác danh sách AN")
     if co_nhac != gia_dinh:
         loi.append("slide chưa ghép lại sau khi sửa bien_ban.json")
-    print("\n".join(loi) if loi else f"Kiểm đạt: {len(prs.slides)} slide ({len(THU_TU)} trình bày), số có nguồn, slide chép nguyên đủ chữ, "
+    print("\n".join(loi) if loi else f"Kiểm đạt: {len(prs.slides)} slide ({len(THU_TU) - len(AN)} trình bày, {len(AN)} ẩn), số có nguồn, slide chép nguyên đủ chữ, "
                                      "không có tên riêng.")
     if gia_dinh:
         print(f"LƯU Ý: biên bản của bộ phận còn là GIẢ ĐỊNH (slide {', '.join(str(so_slide(h)) for h in sorted(CO_BB, key=so_slide))}).")

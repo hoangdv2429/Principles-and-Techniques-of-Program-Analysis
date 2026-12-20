@@ -1,8 +1,8 @@
 # Slide bảo vệ ghép của cả nhóm (BG-19)
 
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026, ghép lại 20/12/2026.
-- **Sản phẩm:** `slide_bao_ve.pptx`, 53 slide: 29 slide trình bày, 4 slide tài liệu tham khảo, 20 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 20 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
-- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 53 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12, rồi soát lại từng câu hỏi nghiên cứu với bằng chứng và xếp lại để nối tiếp từ M2, và ghép bốn slide mới của Thuỳ Anh (tối 20/12): `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
+- **Sản phẩm:** `slide_bao_ve.pptx`, 53 slide: 28 slide trình bày, 1 slide ẩn (25), 4 slide tài liệu tham khảo, 20 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 20 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
+- **Trạng thái:** Hoàng đã soát tay và sửa (tối 20/12), các chỗ sửa đã đưa vào script. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 53 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12, rồi soát lại từng câu hỏi nghiên cứu với bằng chứng và xếp lại để nối tiếp từ M2, và ghép bốn slide mới của Thuỳ Anh (tối 20/12): `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
 
 ## Biên bản của bộ phận
 
@@ -33,11 +33,11 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 | 14 Cải tiến so với Req2Test-Bench gốc | 14 | Hoàng | dựng thành hình; bảng đầy đủ ở slide 47 |
 | 17 Kết quả E1 (biểu đồ và ba thẻ) | 15, 16, 17: RQ1, RQ2, RQ3 | Hiền, Việt, Duy | slide 3 của Hiền, slide 1 của Việt, slide 3 của Duy |
 | (chưa có; ca đã nêu ở slide 29 của M2) | 18 Một ca cụ thể: test chạy đạt mà vẫn bỏ sót lỗi | Duy | `ca_sot_loi.json` |
-| 19 Pilot E1+ | 19, 20: RQ4, đặc tả UT | Thuỳ Anh | slide 1, 2 của Thuỳ Anh (PR #171); ba việc công cụ cần (slide 4) rút thành một thanh ở slide 20; slide 3 (UTQ-01) ở phụ lục 38 |
+| 19 Pilot E1+ | 19, 20: RQ4, đặc tả UT | Thuỳ Anh | slide 1, 2 của Thuỳ Anh (PR #171); slide 4 ở phụ lục 39; slide 3 (UTQ-01) ở phụ lục 38 |
 | (chưa có) | 21 BG-09 | Việt | slide 2 của Việt |
 | (chưa có) | 22, 23 DevBench, đánh giá của bộ phận | Hào | slide 3, 4 của Hào, nguyên chữ |
 | 18 Kết quả theo câu hỏi nghiên cứu | 24 | Hoàng | `data.json` |
-| 20 Đối chiếu yêu cầu M1 | 25 | Hoàng | `data.json`, `bien_ban.json` |
+| 20 Đối chiếu yêu cầu M1 | 25 (ẩn) | Hoàng | `data.json`, `bien_ban.json` |
 | 21 Đóng góp và triết lý khoa học | 26 | Hiền | bảng 3.2 của Duy, slide 2 của Hiền |
 | (chưa có) | 27 Đóng góp cho bộ phận và biên bản | Hoàng | chương 8.5, `bien_ban.json` |
 | 22 Kế hoạch tới M2 | 28 Giới hạn và kế hoạch tiếp theo | Hoàng | chương 8.3, 8.4; mỗi giới hạn đi với một việc tiếp theo |
@@ -78,7 +78,7 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 
 - Cả sáu script có `--check`. `ghep_slide.py --check` kiểm: số từ hai chữ số trở lên trên slide chính và slide 41 đến 51 phải có trong nguồn đã ghi, slide chép nguyên đủ từng từ, số trong biểu đồ khớp, không có tên riêng (quy tắc 9), và bài của các bạn chưa đổi sau lần ghép. Nó không kiểm được ý của câu chữ đã rút gọn.
 - Bạn nào sửa slide hay lời nói thì sửa ở thư mục của mình. Nếu slide đó đã rút gọn thì sửa cả hàm tương ứng trong `ghep_slide.py`, rồi ghép lại; không sửa tay file pptx.
-- Đổi thứ tự hay người nói: sửa `THU_TU` trong `ghep_slide.py`.
+- Đổi thứ tự hay người nói: sửa `THU_TU` trong `ghep_slide.py`. Ẩn hay hiện một slide: sửa `AN`. PDF bỏ qua slide ẩn nên có 52 trang; số in trên slide vẫn là số của file pptx.
 
 ## Còn chờ
 
