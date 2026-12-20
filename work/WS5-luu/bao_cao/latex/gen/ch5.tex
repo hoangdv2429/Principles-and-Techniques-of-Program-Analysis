@@ -110,7 +110,7 @@ Pilot (13) & \textbf{A+} & \textbf{7/13 = 53,8\%} & \textbf{3/13 = 23,1\%} \\
 
 Pass của A+ bằng A trên cả hai lô (mẫu vừa: 1 instance A+ đạt mà A lượt 1 trượt, 1 instance ngược lại) và vẫn thấp hơn B khoảng 11 điểm. So sánh KillComplete giữa A và A+ để ở chương 6.
 
-A+ có \textbf{14 lượt trượt} (pilot 6, mẫu vừa 8), cả 14 đều hỏng ở \textbf{khâu nối/gọi API}, không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
+A+ có \textbf{14 lượt trượt đã phân loại} (pilot 6, mẫu vừa lượt 1: 8; 11 lượt trượt của mẫu vừa lượt 2 chưa phân loại), cả 14 đều hỏng ở \textbf{khâu nối/gọi API}, không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
 
 \begin{itemize}
 \tightlist
@@ -122,11 +122,11 @@ A+ có \textbf{14 lượt trượt} (pilot 6, mẫu vừa 8), cả 14 đều h�
   \textbf{Setter boolean với \texttt{false} vẫn thêm tham số (1 ca, algorand-sdk).}
 \end{itemize}
 
-\textbf{Trên thang kết quả} (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), cả 14 lượt A+ trượt đều dừng ở khâu \textbf{nối}; không lượt nào dừng ở sinh, biên dịch, thực thi hay oracle.
+\textbf{Trên thang kết quả} (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), cả 14 lượt A+ trượt đã phân loại đều dừng ở khâu \textbf{nối}; không lượt nào dừng ở sinh, biên dịch, thực thi hay oracle.
 
 \textbf{Vì sao đặc tả UT chi tiết hơn mà test vẫn hỏng ở khâu nối.} Đặc tả UT mô tả \emph{hành vi cần kiểm} (đầu vào, kỳ vọng) chứ không nói \emph{cách gọi framework}: trong 415 ca UT không ca nào nhắc tới \texttt{context} của behave hay \texttt{getRequestUrl()} (tìm từ khoá trên \texttt{input}, \texttt{expected}, \texttt{steps}, \texttt{precondition}); chữ ``execute'' chỉ xuất hiện như động từ chung ở bước (``Execute \ldots{} processing''), không nói thứ tự gọi API của SDK. Kết quả mã hoá 415 ca UT (chương 6) cho thấy 296/415 ca (71,3\%) chỉ lặp lại Examples của kịch bản, tức không thêm thông tin mà agent chưa có. Ở hai feature \texttt{*\_\allowbreak{}paths} của algorand-sdk, đặc tả UT còn kiểm lệch đối tượng (kịch bản kiểm đường dẫn URL, ca UT kiểm nội dung trả về), nên không giúp agent kiểm đường dẫn đúng cách; hai lượt trượt ở mẫu vừa nằm đúng ở hai feature loại này.
 
-\textbf{Đọc kết quả.} Thêm đặc tả UT không đổi được nút chặn của RQ1: với A+ cũng như A và B, lỗi đầu tiên là nối test vào framework/API (14/14). Điều giúp được ở khâu này là cho agent thấy code hoặc cho chạy thử test (nhánh B, cổng 2), không phải mô tả hành vi chi tiết hơn.
+\textbf{Đọc kết quả.} Thêm đặc tả UT không đổi được nút chặn của RQ1: với A+ cũng như A và B, lỗi đầu tiên là nối test vào framework/API (14/14 lượt trượt đã phân loại). Điều giúp được ở khâu này là cho agent thấy code hoặc cho chạy thử test (nhánh B, cổng 2), không phải mô tả hành vi chi tiết hơn.
 
 \textbf{Nguồn số.} Script tính lại của nhóm (phụ lục nguồn dữ liệu) khớp bản rà soát A+; khâu hỏng lấy từ bảng phân loại 73 trường hợp (Hiền phân loại, Thuỳ Anh rà soát, đồng ý 73/73). Loại bằng chứng: Pass và khâu hỏng là \emph{mô tả}; A+ chạy khác máy, tài khoản, ngày so với A.
 
