@@ -122,7 +122,7 @@ async function icon(Comp, color) {
     const cards = [
       [`${avg(D.kc_avg_A)} = ${avg(D.kc_avg_P)}`, `KC trung bình 2 lượt bằng nhau; Pass: A ${avg(D.pass_avg_A)}, A+ ${avg(D.pass_avg_P)}`],
       [`${D.flip_A} và ${D.flip_P}`, "số instance đổi kết quả khi chỉ chạy lại A, A+: chênh A+ so với A nằm trong mức này"],
-      [`${D.aplus_fail_noi}/${D.aplus_fail}`, "lượt A+ trượt đều hỏng ở khâu nối test vào framework (RQ1)"],
+      [`${D.aplus_fail_noi}/${D.aplus_fail}`, `lượt A+ trượt đã phân loại đều hỏng ở khâu nối (${D.aplus_fail_r2_chua_pl} lượt trượt ở lượt 2 chưa phân loại)`],
     ];
     cards.forEach(([big, small], i) => {
       const y = 1.2 + i * 1.2;
@@ -141,7 +141,7 @@ async function icon(Comp, color) {
     const s = pres.addSlide({ masterName: "NOI_DUNG", sectionTitle: "Phần Thuỳ Anh" });
     s.addText("Để đặc tả UT có ích, công cụ cần làm thêm ba việc", { placeholder: "title" });
     const items = [
-      [FaPlusCircle, HEX.accent3, "Viết ca biên, ca lỗi mới", `Hiện chỉ ${D.labels.ca_bien}/${D.n_cases} ca biên mới, 0 ca lỗi mới; còn lại chép lại ví dụ.`],
+      [FaPlusCircle, HEX.accent3, "Viết ca biên, ca lỗi mới", `Chỉ ${D.labels.ca_bien}/${D.n_cases} ca biên mới, ${D.labels.ca_loi} ca lỗi mới; ${D.n_cases - D.labels.ca_bien} ca còn lại: ${D.labels.lap_examples} chép ví dụ, ${D.labels.khong_kiem_duoc} không kiểm được, ${D.labels.mau_thuan} trái kịch bản.`],
       [FaBullseye, HEX.accent2, "Kiểm đúng đối tượng", `${D.lech_doi_tuong} ca kiểm nội dung trả về trong khi kịch bản kiểm đường dẫn URL.`],
       [FaShieldAlt, HEX.dk2, "Kiểm tra trước khi dùng", "Cho test qua bộ kiểm chứng (chạy thử, chấm bằng mutant) trước khi tin."],
     ];
