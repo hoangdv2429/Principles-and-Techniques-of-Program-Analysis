@@ -1,0 +1,245 @@
+{
+ "e1": [
+  {
+   "luot": 1,
+   "chi_so": "Pass",
+   "a": 158,
+   "b": 173,
+   "chi_a": 0,
+   "chi_b": 15,
+   "hieu": 8.3,
+   "ktc": [
+    3.5,
+    13.9
+   ],
+   "mcnemar": 6.103515625e-05,
+   "hoan_dau_cum": 0.001953125,
+   "cum": 80,
+   "cum_khac_0": 10,
+   "cach": "chính xác"
+  },
+  {
+   "luot": 1,
+   "chi_so": "KC",
+   "a": 86,
+   "b": 94,
+   "chi_a": 5,
+   "chi_b": 13,
+   "hieu": 4.4,
+   "ktc": [
+    -1.1,
+    10.9
+   ],
+   "mcnemar": 0.09625244140625,
+   "hoan_dau_cum": 0.2333984375,
+   "cum": 80,
+   "cum_khac_0": 11,
+   "cach": "chính xác"
+  },
+  {
+   "luot": 2,
+   "chi_so": "Pass",
+   "a": 159,
+   "b": 171,
+   "chi_a": 0,
+   "chi_b": 12,
+   "hieu": 6.7,
+   "ktc": [
+    2.7,
+    11.4
+   ],
+   "mcnemar": 0.00048828125,
+   "hoan_dau_cum": 0.0078125,
+   "cum": 80,
+   "cum_khac_0": 8,
+   "cach": "chính xác"
+  },
+  {
+   "luot": 2,
+   "chi_so": "KC",
+   "a": 90,
+   "b": 99,
+   "chi_a": 5,
+   "chi_b": 14,
+   "hieu": 5.0,
+   "ktc": [
+    1.0,
+    9.6
+   ],
+   "mcnemar": 0.063568115234375,
+   "hoan_dau_cum": 0.046875,
+   "cum": 80,
+   "cum_khac_0": 11,
+   "cach": "chính xác"
+  }
+ ],
+ "kc": {
+  "python-docx": {
+   "n": 123,
+   "nho_nhat": 17,
+   "trung_vi": 117,
+   "lon_nhat": 286
+  },
+  "algorand-sdk": {
+   "n": 57,
+   "nho_nhat": 14,
+   "trung_vi": 54,
+   "lon_nhat": 588
+  },
+  "gộp": {
+   "n": 180,
+   "nho_nhat": 14,
+   "trung_vi": 112.0,
+   "lon_nhat": 588
+  },
+  "luot1": {
+   "luot_cham": 360,
+   "instance_bi_loai": 0,
+   "cap_bi_bo": 0,
+   "truot_tinh_0": 29
+  },
+  "luot2": {
+   "luot_cham": 360,
+   "instance_bi_loai": 0,
+   "cap_bi_bo": 0,
+   "truot_tinh_0": 30
+  }
+ },
+ "phan_bo": [
+  {
+   "cot": "Lượt 1 · A",
+   "dat_kc": 86,
+   "dat_sot": 72,
+   "truot": 22
+  },
+  {
+   "cot": "Lượt 1 · B",
+   "dat_kc": 94,
+   "dat_sot": 79,
+   "truot": 7
+  },
+  {
+   "cot": "Lượt 2 · A",
+   "dat_kc": 90,
+   "dat_sot": 69,
+   "truot": 21
+  },
+  {
+   "cot": "Lượt 2 · B",
+   "dat_kc": 99,
+   "dat_sot": 72,
+   "truot": 9
+  }
+ ],
+ "mutant_song_algorand": [
+  887,
+  1309
+ ],
+ "holm_6": {
+  "e1 lượt 1 Pass": 0.0003662109375,
+  "e1 lượt 2 Pass": 0.00244140625,
+  "kịch bản là chuẩn": 0.0028,
+  "xác nhận": 0.046875,
+  "e1 lượt 2 KC": 0.12713623046875,
+  "e1 lượt 1 KC": 0.12713623046875
+ },
+ "hien": {
+  "Pass1": {
+   "hieu": "+8,3",
+   "ktc": "[+3,5; +13,9]",
+   "lech": "0 / 15",
+   "p": "< 0,001",
+   "holm": "< 0,001",
+   "cum": "0,002",
+   "cum_khac_0": "10"
+  },
+  "KC1": {
+   "hieu": "+4,4",
+   "ktc": "[−1,1; +10,9]",
+   "lech": "5 / 13",
+   "p": "0,096",
+   "holm": "0,127",
+   "cum": "0,233",
+   "cum_khac_0": "11"
+  },
+  "Pass2": {
+   "hieu": "+6,7",
+   "ktc": "[+2,7; +11,4]",
+   "lech": "0 / 12",
+   "p": "< 0,001",
+   "holm": "0,002",
+   "cum": "0,008",
+   "cum_khac_0": "8"
+  },
+  "KC2": {
+   "hieu": "+5,0",
+   "ktc": "[+1,0; +9,6]",
+   "lech": "5 / 14",
+   "p": "0,064",
+   "holm": "0,127",
+   "cum": "0,047",
+   "cum_khac_0": "11"
+  },
+  "y1": {
+   "holm": "0,003"
+  },
+  "xn": {
+   "holm": "0,047"
+  }
+ },
+ "xac_nhan": {
+  "pool_chon": 40,
+  "pool_nho_nhat": 15,
+  "pool_trung_vi": 73.0,
+  "pool_lon_nhat": 238,
+  "luot_cham": 76,
+  "instance_bi_loai": 0,
+  "cap_bi_bo": 0
+ },
+ "chi_phi": {
+  "control": {
+   "phien": 38,
+   "thieu_token": 0,
+   "token": 5539572,
+   "trieu": "5,54",
+   "phut": "34,0"
+  },
+  "control initial": {
+   "phien": 38,
+   "thieu_token": 0,
+   "token": 5539572,
+   "trieu": "5,54",
+   "phut": "34,0"
+  },
+  "gates": {
+   "phien": 60,
+   "thieu_token": 1,
+   "token": 9026788,
+   "trieu": "9,03",
+   "phut": "60,3"
+  },
+  "gates g2": {
+   "phien": 6,
+   "thieu_token": 0,
+   "token": 768808,
+   "trieu": "0,77",
+   "phut": "6,7"
+  },
+  "gates g4": {
+   "phien": 15,
+   "thieu_token": 0,
+   "token": 2366039,
+   "trieu": "2,37",
+   "phut": "17,1"
+  },
+  "gates initial": {
+   "phien": 39,
+   "thieu_token": 1,
+   "token": 5891941,
+   "trieu": "5,89",
+   "phut": "36,4"
+  },
+  "hai lần sinh, triệu token": "11,43",
+  "tăng token tối thiểu, %": 63
+ }
+}

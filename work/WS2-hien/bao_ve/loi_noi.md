@@ -14,7 +14,7 @@ Người làm: Nguyễn Thị Thu Hiền · Ngày: 15/12/2026 · Ba slide, kho�
 
 ## Slide 2 · Ba nguyên tắc phương pháp luận (~35 giây)
 
-> Nguyên tắc thứ nhất là hậu thực chứng: mọi phép đo đều có sai số, nên nhóm đối chứng cặp trên cùng instance, đổi một biến, và lặp lại để đo mức dao động. Khi từng lượt chưa đạt ngưỡng, nhóm viết "chưa phát hiện được", không viết "không có tác dụng".
+> Nguyên tắc thứ nhất là hậu thực chứng: mọi phép đo đều có sai số, nên nhóm đối chứng cặp trên cùng instance, mỗi lần đổi một điều kiện, có thể gồm nhiều yếu tố như ở E1, và lặp lại để đo mức dao động. Khi từng lượt chưa đạt ngưỡng, nhóm viết "chưa phát hiện được", không viết "không có tác dụng".
 >
 > Nguyên tắc thứ hai là giả thuyết phải bác bỏ được. Giao thức BG-09 ghi trước điều kiện p nhỏ hơn 0,05 và hiệu dương. Ngược lại, phép so A+ với mức dao động được định nghĩa sau khi xem số, nên chỉ là phân tích thăm dò, không phải điều kiện viết trước.
 >

@@ -1,0 +1,55 @@
+% Hình AS-IS dàn lại hai hàng cho slide, cỡ chữ thật 14/12,5 pt khi đặt rộng đúng khổ.
+% Nội dung (khối, mũi tên, chữ) lấy nguyên từ work/WS5-luu/hien_trang/as_is.tikz của Lưu; chỉ đổi vị trí và cỡ.
+\begin{tikzpicture}[
+  font=\fontsize{14}{16.5}\selectfont, color=ink,
+  doc/.style={draw=forest, fill=mint, rounded corners=3pt, line width=1pt,
+              minimum width=3.9cm, minimum height=1.75cm, align=center},
+  ext/.style={doc, draw=slate, fill=white},
+  rev/.style={diamond, draw=forest, fill=white, line width=1pt, aspect=1.35, inner sep=1pt, align=center,
+              font=\fontsize{13}{15}\selectfont},
+  go/.style={-{Stealth[length=3mm]}, line width=1.2pt, draw=ink},
+  back/.style={-{Stealth[length=2.6mm]}, dashed, draw=slate, line width=1pt},
+  lbl/.style={font=\fontsize{12.5}{14.5}\selectfont, text=slate, fill=white, inner sep=1.5pt},
+]
+% Hàng 1
+\node[ext] (RF)  at (0,0)     {RF\\yêu cầu\\khách hàng};
+\node[doc] (BRD) at (5.0,0)   {BRD / SRS};
+\node[rev] (R1)  at (9.35,0)   {Review};
+\node[doc] (BD)  at (14.0,0)  {BD\\thiết kế cơ bản};
+\node[rev] (R2)  at (18.85,0)  {Review};
+% Hàng 2
+\node[doc] (DD)  at (0,-4.75)    {DD +\\đặc tả UT};
+\node[rev] (R3)  at (4.75,-4.75)  {Review};
+\node[ext] (UT)  at (13.0,-4.75) {UT code\\người làm\\kết hợp AI};
+\node[rev, draw=slate] (R4) at (18.1,-4.75) {Review\\UT code};
+\node[anchor=north, font=\fontsize{12.5}{14.5}\selectfont, text=slate, align=center] at ([yshift=-1mm]R4.south)
+  {dev bước DD, tester, TL, khách hàng};
+
+\draw[go] (RF) -- (BRD);
+\draw[go] (BRD) -- (R1);
+\draw[go] (R1) -- node[lbl, above=2pt] {đạt} (BD);
+\draw[go] (BD) -- (R2);
+\draw[go] (R2.south) -- ++(0,-2.0) -| node[lbl, pos=0.12, below=2pt] {đạt} (DD.north);
+\draw[go] (DD) -- (R3);
+\draw[go] (R3) -- (UT);
+\node[lbl, anchor=south] at (6.95,-4.65) {đạt};
+\draw[go] (UT) -- (R4);
+
+% trả lại bước vừa làm
+\draw[back] (R1.south) to[out=-115, in=-60, looseness=0.9] node[lbl, above=2pt, pos=0.5] {trả lại} ([xshift=6mm]BRD.south);
+\draw[back] (R2.240) to[out=-125, in=-50, looseness=0.9] ([xshift=8mm]BD.south);
+\draw[back] (R3.south) to[out=-115, in=-60, looseness=0.9] ([xshift=6mm]DD.south);
+
+% lùi xa hơn
+\draw[back] (R2.north) -- ++(0,0.55) -| node[lbl, pos=0.27, above=1pt] {hoặc lùi xa hơn, tuỳ mức ảnh hưởng} (BRD.north);
+\draw[white, line width=5pt] (4.75,-2.4) -- (4.75,-3.1);
+\draw[back] (R3.north) |- ([xshift=-9mm,yshift=-1.25cm]BD.south) -- ([xshift=-9mm]BD.south);
+
+% chỗ trống giữa đặc tả UT và UT code
+\coordinate (gap) at (8.9,-4.75);
+\fill[amber] (gap) circle (4pt);
+\node[draw=amber, fill=cream, line width=1.4pt, rounded corners=3pt, text=ink, align=center, inner sep=5pt,
+      font=\fontsize{14}{16.5}\selectfont] (note) at (8.9,-6.85)
+  {không có bước kiểm riêng đặc tả UT\\so với điều kiện nghiệm thu};
+\draw[amber, line width=1.4pt] (note.north) -- (gap);
+\end{tikzpicture}
