@@ -170,13 +170,13 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | BG-13 (#54) | Bản arXiv tiếng Anh, RQ4 phần đặc tả UT | **Xong** (#137, 17/12): `arxiv/rq4_ut_specs.md`, kiểm 35/35 số. Phần A+ của RQ1 nằm ở `work/WS2-hien/arxiv/rq1.md` (Hiền) |
 | #54 (Duy, 18/12) | Bỏ mã nội bộ và đường dẫn tệp khỏi thân `ch5_1.md` (5.1.5), `ch6.md`; rút gọn phần arXiv | **Xong** (#150, gộp 19/12): nguồn chuyển sang `bao_cao/phu_luc_nguon_ws3.md`; arXiv còn khoảng 800 từ (35/35 số khớp) |
 | #54 (anh Hoàng, 19/12) | Mục "Relation to the Original Req2Test-Bench Study" cho bài báo | **Xong** (#150, gộp 19/12): `arxiv/original_study.md`, 13/13 số khớp |
-| #50 (anh Hoàng, 17/12) | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths` | Bước 1 (kế hoạch) 19/12, chờ anh Hoàng duyệt; nhãn CN 20/12; kết quả T2 21/12 |
-| Kế hoạch nộp cuối (17/12) | Nghiệm thu công cụ trên máy sạch theo `INSTALL.md` | Chưa làm; hạn 12:00 CN 20/12. V1.0 (#133) và `INSTALL.md` (#146, #153) đã gộp |
+| #50 (anh Hoàng, 17/12) | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths` | Bước 1 (kế hoạch) **xong** (#155, anh Hoàng duyệt 20/12); bước 2 (nhãn) và bước 3 (chạy luật) cho bản cuối 23/12 |
+| Kế hoạch nộp cuối (17/12) | Nghiệm thu công cụ trên máy sạch | **Xong** (#157, gộp 20/12): `may_sach/`, 52/52 test, 3/3 kịch bản, đầu vào mới đúng dự kiến; máy chính chạy lại trên Linux ra cùng kết quả |
+| #54 soát chéo (anh Hoàng, 20/12) | Slide 2 và 3, `loi_noi.md`: ghi "14/14 lượt trượt **đã phân loại**" (6 chạy thử, 8 lượt 1; 11 lượt trượt của lượt 2 chưa phân loại); slide 3 ghi đủ 404 ca còn lại (296, 107, 1) | Xong 20/12, sửa cả `ch5_1.md` mục 5.1.3 và `ch6.md` dòng 16 cho cùng cách ghi; `make_data.py` đếm 11 lượt chưa phân loại. Lỡ hạn 16:40 nên vào bản cuối 23/12 |
 
 ## Việc chưa làm được
 
-- Nghiệm thu công cụ trên máy sạch theo `INSTALL.md` (3 kịch bản và một đầu vào mới, ghi chỗ vướng), hạn 12:00 CN 20/12.
-- Đo lại UTQ-01 trên 109 ca `*_paths`: bước 2 (nhãn) và bước 3 (chạy luật) chờ anh Hoàng duyệt kế hoạch.
+- Đo lại UTQ-01 trên 109 ca `*_paths`: bước 2 (nhãn) và bước 3 (chạy luật), cho bản cuối 23/12.
 
 ## Phần AI làm
 
