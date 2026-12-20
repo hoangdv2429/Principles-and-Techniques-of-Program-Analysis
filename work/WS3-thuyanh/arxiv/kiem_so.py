@@ -98,6 +98,19 @@ can += [("mẫu ngoài", f"We drew {n50} UT cases"),
         ("báo ngoài mẫu", f"The rule flagged {int(kb[1]) + int(kb[2])}/{n50} cases, and that flag was a false alarm"
                           if (int(kb[1]), int(kb[2])) == (0, 1) else "<kết quả ngoài mẫu đổi, sửa câu>")]
 
+# UTQ-01 trên 109 ca sinh lại của hai feature *_paths (bước 3)
+k9 = (W / "utq01/paths_109/ket_qua.md").read_text(encoding="utf-8")
+gop = k9.split("**Gộp hai feature**")[1].split("**v2algod")[0]
+gb = re.search(r"\| Luật báo \| (\d+) \| (\d+) \|", gop)
+gk = re.search(r"\| Luật không báo \| (\d+) \| (\d+) \|", gop)
+n109 = sum(map(int, gb.groups())) + sum(map(int, gk.groups()))
+kkd109 = int(gb[1]) + int(gk[1])
+can += [("109 ca", f"re-measured on the {n109} active cases"),
+        ("109 đều kkd", f"All {kkd109} are untestable" if kkd109 == n109 else "<không phải cả 109 ca kkd, sửa câu>"),
+        ("bắt 109", f"the rule catches {gb[1]}/{kkd109} with no false alarm" if gb[2] == "0" else "<có báo nhầm, sửa câu>"),
+        ("sót vì request", "missing one case whose steps mention a \"request\"" if int(gk[1]) == 1 and "`request`" in k9 else "<ca sót đổi, sửa câu>"),
+        ("trả lời 109", f"still catches {gb[1]}/{kkd109} on regenerated specifications")]
+
 thieu = [(t, s) for t, s in can if s not in text]
 for t, s in can:
     print(("OK   " if (t, s) not in thieu else "THIẾU"), t, "|", s)
