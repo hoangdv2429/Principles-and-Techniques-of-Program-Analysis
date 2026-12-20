@@ -8,7 +8,7 @@ Mọi số trong file này nằm trong phần "Bảng số" cuối file, do `don
 
 ## Bốn đóng góp
 
-### C1. Lợi ích của việc cho agent thấy code đến chủ yếu qua việc được chạy test: test nối đúng framework và API; thấy code mà không chạy test thì Pass bằng mức che code
+### C1. Khi agent thấy code và chạy được test, Pass tăng ở cả hai lượt, chủ yếu nhờ nối đúng framework và API; chưa tách được hai yếu tố. Thử sơ bộ: thấy code mà không chạy test thì Pass bằng mức che code
 
 Gắn với RQ1, RQ2. Nguồn: E1, E1r2, E1rep, phân tích ca.
 
