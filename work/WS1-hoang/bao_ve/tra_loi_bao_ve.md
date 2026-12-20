@@ -19,7 +19,7 @@ Vậy trên mẫu này, chỉ sinh thêm một lần không bù được phần 
 
 ## Câu 2. Cổng 2 chạy test trên code đúng trong sandbox. Khác gì cho agent thấy code (nhánh B)?
 
-**Trả lời.** Phần chạy sandbox của cổng 2 đúng là cho agent biết hành vi thật của code qua log lỗi. Nó trùng ý với C1: lợi ích đến từ việc được chạy test, chứ không từ việc đọc code. Kết quả phù hợp với C1, nhưng không phải một phép xác nhận riêng cho C1. Mục 7.4.2 đã ghi cổng 2 là một kênh lộ hành vi của code. Cái bộ kiểm chứng thêm ngoài C1 là:
+**Trả lời.** Phần chạy sandbox của cổng 2 đúng là cho agent biết hành vi thật của code qua log lỗi. Điều này phù hợp với gợi ý từ B-norun rằng việc chạy được test có vai trò. Nhưng A so với B đổi cả hai yếu tố cùng lúc, B-norun chỉ là thử sơ bộ, và lượt xác nhận đo chung hai cổng với bước sửa, nên nhóm chưa tách được phần của việc chạy test. Mục 7.4.2 đã ghi cổng 2 là một kênh lộ hành vi của code. Cái bộ kiểm chứng thêm ngoài C1 là:
 1. Cổng 2 kiểm cả 38 test, và chỉ 6 test phải **sửa**. Agent không được mở code để đọc.
 2. Cổng 4 chỉ ra **mutant còn sống**, điều mà chỉ chạy thử test không cho biết: 15 lượt sửa. Trong 9 cặp cải thiện, 5 cặp chỉ qua sửa cổng 4 và 4 cặp chỉ qua sửa cổng 2 (mô tả).
 3. Bộ cổng cho ra **báo cáo cho người review**, nhánh B thì không.

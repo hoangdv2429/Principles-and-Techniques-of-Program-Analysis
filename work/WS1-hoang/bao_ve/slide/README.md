@@ -1,8 +1,8 @@
 # Slide bảo vệ ghép của cả nhóm (BG-19)
 
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026, ghép lại 20/12/2026.
-- **Sản phẩm:** `slide_bao_ve.pptx`, 42 slide: 30 slide trình bày, 4 slide tài liệu tham khảo, 8 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 17 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
-- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 42 slide ngày 20/12. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
+- **Sản phẩm:** `slide_bao_ve.pptx`, 49 slide: 30 slide trình bày, 4 slide tài liệu tham khảo, 15 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 19 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
+- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 49 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12: `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
 
 ## Biên bản của bộ phận
 
@@ -30,7 +30,7 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 | 10 Khái niệm nền từ Chương 9 | 12 | Hiền | slide 10 lần 1 |
 | 11, 12 Ba bài báo gốc | 13, 14 | Hiền | slide 11, 12 lần 1, đổi theo RQ đã chốt 07/12 |
 | 13 Từ ba bài gốc đến hai benchmark | 15 Từ tài liệu đến bốn khoảng trống | Hiền | slide 1 của Hiền, chương 2 |
-| 14 Cải tiến so với Req2Test-Bench gốc | 16 | Hoàng | cột "Trạng thái" đổi thành "Kết quả" |
+| 14 Cải tiến so với Req2Test-Bench gốc | 16 | Hoàng | dựng thành hình; bảng đầy đủ ở slide 47 |
 | 17 Kết quả E1 (biểu đồ và ba thẻ) | 17, 18, 19: RQ1, RQ2, RQ3 | Hiền, Việt, Duy | slide 3 của Hiền, slide 1 của Việt, slide 3 của Duy |
 | 19 Pilot E1+ | 20, 21: RQ4, đặc tả UT | Thuỳ Anh | slide 1, 2 của Thuỳ Anh; slide 3 thành thanh "Ý nghĩa cho bộ phận" |
 | (chưa có) | 22 BG-09 | Việt | slide 2 của Việt |
@@ -39,8 +39,8 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 | 20 Đối chiếu yêu cầu M1 | 26 | Hoàng | `data.json`, `bien_ban.json` |
 | 21 Đóng góp và triết lý khoa học | 27 | Hiền | bảng 3.2 của Duy, slide 2 của Hiền |
 | (chưa có) | 28 Đóng góp cho bộ phận và biên bản | Hoàng | chương 8.5, `bien_ban.json` |
-| 22 Kế hoạch tới M2 | 29 Kế hoạch tiếp theo và giới hạn | Hoàng | chương 8.3, 8.4 |
-| 23 đến 32 Cảm ơn, tài liệu, phụ lục | 30 đến 42 | Hoàng | xem dưới |
+| 22 Kế hoạch tới M2 | 29 Giới hạn và kế hoạch tiếp theo | Hoàng | chương 8.3, 8.4; mỗi giới hạn đi với một việc tiếp theo |
+| 23 đến 32 Cảm ơn, tài liệu, phụ lục | 30 đến 49 | Hoàng | slide 41 đến 47: chi tiết phương pháp, dựng thêm ngày 20/12 |
 
 Bỏ hai slide của lần 1 vì không còn hợp: 15 "Công cụ đã chạy" (model và phiên bản nay ở chân slide 8) và 16 "Tiến độ thực nghiệm".
 
@@ -55,7 +55,8 @@ Bỏ hai slide của lần 1 vì không còn hợp: 15 "Công cụ đã chạy" 
 | Số | `data.json`, do `so_lieu.py` đọc `work/WS1-hoang/bao_cao/ch8_so.md` và đếm theo dự án từ `results/E1`, `results/E1r2`; số khác lấy từ slide và chương của từng bạn, ghi ở `NGUON_SO` trong `ghep_slide.py` |
 | Biên bản của bộ phận | `bien_ban.json` |
 | Hỏi đáp của Hoàng | `../tra_loi_bao_ve.md` |
-| Hình AS-IS, TO-BE | TikZ của Lưu và Hào; `ve_hinh.py` chỉ đổi màu và font |
+| Số thống kê, mẫu số, chi phí bổ sung | `thong_ke_them.json`, do `thong_ke_them.py` tính từ `results/E1`, `results/E1r2`, `work/WS6-viet/xac_nhan`, `work/WS1-hoang/bg09-may-chinh` |
+| Hình AS-IS, TO-BE | TikZ của Lưu và Hào, dàn lại hai hàng ở `hinh/*_slide.tikz`; `ve_hinh.py` báo lỗi nếu chữ khác bản gốc |
 | Tài liệu tham khảo | `work/WS5-luu/bao_cao/latex/main.pdf` (số thứ tự) và `work/WS2-hien/refs.bib`; cột phải là RQ dùng tài liệu đó, lấy từ mục trích trong `ch2.md`, `ch3.md` |
 | Thuật ngữ | `thuat_ngu.md`, dòng có dấu ¹ ² chép từ slide lần 1, lần 2 |
 
@@ -65,12 +66,13 @@ Cần Python 3 với `python-pptx`, `lxml`, `pillow`, `pymupdf`; font TeX Gyre (
 
 ```
 python so_lieu.py       # -> data.json
-python ve_hinh.py       # -> hinh/*.png; chỉ khi TikZ gốc đổi
+python thong_ke_them.py # -> thong_ke_them.json
+python ve_hinh.py       # -> hinh/*.png; chỉ khi TikZ gốc hoặc bản cho slide đổi
 python tai_lieu.py      # -> tai_lieu.json; chạy lại khi danh mục trong main.pdf đổi
 python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 ```
 
-- Cả bốn script có `--check`. `ghep_slide.py --check` kiểm: số từ hai chữ số trở lên trên slide phải có trong nguồn đã ghi, slide chép nguyên đủ từng từ, số trong biểu đồ khớp, không có tên riêng (quy tắc 9), và bài của các bạn chưa đổi sau lần ghép. Nó không kiểm được ý của câu chữ đã rút gọn.
+- Cả năm script có `--check`. `ghep_slide.py --check` kiểm: số từ hai chữ số trở lên trên slide chính và slide 41 đến 47 phải có trong nguồn đã ghi, slide chép nguyên đủ từng từ, số trong biểu đồ khớp, không có tên riêng (quy tắc 9), và bài của các bạn chưa đổi sau lần ghép. Nó không kiểm được ý của câu chữ đã rút gọn.
 - Bạn nào sửa slide hay lời nói thì sửa ở thư mục của mình. Nếu slide đó đã rút gọn thì sửa cả hàm tương ứng trong `ghep_slide.py`, rồi ghép lại; không sửa tay file pptx.
 - Đổi thứ tự hay người nói: sửa `THU_TU` trong `ghep_slide.py`.
 
@@ -82,7 +84,7 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 
 ## Phần dùng AI
 
-Claude Code (máy chính) viết bốn script, dàn trang, rút gọn slide theo khung lần 1, nháp slide và lời nói của Hoàng cùng các lời nói ghi `[Soạn lại từ …]`. Hoàng đọc, sửa và duyệt; từng bạn duyệt phần mình trình bày. Phần dùng AI của sáu bạn ghi trong README của họ.
+Claude Code (máy chính) viết năm script, dàn trang, rút gọn slide theo khung lần 1, nháp slide và lời nói của Hoàng cùng các lời nói ghi `[Soạn lại từ …]`. Hoàng đọc, sửa và duyệt; từng bạn duyệt phần mình trình bày. Phần dùng AI của sáu bạn ghi trong README của họ.
 
 **Không đưa vào repo công bố** (như thư mục `bao_ve/`).
 

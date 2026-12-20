@@ -26,9 +26,9 @@ HỎI: Vì sao hai dòng không có số? → Bộ phận chưa đo. Nhóm ghi "
 
 Soạn từ: trang Tóm tắt của báo cáo và Hình 1 (`work/WS1-hoang/hinh1/`).
 
-Em là Hoàng. Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót lỗi, và nếu cho test chạy thử trên code đúng và trên mười lỗi cài rồi để agent sửa, thì số test bắt được mọi lỗi còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
+Em là Hoàng. Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót mutant, tức lỗi cài tự động; và nếu cho test qua hai cổng kiểm rồi để agent sửa, thì số test diệt hết các mutant còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
 
-Hàng trên là vấn đề. Trong {n_e1} kịch bản, {pass1_a} test chạy đạt, nhưng chỉ {kc1_a} test bắt được mọi lỗi cần bắt. Hàng dưới là khi thêm hai cổng: cổng 2 chặn chỗ hao hụt thứ nhất, cổng 4 chặn chỗ thứ hai. Cái giá là thêm khoảng {token} phần trăm token.
+Hàng trên là vấn đề. Trong {n_e1} kịch bản, {pass1_a} test chạy đạt, nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa: cổng 2 nhắm chỗ hao hụt thứ nhất, cổng 4 nhắm chỗ thứ hai. Mức tăng là kết quả chung, nhóm chưa đo riêng từng cổng. Cái giá là thêm ít nhất khoảng {token} phần trăm token.
 
 Hai hàng là hai lượt chạy khác nhau, nên thầy so trong từng hàng, không so cột trên với cột dưới. Phần còn lại của bài giải thích vì sao có các con số này.
 
@@ -48,15 +48,27 @@ Soạn từ: ghi chú slide 6 của lần 1, chương 4 của Duy, slide 3 của
 
 Để trả lời, cần dữ liệu có yêu cầu, mã và test thật. Nhóm chọn Req2Test-Bench làm benchmark chính: yêu cầu là kịch bản Gherkin, có mã, test của lập trình viên và mutant dựng sẵn để đo khả năng bắt lỗi. DevBench là case study, vì yêu cầu ở đó là PRD văn xuôi. Năm repo Java của DevBench đều build được, bốn mốt trên bốn mốt test gốc đạt; nhóm dùng hai repo.
 
-Trên Req2Test-Bench, E1 có 180 instance, so sánh A+ dùng 45 instance, và lượt xác nhận bộ kiểm chứng dùng 38 cặp chưa từng dùng trước đó. Hạn chế: Gherkin chưa phải định dạng tài liệu của công ty, và model có thể đã thấy dữ liệu công khai.
+Trên Req2Test-Bench, E1 có 180 instance, so sánh A+ dùng 45 instance, chỉ dẫn "kịch bản là chuẩn" đo trên 320 cặp. Lượt xác nhận bộ kiểm chứng dùng 38 cặp chưa từng dùng trước đó, và đo chung cổng 2, cổng 4 với bước sửa. Hạn chế: 38 cặp này là instance mới nhưng vẫn của hai dự án cũ; Gherkin chưa phải định dạng tài liệu của công ty; model có thể đã thấy dữ liệu công khai.
+
+HỎI: 38 cặp được chọn thế nào? → Chọn 40 instance theo mã băm trước khi có kết quả, trong phần chưa dùng của benchmark. Hai cặp bị bỏ ở cả hai nhánh vì công cụ BA chạm trần lượt gọi nên không có đặc tả UT.
 
 HỎI: "Instance" là gì? → Một bài của benchmark: một scenario Gherkin, chữ ký các hàm cần kiểm và một view của dự án. Agent viết test cho scenario đó.
+
+### thiet_ke
+
+Soạn từ: lời nói slide 2 của Duy; thêm giới hạn của phép so A với B (góp ý soát slide 20/12).
+
+Mỗi phép so ghép cặp trên cùng instance. Điều em muốn nói rõ ngay ở đây là mỗi phép so cho biết gì. Ở RQ2, nhánh B khác A ở hai chỗ cùng lúc: thấy code, và nhờ đó chạy được test. Vì vậy hiệu giữa A và B là của cả gói, nhóm không quy cho riêng việc thấy code. Nhóm có thử sơ bộ một ô trung gian, thấy code mà không chạy được test; ô còn lại, che code mà chạy được, thì chưa đo. Tương tự, nhánh có cổng gồm cổng 2, cổng 4 và bước sửa, đo chung.
+
+Bảng dưới ghi cỡ mẫu, phép kiểm chính và loại bằng chứng. Cụm thống kê là file feature, vì các kịch bản cùng file không độc lập.
+
+HỎI: Nhánh A có chạy được test không? → Agent ở nhánh A vẫn gọi được lệnh chạy, nhưng thân hàm bị che nên test dừng ở đó. Đếm trong log hai lượt E1: python-docx không phiên nào chạy được, algorand-sdk có 5 trên 114 phiên thử chạy và cả năm đều báo lỗi ở phần bị che.
 
 ### quy_trinh
 
 Soạn từ: ghi chú slide 8 của lần 1, giao thức BG-09.
 
-Quy trình chạy là một pipeline năm tầng như đã báo cáo ở lần 1. REQ lấy kịch bản và chữ ký hàm. VIEW dựng nguồn thông tin theo nhánh: che code, mở code, hoặc thêm đặc tả UT. GEN để agent sinh test, mỗi instance đúng một lần. EVAL chạy trên mã đúng để tính Pass, rồi trên mutant để tính KillComplete. STAT so theo cặp và kiểm định.
+Quy trình chạy là một pipeline năm tầng như đã báo cáo ở lần 1. REQ lấy kịch bản và chữ ký hàm. VIEW dựng nguồn thông tin theo nhánh: che thân hàm, mở code và cho chạy test, hoặc thêm đặc tả UT. GEN để agent sinh test, mỗi instance đúng một lần. EVAL chạy trên mã đúng để tính Pass, rồi trên mutant để tính KillComplete. STAT so theo cặp và kiểm định.
 
 Phần mới so với lần 1 là dải dưới cùng: ở nhánh có cổng, test sinh ra qua cổng 2 rồi cổng 4, mỗi cổng cho sửa tối đa một phiên. Cổng 4 chỉ cho agent thấy 10 mutant, và kết quả chính chỉ tính trên các mutant còn lại.
 
@@ -64,11 +76,13 @@ HỎI: Vì sao mỗi instance chỉ sinh một lần? → Đúng giao thức @1 
 
 ### phuong_phap_do
 
-Soạn từ: ghi chú slide 9 của lần 1, chương 4 của Duy.
+Soạn từ: ghi chú slide 9 của lần 1, chương 4 của Duy; thêm mẫu số và giới hạn của KC.
 
-Chỉ số chính là KillComplete: test phải chạy đạt và diệt hết các mutant mà test của lập trình viên diệt được. Pass chỉ cho biết test chạy đạt trên mã đúng. Với bộ kiểm chứng, nhóm dùng KC_ngoài, chỉ tính trên các mutant mà agent chưa được thấy khi sửa. Với code có lỗi cài, nhóm đếm số test diệt đúng lỗi đã cài và số test trượt trên code đúng.
+Chỉ số chính là KillComplete, viết tắt KC. Một test đạt KC khi chạy đạt và diệt hết mutant tham chiếu, tức những mutant mà test của lập trình viên diệt được. Tỷ lệ KC lấy số instance đạt KC chia cho n, và test trượt tính là không đạt. Ở E1, n là 180 cho mỗi nhánh, không instance nào bị loại. Với bộ kiểm chứng, nhóm dùng KC_ngoài: bỏ mười mutant mà agent đã được thấy khi sửa.
 
-Thang kết quả bên phải cho biết test hỏng ở khâu nào. So sánh luôn theo cặp, và mỗi con số mang một trong ba nhãn bằng chứng.
+KC là thước đo đại diện. Mutant là lỗi cài tự động, và KC bỏ qua những mutant mà chính test của lập trình viên không bắt được. Nhóm chưa đo trên lỗi thật, nên khi nói "bắt lỗi" ở các slide sau, xin hiểu là diệt mutant.
+
+HỎI: Sao không dùng mutation score thường? → KC chặt hơn: sót một mutant tham chiếu là không đạt. Nhược điểm là mất thông tin mức độ, nên bản báo cáo có ghi thêm recall trung bình.
 
 ### khai_niem
 
@@ -98,11 +112,63 @@ Bốn mảng nghiên cứu dẫn tới bốn khoảng trống, tương ứng b�
 
 ### cai_tien
 
-Sang phần kết quả. So với Req2Test-Bench gốc, nhóm có bốn cải tiến: cho agent thấy code, chỉ dẫn lấy kịch bản làm chuẩn, thêm đặc tả UT của công cụ BA, và bộ kiểm chứng kèm bước sửa. Mỗi cải tiến có một thí nghiệm riêng để kiểm; hai nhánh của mỗi phép so dùng cùng instance, cùng mutant, cùng cách chấm. Riêng A+ chạy khác máy và khác ngày với A, nên được đọc như mô tả. Cột cuối là kết quả, các bạn trình bày chi tiết ở những slide sau.
+Sang phần kết quả. Hình trên là quy trình của benchmark gốc; các ô đỏ là chỗ nhóm thay đổi. Một, cho agent thấy code và chạy được test. Hai, thêm đặc tả UT của công cụ BA. Ba, chỉ dẫn lấy kịch bản làm chuẩn. Bốn, cho test qua cổng 2, cổng 4 và bước sửa.
+
+Mỗi dòng có cỡ mẫu và kết quả chính; hai nhánh của mỗi phép so dùng cùng instance, cùng mutant, cùng cách chấm. Riêng A+ chạy khác máy và khác ngày với A, nên chỉ đọc như mô tả. Các bạn trình bày chi tiết ở những slide sau.
+
+### ket_qua_rq1
+
+Soạn từ: lời nói slide 3 của Hiền; sửa câu về rà soát nhãn (góp ý soát slide 20/12).
+
+RQ1 hỏi test hỏng ở khâu nào. Gộp 59 lượt trượt của E1 và 14 lượt của A+, có 73 lượt. Trong đó 72 lượt hỏng ở khâu nối hoặc gọi API, chỉ một lượt ở giá trị kỳ vọng. Riêng lỗi dùng context.table của behave đã chiếm 59 lượt, nên đây là một kiểu lỗi lặp lại nhiều lần, không phải 72 kiểu lỗi khác nhau.
+
+Nhãn của benchmark ghi cả 73 lượt là lỗi assertion; phải đọc từng ca mới thấy lỗi nối. Nhánh A+ có thêm đặc tả UT mà cả 14 lượt trượt vẫn dừng ở nối.
+
+Về độ tin cậy: nhãn do AI đề xuất, em duyệt, Thuỳ Anh xem lại và đồng ý cả 73, nhưng có thấy nhãn của em, nên chưa phải mã hoá mù độc lập.
+
+HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm được bằng log: lỗi ở bước trượt đầu tiên có trong bằng chứng của cả 73 dòng. Phần chưa kiểm là để một người ngoài nhóm gán lại mà không thấy nhãn; nhóm ghi ở kế hoạch tiếp theo.
+
+### ket_qua_rq2
+
+Soạn từ: lời nói slide 1 của Việt; sửa cách quy kết của phép so A với B (góp ý soát slide 20/12).
+
+Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt: 8,3 và 6,7 điểm, khoảng tin cậy đều nằm trên 0. KC cũng tăng, 4,4 và 5,0 điểm, nhưng từng lượt chưa đạt ngưỡng 0,05, nên nhóm không kết luận KC tăng.
+
+Kết quả này là của cả hai điều kiện cộng lại. B vừa thấy code vừa chạy được test, còn A không có cả hai, nên phép so này không cho biết yếu tố nào có tác dụng. Thử sơ bộ trên 45 instance, thấy code mà không chạy được thì Pass chỉ bằng A. Điều đó gợi ý vai trò của việc chạy test, chưa phải bằng chứng, vì chưa có ô "che code mà chạy được".
+
+Trên code có lỗi cài, chỉ dẫn lấy kịch bản làm chuẩn tăng số cặp bắt được lỗi từ {m1_o} lên {m1_p} trên {n_y1}, đổi lại số test trượt trên code đúng tăng từ {gia_o} lên {gia_p}.
+
+HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nhân không? → Chưa. Muốn kết luận phải có đủ bốn ô của thiết kế 2×2, trong đó ô che code mà vẫn chạy được test cần một runner kín. Nhóm chưa chạy ô này; thiết kế ở slide phụ lục.
+
+HỎI: KC lượt 2 có khoảng tin cậy trên 0 mà p = 0,064, vậy tin cái nào? → Phép chính viết trước là McNemar, nên nhóm theo p và nói chưa đạt ngưỡng. Khoảng tin cậy tính theo cụm là một phép khác. Tính thêm phép hoán dấu theo cụm sau khi xem số: lượt 1 p = 0,233, lượt 2 p = 0,047; sau khi hiệu chỉnh nhiều phép kiểm thì cả hai lượt đều không đạt. Nhóm báo đủ, không chọn số đẹp.
+
+### ket_qua_rq3
+
+Soạn từ: lời nói slide 3 của Duy; đổi bảng thành biểu đồ, thêm giới hạn của KC.
+
+RQ3 hỏi test đã đạt thì tin được tới đâu. Mỗi cột là 180 instance của một nhánh trong một lượt. Phần đỏ là test đạt KC, phần xám là test chạy đạt nhưng còn để sót mutant, phần tối là test trượt. Chỉ tính trong các test đã đạt thì khoảng 54 đến 58 phần trăm đạt KC.
+
+Mutant còn sống phần lớn vì test không chạy tới đoạn code đó. Độ phủ so với test tham chiếu dự báo KC khá tốt, nhưng khi dùng thật thì không có test tham chiếu. Vì vậy nhóm đề xuất cổng 4: chấm mutation trên một mẫu nhỏ.
+
+Cần nhớ KC đo trên mutant. Nhóm chưa đối chiếu với lỗi thật.
+
+### bg09
+
+Soạn từ: lời nói slide 2 của Việt, rút gọn; thêm kết quả chung và đối chứng cùng ngân sách (góp ý soát slide 20/12).
+
+Đây là lượt xác nhận, giao thức viết trước khi sinh test. Hai nhánh dùng cùng đặc tả UT; một nhánh sinh một lần, nhánh kia qua cổng 2, cổng 4 và được sửa, mỗi cổng tối đa một phiên. Trên {n_bg09} cặp, số test đạt KC_ngoài tăng từ {kcn_c} lên {kcn_g}, tức 23,68 điểm, p bằng 0,0156 theo phép hoán dấu theo cụm. Chín cặp hơn, không cặp nào kém, 29 cặp như cũ. Duy đã tính lại độc lập số chính.
+
+Con số này là kết quả chung của hai cổng và bước sửa. Nhóm không biết riêng cổng 2, cổng 4 hay việc được thử thêm đóng góp bao nhiêu, vì giao thức không có nhánh cho từng cổng và không có đối chứng cùng ngân sách token.
+
+Cái giá: token sinh và sửa tăng ít nhất khoảng {token} phần trăm. Nói "ít nhất" vì một phiên của nhánh có cổng bị lỗi và không có log token. Số này chưa gồm thời gian máy chạy cổng và chấm.
+
+HỎI: Cổng nào có tác dụng? → Chưa tách được. Có 6 cặp chỉ sửa sau cổng 2, 4 cặp tốt hơn, và 15 cặp chỉ sửa sau cổng 4, 5 cặp tốt hơn. Nhưng đường sửa do kết quả kiểm quyết định, không phải chia ngẫu nhiên, nên chỉ là mô tả.
 
 ### bon_tra_loi
 
-Em tóm lại bốn câu trả lời. RQ1: test hỏng chủ yếu ở khâu nối với API và framework, 72 trên 73 lượt trượt, không phải ở giá trị kỳ vọng. RQ2: thấy code giúp test chạy được nhiều hơn ở cả hai lượt, nhưng mức tăng KillComplete nhỏ hơn và từng lượt chưa đạt ngưỡng thống kê. RQ3: Pass chưa đủ, chỉ khoảng một nửa test đã đạt diệt hết mutant. RQ4: đặc tả UT một mình chưa vượt mức dao động; thêm bộ kiểm chứng thì tăng từ 15 lên 24 trên 38, theo giao thức viết trước, và tốn thêm token.
+Em tóm lại bốn câu trả lời. RQ1: test hỏng chủ yếu ở khâu nối với API và framework, 72 trên 73 lượt trượt. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt; KC tăng ít hơn và từng lượt chưa đạt ngưỡng. Nhóm chưa tách được phần của việc thấy code với phần của việc chạy test. RQ3: Pass chưa đủ, chỉ khoảng một nửa test đã đạt là đạt KC. RQ4: đặc tả UT một mình chưa vượt mức dao động; qua cổng 2, cổng 4 và bước sửa thì tăng từ 15 lên 24 trên 38, theo giao thức viết trước, và tốn thêm token.
+
+Cả bốn câu đều trong phạm vi một model, hai dự án, và đo bằng mutant chứ chưa phải lỗi thật.
 
 ### doi_chieu
 
@@ -112,9 +178,9 @@ Em tóm lại bốn câu trả lời. RQ1: test hỏng chủ yếu ở khâu n�
 
 Soạn từ: bảng 3.2 của Duy, lời nói slide 2 của Hiền rút gọn.
 
-Bốn đóng góp dự kiến ở lần 1 nay đã có số liệu. Một, lợi ích của việc thấy code đến chủ yếu qua việc được chạy test. Hai, nhãn của benchmark che khâu hỏng thật. Ba, chỉ dẫn lấy kịch bản làm chuẩn giúp bắt thêm lỗi cài, đổi lại có thêm test trượt trên code đúng. Bốn, cách đánh giá đặc tả UT bằng khả năng bắt lỗi, kèm bộ kiểm chứng bốn cổng.
+Bốn đóng góp dự kiến ở lần 1 nay đã có số liệu. Một, đo tác dụng của việc thấy code và chạy được test trên toàn kho mã; hai yếu tố này nhóm chưa tách được. Hai, nhãn của benchmark che khâu hỏng thật. Ba, chỉ dẫn lấy kịch bản làm chuẩn giúp bắt thêm lỗi cài, đổi lại có thêm test trượt trên code đúng. Bốn, cách đánh giá đặc tả UT bằng khả năng bắt lỗi, kèm bộ kiểm chứng bốn cổng.
 
-Về triết lý, nhóm theo hậu thực chứng: mọi phép đo có sai số, nên đối chứng cặp, đổi một biến và lặp lại. Giả thuyết phải bác bỏ được: BG-09 ghi trước điều kiện p nhỏ hơn 0,05 và hiệu dương. Đăng ký trước để tách xác nhận khỏi thăm dò. Riêng bộ kiểm chứng theo Design Science: dựng, trình diễn rồi đo.
+Về triết lý, nhóm theo hậu thực chứng: mọi phép đo có sai số, nên đối chứng cặp và lặp lại; phép so nào đổi cả gói yếu tố thì nói rõ là cả gói. Giả thuyết phải bác bỏ được: BG-09 ghi trước điều kiện p nhỏ hơn 0,05 và hiệu dương. Đăng ký trước để tách xác nhận khỏi thăm dò. Riêng bộ kiểm chứng theo Design Science: dựng, trình diễn rồi đo.
 
 ### bien_ban
 
@@ -126,9 +192,11 @@ HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói n
 
 ### ke_hoach
 
-Bước tiếp theo là chạy với model khác, tách phần đóng góp của từng cổng, đo khả năng bắt của luật gợi ý trên dữ liệu mới, và đo trên module thật khi có thoả thuận về dữ liệu.
+Em ghép từng giới hạn với việc cần làm để gỡ nó; các việc bên phải đều chưa làm.
 
-Ba giới hạn chính: một model và hai dự án mã nguồn mở, mutant là lỗi cài tự động chứ chưa phải lỗi thật; kết quả của bộ kiểm chứng là của cả quy trình, không tách được từng cổng; và ở bộ phận mới có một người chấm phiếu, cũng là người phát triển công cụ.
+Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên dự án chưa dùng. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận mới có một người chấm phiếu, cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu.
+
+HỎI: Nếu chỉ làm được một việc thì chọn việc nào? → Năm nhánh cùng trần token, vì nó trả lời thẳng câu bộ phận cần: nên bỏ tiền vào cổng nào, hay chỉ cần sinh thêm vài lần.
 
 ### cam_on
 
