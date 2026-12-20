@@ -2,7 +2,7 @@
 
 ### Synthesizing the Outcome Ladder
 
-Two bottlenecks govern agent-generated tests. **Before passing**, 72/73 failures (E1 + A+) are API/framework binding errors. Code visibility lifts Pass@1 mainly via execution: the no-execution arm (45 `python-docx` instances, 1 preliminary run) drops back to target-hidden Pass@1 (84.4% vs. 84.4%). Adding unverified UT specs from the generative BA tool showed no KC gain beyond run-to-run variability on 45 instances—consistent with 71.3% of 415 UT cases repeating examples and 25.8% being untestable against the target.
+Two bottlenecks govern agent-generated tests. **Before passing**, 72/73 failures (E1 + A+) are API/framework binding errors. Giving the agent access to the implementation and test execution improved Pass@1. A preliminary ablation (45 `python-docx` instances, one run) suggests that execution feedback may explain part of this improvement. Adding unverified UT specs from the generative BA tool showed no KC gain beyond run-to-run variability on 45 instances—consistent with 71.3% of 415 UT cases repeating examples and 25.8% being untestable against the target.
 
 **After passing**, nearly half of E1 passing tests miss reference mutants ($P(\text{KC}\mid\text{pass})=54\text{--}58\%$), mostly unreached (93.3% `python-docx`, 68% `algorand-sdk`). On buggy code, "scenario-is-truth" raises M1 by +10.9 pp without raising observed fault copying (clean-code failures 20→25/320). Wrapping A+ in bounded Gate 2 + Gate 4 verification and repair raises `KC_outside` from 15/38 to 24/38 ($p=0.0156$) at ~63% more observed tokens and extra gate runtime.
 
