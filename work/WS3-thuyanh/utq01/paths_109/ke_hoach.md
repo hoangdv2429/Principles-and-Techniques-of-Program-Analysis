@@ -55,3 +55,13 @@ Nếu y < 5 thì chỉ báo số đếm x/y, không diễn giải tỷ lệ bắ
 | 1 | Kế hoạch và danh sách 109 ca, gửi anh Hoàng duyệt ở #50 | T7 19/12 |
 | 2 | AI đề xuất nhãn, Thuỳ Anh duyệt từng ca, commit nhãn | sau khi anh Hoàng duyệt, trong CN 20/12 |
 | 3 | Chạy luật, ghi `ket_qua.md`, 6.1.6 và RQ4 | T2 21/12, kịp Lưu dựng PDF trước 23:00 23/12 |
+
+## Ghi chép bước 2 (20/12, viết khi commit nhãn, trước khi chạy luật)
+
+- Anh Hoàng duyệt kế hoạch khi gộp #155 (20/12).
+- AI đọc 109 ca và đề xuất nhãn, lý do (`nhan_109.csv`, cột `de_xuat_boi` = `ai`): cả 109 ca `khong_kiem_duoc`, kiểm lệch đối tượng. Kịch bản có 58 bước `Then` (30 + 28), bước nào cũng kiểm đường dẫn hoặc request; trong toàn văn input, steps, expected của 109 ca không có chữ `path`, `URL` hay `/v2`.
+- 39 ca được đánh dấu gần ranh giới (cột `gan_ranh_gioi`): ca 36 (algod `TC-UT-0036`, có nói request giữ hash type) và cả 38 ca indexer (tiêu chí được ánh xạ vào phép chọn logic của bộ dữ liệu giả). Không ca nào nêu đường dẫn, tên tham số hay chuỗi truy vấn.
+- Thuỳ Anh duyệt trong một bảng tính (mỗi ca một dòng: test_id, expected, nhãn AI đề xuất, ô chọn "Đồng ý"/"Sửa"), tự chọn từng ô từ 19:16 đến 19:25 ngày 20/12. Kết quả: 109/109 "Đồng ý", không sửa ca nào, không ghi chú. Trước khi duyệt, Thuỳ Anh hỏi AI vì sao các ca đều không kiểm được, vì sao các nhãn khác không áp dụng (thứ tự ưu tiên, codebook mục 5), và hỏi riêng ca 36.
+- Quyết định từng ô chép nguyên vào `duyet_bang_tinh.csv`. Cột `duyet_boi` của `nhan_109.csv` do AI nhập theo bảng tính đó, không phải Thuỳ Anh tự gõ vào tệp.
+- Bảng duyệt đầy đủ: `bang_duyet.md`; bảng gọn: `bang_gon.md` (cùng sinh bởi `lam_bang_duyet.py`).
+- Chưa chạy UTQ-01 và chưa tính trùng từ trên 109 ca này cho tới commit này.
