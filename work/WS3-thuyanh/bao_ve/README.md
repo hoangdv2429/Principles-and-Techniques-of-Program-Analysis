@@ -2,7 +2,7 @@
 
 Người làm: Đinh Thuỳ Anh · Ngày: 14/12/2026, cập nhật 20/12 · Việc: BG-19 (issue #54) · Trạng thái: xong (#87; sửa #98, #103, #162). Đã ghép vào slide bảo vệ chung `Presentation/Bao_ve/` (bản PR #170: slide 19, 20 và phụ lục 38; bố cục 4 slide mới ở PR #171 chờ ghép lại)
 
-Phần trình bày: RQ4a, riêng đặc tả UT của công cụ BA tạo sinh có giúp test bắt lỗi tốt hơn không (chương 6), theo thứ tự của chương: slide 1 câu 1 (đặc tả UT thêm được gì, 6.1.3), slide 2 câu 2 (A+ so với A, 6.1.5), slide 3 luật UTQ-01 (6.1.6), slide 4 trả lời và ba việc công cụ cần (6.1.7). 4 slide, khoảng 2 phút 30 giây. Làm lại ngày 20/12: mỗi slide ghi câu hỏi đang trả lời; slide chung cần ghép lại theo bố cục mới.
+Phần trình bày: RQ4a, đặc tả UT của công cụ BA tạo sinh có làm test bắt lỗi tốt hơn không (chương 6), theo thứ tự của chương: slide 1 câu 1 (đặc tả UT thêm được gì, 6.1.3), slide 2 câu 2 (A+ so với A, 6.1.5), slide 3 luật UTQ-01 (6.1.6), slide 4 trả lời và ba việc công cụ cần (6.1.7). 4 slide, khoảng 2 phút 30 giây. Làm lại ngày 20/12: mỗi slide ghi câu hỏi đang trả lời; slide chung cần ghép lại theo bố cục mới.
 
 | File | Nội dung |
 |---|---|

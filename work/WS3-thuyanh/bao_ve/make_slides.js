@@ -96,7 +96,7 @@ async function icon(Comp, color) {
         color: C.text1, margin: 0, valign: "middle", isTextBox: true });
     });
     nghiaLa(s, `ngoài kịch bản, đặc tả UT chỉ thêm ${L.ca_bien} ca biên; ${pct(L.khong_kiem_duoc, N)} số ca không kiểm được.`, 4.2);
-    ghiChu(s, `Còn ${L.mau_thuan} ca trái kịch bản. Nhãn: AI đề xuất, Thuỳ Anh duyệt; 2 người mã hoá lại tay ${D.agree.split("/")[1]} ca, trùng ${D.agree} (κ = ${D.kappa}, vừa phải).`);
+    ghiChu(s, `Còn ${L.mau_thuan} ca trái kịch bản. Nhãn: AI đề xuất, Thuỳ Anh duyệt; mã hoá lại tay ${D.agree.split("/")[1]} ca: trùng ${D.agree}, κ = ${D.kappa} (vừa phải); ${D.lech_truoc} ca lệch, ${D.lech_sau} sau thống nhất.`);
     s.addNotes(notes(1));
   }
 
