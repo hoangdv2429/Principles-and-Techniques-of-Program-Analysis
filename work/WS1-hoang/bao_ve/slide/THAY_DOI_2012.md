@@ -133,6 +133,13 @@ Hoàng sửa thẳng trên file pptx 52 slide (nhánh `ws1-hoang-sua-slide`, com
 
 Slide 20 của Hoàng sửa trên bố cục cũ; ở đây câu chữ đó được đặt vào bố cục mới của Thuỳ Anh. Khi chép có sửa lỗi gõ ("bổ xung", "bao nhiều"). Lời nói slide 5, 7, 20, 28 sửa theo; ghi chú slide 7 thêm câu trả lời về tỷ lệ oracle sai, đếm từ `work/WS2-hien/fail_causes.csv`.
 
+## Chỉnh sau khi gộp (đêm 20/12/2026)
+
+Hoàng duyệt hai chỗ:
+
+- **Slide 24, RQ1:** "Cổng 1 kiểm tra checklist UT" thành "Cổng 2 kiểm khâu nối, cổng 1 kiểm đặc tả UT", vì 72/73 lượt trượt hỏng ở khâu nối (slide 11: cổng 2 kiểm khâu này).
+- **Token:** slide 14, 21, 24, 42, 47 và lời nói ghi thống nhất "khoảng 63%", bỏ "ít nhất". Số tính được là 62,95%, chưa gồm một phiên thiếu log của nhánh có cổng; slide 21 và 42 vẫn ghi điều này.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.

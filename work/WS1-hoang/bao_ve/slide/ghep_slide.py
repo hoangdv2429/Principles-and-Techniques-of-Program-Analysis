@@ -1273,7 +1273,7 @@ def cai_tien(prs, phan, ws, n, D):
          ("Chỉ dẫn “kịch bản là chuẩn”", f"n = {d['n_y1']} cặp trên code có một lỗi cài", f"Bắt lỗi cài {d['m1_o']} → {d['m1_p']}",
           f"test trượt trên code đúng {d['gia_o']} → {d['gia_p']}"),
          ("Cổng 2, cổng 4 và bước sửa, đo chung", f"n = {d['n_bg09']} cặp chưa dùng, giao thức viết trước", f"KC_ngoài {d['kcn_c']} → {d['kcn_g']}",
-          f"token thêm ít nhất khoảng {d['token']}%")]
+          f"token thêm khoảng {d['token']}%")]
     h, gap, y0 = 0.98, 0.12, Y0 + 0.92
     for i, (a, b_, kq, phu) in enumerate(o):
         y = y0 + i * (h + gap)
@@ -1430,7 +1430,7 @@ def bg09(prs, phan, ws, n, D):
     the(s, X0, Y0 + 3.46, 5.25, 0.9, sl, vua(sl, 5.25 - 2 * LE, 0.9 - 2 * LE_D, 13, 11), "xam", MSO_ANCHOR.MIDDLE, ten="Sinh lại", sau=0.1)
     ba_the(s, [(f"{d['kcn_c']} → {d['kcn_g']}/{d['n_bg09']}", "KC_ngoài +23,68 điểm, KTC 95% [+11,11; +36,84]; hoán dấu theo 13 cụm, p = 0,0156"),
                ("9 cặp hơn, 0 kém, 29 như cũ", "Cả hai dự án cùng tăng: 7 → 12/20 và 8 → 12/18"),
-               (f"Đổi lại: token tăng ít nhất khoảng {d['token']}%", f"Sinh và sửa: {cp['control']['trieu']} → {cp['gates']['trieu']} triệu.\n"
+               (f"Đổi lại: token tăng khoảng {d['token']}%", f"Sinh và sửa: {cp['control']['trieu']} → {cp['gates']['trieu']} triệu.\n"
                 r"\*\* thiếu log một phiên. Chưa gồm token công cụ BA dùng chung và thời gian chạy cổng")], h=[1.34, 1.2, 1.54])
     thanh(s, Y0 + 4.48, [P("**Hai nhánh cùng đặc tả UT:** đây là kết quả chung của cổng, phản hồi và sửa. Còn 14/38 test chưa đạt KC_ngoài, 12 trong đó cổng 4 "
                           "không cảnh báo. 1 trong 9 test tốt hơn bị đánh giá là lệch kịch bản.")], tu=14, h_max=0.8)
@@ -1444,13 +1444,13 @@ def bon_tra_loi(prs, phan, ws, n, D):
     ne = ne_loi()
     s = slide_moi(prs, "1_Section Header", "Kết quả theo câu hỏi nghiên cứu", phan, ws)
     o = [
-        ("RQ1", "mô tả", d["rq1"], "lượt trượt đã phân loại hỏng ở khâu nối với API và framework.\n→ Cổng 1 kiểm tra checklist UT"),
+        ("RQ1", "mô tả", d["rq1"], "lượt trượt đã phân loại hỏng ở khâu nối với API và framework.\n→ Cổng 2 kiểm khâu nối, cổng 1 kiểm đặc tả UT"),
         ("RQ2", "theo giao thức", f"{d['pass1_a']} → {d['pass1_b']}",
          f"Pass/{d['n_e1']} khi thấy code và chạy được test (lượt 2: {d['pass2_a']} → {d['pass2_b']}); KC có dấu hiệu tăng. Lợi ích gắn với việc chạy được test.\n"
          f"Thêm “Kịch bản là chuẩn”: bắt lỗi {d['m1_o']} → {d['m1_p']}/{d['n_y1']}; test đạt mà bỏ sót lỗi {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}."),
         ("RQ3", "mô tả", "54–58%", "test đã đạt là đạt KC. Mutant sống chủ yếu vì test không chạy tới."),
         ("RQ4", "theo giao thức", f"{d['kcn_c']} → {d['kcn_g']}",
-         f"KC_ngoài/{d['n_bg09']} khi cùng đặc tả UT, thêm cổng và sửa (p = {d['p_bg09']}); token sinh và sửa tăng ít nhất khoảng {d['token']}%.\n"
+         f"KC_ngoài/{d['n_bg09']} khi cùng đặc tả UT, thêm cổng và sửa (p = {d['p_bg09']}); token sinh và sửa tăng khoảng {d['token']}%.\n"
          "Đặc tả UT: chưa phát hiện khác biệt."),
     ]
     w, h, gx, gap = 4.41, 2.02, 0.18, 0.14
@@ -1804,7 +1804,7 @@ def chi_phi(prs, D, ten):
     y, _ = bang(s, [[runs_md(c) for c in r] for r in rows], x, Y0, X1 - x, 3.4, [1.45, 1.1, 1.9], tu=12.5, dem=0.02)
     the(s, x, y + 0.14, X1 - x, Y0 + 4.12 - y - 0.14, [P("Dùng chung cho hai nhánh", b=True, rgb=RED), P("Công cụ BA: 4.170.233 token ghi nhận được, hai lượt gọi lỗi "
         "không có số. Không tính vào con số 63%.")], 12.5, anchor=MSO_ANCHOR.MIDDLE, ten="Chi phí chung", sau=0.1)
-    paras = [P(f"**Con số {cp['tăng token tối thiểu, %']}% là cận dưới:** chỉ nhánh có cổng thiếu log một phiên, nên mức tăng thật bằng hoặc cao hơn. Nó chỉ gồm token sinh và sửa, "
+    paras = [P(f"**Con số khoảng {cp['tăng token tối thiểu, %']}%:** nhánh có cổng thiếu log một phiên nên số này chưa gồm phiên đó. Nó chỉ gồm token sinh và sửa, "
                "không gồm máy chạy cổng, máy chấm, công cụ BA hay công người đọc cảnh báo."),
              P("**E1, token trung bình mỗi instance (lượt 2):** python-docx 102.397 (A), 106.935 (B); algorand-sdk 306.085 (A), 315.577 (B). Lượt 1 của "
                "algorand-sdk chỉ có số ở 48/57 (A) và 55/57 (B) instance.")]
@@ -1933,7 +1933,7 @@ def cai_tien_bang(prs, D, ten):
         ("Nhánh A+: thêm đặc tả UT của công cụ BA", "Công cụ viết đặc tả UT; chọn ca UT theo truy vết tới yêu cầu",
          f"A so với A+, {d['n_aplus']} instance, hai lượt (RQ4)", "Chưa thấy khác A vượt mức dao động"),
         ("Cổng 2, cổng 4 và bước sửa (đo chung)", "Cổng 2 và cổng 4 kiểm test, báo lỗi cho agent; mỗi cổng sửa tối đa một lần",
-         f"Lượt xác nhận: {d['n_bg09']} cặp chưa dùng, giao thức viết trước (RQ4)", f"KC_ngoài {d['kcn_c']} → {d['kcn_g']}; token thêm ít nhất khoảng {d['token']}%"),
+         f"Lượt xác nhận: {d['n_bg09']} cặp chưa dùng, giao thức viết trước (RQ4)", f"KC_ngoài {d['kcn_c']} → {d['kcn_g']}; token thêm khoảng {d['token']}%"),
     ]
     rows = [[runs_md(c) for c in r] for r in rows]
     for r in rows[1:]:
