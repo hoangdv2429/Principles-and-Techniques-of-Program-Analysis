@@ -61,6 +61,7 @@ def lay():
         d[f"kc{k}_a"], d[f"kc{k}_b"], d[f"kc{k}_p"] = tim(
             rf"^\| KC \| {k} \| (\d+)/180 \| (\d+)/180 \|.*\| = ([\d,]+) \|$", "RQ2 · E1")
     d["n_e1"] = tim(r"^(\d+) instance, 80 file feature", "RQ2 · E1")
+    d["kc_gop"], d["kc_gop_ktc"] = tim(r"^\| KC \| [\d,]+% \| [\d,]+% \| (\+[\d,]+) điểm \| (\[.*\]) \|$", "RQ2 · E1")
     d["kcpass1"] = tim(r"^\| 1 \| \d+ \| \d+ \| ([\d,]+%)", "RQ3")
     d["kcpass2"] = tim(r"^\| 2 \| \d+ \| \d+ \| ([\d,]+%)", "RQ3")
     d["kcn_c"], d["kcn_g"] = tim(r"KC_ngoài \(chính\) \| (\d+)/38 \| (\d+)/38", "RQ4 · BG-09")

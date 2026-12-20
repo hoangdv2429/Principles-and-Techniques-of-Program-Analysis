@@ -132,7 +132,7 @@ HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm đư�
 
 Soạn từ: lời nói slide 1 của Việt; sửa cách quy kết của phép so A với B (góp ý soát slide 20/12).
 
-Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt: 8,3 và 6,7 điểm, khoảng tin cậy đều nằm trên 0. KC cũng tăng, 4,4 và 5,0 điểm, nhưng từng lượt chưa đạt ngưỡng 0,05, nên nhóm không kết luận KC tăng.
+Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt: 8,3 và 6,7 điểm, khoảng tin cậy đều nằm trên 0. KC cũng tăng ở cả hai lượt, 4,4 và 5,0 điểm. Riêng lượt 2, khoảng tin cậy nằm trên 0, nhưng kiểm định cặp chưa lượt nào đạt 0,05. Vì vậy nhóm nói KC có dấu hiệu tăng, chưa nói là đã chứng minh.
 
 Kết quả này là của cả hai điều kiện cộng lại. B vừa thấy code vừa chạy được test, còn A không có cả hai, nên phép so này không cho biết yếu tố nào có tác dụng. Thử sơ bộ trên 45 instance, thấy code mà không chạy được thì Pass chỉ bằng A. Điều đó gợi ý vai trò của việc chạy test, chưa phải bằng chứng, vì chưa có ô "che code mà chạy được".
 
@@ -140,7 +140,7 @@ Trên code có lỗi cài, chỉ dẫn lấy kịch bản làm chuẩn tăng s�
 
 HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nhân không? → Chưa. Muốn kết luận phải có đủ bốn ô của thiết kế 2×2, trong đó ô che code mà vẫn chạy được test cần một runner kín. Nhóm chưa chạy ô này; thiết kế ở slide phụ lục.
 
-HỎI: KC lượt 2 có khoảng tin cậy trên 0 mà p = 0,064, vậy tin cái nào? → Phép chính viết trước là McNemar, nên nhóm theo p và nói chưa đạt ngưỡng. Khoảng tin cậy tính theo cụm là một phép khác. Tính thêm phép hoán dấu theo cụm sau khi xem số: lượt 1 p = 0,233, lượt 2 p = 0,047; sau khi hiệu chỉnh nhiều phép kiểm thì cả hai lượt đều không đạt. Nhóm báo đủ, không chọn số đẹp.
+HỎI: KC lượt 2 có khoảng tin cậy trên 0 mà p = 0,064, vậy tin cái nào? → Kế hoạch viết trước ghi cả hai phép, và ở lượt 2 hai phép lệch nhau. Nhóm báo cả hai và chỉ nói là có dấu hiệu tăng. Gộp hai lượt thì tăng 4,7 điểm, khoảng tin cậy trên 0, nhưng phép gộp làm sau khi xem số. Tính thêm phép hoán dấu theo cụm sau khi xem số: lượt 1 p = 0,233, lượt 2 p = 0,047; sau khi hiệu chỉnh nhiều phép kiểm thì cả hai lượt đều không đạt. Nhóm báo đủ, không chọn số đẹp.
 
 ### ket_qua_rq3
 
@@ -166,7 +166,7 @@ HỎI: Cổng nào có tác dụng? → Chưa tách được. Có 6 cặp chỉ 
 
 ### bon_tra_loi
 
-Em tóm lại bốn câu trả lời. RQ1: test hỏng chủ yếu ở khâu nối với API và framework, 72 trên 73 lượt trượt. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt; KC tăng ít hơn và từng lượt chưa đạt ngưỡng. Nhóm chưa tách được phần của việc thấy code với phần của việc chạy test. RQ3: Pass chưa đủ, chỉ khoảng một nửa test đã đạt là đạt KC. RQ4: đặc tả UT một mình chưa vượt mức dao động; qua cổng 2, cổng 4 và bước sửa thì tăng từ 15 lên 24 trên 38, theo giao thức viết trước, và tốn thêm token.
+Em tóm lại bốn câu trả lời. RQ1: test hỏng chủ yếu ở khâu nối với API và framework, 72 trên 73 lượt trượt. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt; KC cũng tăng, ít hơn và chưa chắc chắn. Nhóm chưa tách được phần của việc thấy code với phần của việc chạy test. RQ3: Pass chưa đủ, chỉ khoảng một nửa test đã đạt là đạt KC. RQ4: đặc tả UT một mình chưa vượt mức dao động; qua cổng 2, cổng 4 và bước sửa thì tăng từ 15 lên 24 trên 38, theo giao thức viết trước, và tốn thêm token.
 
 Cả bốn câu đều trong phạm vi một model, hai dự án, và đo bằng mutant chứ chưa phải lỗi thật.
 

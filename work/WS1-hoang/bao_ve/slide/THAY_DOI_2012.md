@@ -26,7 +26,9 @@ Chỉ để kiểm độ nhạy; báo đủ, kể cả số không thuận. Kế
 | Kịch bản là chuẩn | 0,0007 | 0,003 | (là phép chính) |
 | Lượt xác nhận | 0,0156 | 0,047 | (là phép chính) |
 
-KC lượt 2 xuống 0,047 theo hoán dấu cụm và KTC không chứa 0, nhưng phép viết trước cho p = 0,064. Nhóm vẫn ghi "chưa đạt ngưỡng".
+Kế hoạch viết trước (`PLAN.md` mục 5) ghi cả McNemar và KTC theo cụm. Ở KC lượt 2 hai phép lệch nhau: KTC [+1,0; +9,6] không chứa 0, McNemar p = 0,064. Con số 0,047 là của phép hoán dấu thêm sau khi xem số; cũng phép đó cho lượt 1 là 0,233, nên không dùng làm bằng chứng "đạt ngưỡng".
+
+Slide nay viết mạnh hơn bản trước, theo đúng bằng chứng (Hoàng yêu cầu 20/12): "Pass tăng rõ, KC có dấu hiệu tăng", nêu cả hai lượt cùng tăng, KTC từng lượt và số gộp +4,7 điểm [+0,6; +9,0] có ghi là tính sau khi xem số.
 
 ## Người trình bày cần đọc lại
 
@@ -40,7 +42,7 @@ Chưa sửa vì ngoài phạm vi yêu cầu, hoặc là bài của người khá
 - `work/WS1-hoang/arxiv/conclusion.md` dòng 6 (bản ghép: `paper.md` dòng 338): "The benefit of seeing code appears to come from executing tests". Câu sau có ghi "preliminary one-project ablation", nhưng câu đầu vẫn quy tác dụng cho một yếu tố.
 - `work/WS7-duy/dong_gop.md` (C1) và `work/WS7-duy/bao_cao/ch3_1_3_3.md` dòng 32: "Lợi ích của việc cho agent thấy code đến chủ yếu qua việc được chạy test".
 - `work/WS7-duy/bao_cao/ch3_1_3_3.md` dòng 16 ("cả thang, đổi một biến") và `work/WS7-duy/bao_ve/slides.md` slide 2 ("mỗi thí nghiệm đổi một biến").
-- `work/WS2-hien/bao_ve/slides.md` slide 2, chép nguyên ở slide 37: "đổi một biến"; slide 3: "rà soát độc lập".
+- `work/WS2-hien/bao_ve/slides.md` slide 3: "rà soát độc lập". (Slide 2, chép nguyên ở slide 37, đã đổi "đổi một biến" thành "mỗi lần đổi một điều kiện (có thể gồm nhiều yếu tố)".)
 - `work/WS4-hao/bao_ve/slides.md` slide 4, chép nguyên ở slide 24: "cao hơn khoảng 63%", nên là "ít nhất khoảng 63%".
 
 ## Phần dùng AI

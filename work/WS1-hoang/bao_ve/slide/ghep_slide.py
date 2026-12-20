@@ -1204,7 +1204,7 @@ def cai_tien(prs, phan, ws, n, D):
         ("Kịch bản", "", GREY), ("Thông tin", "(1) (2)", RED), ("Chỉ dẫn", "(3)", RED), ("Sinh test", "", GREY), ("Kiểm, sửa", "(4)", RED),
         ("Pass, KC", "", GREY))], Y0 - 0.02, 0.78, 14.5, 0.16)
     o = [("Thấy code và chạy được test (B)", f"so với A, n = {d['n_e1']} instance, hai lượt",
-          f"Pass {d['pass1_a']} → {d['pass1_b']}, {d['pass2_a']} → {d['pass2_b']}", "KC tăng ít hơn, từng lượt chưa đạt ngưỡng"),
+          f"Pass {d['pass1_a']} → {d['pass1_b']}, {d['pass2_a']} → {d['pass2_b']}", "KC cũng tăng ở cả hai lượt, chưa chắc chắn"),
          ("Thêm đặc tả UT của công cụ BA (A+)", f"so với A, n = {d['n_aplus']} instance, hai lượt", "Chưa thấy khác A", "chênh lệch nằm trong mức dao động"),
          ("Chỉ dẫn “kịch bản là chuẩn”", f"n = {d['n_y1']} cặp trên code có một lỗi cài", f"Bắt lỗi cài {d['m1_o']} → {d['m1_p']}",
           f"test trượt trên code đúng {d['gia_o']} → {d['gia_p']}"),
@@ -1242,7 +1242,7 @@ def ket_qua_rq1(prs, phan, ws, n, D):
 
 def ket_qua_rq2(prs, phan, ws, n, D):
     d, h = D["so"], D["tk"]["hien"]
-    s = slide_moi(prs, "1_Section Header", "Kết quả RQ2: thấy code và chạy được test, Pass tăng rõ hơn KC", phan, ws)
+    s = slide_moi(prs, "1_Section Header", "Kết quả RQ2: Pass tăng rõ, KC có dấu hiệu tăng", phan, ws)
     p = d["pt_e1"]
     khoa = ("1_a", "1_b", "2_a", "2_b")
     dau_muc(s, X0, Y0 - 0.04, 5.3, f"Tỷ lệ % trên n = {d['n_e1']} instance mỗi nhánh, mỗi lượt", 13.5)
@@ -1250,14 +1250,14 @@ def ket_qua_rq2(prs, phan, ws, n, D):
             [("Pass", [p[f"pass{k}"] for k in khoa]), ("KC", [p[f"kc{k}"] for k in khoa])],
             X0 - 0.1, Y0 + 0.2, 5.45, 4.0, [LINE, RED], "Biểu đồ E1", den=105, chu=12)
     ba_the(s, [(f"Pass {h['Pass1']['hieu']} và {h['Pass2']['hieu']} điểm", f"KTC 95% {h['Pass1']['ktc']} và {h['Pass2']['ktc']}; cả hai lượt p < 0,001"),
-               (f"KC {h['KC1']['hieu']} và {h['KC2']['hieu']} điểm", f"KTC 95% {h['KC1']['ktc']} và {h['KC2']['ktc']}; p = {d['kc1_p']} và {d['kc2_p']}: chưa đạt ngưỡng 0,05"),
+               (f"KC {h['KC1']['hieu']} và {h['KC2']['hieu']} điểm", f"KTC 95% {h['KC1']['ktc']} và {h['KC2']['ktc']}; p = {d['kc1_p']} và {d['kc2_p']}. Gộp hai lượt‡: {d['kc_gop']} {d['kc_gop_ktc']}"),
                ("Chỉ dẫn “kịch bản là chuẩn”", f"Trên code có lỗi cài, bắt {d['m1_o']} → {d['m1_p']}/{d['n_y1']} cặp (+{d['m1_hieu']} điểm, "
                 f"p = {d['m1_pval']}); báo động giả {d['gia_o']} → {d['gia_p']}")], h=1.3)
     nr = d["norun"]
     thanh(s, Y0 + 4.3, [P("**Chưa tách được yếu tố nào có tác dụng:** B vừa thấy code vừa chạy được test, A không có cả hai. Thử sơ bộ "
                           f"(n = {d['n_aplus']}, một lượt): thấy code mà không chạy được thì Pass {nr[1]}%, bằng A ({nr[0]}%); B {nr[2]}%. Còn thiếu ô “che code mà chạy được”.")],
           tu=13.5, h_max=0.95)
-    chan_kc(s, f"A: che thân hàm. B: thấy code và chạy được test. McNemar từng lượt, KTC theo cụm (slide {so_pl('thong_ke')}); thiết kế 2×2: slide {so_pl('hai_nhan_hai')}.")
+    chan_kc(s, f"‡ Tính sau khi xem số. A: che thân hàm. B: thấy code và chạy được test. McNemar từng lượt, KTC theo cụm (slide {so_pl('thong_ke')}); thiết kế 2×2: slide {so_pl('hai_nhan_hai')}.")
     return s, []
 
 
@@ -1322,7 +1322,7 @@ def bon_tra_loi(prs, phan, ws, n, D):
     o = [
         ("RQ1", "mô tả", d["rq1"], "lượt trượt hỏng ở khâu nối với API và framework; 1 lượt do giá trị kỳ vọng."),
         ("RQ2", "theo giao thức", f"{d['pass1_a']} → {d['pass1_b']}",
-         f"Pass/{d['n_e1']} khi thấy code và chạy được test (lượt 2: {d['pass2_a']} → {d['pass2_b']}). KC tăng ít hơn, từng lượt "
+         f"Pass/{d['n_e1']} khi thấy code và chạy được test (lượt 2: {d['pass2_a']} → {d['pass2_b']}). KC cũng tăng, từng lượt "
          f"p = {d['kc1_p']} và {d['kc2_p']}. Chưa tách được hai yếu tố."),
         ("RQ3", "mô tả", d["kcpass1"], f"test đã đạt là đạt KC (lượt 2: {d['kcpass2']}). Pass chưa đủ để tin test."),
         ("RQ4", "theo giao thức", f"{d['kcn_c']} → {d['kcn_g']}",
@@ -1394,7 +1394,7 @@ def dong_gop(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Đóng góp và triết lý khoa học", phan, ws)
     w1, w2 = 4.45, 4.35
     dau_muc(s, X0, Y0 - 0.04, w1, "Bốn đóng góp"); dau_muc(s, X1 - w2, Y0 - 0.04, w2, "Triết lý khoa học")
-    o = [("Đo tác dụng của “thấy code và chạy được test”", "Pass 158 → 173 và 159 → 171/180; KC từng lượt chưa đạt p < 0,05"),
+    o = [("Đo tác dụng của “thấy code và chạy được test”", "Pass 158 → 173 và 159 → 171/180; KC cũng tăng, từng lượt chưa đạt p < 0,05"),
          ("Nhãn benchmark che khâu hỏng thật", "73/73 lượt mang nhãn assertion, 72/73 hỏng ở khâu gọi API hoặc framework"),
          ("“Kịch bản là chuẩn” giúp bắt thêm lỗi cài", "245 → 280/320; trượt trên code đúng 20 → 25/320"),
          ("Chấm đặc tả UT bằng KC; bộ kiểm chứng", "A+ chưa khác A vượt mức dao động; hai cổng và sửa: KC_ngoài 15 → 24/38")]
@@ -1621,7 +1621,7 @@ def thong_ke(prs, D, ten):
               h["xn"]["holm"], "phép chính")]
     y, size = bang(s, [[runs_md(c) for c in r] for r in rows], X0, 0.98, X1 - X0, 4.1, [1.9, 1.75, 1.6, 1.75, 0.75, 0.75, 0.9], tu=12.5, den=11, dem=0.04)
     paras = [P("**Cụm = file feature:** các kịch bản cùng file không độc lập. KTC đều là bootstrap theo cụm. McNemar không tính cụm, nên có thêm cột cuối."),
-             P("**KC ở E1:** KTC lượt 2 không chứa 0 nhưng p = 0,064; sau Holm hai lượt đều 0,127. Nhóm không kết luận KC tăng."),
+             P("**KC ở E1:** kế hoạch ghi cả McNemar và KTC theo cụm; ở lượt 2 hai phép lệch nhau (KTC không chứa 0, p = 0,064). Đọc là có dấu hiệu tăng, chưa kết luận: p theo cụm 0,047 tính sau khi xem số, lượt 1 là 0,233."),
              P("**Không kiểm định:** RQ1, A+ so với A, RQ3, Pass và token của lượt xác nhận. Chạy lại cùng nhánh, KC trùng 168/180 (A) và 161/180 (B).")]
     hh = 6.36 - y - 0.12
     the(s, X0, y + 0.12, X1 - X0, hh, paras, vua(paras, X1 - X0 - 2 * LE, hh - 2 * LE_D, 13, 11), ten="Cách đọc", anchor=MSO_ANCHOR.MIDDLE, sau=0.25)
@@ -1773,7 +1773,7 @@ def cai_tien_bang(prs, D, ten):
         ("Cải tiến", "Đã làm", "Thí nghiệm kiểm", "Kết quả"),
         ("Nhánh B: agent thấy code và chạy được test (bài gốc [14] chỉ có view che code)", f"Dựng view đầy đủ cho {d['n_e1']} instance; thêm nhánh thấy code "
          "nhưng không chạy được test", "E1: A so với B, hai lượt (RQ2)", f"Pass {d['pass1_a']} → {d['pass1_b']}, {d['pass2_a']} → {d['pass2_b']}; "
-         "KC tăng ít hơn, chưa đạt ngưỡng"),
+         "KC cũng tăng ở cả hai lượt, chưa chắc chắn"),
         ("Chỉ dẫn “kịch bản là chuẩn, code có thể sai”", "Đổi đúng hai câu trong prompt", f"{d['n_y1']} cặp trên code có lỗi cài (RQ2)",
          f"Bắt lỗi {d['m1_o']} → {d['m1_p']}; báo động giả {d['gia_o']} → {d['gia_p']}"),
         ("Nhánh A+: thêm đặc tả UT của công cụ BA", "Công cụ viết đặc tả UT; chọn ca UT theo truy vết tới yêu cầu",
