@@ -140,6 +140,8 @@ Hoàng duyệt hai chỗ:
 - **Slide 24, RQ1:** "Cổng 1 kiểm tra checklist UT" thành "Cổng 2 kiểm khâu nối, cổng 1 kiểm đặc tả UT", vì 72/73 lượt trượt hỏng ở khâu nối (slide 11: cổng 2 kiểm khâu này).
 - **Token:** slide 14, 21, 24, 42, 47 và lời nói ghi thống nhất "khoảng 63%", bỏ "ít nhất". Số tính được là 62,95%, chưa gồm một phiên thiếu log của nhánh có cổng; slide 21 và 42 vẫn ghi điều này.
 
+- **Slide 7:** chân slide ghi "Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README". Câu chữ RQ chính thức là bản trong báo cáo, mục 3.1 (chốt 07/12), README và bài báo theo bản đó.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.
