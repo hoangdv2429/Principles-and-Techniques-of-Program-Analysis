@@ -71,5 +71,24 @@ data["lech_sau"] = sum(1 for r in tn if r.get("hien_dong_y", "").strip().lower()
 # số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại (BG-18)
 q = [r for r in csv.DictReader(open(ROOT / "results/Aplus2r2/quota_events.tsv", encoding="utf-8"), delimiter="\t") if r["kind"] == "quota"]
 data["quota_inst"] = len({r["instance_id"] for r in q})
+# luật UTQ-01 đo lại trên 109 ca sinh lại của hai feature *_paths (utq01/paths_109/ket_qua.md, sinh bởi chay_luat.py)
+import re
+k9 = (HERE.parent / "utq01/paths_109/ket_qua.md").read_text(encoding="utf-8").split("**Gộp hai feature**")[1].split("**v2algod")[0]
+gb = re.search(r"\| Luật báo \| (\d+) \| (\d+) \|", k9)
+gk = re.search(r"\| Luật không báo \| (\d+) \| (\d+) \|", k9)
+data["utq01_109"] = {"bat": int(gb[1]), "kkd": int(gb[1]) + int(gk[1]), "bao_nham": int(gb[2])}
+# luật UTQ-01 trên 415 ca (utq01/utq01_doi_chieu.md, sinh bởi do_utq01.py): cột công cụ và bản viết lại
+u = (HERE.parent / "utq01/utq01_doi_chieu.md").read_text(encoding="utf-8")
+ub = re.search(r"\| Báo \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|", u)
+uk = re.search(r"\| Không báo \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|", u)
+tu_kkd, tu_fp, cc_kkd, cc_fp = map(int, ub.groups())
+data["utq01_415"] = {"bat": cc_kkd, "kkd": cc_kkd + int(uk[3]), "bao": cc_kkd + cc_fp, "bao_nham": cc_fp,
+                     "viet_lai_bat": tu_kkd, "viet_lai_bao_nham": tu_fp}
+# luật UTQ-01 trên 50 ca ngoài mẫu (utq01/ngoai_mau/ket_qua.md, sinh bởi chay_luat.py)
+km = (HERE.parent / "utq01/ngoai_mau/ket_qua.md").read_text(encoding="utf-8").split("**Kết quả chính")[1].split("**Phân tích phụ")[0]
+kb = re.search(r"\| Luật báo \| (\d+) \| (\d+) \|", km)
+kk = re.search(r"\| Luật không báo \| (\d+) \| (\d+) \|", km)
+data["utq01_50"] = {"n": sum(map(int, kb.groups())) + sum(map(int, kk.groups())), "kkd": int(kb[1]) + int(kk[1]),
+                    "bao": int(kb[1]) + int(kb[2]), "bao_nham": int(kb[2])}
 (HERE / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(data, ensure_ascii=False))
