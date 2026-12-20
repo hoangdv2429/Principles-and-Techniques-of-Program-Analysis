@@ -23,6 +23,7 @@
 - Mô tả luật và số đo bằng mã của công cụ: `work/WS1-hoang/cong1-cong-cu/README.md`, `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`.
 - Bản viết lại theo mô tả, đối chiếu với công cụ trên 415 ca: `python3 work/WS3-thuyanh/utq01/do_utq01.py` (ra `work/WS3-thuyanh/utq01/utq01_doi_chieu.md`).
 - Đo ngoài mẫu 50 ca, theo thứ tự commit chọn mẫu, gán nhãn, chạy luật: `work/WS3-thuyanh/utq01/ngoai_mau/` (`ke_hoach.md`, `chon_mau.py`, `mau_50.csv`, `nhan_50.csv`, `chay_luat.py`, `ket_qua.md`). Đặc tả UT nguồn: `work/WS6-viet/xac_nhan/bg09/specs/export/`.
+- Đo lại trên 109 ca sinh lại của hai feature `*_paths`, theo thứ tự commit kế hoạch, gán nhãn, chạy luật: `work/WS3-thuyanh/utq01/paths_109/` (`ke_hoach.md`, `danh_sach.py`, `ca_109.csv`, `nhan_109.csv`, `duyet_bang_tinh.csv`, `chay_luat.py`, `ket_qua.md`). Chạy lại: `python3 work/WS3-thuyanh/utq01/paths_109/chay_luat.py`.
 
 ## Đối chiếu với bài Req2Test-Bench gốc (mục 5.1.5)
 
