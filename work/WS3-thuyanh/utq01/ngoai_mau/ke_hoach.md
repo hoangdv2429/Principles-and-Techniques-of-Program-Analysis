@@ -2,6 +2,8 @@
 
 Người làm: Thuỳ Anh · Ngày: 15/12/2026 · Anh Hoàng đồng ý ở #54 (15/12), hạn tối T5 17/12.
 
+**Trạng thái (17/12):** xong cả ba bước (#138). Kết quả: `ket_qua.md`. Phần kế hoạch dưới đây giữ nguyên như lúc viết.
+
 ## Mục đích
 
 Luật UTQ-01 được chọn sau khi xem nhãn của 415 ca và chỉ được đo trên chính 415 ca đó (mục 6.1.6). Phép đo này kiểm luật trên 50 ca UT mà luật chưa từng thấy. Đây là số mô tả, không kiểm định.

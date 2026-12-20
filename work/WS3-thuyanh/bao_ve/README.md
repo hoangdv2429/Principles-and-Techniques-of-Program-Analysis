@@ -1,6 +1,6 @@
 # BG-19 · Slide bảo vệ phần Thuỳ Anh
 
-Người làm: Đinh Thuỳ Anh · Ngày: 14/12/2026 · Việc: BG-19 (issue #54, PR hạn tối 16/12)
+Người làm: Đinh Thuỳ Anh · Ngày: 14/12/2026, cập nhật 20/12 · Việc: BG-19 (issue #54) · Trạng thái: xong (#87; sửa #98, #103, #162). Đã ghép vào slide bảo vệ chung `Presentation/Bao_ve/` (slide 20, 21, 39; #130)
 
 Phần trình bày: RQ1 phần A+ (chương 5.1.3) và đặc tả UT của công cụ BA tạo sinh cùng nhánh A+ (chương 6). 3 slide, khoảng 1 phút 30 giây.
 
@@ -17,7 +17,7 @@ Phần trình bày: RQ1 phần A+ (chương 5.1.3) và đặc tả UT của côn
 - κ và số ca trùng: `work/WS3-thuyanh/agreement.md` (sinh bởi `agreement.py`, đo trước thống nhất); số ca lệch trước và sau thống nhất: `agreement_thong_nhat.csv` (BG-16).
 - Số instance A+ lượt 2 bị chặn hạn mức: `results/Aplus2r2/quota_events.tsv` (BG-18).
 - Pass và KillComplete của A và A+ trên 45 instance, số instance đổi kết quả giữa hai lượt: `results/{E1,E1r2}/runs/*-A-*`, `results/{Aplus2,Aplus2r2}/runs/*` (`instances.jsonl`).
-- Khâu hỏng của 14 lượt A+ trượt: `work/WS2-hien/fail_causes.csv`.
+- Khâu hỏng của 14 lượt A+ trượt đã phân loại (6 lượt chạy thử, 8 lượt của lượt 1): `work/WS2-hien/fail_causes.csv`. 11 lượt trượt của A+ lượt 2 chưa phân loại: đếm từ `results/Aplus2r2/runs/*` (`instances.jsonl`), `make_data.py` dừng nếu `fail_causes.csv` đã có lượt 2.
 
 Cùng cách đếm với `bao_cao/so_lieu_chuong.py`; số khớp chương 5.1.3 và chương 6.
 
