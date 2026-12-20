@@ -99,6 +99,22 @@ Lời nói của slide 5, 6, 7, 8 rút ngắn vì nội dung đã trình bày �
 
 **Còn hở:** ca ở slide 18 là ca minh hoạ, chọn sau khi xem số; ở ca này nhánh B kém nhánh A, ngược chiều với kết quả chung của RQ2 (ghi chú slide 18 có câu trả lời). README của Thuỳ Anh còn ghi số slide cũ (20, 21, 39), nay là 19, 20, 38.
 
+## Ghép bốn slide mới của Thuỳ Anh (tối 20/12/2026)
+
+Thuỳ Anh làm lại phần RQ4a theo câu hỏi và thứ tự của chương 6 (PR #171). Hoàng duyệt cách ghép: hai slide đầu vào bài chính, hai slide sau vào phụ lục để giữ khoảng 20 phút. Không chạy thí nghiệm mới, không gọi model, không chấm lại.
+
+**Bài nay có 53 slide** (thêm slide 38). Mọi slide phụ lục từ 38 trở đi ở các mục trên tăng thêm một.
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 19 | Lưới 415 ô đổi thành ba thanh 296, 107 và 11 ca; nguyên chữ của Thuỳ Anh | slide 1 của Thuỳ Anh |
+| 20 | Bỏ "46,7% = 46,7%", cặp số 5,5 và 6,0 và biểu đồ. Nay là hai ô A và A+, chênh lệch từ −3 đến +3 instance đặt cạnh 2 và 10 instance đổi khi chạy lại. Giữ câu mẫu 45 chọn phân tầng | slide 2 của Thuỳ Anh, chương 6 mục 6.1.5, `results/Aplus2/README.md` |
+| 20 | Thanh cuối gom ba việc công cụ cần, trỏ tới slide UTQ-01 | slide 4 của Thuỳ Anh |
+| 38 (mới) | Luật gợi ý UTQ-01, nguyên chữ. Thêm một câu ở chân: 153 cảnh báo là của bản luật trong công cụ, bản nhóm viết lại báo 131 | slide 3 và `data.json` của Thuỳ Anh, mục `utq01_415` |
+| 39 | Trả lời RQ4a và ba việc, nguyên chữ | slide 4 của Thuỳ Anh |
+
+**Người trình bày cần đọc lại:** Thuỳ Anh (20: lời nói rút gọn từ slide 2 và 4). Lời nói slide 19 chép nguyên.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.

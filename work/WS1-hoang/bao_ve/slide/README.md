@@ -1,8 +1,8 @@
 # Slide bảo vệ ghép của cả nhóm (BG-19)
 
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026, ghép lại 20/12/2026.
-- **Sản phẩm:** `slide_bao_ve.pptx`, 52 slide: 29 slide trình bày, 4 slide tài liệu tham khảo, 19 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 20 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
-- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 52 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12, rồi soát lại từng câu hỏi nghiên cứu với bằng chứng và xếp lại để nối tiếp từ M2 (tối 20/12): `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
+- **Sản phẩm:** `slide_bao_ve.pptx`, 53 slide: 29 slide trình bày, 4 slide tài liệu tham khảo, 20 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 20 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
+- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 53 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12, rồi soát lại từng câu hỏi nghiên cứu với bằng chứng và xếp lại để nối tiếp từ M2, và ghép bốn slide mới của Thuỳ Anh (tối 20/12): `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
 
 ## Biên bản của bộ phận
 
@@ -25,15 +25,15 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 | 5 Bốn câu hỏi nghiên cứu | 7 | Duy | slide 1 của Duy; phần đóng góp chuyển sang slide 26; RQ4 ghi đã cập nhật theo góp ý của thầy |
 | 6 Dữ liệu: chọn benchmark và lý do | 8 | Lưu | chương 4, slide 3 của Lưu |
 | 7 Thiết kế thí nghiệm | 9 | Duy | slide 2 của Duy |
-| 8 Quy trình thực nghiệm | 47 (phụ lục) | Duy | slide 8 lần 1, chương 4; thêm dải nhánh có cổng |
+| 8 Quy trình thực nghiệm | 48 (phụ lục) | Duy | slide 8 lần 1, chương 4; thêm dải nhánh có cổng |
 | 9 Phương pháp đo | 10 | Duy | slide 9 lần 1, chương 4 |
 | (chưa có) | 11 Bộ kiểm chứng 4 cổng | Hào | slide 2 của Hào |
-| 10, 11, 12 Khái niệm Chương 9, ba bài báo gốc | 12 (gộp) | Hiền | slide 10–12 lần 1, đổi theo RQ đã chốt 07/12; bản đầy đủ ở slide 48, 49, 50 |
+| 10, 11, 12 Khái niệm Chương 9, ba bài báo gốc | 12 (gộp) | Hiền | slide 10–12 lần 1, đổi theo RQ đã chốt 07/12; bản đầy đủ ở slide 49, 50, 51 |
 | 13 Từ ba bài gốc đến hai benchmark | 13 Từ tài liệu đến bốn khoảng trống | Hiền | slide 1 của Hiền, chương 2 |
-| 14 Cải tiến so với Req2Test-Bench gốc | 14 | Hoàng | dựng thành hình; bảng đầy đủ ở slide 46 |
+| 14 Cải tiến so với Req2Test-Bench gốc | 14 | Hoàng | dựng thành hình; bảng đầy đủ ở slide 47 |
 | 17 Kết quả E1 (biểu đồ và ba thẻ) | 15, 16, 17: RQ1, RQ2, RQ3 | Hiền, Việt, Duy | slide 3 của Hiền, slide 1 của Việt, slide 3 của Duy |
 | (chưa có; ca đã nêu ở slide 29 của M2) | 18 Một ca cụ thể: test chạy đạt mà vẫn bỏ sót lỗi | Duy | `ca_sot_loi.json` |
-| 19 Pilot E1+ | 19, 20: RQ4, đặc tả UT | Thuỳ Anh | slide 1, 2 của Thuỳ Anh; slide 3 thành thanh "Ý nghĩa cho bộ phận" |
+| 19 Pilot E1+ | 19, 20: RQ4, đặc tả UT | Thuỳ Anh | slide 1, 2 của Thuỳ Anh (PR #171); ba việc công cụ cần (slide 4) rút thành một thanh ở slide 20; slide 3 (UTQ-01) ở phụ lục 38 |
 | (chưa có) | 21 BG-09 | Việt | slide 2 của Việt |
 | (chưa có) | 22, 23 DevBench, đánh giá của bộ phận | Hào | slide 3, 4 của Hào, nguyên chữ |
 | 18 Kết quả theo câu hỏi nghiên cứu | 24 | Hoàng | `data.json` |
@@ -41,11 +41,11 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 | 21 Đóng góp và triết lý khoa học | 26 | Hiền | bảng 3.2 của Duy, slide 2 của Hiền |
 | (chưa có) | 27 Đóng góp cho bộ phận và biên bản | Hoàng | chương 8.5, `bien_ban.json` |
 | 22 Kế hoạch tới M2 | 28 Giới hạn và kế hoạch tiếp theo | Hoàng | chương 8.3, 8.4; mỗi giới hạn đi với một việc tiếp theo |
-| 23 đến 32 Cảm ơn, tài liệu, phụ lục | 29 đến 52 | Hoàng | slide 40 đến 46: chi tiết phương pháp, dựng thêm ngày 20/12; slide 47 đến 50: slide chính chuyển xuống |
+| 23 đến 32 Cảm ơn, tài liệu, phụ lục | 29 đến 53 | Hoàng | slide 41 đến 47: chi tiết phương pháp, dựng thêm ngày 20/12; slide 48 đến 51: slide chính chuyển xuống |
 
 Bỏ hai slide của lần 1 vì không còn hợp: 15 "Công cụ đã chạy" (model và phiên bản nay ở chân slide 9) và 16 "Tiến độ thực nghiệm".
 
-**Từng bạn kiểm slide của mình.** Slide 19, 22, 23 giữ nguyên chữ (trừ tiêu đề). Các slide khác đã rút gọn. Bản gốc của những slide bị rút hoặc gộp nhiều nằm ở phụ lục, nguyên chữ: Lưu 1 và 3, Hào 2, Hiền 2, Thuỳ Anh 3 (slide 34 đến 38). Ghi chú nào có dòng `[Soạn lại từ …]` là lời mới, người trình bày đọc lại.
+**Từng bạn kiểm slide của mình.** Slide 19, 22, 23 giữ nguyên chữ (trừ tiêu đề). Các slide khác đã rút gọn. Bản gốc của những slide bị rút hoặc gộp nhiều nằm ở phụ lục, nguyên chữ: Lưu 1 và 3, Hào 2, Hiền 2, Thuỳ Anh 3 và 4 (slide 34 đến 39; slide 38 thêm một câu ở chân, khai trong `them_chu`). Ghi chú nào có dòng `[Soạn lại từ …]` là lời mới, người trình bày đọc lại.
 
 ## Đầu vào
 
@@ -76,15 +76,15 @@ python tai_lieu.py      # -> tai_lieu.json; chạy lại khi danh mục trong ma
 python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 ```
 
-- Cả sáu script có `--check`. `ghep_slide.py --check` kiểm: số từ hai chữ số trở lên trên slide chính và slide 40 đến 50 phải có trong nguồn đã ghi, slide chép nguyên đủ từng từ, số trong biểu đồ khớp, không có tên riêng (quy tắc 9), và bài của các bạn chưa đổi sau lần ghép. Nó không kiểm được ý của câu chữ đã rút gọn.
+- Cả sáu script có `--check`. `ghep_slide.py --check` kiểm: số từ hai chữ số trở lên trên slide chính và slide 41 đến 51 phải có trong nguồn đã ghi, slide chép nguyên đủ từng từ, số trong biểu đồ khớp, không có tên riêng (quy tắc 9), và bài của các bạn chưa đổi sau lần ghép. Nó không kiểm được ý của câu chữ đã rút gọn.
 - Bạn nào sửa slide hay lời nói thì sửa ở thư mục của mình. Nếu slide đó đã rút gọn thì sửa cả hàm tương ứng trong `ghep_slide.py`, rồi ghép lại; không sửa tay file pptx.
 - Đổi thứ tự hay người nói: sửa `THU_TU` trong `ghep_slide.py`.
 
 ## Còn chờ
 
 - PR ở repo công cụ chưa gộp. Gộp rồi thì sửa câu tương ứng ở slide 23 (bài của Hào) và 27.
-- Duy, Thuỳ Anh: các chỗ cần sửa đã gửi ở #54 ngày 20/12. Sửa xong thì ghép lại.
-- Bài gốc thứ ba, NameRTS, đã có trong danh mục báo cáo; slide 12, 49 và 50 chưa ghi số của bài này. Lưu dựng lại PDF báo cáo thì chạy lại `tai_lieu.py` rồi `ghep_slide.py`.
+- Duy: các chỗ cần sửa đã gửi ở #54 ngày 20/12. Sửa xong thì ghép lại.
+- Bài gốc thứ ba, NameRTS, đã có trong danh mục báo cáo; slide 12, 50 và 51 chưa ghi số của bài này. Lưu dựng lại PDF báo cáo thì chạy lại `tai_lieu.py` rồi `ghep_slide.py`.
 
 ## Phần dùng AI
 

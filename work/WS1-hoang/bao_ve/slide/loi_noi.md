@@ -210,6 +210,16 @@ HỎI: Vậy cứ mở tài liệu mẫu là tốt hơn? → Trong các test đ�
 
 HỎI: 6 mutant đó có quan trọng không? → Cả 6 đều là hàm bị đổi thành trả về None, phần lớn ở code mở và đọc tài liệu có sẵn. Test của lập trình viên bắt được cả 6, nên theo định nghĩa KC thì test sót chúng là chưa đạt.
 
+### a_aplus
+
+Soạn từ: lời nói slide 2 và 4 của Thuỳ Anh, rút gọn; thêm một câu về luật UTQ-01.
+
+Câu thứ hai: đưa đặc tả UT cho agent thì test có bắt lỗi tốt hơn không? Nhánh A chỉ có kịch bản, nhánh A+ có thêm các ca UT. Mỗi nhánh chạy hai lượt trên 45 instance.
+
+Trung bình hai lượt, KC của cả hai đều là 46,7%; Pass là 81,1% và 78,9%. Em không nói hai nhánh bằng nhau. A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2, trong khi chỉ chạy lại cùng một nhánh đã đổi 2 instance với A và 10 instance với A+. Chênh lệch nằm trong mức dao động đó, nên em nói: chưa phát hiện khác biệt. Với 45 instance, phép so cũng chỉ thấy được chênh lệch từ khoảng 13 điểm trở lên.
+
+Trả lời ý a của RQ4: đặc tả UT chủ yếu lặp lại kịch bản, và chưa phát hiện nó giúp test bắt lỗi tốt hơn. Để có ích, công cụ cần viết ca biên và ca lỗi mới, kiểm đúng đối tượng mà kịch bản yêu cầu, và kiểm tra ca UT trước khi dùng. Cho việc thứ ba, nhóm đã viết luật gợi ý UTQ-01, số đo ở phụ lục.
+
 ### bg09
 
 Soạn từ: lời nói slide 2 của Việt, rút gọn; thêm kết quả chung và đối chứng cùng ngân sách (góp ý soát slide 20/12).

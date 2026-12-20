@@ -85,8 +85,8 @@ THU_TU = [
     (P4, W6, "ket_qua_rq2", 1, "17", None),
     (P4, W7, "ket_qua_rq3", 3, "17", None),
     (P4, W7, "ca_sot_loi", None, "mới", None),
-    (P4, W3, "luoi_415", 1, "19", [(W3, 1, None)]),
-    (P4, W3, "a_aplus", 2, "19", [(W3, 2, None), (W3, 3, "Kết quả này trong phạm vi")]),
+    (P4, W3, "ca_ut_415", 1, "19", [(W3, 1, None)]),
+    (P4, W3, "a_aplus", 2, "19", None),
     (P4, W6, "bg09", 2, "mới", None),
     (P4, W4, "case_devbench", 3, "mới", [(W4, 3, None)]),
     (P4, W4, "bg10", 4, "mới", [(W4, 4, None)]),
@@ -103,7 +103,8 @@ PHU_LUC = [
     ("Phụ lục: quy trình đề xuất (TO-BE), chi tiết", W4, 2, "to_be_chu"),
     ("Phụ lục: ba nguyên tắc phương pháp luận", W2, 2, "ba_nguyen_tac"),
     ("Phụ lục: DevBench, dữ liệu nền", W5, 3, "nen_devbench"),
-    ("Phụ lục: ba việc để đặc tả UT có ích", W3, 3, "ba_viec"),
+    ("Phụ lục: luật gợi ý UTQ-01", W3, 3, "utq01"),
+    ("Phụ lục: ba việc để đặc tả UT có ích", W3, 4, "ba_viec"),
 ]
 # Phụ lục dựng thêm ngày 20/12 theo góp ý soát slide: chi tiết phương pháp chuyển khỏi slide chính. (tiêu đề, hàm, câu dẫn khi mở)
 PHU_LUC_THEM = [
@@ -121,13 +122,13 @@ PHU_LUC_THEM = [
 ]
 # Bốn slide cuối của PHU_LUC_THEM vốn là slide chính, chuyển xuống phụ lục tối 20/12 để vào phần kết quả sớm hơn; giữ nguyên nội dung.
 CHUYEN_PL = {"quy_trinh": W7, "khai_niem": W2, "ba_bai_goc": W2, "thiet_ke_tu_bai_goc": W2}
-GIU_NGUYEN = {"luoi_415", "case_devbench", "bg10"}  # slide chính chép nguyên chữ của người làm (trừ tiêu đề)
+GIU_NGUYEN = {"ca_ut_415", "case_devbench", "bg10"}  # slide chính chép nguyên chữ của người làm (trừ tiêu đề)
 
 # Câu hỏi dự kiến -> slide, theo thứ tự câu trong loi_noi.md của từng người (Hoàng: tra_loi_bao_ve.md).
 HOI = {
     W1: ["bg09"] * 5 + ["to_be", "bg09", "cam_on", "bg09", "bien_ban"],
-    W2: ["ket_qua_rq1"] * 4 + ["dong_gop", "luoi_415"] + ["khoang_trong"] * 2,
-    W3: ["luoi_415"] * 3 + ["a_aplus"] * 3,
+    W2: ["ket_qua_rq1"] * 4 + ["dong_gop", "ca_ut_415"] + ["khoang_trong"] * 2,
+    W3: ["ca_ut_415"] * 3 + ["a_aplus"] * 3,
     W4: ["bai_toan", "to_be", "to_be", "case_devbench", "case_devbench", "case_devbench", "bg10", "bg10", "bg10", "bg10", "case_devbench"],
     W5: ["hien_trang_quy_trinh"] * 5 + ["du_lieu"] * 2,
     W6: ["bg09"],
@@ -156,7 +157,7 @@ NGUON_SO = {
     "ket_qua_rq2": ["data.json", "thong_ke_them.json", f"work/{W6}/bao_ve/slides.md", "work/WS1-hoang/ne-loi/ket_qua.json"],
     "ket_qua_rq3": ["thong_ke_them.json", f"work/{W7}/bao_ve/slides.md", f"work/{W7}/bao_ve/loi_noi.md", f"{BC[W7]}/ch5_3.md"],
     "ca_sot_loi": ["ca_sot_loi.json"],
-    "a_aplus": [f"work/{W3}/bao_ve/slides.pptx", f"work/{W7}/bao_ve/loi_noi.md", f"work/{W7}/aplus_vs_noise.md", "data.json"],
+    "a_aplus": [f"work/{W3}/bao_ve/slides.pptx", f"work/{W7}/aplus_vs_noise.md", "results/Aplus2/README.md", "data.json"],
     "bg09": ["data.json", "thong_ke_them.json", f"work/{W6}/bao_ve/slides.md", f"work/{W6}/xac_nhan/ket_qua.md", "work/WS1-hoang/bg09-best2/README.md",
              f"work/{W6}/test_diff/README.md"],
     "bon_tra_loi": ["data.json", f"work/{W3}/bao_ve/data.json", f"{BC[W7]}/ch5_3.md", "work/WS1-hoang/ne-loi/ket_qua.json"],
@@ -641,17 +642,6 @@ def bang(s, rows, x, y, w, h_max, cot=None, tu=13, den=11, ten="Bảng", dau=Tru
             ghi(cell.text_frame, [dict(runs=runs or [("", {})])], size,
                 WHITE if la_dau else RED if k == 0 and dam else INK, PP_ALIGN.CENTER if so[k] and k else None)
     return y + sum(hs), size
-
-
-def to_mau(blob, rgb):
-    """Biểu tượng PNG một màu: tô lại."""
-    im = Image.open(io.BytesIO(blob)).convert("RGBA")
-    moi = Image.new("RGBA", im.size, tuple(int(rgb[i:i + 2], 16) for i in (0, 2, 4)) + (0,))
-    moi.putalpha(im.getchannel("A"))
-    out = io.BytesIO()
-    moi.save(out, "PNG")
-    out.seek(0)
-    return out
 
 
 def slide_moi(prs, layout, title, phan=None, ws=None):
@@ -1405,18 +1395,28 @@ def ca_sot_loi(prs, phan, ws, n, D):
 
 
 def a_aplus(prs, phan, ws, n, D):
-    s, sl, o, _ = mo_pptx(prs, phan, ws, n, D, "Kết quả RQ4: chưa phát hiện A+ khác A vượt mức dao động")
-    (nhom, day), = so_chart(sl)
-    dau_muc(s, X0, Y0 - 0.04, 5.3, f"Tỷ lệ KC (%), n = {D['so']['n_aplus']} instance chọn theo kết quả A lượt 1", 13.5)
-    bieu_do(s, XL_CHART_TYPE.COLUMN_CLUSTERED, nhom, [(t, v) for t, (_, v) in zip(("A (che thân hàm)", "A+ (A cộng đặc tả UT)"), day)],
-            X0 - 0.1, Y0 + 0.2, 5.45, 4.1, [LINE, RED], "Biểu đồ KC", den=62, chu=13)
-    goc = [tuple(o[f"Text {j}"].text_frame.text for j in c) for c in ((2, 3), (5, 6), (8, 9))]  # thẻ 1, 2 viết lại 20/12 (soát theo RQ)
-    ba_the(s, [(goc[0][0], "KC trung bình hai lượt, chưa đủ để kết luận tương đương. Pass: A 81,1%, A+ 78,9%"),
-               ("5,5 và 6,0", "số instance khác nhau về KC, trung bình: 5,5 giữa A và A+; 6,0 giữa hai lượt cùng nhánh (A: 2, A+: 10)"), goc[2]], h=1.33)
-    thanh(s, Y0 + 4.42, [P("**Ý nghĩa cho bộ phận:** công cụ cần viết ca biên và ca lỗi mới, kiểm đúng đối tượng của kịch bản, và cho test qua bộ "
-                         "kiểm chứng trước khi tin.")], tu=14, h_max=0.75)
-    chan_kc(s, o["Text 10"].text_frame.text + f" Mẫu {D['so']['n_aplus']} chọn phân tầng, không đại diện cho {D['so']['n_e1']} instance; chỉ phát hiện được chênh "
-               "lệch từ khoảng 13 điểm trở lên.", y=6.16, h=0.68)
+    """Slide 2 của Thuỳ Anh (PR #171), dựng theo mẫu chung; thêm ba việc công cụ cần (slide 4) và phạm vi của mẫu."""
+    s, c = mo_w3(prs, phan, ws, n, D, "Kết quả RQ4: chưa phát hiện khác biệt giữa A+ và A")
+    hoi, a, kc_a, pa_a, ap, kc_p, pa_p, dn, vi_sao, ly_do, nghia, gh = c
+    dau_muc(s, X0, Y0 - 0.04, X1 - X0, hoi)
+    gap, y, h = 0.18, Y0 + 0.34, 1.12
+    w = (X1 - X0 - gap) / 2
+    for i, (ten, kc, pa) in enumerate(((a, kc_a, pa_a), (ap, kc_p, pa_p))):
+        the(s, X0 + i * (w + gap), y, w, h, [P(ten, b=True, rgb=RED if i else INK), P([(kc, {"b": True, "c": RED if i else INK})], k=2.0)], 14.5,
+            "hong" if i else "xam", MSO_ANCHOR.MIDDLE, ten=f"Nhánh {'A+' if i else 'A'}", sau=0.05)
+        hop(s, X0 + i * (w + gap) + w - 1.75, y + 0.5, 1.55, 0.5, [P(pa)], 15, anchor=MSO_ANCHOR.MIDDLE, can=PP_ALIGN.RIGHT, ten=f"Pass {'A+' if i else 'A'}")
+    y += h + 0.1
+    hop(s, X0, y, X1 - X0, 0.45, [P(dn.replace("KillComplete", "KC (KillComplete)").replace("lỗi cài thử", "lỗi cài thử (mutant)"))], 12.5, ten="Định nghĩa KC")
+    y += 0.5
+    paras = [P(vi_sao, b=True, rgb=RED), P(ly_do)]
+    hl = cao(paras, 14.5, X1 - X0)
+    hop(s, X0, y, X1 - X0, hl, paras, 14.5, ten="Vì sao chưa phát hiện")
+    y = thanh(s, y + hl + 0.1, [P(dam_dau(nghia))], tu=14.5, h_max=0.75)
+    viec = [x for x in chu_w3(D, 4) if not re.fullmatch(r"\d", x)][2:8:2]  # ba việc, bỏ dòng lý do
+    viec = [v[0].lower() + v[1:] for v in viec]
+    thanh(s, y + 0.12, [P(f"**Để đặc tả UT có ích, công cụ cần:** {viec[0]}; {viec[1]}; {viec[2]}, ví dụ bằng luật gợi ý UTQ-01 (slide {so_pl('utq01')}).")],
+          "xam", tu=14, h_max=0.85, ten="Ba việc")
+    chan(s, f"{gh} Mẫu {D['so']['n_aplus']} chọn phân tầng theo kết quả A lượt 1, không đại diện cho {D['so']['n_e1']} instance.", y=6.3, h=0.54)
     return s, []
 
 
@@ -1603,37 +1603,42 @@ def tieu_de_goc(g, ws):
     return next(sh for sh in g.shapes if (sh.name == "TextBox 2" if ws == W5 else sh.is_placeholder and sh.placeholder_format.type == 1))
 
 
-def luoi_415(prs, phan, ws, n, D, ten="Kết quả RQ4: 71,3% ca UT chỉ chép lại ví dụ có sẵn"):
-    """Lưới 415 ô: chép nguyên các khối, đổi màu; xám và cam giữ vì lời nói nhắc hai màu này."""
-    s, sl, o, _ = mo_pptx(prs, phan, ws, n, D, ten)
-    doi = {"accent1": "accent4", "accent2": "accent5", "accent3": "accent1", "accent4": "tx2", "tx1": "tx2"}
-    for sh in sl.shapes:
-        if sh.is_placeholder:
-            continue
-        el = copy.deepcopy(sh._element)
-        for e in el.iter(qn("a:schemeClr")):
-            e.set("val", doi.get(e.get("val"), e.get("val")))
-        for e in el.iter(qn("a:latin"), qn("a:ea"), qn("a:cs")):
-            e.set("typeface", FONT)
-        for e in el.iter(qn("a:rPr")):
-            if e.get("sz") in ("1100", "1200"):
-                e.set("sz", "1350")
-            elif e.get("sz") == "1400":
-                e.set("sz", "1600")
-        if sh.name == "Text 429":  # dòng cuối: đưa vào thanh nhấn
-            continue
-        s.shapes._spTree.append(el)
-        moi = s.shapes[-1]
-        k = 1.12 if sh.left < Inches(6) else 1.32  # khổ 4:3 cao hơn: giãn dọc lưới 12%, chú giải 32%
-        moi.top = Emu(round(Inches(Y0) + (moi.top - Inches(1.1)) * k))
-        if sh.width < Inches(0.2):
-            moi.height = Emu(round(moi.height * k))
-        elif sh.name == "Text 1":
-            moi.width, moi.top = Inches(9), Inches(Y0)
-        elif sh.name in ("Text 419", "Text 422", "Text 425", "Text 428"):
-            moi.top, moi.height = moi.top - Inches(0.1), Inches(0.5)
-            moi.text_frame.vertical_anchor = MSO_ANCHOR.TOP
-    thanh(s, 5.65, [P(o["Text 429"].text_frame.text)], tu=14.5, h_max=0.8)
+def chu_w3(D, n):
+    """Chữ trên slide n của Thuỳ Anh theo thứ tự đặt, bỏ placeholder, khối trống và bảng (tên khối trong file bị trùng nên không tra theo tên)."""
+    return [sh.text_frame.text for sh in D["pptx"][W3].slides[n - 1].shapes
+            if not sh.is_placeholder and sh.has_text_frame and sh.text_frame.text.strip()]
+
+
+def mo_w3(prs, phan, ws, n, D, ten):
+    return slide_moi(prs, "1_Section Header", ten, phan, ws), chu_w3(D, n)
+
+
+def dam_dau(t):
+    """In đậm cụm trước dấu hai chấm đầu tiên."""
+    return re.sub(r"^([^:]+:)", r"**\1**", t)
+
+
+def ca_ut_415(prs, phan, ws, n, D, ten="Kết quả RQ4: 71,3% số ca UT chỉ lặp lại kịch bản"):
+    """Slide 1 của Thuỳ Anh (PR #171), nguyên chữ: ba thanh ngang, dài theo số ca như bản gốc."""
+    s, c = mo_w3(prs, phan, ws, n, D, ten)
+    hoi, cach, *hang, nghia, gh = c
+    dau_muc(s, X0, Y0 - 0.04, X1 - X0, hoi)
+    paras = [P(cach)]
+    hop(s, X0, Y0 + 0.3, X1 - X0, 0.55, paras, vua(paras, X1 - X0, 0.3, 14, 12), ten="Cách làm")
+    ca = [int(re.match(r"\d+", hang[i + 2]).group()) for i in (0, 3, 6)]
+    dai = [sh.width / 914400 for sh in D["pptx"][ws].slides[n - 1].shapes if sh.name.startswith("cot_")]
+    if any(abs(v / dai[0] - k / ca[0]) > 0.02 for v, k in zip(dai, ca)):
+        raise SystemExit("slide 1 của Thuỳ Anh: độ dài thanh không khớp số ca")
+    x, w_max, y, buoc = 4.85, 2.9, Y0 + 0.95, 1.1
+    for i, (k, mau) in enumerate(zip(ca, (CHI, CAM, RED))):
+        dau, phu, so = hang[3 * i:3 * i + 3]
+        yy = y + i * buoc
+        hop(s, X0, yy, x - X0 - 0.15, 0.95, [P(dau, b=True, rgb=RED, k=1.18), P(phu)], 14, anchor=MSO_ANCHOR.MIDDLE, ten=f"Nhóm {i + 1}", sau=0.1)
+        w = w_max * k / ca[0]
+        khoi(s, x, yy + 0.2, w, 0.55, mau, MSO_SHAPE.RECTANGLE, ten=f"Thanh {i + 1}")
+        hop(s, x + w + 0.12, yy + 0.2, 1.55, 0.55, [P(so, b=True)], 15, anchor=MSO_ANCHOR.MIDDLE, ten=f"Số ca {i + 1}")
+    thanh(s, y + 3 * buoc + 0.12, [P(dam_dau(nghia))], tu=15, h_max=0.8)
+    chan(s, gh, y=6.3, h=0.5)
     return s, []
 
 
@@ -1707,19 +1712,42 @@ def nen_devbench(prs, phan, ws, n, D, ten):
     return s, []
 
 
+def them_chu():
+    """Câu ghép thêm vào slide chép nguyên -> {hàm: câu}; kiem() chỉ cho thừa đúng câu này."""
+    d = json.loads((ROOT / f"work/{W3}/bao_ve/data.json").read_text(encoding="utf-8"))
+    u = d["utq01_415"]
+    return {"utq01": f"Trên {d['n_cases']} ca, {u['bao']} cảnh báo là của bản luật trong công cụ; bản nhóm viết lại báo "
+                     f"{u['viet_lai_bat'] + u['viet_lai_bao_nham']} ca, cũng bắt {u['viet_lai_bat']}."}
+
+
+def utq01(prs, phan, ws, n, D, ten):
+    """Slide 3 của Thuỳ Anh (PR #171), nguyên chữ; thêm một câu ghi bản luật nào cho ra 153 cảnh báo."""
+    s, (hoi, cach, nghia, gh) = mo_w3(prs, phan, ws, n, D, ten)
+    dau_muc(s, X0, Y0 - 0.04, X1 - X0, hoi)
+    paras = [P(cach)]
+    hop(s, X0, Y0 + 0.36, X1 - X0, 0.6, paras, vua(paras, X1 - X0, 0.6, 14.5, 12), ten="Cách làm")
+    tb = next(sh.table for sh in D["pptx"][ws].slides[n - 1].shapes if sh.has_table)
+    y, size = bang(s, [[[(c.text_frame.text, {})] for c in r.cells] for r in tb.rows], X0, Y0 + 1.15, X1 - X0, 3.0, [2.6, 3.4, 3.0], tu=14.5, dem=0.16)
+    thanh(s, y + 0.25, [P(dam_dau(nghia))], tu=15, h_max=0.8)
+    chan(s, f"{gh} {them_chu()['utq01']}", y=6.3, h=0.5)
+    return s, [size]
+
+
 def ba_viec(prs, phan, ws, n, D, ten):
-    s, sl, o, _ = mo_pptx(prs, phan, ws, n, D, ten)
-    gap = 0.2
-    w, h, y = (X1 - X0 - 2 * gap) / 3, 3.3, Y0 + 0.25
-    for i, (a, b_) in enumerate(((2, 3), (5, 6), (8, 9))):
-        x, icon = X0 + i * (w + gap), o[f"Image {i}"]
-        the(s, x, y, w, h, [P("")], 12, "hong" if i == 2 else "xam", ten=f"Thẻ {i + 1}")
-        pic = s.shapes.add_picture(to_mau(icon.image.blob, RED), Inches(x + 0.2), Inches(y + 0.25), Inches(0.65), Inches(0.65))
-        pic.name = f"Biểu tượng {i + 1}"
-        pic._element.nvPicPr.cNvPr.set("descr", icon._element.nvPicPr.cNvPr.get("descr"))
-        hop(s, x + 0.2, y + 1.1, w - 0.35, 0.6, [P(o[f"Text {a}"].text_frame.text, b=True)], 17, RED, ten=f"Việc {i + 1}")
-        hop(s, x + 0.2, y + 1.62, w - 0.35, 1.5, [P(o[f"Text {b_}"].text_frame.text)], 16, ten=f"Lý do {i + 1}")
-    thanh(s, y + h + 0.3, [P(o["Text 10"].text_frame.text)], tu=14, h_max=0.9)
+    """Slide 4 của Thuỳ Anh (PR #171), nguyên chữ."""
+    s, c = mo_w3(prs, phan, ws, n, D, ten)
+    hoi, dan, *viec, tiep, gh = c
+    dau_muc(s, X0, Y0 - 0.04, X1 - X0, hoi)
+    hop(s, X0, Y0 + 0.36, X1 - X0, 0.35, [P(dan, b=True)], 15, ten="Dẫn")
+    y, h = Y0 + 0.85, 1.0
+    for i in range(3):
+        so, dau, phu = viec[3 * i:3 * i + 3]
+        yy = y + i * (h + 0.14)
+        the(s, X0, yy, X1 - X0, h, [P("")], 12, "xam", ten=f"Thẻ {i + 1}")
+        vien_thuoc(s, X0 + 0.2, yy + 0.25, 0.5, 0.5, [P(so, b=True)], 16, do=True, ten=f"Số {i + 1}")
+        hop(s, X0 + 0.95, yy, X1 - X0 - 1.1, h, [P(dau, b=True, rgb=RED, k=1.12), P(phu)], 14.5, anchor=MSO_ANCHOR.MIDDLE, ten=f"Việc {i + 1}", sau=0.12)
+    thanh(s, y + 3 * h + 2 * 0.14 + 0.2, [P(tiep)], tu=14.5, h_max=0.8)
+    chan(s, gh, y=6.3, h=0.5)
     return s, []
 
 
@@ -2105,14 +2133,14 @@ def kiem(prs, D):
             continue
         co = {b for f in NGUON_SO.get(ham, []) for _, b in so_trong(doc_nguon(f))}
         # bỏ số tài liệu tham khảo, số mục, số trang slide phụ lục
-        chu = re.sub(r"\[\d+\]|§[\d.–]+|slide \d+(?:, \d+)*", " ", chu_slide(s))
+        chu = re.sub(r"\[\d+\]|§[\d.–]+|slide \d+(?:(?: \([^)]*\))?, \d+)*", " ", chu_slide(s))
         thieu = sorted(a for a, b in so_trong(chu + " " + so_bd(s)) if b not in co)
         if thieu:
             loi.append(f"slide {i} ({ham}): số không có trong nguồn {thieu}")
     tl = sum(1 for s in ds if s.shapes.title and s.shapes.title.text_frame.text.startswith("Tài liệu tham khảo"))
-    chep = [(i, ws, n) for i, (_, ws, ham, n, *_) in enumerate(THU_TU, 1) if ham in GIU_NGUYEN]
-    chep += [(len(THU_TU) + tl + k, ws, n) for k, (_, ws, n, _) in enumerate(PHU_LUC, 1)]
-    for i, ws, n in chep:  # slide chép nguyên: đủ chữ của người làm (trừ tiêu đề, chú thích hình)
+    chep = [(i, ws, n, ham) for i, (_, ws, ham, n, *_) in enumerate(THU_TU, 1) if ham in GIU_NGUYEN]
+    chep += [(len(THU_TU) + tl + k, ws, n, ham) for k, (_, ws, n, ham) in enumerate(PHU_LUC, 1)]
+    for i, ws, n, ham in chep:  # slide chép nguyên: đủ chữ của người làm (trừ tiêu đề, chú thích hình)
         s = ds[i - 1]
         co = tu_cua(chu_slide(s, False) + "\n" + "\n".join(re.findall(rf"(?m)^{re.escape(NHAN_NGUON)} (.*)$", s.notes_slide.notes_text_frame.text)))
         if ws in D["md"]:
@@ -2126,7 +2154,8 @@ def kiem(prs, D):
             goc = tu_cua(t)
             if so_chart(g) != so_chart(s):
                 loi.append(f"slide {i} ({ws} {n}): số trong biểu đồ khác bản gốc")
-        thieu, thua = goc - co, co - goc
+        them = tu_cua(them_chu().get(ham, ""))  # câu thêm phải có đủ trên slide
+        thieu, thua = goc + them - co, co - goc - them
         if thieu or thua:
             loi.append(f"slide {i} ({ws} {n}): thiếu {dict(thieu)}, thừa {dict(thua)}")
     cu = json.loads((HERE / "nguon_da_doc.json").read_text(encoding="utf-8"))
