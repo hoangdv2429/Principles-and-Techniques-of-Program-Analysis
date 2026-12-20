@@ -61,11 +61,10 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`Paper/`](Paper/) | Bài báo tiếng Anh (LaTeX 10–12 trang; chưa nộp arXiv trước khi giảng viên duyệt) |
 | [`Presentation/`](Presentation/) | Slide các đợt báo cáo tiến độ và bảo vệ |
 | [`Reference/`](Reference/) | Tài liệu tham khảo (`references.bib` 39 mục), tổng quan và thông báo môn học |
+| [`Research/`](Research/) | Đề xuất nghiên cứu tiếp ([Research Blueprint](Research/research_blueprint.md)) và bảng đăng ký tiếp tục |
 | [`results/`](results/) | Dữ liệu thô của các lượt chạy (E1, E1r2, E1rep, A+, E2, DevBench) |
 | [`tools/`](tools/) | Script vận hành sinh test và chấm mutation |
 | [`work/`](work/) | Không gian làm việc theo thành viên (`WS1-hoang` đến `WS7-duy`), bản ghép báo cáo PDF tại [`work/WS5-luu/bao_cao/latex/main.pdf`](work/WS5-luu/bao_cao/latex/main.pdf) |
-
-*(Thư mục `Research/` — Research Blueprint 7 hướng và bảng đăng ký tiếp tục — đang được hoàn thiện và duyệt cho đợt nộp R3 20/12.)*
 
 ## 5. Nhóm thực hiện và quy trình đảm bảo toàn vẹn
 

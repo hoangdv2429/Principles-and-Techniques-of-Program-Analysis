@@ -332,7 +332,7 @@ Pilot (13)\strut
 \end{tabular}
 \end{table*}
 
-A+ has 14 failing runs (pilot 6, sample 8), all at binding, none at oracle: 9 \texttt{context.table} (python-docx), 4 \texttt{getRequestUrl()} before \texttt{execute()} (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions \texttt{context} or \texttt{getRequestUrl()}, and 296/415 (71.3\%) repeat Examples. On the two \texttt{*\_paths} features, UT cases check URL paths rather than returned content. Adding UT specifications leaves 14/14 failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
+A+ has 14 failing runs (pilot 6, sample 8), all at binding, none at oracle: 9 \texttt{context.table} (python-docx), 4 \texttt{getRequestUrl()} before \texttt{execute()} (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions \texttt{context} or \texttt{getRequestUrl()}, and 296/415 (71.3\%) repeat Examples. On the two \texttt{*\_paths} features, UT cases check returned content rather than URL paths. Adding UT specifications leaves 14/14 failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
 
 \subsubsection{Answer to RQ1}
 
@@ -590,7 +590,7 @@ We asked whether tests that a coding agent writes from requirements and UT speci
 \item
   \textbf{Failures concentrate at binding (RQ1).} 72/73 failing runs stop at API or framework binding, so failure analyses should read the failing stage instead of trusting benchmark outcome labels.
 \item
-  \textbf{The benefit of seeing code comes from executing tests (RQ2).} Pass@1 rises consistently; fault detection rises less, and in a preliminary ablation, disabling execution removed the gain.
+  \textbf{The benefit of seeing code appears to come from executing tests (RQ2).} Pass@1 rises consistently; fault detection rises less, and in a preliminary one-project ablation, disabling execution removed the gain.
 \item
   \textbf{Passing is not enough (RQ3).} About half of the passing tests leave a developer-killed mutant alive.
 \item

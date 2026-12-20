@@ -43,7 +43,7 @@ Người làm: Nguyễn Thị Thu Hiền · Ngày: 15/12/2026 · Ba slide, kho�
 | Vì sao 72/73 mà không phải 73/73? | Ca duy nhất ở oracle là `doc-coreprops.feature:7` (E1 lượt 2), kỳ vọng datetime thiếu `tzinfo`; 72 ca còn lại trượt ngay ở cách nối/gọi API/framework. |
 | Có ca nào chạy tới assert mà vẫn tính là lỗi nối? | Có: 6 ca `context.table` trượt ở phép so và 2 ca so chuỗi URL thô; nhưng `context.table` bị behave đặt lại thành `None`, còn thứ tự tham số do setter quyết định — nguyên nhân trực tiếp vẫn là gọi framework/API. |
 | A+ thêm đặc tả UT sao vẫn trượt? | Cả 14 ca trượt của A+ đều dừng ở nối; đặc tả UT nói hành vi cần kiểm, không nói cách gọi behave hay SDK; 415 ca UT không nhắc `context` hay `getRequestUrl`. |
-| Vì sao không gộp DevBench vào 72/73? | Đơn vị khác: 73 là lượt trượt của agent trên kịch bản; DevBench là 52 ca UT do người dịch từ PRD, là case study riêng ở chương 6, chỉ mô tả và không gộp. |
+| Vì sao không gộp DevBench vào 72/73? | Đơn vị khác: 73 là lượt trượt của agent trên kịch bản; DevBench là 52 ca UT do công cụ viết từ PRD, AI dịch sang JUnit và Hào kiểm, là case study riêng ở chương 6, chỉ mô tả và không gộp. |
 | Phép so A+ có phải kết quả xác nhận không? | Không. Phép so A+ với mức dao động định nghĩa sau khi xem số nên là thăm dò; kết quả xác nhận là BG-09 với giao thức viết trước. |
 | Vì sao κ chỉ 0,63 mà vẫn dùng nhãn? | Đồng thuận "vừa phải" đo trước khi thống nhất; 51 ca chấm lại tay, 42 ca trùng, 9 ca lệch đã được xem lại và thống nhất; các ca lệch ghi trong `agreement.md`. |
 | Tìm tài liệu có đủ bốn cơ sở dữ liệu không? | Không. Nhóm chỉ chạy được arXiv và Crossref, không có tài khoản Scopus/IEEE/ACM; giới hạn này ghi ở cuối chương 2 và cần chạy lại trước bản cuối. |

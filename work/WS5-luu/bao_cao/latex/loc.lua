@@ -26,3 +26,18 @@ function Str(el)
     return pandoc.RawInline("latex", (esc(el.text):gsub("\\_", "\\_\\allowbreak{}")))
   end
 end
+
+-- bảng từ 8 cột không có độ rộng: pandoc không cho xuống dòng nên cột cuối tràn khỏi trang (bảng CRediT). Chia theo bề rộng trang.
+function Table(t)
+  local n = #t.colspecs
+  if n < 8 then return nil end
+  for _, c in ipairs(t.colspecs) do
+    if c[2] then return nil end
+  end
+  local moi = {}
+  for i, c in ipairs(t.colspecs) do
+    moi[i] = {c[1], i == 1 and 0.24 or 0.76 / (n - 1)}
+  end
+  t.colspecs = moi
+  return t
+end

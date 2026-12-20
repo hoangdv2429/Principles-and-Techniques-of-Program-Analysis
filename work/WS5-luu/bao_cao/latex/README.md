@@ -11,7 +11,7 @@ Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-1
 | `main.pdf` | Bản ghép mới nhất |
 | `main.tex`, `preamble.tex`, `info.tex`, `phan_dau/` | Khung báo cáo: bìa, lời cam đoan, mục lục, danh mục bảng, hình, từ viết tắt, các chương, phụ lục, tài liệu tham khảo. Cấu trúc file theo template LaTeX Lưu đã dùng ở môn IT5408 |
 | `ghep.py` | Ghép markdown của từng người thành `gen/chN.tex`, kiểm, rồi chạy `latexmk` |
-| `loc.lua` | Bộ lọc pandoc: cho xuống dòng trong tên file dài, bỏ link tới file trong repo |
+| `loc.lua` | Bộ lọc pandoc: cho xuống dòng trong tên file dài, bỏ link tới file trong repo, chia độ rộng cột cho bảng từ 8 cột (nếu không thì bảng CRediT tràn khỏi trang) |
 | `gen/` | Do `ghep.py` sinh, không sửa tay: `chN.md` (markdown đã ghép), `chN.tex`, `canh_bao.md` (danh sách chỗ lệch để báo người viết), bản sao `refs.bib` của Hiền, hình AS-IS và hình TO-BE (chép từ `work/WS4-hao/bao_cao/hinh/to_be.tikz` của Hào) |
 
 ## Quy cách đã cài (hướng dẫn tiểu luận, mục III.1)
@@ -53,5 +53,5 @@ AI (Claude Code) viết `ghep.py`, `loc.lua` và khung LaTeX theo template IT540
 
 
 - Hình 1.1 (AS-IS) vẽ một hàng ngang nên bị thu nhỏ cho vừa khổ dọc; chữ trong hình nhỏ hơn cỡ 13 mà hướng dẫn yêu cầu. Cần vẽ lại thành hai hàng nếu giảng viên soi.
-- Danh mục tài liệu theo kiểu `unsrtnat` (ghi "and", liệt kê đủ tác giả), chưa đúng mẫu "và cộng sự" của hướng dẫn. TeX Live bản basic trên máy không có `IEEEtran.bst`.
+- Danh mục tài liệu dùng `vn-guide.bst` của Hiền từ ngày 20/12/2026 (bản sao của `work/WS2-hien/vn-guide.bst`).
 - Chưa có phép kiểm quy cách trên PDF như `kiem_quy_cach.py` của bản Word; `ghep.py` mới kiểm cấu trúc đề mục, đầu đề bảng, số bảng, tên cấm, trích dẫn và dòng tràn lề.

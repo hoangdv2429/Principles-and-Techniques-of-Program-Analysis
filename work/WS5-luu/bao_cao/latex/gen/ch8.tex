@@ -53,7 +53,7 @@
 \begin{itemize}
 \tightlist
 \item
-  \textbf{A so với A+} trên 45 instance mẫu vừa (\emph{mô tả}): Pass 37/45 so với 37/45 (lượt 1) và 36/45 so với 34/45 (lượt 2); KC 20/45 so với 23/45 và 22/45 so với 19/45. Coverage trung bình (độ giống với phần code mà test tham chiếu chạy qua, lượt trượt tính 0): 0,71 so với 0,73 và 0,72 so với 0,64. Cả KC lẫn coverage đổi chiều giữa hai lượt, nên \textbf{chưa thấy đặc tả UT làm Pass, coverage hay KC tăng rõ rệt}. Phân tích của Duy (\emph{sau khi xem số}) không phát hiện được A+ khác A nhiều hơn mức hai lượt cùng nhánh khác nhau. Hai lượt A+ chạy khác máy, tài khoản và ngày, và một số instance bị chặn hạn mức rồi sinh lại, nên không viết ``đặc tả UT không giúp gì''.
+  \textbf{A so với A+} trên 45 instance mẫu vừa (\emph{mô tả}): Pass 37/45 so với 37/45 (lượt 1) và 36/45 so với 34/45 (lượt 2); KC 20/45 so với 23/45 và 22/45 so với 19/45. Coverage trung bình (độ giống với phần code mà test tham chiếu chạy qua, lượt trượt tính 0): 0,71 so với 0,73 và 0,72 so với 0,64. Cả KC lẫn coverage đổi chiều giữa hai lượt, nên \textbf{chưa thấy đặc tả UT làm Pass, coverage hay KC tăng rõ rệt}. Phân tích của Duy (\emph{sau khi xem số}) không phát hiện được A+ khác A nhiều hơn mức hai lượt cùng nhánh khác nhau. A+ chạy khác máy, tài khoản và ngày so với A, và một số instance bị chặn hạn mức rồi sinh lại, nên không viết ``đặc tả UT không giúp gì''.
 \item
   \textbf{Bộ kiểm chứng trên dữ liệu cũ:} cổng 1, cổng 2 và bản sửa \texttt{context.\allowbreak{}table} chỉ là \textbf{trần lợi ích sau khi xem số}, vì luật được viết sau khi thấy lỗi (chương 6). Không dùng làm bằng chứng hiệu quả.
 \item
@@ -61,7 +61,7 @@
 \item
   \textbf{Cái giá} (\emph{mô tả}): token sinh và sửa quan sát được của nhánh có cổng cao hơn khoảng 63\% (một phiên thiếu số token), cộng thời gian chạy cổng trên máy chấm.
 \item
-  \textbf{Trên mẫu này, sinh thêm một lần không bù được phần tăng} (\emph{sau khi xem số}, mô tả). Lấy lượt sinh đầu của nhánh có cổng làm lần sinh thứ hai. Chọn bản đạt thì KC\_\allowbreak{}ngoài vẫn là 15/38; kể cả chọn bản tốt nhất khi đã biết hết mutant cũng chỉ 15/38. Cả 9 cặp cải thiện đều là instance mà không lần sinh một lần nào đạt. Hai lần sinh tốn 11,4 triệu token, nhiều hơn bộ kiểm chứng (9,0 triệu). Phép so này mới xét hai lần sinh.
+  \textbf{Trên mẫu này, sinh thêm một lần không bù được phần tăng} (\emph{sau khi xem số}, mô tả). Lấy lượt sinh đầu của nhánh có cổng làm lần sinh thứ hai. Chọn bản đạt thì KC\_\allowbreak{}ngoài vẫn là 15/38; kể cả chọn bản tốt nhất khi đã biết hết mutant cũng chỉ 15/38. Cả 9 cặp cải thiện đều là instance mà cả hai lần sinh đều không đạt KC\_\allowbreak{}ngoài. Hai lần sinh tốn 11,4 triệu token, nhiều hơn bộ kiểm chứng (9,0 triệu). Phép so này mới xét hai lần sinh.
 
   \begin{itemize}
   \tightlist
@@ -91,7 +91,7 @@
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Cho agent chạy test.} Đây là phần lợi ích rõ nhất (RQ2). Thấy code mà không chạy được test thì không hơn che code.
+  \textbf{Cho agent chạy test.} Đây là phần lợi ích rõ nhất (RQ2). Trong phép thử sơ bộ trên một dự án, thấy code mà không chạy được test thì không hơn che code.
 \item
   \textbf{Không dừng ở Pass.} Khoảng một nửa test đạt vẫn để mutant sống (RQ3). Cần thêm một bước kiểm khả năng bắt lỗi.
 \item
@@ -147,7 +147,7 @@ Chi tiết threats to validity ở chương 7.
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Luật gợi ý UTQ-01 (cổng 1) và đề xuất đặt cổng 2--4 vào vòng sinh test của công cụ.} Cả hai được viết thành một bản đặc tả và mã luật trên nhánh của công cụ, rồi gửi PR để bộ phận xem xét; chủ repo công cụ quyết định có gộp hay không. UTQ-01 chỉ gợi ý, không chặn (mục 6.1.6).
+  \textbf{Luật gợi ý UTQ-01 (cổng 1) và đề xuất đặt cổng 2--4 vào vòng sinh test của công cụ.} UTQ-01 đã có mã trên nhánh của công cụ; cổng 2--4 mới có bản đặc tả và vị trí đề xuất. Nhóm gửi cả hai trong một PR để bộ phận xem xét; chủ repo công cụ quyết định có gộp hay không. UTQ-01 chỉ gợi ý, không chặn (mục 6.1.6).
 \item
   \textbf{Công cụ dòng lệnh của bộ kiểm chứng (CLI v0.3).} Công cụ gom kết quả cổng 2 và cổng 4 thành báo cáo Markdown. Một người phát triển công cụ của bộ phận đã tự chạy lại bản ngoại tuyến trên dữ liệu của lượt xác nhận và ra đúng số cảnh báo: 2/38 ở cổng 2, 15/38 ở cổng 4.
 \item
