@@ -6,7 +6,7 @@
 
 Câu hỏi RQ1 đặt ra là: khi tác tử chuyển yêu cầu thành test chạy được, test trượt ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle và với tỷ lệ bao nhiêu? Dữ liệu được phân tích gồm E1 hai lượt, A+ (pilot và mẫu vừa) và DevBench (dẫn chiếu ở chương 6).
 
-Các số liệu và khoảng tin cậy trong mục này được tính bằng `python work/WS2-hien/ch5_1_so_lieu.py`, đọc từ `instances.jsonl` của E1/E1r2 và `fail_causes.csv`; không gọi mô hình và không chấm lại.
+Các số liệu và khoảng tin cậy trong mục này được tính bằng script của nhóm (phụ lục nguồn dữ liệu), đọc từ dữ liệu E1 hai lượt và bảng phân loại 73 trường hợp; không gọi mô hình và không chấm lại.
 
 ### Thang đo và cách xác định khâu hỏng
 
@@ -18,7 +18,7 @@ Các số liệu và khoảng tin cậy trong mục này được tính bằng `
 4. **Thực thi:** test chạy được nhưng lỗi do môi trường, fixture, timeout hoặc hạ tầng.
 5. **Oracle:** test chạy đến bước kiểm tra nhưng kỳ vọng sai — hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi của mã nguồn.
 
-Quy tắc phân loại chỉ xét bước trượt đầu tiên; khi một trường hợp vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ được trình bày trong `work/WS2-hien/fail_causes.md` mục 2–3.
+Quy tắc phân loại chỉ xét bước trượt đầu tiên; khi một trường hợp vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ được trình bày trong phụ lục nguồn dữ liệu.
 
 ### Kết quả E1: Pass@1 và phân bố theo khâu
 
@@ -46,7 +46,7 @@ Ba nhóm lỗi nối chiếm phần lớn số lượt trượt:
 ### A+ (Thuỳ Anh viết)
 
 
-Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và E1r2.
+Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và lượt 2 của E1.
 
 Table: Kết quả Pass@1 và KillComplete@1 của A+ và các nhánh đối chứng.
 
@@ -60,23 +60,23 @@ Table: Kết quả Pass@1 và KillComplete@1 của A+ và các nhánh đối ch�
 
 Pass của A+ bằng A trên cả hai lô (mẫu vừa: 1 instance A+ đạt mà A lượt 1 trượt, 1 instance ngược lại) và vẫn thấp hơn B khoảng 11 điểm. So sánh KillComplete giữa A và A+ để ở chương 6.
 
-A+ có **14 lượt trượt** (pilot 6, mẫu vừa 8), cả 14 đều hỏng ở **khâu nối/gọi API** (`goi_sai_api`), không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
+A+ có **14 lượt trượt** (pilot 6, mẫu vừa 8), cả 14 đều hỏng ở **khâu nối/gọi API**, không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
 
-- **Dùng `context.table` của behave (9 ca, python-docx).** Ví dụ `doc-add-table.feature:7`: test gán bảng vào `context.table`, behave đặt lại biến này về `None` ở bước sau, nên phép so `table == context.table` trượt dù bảng đã được thêm đúng.
+- **Dùng `context.table` của behave (9 ca, python-docx).** Ví dụ ở một ca python-docx: test gán bảng vào `context.table`, behave đặt lại biến này về `None` ở bước sau, nên phép so `table == context.table` trượt dù bảng đã được thêm đúng.
 - **Gọi `getRequestUrl()` trước `execute()` (4 ca, algorand-sdk).** SDK ghép path hai lần.
 - **Setter boolean với `false` vẫn thêm tham số (1 ca, algorand-sdk).**
 
 **Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), cả 14 lượt A+ trượt đều dừng ở khâu **nối**; không lượt nào dừng ở sinh, biên dịch, thực thi hay oracle.
 
-**Vì sao đặc tả UT chi tiết hơn mà test vẫn hỏng ở khâu nối.** Đặc tả UT mô tả *hành vi cần kiểm* (đầu vào, kỳ vọng) chứ không nói *cách gọi framework*: trong 415 ca UT không ca nào nhắc tới `context` của behave hay `getRequestUrl()` (tìm từ khoá trên `input`, `expected`, `steps`, `precondition`); chữ "execute" chỉ xuất hiện như động từ chung ở bước ("Execute ... processing"), không nói thứ tự gọi API của SDK. Kết quả mã hoá 415 ca UT (chương 6) cho thấy 296/415 ca (71,3%) chỉ lặp lại Examples của kịch bản, tức không thêm thông tin mà agent chưa có. Ở hai feature `*_paths` của algorand-sdk, đặc tả UT còn kiểm lệch đối tượng (kịch bản kiểm đường dẫn URL, ca UT kiểm nội dung trả về), nên không giúp agent kiểm đường dẫn đúng cách; hai lượt trượt ở mẫu vừa (`v2algodclient_paths.feature:34`, `:58`) nằm đúng ở feature loại này.
+**Vì sao đặc tả UT chi tiết hơn mà test vẫn hỏng ở khâu nối.** Đặc tả UT mô tả *hành vi cần kiểm* (đầu vào, kỳ vọng) chứ không nói *cách gọi framework*: trong 415 ca UT không ca nào nhắc tới `context` của behave hay `getRequestUrl()` (tìm từ khoá trên `input`, `expected`, `steps`, `precondition`); chữ "execute" chỉ xuất hiện như động từ chung ở bước ("Execute ... processing"), không nói thứ tự gọi API của SDK. Kết quả mã hoá 415 ca UT (chương 6) cho thấy 296/415 ca (71,3%) chỉ lặp lại Examples của kịch bản, tức không thêm thông tin mà agent chưa có. Ở hai feature `*_paths` của algorand-sdk, đặc tả UT còn kiểm lệch đối tượng (kịch bản kiểm đường dẫn URL, ca UT kiểm nội dung trả về), nên không giúp agent kiểm đường dẫn đúng cách; hai lượt trượt ở mẫu vừa nằm đúng ở hai feature loại này.
 
 **Đọc kết quả.** Thêm đặc tả UT không đổi được nút chặn của RQ1: với A+ cũng như A và B, lỗi đầu tiên là nối test vào framework/API (14/14). Điều giúp được ở khâu này là cho agent thấy code hoặc cho chạy thử test (nhánh B, cổng 2), không phải mô tả hành vi chi tiết hơn.
 
-**Nguồn số.** `work/WS3-thuyanh/bao_cao/so_lieu_chuong.py` (ra `so_lieu_chuong.md` mục 1–4; khớp `work/WS2-hien/aplus_review.md`); khâu hỏng từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát, đồng ý 73/73). Loại bằng chứng: Pass và khâu hỏng là *mô tả*; A+ chạy khác máy, tài khoản, ngày so với A.
+**Nguồn số.** Script tính lại của nhóm (phụ lục nguồn dữ liệu) khớp bản rà soát A+; khâu hỏng lấy từ bảng phân loại 73 trường hợp (Hiền phân loại, Thuỳ Anh rà soát, đồng ý 73/73). Loại bằng chứng: Pass và khâu hỏng là *mô tả*; A+ chạy khác máy, tài khoản, ngày so với A.
 
 ### Trả lời RQ1
 
-Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6% (khoảng tin cậy 95% chính xác [92,6; 99,97])**. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73 (`work/WS3-thuyanh/review_fail_causes.md`). Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1.
+Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6% (khoảng tin cậy 95% chính xác [92,6; 99,97])**. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73. Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1.
 
 Table: Phân bố khâu hỏng khi gộp E1 hai lượt và A+.
 
@@ -86,11 +86,11 @@ Table: Phân bố khâu hỏng khi gộp E1 hai lượt và A+.
 
 **Loại bằng chứng:** *mô tả* — tổng hợp từ E1 hai lượt và A+ (A+ được chạy trên máy, tài khoản và ngày khác; xem 5.1.3).
 
-DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java_heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java_heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle — cùng hướng với 72/73 nhưng chỉ mang tính **mô tả** và không được gộp; số liệu và cách đếm được trình bày tại `work/WS4-hao/bao_cao/so_lieu.md`, chi tiết ở mục 6.3.3.
+DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java_heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java_heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle — cùng hướng với 72/73 nhưng chỉ mang tính **mô tả** và không được gộp; số liệu và cách đếm được trình bày tại mục 6.3.3.
 
 **Diễn giải kết quả.** Điểm nghẽn đầu tiên là khâu nối test vào framework/API: 72/73 trường hợp trượt dừng ở khâu này. Ở 72 trường hợp đó, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework; một số trường hợp vẫn tiến tới bước kiểm tra (6 ca `context.table` trượt ở assertion và 2 ca so sánh chuỗi URL thô), nên không thể khẳng định rằng phép kiểm tra chưa được thực hiện trong mọi trường hợp. Dữ liệu **không cho phép kết luận oracle mạnh hay yếu**: phần lớn lỗi nối che khuất phần kiểm tra, trong khi các trường hợp tiến tới bước kiểm tra đều trượt vì kỳ vọng gắn với cách gọi API/framework sai. Nhãn benchmark ghi 100% là `assertion_failure`; nếu chỉ dựa vào nhãn sẽ kết luận sai rằng lỗi nằm ở oracle, còn việc đọc từng trường hợp cho thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh và sandbox).
 
-**Giới hạn.** Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1 (`results/Aplus2`), còn lượt lặp `Aplus2r2` nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
+**Giới hạn.** Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1, còn lượt lặp thứ hai của A+ nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
 
 ### Đối chiếu với bài Req2Test-Bench gốc
 
@@ -108,7 +108,7 @@ Table: Pass@1 và KillComplete@1 của nhánh A so với bài Req2Test-Bench g�
 
 Theo từng dự án, KillComplete của bài gốc là 56,1% ở python-docx và 45,9% ở Algorand SDK, đứng thứ 1 và thứ 3 trong 8 dự án. Hai dự án nhóm dùng nằm trong nhóm dễ nhất, và trên đúng hai dự án đó cấu hình của nhóm **không cao hơn** bài gốc. Khi trích 47,8%, cần ghi kèm "trên 2 dự án python-docx và algorand-sdk". Cấu hình pass cao nhất của bài gốc (Codex với DeepSeek-V4.1-Flash: Pass 82,8%, KillComplete 33,8%) không phải cấu hình nhóm dùng.
 
-**Nguồn số.** `doi_chieu_bai_goc.py` (ra `doi_chieu_bai_goc.md`, BG-17). Số theo dự án của bài gốc đọc từ toạ độ cột trong Hình 3 (hình vector, trang 13), đã kiểm bằng trung bình 8 dự án in trong bài và đo lại trên ảnh của hình (`kiem_hinh3.py`, chênh không quá 0,3 điểm). Khác phiên bản: bài dùng Codex CLI 0.157.1 với GPT-6 Sol, nhóm dùng Codex 0.161.0 với gpt-6.1-sol. Loại bằng chứng: *mô tả*.
+**Nguồn số.** Số theo dự án của bài gốc đọc từ toạ độ cột trong Hình 3 (hình vector, trang 13), đã kiểm bằng trung bình 8 dự án in trong bài và đo lại trên ảnh của hình (chênh không quá 0,3 điểm). Script và tệp kết quả: xem phần RQ4 (đặc tả UT) trong phụ lục dữ liệu và mã nguồn. Khác phiên bản: bài dùng Codex CLI 0.157.1 với GPT-6 Sol, nhóm dùng Codex 0.161.0 với gpt-6.1-sol. Loại bằng chứng: *mô tả*.
 
 ## RQ2 – Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản
 

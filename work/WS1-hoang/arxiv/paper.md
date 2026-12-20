@@ -17,7 +17,7 @@ The study was conducted with a software development department at a company that
 
 **Sources.** One joint interview with two department members, mainly the tool's primary developer (P1) [B], and follow-up answers by P1 [B §8] and by a team member working in the department [H]; [H] is internal knowledge, not P1's statement. Both anonymised records are in the replication package. Company documents and code are under NDA, so all experiments use public benchmarks.
 
-**AS-IS.** Each document is reviewed by the BA lead, team lead (TL) and customer before the next step; UT code has its own review loop (DD developer, tester, TL, customer) [H]. No step checks UT specifications against acceptance criteria [B §4].
+**AS-IS.** Each document is reviewed by the BA lead, team lead (TL) and customer before the next step; UT code has its own review loop (DD developer, tester, TL, customer) [H]. No dedicated step checks UT specifications against acceptance criteria [B §4].
 
 **TO-BE.** Four verification gates sit between the UT specification and agent-written tests, and both review loops stay: G1 checks the specification, G2 binding to framework and API, G3 assertions adjusted to the code, and G4 whether passing tests detect faults. G1 reports to the document review loop and G2–G4 to the UT-code loop; this split is our reading of [B §5] and [H]. Gates run automatically and the TL reviews results [H]. P1 would *block* when a specification may be wrong and only *warn* when the source of truth is unaffected [B §8]. We keep G1 *advisory*: one in three of its rule's flags were false (51/153), and its catch rate on new data is unmeasured. G2–G4 warn. Adoption requires customer agreement [B §5].
 
@@ -175,7 +175,7 @@ A+ keeps the implementation-hidden A task and adds UT specifications generated f
 | Pilot (13) | A run 1 / run 2 | 7/13 = 53.8% / 8/13 = 61.5% | 3/13 = 23.1% / 5/13 = 38.5% |
 | Pilot (13) | **A+** | **7/13 = 53.8%** | **3/13 = 23.1%** |
 
-A+ has 14 failing runs (pilot 6, sample 8), all at binding, none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions `context` or `getRequestUrl()`, and 296/415 (71.3%) repeat Examples. On the two `*_paths` features, UT cases check URL paths rather than returned content. Adding UT specifications leaves 14/14 failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
+A+ has 14 failing runs (pilot 6, sample 8), all at binding, none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions `context` or `getRequestUrl()`, and 296/415 (71.3%) repeat Examples. On the two `*_paths` features, UT cases check returned content rather than URL paths. Adding UT specifications leaves 14/14 failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
 
 #### Answer to RQ1
 
@@ -335,7 +335,7 @@ The letter confirms the process, the scope, and the department's own assessment 
 We asked whether tests that a coding agent writes from requirements and UT specifications detect faults, and what a department needs before trusting them. The short answer: passing is not enough, and checking each test by execution and by a few seeded faults, then letting the agent repair it, helps. Four findings support this.
 
 - **Failures concentrate at binding (RQ1).** 72/73 failing runs stop at API or framework binding, so failure analyses should read the failing stage instead of trusting benchmark outcome labels.
-- **The benefit of seeing code comes from executing tests (RQ2).** Pass@1 rises consistently; fault detection rises less, and in a preliminary ablation, disabling execution removed the gain.
+- **The benefit of seeing code appears to come from executing tests (RQ2).** Pass@1 rises consistently; fault detection rises less, and in a preliminary one-project ablation, disabling execution removed the gain.
 - **Passing is not enough (RQ3).** About half of the passing tests leave a developer-killed mutant alive.
 - **Gates, not specifications alone, moved fault detection (RQ4).** UT specifications by themselves did not move KillComplete beyond run-to-run variability. The G2/G4 repair-and-feedback workflow did, on held-out pairs, at a measurable token cost. We attribute the effect to the whole workflow, not to an individual gate.
 

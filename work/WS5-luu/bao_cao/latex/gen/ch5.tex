@@ -4,7 +4,7 @@
 
 Câu hỏi RQ1 đặt ra là: khi tác tử chuyển yêu cầu thành test chạy được, test trượt ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle và với tỷ lệ bao nhiêu? Dữ liệu được phân tích gồm E1 hai lượt, A+ (pilot và mẫu vừa) và DevBench (dẫn chiếu ở chương 6).
 
-Các số liệu và khoảng tin cậy trong mục này được tính bằng \texttt{python work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}ch5\_\allowbreak{}1\_\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}py}, đọc từ \texttt{instances.\allowbreak{}jsonl} của E1/E1r2 và \texttt{fail\_\allowbreak{}causes.\allowbreak{}csv}; không gọi mô hình và không chấm lại.
+Các số liệu và khoảng tin cậy trong mục này được tính bằng script của nhóm (phụ lục nguồn dữ liệu), đọc từ dữ liệu E1 hai lượt và bảng phân loại 73 trường hợp; không gọi mô hình và không chấm lại.
 
 \subsection{Thang đo và cách xác định khâu hỏng}\label{thang-ux111o-vuxe0-cuxe1ch-xuxe1c-ux111ux1ecbnh-khuxe2u-hux1ecfng}
 
@@ -25,7 +25,7 @@ Các số liệu và khoảng tin cậy trong mục này được tính bằng \
   \textbf{Oracle:} test chạy đến bước kiểm tra nhưng kỳ vọng sai --- hiểu sai yêu cầu, sai hằng số/định dạng, hoặc chép hành vi của mã nguồn.
 \end{enumerate}
 
-Quy tắc phân loại chỉ xét bước trượt đầu tiên; khi một trường hợp vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ được trình bày trong \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}md} mục 2--3.
+Quy tắc phân loại chỉ xét bước trượt đầu tiên; khi một trường hợp vừa lỗi nối vừa có kỳ vọng sai thì lỗi nối được ưu tiên vì là nguyên nhân trực tiếp. Định nghĩa đầy đủ và ví dụ được trình bày trong phụ lục nguồn dữ liệu.
 
 \subsection{Kết quả E1: Pass@1 và phân bố theo khâu}\label{kux1ebft-quux1ea3-e1-pass1-vuxe0-phuxe2n-bux1ed1-theo-khuxe2u}
 
@@ -67,7 +67,7 @@ Ba nhóm lỗi nối chiếm phần lớn số lượt trượt:
 
 \subsection{A+ (Thuỳ Anh viết)}\label{a-thuux1ef3-anh-viux1ebft}
 
-Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và E1r2.
+Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và lượt 2 của E1.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
@@ -110,12 +110,12 @@ Pilot (13) & \textbf{A+} & \textbf{7/13 = 53,8\%} & \textbf{3/13 = 23,1\%} \\
 
 Pass của A+ bằng A trên cả hai lô (mẫu vừa: 1 instance A+ đạt mà A lượt 1 trượt, 1 instance ngược lại) và vẫn thấp hơn B khoảng 11 điểm. So sánh KillComplete giữa A và A+ để ở chương 6.
 
-A+ có \textbf{14 lượt trượt} (pilot 6, mẫu vừa 8), cả 14 đều hỏng ở \textbf{khâu nối/gọi API} (\texttt{goi\_\allowbreak{}sai\_\allowbreak{}api}), không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
+A+ có \textbf{14 lượt trượt} (pilot 6, mẫu vừa 8), cả 14 đều hỏng ở \textbf{khâu nối/gọi API}, không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Dùng \texttt{context.\allowbreak{}table} của behave (9 ca, python-docx).} Ví dụ \texttt{doc-\allowbreak{}add-\allowbreak{}table.\allowbreak{}feature:7}: test gán bảng vào \texttt{context.\allowbreak{}table}, behave đặt lại biến này về \texttt{None} ở bước sau, nên phép so \texttt{table == context.\allowbreak{}table} trượt dù bảng đã được thêm đúng.
+  \textbf{Dùng \texttt{context.\allowbreak{}table} của behave (9 ca, python-docx).} Ví dụ ở một ca python-docx: test gán bảng vào \texttt{context.\allowbreak{}table}, behave đặt lại biến này về \texttt{None} ở bước sau, nên phép so \texttt{table == context.\allowbreak{}table} trượt dù bảng đã được thêm đúng.
 \item
   \textbf{Gọi \texttt{getRequestUrl()} trước \texttt{execute()} (4 ca, algorand-sdk).} SDK ghép path hai lần.
 \item
@@ -124,15 +124,15 @@ A+ có \textbf{14 lượt trượt} (pilot 6, mẫu vừa 8), cả 14 đều h�
 
 \textbf{Trên thang kết quả} (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), cả 14 lượt A+ trượt đều dừng ở khâu \textbf{nối}; không lượt nào dừng ở sinh, biên dịch, thực thi hay oracle.
 
-\textbf{Vì sao đặc tả UT chi tiết hơn mà test vẫn hỏng ở khâu nối.} Đặc tả UT mô tả \emph{hành vi cần kiểm} (đầu vào, kỳ vọng) chứ không nói \emph{cách gọi framework}: trong 415 ca UT không ca nào nhắc tới \texttt{context} của behave hay \texttt{getRequestUrl()} (tìm từ khoá trên \texttt{input}, \texttt{expected}, \texttt{steps}, \texttt{precondition}); chữ ``execute'' chỉ xuất hiện như động từ chung ở bước (``Execute \ldots{} processing''), không nói thứ tự gọi API của SDK. Kết quả mã hoá 415 ca UT (chương 6) cho thấy 296/415 ca (71,3\%) chỉ lặp lại Examples của kịch bản, tức không thêm thông tin mà agent chưa có. Ở hai feature \texttt{*\_\allowbreak{}paths} của algorand-sdk, đặc tả UT còn kiểm lệch đối tượng (kịch bản kiểm đường dẫn URL, ca UT kiểm nội dung trả về), nên không giúp agent kiểm đường dẫn đúng cách; hai lượt trượt ở mẫu vừa (\texttt{v2algodclient\_\allowbreak{}paths.\allowbreak{}feature:34}, \texttt{:58}) nằm đúng ở feature loại này.
+\textbf{Vì sao đặc tả UT chi tiết hơn mà test vẫn hỏng ở khâu nối.} Đặc tả UT mô tả \emph{hành vi cần kiểm} (đầu vào, kỳ vọng) chứ không nói \emph{cách gọi framework}: trong 415 ca UT không ca nào nhắc tới \texttt{context} của behave hay \texttt{getRequestUrl()} (tìm từ khoá trên \texttt{input}, \texttt{expected}, \texttt{steps}, \texttt{precondition}); chữ ``execute'' chỉ xuất hiện như động từ chung ở bước (``Execute \ldots{} processing''), không nói thứ tự gọi API của SDK. Kết quả mã hoá 415 ca UT (chương 6) cho thấy 296/415 ca (71,3\%) chỉ lặp lại Examples của kịch bản, tức không thêm thông tin mà agent chưa có. Ở hai feature \texttt{*\_\allowbreak{}paths} của algorand-sdk, đặc tả UT còn kiểm lệch đối tượng (kịch bản kiểm đường dẫn URL, ca UT kiểm nội dung trả về), nên không giúp agent kiểm đường dẫn đúng cách; hai lượt trượt ở mẫu vừa nằm đúng ở hai feature loại này.
 
 \textbf{Đọc kết quả.} Thêm đặc tả UT không đổi được nút chặn của RQ1: với A+ cũng như A và B, lỗi đầu tiên là nối test vào framework/API (14/14). Điều giúp được ở khâu này là cho agent thấy code hoặc cho chạy thử test (nhánh B, cổng 2), không phải mô tả hành vi chi tiết hơn.
 
-\textbf{Nguồn số.} \texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}so\_\allowbreak{}lieu\_\allowbreak{}chuong.\allowbreak{}py} (ra \texttt{so\_\allowbreak{}lieu\_\allowbreak{}chuong.\allowbreak{}md} mục 1--4; khớp \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}aplus\_\allowbreak{}review.\allowbreak{}md}); khâu hỏng từ \texttt{work/\allowbreak{}WS2-\allowbreak{}hien/\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}csv} (Hiền phân loại, Thuỳ Anh rà soát, đồng ý 73/73). Loại bằng chứng: Pass và khâu hỏng là \emph{mô tả}; A+ chạy khác máy, tài khoản, ngày so với A.
+\textbf{Nguồn số.} Script tính lại của nhóm (phụ lục nguồn dữ liệu) khớp bản rà soát A+; khâu hỏng lấy từ bảng phân loại 73 trường hợp (Hiền phân loại, Thuỳ Anh rà soát, đồng ý 73/73). Loại bằng chứng: Pass và khâu hỏng là \emph{mô tả}; A+ chạy khác máy, tài khoản, ngày so với A.
 
 \subsection{Trả lời RQ1}\label{trux1ea3-lux1eddi-rq1}
 
-Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), \textbf{72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6\% (khoảng tin cậy 95\% chính xác {[}92,6; 99,97{]})}. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73 (\texttt{work/\allowbreak{}WS3-\allowbreak{}thuyanh/\allowbreak{}review\_\allowbreak{}fail\_\allowbreak{}causes.\allowbreak{}md}). Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 --- biên dịch 0 --- nối 72 --- thực thi 0 --- oracle 1.
+Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), \textbf{72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6\% (khoảng tin cậy 95\% chính xác {[}92,6; 99,97{]})}. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73. Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 --- biên dịch 0 --- nối 72 --- thực thi 0 --- oracle 1.
 
 \begin{longtable}[]{@{}lrrrr@{}}
 \caption{Phân bố khâu hỏng khi gộp E1 hai lượt và A+.}\tabularnewline
@@ -151,11 +151,11 @@ Gộp E1 (2 lượt) + A+ (pilot + mẫu vừa) & 73 & 72 & 1 & 98,6\% \\
 
 \textbf{Loại bằng chứng:} \emph{mô tả} --- tổng hợp từ E1 hai lượt và A+ (A+ được chạy trên máy, tài khoản và ngày khác; xem 5.1.3).
 
-DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java\_\allowbreak{}heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java\_\allowbreak{}heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle --- cùng hướng với 72/73 nhưng chỉ mang tính \textbf{mô tả} và không được gộp; số liệu và cách đếm được trình bày tại \texttt{work/\allowbreak{}WS4-\allowbreak{}hao/\allowbreak{}bao\_\allowbreak{}cao/\allowbreak{}so\_\allowbreak{}lieu.\allowbreak{}md}, chi tiết ở mục 6.3.3.
+DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java\_\allowbreak{}heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java\_\allowbreak{}heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle --- cùng hướng với 72/73 nhưng chỉ mang tính \textbf{mô tả} và không được gộp; số liệu và cách đếm được trình bày tại mục 6.3.3.
 
 \textbf{Diễn giải kết quả.} Điểm nghẽn đầu tiên là khâu nối test vào framework/API: 72/73 trường hợp trượt dừng ở khâu này. Ở 72 trường hợp đó, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework; một số trường hợp vẫn tiến tới bước kiểm tra (6 ca \texttt{context.\allowbreak{}table} trượt ở assertion và 2 ca so sánh chuỗi URL thô), nên không thể khẳng định rằng phép kiểm tra chưa được thực hiện trong mọi trường hợp. Dữ liệu \textbf{không cho phép kết luận oracle mạnh hay yếu}: phần lớn lỗi nối che khuất phần kiểm tra, trong khi các trường hợp tiến tới bước kiểm tra đều trượt vì kỳ vọng gắn với cách gọi API/framework sai. Nhãn benchmark ghi 100\% là \texttt{assertion\_\allowbreak{}failure}; nếu chỉ dựa vào nhãn sẽ kết luận sai rằng lỗi nằm ở oracle, còn việc đọc từng trường hợp cho thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh và sandbox).
 
-\textbf{Giới hạn.} Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1 (\texttt{results/\allowbreak{}Aplus2}), còn lượt lặp \texttt{Aplus2r2} nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
+\textbf{Giới hạn.} Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1, còn lượt lặp thứ hai của A+ nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
 
 \subsection{Đối chiếu với bài Req2Test-Bench gốc}\label{ux111ux1ed1i-chiux1ebfu-vux1edbi-buxe0i-req2test-bench-gux1ed1c}
 
@@ -194,7 +194,7 @@ Nhóm, nhánh A, lượt 2 (180 instance) & 88,3\% & 50,0\% \\
 
 Theo từng dự án, KillComplete của bài gốc là 56,1\% ở python-docx và 45,9\% ở Algorand SDK, đứng thứ 1 và thứ 3 trong 8 dự án. Hai dự án nhóm dùng nằm trong nhóm dễ nhất, và trên đúng hai dự án đó cấu hình của nhóm \textbf{không cao hơn} bài gốc. Khi trích 47,8\%, cần ghi kèm ``trên 2 dự án python-docx và algorand-sdk''. Cấu hình pass cao nhất của bài gốc (Codex với DeepSeek-V4.1-Flash: Pass 82,8\%, KillComplete 33,8\%) không phải cấu hình nhóm dùng.
 
-\textbf{Nguồn số.} \texttt{doi\_\allowbreak{}chieu\_\allowbreak{}bai\_\allowbreak{}goc.\allowbreak{}py} (ra \texttt{doi\_\allowbreak{}chieu\_\allowbreak{}bai\_\allowbreak{}goc.\allowbreak{}md}, BG-17). Số theo dự án của bài gốc đọc từ toạ độ cột trong Hình 3 (hình vector, trang 13), đã kiểm bằng trung bình 8 dự án in trong bài và đo lại trên ảnh của hình (\texttt{kiem\_\allowbreak{}hinh3.\allowbreak{}py}, chênh không quá 0,3 điểm). Khác phiên bản: bài dùng Codex CLI 0.157.1 với GPT-6 Sol, nhóm dùng Codex 0.161.0 với gpt-6.1-sol. Loại bằng chứng: \emph{mô tả}.
+\textbf{Nguồn số.} Số theo dự án của bài gốc đọc từ toạ độ cột trong Hình 3 (hình vector, trang 13), đã kiểm bằng trung bình 8 dự án in trong bài và đo lại trên ảnh của hình (chênh không quá 0,3 điểm). Script và tệp kết quả: xem phần RQ4 (đặc tả UT) trong phụ lục dữ liệu và mã nguồn. Khác phiên bản: bài dùng Codex CLI 0.157.1 với GPT-6 Sol, nhóm dùng Codex 0.161.0 với gpt-6.1-sol. Loại bằng chứng: \emph{mô tả}.
 
 \section{RQ2 -- Ảnh hưởng của mã nguồn và chỉ dẫn ưu tiên kịch bản}\label{rq2-ux1ea3nh-hux1b0ux1edfng-cux1ee7a-muxe3-nguux1ed3n-vuxe0-chux1ec9-dux1eabn-ux1b0u-tiuxean-kux1ecbch-bux1ea3n}
 
