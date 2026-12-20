@@ -4,11 +4,11 @@ Người lập: Nguyễn Thị Thu Hiền (WS2) · Ngày: 18/12/2026.
 
 > **Ghi chú khi ghép (xoá khi ghép):** tệp này gom toàn bộ tên tệp, đường dẫn và script đã tách ra khỏi phần thân Chương 2, Mục 3.2 và Mục 5.1 theo thống nhất trên `#54`, để Lưu ghép vào phụ lục nguồn dữ liệu chung của báo cáo cùng với `work/WS6-viet/bao_cao/phu_luc_nguon.md` và `work/WS7-duy/bao_cao/phu_luc_nguon_ws7.md`.
 
-## Bảng đối chiếu nguồn dữ liệu và script cho các phần của WS2
+*Bảng B.1. Nguồn dữ liệu và script tái lập của chương 2, mục 3.2 và mục 5.1.*
 
 | Mục báo cáo | Nội dung / Bảng | Tệp dữ liệu và báo cáo nguồn | Script tái lập (chạy từ gốc kho mã) |
 |---|---|---|---|
-| Chương 2 (2.1 · Bảng 2.1) | Từ khoá, tiêu chí nhận/loại, sáu truy vấn arXiv ngày 10/12/2026, quy trình lọc 1.046 → 527 → 222 → 149 → 20 → 12 bài | `work/WS2-hien/bg06_tim_kiem.md`, `work/WS2-hien/bg06_bai_moi.md`, `work/WS2-hien/danh_muc_tai_lieu.md`, `work/WS2-hien/related_work.md` | Không cần chạy lại; số arXiv đếm bằng API ngày 10/12/2026, metadata đối chiếu Crossref/arXiv |
+| Chương 2 (2.1 · Bảng 2.1) | Từ khoá, tiêu chí nhận/loại, sáu truy vấn arXiv ngày 10/12/2026, quy trình lọc 1.046 → 527 → 222 → 149 → 20 → 10 bài, chọn 2; cộng 7 bài bắt buộc và 3 bài chọn theo khoảng trống thành 12 bài | `work/WS2-hien/bg06_tim_kiem.md`, `work/WS2-hien/bg06_bai_moi.md`, `work/WS2-hien/danh_muc_tai_lieu.md`, `work/WS2-hien/related_work.md` | Không cần chạy lại; số arXiv đếm bằng API ngày 10/12/2026, metadata đối chiếu Crossref/arXiv |
 | Chương 2 (2.2–2.5) | Bốn mảng nghiên cứu và khoảng trống RQ1–RQ4 | `work/WS2-hien/related_work.md`, `work/WS2-hien/bg06_bai_moi.md`, `Reference/tong_quan.md`, `Reference/references.bib`, `work/WS2-hien/refs.bib` | Không cần chạy |
 | Chương 2 (2.6 · Bảng 2.2) | So sánh với năm công trình gần nhất (Req2Test-Bench, Konstantinou et al., TestGen-LLM, ACH, SWT-Bench) và ghi chú E2 0/30 | `work/WS2-hien/bg20_khac_gi.md`, `work/WS2-hien/e2_results.md`, `work/WS2-hien/e2-protocol.md`, `work/WS2-hien/e2_analysis.py` | Không cần chạy; số E2 đã kiểm ở `work/WS2-hien/e2_results.md` |
 | Chương 2 (2.7 · Bảng 2.3) | Tóm tắt khoảng trống theo RQ và hạn chế tìm kiếm tài liệu | `work/WS2-hien/related_work.md`, `work/WS2-hien/bg06_tim_kiem.md`, `Reference/tong_quan.md` | Không cần chạy |

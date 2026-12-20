@@ -1,6 +1,6 @@
 # Chương 6 (mục 6.4): đánh giá của người dùng bộ phận trên benchmark công khai
 
-Người viết: Đoàn Chính Hào · Khung 14/12/2026, đánh số mục theo thứ tự ghép và điền mục 6.4.2 ngày 15/12/2026; điền mục 6.4.3 và 6.4.5 từ phiếu của P1 ngày 16/12/2026; 19/12/2026 viết lại mức triển khai theo biên bản ký 18/12, bỏ mã nội bộ và đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) theo #54 · Loại bằng chứng: **mô tả**. Không có số tự tính (mục "Nguồn số" cuối tệp). · AI (Claude Code) dựng khung từ `work/WS1-hoang/bg10/quyet_dinh.md` mục 4 và `../pilot/README.md`, soạn 6.4.3 và 6.4.5 từ phiếu theo các điểm Hoàng nêu ở #54 (16/12), soạn bản sửa 19/12; Hào duyệt.
+Người viết: Đoàn Chính Hào · Khung 14/12/2026, đánh số mục theo thứ tự ghép và điền mục 6.4.2 ngày 15/12/2026; điền mục 6.4.3 và 6.4.5 từ phiếu của P1 ngày 16/12/2026; 19/12/2026 viết lại mức triển khai theo biên bản ký 18/12, bỏ mã nội bộ và đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) theo #54; 20/12/2026 sửa tên nhóm N2 theo soát chéo (#54) · Loại bằng chứng: **mô tả**. Không có số tự tính (mục "Nguồn số" cuối tệp). · AI (Claude Code) dựng khung từ `work/WS1-hoang/bg10/quyet_dinh.md` mục 4 và `../pilot/README.md`, soạn 6.4.3 và 6.4.5 từ phiếu theo các điểm Hoàng nêu ở #54 (16/12), soạn bản sửa 19/12; Hào duyệt.
 
 ## 6.4.1 Mục đích và cách làm
 
@@ -8,7 +8,7 @@ Lượt xác nhận (mục 6.2) đo bộ kiểm chứng trên benchmark công kh
 
 - **Người đánh giá:** một người phát triển công cụ BA tạo sinh ở bộ phận (P1). Chỉ một người, nên đây là ý kiến cá nhân, không khái quát cho cả bộ phận.
 - **Gói gửi P1:** trang giải thích cổng 2, cổng 4 và KC_ngoài; số tổng hợp của lượt xác nhận, chép nguyên từ báo cáo kết quả, nêu cả cải thiện lẫn giới hạn và chi phí; các ca minh hoạ.
-- **Chọn ca theo quy tắc ghi trước khi có kết quả:** quy tắc được commit lên repo trước báo cáo kết quả của lượt xác nhận. Quy tắc xếp 38 cặp vào 4 nhóm, mỗi nhóm lấy ca có giá trị băm SHA256 của mã instance nhỏ nhất. Kết quả: N1 (cổng giúp) 9 ca, N2 (cổng không giúp hoặc làm hại) 0 ca, N3 (cổng báo theo benchmark nhưng sửa chưa được) 2 ca, N4 (cảnh báo giả theo hợp đồng kịch bản) không xác định được vì chưa có nhãn hợp đồng được duyệt. Gói có 2 ca: N1 và N3.
+- **Chọn ca theo quy tắc ghi trước khi có kết quả:** quy tắc được commit lên repo trước báo cáo kết quả của lượt xác nhận. Quy tắc xếp 38 cặp vào 4 nhóm, mỗi nhóm lấy ca có giá trị băm SHA256 của mã instance nhỏ nhất. Kết quả: N1 (cổng giúp) 9 ca, N2 (sinh một lần đạt, qua cổng không đạt) 0 ca, N3 (cổng báo theo benchmark nhưng sửa chưa được) 2 ca, N4 (cảnh báo giả theo hợp đồng kịch bản) không xác định được vì chưa có nhãn hợp đồng được duyệt. Gói có 2 ca: N1 và N3.
 - **Phiếu:** Likert 5 mức cho 4 ý (L1–L4), 3 câu hỏi mở (M1–M3), đồng ý sử dụng ở dạng ẩn danh.
 - **Kiểm kỹ thuật:** Việt kiểm và duyệt gói trước khi gửi.
 
