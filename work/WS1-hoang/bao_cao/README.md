@@ -25,8 +25,7 @@ Mục 8.5 tóm nội dung biên bản ghi nhận của bộ phận. **Trưởng 
 ## Chạy lại
 
 ```sh
-python3 -I -B work/WS1-hoang/bao_cao/ch8_so.py           # in và ghi ch8_so.md (vài giây)
-python3 -I -B work/WS1-hoang/bao_cao/ch8_so.py --check   # mọi số trong ch8.md phải có trong bảng số
+python3 -I -B work/WS1-hoang/bao_cao/ch8_so.py --check          # in và ghi ch8_so.md (vài giây)
 ```
 
 Chỉ cần Python 3 (thư viện chuẩn). Không gọi model, không dựng môi trường chấm, không ghi ra ngoài thư mục này.
