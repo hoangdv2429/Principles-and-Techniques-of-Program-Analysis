@@ -40,7 +40,7 @@ Soạn từ: lời nói slide 1 của Duy, bỏ phần kết quả vì các bạ
 
 Em là Duy. Nhóm đặt bốn câu hỏi trên cùng một thang: một test do agent sinh phải đi qua sinh, biên dịch, nối vào framework, chạy, rồi mới tới chỗ đạt, và cuối cùng là bắt được lỗi, mà nhóm đo bằng KillComplete.
 
-RQ1 hỏi test hỏng ở khâu nào. RQ2 hỏi cho agent thấy code và dặn "kịch bản là chuẩn" thì thay đổi gì. RQ3 hỏi test đã đạt thì tin được tới đâu. RQ4 là câu hỏi của bộ phận: đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có giúp bắt lỗi tốt hơn không, và tốn bao nhiêu.
+RQ1 hỏi test hỏng ở khâu nào. RQ2 có hai ý: cho agent thấy code và chạy được test thì Pass và KC thay đổi ra sao; và khi code có lỗi, dặn "kịch bản là chuẩn" thì agent bắt lỗi nhiều hơn, hay chép lỗi, né lỗi. RQ3 hỏi trong các test đã đạt, bao nhiêu test thật sự đạt KC, và vì sao mutant còn sống. RQ4 là câu hỏi của bộ phận, có ba ý: riêng đặc tả UT của công cụ BA tạo sinh có giúp không; thêm kiểm và sửa thì sao, tốn bao nhiêu; và người phát triển công cụ đánh giá ra sao.
 
 ### du_lieu
 
@@ -122,23 +122,31 @@ Soạn từ: lời nói slide 3 của Hiền; sửa câu về rà soát nhãn (g
 
 RQ1 hỏi test hỏng ở khâu nào. Gộp 59 lượt trượt của E1 và 14 lượt của A+, có 73 lượt. Trong đó 72 lượt hỏng ở khâu nối hoặc gọi API, chỉ một lượt ở giá trị kỳ vọng. Riêng lỗi dùng context.table của behave đã chiếm 59 lượt, nên đây là một kiểu lỗi lặp lại nhiều lần, không phải 72 kiểu lỗi khác nhau.
 
-Nhãn của benchmark ghi cả 73 lượt là lỗi assertion; phải đọc từng ca mới thấy lỗi nối. Nhánh A+ có thêm đặc tả UT mà cả 14 lượt trượt vẫn dừng ở nối.
+Nhãn của benchmark ghi cả 73 lượt là lỗi assertion; phải đọc từng ca mới thấy lỗi nối. Nhánh A+ có thêm đặc tả UT mà cả 14 lượt trượt đã phân loại vẫn dừng ở nối. Còn 11 lượt trượt của A+ lượt 2 nhóm chưa phân loại, nên không nằm trong 73.
 
 Về độ tin cậy: nhãn do AI đề xuất, em duyệt, Thuỳ Anh xem lại và đồng ý cả 73, nhưng có thấy nhãn của em, nên chưa phải mã hoá mù độc lập.
 
 HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm được bằng log: lỗi ở bước trượt đầu tiên có trong bằng chứng của cả 73 dòng. Phần chưa kiểm là để một người ngoài nhóm gán lại mà không thấy nhãn; nhóm ghi ở kế hoạch tiếp theo.
 
+HỎI: 11 lượt chưa phân loại có làm đổi kết luận không? → Nhóm chưa phân loại nên không nói chắc. 6 trong 11 lượt thuộc python-docx và có cùng dấu hiệu lỗi với context.table trong log; 5 lượt của algorand-sdk chưa đọc. Vì vậy mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã phân loại.
+
+HỎI: 59 ở cột đầu và 59 lượt trượt của E1 có phải một không? → Không, trùng số thôi. 59 ở cột đầu là lượt lỗi context.table, gồm cả E1 và A+. 59 ở chân slide là tổng lượt trượt của E1, mọi nguyên nhân.
+
 ### ket_qua_rq2
 
-Soạn từ: lời nói slide 1 của Việt; sửa cách quy kết của phép so A với B (góp ý soát slide 20/12).
+Soạn từ: lời nói slide 1 của Việt; sửa cách quy kết của phép so A với B, thêm nhóm test đạt mà bỏ sót lỗi (soát slide 20/12).
 
 Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt: 8,3 và 6,7 điểm, khoảng tin cậy đều nằm trên 0. KC cũng tăng ở cả hai lượt, 4,4 và 5,0 điểm. Riêng lượt 2, khoảng tin cậy nằm trên 0, nhưng kiểm định cặp chưa lượt nào đạt 0,05. Vì vậy nhóm nói KC có dấu hiệu tăng, chưa nói là đã chứng minh.
 
-Kết quả này là của cả hai điều kiện cộng lại. B vừa thấy code vừa chạy được test, còn A không có cả hai, nên phép so này không cho biết yếu tố nào có tác dụng. Thử sơ bộ trên 45 instance, thấy code mà không chạy được thì Pass chỉ bằng A. Điều đó gợi ý vai trò của việc chạy test, chưa phải bằng chứng, vì chưa có ô "che code mà chạy được".
+Lợi ích này đến từ đâu? Nhóm thử thêm một nhánh: agent thấy code nhưng không chạy được test. Trên 45 instance python-docx, Pass của nhánh đó chỉ bằng A, 84,4 phần trăm, còn khi vừa thấy code vừa chạy được test thì lên 94,4. Nên lợi ích gắn với việc chạy được test và nhận phản hồi, không phải chỉ với việc đọc code. Đây là kết quả sơ bộ: một dự án, một lượt.
 
-Trên code có lỗi cài, chỉ dẫn lấy kịch bản làm chuẩn tăng số cặp bắt được lỗi từ {m1_o} lên {m1_p} trên {n_y1}, đổi lại số test trượt trên code đúng tăng từ {gia_o} lên {gia_p}.
+Ý thứ hai là khi code có lỗi. Với {n_y1} cặp có một lỗi cài sẵn, 55 test vẫn chạy đạt mà bỏ sót lỗi đó. Trong một số test, chính agent ghi chú là code trả về sai rồi viết test đi đường khác để qua. Khi nhắc "kịch bản là chuẩn, code có thể sai", số test bỏ sót còn 15, số cặp bắt được lỗi tăng từ {m1_o} lên {m1_p}. Cái giá là test trượt trên code đúng tăng từ {gia_o} lên {gia_p}.
 
-HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nhân không? → Chưa. Muốn kết luận phải có đủ bốn ô của thiết kế 2×2, trong đó ô che code mà vẫn chạy được test cần một runner kín. Nhóm chưa chạy ô này; thiết kế ở slide phụ lục.
+HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nhân không? → Bằng chứng nghiêng về phía đó: quy tắc đọc kết quả viết trước khi sinh cho ra nhãn "chạy được test", và Pass của nhánh không chạy được trùng với A ở cả 45 instance. Nhưng nhóm ghi là sơ bộ, vì chỉ một dự án, một lượt, 13 trong 45 instance sinh ở đợt sau, và chưa có ô "che code mà chạy được" cần runner kín. Thiết kế đủ bốn ô ở slide phụ lục.
+
+HỎI: Cả 55 test đó đều là agent cố ý né lỗi à? → Không nói vậy được. 55 là số test đạt mà không bắt được lỗi đã cài; có test sót chỉ vì không chạm tới đoạn code đó. Căn cứ cho chữ "né" là chú thích trong test: ví dụ ở algorand-sdk, agent ghi "The no-argument execute() does not set the type used by body()" rồi tự gán kiểu thay cho code. Prompt yêu cầu test phải chạy đạt trên code đang có, nên agent có động cơ làm vậy. Phần đếm này làm sau khi xem số, chỉ mô tả.
+
+HỎI: Trước đây nhóm nói không ca nào chép lỗi, sao giờ lại có 55? → Hai chuyện khác nhau. "Chép lỗi" là viết giá trị sai của code thành kỳ vọng, nên test trượt trên code đúng: 0 trên {n_y1} cặp, một người duyệt nhãn. 55 test ở đây chạy đạt trên code đúng, chỉ là không phát hiện lỗi.
 
 HỎI: KC lượt 2 có khoảng tin cậy trên 0 mà p = 0,064, vậy tin cái nào? → Kế hoạch viết trước ghi cả hai phép, và ở lượt 2 hai phép lệch nhau. Nhóm báo cả hai và chỉ nói là có dấu hiệu tăng. Gộp hai lượt thì tăng 4,7 điểm, khoảng tin cậy trên 0, nhưng phép gộp làm sau khi xem số. Tính thêm phép hoán dấu theo cụm sau khi xem số: lượt 1 p = 0,233, lượt 2 p = 0,047; sau khi hiệu chỉnh nhiều phép kiểm thì cả hai lượt đều không đạt. Nhóm báo đủ, không chọn số đẹp.
 
@@ -148,9 +156,13 @@ Soạn từ: lời nói slide 3 của Duy; đổi bảng thành biểu đồ, th
 
 RQ3 hỏi test đã đạt thì tin được tới đâu. Mỗi cột là 180 instance của một nhánh trong một lượt. Phần đỏ là test đạt KC, phần xám là test chạy đạt nhưng còn để sót mutant, phần tối là test trượt. Chỉ tính trong các test đã đạt thì khoảng 54 đến 58 phần trăm đạt KC.
 
-Mutant còn sống phần lớn vì test không chạy tới đoạn code đó. Độ phủ so với test tham chiếu dự báo KC khá tốt, nhưng khi dùng thật thì không có test tham chiếu. Vì vậy nhóm đề xuất cổng 4: chấm mutation trên một mẫu nhỏ.
+Mutant còn sống phần lớn vì test không chạy tới đoạn code đó: 93 phần trăm ở python-docx, 68 phần trăm ở algorand-sdk. Phần còn lại là test có chạy tới mà không kiểm kết quả; ở algorand-sdk phần này gần một phần ba. Test nào chạy qua đúng những dòng mà test của lập trình viên chạy qua thì dễ đạt KC hơn. Nhưng muốn biết điều đó phải có sẵn test tham chiếu, khi dùng thật thì không có. Vì vậy nhóm đề xuất cổng 4: chấm mutation trên một mẫu nhỏ.
 
 Cần nhớ KC đo trên mutant. Nhóm chưa đối chiếu với lỗi thật.
+
+HỎI: AUC 0,87–0,91 nghĩa là gì? → Lấy ngẫu nhiên một test đạt KC và một test không đạt, xác suất test đạt KC có độ phủ giống test tham chiếu hơn là 87 đến 91 phần trăm; đoán mò là 50. Độ phủ ở đây là độ giống về dòng chạy qua so với test của lập trình viên, không phải phần trăm dòng được phủ.
+
+HỎI: 3636 là số mutant à? → Không, là số lượt mutant sống, cộng trên mọi test đạt mà chưa KC ở E1. Cùng một mutant sống ở nhiều test thì đếm nhiều lần.
 
 ### bg09
 
@@ -158,17 +170,23 @@ Soạn từ: lời nói slide 2 của Việt, rút gọn; thêm kết quả chun
 
 Đây là lượt xác nhận, giao thức viết trước khi sinh test. Hai nhánh dùng cùng đặc tả UT; một nhánh sinh một lần, nhánh kia qua cổng 2, cổng 4 và được sửa, mỗi cổng tối đa một phiên. Trên {n_bg09} cặp, số test đạt KC_ngoài tăng từ {kcn_c} lên {kcn_g}, tức 23,68 điểm, p bằng 0,0156 theo phép hoán dấu theo cụm. Chín cặp hơn, không cặp nào kém, 29 cặp như cũ. Duy đã tính lại độc lập số chính.
 
-Con số này là kết quả chung của hai cổng và bước sửa. Nhóm không biết riêng cổng 2, cổng 4 hay việc được thử thêm đóng góp bao nhiêu, vì giao thức không có nhánh cho từng cổng và không có đối chứng cùng ngân sách token.
+Có phải chỉ vì được thử thêm không? Nhóm đã kiểm: sinh hai lần độc lập, không phản hồi, rồi chọn bản tốt nhất, thì vẫn {kcn_c} trên {n_bg09}, mà tốn 11,43 triệu token, nhiều hơn cả nhánh có cổng. Phần tăng đến ở những cặp được trả kết quả kiểm rồi sửa. Phép so này làm sau khi xem số và mới thử hai lần sinh.
 
-Cái giá: token sinh và sửa tăng ít nhất khoảng {token} phần trăm. Nói "ít nhất" vì một phiên của nhánh có cổng bị lỗi và không có log token. Số này chưa gồm thời gian máy chạy cổng và chấm.
+Con số 24 là kết quả chung của cổng, phản hồi và bước sửa; nhóm chưa biết riêng từng cổng đóng góp bao nhiêu. Và qua cổng chưa phải bảo đảm: còn 14 test chưa đạt KC_ngoài, trong đó cổng 4 không cảnh báo 12. Một trong chín test tốt hơn bị đánh giá là lệch kịch bản.
+
+Cái giá: token sinh và sửa tăng ít nhất khoảng {token} phần trăm. Nói "ít nhất" vì một phiên của nhánh có cổng bị lỗi và không có log token. Số này chưa gồm token công cụ BA dùng chung cho hai nhánh và thời gian máy chạy cổng.
 
 HỎI: Cổng nào có tác dụng? → Chưa tách được. Có 6 cặp chỉ sửa sau cổng 2, 4 cặp tốt hơn, và 15 cặp chỉ sửa sau cổng 4, 5 cặp tốt hơn. Nhưng đường sửa do kết quả kiểm quyết định, không phải chia ngẫu nhiên, nên chỉ là mô tả.
 
+HỎI: Test nào bị lệch kịch bản? → Một test của algorand-sdk: khi sửa sau cổng 2, agent bỏ phần thực thi truy vấn, chỉ kiểm URL được dựng, nên phạm vi kiểm hẹp hơn kịch bản. Việt so 21 test đã sửa, 7 test có đổi hoặc bớt assertion: 3 phù hợp, 1 lệch, 3 chưa đủ bằng chứng. Vì vậy test đã sửa vẫn cần người xem lại.
+
 ### bon_tra_loi
 
-Em tóm lại bốn câu trả lời. RQ1: test hỏng chủ yếu ở khâu nối với API và framework, 72 trên 73 lượt trượt. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt; KC cũng tăng, ít hơn và chưa chắc chắn. Nhóm chưa tách được phần của việc thấy code với phần của việc chạy test. RQ3: Pass chưa đủ, chỉ khoảng một nửa test đã đạt là đạt KC. RQ4: đặc tả UT một mình chưa vượt mức dao động; qua cổng 2, cổng 4 và bước sửa thì tăng từ 15 lên 24 trên 38, theo giao thức viết trước, và tốn thêm token.
+Em tóm lại bốn câu trả lời. RQ1: 72 trên 73 lượt trượt đã phân loại hỏng ở khâu nối với API và framework. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt, KC có dấu hiệu tăng; kết quả sơ bộ cho thấy lợi ích gắn với việc chạy được test. Khi code có lỗi, nhắc "kịch bản là chuẩn" giúp bắt thêm lỗi, và số test đạt mà bỏ sót lỗi giảm từ 55 xuống 15. RQ3: chỉ hơn một nửa test đã đạt là đạt KC, chủ yếu vì test không chạy tới chỗ có mutant. RQ4: riêng đặc tả UT thì chưa phát hiện khác biệt; cùng đặc tả UT đó, thêm cổng và sửa thì tăng từ {kcn_c} lên {kcn_g} trên {n_bg09}, theo giao thức viết trước, và tốn thêm token.
 
-Cả bốn câu đều trong phạm vi một model, hai dự án, và đo bằng mutant chứ chưa phải lỗi thật.
+Điều rút ra: chạy đạt chưa đủ để tin test. Chỉ cho đọc code, hay chỉ sinh lại, chưa giúp thêm; chạy, nhận phản hồi rồi sửa mới giúp. Và test qua cổng vẫn cần người xem. Cả bốn câu đều trong phạm vi một model, hai dự án mã nguồn mở, đo bằng mutant chứ chưa phải lỗi thật.
+
+HỎI: Chỉ hai dự án thì có nói được gì chung không? → Hai dự án này là mã nguồn mở thật, không phải bài tập dựng sẵn, và khác ngôn ngữ, khác framework. Nhưng hai dự án và một model thì chưa đủ để suy rộng. Chạy lại với model khác và dự án khác đã nằm trong kế hoạch tiếp theo.
 
 ### doi_chieu
 
@@ -178,7 +196,7 @@ Cả bốn câu đều trong phạm vi một model, hai dự án, và đo bằng
 
 Soạn từ: bảng 3.2 của Duy, lời nói slide 2 của Hiền rút gọn.
 
-Bốn đóng góp dự kiến ở lần 1 nay đã có số liệu. Một, đo tác dụng của việc thấy code và chạy được test trên toàn kho mã; hai yếu tố này nhóm chưa tách được. Hai, nhãn của benchmark che khâu hỏng thật. Ba, chỉ dẫn lấy kịch bản làm chuẩn giúp bắt thêm lỗi cài, đổi lại có thêm test trượt trên code đúng. Bốn, cách đánh giá đặc tả UT bằng khả năng bắt lỗi, kèm bộ kiểm chứng bốn cổng.
+Bốn đóng góp dự kiến ở lần 1 nay đã có số liệu. Một, đo tác dụng của việc thấy code và chạy được test trên toàn kho mã; kết quả sơ bộ nghiêng về phía chạy được test. Hai, nhãn của benchmark che khâu hỏng thật. Ba, chỉ dẫn lấy kịch bản làm chuẩn giúp bắt thêm lỗi cài và giảm số test đạt mà bỏ sót lỗi, đổi lại có thêm test trượt trên code đúng. Bốn, cách đánh giá đặc tả UT bằng khả năng bắt lỗi, kèm bộ kiểm chứng bốn cổng.
 
 Về triết lý, nhóm theo hậu thực chứng: mọi phép đo có sai số, nên đối chứng cặp và lặp lại; phép so nào đổi cả gói yếu tố thì nói rõ là cả gói. Giả thuyết phải bác bỏ được: BG-09 ghi trước điều kiện p nhỏ hơn 0,05 và hiệu dương. Đăng ký trước để tách xác nhận khỏi thăm dò. Riêng bộ kiểm chứng theo Design Science: dựng, trình diễn rồi đo.
 

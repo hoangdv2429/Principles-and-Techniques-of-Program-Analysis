@@ -45,6 +45,32 @@ Chưa sửa vì ngoài phạm vi yêu cầu, hoặc là bài của người khá
 - `work/WS2-hien/bao_ve/slides.md` slide 3: "rà soát độc lập". (Slide 2, chép nguyên ở slide 37, đã đổi "đổi một biến" thành "mỗi lần đổi một điều kiện (có thể gồm nhiều yếu tố)".)
 - `work/WS4-hao/bao_ve/slides.md` slide 4, chép nguyên ở slide 24: "cao hơn khoảng 63%", nên là "ít nhất khoảng 63%".
 
+## Soát lại từng câu hỏi nghiên cứu (tối 20/12/2026)
+
+So slide 6 với 17–22 và 25: mỗi câu hỏi có được trả lời đúng bằng chứng không. Hoàng góp ý năm điểm rồi duyệt câu chữ. Không chạy thí nghiệm mới, không gọi model, không chấm lại. Số mới duy nhất (55 và 15) đếm từ kết quả đã lưu bằng `../../ne-loi/dem_ne_loi.py`.
+
+Trạng thái: ở nhánh `ws1-hoang-slide-soat-rq`, chờ Hoàng xem, chưa gộp. Bản trong `Presentation/Bao_ve/` của nhánh này đã dựng lại theo.
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 6 | RQ2, RQ3, RQ4 tách thành các ý a, b, c để slide sau trả lời được từng ý | |
+| 17 | Tiêu đề ghi "đã phân loại"; nêu 11 lượt trượt của A+ lượt 2 nằm ngoài 73; bỏ câu "đặc tả UT không giúp khâu này" | `work/WS3-thuyanh/bao_ve/data.json` |
+| 18 | "Chưa tách được yếu tố nào" đổi thành "Lợi ích gắn với việc chạy được test (sơ bộ)". Thẻ ba thêm nhóm test đạt mà bỏ sót lỗi: 55 → 15/320 | `../../y-kien-1-2/ket_qua.md`, `../../ne-loi/` |
+| 19 | Giải thích AUC; tách "không chạy tới" và "chạy tới mà không kiểm"; ghi đơn vị là lượt mutant sống | `work/WS7-duy/bao_cao/ch5_3.md` |
+| 21 | "46,7% = 46,7%" ghi rõ chưa đủ để kết luận tương đương; so 5,5 với 6,0 instance; mẫu 45 chọn phân tầng | `work/WS7-duy/aplus_vs_noise.md`, `results/Aplus2/README.md` |
+| 22 | Thêm "sinh hai lần, không phản hồi: vẫn 15/38"; còn 14/38 chưa đạt, cổng 4 không cảnh báo 12; 1/9 test tốt hơn bị lệch kịch bản. "≥ 63%" đổi thành "ít nhất khoảng 63%" (số ghi được là 62,95%) | `../../bg09-best2/README.md`, `work/WS6-viet/xac_nhan/ket_qua.md`, `work/WS6-viet/test_diff/README.md` |
+| 25, 27 | Theo các slide trên; câu rút ra viết lại | |
+
+**Người trình bày cần đọc lại:** Duy (6, 19), Hiền (17, 27), Việt (18, 22), Thuỳ Anh (21), Hoàng (25). Lời nói slide 21 vẫn là bài của Thuỳ Anh.
+
+**Còn hở**
+
+- Nhánh "thấy code, không chạy được test" mới có 45 instance của một dự án, một lượt; ô "che code mà chạy được" chưa đo.
+- 55 là số test đạt mà sót lỗi, không phải số ca agent cố ý né. Chữ "né lỗi" dựa trên chú thích của agent trong một số test; 19 nhãn trong `../../ne-loi/binh_luan.csv` do AI đề xuất, **Hoàng chưa duyệt**, nên slide không ghi số 19 hay tỷ lệ của nhóm này.
+- Phép so "sinh hai lần" làm sau khi xem số và chỉ thử hai lần sinh.
+- 11 lượt trượt của A+ lượt 2 chưa phân loại.
+- Bài báo và báo cáo chưa có số 55 → 15.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.

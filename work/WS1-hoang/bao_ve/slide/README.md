@@ -1,8 +1,8 @@
 # Slide bảo vệ ghép của cả nhóm (BG-19)
 
 - **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026, ghép lại 20/12/2026.
-- **Sản phẩm:** `slide_bao_ve.pptx`, 49 slide: 30 slide trình bày, 4 slide tài liệu tham khảo, 15 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 19 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
-- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 49 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12: `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
+- **Sản phẩm:** `slide_bao_ve.pptx`, 49 slide: 30 slide trình bày, 4 slide tài liệu tham khảo, 15 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 20 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
+- **Trạng thái:** nháp, chờ Hoàng duyệt. Đã chuyển sang PDF bằng LibreOffice 26.8 và xem cả 49 slide ngày 20/12. Sửa theo góp ý phản biện ngày 20/12, rồi soát lại từng câu hỏi nghiên cứu với bằng chứng (tối 20/12): `THAY_DOI_2012.md`. Chưa mở bằng PowerPoint; mở xem lại trên máy sẽ trình chiếu.
 
 ## Biên bản của bộ phận
 
@@ -56,6 +56,7 @@ Bỏ hai slide của lần 1 vì không còn hợp: 15 "Công cụ đã chạy" 
 | Biên bản của bộ phận | `bien_ban.json` |
 | Hỏi đáp của Hoàng | `../tra_loi_bao_ve.md` |
 | Số thống kê, mẫu số, chi phí bổ sung | `thong_ke_them.json`, do `thong_ke_them.py` tính từ `results/E1`, `results/E1r2`, `work/WS6-viet/xac_nhan`, `work/WS1-hoang/bg09-may-chinh` |
+| Số test đạt mà bỏ sót lỗi (slide 18, 25, 27) | `work/WS1-hoang/ne-loi/ket_qua.json`, do `dem_ne_loi.py` đếm từ `y1-mo-rong` |
 | Hình AS-IS, TO-BE | TikZ của Lưu và Hào, dàn lại hai hàng ở `hinh/*_slide.tikz`; `ve_hinh.py` báo lỗi nếu chữ khác bản gốc |
 | Tài liệu tham khảo | `work/WS5-luu/bao_cao/latex/main.pdf` (số thứ tự) và `work/WS2-hien/refs.bib`; cột phải là RQ dùng tài liệu đó, lấy từ mục trích trong `ch2.md`, `ch3.md` |
 | Thuật ngữ | `thuat_ngu.md`, dòng có dấu ¹ ² chép từ slide lần 1, lần 2 |
