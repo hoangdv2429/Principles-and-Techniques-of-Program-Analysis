@@ -2,6 +2,8 @@
 
 Người làm: Thuỳ Anh · Ngày: 19/12/2026 · Việc anh Hoàng giao ở #50 (17/12), cho bản cuối 23/12. Gửi anh Hoàng duyệt **trước khi gán nhãn**.
 
+**Trạng thái (20/12):** xong cả ba bước. Anh Hoàng duyệt kế hoạch khi gộp #155; nhãn và kết quả gộp ở #166. Kết quả: `ket_qua.md`. Phần kế hoạch dưới đây giữ nguyên như lúc gửi duyệt.
+
 Kế hoạch viết trước khi đọc nội dung 109 ca, trước khi gán nhãn và trước khi chạy luật. Bước 1 chỉ đếm `test_id` của các ca còn hiệu lực.
 
 ## Mục đích

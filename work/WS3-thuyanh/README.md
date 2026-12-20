@@ -1,6 +1,6 @@
 # WS3 · Chất lượng đặc tả UT, rà soát 2
 
-Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
+Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh` · Cập nhật: 20/12/2026
 
 ## Sản phẩm
 
@@ -25,18 +25,19 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 | `review_fail_causes.py`, `fail_causes_review.csv`, `review_fail_causes.md` | 6 | 02/12 | Xong, Thuỳ Anh đọc và chốt 02/12: đồng ý 73/73 |
 | `bao_cao/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 3–5 | 02/12 | Xong |
 | `kiem_lai.py`, `kiem_lai_ca_quan_trong.md` | 1–4 | 07/12 | Xong: Thuỳ Anh đọc lại 24/24 ca, đồng ý cả 24, không đổi nhãn (07/12) |
-| `bao_cao/ch5_1.md`, `bao_cao/ch6.md` | BG-11 | 12/12 | Nháp; Thuỳ Anh duyệt (hạn nháp 16/12) |
+| `bao_cao/ch5_1.md`, `bao_cao/ch6.md` | BG-11 | 12–20/12 | Xong: mục 5.1.3, 5.1.5 và 6.1 (A+ và đặc tả UT, gồm UTQ-01). Gộp #56; sửa #98, #103, #117, #137, #150, #162; kết quả 109 ca ở #166 (gộp 20/12, cho bản cuối) |
 | `bao_cao/so_lieu_chuong.py`, `bao_cao/so_lieu_chuong.md` | BG-11 | 12/12 | Xong |
 | `kiem_hinh3.py`, `kiem_hinh3.md` | BG-17 | 13/12 | Xong: đo lại cột Codex/Sol trên ảnh Hình 3 (trang 13), khớp số đọc từ vector, chênh ≤ 0,3 điểm |
-| `bao_ve/` (`slides.pptx`, `loi_noi.md`, `make_data.py`, `make_slides.js`) | BG-19 | 14/12 | Nháp 3 slide và lời nói khoảng 1 phút 30 giây; PR hạn tối 16/12 |
-| `bg15_credit.md` | BG-15 | 12/12 | Nháp; Thuỳ Anh duyệt rồi gửi Duy (hạn 16/12) |
+| `bao_ve/` (`slides.pptx`, `loi_noi.md`, `make_data.py`, `make_slides.js`) | BG-19 | 14–20/12 | Xong: 3 slide và lời nói khoảng 1 phút 30 giây (#87; sửa #98, #103, #162). Đã ghép vào slide bảo vệ chung (slide 20, 21, 39 của `Presentation/Bao_ve/`, #130) |
+| `bg15_credit.md` | BG-15 | 12–20/12 | Xong: Duy gom vào phụ lục CRediT (#131); cập nhật 17/12 (50 ca, arXiv) và 20/12 (109 ca, ở #166) |
 | `utq01/do_utq01.py`, `utq01/utq01_doi_chieu.md` | P1 (#54) | 15/12 | Viết lại luật UTQ-01 theo mô tả, không gọi mã công cụ; đối chiếu với `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md`: bắt 102/107 như công cụ, báo nhầm 29 so với 51 (chênh 22 ca ở `v2algodclient_responses`). Số dùng cho mục UTQ-01 của `bao_cao/ch6.md` |
 | `utq01/ngoai_mau/` (`chon_mau.py`, `mau_50.csv`, `ke_hoach.md`, `nhan_50.csv`, `lam_bang_duyet.py`, `bang_duyet.md`, `chay_luat.py`, `ket_qua.md`) | P1 (#54) | 16–17/12 | UTQ-01 ngoài mẫu: 50 ca chọn trước (bước 1, 16/12), nhãn AI đề xuất, Thuỳ Anh duyệt (bước 2, 17/12), rồi mới chạy luật (bước 3). Kết quả: 46 `lap_examples`, 4 `ca_bien`, 0 `khong_kiem_duoc`; luật báo 1/50, là báo nhầm. Cách duyệt ghi ở `ke_hoach.md` |
-| `arxiv/` (`rq4_ut_specs.md`, `kiem_so.py`) | BG-13 | 17/12 | Phần tiếng Anh RQ4 (đặc tả UT); `kiem_so.py` kiểm 35/35 số với nguồn |
+| `arxiv/` (`rq4_ut_specs.md`, `kiem_so.py`) | BG-13 | 17–20/12 | Phần tiếng Anh RQ4 (đặc tả UT), khoảng 790 từ; `kiem_so.py` kiểm 38/38 số với nguồn. Thêm kết quả 109 ca và rút gọn để bài báo giữ 12 trang (#166, gộp 20/12) |
 | `arxiv/` (`original_study.md`, `kiem_so_goc.py`) | #54 (anh Hoàng, 19/12) | 19/12 | Mục "Relation to the Original Req2Test-Bench Study" của bài báo, 295 từ; `kiem_so_goc.py` kiểm 13/13 số |
-| `utq01/paths_109/` (`ke_hoach.md`, `danh_sach.py`, `ca_109.csv`, `lam_bang_duyet.py`, `nhan_109.csv`, `duyet_bang_tinh.csv`, `chay_luat.py`, `ket_qua.md`) | #50 (17/12) | 19–20/12 | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths`: 109/109 `khong_kiem_duoc`, luật bắt 108/109, báo nhầm 0. Nhãn commit trước khi chạy luật |
+| `utq01/paths_109/` (`ke_hoach.md`, `danh_sach.py`, `ca_109.csv`, `lam_bang_duyet.py`, `bang_duyet.md`, `bang_gon.md`, `nhan_109.csv`, `duyet_bang_tinh.csv`, `chay_luat.py`, `ket_qua.md`) | #50 (17/12) | 19–20/12 | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths`: 109/109 `khong_kiem_duoc`, luật bắt 108/109, báo nhầm 0. Kế hoạch #155; nhãn commit trước khi chạy luật (#166, gộp 20/12) |
+| `may_sach/` (`README.md`, `tao_dau_vao.py`, `terminal_log.txt`) | Kế hoạch nộp cuối | 20/12 | Xong (#157): thử bộ kiểm chứng V1.0 trên máy sạch (MacBook Air, Python 3.12.1): 52/52 test, 3/3 kịch bản, đầu vào mới đúng dự kiến |
 | `bao_cao/phu_luc_nguon_ws3.md` | #54 (Duy, 18/12) | 18/12 | Nguồn số liệu và lệnh chạy lại của mục 5.1.5 và 6.1, tách khỏi thân chương; đề nghị ghép vào phụ lục dữ liệu và mã nguồn chung |
-| `bg06_doc_bai.md` | BG-06 | 12/12 | Thuỳ Anh đối chiếu số (hạn 13/12) |
+| `bg06_doc_bai.md` | BG-06 | 12–13/12 | Xong (#56): ghi chú 6 bài, Thuỳ Anh đối chiếu số |
 | `doi_chieu_bai_goc.py`, `doi_chieu_bai_goc.md` | BG-17 | 07/12 | Xong |
 | `m2/` (`slides.tex`, `slides.pdf`, `make_data.py`, `loi_noi.md`) | 7 | 23–25/11 | Xong, số liệu tự lấy từ `ut_codes.csv`. Đưa lại mã nguồn ngày 02/12 (commit 25/11 trên nhánh đã xoá `m2/`, chỉ còn một bản `slides.pdf` cũ ở ngoài; bản đó đã bỏ) |
 
@@ -46,6 +47,9 @@ Người làm: Đinh Thuỳ Anh · Nhánh: `ws3-thuyanh`
 - Việc 4: `results/Aplus2/intake/` và `results/Aplus2/masterba/` của 15 feature.
 - Việc 6: `work/WS2-hien/fail_causes.csv` (có trên `main`), và `instances.jsonl`, `exec.jsonl`, `predictions.norm.jsonl` của `E1`, `E1r2`, `Aplus`, `Aplus2`.
 - Việc 5: `results/Aplus/pilot.Aplus.tasks.jsonl`, `results/Aplus2/Aplus.tasks.jsonl` (ca UT đưa cho từng instance) và `instances.jsonl` của `E1`, `E1r2` (nhánh A), `Aplus`, `Aplus2`, `Aplus2r2`.
+
+- UTQ-01 ngoài mẫu và 109 ca: đặc tả UT sinh lại trong `work/WS6-viet/xac_nhan/bg09/specs/export/` (lượt xác nhận bộ kiểm chứng), kịch bản gốc trong `intake/` của từng feature.
+- Thử máy sạch: `INSTALL.md`, `USAGE.md` và `Code/` trên `main` (commit `e3160215`).
 
 - `results/Aplus/intake/tbl-cell-access.md`: kịch bản gốc kèm Examples.
 - `results/Aplus/masterba/tbl-cell-access/json/test_ut/DOC-TEST_UT-0001.v1.json`: 24 ca UT.
@@ -72,12 +76,15 @@ python3 work/WS3-thuyanh/kiem_hinh3.py                # BG-17 kiểm lại trên
 python3 work/WS3-thuyanh/sample.py [Aplus2]           # chọn mẫu cho Hiền (chỉ chạy một lần)
 python3 work/WS3-thuyanh/agreement.py                  # cần ut_recode.csv (Hiền) và ut_recode_Aplus2.csv (anh Hoàng) trên main
 python3 work/WS3-thuyanh/utq01/do_utq01.py           # mục UTQ-01 chương 6; chỉ chạy trên 415 ca đã có nhãn
+python3 work/WS3-thuyanh/bao_cao/so_lieu_chuong.py    # số của chương 5.1 và 6
+python3 work/WS3-thuyanh/bao_ve/make_data.py && (cd work/WS3-thuyanh/bao_ve && node make_slides.js)   # slide bảo vệ; cần pptxgenjs, react, react-dom, react-icons, sharp
 python3 work/WS3-thuyanh/utq01/ngoai_mau/chay_luat.py # UTQ-01 trên 50 ca ngoài mẫu (sau khi nhãn đã commit)
 python3 work/WS3-thuyanh/arxiv/kiem_so.py             # kiểm số bản arXiv RQ4
 python3 work/WS3-thuyanh/arxiv/kiem_so_goc.py         # kiểm số mục Relation to the Original Study
 python3 work/WS3-thuyanh/utq01/paths_109/danh_sach.py # danh sách 109 ca *_paths (không đọc nhãn, không chạy luật)
 python3 work/WS3-thuyanh/utq01/paths_109/lam_bang_duyet.py # bảng duyệt 109 ca
 python3 work/WS3-thuyanh/utq01/paths_109/chay_luat.py     # chạy luật trên nhãn đã duyệt → ket_qua.md
+# Thử máy sạch: làm theo work/WS3-thuyanh/may_sach/README.md (cần Behave, cài theo INSTALL.md)
 ```
 
 Lưu ý: `--csv` ghi đè các dòng `Aplus,tbl-cell-access`, kể cả cột `duyet_boi`. Sau khi đã duyệt thì không chạy lại với `--csv`.
@@ -108,7 +115,7 @@ Ghi chú 02/12: bản đã đẩy lên nhánh trước đó là bản 24/11 nên
 
 Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_bien` (`cmt-mutations`, `sct-section`); F, 1 ca `mau_thuan` (`doc-settings` 0002); G, 5 ca `khong_kiem_duoc` (`hdr-header-footer` ảnh, `doc-settings` 0004); H, 12 ca `lap_examples` (`api-open-document`, `atomic_transaction_composer`, `cmt-mutations` 0007). Tổng đã duyệt 415/415.
 
-## Tiến độ (02/12)
+## Tiến độ việc 1–7 trong `TASK.md` (xong 02/12)
 
 | Việc | Trạng thái |
 |---|---|
@@ -136,6 +143,9 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 - **Việc 5:** chốt cách chia nhóm instance (02/12).
 - **Việc 6:** đọc bảng đối chiếu theo 7 kiểu lỗi và từng dòng, chốt đồng ý 73/73 nhãn của Hiền và 2 góp ý gửi Hiền (02/12).
 - **Trình bày:** yêu cầu và duyệt slide M2, slide báo cáo (làm lại cho dễ hiểu); thuyết trình phần WS3 ở M2.
+- **UTQ-01 ngoài mẫu:** duyệt nhãn 50 ca (17/12), tự chọn nhãn ca ranh giới 42 (`ca_bien`); duyệt **từng ca** 109 ca `*_paths` trong bảng tính (20/12, 109/109 đồng ý, có hỏi riêng ca ranh giới 36).
+- **Thử máy sạch:** tự gõ mọi lệnh trên máy mình theo `INSTALL.md`, gửi log nguyên văn (20/12).
+- **Duyệt chữ** chương 5.1, 6, bản arXiv và các lần rút gọn, sửa theo góp ý (#150, #162, #166).
 - Tạo nhánh, commit, mở PR.
 
 **Công cụ hỗ trợ (AI, Claude):** đề xuất nhãn kèm lý do để Thuỳ Anh xét; viết các script tính toán và kiểm tra; soạn nháp văn bản, slide.
@@ -148,12 +158,16 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | Đồng thuận: trùng 42/51, κ = 0,63 (pilot 0,80; Aplus2 0,58) | Theo thiết kế: mẫu chọn trước (`sample.py`, seed 20261118), mã hoá lại độc lập | Mức **vừa phải**. Người mã hoá lại phần Aplus2 có góp ý codebook nên không hoàn toàn độc lập. κ đo trước khi thống nhất. |
 | Thống nhất 9 ca lệch, thêm luật 4.5 (02/12) | Sau khi xem số | Luật thêm sau khi thấy ca lệch; không đổi nhãn nào; không tính lại κ. |
 | Việc 5: 4/58 instance có ca biên, A+ bằng A ở cả 4; KC A = A+ = 47% (45 instance) | Quan sát mô tả, sau khi xem số | Không có giao thức viết trước; nhóm nhỏ, không kiểm định, không kết luận nhân quả. |
-| Việc 6: đồng ý 73/73 nhãn của Hiền | Kiểm chứng độc lập từ dữ liệu gốc | Script không dùng mã của Hiền; 6 ca ranh giới có ghi chú. |
+| Việc 6: đồng ý 73/73 nhãn của Hiền | Kiểm chứng độc lập từ dữ liệu gốc | Script không dùng mã của Hiền; 6 ca ranh giới có ghi chú. Thuỳ Anh có thấy nhãn của Hiền trước, nên chưa phải mã hoá mù. |
+| UTQ-01 trên 415 ca: bắt 102/107, độ chính xác 102/153 | Sau khi xem nhãn (trần lợi ích) | Luật chọn sau khi xem nhãn và đo trên chính 415 ca. |
+| UTQ-01 ngoài mẫu 50 ca: báo 1/50, là báo nhầm; 0 ca `khong_kiem_duoc` | Theo kế hoạch viết trước, mô tả | Mẫu chọn trước (seed); nhãn commit trước khi chạy luật; không đo được khả năng bắt. |
+| UTQ-01 trên 109 ca sinh lại: bắt 108/109, báo nhầm 0 | Theo kế hoạch anh Hoàng duyệt (#155), mô tả | Lấy hết, không lấy mẫu; nhãn commit trước khi chạy luật; vẫn là hai feature đã dùng khi chọn luật. |
 
 ## Đóng góp (gợi ý cho bảng CRediT)
 
 - **Thuỳ Anh:** Methodology (bộ mã và các luật ranh giới), Validation và Data curation (chốt nhãn 415 ca: 24 ca từng ca, 391 ca theo nhóm; 9 ca lệch; 73 dòng Việc 6), Visualization (slide). Chi tiết ở mục "Ai làm gì".
 - **Software:** AI hỗ trợ (các script trong thư mục này).
+- Bản đầy đủ, đang dùng cho phụ lục: `bg15_credit.md`.
 - **Bản làm thay:** ngày 02/12 anh Hoàng làm thay Việc 3, 5, 6 ở `work/WS1-hoang/thay-thuyanh/` vì nhánh lúc đó còn là bản 24/11. Cùng ngày Thuỳ Anh hoàn thành bản riêng (PR #25, gộp 03/12). `DECISIONS.md` (03/12) ghi bản trong `work/WS3-thuyanh/` là bản chính thức.
 
 ## Việc trong `BAN_GIAO.md` (07/12)
@@ -163,7 +177,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | BG-16 | Thống nhất 9 ca lệch, báo κ trước và sau | `agreement.md` có bảng trước/sau; **Xong 08/12.** Trước thống nhất 9 ca lệch, κ 0,632 (số dùng trong báo cáo); Hiền đồng ý 9/9 nhãn của Thuỳ Anh, sau thống nhất 0 ca lệch |
 | BG-17 | Đối chiếu KC theo dự án với bài gốc | Xong (`doi_chieu_bai_goc.md`); kiểm lại trên ảnh Hình 3 ngày 13/12 (`kiem_hinh3.md`): khớp |
 | BG-06 | Đọc một nửa số bài mới | **Xong.** Hiền chia 6 bài (12/12); ghi chú ở `bg06_doc_bai.md` (#56, 13/12) |
-| BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | **Xong** (gộp #56; sửa #98, #103, #137). Nháp 12/12 ở `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Thuỳ Anh duyệt trước 16/12, gửi Hiền ghép 5.1.3 |
+| BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | **Xong** (gộp #56; sửa #98, #103, #137, #150, #162; kết quả 109 ca ở #166). `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Mục 5.1.3 gửi Hiền ghép |
 | BG-15 | Tự ghi vai trò CRediT | **Xong.** `bg15_credit.md` (#56, sửa #98); Duy gom vào phụ lục (#131) |
 | BG-19 | Slide và lời nói phần mình | **Xong.** `bao_ve/` (#87, 14/12; sửa #98, #103). Bảo vệ dời sang sáng T7 26/12 |
 | P1 (#54, 15/12) | Đoạn UTQ-01 trong chương 6 (cùng anh Hoàng) | **Xong.** Mục 6.1.6 ở `bao_cao/ch6.md` (#103, gộp 15/12). Đo ngoài mẫu 50 ca: `utq01/ngoai_mau/` (#138, 17/12); kết quả ghi vào 6.1.6 (#137) |
@@ -172,9 +186,10 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | BG-13 (#54) | Bản arXiv tiếng Anh, RQ4 phần đặc tả UT | **Xong** (#137, 17/12): `arxiv/rq4_ut_specs.md`, kiểm 35/35 số. Phần A+ của RQ1 nằm ở `work/WS2-hien/arxiv/rq1.md` (Hiền) |
 | #54 (Duy, 18/12) | Bỏ mã nội bộ và đường dẫn tệp khỏi thân `ch5_1.md` (5.1.5), `ch6.md`; rút gọn phần arXiv | **Xong** (#150, gộp 19/12): nguồn chuyển sang `bao_cao/phu_luc_nguon_ws3.md`; arXiv còn khoảng 800 từ (35/35 số khớp) |
 | #54 (anh Hoàng, 19/12) | Mục "Relation to the Original Req2Test-Bench Study" cho bài báo | **Xong** (#150, gộp 19/12): `arxiv/original_study.md`, 13/13 số khớp |
-| #50 (anh Hoàng, 17/12) | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths` | **Xong** 20/12: kế hoạch (#155), nhãn (commit riêng, Thuỳ Anh duyệt từng ca), chạy luật (commit sau): bắt 108/109, báo nhầm 0. Đã ghi vào 6.1.6, Giới hạn 6.1.8 và RQ4 arXiv (38/38 số khớp, rút gọn để bài báo giữ 12 trang) |
+| #50 (anh Hoàng, 17/12) | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths` | **Xong** 20/12: kế hoạch (#155, gộp 20/12), nhãn (commit riêng, Thuỳ Anh duyệt từng ca), chạy luật (commit sau): bắt 108/109, báo nhầm 0. Đã ghi vào 6.1.6, Giới hạn 6.1.8 và RQ4 arXiv (38/38 số khớp). Gộp ở #166 (20/12), vào bản cuối 23/12 |
+| #166 (anh Hoàng, 20/12) | Rút RQ4 arXiv 100–120 từ vì bài báo thành 13 trang | **Xong** (#166, gộp 20/12): rút 93 từ, giữ đủ ý giới hạn; dựng thử ra 12 trang, 0 lỗi |
 | Kế hoạch nộp cuối (17/12) | Nghiệm thu công cụ trên máy sạch | **Xong** (#157, gộp 20/12): `may_sach/`, 52/52 test, 3/3 kịch bản, đầu vào mới đúng dự kiến; máy chính chạy lại trên Linux ra cùng kết quả |
-| #54 soát chéo (anh Hoàng, 20/12) | Slide 2 và 3, `loi_noi.md`: ghi "14/14 lượt trượt **đã phân loại**" (6 chạy thử, 8 lượt 1; 11 lượt trượt của lượt 2 chưa phân loại); slide 3 ghi đủ 404 ca còn lại (296, 107, 1) | Xong 20/12, sửa cả `ch5_1.md` mục 5.1.3 và `ch6.md` dòng 16 cho cùng cách ghi; `make_data.py` đếm 11 lượt chưa phân loại. Lỡ hạn 16:40 nên vào bản cuối 23/12 |
+| #54 soát chéo (anh Hoàng, 20/12) | Slide 2 và 3, `loi_noi.md`: ghi "14/14 lượt trượt **đã phân loại**" (6 chạy thử, 8 lượt 1; 11 lượt trượt của lượt 2 chưa phân loại); slide 3 ghi đủ 404 ca còn lại (296, 107, 1) | **Xong** (#162, gộp 20/12): sửa cả `ch5_1.md` mục 5.1.3 và `ch6.md` dòng 16 cho cùng cách ghi; `make_data.py` đếm 11 lượt chưa phân loại; slide chung đã có bản sửa |
 
 ## Việc chưa làm được
 
@@ -188,4 +203,6 @@ Không còn việc nào được giao chưa làm (20/12).
 - Nhãn 50 ca UTQ-01 ngoài mẫu: AI đề xuất; Thuỳ Anh duyệt (17/12), cột `duyet_boi` do AI nhập theo tin nhắn của Thuỳ Anh.
 - Bản tiếng Anh RQ4 (`arxiv/`): AI soạn từ chương 6; Thuỳ Anh duyệt.
 - Mục Relation to the Original Study (`arxiv/original_study.md`, `kiem_so_goc.py`): AI soạn từ `doi_chieu_bai_goc.md` và viết script kiểm số; Thuỳ Anh duyệt.
+- Thử máy sạch (`may_sach/`): AI soạn chuỗi lệnh theo `INSTALL.md`, viết `tao_dau_vao.py` và soạn biên bản từ log; Thuỳ Anh tự gõ lệnh và duyệt biên bản.
+- Sửa theo soát chéo (#162) và rút gọn RQ4 (#166): AI đối chiếu số, sửa chữ và script; Thuỳ Anh duyệt.
 - Đo lại 109 ca (`utq01/paths_109/`): AI soạn kế hoạch, viết các script, đề xuất nhãn cho 109 ca và soạn đoạn kết quả trong 6.1.6 và RQ4. AI chưa đọc nội dung 109 ca khi soạn kế hoạch. Thuỳ Anh duyệt từng ca trong bảng tính (109/109 đồng ý); AI nhập cột `duyet_boi` theo bảng đó (`duyet_bang_tinh.csv`). Thuỳ Anh duyệt phần chữ.
