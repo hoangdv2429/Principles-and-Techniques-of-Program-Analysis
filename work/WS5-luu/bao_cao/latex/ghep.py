@@ -255,6 +255,9 @@ def doc_phan(p: Phan):
         if m:
             text = SO_DE_MUC.sub("", m.group(2).strip()) or m.group(2).strip()
             ln = "#" * (len(m.group(1)) + p.dich) + " " + text
+        elif not fence and "`" not in ln:
+            # dấu hiệu tập hợp "G_i \\ S_i": pandoc hiểu "\\ " là khoảng trắng nên mất dấu
+            ln = re.sub(r"(?<!\\)\\ (?=\S)", r"\\\\ ", ln)
         out.append(ln)
     return "\n".join(out).strip("\n") + "\n"
 

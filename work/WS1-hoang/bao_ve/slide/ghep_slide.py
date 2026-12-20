@@ -1002,7 +1002,7 @@ def bon_rq(prs, phan, ws, n, D):
     the(s, X0, y, X1 - X0, 1.0, [P("Thang kết quả dùng chung cho bốn câu hỏi", b=True, k=0.85),
         P("đặc tả → sinh → biên dịch → nối → thực thi → assertion → đạt (Pass) → diệt đủ mutant (KC)", b=True)], 14.5, "do",
         MSO_ANCHOR.MIDDLE, ten="Thang kết quả", sau=0.15)
-    chan(s, "[1] Survey sinh test bằng LLM · [19] Metamorphic Coverage. KC (KillComplete): chạy đạt và diệt hết mutant mà test của lập trình "
+    chan(s, "Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README. [1] Survey sinh test bằng LLM · [19] Metamorphic Coverage. KC (KillComplete): chạy đạt và diệt hết mutant mà test của lập trình "
             "viên diệt được.")
     return s, []
 

@@ -130,7 +130,7 @@ Pass@1 & 37 (82,2\%) & 36 (80,0\%) & 37 (82,2\%) & 34 (75,6\%) \\
 KillComplete@1 & 20 (44,4\%) & 22 (48,9\%) & 23 (51,1\%) & 19 (42,2\%) \\
 \end{longtable}
 
-Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7\%); Pass trung bình là 81,1\% (A) và 78,9\% (A+). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Vậy trên 45 instance này \textbf{chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt}; điều này không có nghĩa là đặc tả UT không giúp gì hay làm kém đi. Lô pilot 13 instance chỉ dùng để thử luồng chạy, không dùng cho kết luận này.
+Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7\%); Pass trung bình là 81,1\% (A) và 78,9\% (A+). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Vậy trên 45 instance này \textbf{chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt}; điều này không có nghĩa là đặc tả UT không giúp gì hay làm kém đi. Mẫu 45 instance cũng nhỏ: phép so cặp (McNemar chính xác) chỉ đạt p \textless{} 0,05 khi có ít nhất 6 instance lệch cùng một chiều và không instance nào lệch chiều ngược lại, tức khoảng 13 điểm phần trăm, nên khác biệt nhỏ hơn mức đó khó phát hiện. Lô pilot 13 instance chỉ dùng để thử luồng chạy, không dùng cho kết luận này.
 
 Nối nhãn ca UT với kết quả từng instance (anh Hoàng tính lại bằng script riêng, số khớp):
 
@@ -178,6 +178,8 @@ Chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ 
 
 \textbf{Đo ngoài mẫu (17/12, mô tả).} Lấy 50 ca UT từ 7 feature của lượt xác nhận bộ kiểm chứng chưa có trong 415 ca, chọn trước bằng seed cố định; AI đề xuất nhãn, Thuỳ Anh duyệt và commit nhãn trước, rồi mới chạy bản viết lại của luật. Kết quả: 46 ca lặp lại ví dụ, 4 ca biên, không có ca nào không kiểm được. Vì vậy phép đo này \textbf{không cho biết luật bắt được bao nhiêu} ca không kiểm được trên dữ liệu mới. Mẫu cũng không có feature \texttt{*\_\allowbreak{}paths} nào, vì hai feature này đã nằm trong 415 ca. Luật báo 1/50 ca, và ca đó là báo nhầm (một ca lặp lại ví dụ ở \texttt{txt-\allowbreak{}font-\allowbreak{}props}). Nếu ca 42 ở ranh giới được xếp là không kiểm được, luật cũng không bắt được ca đó. Phép đo dùng bản viết lại của luật, vốn báo nhầm ít hơn bản của công cụ trên 415 ca, và 6/7 feature là python-docx, nơi ca không kiểm được vốn ít.
 
+\textbf{Đo lại trên đặc tả sinh lại của hai feature \texttt{*\_\allowbreak{}paths} (20/12, mô tả).} Lượt xác nhận bộ kiểm chứng có đặc tả UT sinh lại cho đúng hai feature mà luật đã bắt trên 415 ca: 109 ca còn hiệu lực (71 + 38), lấy hết, không lấy mẫu. Kế hoạch được Hoàng duyệt trước khi gán nhãn. AI đề xuất nhãn, Thuỳ Anh duyệt từng ca trong một bảng tính và commit nhãn trước, rồi mới chạy bản viết lại của luật, giữ nguyên. Cả 109 ca là \texttt{khong\_\allowbreak{}kiem\_\allowbreak{}duoc}: kịch bản chỉ kiểm đường dẫn, ca UT kiểm nội dung trả về, như ca cũ. Luật bắt được \textbf{108/109} ca và không báo nhầm ca nào. Ca bị sót (\texttt{v2algodclient\_\allowbreak{}paths} \texttt{TC-\allowbreak{}UT-\allowbreak{}0036}) có nói ``request'' giữ hash type, trùng chữ ``request'' của bước \texttt{Then} ``expect the request to be \ldots{}'', dù không nêu đường dẫn nào. Kết quả chỉ cho thấy luật còn bắt được kiểu lệch này khi công cụ sinh lại đặc tả cho cùng hai feature, mà ca mới vẫn giống ca cũ về câu chữ; nó không nói gì về feature khác.
+
 \subsection{Trả lời}\label{trux1ea3-lux1eddi}
 
 Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh \textbf{chủ yếu lặp lại kịch bản} (71,3\% số ca) và \textbf{một phần tư không kiểm được} (25,8\%); phần thêm mới chỉ có 11 ca biên (2,7\%) và không có ca lỗi nào. Khi đưa đặc tả này cho agent, \textbf{chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt}: KillComplete trung bình của cả hai là 46,7\%. Để đặc tả UT có ích cho việc sinh test, công cụ cần (1) viết ca biên và ca lỗi mà kịch bản chưa có, thay vì diễn đạt lại Examples; (2) kiểm đúng đối tượng của kịch bản; (3) có bước kiểm tra ca UT trước khi dùng, ví dụ chính bộ kiểm chứng ở phần sau của chương.
@@ -195,7 +197,7 @@ Trong phạm vi hai dự án, đặc tả UT của công cụ BA tạo sinh \tex
 \item
   Phép nối nhãn với kết quả là quan sát sau khi xem số, số nhóm nhỏ.
 \item
-  Luật UTQ-01 được chọn sau khi xem nhãn. Phép đo ngoài mẫu (50 ca) không có ca không kiểm được nào, nên khả năng bắt của luật trên dữ liệu mới vẫn chưa đo được.
+  Luật UTQ-01 được chọn sau khi xem nhãn. Phép đo ngoài mẫu (50 ca) không có ca không kiểm được nào. Phép đo lại trên 109 ca sinh lại (bắt 108/109) chỉ thuộc hai feature đã dùng khi chọn luật, nên khả năng bắt của luật trên feature khác vẫn chưa đo được.
 \end{itemize}
 
 \section{Lượt xác nhận bộ kiểm chứng}\label{lux1b0ux1ee3t-xuxe1c-nhux1eadn-bux1ed9-kiux1ec3m-chux1ee9ng}

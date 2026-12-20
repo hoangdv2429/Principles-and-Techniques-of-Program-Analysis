@@ -57,7 +57,7 @@ Table: Định nghĩa các chỉ số chính và phụ theo RQ.
 | Chép lỗi (M2) | assertion khớp hành vi của code lỗi thay vì yêu cầu; nhãn AI đề xuất, người duyệt | RQ2 |
 | Báo động giả | test trượt trên code đúng (dùng ở thí nghiệm chỉ dẫn "kịch bản là chuẩn"); ở lượt xác nhận có hai định nghĩa riêng, theo KC benchmark và theo hợp đồng scenario | RQ2, RQ3 |
 | P(KC \| pass), AUC | xác suất KC trong các instance đã đạt; AUC của độ phủ và API F1 khi dự báo KC | RQ3 |
-| KC_ngoài | (lượt xác nhận) đạt và diệt mọi mutant trong G_i \ S_i, với S_i là 10 mutant cổng 4 đã thấy | RQ3, RQ4 |
+| KC_ngoài | (lượt xác nhận) đạt và diệt mọi mutant trong G_i \\ S_i, với S_i là 10 mutant cổng 4 đã thấy | RQ3, RQ4 |
 | Chi phí | token, số lượt gọi, thời gian sinh và chấm, thời gian chờ hạn mức | RQ4 |
 
 KC chặt hơn Pass nhiều. Nó không đo "test đúng nghiệp vụ"; nó đo test bắt được các lỗi mà bộ test của lập trình viên bắt được. Mutant là lỗi sinh tự động, không phải lỗi thật (mục 7.4).

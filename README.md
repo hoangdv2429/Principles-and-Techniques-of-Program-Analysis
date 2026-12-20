@@ -24,7 +24,39 @@ Tiểu luận môn **IT5440 — Nguyên lý và kỹ thuật phân tích chươn
 
 Bảng đối chiếu đầy đủ từng kết luận, dữ liệu gốc, script và giới hạn xem tại [`Experiments/BANG_DOI_CHIEU_KET_LUAN.md`](Experiments/BANG_DOI_CHIEU_KET_LUAN.md).
 
-## 3. Tái lập nhanh (không gọi LLM)
+## 3. Công cụ: kiến trúc, phương pháp và chức năng
+
+**Verification gates V1.0** ([`Code/`](Code/)) kiểm một bộ test Python viết bằng Behave: test có chạy đúng trên mã gốc không, và có bắt được lỗi cài vào mã không. Công cụ không gọi AI, không tự sửa test.
+
+**Bộ kiểm chứng bốn cổng** (phần phương pháp của đề tài):
+
+| Cổng | Kiểm gì | Tình trạng |
+|---|---|---|
+| Cổng 1 | Đặc tả UT có kiểm được không | Người đọc kiểm; luật gợi ý UTQ-01 đã viết và đo ([`cong1-cong-cu/`](work/WS1-hoang/cong1-cong-cu/)) |
+| Cổng 2 | Test có nối đúng API, framework và chạy đạt trên mã đúng | **Có trong V1.0**, chạy tự động |
+| Cổng 3 | Giá trị mong đợi có theo kịch bản, hay chép theo mã | Người đọc kiểm; chỉ có đặc tả |
+| Cổng 4 | Test có bắt được lỗi cài (mutant) chọn trước | **Có trong V1.0**, chạy tự động |
+
+**Luồng xử lý** (sơ đồ: [`Code/architecture.svg`](Code/architecture.svg)):
+
+```text
+mã nguồn + test + danh sách mutant
+  → chụp bản sao và khoá bằng SHA-256
+  → cổng 2: kiểm tĩnh, nhận diện kịch bản, chạy trên mã đúng
+  → cổng 4: chạy lại cùng kịch bản trên từng bản mã có mutant
+  → review.md cho người đọc, summary.json cho máy, nhật ký từng lượt
+```
+
+| Thành phần | Việc |
+|---|---|
+| `gates.py` | Lõi: kiểm tĩnh, chọn mẫu mutant theo seed, tổng hợp kết quả |
+| `behave_adapter.py`, `behave_worker.py` | Chạy Behave trên bản sao riêng và ghi nguồn của từng lỗi |
+| `run_review.py` | Lệnh chính: chạy trực tiếp (`--trusted`), lập kế hoạch (`--plan`), nhập lại biên bản (`--receipt`) |
+| `run_demo.py`, `demo/` | Ba kịch bản mẫu: thường, biên, không kết luận được |
+
+Khi dữ liệu thiếu hoặc lượt chạy lỗi, công cụ trả "chưa kết luận được" (`inconclusive`), không coi là đạt. Danh sách chức năng đã xong, thử nghiệm và dự kiến: [`Code/README.md`](Code/README.md). Cài đặt: [`INSTALL.md`](INSTALL.md). Cách dùng: [`USAGE.md`](USAGE.md).
+
+## 4. Tái lập nhanh (không gọi LLM)
 
 Yêu cầu: **Python 3** (thư viện chuẩn; **Python ≥ 3.10** cho CLI kiểm chứng). Chi tiết 3 mức tái lập nằm ở [`REPRODUCE.md`](REPRODUCE.md).
 
@@ -40,7 +72,28 @@ python3 -I -B work/WS1-hoang/bao_cao/ch8_so.py --check
 python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offline/replay_check
 ```
 
-## 4. Cấu trúc kho mã
+## 5. Trạng thái, giới hạn và hướng phát triển
+
+**Trạng thái (20/12/2026)**
+
+| Phần | Tình trạng |
+|---|---|
+| Thí nghiệm cho RQ1–RQ4 | Xong; mọi bảng số chạy lại được không cần AI |
+| Báo cáo tiểu luận, bài báo 12 trang, slide bảo vệ | Có bản đầy đủ; còn sửa theo góp ý của giảng viên. Chưa nộp bài báo ở đâu |
+| Công cụ V1.0 | Chạy được với Python và Behave: 52 test, 3 kịch bản mẫu. Chưa chạy thật với Java/Cucumber |
+| Ứng dụng tại bộ phận | Biên bản ký 18/12/2026. Cổng 1 có mã trên nhánh của công cụ BA, ở mức gợi ý; tới 18/12 chưa được gộp. Cổng 2–4 mới là đặc tả và đề xuất |
+
+**Giới hạn chính**
+
+- Một model và hai dự án mã nguồn mở. Mutant là lỗi cài tự động, chưa phải lỗi thật.
+- Chưa có số đo trên dự án thật của bộ phận, vì dữ liệu thuộc thoả thuận bảo mật. Phiếu đánh giá chỉ có một người, cũng là người phát triển công cụ.
+- Kết quả 15 → 24/38 là của cả quy trình cổng, phản hồi và sửa; chưa tách được phần của từng cổng.
+- 11 lượt trượt của lượt A+ thứ hai chưa phân loại, nên không nằm trong số 72/73 của RQ1.
+- V1.0 không phải môi trường cách ly: chỉ chạy với mã và test đáng tin.
+
+**Hướng phát triển:** lặp lại với model và dự án khác; tách phần đóng góp của từng cổng với cùng ngân sách token; dùng lại bộ test đã lưu để giảm token; thử trên một module thật của bộ phận khi có thoả thuận dữ liệu. Chi tiết: báo cáo mục 8.4 và [`Research/research_blueprint.md`](Research/research_blueprint.md).
+
+## 6. Cấu trúc kho mã
 
 Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ nguyên vị trí để bảo toàn tính tái lập; các thư mục và tệp ở gốc làm mục lục và sản phẩm nộp cuối:
 
@@ -57,7 +110,7 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`INSTALL.md`](INSTALL.md) & [`Dockerfile`](Dockerfile) | Hướng dẫn cài đặt và Dockerfile chạy công cụ kiểm chứng V1.0 trong môi trường sạch |
 | [`Industrial_Evaluation/`](Industrial_Evaluation/) | Hồ sơ triển khai tại bộ phận (khảo sát, AS-IS/TO-BE, thử nghiệm, đánh giá, nhật ký, bảng tự xếp 4 mức và `kiem_so.py`) |
 | [`Confirmation/`](Confirmation/) | Bản ẩn danh biên bản ghi nhận của bộ phận đã ký ngày 18/12/2026 (bản gốc nộp riêng cho giảng viên) |
-| [`Report/`](Report/) | Bản PDF báo cáo tiểu luận hoàn chỉnh ([`bao_cao_1TT_M3.pdf`](Report/bao_cao_1TT_M3.pdf)) |
+| [`Report/`](Report/) | Báo cáo tiểu luận: [PDF](Report/bao_cao_1TT_M3.pdf) và [Word](Report/bao_cao_1TT_M3.docx) |
 | [`Paper/`](Paper/) | Bài báo tiếng Anh (LaTeX 10–12 trang; chưa nộp arXiv trước khi giảng viên duyệt) |
 | [`Presentation/`](Presentation/) | Slide các đợt báo cáo tiến độ và bảo vệ |
 | [`Reference/`](Reference/) | Tài liệu tham khảo (`references.bib` 39 mục), tổng quan và thông báo môn học |
@@ -66,7 +119,7 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`tools/`](tools/) | Script vận hành sinh test và chấm mutation |
 | [`work/`](work/) | Không gian làm việc theo thành viên (`WS1-hoang` đến `WS7-duy`), bản ghép báo cáo PDF tại [`work/WS5-luu/bao_cao/latex/main.pdf`](work/WS5-luu/bao_cao/latex/main.pdf) |
 
-## 5. Nhóm thực hiện và quy trình đảm bảo toàn vẹn
+## 7. Nhóm thực hiện và quy trình đảm bảo toàn vẹn
 
 | Thành viên | Mã phần | Vai trò chính |
 |---|---|---|
