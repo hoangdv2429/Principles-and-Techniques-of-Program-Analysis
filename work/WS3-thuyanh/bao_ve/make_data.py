@@ -54,7 +54,11 @@ data = {
     "kc_avg_A": (kc["A1"] + kc["A2"]) / 2, "kc_avg_P": (kc["P1"] + kc["P2"]) / 2,
     "flip_A": flip(A1, A2), "flip_P": flip(P1, P2),
     "aplus_fail": len(fc), "aplus_fail_noi": sum(1 for r in fc if r["nhan"] == "goi_sai_api"),
+    # 14 lượt đã phân loại = chạy thử A+ (Aplus) + A+ lượt 1 (Aplus2); lượt trượt của A+ lượt 2 chưa phân loại
+    "aplus_fail_tach": dict(Counter(r["thi_nghiem"] for r in fc)),
+    "aplus_fail_r2_chua_pl": sum(1 for i in ids if not P2[i].get("passed")),
 }
+assert not any(r["thi_nghiem"] == "Aplus2r2" for r in fc), "fail_causes.csv đã có A+ lượt 2: sửa lại lời slide"
 # kappa gộp lấy từ agreement.md (sinh bởi agreement.py, đo trước thống nhất)
 row = next(l for l in open(HERE.parent / "agreement.md", encoding="utf-8") if l.startswith("| Gộp |"))
 c = [x.strip() for x in row.strip().strip("|").split("|")]

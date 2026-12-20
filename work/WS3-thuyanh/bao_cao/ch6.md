@@ -13,7 +13,7 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 1. Đặc tả UT **thêm được gì** so với kịch bản Gherkin gốc mà agent vốn đã có?
 2. Khi đưa đặc tả UT cho agent (nhánh A+), test sinh ra có **bắt lỗi tốt hơn** nhánh A không?
 
-**Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), phần này xét hai đầu: **đặc tả** (đặc tả UT thêm được gì so với kịch bản) và **bắt được lỗi** (KC của A+ so với A). Các khâu ở giữa của A+ (14 lượt trượt, đều ở khâu nối) đã trình bày ở mục 5.1.3.
+**Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), phần này xét hai đầu: **đặc tả** (đặc tả UT thêm được gì so với kịch bản) và **bắt được lỗi** (KC của A+ so với A). Các khâu ở giữa của A+ (14 lượt trượt đã phân loại, đều ở khâu nối; 11 lượt trượt của lượt 2 chưa phân loại) đã trình bày ở mục 5.1.3.
 
 ## 6.1.2. Phương pháp
 
