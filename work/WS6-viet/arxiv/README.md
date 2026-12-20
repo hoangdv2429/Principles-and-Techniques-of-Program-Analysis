@@ -7,3 +7,9 @@ Cập nhật 15/12 sau #101: đồng bộ mô tả McNemar/KTC E1, kết quả B
 Cập nhật 16/12 (#114): giữ nội dung #107 trên main; bổ sung phạm vi G2/G4, lý do chọn hai nhánh được Hoàng xác nhận sau khi viết giao thức, phân tích 21 candidate đã duyệt và kết quả đối chiếu hai lần sinh của Hoàng (#102 đã gộp). Nguồn: `../test_diff/summary.json` (Việt chạy và commit `6c33eed8`), `../../WS1-hoang/bg09-best2/ket_qua.json` và biên bản kiểm của Duy ở #102; `../test_diff/check_followup.py` kiểm các số bổ sung từ dữ liệu đã commit. ChatGPT hỗ trợ biên tập/đối chiếu, không chạy thêm model, runner hay mutation, không thêm phép kiểm định. Bản đóng góp chờ Duy/Hoàng rà và ghép; chưa nộp arXiv.
 
 Cập nhật 17/12 theo issue #54: ChatGPT thay mã nội bộ trong hai mục tiếng Anh bằng tên dễ hiểu, rút gọn các chi tiết đã có ở báo cáo, giữ kết quả chính và các giới hạn quan trọng. Data Availability chung: Lưu ghép nội dung `data_availability_ws6.md`, chỉ dẫn nguồn và tái lập tới phụ lục của phần WS6; chưa tuyên bố công khai hay DOI. Không chạy thêm thí nghiệm hoặc thay dữ liệu; Việt cần đọc và xác nhận nội dung, Hoàng ghép paper.
+
+## Kiến trúc V1.0 · Trần Tuấn Việt · 19/12/2026
+
+Theo #54, `architecture.md` trình bày phương pháp và công cụ, `verification_gates.md` giữ thiết kế so sánh, kết quả và giới hạn. Đối chiếu với `Code/README.md`, `Code/gates.py`, `Code/run_review.py`, `USAGE.md` và mục 6.2. Codex hỗ trợ soạn, dịch nhãn, xuất hình và kiểm tra ghép. Không chạy thêm thí nghiệm.
+
+Từ gốc kho mã, chạy `python3 work/WS6-viet/arxiv/architecture.py` với Graphviz, DejaVu Sans và Inkscape. Script lấy các nút và cạnh từ `Code/architecture.svg`, dàn lại nhãn tiếng Anh cho một cột trong `architecture.pdf` và xuất bản tiếng Việt từ SVG gốc. Trên nhánh tích hợp #123, chạy `python3 -I -B work/WS1-hoang/arxiv/latex.py --pdf` để kiểm tra bài ghép.

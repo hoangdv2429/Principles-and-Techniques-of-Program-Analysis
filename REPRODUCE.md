@@ -43,9 +43,12 @@ python3 -B work/WS6-viet/xac_nhan/check_pre_g4.py
 
 # Kiểm bản viết lại độc lập luật gợi ý UTQ-01 (cổng 1, không cần mã công cụ BA)
 python3 -B work/WS3-thuyanh/utq01/do_utq01.py
+
+# Kiểm toàn bộ 26 con số và minh chứng trong hồ sơ triển khai tại bộ phận (Industrial_Evaluation/)
+python3 -I -B Industrial_Evaluation/kiem_so.py
 ```
 
-Chi tiết từng thí nghiệm, mốc commit giao thức và loại bằng chứng xem tại [`EXPERIMENTS.md`](EXPERIMENTS.md) và [`Experiments/BANG_DOI_CHIEU_KET_LUAN.md`](Experiments/BANG_DOI_CHIEU_KET_LUAN.md).
+Chi tiết từng thí nghiệm, mốc commit giao thức và loại bằng chứng xem tại [`EXPERIMENTS.md`](EXPERIMENTS.md), [`Experiments/BANG_DOI_CHIEU_KET_LUAN.md`](Experiments/BANG_DOI_CHIEU_KET_LUAN.md), hồ sơ triển khai tại [`Industrial_Evaluation/`](Industrial_Evaluation/) và bản ẩn danh biên bản ghi nhận tại [`Confirmation/README.md`](Confirmation/README.md).
 
 ---
 
@@ -76,7 +79,7 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 
 ### 2.3. Chạy công cụ V1.0 trên dự án mẫu (adapter Behave)
 
-Phiên bản V1.0 (mã nguồn chép mới trong [`Code/`](Code/), bổ sung adapter Behave thật, dự án mẫu nhỏ và 3 kịch bản thường / biên / không kết luận được) đi kèm hướng dẫn cài đặt (`INSTALL.md`) và hướng dẫn chạy (`USAGE.md`) ở thư mục gốc khi hoàn thiện gói V1.0. Bản CLI v0.3 tại [`work/WS6-viet/gates/`](work/WS6-viet/gates/) được giữ nguyên không sửa đổi.
+Phiên bản V1.0 (mã nguồn chép mới trong [`Code/`](Code/), bổ sung adapter Behave thật, dự án mẫu nhỏ, 52 bài kiểm thử tự động và 3 kịch bản thường / biên / không kết luận được) đi kèm hướng dẫn cài đặt ([`INSTALL.md`](INSTALL.md)), [`Dockerfile`](Dockerfile) và hướng dẫn sử dụng ([`USAGE.md`](USAGE.md)) ở thư mục gốc. Bản CLI v0.3 tại [`work/WS6-viet/gates/`](work/WS6-viet/gates/) được giữ nguyên không sửa đổi.
 
 ---
 

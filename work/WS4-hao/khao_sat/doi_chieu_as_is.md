@@ -68,7 +68,7 @@ Các đơn vị biên bản mà hình AS-IS dựa vào (phụ lục của [`ma_h
 - [x] Hào duyệt xong mã (phụ lục, Bảng 2, Bảng 3), 12/12.
 - [x] Đối chiếu chủ đề với AS-IS, ghi kết quả vào đây (12/12).
 - [x] Hào quyết vòng IT/ST (T3): không vẽ, 12/12.
-- [ ] Báo Hoàng để đóng issue #41.
+- [x] Báo Hoàng để đóng issue #41 (đã đóng).
 
 ## 4. Điểm chưa rõ của Lưu và câu hỏi bổ sung
 
