@@ -179,7 +179,7 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | BG-06 | Đọc một nửa số bài mới | **Xong.** Hiền chia 6 bài (12/12); ghi chú ở `bg06_doc_bai.md` (#56, 13/12) |
 | BG-11 | Viết chương 5.1 (cùng Hiền) và chương 6 phần A+, đặc tả UT | **Xong** (gộp #56; sửa #98, #103, #137, #150, #162; kết quả 109 ca ở #166). `bao_cao/ch5_1.md` (mục 5.1.3, 5.1.5), `bao_cao/ch6.md`; số ở `bao_cao/so_lieu_chuong.md`. Mục 5.1.3 gửi Hiền ghép |
 | BG-15 | Tự ghi vai trò CRediT | **Xong.** `bg15_credit.md` (#56, sửa #98); Duy gom vào phụ lục (#131) |
-| BG-19 | Slide và lời nói phần mình | **Xong.** `bao_ve/` (#87, 14/12; sửa #98, #103). Bảo vệ dời sang sáng T7 26/12 |
+| BG-19 | Slide và lời nói phần mình | **Xong.** `bao_ve/` (#87, 14/12; sửa #98, #103, #162; làm lại 4 slide theo RQ4a ở #171, 20/12, chờ gộp). Bảo vệ sáng T7 26/12 |
 | P1 (#54, 15/12) | Đoạn UTQ-01 trong chương 6 (cùng anh Hoàng) | **Xong.** Mục 6.1.6 ở `bao_cao/ch6.md` (#103, gộp 15/12). Đo ngoài mẫu 50 ca: `utq01/ngoai_mau/` (#138, 17/12); kết quả ghi vào 6.1.6 (#137) |
 | BG-12 vòng 1 (16/12) | Đầu đề bảng cho mục 5.1.5 | **Xong.** Bảng 5.4 (#117, gộp 17/12) |
 | #54 (16/12) | Sửa câu `ch6.md` dòng 98: UTQ-01 nằm trên nhánh của công cụ | **Xong** (#137, 17/12) |
@@ -189,11 +189,8 @@ Ngày 25/11 Thuỳ Anh duyệt nốt 29 ca ranh giới theo nhóm: E, 11 ca `ca_
 | #50 (anh Hoàng, 17/12) | Đo lại UTQ-01 trên 109 ca sinh lại của hai feature `*_paths` | **Xong** 20/12: kế hoạch (#155, gộp 20/12), nhãn (commit riêng, Thuỳ Anh duyệt từng ca), chạy luật (commit sau): bắt 108/109, báo nhầm 0. Đã ghi vào 6.1.6, Giới hạn 6.1.8 và RQ4 arXiv (38/38 số khớp). Gộp ở #166 (20/12), vào bản cuối 23/12 |
 | #166 (anh Hoàng, 20/12) | Rút RQ4 arXiv 100–120 từ vì bài báo thành 13 trang | **Xong** (#166, gộp 20/12): rút 93 từ, giữ đủ ý giới hạn; dựng thử ra 12 trang, 0 lỗi |
 | Kế hoạch nộp cuối (17/12) | Nghiệm thu công cụ trên máy sạch | **Xong** (#157, gộp 20/12): `may_sach/`, 52/52 test, 3/3 kịch bản, đầu vào mới đúng dự kiến; máy chính chạy lại trên Linux ra cùng kết quả |
-| #54 soát chéo (anh Hoàng, 20/12) | Slide 2 và 3, `loi_noi.md`: ghi "14/14 lượt trượt **đã phân loại**" (6 chạy thử, 8 lượt 1; 11 lượt trượt của lượt 2 chưa phân loại); slide 3 ghi đủ 404 ca còn lại (296, 107, 1) | **Xong** (#162, gộp 20/12): sửa cả `ch5_1.md` mục 5.1.3 và `ch6.md` dòng 16 cho cùng cách ghi; `make_data.py` đếm 11 lượt chưa phân loại; slide chung đã có bản sửa |
-
-## Việc chưa làm được
-
-Không còn việc nào được giao chưa làm (20/12).
+| #54 soát chéo (anh Hoàng, 20/12) | Slide 2 và 3, `loi_noi.md`: ghi "14/14 lượt trượt **đã phân loại**" (6 chạy thử, 8 lượt 1; 11 lượt trượt của lượt 2 chưa phân loại); slide 3 ghi đủ 404 ca còn lại (296, 107, 1) | **Xong** (#162, gộp 20/12): sửa cả `ch5_1.md` mục 5.1.3 và `ch6.md` dòng 16 cho cùng cách ghi; `make_data.py` đếm 11 lượt chưa phân loại; slide chung đã có bản sửa. Ở bố cục mới (#171), 296, 107, 11 và 1 ca nằm ở slide 1; ý 14/14 lượt trượt đã phân loại không còn trên slide RQ4a (đã ở slide RQ1 của bản chung và mục 5.1.3) |
+| #170 (anh Hoàng, 20/12) | Đọc lại slide 20 bản chung (A so với A+); sửa số slide cũ trong README | **Xong ở #171** (chờ gộp): làm lại 4 slide, mỗi slide ghi câu hỏi RQ4a đang trả lời, theo thứ tự chương 6; dùng số như `ch6.md` (lệch −3 đến +3 instance; chạy lại cùng nhánh đổi 2 và 10); thêm ngưỡng phát hiện 6/45 instance (13,3 điểm, `so_lieu_chuong.py`) vào slide 2 và `ch6.md` 6.1.5; ghi cách so chọn sau khi xem số; README ghi slide 19, 20, phụ lục 38. Bố cục đổi nên `ghep_slide.py` cần sửa (đã báo ở #170) |
 
 ## Phần AI làm
 
@@ -205,4 +202,5 @@ Không còn việc nào được giao chưa làm (20/12).
 - Mục Relation to the Original Study (`arxiv/original_study.md`, `kiem_so_goc.py`): AI soạn từ `doi_chieu_bai_goc.md` và viết script kiểm số; Thuỳ Anh duyệt.
 - Thử máy sạch (`may_sach/`): AI soạn chuỗi lệnh theo `INSTALL.md`, viết `tao_dau_vao.py` và soạn biên bản từ log; Thuỳ Anh tự gõ lệnh và duyệt biên bản.
 - Sửa theo soát chéo (#162) và rút gọn RQ4 (#166): AI đối chiếu số, sửa chữ và script; Thuỳ Anh duyệt.
+- Làm lại 4 slide theo RQ4a (#171): AI dựng slide, soạn lời nói theo `ch6.md`, viết phần tính ngưỡng phát hiện trong `so_lieu_chuong.py` và `make_data.py`; Thuỳ Anh duyệt bố cục và câu chữ.
 - Đo lại 109 ca (`utq01/paths_109/`): AI soạn kế hoạch, viết các script, đề xuất nhãn cho 109 ca và soạn đoạn kết quả trong 6.1.6 và RQ4. AI chưa đọc nội dung 109 ca khi soạn kế hoạch. Thuỳ Anh duyệt từng ca trong bảng tính (109/109 đồng ý); AI nhập cột `duyet_boi` theo bảng đó (`duyet_bang_tinh.csv`). Thuỳ Anh duyệt phần chữ.
