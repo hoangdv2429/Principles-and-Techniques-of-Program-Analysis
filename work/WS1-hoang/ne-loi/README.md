@@ -2,7 +2,7 @@
 
 - **Người làm:** Đỗ Việt Hoàng (máy chính). **Ngày:** 20/12/2026.
 - **Loại bằng chứng:** *sau khi xem số*, ngoài giao thức của `../y1-mo-rong`. Chỉ mô tả, không kiểm định. Không gọi model, không chấm lại.
-- **Dùng ở:** slide 18 và 25 của bài bảo vệ (hai số 55 và 15), câu hỏi dự kiến của slide 18.
+- **Dùng ở:** slide 4, 16, 24 và 26 của bài bảo vệ (hai số 55 và 15), câu hỏi dự kiến của slide 16.
 
 ## Câu hỏi
 

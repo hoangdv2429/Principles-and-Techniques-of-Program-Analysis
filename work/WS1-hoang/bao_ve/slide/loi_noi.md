@@ -8,15 +8,29 @@ Em chào thầy và các bạn. Nhóm M3 xin bảo vệ tiểu luận đề tài
 
 ### noi_dung
 
-Bài trình bày giữ khung năm phần như các lần báo cáo trước: bài toán, câu hỏi và cách giải quyết, cơ sở lý thuyết, kết quả, và kết luận cùng kế hoạch.
+Bài trình bày giữ khung năm phần như các lần báo cáo trước, và nối tiếp từ báo cáo tiến độ 2. Phần đã trình bày ở hai lần trước nhóm nói gọn, để dành thời gian cho kết quả.
+
+### tu_m2
+
+Soạn từ: slide 10 đến 14, 24 và 27 của bài M2.
+
+Em là Hoàng. Trước khi đi tiếp, em tóm tắt những gì đã đổi từ báo cáo tiến độ 2.
+
+Có một câu nhóm phải nói lại cho đúng mức. Ở M2, nhóm viết KC tăng có ý nghĩa, dựa trên số gộp hai lượt. Phép gộp đó làm sau khi xem số; tách từng lượt thì p là 0,096 và 0,064. Lượt 2 gần ngưỡng 0,05 nhưng bằng chứng chưa đủ mạnh, nên nay nhóm chỉ nói là có dấu hiệu tăng.
+
+Ba chỗ có thêm bằng chứng: 72 trên 73 lượt trượt đã phân loại hỏng ở khâu nối; lợi ích của nhánh thấy code gắn với việc chạy được test, còn sơ bộ; và với 320 cặp code có lỗi, nhắc "kịch bản là chuẩn" làm số test sót lỗi giảm từ 55 xuống 15.
+
+Bộ kiểm chứng bốn cổng ở M2 mới là đề xuất, nay đã có công cụ và đã đo. RQ4 đã cập nhật theo góp ý của thầy: bỏ câu hỏi về lan truyền thay đổi, thay bằng câu hỏi triển khai ở bộ phận.
+
+HỎI: Vì sao đổi câu kết luận về KC so với M2? → Số không đổi, vẫn là hai lượt đó. Nhóm đổi cách đọc: kế hoạch viết trước kiểm từng lượt, còn phép gộp làm sau khi xem số, nên không dùng phép gộp để nói "có ý nghĩa".
+
+HỎI: 4 trên 30 ở M2 và 55 trên 320 bây giờ có so được với nhau không? → Không so thẳng. Cùng cách hỏi nhưng khác mẫu: 30 ca là thí nghiệm nhỏ ban đầu, 320 cặp là lượt mở rộng có giao thức riêng. Cả hai cùng cho thấy có test đạt mà bỏ sót lỗi.
 
 ### hien_trang_quy_trinh
 
 Soạn từ: lời nói slide 1 và 2 của Lưu, rút gọn.
 
-Em là Lưu. Tài liệu đi từ yêu cầu khách hàng qua BRD, SRS, thiết kế cơ bản, rồi thiết kế chi tiết kèm đặc tả UT. Mỗi tài liệu qua review của BA lead, trưởng nhóm và khách hàng, xong mới sang bước sau. UT code do người làm kết hợp với AI viết, và có vòng review riêng.
-
-Về số liệu, công cụ đang dùng ở một dự án nội bộ. Viết đặc tả UT mất ba đến tám ngày công cho mỗi feature của một module. Khoảng mười phần trăm ca UT bị sửa khi review, số này là ước lượng. Thời gian viết UT code thủ công và lỗi lọt qua UT thì bộ phận không có số.
+Em là Lưu. Quy trình này thầy đã xem ở lần trước: từ yêu cầu khách hàng qua BRD, SRS, thiết kế, tới đặc tả UT, mỗi bước đều có review. Phần mới là ba con số từ phỏng vấn: viết đặc tả UT mất ba đến tám ngày công cho mỗi feature; khoảng mười phần trăm ca UT bị sửa khi review, đây là ước lượng; và công cụ đang dùng ở một dự án nội bộ.
 
 Điểm quan trọng nhất: không có bước nào kiểm riêng đặc tả UT so với điều kiện nghiệm thu. Đó là chỗ bộ kiểm chứng của nhóm chèn vào.
 
@@ -26,11 +40,9 @@ HỎI: Vì sao hai dòng không có số? → Bộ phận chưa đo. Nhóm ghi "
 
 Soạn từ: trang Tóm tắt của báo cáo và Hình 1 (`work/WS1-hoang/hinh1/`).
 
-Em là Hoàng. Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót mutant, tức lỗi cài tự động; và nếu cho test qua hai cổng kiểm rồi để agent sửa, thì số test diệt hết các mutant còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
+Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót mutant, tức lỗi cài tự động; và nếu cho test qua hai cổng kiểm rồi để agent sửa, thì số test diệt hết các mutant còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
 
-Hàng trên là vấn đề. Trong {n_e1} kịch bản, {pass1_a} test chạy đạt, nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa: cổng 2 nhắm chỗ hao hụt thứ nhất, cổng 4 nhắm chỗ thứ hai. Mức tăng là kết quả chung, nhóm chưa đo riêng từng cổng. Cái giá là thêm ít nhất khoảng {token} phần trăm token.
-
-Hai hàng là hai lượt chạy khác nhau, nên thầy so trong từng hàng, không so cột trên với cột dưới. Phần còn lại của bài giải thích vì sao có các con số này.
+Hàng trên là vấn đề: trong {n_e1} kịch bản, {pass1_a} test chạy đạt nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa, đo chung. Cái giá là thêm ít nhất khoảng {token} phần trăm token. Hai hàng là hai lượt chạy khác nhau, nên xin so trong từng hàng.
 
 HỎI: Bộ kiểm chứng có bốn cổng, sao ở đây chỉ có hai? → Lượt xác nhận chỉ đo cổng 2 và cổng 4, nên nhóm không nói cổng 1 và cổng 3 làm tăng con số này. Cổng 1 đang ở mức gợi ý cho người review. Chỉ dẫn "kịch bản là chuẩn" của cổng 3 được đo riêng trên code có lỗi cài, ở phần kết quả RQ2.
 
@@ -38,17 +50,19 @@ HỎI: Bộ kiểm chứng có bốn cổng, sao ở đây chỉ có hai? → L�
 
 Soạn từ: lời nói slide 1 của Duy, bỏ phần kết quả vì các bạn trình bày ở phần 4.
 
-Em là Duy. Nhóm đặt bốn câu hỏi trên cùng một thang: một test do agent sinh phải đi qua sinh, biên dịch, nối vào framework, chạy, rồi mới tới chỗ đạt, và cuối cùng là bắt được lỗi, mà nhóm đo bằng KillComplete.
+Em là Duy. Bốn câu hỏi dùng chung một thang, từ sinh test, nối vào framework, chạy đạt, tới bắt được lỗi, đo bằng KillComplete.
 
-RQ1 hỏi test hỏng ở khâu nào. RQ2 có hai ý: cho agent thấy code và chạy được test thì Pass và KC thay đổi ra sao; và khi code có lỗi, dặn "kịch bản là chuẩn" thì agent bắt lỗi nhiều hơn, hay chép lỗi, né lỗi. RQ3 hỏi trong các test đã đạt, bao nhiêu test thật sự đạt KC, và vì sao mutant còn sống. RQ4 là câu hỏi của bộ phận, có ba ý: riêng đặc tả UT của công cụ BA tạo sinh có giúp không; thêm kiểm và sửa thì sao, tốn bao nhiêu; và người phát triển công cụ đánh giá ra sao.
+RQ1 hỏi test hỏng ở khâu nào. RQ2 có hai ý: cho agent thấy code và chạy được test thì Pass và KC thay đổi ra sao; và khi code có lỗi, dặn "kịch bản là chuẩn" thì agent bắt lỗi nhiều hơn, hay chép lỗi, né lỗi. RQ3 hỏi trong các test đã đạt, bao nhiêu test thật sự đạt KC, và vì sao mutant còn sống. RQ4 đã cập nhật theo góp ý của thầy, thành câu hỏi triển khai ở bộ phận, có ba ý: riêng đặc tả UT của công cụ BA tạo sinh có giúp không; thêm kiểm và sửa thì sao, tốn bao nhiêu; và người phát triển công cụ đánh giá ra sao.
+
+HỎI: RQ4 trước đây là gì, sao đổi? → Ở M2, RQ4 hỏi về lan truyền thay đổi yêu cầu và đang hoãn. Thầy góp ý bỏ câu đó và thêm câu hỏi về triển khai; nhóm chốt bộ bốn câu hỏi ngày 07/12 và dùng thống nhất từ đó.
 
 ### du_lieu
 
 Soạn từ: ghi chú slide 6 của lần 1, chương 4 của Duy, slide 3 của Lưu.
 
-Để trả lời, cần dữ liệu có yêu cầu, mã và test thật. Nhóm chọn Req2Test-Bench làm benchmark chính: yêu cầu là kịch bản Gherkin, có mã, test của lập trình viên và mutant dựng sẵn để đo khả năng bắt lỗi. DevBench là case study, vì yêu cầu ở đó là PRD văn xuôi. Năm repo Java của DevBench đều build được, bốn mốt trên bốn mốt test gốc đạt; nhóm dùng hai repo.
+Hai benchmark giữ như đã báo cáo: Req2Test-Bench là chính vì có sẵn mutant để đo khả năng bắt lỗi; DevBench là case study vì yêu cầu ở đó là văn xuôi.
 
-Trên Req2Test-Bench, E1 có 180 instance, so sánh A+ dùng 45 instance, chỉ dẫn "kịch bản là chuẩn" đo trên 320 cặp. Lượt xác nhận bộ kiểm chứng dùng 38 cặp chưa từng dùng trước đó, và đo chung cổng 2, cổng 4 với bước sửa. Hạn chế: 38 cặp này là instance mới nhưng vẫn của hai dự án cũ; Gherkin chưa phải định dạng tài liệu của công ty; model có thể đã thấy dữ liệu công khai.
+Phần mới từ M2 là 320 cặp code có lỗi cài để đo chỉ dẫn "kịch bản là chuẩn", và 38 cặp chưa từng dùng để xác nhận bộ kiểm chứng. Hạn chế: 38 cặp này là instance mới nhưng vẫn của hai dự án cũ, và model có thể đã thấy dữ liệu công khai.
 
 HỎI: 38 cặp được chọn thế nào? → Chọn 40 instance theo mã băm trước khi có kết quả, trong phần chưa dùng của benchmark. Hai cặp bị bỏ ở cả hai nhánh vì công cụ BA chạm trần lượt gọi nên không có đặc tả UT.
 
@@ -88,7 +102,7 @@ HỎI: Sao không dùng mutation score thường? → KC chặt hơn: sót một
 
 Soạn từ: ghi chú slide 10 của lần 1.
 
-Em là Hiền, em trình bày phần cơ sở lý thuyết. Đề tài dựa trên bốn khái niệm của Chương 9. Oracle là cơ chế quyết định kết quả đúng hay sai; kỳ vọng của test phải lấy từ yêu cầu. Độ bao phủ đo phần mã được chạy, chưa phải phần được kiểm chứng. Kiểm thử đột biến là nền của KillComplete, và đánh giá độ đầy đủ so độ phủ với mutation score. Luận điểm chung: chạy đạt và phủ nhiều chưa đủ, phải đo khả năng bắt lỗi.
+Đề tài dựa trên bốn khái niệm của Chương 9. Oracle là cơ chế quyết định kết quả đúng hay sai; kỳ vọng của test phải lấy từ yêu cầu. Độ bao phủ đo phần mã được chạy, chưa phải phần được kiểm chứng. Kiểm thử đột biến là nền của KillComplete, và đánh giá độ đầy đủ so độ phủ với mutation score. Luận điểm chung: chạy đạt và phủ nhiều chưa đủ, phải đo khả năng bắt lỗi.
 
 ### ba_bai_goc
 
@@ -101,6 +115,18 @@ Ba bài gốc thầy giao cho nhóm ba luận điểm. Bài survey phân loại 
 Soạn từ: ghi chú slide 12 của lần 1, cập nhật theo RQ đã chốt 07/12.
 
 Bảng này cho thấy nhóm dùng gì và không làm gì. Từ bài survey, biến thao tác là nguồn thông tin, thành các nhánh A, B và A+. Từ Metamorphic Coverage, lý do đo bằng mutant và cách so một cặp lần chạy, dùng cho RQ3. Từ NameRTS, cách liên kết test với code qua tên, thể hiện ở API F1. Cột cuối ghi rõ phần nhóm không thực hiện.
+
+### ly_thuyet
+
+Soạn từ: slide 10, 11, 12 của lần 1, gộp lại vì đã trình bày ở hai lần trước.
+
+Em là Hiền. Phần lý thuyết đã trình bày ở các lần trước nên em chỉ nhắc phần nhóm thật sự dùng.
+
+Từ Chương 9 có bốn khái niệm. Oracle quyết định kết quả đúng hay sai, và kỳ vọng phải lấy từ yêu cầu. Độ bao phủ chỉ đo mã được chạy qua. Kiểm thử đột biến là nền của KillComplete. Độ đầy đủ so hai thước đo đó với nhau.
+
+Từ ba bài gốc, nhóm kế thừa ba ý. Bài survey: chạy thử trên code giúp test chạy được nhưng oracle kém độc lập, nên nhóm chọn nguồn thông tin làm biến thao tác. Metamorphic Coverage: độ phủ dòng chưa nói lên phần đã được kiểm chứng, nên nhóm đo bằng mutant. NameRTS: tên trong test phản ánh ý định, nên nhóm so tập hàm mà test gọi.
+
+HỎI: Nhóm có làm lại thí nghiệm của ba bài gốc không? → Không. Nhóm kế thừa luận điểm và cách so, không tái lập phân loại của survey, không tính Metamorphic Coverage theo định nghĩa, không làm chọn test hồi quy. Bảng đầy đủ ở phụ lục.
 
 ### khoang_trong
 
@@ -136,7 +162,7 @@ HỎI: 59 ở cột đầu và 59 lượt trượt của E1 có phải một kh�
 
 Soạn từ: lời nói slide 1 của Việt; sửa cách quy kết của phép so A với B, thêm nhóm test đạt mà bỏ sót lỗi (soát slide 20/12).
 
-Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt: 8,3 và 6,7 điểm, khoảng tin cậy đều nằm trên 0. KC cũng tăng ở cả hai lượt, 4,4 và 5,0 điểm. Riêng lượt 2, khoảng tin cậy nằm trên 0, nhưng kiểm định cặp chưa lượt nào đạt 0,05. Vì vậy nhóm nói KC có dấu hiệu tăng, chưa nói là đã chứng minh.
+Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt: 8,3 và 6,7 điểm, khoảng tin cậy đều nằm trên 0. KC cũng tăng ở cả hai lượt, 4,4 và 5,0 điểm. Riêng lượt 2, khoảng tin cậy nằm trên 0 và p bằng 0,064, gần ngưỡng 0,05 nhưng bằng chứng chưa đủ mạnh. Vì vậy nhóm nói KC có dấu hiệu tăng, chưa nói là đã chứng minh.
 
 Lợi ích này đến từ đâu? Nhóm thử thêm một nhánh: agent thấy code nhưng không chạy được test. Trên 45 instance python-docx, Pass của nhánh đó chỉ bằng A, 84,4 phần trăm, còn khi vừa thấy code vừa chạy được test thì lên 94,4. Nên lợi ích gắn với việc chạy được test và nhận phản hồi, không phải chỉ với việc đọc code. Đây là kết quả sơ bộ: một dự án, một lượt.
 
@@ -147,6 +173,8 @@ HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nh�
 HỎI: Cả 55 test đó đều là agent cố ý né lỗi à? → Không nói vậy được. 55 là số test đạt mà không bắt được lỗi đã cài; có test sót chỉ vì không chạm tới đoạn code đó. Căn cứ cho chữ "né" là chú thích trong test: ví dụ ở algorand-sdk, agent ghi "The no-argument execute() does not set the type used by body()" rồi tự gán kiểu thay cho code. Prompt yêu cầu test phải chạy đạt trên code đang có, nên agent có động cơ làm vậy. Phần đếm này làm sau khi xem số, chỉ mô tả.
 
 HỎI: Trước đây nhóm nói không ca nào chép lỗi, sao giờ lại có 55? → Hai chuyện khác nhau. "Chép lỗi" là viết giá trị sai của code thành kỳ vọng, nên test trượt trên code đúng: 0 trên {n_y1} cặp, một người duyệt nhãn. 55 test ở đây chạy đạt trên code đúng, chỉ là không phát hiện lỗi.
+
+HỎI: p = 0,064 gần 0,05, sao không coi là có ý nghĩa? Nếu đặt ngưỡng 0,10 thì sao? → Đúng là gần ngưỡng: dữ liệu gợi ý có thay đổi nhưng bằng chứng chưa đủ mạnh. Với một nghiên cứu thăm dò đặt trước ngưỡng 0,10 thì cả hai lượt, 0,096 và 0,064, đều dưới ngưỡng. Nhưng nhóm dùng ngưỡng 0,05 cho mọi phép kiểm và không đổi ngưỡng sau khi đã thấy số, nên chỉ nói là có dấu hiệu tăng. Muốn kết luận chắc hơn thì phải chạy thêm trên mẫu mới.
 
 HỎI: KC lượt 2 có khoảng tin cậy trên 0 mà p = 0,064, vậy tin cái nào? → Kế hoạch viết trước ghi cả hai phép, và ở lượt 2 hai phép lệch nhau. Nhóm báo cả hai và chỉ nói là có dấu hiệu tăng. Gộp hai lượt thì tăng 4,7 điểm, khoảng tin cậy trên 0, nhưng phép gộp làm sau khi xem số. Tính thêm phép hoán dấu theo cụm sau khi xem số: lượt 1 p = 0,233, lượt 2 p = 0,047; sau khi hiệu chỉnh nhiều phép kiểm thì cả hai lượt đều không đạt. Nhóm báo đủ, không chọn số đẹp.
 
@@ -163,6 +191,22 @@ Cần nhớ KC đo trên mutant. Nhóm chưa đối chiếu với lỗi thật.
 HỎI: AUC 0,87–0,91 nghĩa là gì? → Lấy ngẫu nhiên một test đạt KC và một test không đạt, xác suất test đạt KC có độ phủ giống test tham chiếu hơn là 87 đến 91 phần trăm; đoán mò là 50. Độ phủ ở đây là độ giống về dòng chạy qua so với test của lập trình viên, không phải phần trăm dòng được phủ.
 
 HỎI: 3636 là số mutant à? → Không, là số lượt mutant sống, cộng trên mọi test đạt mà chưa KC ở E1. Cùng một mutant sống ở nhiều test thì đếm nhiều lần.
+
+### ca_sot_loi
+
+Soạn từ: slide 29 phụ lục bài M2, `ca_sot_loi.json`.
+
+Đây là một ca cụ thể cho kết quả vừa rồi. Kịch bản nói: đoạn văn có không, một hoặc hai dấu ngắt trang thì contains_page_break trả về sai, đúng, đúng. Hai nhánh viết hai test, cùng câu kiểm, và cả hai đều chạy đạt ở cả hai lượt.
+
+Khác nhau ở cách dựng dữ liệu. Test bên trái tự tạo tài liệu trống rồi chèn dấu ngắt trang. Test bên phải mở một tài liệu mẫu rồi đọc đoạn văn ra. Khi chấm trên 99 mutant, test bên phải diệt hết, test bên trái sót 6, và hai lượt sót đúng 6 mutant đó. Ví dụ nếu hàm document.paragraphs hỏng và trả về rỗng, test bên trái vẫn đạt, vì nó không đọc lại đoạn văn từ tài liệu.
+
+Nếu chỉ nhìn chữ "đạt" thì không phân biệt được hai test này. Đó là lý do có cổng 4.
+
+HỎI: Nhánh B được thấy code mà lại kém hơn, có ngược với RQ2 không? → Không. Đây là một ca minh hoạ, nhóm chọn sau khi xem số. Tính trên toàn bộ 180 instance thì KC của B cao hơn A ở cả hai lượt, 4,4 và 5,0 điểm.
+
+HỎI: Vậy cứ mở tài liệu mẫu là tốt hơn? → Trong các test đạt của python-docx ở E1, nhóm mở tài liệu mẫu có 146 trên 178 test đạt KC, nhóm tự dựng có 111 trên 263. Đây là mô tả sau khi xem số, và hai nhóm khác nhau cả ở kịch bản, nên chưa nói được là nguyên nhân.
+
+HỎI: 6 mutant đó có quan trọng không? → Cả 6 đều là hàm bị đổi thành trả về None, phần lớn ở code mở và đọc tài liệu có sẵn. Test của lập trình viên bắt được cả 6, nên theo định nghĩa KC thì test sót chúng là chưa đạt.
 
 ### bg09
 
@@ -190,7 +234,7 @@ HỎI: Chỉ hai dự án thì có nói được gì chung không? → Hai dự 
 
 ### doi_chieu
 
-Đối chiếu với năm nội dung của hướng dẫn tiểu luận. Lần 1 nhóm mới xong hai nội dung đầu và một phần nội dung ba; đến nay cả năm đã xong. Nội dung cuối, báo cáo thực nghiệm tại công ty, có phiếu đánh giá của người phát triển công cụ và biên bản ghi nhận do trưởng bộ phận ký ngày {ngay_ky}.
+Đối chiếu với năm nội dung của hướng dẫn tiểu luận. Ở M2 nhóm đã xong bốn nội dung đầu; đến nay cả năm đã xong. Nội dung cuối, báo cáo thực nghiệm tại công ty, có phiếu đánh giá của người phát triển công cụ và biên bản ghi nhận do trưởng bộ phận ký ngày {ngay_ky}.
 
 ### dong_gop
 

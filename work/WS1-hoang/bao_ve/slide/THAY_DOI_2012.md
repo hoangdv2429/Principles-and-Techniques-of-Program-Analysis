@@ -71,6 +71,32 @@ Trạng thái: ở nhánh `ws1-hoang-slide-soat-rq`, chờ Hoàng xem, chưa g�
 - 11 lượt trượt của A+ lượt 2 chưa phân loại.
 - Bài báo và báo cáo chưa có số 55 → 15.
 
+## Nối tiếp từ M2 (tối 20/12/2026)
+
+Hoàng duyệt cách xếp này tối 20/12: bài bảo vệ đi tiếp từ báo cáo tiến độ 2 (M2, 25/11) thay vì trình bày lại từ đầu. Không chạy thí nghiệm mới, không gọi model, không chấm lại.
+
+**Số slide ở các mục trên là của bản 49 slide.** Bản này có 52 slide: 29 slide trình bày, 4 tài liệu tham khảo, 19 phụ lục.
+
+| Slide mới | Đã đổi | Căn cứ |
+|---|---|---|
+| 4 | Thêm "Từ M2 đến nay": kết luận nào đổi, phần nào mới, phần nào giữ nguyên | bài M2 slide 4, 10–14, 24, 27; `data.json`; `../../ne-loi/ket_qua.json` |
+| 7 | RQ4 ghi "đã cập nhật theo góp ý của thầy" | `REVIEW_RESPONSE.md` dòng "Chốt 4 RQ" |
+| 12 | Gộp ba slide lý thuyết (khái niệm Chương 9, ba bài gốc, từ bài gốc đến thiết kế) | ba slide cũ giữ nguyên ở phụ lục 48, 49, 50 |
+| 16 | KC lượt 2 ghi "gần ngưỡng 0,05, bằng chứng chưa đủ mạnh" | `data.json` |
+| 18 | Thêm một ca cụ thể: hai test cùng đạt, một test sót 6/99 mutant ở cả hai lượt | `ca_sot_loi.py`, `ca_sot_loi.json` |
+| 25 | So với M2 thay cho lần 1 | bài M2 slide 24 |
+| 47 | Quy trình thực nghiệm chuyển từ slide 9 xuống phụ lục | |
+
+Lời nói của slide 5, 6, 7, 8 rút ngắn vì nội dung đã trình bày ở hai lần trước. Tổng thời lượng vẫn khoảng 20 phút.
+
+**Ngưỡng của KC.** p = 0,096 và 0,064. Slide viết "có dấu hiệu tăng", "gần ngưỡng, bằng chứng chưa đủ mạnh", không viết "có ý nghĩa". Lý do: nhóm dùng ngưỡng 0,05 ở mọi phép kiểm, và đổi sang 0,10 sau khi đã thấy số là chọn ngưỡng theo kết quả. Nếu thầy hỏi về ngưỡng 0,10 cho nghiên cứu thăm dò: câu trả lời soạn sẵn ở ghi chú slide 16.
+
+**Câu M2 đã nói lại.** M2 viết KC "tăng có ý nghĩa" theo số gộp hai lượt; phép gộp làm sau khi xem số nên nay không dùng để kết luận. Số không đổi, chỉ đổi cách đọc.
+
+**Người trình bày cần đọc lại:** Hoàng (4, 6, 25), Duy (7, 18; slide quy trình không còn trình bày), Hiền (12), Việt (16), người nói slide 5 và 8.
+
+**Còn hở:** ca ở slide 18 là ca minh hoạ, chọn sau khi xem số; ở ca này nhánh B kém nhánh A, ngược chiều với kết quả chung của RQ2 (ghi chú slide 18 có câu trả lời). README của Thuỳ Anh còn ghi số slide cũ (20, 21, 39), nay là 19, 20, 38.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.
