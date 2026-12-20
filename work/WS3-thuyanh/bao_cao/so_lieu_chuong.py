@@ -117,6 +117,12 @@ def main():
             md.append(f"| {lab} | {xn} so với {yn} | {b} | {c} | {mcnemar(b, c):.3f} |")
     md += ["", "Hai dòng cuối mỗi chỉ số là **mức dao động giữa hai lượt cùng nhánh**: số instance đổi kết quả chỉ vì chạy lại. "
            "Khác biệt A+ so với A nhỏ hơn hoặc bằng mức này thì chưa phát hiện được tác dụng của đặc tả UT.", ""]
+    # Ngưỡng phát hiện: số instance lệch cùng một chiều (chiều kia 0) ít nhất để McNemar chính xác đạt p < 0,05
+    k_min = next(k for k in range(1, n + 1) if mcnemar(k, 0) < 0.05)
+    so = lambda x, d: f"{x:.{d}f}".replace(".", ",")
+    md += [f"**Ngưỡng phát hiện với {n} instance.** McNemar chính xác chỉ đạt p < 0,05 khi có ít nhất {k_min} instance lệch "
+           f"cùng một chiều và 0 instance lệch chiều ngược lại (p = {so(mcnemar(k_min, 0), 4)}; {k_min - 1}/0 cho p = {so(mcnemar(k_min - 1, 0), 4)}). "
+           f"{k_min}/{n} là {so(100 * k_min / n, 1)} điểm phần trăm.", ""]
 
     # 2. Pilot
     m = len(pids)
@@ -141,9 +147,10 @@ def main():
     md += ["## 3. Khâu hỏng của các lượt A+ trượt (cho mục 5.1)", "",
            f"Từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát và đồng ý 73/73). "
            f"Đã kiểm số dòng A+ khớp số lượt trượt trong `instances.jsonl`.", "",
-           f"- Số lượt A+ trượt: {len(ap_)} (pilot {by_exp.get('Aplus', 0)}, mẫu vừa {by_exp.get('Aplus2', 0)}).",
+           f"- Số lượt A+ trượt đã phân loại: {len(ap_)} (pilot {by_exp.get('Aplus', 0)}, mẫu vừa lượt 1: {by_exp.get('Aplus2', 0)}). "
+           f"{n - cnt(P2, 'passed')} lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại.",
            "- Theo nhãn: " + ", ".join(f"`{k}` {v}" for k, v in labs.most_common()) + ".",
-           f"- Trong đó {ctx}/{len(ap_)} lượt hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).", ""]
+           f"- Trong đó {ctx}/{len(ap_)} lượt đã phân loại hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).", ""]
 
     # 4. Nhãn 415 ca UT
     codes = list(csv.DictReader(open(HERE.parent / "ut_codes.csv", encoding="utf-8")))
