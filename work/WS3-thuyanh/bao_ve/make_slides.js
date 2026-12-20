@@ -121,11 +121,11 @@ async function icon(Comp, color) {
     s.addText(`46,7% là KillComplete: tỷ lệ instance có test bắt hết lỗi cài thử, trung bình 2 lượt trên ${D.n_inst} instance.`,
       { x: 0.5, y: 2.9, w: 9.0, h: 0.3, fontSize: 12, color: C.text2, margin: 0, isTextBox: true });
     s.addText("Vì sao nói “chưa phát hiện”, không nói “bằng nhau”?",
-      { x: 0.5, y: 3.35, w: 9.0, h: 0.3, fontSize: 14, bold: true, color: C.text1, margin: 0, isTextBox: true });
-    s.addText(`A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2. Chỉ chạy lại cùng một nhánh đã đổi ${D.flip_A} (A) và ${D.flip_P} (A+) instance, nên chênh lệch còn nằm trong mức dao động.`,
-      { x: 0.5, y: 3.65, w: 9.0, h: 0.5, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Text 9" });
-    nghiaLa(s, "chưa phát hiện tác dụng của đặc tả UT; điều này không có nghĩa là đặc tả UT không giúp gì.", 4.25);
-    ghiChu(s, `Mô tả, không kiểm định: A và A+ chạy khác máy, khác ngày; ${D.quota_inst}/${D.n_inst} instance của A+ lượt 2 sinh lại vì hết hạn mức.`);
+      { x: 0.5, y: 3.25, w: 9.0, h: 0.3, fontSize: 14, bold: true, color: C.text1, margin: 0, isTextBox: true });
+    s.addText(`A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2. Chỉ chạy lại cùng một nhánh đã đổi ${D.flip_A} (A) và ${D.flip_P} (A+) instance, nên chênh lệch còn nằm trong mức dao động. Với ${D.n_inst} instance, chỉ phát hiện được chênh lệch từ ${String(D.nguong_diem).replace(".", ",")} điểm (${D.nguong_k} instance cùng chiều) trở lên.`,
+      { x: 0.5, y: 3.55, w: 9.0, h: 0.7, fontSize: 13, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: "Text 9" });
+    nghiaLa(s, "chưa phát hiện tác dụng của đặc tả UT; điều này không có nghĩa là đặc tả UT không giúp gì.", 4.32);
+    ghiChu(s, `Mô tả, không kiểm định; cách so với mức dao động chọn sau khi xem số. A và A+ chạy khác máy, khác ngày; ${D.quota_inst}/${D.n_inst} instance của A+ lượt 2 sinh lại vì hết hạn mức.`);
     s.addNotes(notes(2));
   }
 

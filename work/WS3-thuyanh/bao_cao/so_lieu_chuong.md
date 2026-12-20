@@ -34,6 +34,8 @@ Nhánh A và B lấy đúng các instance này từ E1 (lượt 1) và E1r2 (lư
 
 Hai dòng cuối mỗi chỉ số là **mức dao động giữa hai lượt cùng nhánh**: số instance đổi kết quả chỉ vì chạy lại. Khác biệt A+ so với A nhỏ hơn hoặc bằng mức này thì chưa phát hiện được tác dụng của đặc tả UT.
 
+**Ngưỡng phát hiện với 45 instance.** McNemar chính xác chỉ đạt p < 0,05 khi có ít nhất 6 instance lệch cùng một chiều và 0 instance lệch chiều ngược lại (p = 0,0312; 5/0 cho p = 0,0625). 6/45 là 13,3 điểm phần trăm.
+
 ## 2. A+ pilot (13 instance, 3 feature)
 
 | Chỉ số | A lượt 1 | A lượt 2 | A+ pilot |

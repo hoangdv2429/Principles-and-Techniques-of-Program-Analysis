@@ -71,6 +71,10 @@ data["lech_sau"] = sum(1 for r in tn if r.get("hien_dong_y", "").strip().lower()
 # số instance A+ lượt 2 bị chặn hạn mức rồi sinh lại (BG-18)
 q = [r for r in csv.DictReader(open(ROOT / "results/Aplus2r2/quota_events.tsv", encoding="utf-8"), delimiter="\t") if r["kind"] == "quota"]
 data["quota_inst"] = len({r["instance_id"] for r in q})
+
+# Ngưỡng phát hiện: ít nhất bao nhiêu instance lệch cùng một chiều (chiều kia 0) thì McNemar chính xác hai phía đạt p < 0,05
+data["nguong_k"] = next(k for k in range(1, data["n_inst"] + 1) if 2 * 0.5 ** k < 0.05)
+data["nguong_diem"] = round(100 * data["nguong_k"] / data["n_inst"], 1)
 # luật UTQ-01 đo lại trên 109 ca sinh lại của hai feature *_paths (utq01/paths_109/ket_qua.md, sinh bởi chay_luat.py)
 import re
 k9 = (HERE.parent / "utq01/paths_109/ket_qua.md").read_text(encoding="utf-8").split("**Gộp hai feature**")[1].split("**v2algod")[0]

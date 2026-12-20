@@ -13,8 +13,8 @@ Khoảng 2 phút 30 giây cho 4 slide. Mỗi slide một đoạn; phần trong d
 
 > Câu thứ hai: đưa đặc tả UT cho agent thì test có bắt lỗi tốt hơn không? Nhánh A chỉ có kịch bản. Nhánh A+ có thêm các ca UT. Mỗi nhánh chạy 2 lượt trên 45 instance.
 > Chỉ số là KillComplete: tỷ lệ instance có test bắt hết lỗi cài thử. Trung bình hai lượt, cả hai đều 46,7%. Pass là 81,1% và 78,9%.
-> Em không nói hai nhánh bằng nhau: A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2. Chỉ chạy lại cùng một nhánh đã đổi 2 instance với A và 10 instance với A+. Chênh lệch giữa hai nhánh vẫn nằm trong mức dao động đó, nên em nói: chưa phát hiện khác biệt. Điều này không có nghĩa là đặc tả UT không giúp gì.
-> Đây là so sánh mô tả, vì A và A+ chạy khác máy, khác ngày.
+> Em không nói hai nhánh bằng nhau: A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2. Chỉ chạy lại cùng một nhánh đã đổi 2 instance với A và 10 instance với A+. Chênh lệch giữa hai nhánh vẫn nằm trong mức dao động đó, nên em nói: chưa phát hiện khác biệt. Cũng vì chỉ có 45 instance, phép so cặp chỉ phát hiện được chênh lệch từ khoảng 13 điểm, tức 6 instance cùng chiều, trở lên. Điều này không có nghĩa là đặc tả UT không giúp gì.
+> Đây là so sánh mô tả: cách so với mức dao động được chọn sau khi xem số, và A và A+ chạy khác máy, khác ngày.
 
 ## Slide 3 · Luật gợi ý UTQ-01 (~40 giây)
 
