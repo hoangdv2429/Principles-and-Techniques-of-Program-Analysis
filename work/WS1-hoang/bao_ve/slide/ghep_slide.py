@@ -112,7 +112,7 @@ HOI = {
     W1: ["bg09"] * 5 + ["to_be", "quy_trinh", "cam_on", "bg09", "bien_ban"],
     W2: ["ket_qua_rq1"] * 4 + ["dong_gop", "luoi_415"] + ["khoang_trong"] * 2,
     W3: ["luoi_415"] * 3 + ["a_aplus"] * 3,
-    W4: ["bai_toan", "to_be", "to_be"] + ["case_devbench"] * 3 + ["bg10"] * 3 + ["case_devbench"],
+    W4: ["bai_toan", "to_be", "to_be", "case_devbench", "case_devbench", "case_devbench", "bg10", "bg10", "bg10", "bg10", "case_devbench"],
     W5: ["hien_trang_quy_trinh"] * 5 + ["du_lieu"] * 2,
     W6: ["bg09"],
     W7: ["ket_qua_rq2", "thiet_ke", "a_aplus", "ket_qua_rq3"],
@@ -1297,6 +1297,14 @@ def cot_the(s, o, x, y, w, h, gap, size, kieu, so=False):
             hop(s, x + 0.12, yy, lui, h, [P(str(i + 1), b=True)], 24, RED, MSO_ANCHOR.MIDDLE, PP_ALIGN.CENTER, f"Số {i + 1}")
 
 
+def so_tl(ten):
+    """Số [n] của tài liệu theo tên bài, đọc từ tai_lieu.json: danh mục báo cáo đổi thì số trên slide đổi theo."""
+    khop = [x[0] for x in json.loads((HERE / "tai_lieu.json").read_text(encoding="utf-8")) if ten.lower() in x[1].lower()]
+    if len(khop) != 1 or not khop[0]:
+        raise SystemExit(f"tai_lieu.json: cần đúng một tài liệu có số, tên chứa {ten!r}, thấy {khop}")
+    return khop[0]
+
+
 def dong_gop(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Đóng góp và triết lý khoa học", phan, ws)
     w1, w2 = 4.45, 4.35
@@ -1307,9 +1315,10 @@ def dong_gop(prs, phan, ws, n, D):
          ("Chấm đặc tả UT bằng KC; bộ kiểm chứng", "A+ chưa khác A vượt mức dao động; qua cổng: KC_ngoài 15 → 24/38")]
     cot_the(s, o, X0, Y0 + 0.32, w1, 1.21, 0.12, 14, ["xam"] * 4, True)
     o = [("Hậu thực chứng: đo được nhưng có sai số", "Đối chứng cặp, đổi một biến, lặp lại để đo dao động"),
-         ("Bác bỏ được", "BG-09 viết trước điều kiện: p < 0,05 và hiệu > 0 · [33]"),
+         ("Bác bỏ được", f"BG-09 viết trước điều kiện: p < 0,05 và hiệu > 0 · {so_tl('Logic of Scientific Discovery')}"),
          ("Đăng ký trước, khoá phân tích", "Tách xác nhận khỏi thăm dò; viết “chưa phát hiện được” thay cho “không có tác dụng”"),
-         ("Design Science cho bộ kiểm chứng", "Dựng, trình diễn rồi đo trên mẫu chưa dùng, kể cả chi phí · [34], [35]")]
+         ("Design Science cho bộ kiểm chứng", "Dựng, trình diễn rồi đo trên mẫu chưa dùng, kể cả chi phí · "
+          f"{so_tl('Design Science in Information Systems Research')}, {so_tl('Design Science Research Methodolog')}")]
     cot_the(s, o, X1 - w2, Y0 + 0.32, w2, 1.21, 0.12, 14, ["do", "hong", "hong", "hong"])
     return s, []
 
@@ -1436,7 +1445,7 @@ def bg10(prs, phan, ws, n, D, ten="Đánh giá của người phát triển côn
     hop(s, X0, Y0 - 0.02, X1 - X0, hc, paras, 13, ten="Cách làm")
     y, size = bang(s, b[1][1], X0, Y0 + hc + 0.1, X1 - X0, 2.0, [0.5, 7, 1.3], tu=14, dem=0.08)
     w = X1 - X0 - 2 * LE
-    y_kien, gh = gach(b[2][1][:4]), [dict(runs=b[2][1][4])]
+    y_kien, gh = gach(b[2][1][:-1]), [dict(runs=b[2][1][-1])]  # gạch cuối là giới hạn
     size2 = 14.0
     while cao(y_kien, size2, w, 0.3) + cao(gh, size2, w) + 0.3 + 0.26 + 0.34 > day - y:
         size2 -= 0.5

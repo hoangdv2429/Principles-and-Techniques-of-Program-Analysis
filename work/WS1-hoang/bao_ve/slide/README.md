@@ -1,17 +1,12 @@
 # Slide bảo vệ ghép của cả nhóm (BG-19)
 
-- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026.
-- **Sản phẩm:** `slide_bao_ve.pptx`, 41 slide: 30 slide trình bày, 3 slide tài liệu tham khảo, 8 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 17 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
+- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 17/12/2026, ghép lại 20/12/2026.
+- **Sản phẩm:** `slide_bao_ve.pptx`, 42 slide: 30 slide trình bày, 4 slide tài liệu tham khảo, 8 slide phụ lục. Khổ 4:3. Ngày trên bìa: 26/12/2026 theo thông báo của giảng viên. Đọc hết lời nói mất khoảng 17 phút (3,3 tiếng mỗi giây, chưa tính đổi người).
 - **Trạng thái:** nháp, chờ Hoàng duyệt. File chưa được mở bằng PowerPoint; mới kiểm cấu trúc file và xem thử bằng ảnh vẽ gần đúng. Mở bằng PowerPoint xem từng slide trước khi dùng.
 
-## Biên bản của bộ phận đang là giả định
+## Biên bản của bộ phận
 
-Theo yêu cầu của Hoàng (17/12), slide 26 và 28 viết **như đã có biên bản ký, mọi mục ở mức cao nhất**. Lúc dựng slide biên bản **chưa ký** (dự kiến 18/12). Khi có bản ký:
-
-1. Mở `bien_ban.json`, sửa từng mục theo đúng ô được tích, đổi `trang_thai` thành `"đã ký"`.
-2. Chạy `python ghep_slide.py`, rồi `python ghep_slide.py --chot`.
-
-Chưa làm hai bước này thì `--chot` báo lỗi, và ghi chú của slide 1, 26, 28 có dòng nhắc. Không trình bày hai slide này nếu bản ký thật khác nội dung trên slide. Số đo trên slide không phụ thuộc biên bản.
+Biên bản đã ký ngày 18/12/2026, mọi ô ở mức cao nhất; `bien_ban.json` ghi theo bản ký. Slide 26 và 28 lấy nội dung từ tệp này, kèm phạm vi: chỉ cổng 1 có mã trong công cụ, cổng 2–4 mới có đặc tả và đề xuất. Đổi nội dung thì sửa `bien_ban.json`, chạy `python ghep_slide.py`, rồi `python ghep_slide.py --chot`.
 
 ## Chuẩn: slide báo cáo tiến độ lần 1
 
@@ -45,11 +40,11 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 | 21 Đóng góp và triết lý khoa học | 27 | Hiền | bảng 3.2 của Duy, slide 2 của Hiền |
 | (chưa có) | 28 Đóng góp cho bộ phận và biên bản | Hoàng | chương 8.5, `bien_ban.json` |
 | 22 Kế hoạch tới M2 | 29 Kế hoạch tiếp theo và giới hạn | Hoàng | chương 8.3, 8.4 |
-| 23 đến 32 Cảm ơn, tài liệu, phụ lục | 30 đến 41 | Hoàng | xem dưới |
+| 23 đến 32 Cảm ơn, tài liệu, phụ lục | 30 đến 42 | Hoàng | xem dưới |
 
 Bỏ hai slide của lần 1 vì không còn hợp: 15 "Công cụ đã chạy" (model và phiên bản nay ở chân slide 8) và 16 "Tiến độ thực nghiệm".
 
-**Từng bạn kiểm slide của mình.** Slide 20, 23, 24 giữ nguyên chữ (trừ tiêu đề). Các slide khác đã rút gọn. Bản gốc của những slide bị rút hoặc gộp nhiều nằm ở phụ lục, nguyên chữ: Lưu 1 và 3, Hào 2, Hiền 2, Thuỳ Anh 3 (slide 34 đến 38). Ghi chú nào có dòng `[Soạn lại từ …]` là lời mới, người trình bày đọc lại.
+**Từng bạn kiểm slide của mình.** Slide 20, 23, 24 giữ nguyên chữ (trừ tiêu đề). Các slide khác đã rút gọn. Bản gốc của những slide bị rút hoặc gộp nhiều nằm ở phụ lục, nguyên chữ: Lưu 1 và 3, Hào 2, Hiền 2, Thuỳ Anh 3 (slide 35 đến 39). Ghi chú nào có dòng `[Soạn lại từ …]` là lời mới, người trình bày đọc lại.
 
 ## Đầu vào
 
@@ -81,8 +76,9 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 
 ## Còn chờ
 
-- Biên bản ký ngày 18/12: xem mục đầu.
-- Bài gốc thứ ba, NameRTS (arXiv:2605.25356), chưa có trong danh mục của báo cáo, nên trên slide không có số. Hiền và Lưu bổ sung thì chạy lại `tai_lieu.py`.
+- PR ở repo công cụ chưa gộp. Gộp rồi thì sửa câu tương ứng ở slide 24 (bài của Hào) và 28.
+- Slide 24 dài hơn sau khi Hào thêm hai ý, cỡ chữ phần ý kiến còn 10,5 pt. Cần rút gọn trước khi tập.
+- Bài gốc thứ ba, NameRTS, đã có trong danh mục báo cáo; slide 13 và 14 chưa ghi số của bài này. Lưu dựng lại PDF báo cáo thì chạy lại `tai_lieu.py` rồi `ghep_slide.py`.
 
 ## Phần dùng AI
 
