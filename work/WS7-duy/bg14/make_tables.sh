@@ -61,7 +61,11 @@ step "EXPERIMENTS.md (Duy)"                     "$R" $PY -I work/WS7-duy/check_e
 
 echo
 echo "Xong: $ok bước đạt, $fail bước lỗi."
-for f in "${failed[@]}"; do echo "  lỗi: $f"; done
+if [ "$fail" -gt 0 ]; then
+  for f in "${failed[@]}"; do
+    echo "  lỗi: $f"
+  done
+fi
 echo "File đã commit bị đổi sau khi chạy (rỗng = mọi bảng tái lập đúng):"
 # Chỉ đổi kiểu xuống dòng (fail_causes.csv ghi CRLF) thì không tính là đổi số.
 changed=$(git diff --ignore-cr-at-eol --numstat | cut -f3)
