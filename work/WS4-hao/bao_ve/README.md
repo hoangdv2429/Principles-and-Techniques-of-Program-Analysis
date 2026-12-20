@@ -1,6 +1,6 @@
 # BG-19 · Slide bảo vệ, phần của Hào
 
-Người làm: Đoàn Chính Hào · 16/12/2026, sửa 17/12 (bảo vệ dự kiến sáng T7 26/12, #54); sửa 19/12: câu UTQ-01 ngoài mẫu theo Hoàng (#54), biên bản ký 18/12 (slide 4, lời nói, một câu hỏi đáp mới), bỏ mã BG trong slide và lời nói · Phần: bối cảnh tại công ty, AS-IS → TO-BE (ch1), case study DevBench (ch6, mục 6.3), theo #54 (13/12); BG-10 (mục 6.4), theo #47 (16/12).
+Người làm: Đoàn Chính Hào · 16/12/2026, sửa 17/12 (bảo vệ dự kiến sáng T7 26/12, #54); sửa 19/12: câu UTQ-01 ngoài mẫu theo Hoàng (#54), biên bản ký 18/12 (slide 4, lời nói, một câu hỏi đáp mới), bỏ mã BG trong slide và lời nói; sửa 20/12: slide 4 rút còn 4 ý ngắn theo soát chéo (#54) · Phần: bối cảnh tại công ty, AS-IS → TO-BE (ch1), case study DevBench (ch6, mục 6.3), theo #54 (13/12); BG-10 (mục 6.4), theo #47 (16/12).
 
 | File | Nội dung |
 |---|---|

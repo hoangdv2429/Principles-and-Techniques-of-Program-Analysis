@@ -53,12 +53,10 @@ P1 xem gói kết quả lượt xác nhận và 2 ca chọn theo quy tắc ghi t
 | L3 | Chi phí thêm của các cổng chấp nhận được | 4 |
 | L4 | Có thể đưa vào quy trình của bộ phận | 5 |
 
-- **Giữ cả 4 cổng** (M1): ý kiến của P1; lượt xác nhận chỉ đo cổng 2 và 4, nên không phải bằng chứng cho cổng 1 và 3.
-- **Chặn khi đụng tới đặc tả, nguồn chuẩn**, cần người duyệt (M2), khớp [B §8 câu 1]; không nêu ngưỡng từng cổng.
-- **L2 và chi phí:** P1 kỳ vọng cổng giúp truy lỗi nhanh, gián tiếp giảm token; số đo của lượt xác nhận: token sinh và sửa của nhánh có cổng **cao hơn khoảng 63%**.
-- **L4 kèm điều kiện** (M3): cần có dự án sẵn sàng dùng quy trình AI.
-- P1 cũng tự chạy lại CLI ngoại tuyến trên dữ liệu của lượt xác nhận: khớp 2/38 (G2) và 15/38 (G4) với số tham chiếu (mục 6.2; *kiểm tích hợp ngoại tuyến*, không phải bằng chứng hiệu quả).
-- **Biên bản ký 18/12:** bộ phận tự đánh giá mức "đã hoặc đang áp dụng vào quy trình" từ 15/12. Phạm vi: chỉ **cổng 1** có mã trong công cụ (gợi ý); cổng 2–4 mới có đặc tả và đề xuất vị trí; PR ở repo công cụ **chưa gộp** (mục 8.5).
-- Giới hạn: P1 phát triển công cụ, có lợi ích gắn với công cụ; một người, 2 ca, benchmark công khai; chưa có số đo hiệu quả trên dự án thật.
+- **Giữ cả 4 cổng** (M1) là ý kiến; lượt xác nhận chỉ đo cổng 2 và 4.
+- **Chi phí:** P1 kỳ vọng cổng giảm token; số đo: token **cao hơn khoảng 63%**. L4 kèm điều kiện: cần dự án sẵn sàng dùng quy trình AI (M3).
+- **P1 tự chạy lại CLI** ngoại tuyến: khớp 2/38 (G2), 15/38 (G4) với số tham chiếu; *kiểm tích hợp*, không phải bằng chứng hiệu quả.
+- **Biên bản ký 18/12:** "đã hoặc đang áp dụng" từ 15/12; chỉ **cổng 1** có mã (gợi ý), cổng 2–4 mới là đề xuất; PR công cụ **chưa gộp**.
+- Giới hạn: một người (người phát triển công cụ), 2 ca, benchmark công khai; chưa đo hiệu quả trên dự án thật.
 
 Nguồn: `work/WS4-hao/bao_cao/ch6_bg10.md` (mục 6.4); 2/38, 15/38: `work/WS6-viet/gates_offline/replay_p1/`, mục 6.2; phiếu chép nguyên ở `work/WS1-hoang/bg10/phieu_p1.md`; 63%: `work/WS6-viet/xac_nhan/ket_qua.md` (mục 4, 5); biên bản ký: `Confirmation/README.md`, mục 8.5.
