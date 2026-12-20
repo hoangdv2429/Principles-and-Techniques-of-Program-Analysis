@@ -15,11 +15,11 @@
 
 ### RQ2. Thấy code và chỉ dẫn "kịch bản là chuẩn" thay đổi gì?
 
-**Thấy code làm test chạy được nhiều hơn; lợi ích đến từ việc agent được chạy test. Mức tăng KillComplete nhỏ hơn và chưa chắc chắn.**
+**Khi agent thấy code và chạy được test, số test đạt tăng rõ. KillComplete cũng tăng ở cả hai lượt, nhưng mức tăng nhỏ hơn và chưa chắc chắn. Nhóm chưa tách được phần do thấy code và phần do chạy được test.**
 
 - E1, 180 instance: Pass tăng ở cả hai lượt, 158/180 → 173/180 và 159/180 → 171/180 (không instance nào chỉ A đạt; McNemar p < 0,001 cả hai lượt; *theo giao thức*). Gộp hai lượt, Pass 88,1% → 95,6%, +7,5 điểm, KTC 95% [+3,5; +12,3].
 - KC tăng ít hơn: 86/180 → 94/180 (p = 0,096) và 90/180 → 99/180 (p = 0,064); **từng lượt riêng chưa đạt p < 0,05**. Gộp hai lượt, KC tăng +4,7 điểm, KTC 95% [+0,6; +9,0]; phép gộp là phân tích phụ, *sau khi xem số*.
-- Phần lợi ích nằm ở việc chạy test (nhánh thấy code nhưng không được chạy test, python-docx, 1 lượt, sơ bộ, *theo giao thức*): thấy code mà không chạy được test thì Pass bằng mức che code (84,4% so với 84,4%); chạy được test thì Pass cao hơn +10,0 điểm [3,3; 17,8] và KC cao hơn +15,6 điểm [6,7; 25,6].
+- Một phép thử sơ bộ gợi ý vai trò của việc chạy test (nhánh thấy code nhưng không được chạy test, python-docx, 1 lượt, sơ bộ, *theo giao thức*): thấy code mà không chạy được test thì Pass bằng mức che code (84,4% so với 84,4%); chạy được test thì Pass cao hơn +10,0 điểm [3,3; 17,8] và KC cao hơn +15,6 điểm [6,7; 25,6]. Nhánh che code mà chạy được test chưa đo, nên chưa kết luận được yếu tố nào tạo ra phần tăng.
 - Trên code có lỗi cài (320 cặp, *theo giao thức*): chỉ dẫn "kịch bản là chuẩn" tăng tỷ lệ bắt lỗi cài từ 245/320 (76,6%) lên 280/320 (87,5%), +10,9 điểm, KTC 95% [+5,4; +16,6], p = 0,0007. **Cái giá:** test trượt trên code đúng tăng từ 20/320 lên 25/320 (*mô tả*). Không thấy chép lỗi vào assert ở cả hai nhánh (0/320 và 0/320); nhãn chép lỗi do AI đề xuất và chỉ một người duyệt.
 
 ### RQ3. Pass và độ phủ dự báo KillComplete tới đâu?
@@ -40,7 +40,7 @@
 - **Cái giá** (*mô tả*): token sinh và sửa quan sát được của nhánh có cổng cao hơn khoảng 63% (một phiên thiếu số token), cộng thời gian chạy cổng trên máy chấm.
 - **Trên mẫu này, sinh thêm một lần không bù được phần tăng** (*sau khi xem số*, mô tả). Lấy lượt sinh đầu của nhánh có cổng làm lần sinh thứ hai. Chọn bản đạt thì KC_ngoài vẫn là 15/38; kể cả chọn bản tốt nhất khi đã biết hết mutant cũng chỉ 15/38. Cả 9 cặp cải thiện đều là instance mà cả hai lần sinh đều không đạt KC_ngoài. Hai lần sinh tốn 11,4 triệu token, nhiều hơn bộ kiểm chứng (9,0 triệu). Phép so này mới xét hai lần sinh.
   - Cách hiểu của nhóm: sinh lại nhiều lần mà không biết sai ở đâu thì khó làm test tốt hơn; agent cần một phản hồi cụ thể, ở đây là kết quả của các cổng. Đây là cách giải thích hợp với số liệu, chưa được kiểm riêng.
-- **Hiệu đo được là của cả quy trình.** Cổng 2 trả lỗi khi chạy test trên code đúng, cổng 4 trả diff của mutant sống; cả hai đều cho agent thêm thông tin về code. Vì vậy không tách được phần của từng cổng. Kết quả này cùng chiều với RQ2: lợi ích nằm ở việc agent được chạy test và nhận phản hồi.
+- **Hiệu đo được là của cả quy trình.** Cổng 2 trả lỗi khi chạy test trên code đúng, cổng 4 trả diff của mutant sống; cả hai đều cho agent thêm thông tin về code. Vì vậy không tách được phần của từng cổng. Kết quả này cùng chiều với RQ2: ở cả hai thí nghiệm, nhánh mà agent nhận được phản hồi khi chạy test cho kết quả cao hơn.
 - **Đánh giá của người dùng bộ phận** (*mô tả*). Một người phát triển công cụ ở bộ phận xem số tổng hợp và 2 ca tiêu biểu, chọn theo quy tắc ghi trước khi có kết quả, rồi trả lời phiếu Likert 5 mức. Tin test qua cổng hơn test sinh một lần: 5. Báo cáo cổng hữu ích cho người review: 5. Chi phí thêm chấp nhận được: 4. Có thể đưa vào quy trình của bộ phận: 5. Ở câu hỏi mở, người đánh giá muốn giữ cả bốn cổng; muốn chặn và có người duyệt khi thay đổi đụng tới đặc tả hay nguồn chuẩn; và cho rằng để dùng thật cần một dự án sẵn sàng dùng quy trình AI (mục 6.4).
   - Lượt xác nhận chỉ đo cổng 2 và cổng 4, nên ý "giữ cả bốn cổng" chưa có số đo cho cổng 1 và cổng 3.
   - Người đánh giá kỳ vọng báo cáo cổng giúp truy lỗi nhanh hơn và gián tiếp giảm token. Số đo ở lượt xác nhận cho thấy token tăng, nên đây là kỳ vọng chưa được đo.
@@ -49,7 +49,7 @@
 
 ## 8.2. Điều công ty có thể dùng ngay
 
-- **Cho agent chạy test.** Đây là phần lợi ích rõ nhất (RQ2). Trong phép thử sơ bộ trên một dự án, thấy code mà không chạy được test thì không hơn che code.
+- **Cho agent thấy code và chạy được test.** Pass tăng rõ khi có cả hai (RQ2). Trong phép thử sơ bộ trên một dự án, thấy code mà không chạy được test thì Pass không hơn che code.
 - **Không dừng ở Pass.** Khoảng một nửa test đạt vẫn để mutant sống (RQ3). Cần thêm một bước kiểm khả năng bắt lỗi.
 - **Đọc lại khâu thất bại, không tin nhãn tự động.** Nhãn `assertion_failure` che lỗi nối (RQ1).
 - **Thử bộ kiểm chứng ở chế độ cảnh báo trước.** Gói tối thiểu (CLI v0.3) gom kết quả cổng 2 và cổng 4 thành một báo cáo Markdown cho người review. Chạy lại ngoại tuyến trên dữ liệu của lượt xác nhận ra đúng số cảnh báo (kiểm tích hợp, *mô tả*); chưa chạy với adapter thật của bộ phận. Theo ý kiến người đánh giá, chỉ chặn khi thay đổi đụng tới đặc tả hay nguồn chuẩn, còn lại cảnh báo. Cổng 1 (luật UTQ-01) chỉ gợi ý cho người review, vì còn báo nhầm và chưa rõ khả năng bắt trên dữ liệu mới (mục 6.1.6).

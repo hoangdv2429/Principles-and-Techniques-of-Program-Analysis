@@ -18,7 +18,7 @@
 
 \subsection{RQ2. Thấy code và chỉ dẫn ``kịch bản là chuẩn'' thay đổi gì?}\label{rq2.-thux1ea5y-code-vuxe0-chux1ec9-dux1eabn-kux1ecbch-bux1ea3n-luxe0-chuux1ea9n-thay-ux111ux1ed5i-guxec}
 
-\textbf{Thấy code làm test chạy được nhiều hơn; lợi ích đến từ việc agent được chạy test. Mức tăng KillComplete nhỏ hơn và chưa chắc chắn.}
+\textbf{Khi agent thấy code và chạy được test, số test đạt tăng rõ. KillComplete cũng tăng ở cả hai lượt, nhưng mức tăng nhỏ hơn và chưa chắc chắn. Nhóm chưa tách được phần do thấy code và phần do chạy được test.}
 
 \begin{itemize}
 \tightlist
@@ -27,7 +27,7 @@
 \item
   KC tăng ít hơn: 86/180 → 94/180 (p = 0,096) và 90/180 → 99/180 (p = 0,064); \textbf{từng lượt riêng chưa đạt p \textless{} 0,05}. Gộp hai lượt, KC tăng +4,7 điểm, KTC 95\% {[}+0,6; +9,0{]}; phép gộp là phân tích phụ, \emph{sau khi xem số}.
 \item
-  Phần lợi ích nằm ở việc chạy test (nhánh thấy code nhưng không được chạy test, python-docx, 1 lượt, sơ bộ, \emph{theo giao thức}): thấy code mà không chạy được test thì Pass bằng mức che code (84,4\% so với 84,4\%); chạy được test thì Pass cao hơn +10,0 điểm {[}3,3; 17,8{]} và KC cao hơn +15,6 điểm {[}6,7; 25,6{]}.
+  Một phép thử sơ bộ gợi ý vai trò của việc chạy test (nhánh thấy code nhưng không được chạy test, python-docx, 1 lượt, sơ bộ, \emph{theo giao thức}): thấy code mà không chạy được test thì Pass bằng mức che code (84,4\% so với 84,4\%); chạy được test thì Pass cao hơn +10,0 điểm {[}3,3; 17,8{]} và KC cao hơn +15,6 điểm {[}6,7; 25,6{]}. Nhánh che code mà chạy được test chưa đo, nên chưa kết luận được yếu tố nào tạo ra phần tăng.
 \item
   Trên code có lỗi cài (320 cặp, \emph{theo giao thức}): chỉ dẫn ``kịch bản là chuẩn'' tăng tỷ lệ bắt lỗi cài từ 245/320 (76,6\%) lên 280/320 (87,5\%), +10,9 điểm, KTC 95\% {[}+5,4; +16,6{]}, p = 0,0007. \textbf{Cái giá:} test trượt trên code đúng tăng từ 20/320 lên 25/320 (\emph{mô tả}). Không thấy chép lỗi vào assert ở cả hai nhánh (0/320 và 0/320); nhãn chép lỗi do AI đề xuất và chỉ một người duyệt.
 \end{itemize}
@@ -69,7 +69,7 @@
     Cách hiểu của nhóm: sinh lại nhiều lần mà không biết sai ở đâu thì khó làm test tốt hơn; agent cần một phản hồi cụ thể, ở đây là kết quả của các cổng. Đây là cách giải thích hợp với số liệu, chưa được kiểm riêng.
   \end{itemize}
 \item
-  \textbf{Hiệu đo được là của cả quy trình.} Cổng 2 trả lỗi khi chạy test trên code đúng, cổng 4 trả diff của mutant sống; cả hai đều cho agent thêm thông tin về code. Vì vậy không tách được phần của từng cổng. Kết quả này cùng chiều với RQ2: lợi ích nằm ở việc agent được chạy test và nhận phản hồi.
+  \textbf{Hiệu đo được là của cả quy trình.} Cổng 2 trả lỗi khi chạy test trên code đúng, cổng 4 trả diff của mutant sống; cả hai đều cho agent thêm thông tin về code. Vì vậy không tách được phần của từng cổng. Kết quả này cùng chiều với RQ2: ở cả hai thí nghiệm, nhánh mà agent nhận được phản hồi khi chạy test cho kết quả cao hơn.
 \item
   \textbf{Đánh giá của người dùng bộ phận} (\emph{mô tả}). Một người phát triển công cụ ở bộ phận xem số tổng hợp và 2 ca tiêu biểu, chọn theo quy tắc ghi trước khi có kết quả, rồi trả lời phiếu Likert 5 mức. Tin test qua cổng hơn test sinh một lần: 5. Báo cáo cổng hữu ích cho người review: 5. Chi phí thêm chấp nhận được: 4. Có thể đưa vào quy trình của bộ phận: 5. Ở câu hỏi mở, người đánh giá muốn giữ cả bốn cổng; muốn chặn và có người duyệt khi thay đổi đụng tới đặc tả hay nguồn chuẩn; và cho rằng để dùng thật cần một dự án sẵn sàng dùng quy trình AI (mục 6.4).
 
@@ -91,7 +91,7 @@
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Cho agent chạy test.} Đây là phần lợi ích rõ nhất (RQ2). Trong phép thử sơ bộ trên một dự án, thấy code mà không chạy được test thì không hơn che code.
+  \textbf{Cho agent thấy code và chạy được test.} Pass tăng rõ khi có cả hai (RQ2). Trong phép thử sơ bộ trên một dự án, thấy code mà không chạy được test thì Pass không hơn che code.
 \item
   \textbf{Không dừng ở Pass.} Khoảng một nửa test đạt vẫn để mutant sống (RQ3). Cần thêm một bước kiểm khả năng bắt lỗi.
 \item
