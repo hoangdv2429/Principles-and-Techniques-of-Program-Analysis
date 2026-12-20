@@ -4,7 +4,8 @@
 `work/WS1-hoang/hinh1/hinh1_en.pdf`. Ghi vào `Paper/LaTeX/` (thư mục gốc của Hoàng, BAN_GIAO 9.2):
   main.tex  khung IEEEtran: tên bài, tác giả, Abstract, Keywords, \\input{body}, tài liệu tham khảo;
   body.tex  thân bài do pandoc sinh rồi chỉnh (bảng, hình, ký tự), không sửa tay;
-  refs.bib  bản sao refs.bib của Hiền; figures/hinh1_en.pdf bản sao Hình 1.
+  refs.bib  bản sao refs.bib của Hiền; figures/ bản sao Hình 1 và hình các thành viên dẫn trong phần của mình;
+và `Paper/Supplementary/`: phần đầy đủ đã chuyển ra khỏi bài (ghep.PHU_LUC), chép nguyên.
 `IEEEtran.cls` và `IEEEtran.bst` (CTAN, bản 1.8b, giấy phép LPPL) để sẵn trong `Paper/LaTeX/`, script không ghi đè.
 
   python3 -I -B work/WS1-hoang/arxiv/latex.py          # sinh lại main.tex, body.tex, refs.bib, hình
@@ -31,13 +32,14 @@ spec.loader.exec_module(ghep)
 ROOT = ghep.ROOT
 OUT = ROOT / "Paper/LaTeX"
 PDF = ROOT / "Paper/Manuscript.pdf"
+PHU_LUC = ROOT / "Paper/Supplementary"
 HINH = ROOT / "work/WS1-hoang/hinh1/hinh1_en.pdf"
 TRANG_TOI_DA = 12
 AFFIL = "Hanoi University of Science and Technology, Hanoi, Vietnam"
 UNICODE = {"→": r"\ensuremath{\rightarrow}", "κ": r"\ensuremath{\kappa}", "−": r"\ensuremath{-}",
            "≥": r"\ensuremath{\geq}", "≤": r"\ensuremath{\leq}", "≈": r"\ensuremath{\approx}",
            "±": r"\ensuremath{\pm}", "✓": r"\checkmark{}"}
-TEN_MUC_KHONG_SO = {"Data Availability", "Author Contributions (CRediT) and AI Usage Disclosure"}
+TEN_MUC_KHONG_SO = {"Data Availability", "Author Contributions and AI Usage"}
 
 
 def khong_dau(s):
@@ -258,11 +260,14 @@ def main():
     if "--check" in sys.argv:
         tmp = Path(tempfile.mkdtemp(prefix="paper-check-"))
         thieu = sinh(tmp)
-        khac = [f for f in ("main.tex", "body.tex", "refs.bib", "figures/hinh1_en.pdf")
+        hinh_moi = sorted(str(f.relative_to(tmp)) for f in (tmp / "figures").iterdir())
+        khac = [f for f in ["main.tex", "body.tex", "refs.bib"] + hinh_moi
                 if not (OUT / f).exists() or (OUT / f).read_bytes() != (tmp / f).read_bytes()]
         pdf, log, blg = bien_dich(tmp)
         loi, thieu_trich, trang = bao_cao(pdf, log, blg)
         van_de = [f"tệp đã commit khác bản sinh lại: {f}" for f in khac]
+        van_de += [f"Supplementary/{ten} khác nguồn {src}" for ten, src in ghep.PHU_LUC.items()
+                   if not (PHU_LUC / ten).exists() or (PHU_LUC / ten).read_bytes() != (ROOT / src).read_bytes()]
         van_de += [f"phần chưa có: {t}" for t in thieu]
         if loi or thieu_trich:
             van_de.append("LaTeX có lỗi hoặc trích dẫn thiếu")
@@ -274,7 +279,10 @@ def main():
         print("\n".join(f"  - {x}" for x in van_de))
         sys.exit(1 if van_de else 0)
     thieu = sinh(OUT)
-    print(f"Đã sinh {OUT.relative_to(ROOT)}/ (main.tex, body.tex, refs.bib, figures/).")
+    PHU_LUC.mkdir(parents=True, exist_ok=True)
+    for ten, src in ghep.PHU_LUC.items():
+        shutil.copyfile(ROOT / src, PHU_LUC / ten)
+    print(f"Đã sinh {OUT.relative_to(ROOT)}/ (main.tex, body.tex, refs.bib, figures/) và {PHU_LUC.relative_to(ROOT)}/.")
     if thieu:
         print("Phần chưa có (hiện thành khung MISSING trong PDF):")
         print("\n".join(f"  - {t}" for t in thieu))

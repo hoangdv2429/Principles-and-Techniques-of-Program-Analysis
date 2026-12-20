@@ -34,6 +34,11 @@ Dựng PDF trên máy có pandoc 2.11 trở lên và LaTeX (máy chính có xela
 pandoc work/WS1-hoang/arxiv/paper_pandoc.md --citeproc --bibliography work/WS2-hien/refs.bib -o paper.pdf
 ```
 
+## Trạng thái 20/12
+
+- Đủ các phần; bài còn **12 trang**. `credit_short.md` là đoạn ngắn trong bài, bản đầy đủ của Duy được chép sang `Paper/Supplementary/` (`PHU_LUC` trong `ghep.py`).
+- `ghep.py --check` và `latex.py --check` đều đạt.
+
 ## Trạng thái 19/12
 
 - **Bố cục đổi theo 11 phần của thông báo TT (17/12).** Thêm hai mục: "Proposed Method and System Architecture" (Việt) và quan hệ với bài Req2Test gốc trong "Experimental Design" (Thuỳ Anh). Gộp "Results" với "Discussion" của Duy. Đổi "Case Study and Department Assessment" thành "Industrial Evaluation", vì đã có biên bản ký.

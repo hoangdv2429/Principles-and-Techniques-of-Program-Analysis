@@ -96,9 +96,12 @@ BO_CUC = [
         ("thumuc", "work/WS5-luu/arxiv", 1, "Lưu",
          "public repository, Zenodo DOI, make_tables.sh (~300 words)", r"."),
     ]),
-    (None, [("file", "work/WS7-duy/arxiv/credit_ai.md", 0)]),
+    # 20/12: Hoàng duyệt chuyển bảng CRediT và khai báo AI đầy đủ sang Paper/Supplementary/ để bài về 12 trang;
+    # trong bài chỉ giữ một đoạn ngắn. latex.py chép bản đầy đủ của Duy.
+    (None, [("file", "work/WS1-hoang/arxiv/credit_short.md", 0)]),
 ]
-KHONG_DANH_SO = {"Abstract", "Data Availability", "Author Contributions (CRediT) and AI Usage Disclosure",
+PHU_LUC = {"credit_ai.md": "work/WS7-duy/arxiv/credit_ai.md"}  # tên trong Paper/Supplementary/ -> nguồn
+KHONG_DANH_SO = {"Abstract", "Data Availability", "Author Contributions and AI Usage",
                  "References"}
 TEN_NGUOI = re.compile(r"Đỗ Việt Hoàng|Lê Hoàng Duy|Nguyễn Thị Thu Hiền|Đinh Thuỳ Anh|Đoàn Chính Hào|"
                        r"Ngô Văn Tấn Lưu|Trần Tuấn Việt|Hoàng|Hiền|Thuỳ Anh|Hào|Lưu|Việt|Duy")
