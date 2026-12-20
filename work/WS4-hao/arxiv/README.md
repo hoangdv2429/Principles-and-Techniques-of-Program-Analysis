@@ -1,6 +1,6 @@
 # BG-13 · Phần tiếng Anh bản thảo arXiv (phần của Hào)
 
-- **Người làm:** Đoàn Chính Hào (WS4). **Ngày:** 16/12/2026 (gộp #125); sửa 19/12/2026: bỏ mã nội bộ (BG-09 thành *the confirmatory run*), rút gọn từ khoảng 960 xuống khoảng 840 từ, sửa câu UTQ-01 ngoài mẫu (theo #54). Phần biên bản ký 18/12 do Hoàng viết (`work/WS1-hoang/arxiv/confirmation.md`), nên `bg10.md` không nhắc lại. Theo quyết định 17/12, chưa nộp arXiv tới khi thầy đồng ý; bài báo vẫn ghép (#123).
+- **Người làm:** Đoàn Chính Hào (WS4). **Ngày:** 16/12/2026 (gộp #125); sửa 19/12/2026: bỏ mã nội bộ (BG-09 thành *the confirmatory run*), rút gọn từ khoảng 960 xuống khoảng 840 từ, sửa câu UTQ-01 ngoài mẫu (theo #54); sửa 20/12/2026: *No step* thành *No dedicated step* trong `industrial_context.md` theo soát chéo (#54). Phần biên bản ký 18/12 do Hoàng viết (`work/WS1-hoang/arxiv/confirmation.md`), nên `bg10.md` không nhắc lại. Theo quyết định 17/12, chưa nộp arXiv tới khi thầy đồng ý; bài báo vẫn ghép (#123).
 - **Phạm vi (#54, 15/12):** bối cảnh công ty (AS-IS/TO-BE, ẩn danh), DevBench, BG-10. Khoảng 940 từ (Hoàng gợi ý khoảng 700; Hoàng cắt khi ghép nếu cần).
 
 | File | Mục | Nguồn tiếng Việt |
