@@ -26,8 +26,8 @@ Dòng có dấu `¹` chép từ phụ lục thuật ngữ của slide lần 1, `
 | E1, E2 | E1: A so với B, 180 instance, hai lượt. E2: sinh test trên code có cài một lỗi, so với đối chứng code đúng. |
 | Prompt ưu tiên kịch bản | Chỉ dẫn “kịch bản là chuẩn, code có thể sai”, 320 cặp. M1: bắt được lỗi cài. M2: chép lỗi của code vào oracle. |
 | Cổng 1–4 (G1–G4)² | Bộ kiểm chứng: (1) đặc tả, (2) nối, (3) assertion khi code có thể sai, (4) đạt → bắt lỗi. |
-| BG-09: control, gates | Lượt xác nhận bộ kiểm chứng. Cùng đặc tả UT; control sinh một lần, gates qua cổng 2 và 4 rồi sửa. |
-| BG-10, P1 | Đánh giá của người dùng ở bộ phận. P1 là người phát triển chính công cụ BA. |
-| Theo giao thức · mô tả · sau khi xem số | Loại bằng chứng: phép thử viết trước khi sinh; chỉ đếm; phân tích chọn sau khi đã thấy số. |
+| Lượt xác nhận: control, gates | Đo bộ kiểm chứng trên dữ liệu chưa dùng. Cùng đặc tả UT; control sinh một lần, gates qua cổng 2 và 4 rồi sửa. |
+| P1 | Người đánh giá ở bộ phận, người phát triển chính công cụ BA. |
+| Theo giao thức · mô tả · sau khi xem số | Loại bằng chứng: phép thử viết trước khi sinh hoặc khoá trước khi mở kết quả; chỉ đếm; phân tích chọn sau khi đã thấy số. |
 | McNemar¹ | Kiểm định cho dữ liệu cặp có/không trên cùng instance; chỉ các cặp lệch nhau mang thông tin. |
 | Hoán dấu, bootstrap theo cụm¹ | Tính p và khoảng tin cậy theo cả file feature, vì các scenario cùng file thường giống nhau. |

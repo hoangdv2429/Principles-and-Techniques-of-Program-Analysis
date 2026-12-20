@@ -8,10 +8,10 @@ Người làm: Đỗ Việt Hoàng · 15/12/2026, cập nhật 16/12/2026 theo `
 
 **Trả lời.** Nhóm đã đo đúng câu này, không gọi thêm model. BG-09 sẵn có hai lần sinh một lần độc lập cho mỗi instance: bản của control, và lượt sinh đầu của nhánh gates trước mọi phiên sửa. Máy chính chấm full pool lượt sinh đầu đó.
 - **Sinh hai lần, chọn bản đạt:** KC_ngoài 15/38. Kể cả chọn bản tốt nhất khi biết hết mutant, vẫn chỉ 15/38. Bộ cổng đạt 24/38.
-- Cả 9 cặp bộ cổng tốt hơn đều là instance mà **không lần sinh một lần nào** đạt.
+- Cả 9 cặp bộ cổng tốt hơn đều là instance mà **cả hai lần sinh đều không đạt KC_ngoài**.
 - Hai lần sinh tốn 11,4 triệu token, **nhiều hơn** bộ cổng (9,0 triệu).
 
-Vậy phần tăng không đến từ việc thử thêm một lần, mà từ việc sửa có feedback.
+Vậy trên mẫu này, chỉ sinh thêm một lần không bù được phần tăng. Đây là quan sát sau khi xem số, chưa chứng minh phần tăng đến từ feedback.
 
 **Căn cứ.** PR #102, `work/WS1-hoang/bg09-best2/` (kế hoạch commit trước khi chấm `10a5e75`; `tinh.py` dựng lại đúng 15/38 và 24/38 trước khi tính).
 
@@ -19,9 +19,9 @@ Vậy phần tăng không đến từ việc thử thêm một lần, mà từ v
 
 ## Câu 2. Cổng 2 chạy test trên code đúng trong sandbox. Khác gì cho agent thấy code (nhánh B)?
 
-**Trả lời.** Phần chạy sandbox của cổng 2 đúng là cho agent biết hành vi thật của code qua log lỗi. Nó trùng ý với C1: lợi ích đến từ việc được chạy test, chứ không từ việc đọc code. Nhóm coi đây là xác nhận C1 trong bối cảnh khác, và sẽ ghi rõ cổng 2 là kênh lộ hành vi (7.4.2). Cái bộ kiểm chứng thêm ngoài C1 là:
-1. Cổng 2 chỉ chạy **khi cần**: 6/38 lượt sửa, không mở code cho agent đọc.
-2. Phần tăng KC chủ yếu nằm ở **cổng 4**: 15 lượt sửa theo mutant sống. KC_ngoài đo trên mutant ngoài mẫu feedback, và python-docx tăng dù control đã pass hết.
+**Trả lời.** Phần chạy sandbox của cổng 2 đúng là cho agent biết hành vi thật của code qua log lỗi. Nó trùng ý với C1: lợi ích đến từ việc được chạy test, chứ không từ việc đọc code. Kết quả phù hợp với C1, nhưng không phải một phép xác nhận riêng cho C1. Mục 7.4.2 đã ghi cổng 2 là một kênh lộ hành vi của code. Cái bộ kiểm chứng thêm ngoài C1 là:
+1. Cổng 2 kiểm cả 38 test, và chỉ 6 test phải **sửa**. Agent không được mở code để đọc.
+2. Cổng 4 chỉ ra **mutant còn sống**, điều mà chỉ chạy thử test không cho biết: 15 lượt sửa. Trong 9 cặp cải thiện, 5 cặp chỉ qua sửa cổng 4 và 4 cặp chỉ qua sửa cổng 2 (mô tả).
 3. Bộ cổng cho ra **báo cáo cho người review**, nhánh B thì không.
 
 **Căn cứ.** `ket_qua.md` mục 1 (6 lượt sửa G2, 15 lượt sửa G4) và mục 3; `giao_thuc.md` mục 4 (sửa G2 nhận runtime log); C1 trong `work/WS7-duy/dong_gop.md`.
@@ -76,7 +76,7 @@ Chấm mutation vẫn phụ thuộc một máy; dựng môi trường chấm tr�
 **Trả lời.** Mỗi sản phẩm có README ghi người làm, ngày, và phần dùng AI (quy tắc 11), kèm người duyệt. Mục CRediT và khai báo AI trong báo cáo (BG-15, Duy gom) liệt kê theo từng chương. Ba quy tắc giữ phần AI trong khuôn:
 - nhãn do AI đề xuất thì người phụ trách duyệt, và chỗ chưa duyệt đúng cách được ghi là giới hạn (ví dụ 391/415 ca duyệt theo nhóm);
 - phần mã hoá lại để đo đồng thuận làm tay, không AI;
-- mọi số trong báo cáo có script trong thư mục người làm; các số chính đã được tính lại khớp ở lần đánh giá 03/12.
+- mọi số trong báo cáo có script trong thư mục người làm; các số chính có tới 03/12 đã được tính lại khớp ở lần đánh giá ngày đó; lượt xác nhận được Duy kiểm độc lập sau.
 
 **Hiện trạng.** Phụ lục A (CRediT và khai báo AI) đã ghép vào PDF (#112). Phần của Hoàng ở `work/WS1-hoang/credit_hoang.md` (#120): RQ1–RQ4 và C1–C4 Hoàng tự viết, không dùng AI; ý tưởng thí nghiệm của Hoàng, AI cụ thể hoá thành giao thức, Hoàng duyệt. Khi #120 gộp và Lưu dựng lại PDF thì đủ 7/7 người.
 
@@ -84,7 +84,7 @@ Chấm mutation vẫn phụ thuộc một máy; dựng môi trường chấm tr�
 
 **Trả lời.** Lý do chính là hạn mức và lịch. BG-09 chỉ có hạn mức của một tài khoản và phải xong trước hạn nộp 19/12. Giao thức BG-08 yêu cầu một chỉ số chính và một phép kiểm định, nên nhóm giữ hai nhánh: không cổng, và có cổng 2 + 4. Muốn tách từng cổng thì phải thêm nhánh, tốn gấp mấy lần hạn mức, và mỗi nhánh có ít cặp hơn. Hai cổng còn lại đã có hoặc sẽ có cách đo riêng:
 - **Cổng 3** nhắm vào trường hợp code có thể sai (agent bẻ assertion theo code lỗi). BG-09 sinh test trên code đúng và đo bằng mutant không đưa cho agent, nên cổng 3 không có gì để bắt. Dạng prompt của cổng 3 ("kịch bản là chuẩn, code có thể sai") đã đo theo giao thức ở y1-mo-rong: M1 245 → 280/320 (+10,9 điểm), đổi lại báo động giả 20 → 25/320 (C3). Phần "cờ test bị chỉnh theo code" chưa có cài đặt.
-- **Cổng 1** lọc đặc tả UT, nằm ở công cụ BA chứ không ở vòng sinh test. Nếu thêm vào nhánh gates thì hai nhánh khác cả đầu vào lẫn phản hồi. Trên dữ liệu cũ, cổng 1 chỉ đưa A+ về mức A (7/45 instance, trần lợi ích). Với 38 cặp, số ca cổng 1 kích hoạt quá ít để đo KC. Phép thử đúng cho cổng 1 là luật UTQ-01 có báo đúng đặc tả kém không: đo ngoài mẫu trên 50 ca của 7 feature BG-09, nhãn gán mù (Thuỳ Anh, hạn 17/12).
+- **Cổng 1** lọc đặc tả UT, nằm ở công cụ BA chứ không ở vòng sinh test. Nếu thêm vào nhánh gates thì hai nhánh khác cả đầu vào lẫn phản hồi. Trên dữ liệu cũ, cổng 1 chỉ đưa A+ về mức A (7/45 instance, trần lợi ích). Với 38 cặp, số ca cổng 1 kích hoạt quá ít để đo KC. Phép thử đúng cho cổng 1 là luật UTQ-01 có báo đúng đặc tả kém không: đã đo ngày 17/12 trên 50 ca của 7 feature chưa dùng (AI đề xuất nhãn, Thuỳ Anh duyệt và commit nhãn trước khi chạy luật). Mẫu không có ca nào không kiểm được, luật báo nhầm 1/50, nên vẫn chưa biết luật bắt được bao nhiêu.
 
 **Nguồn:** `work/WS6-viet/xac_nhan/giao_thuc.md` ("Không có cổng 1 trong can thiệp"); `BAN_GIAO.md` BG-08; `work/WS1-hoang/y1-mo-rong/giao_thuc.md`; `work/WS1-hoang/quan_sat/README.md` (cổng 1); mục 6.1.6.
 

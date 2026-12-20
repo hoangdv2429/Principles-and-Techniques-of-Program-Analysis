@@ -122,7 +122,7 @@ Phần đóng góp cho bộ phận. Nhóm đã chuyển ba thứ: luật gợi �
 
 Ngày {ngay_ky}, trưởng bộ phận ký biên bản ghi nhận: xác nhận phạm vi thử nghiệm, {cau_muc_4}. Về khả năng áp dụng, bộ phận chọn mức "{kha_nang_thuong}". Biên bản xác nhận quá trình làm và phạm vi; nhóm chưa có số đo hiệu quả trên dự án thật, đó là bước tiếp theo.
 
-HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: công cụ BA tạo sinh đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12); người phát triển công cụ đã tự chạy lại công cụ dòng lệnh của bộ kiểm chứng; luật gợi ý và đề xuất đặt cổng đã gửi PR, chủ repo công cụ quyết định gộp. Chưa có số đo trên dự án thật. Hoàng hỏi lại trưởng bộ phận khi lấy chữ ký để trả lời cụ thể hơn.
+HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: công cụ BA tạo sinh đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12); người phát triển công cụ đã tự chạy lại công cụ dòng lệnh của bộ kiểm chứng; luật gợi ý và đề xuất đặt cổng đã gửi PR, chủ repo công cụ quyết định gộp. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026; chỉ cổng 1 có mã trong công cụ, ở mức gợi ý. Chưa có số đo trên dự án thật.
 
 ### ke_hoach
 

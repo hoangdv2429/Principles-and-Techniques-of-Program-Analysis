@@ -164,6 +164,7 @@ INK, CHI, RED, PINK, GREY, LINE, CAM, WHITE = (
 THEME = dict(dk2=INK, lt2=GREY, accent1=RED, accent2=PINK, accent3=CHI, accent4=LINE, accent5=CAM, accent6="7F7F7F")
 MAU_THEME = {INK: TC.TEXT_2, GREY: TC.BACKGROUND_2, RED: TC.ACCENT_1, PINK: TC.ACCENT_2, CHI: TC.ACCENT_3,
              LINE: TC.ACCENT_4, CAM: TC.ACCENT_5, WHITE: TC.BACKGROUND_1}
+CLR_MAP = dict(bg1="lt1", tx1="dk1", bg2="lt2", tx2="dk2")  # nền 2 là màu nhạt, chữ 2 là màu đậm
 FONT, MONO = "Times New Roman", "Courier New"
 X0, X1, Y0, Y1 = 0.5, 9.5, 1.05, 6.7   # vùng nội dung (inch), khổ 10 x 7,5 như lần 1
 NS_P14 = "http://schemas.microsoft.com/office/powerpoint/2010/main"
@@ -939,7 +940,7 @@ def du_lieu(prs, phan, ws, n, D):
 
 def thiet_ke(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Cách giải quyết: thiết kế thí nghiệm", phan, ws)
-    hop(s, X0, Y0 - 0.04, X1 - X0, 0.3, [P("**Mỗi thí nghiệm chỉ đổi một biến** so với đối chứng (trục “information sources” của [1])")],
+    hop(s, X0, Y0 - 0.04, X1 - X0, 0.3, [P("**Mỗi thí nghiệm đổi một yếu tố** so với đối chứng; riêng Cổng đổi cả quy trình kiểm và sửa")],
         15, ten="Nguyên tắc")
     o = [("A", "Code bị che", "View target-hidden, chuẩn của benchmark", "hong"), ("B", "Thấy code", "View đầy đủ, chạy thử được test", "hong"),
          ("A+", "A + đặc tả UT", "Thêm đặc tả UT do công cụ BA sinh", "xam"), ("Cổng", "A+ qua kiểm chứng", "Cổng 2, cổng 4 và sửa; so với sinh một lần", "xam")]
@@ -952,7 +953,7 @@ def thiet_ke(prs, phan, ws, n, D):
     hang = [("E1", "A so với B", "180 instance × 2 lượt; McNemar từng lượt", "theo giao thức", True),
             ("Lỗi cài", "Thêm chỉ dẫn “kịch bản là chuẩn”", "320 cặp trên code có một lỗi cài", "theo giao thức", True),
             ("A+", "A+ so với A", "45 instance × 2 lượt; so với mức dao động", "sau khi xem số", False),
-            ("BG-09", "Có cổng so với sinh một lần", "38 cặp chưa dùng, cùng đặc tả UT", "theo giao thức", True)]
+            ("Xác nhận", "Có cổng so với sinh một lần", "38 cặp chưa dùng, cùng đặc tả UT", "theo giao thức", True)]
     for i, (a, b_, c, nhan, do) in enumerate(hang):
         yy = y + 0.38 + i * 0.52
         hop(s, X0 + 0.05, yy, 0.95, 0.4, [P(a, b=True)], 15, RED, MSO_ANCHOR.MIDDLE, ten=f"Thí nghiệm {a}")
@@ -987,7 +988,7 @@ def quy_trinh(prs, phan, ws, n, D):
         ghi(sh.text_frame, [P([(t, {"b": True, "m": True})])], 10, WHITE, PP_ALIGN.CENTER)
     y = thanh(s, Y0 + h + 0.52, [P([("Đường phụ cho nhánh A+", {"b": True, "c": RED}), (" · công cụ BA tạo sinh: feature → BRD → SRS → BD → DD "
               "+ đặc tả UT → chọn ca UT theo truy vết → VIEW", {})])], tu=13.5, h_max=0.8, ten="Đường phụ A+")
-    dau_muc(s, X0, y + 0.18, 9, "Mới so với lần 1: nhánh có cổng (BG-09)")
+    dau_muc(s, X0, y + 0.18, 9, "Mới so với lần 1: nhánh có cổng")
     chevron(s, [([P("Test vừa sinh", b=True)], LINE), ([P("Cổng 2", b=True), P("nối được chưa?", k=0.85)], RED),
                 ([P("Sửa", b=True), P("tối đa một phiên", k=0.85)], GREY), ([P("Cổng 4", b=True), P("10 mutant", k=0.85)], RED),
                 ([P("Sửa", b=True), P("tối đa một phiên", k=0.85)], GREY), ([P("EVAL", b=True), P("mutant còn lại", k=0.85)], LINE)],
@@ -1140,7 +1141,7 @@ def cai_tien(prs, phan, ws, n, D):
         ("Nhánh A+: thêm đặc tả UT của công cụ BA", "Công cụ viết đặc tả UT; chọn ca UT theo truy vết tới yêu cầu",
          f"A so với A+, {d['n_aplus']} instance, hai lượt (RQ4)", "Chưa khác A vượt mức dao động"),
         ("Bộ kiểm chứng kèm bước sửa", "Cổng 2 và cổng 4 kiểm test, báo lỗi cho agent; mỗi cổng sửa tối đa một lần",
-         f"BG-09: {d['n_bg09']} cặp chưa dùng, giao thức viết trước (RQ4)", f"KC_ngoài {d['kcn_c']} → {d['kcn_g']}; token +{d['token']}%"),
+         f"Lượt xác nhận: {d['n_bg09']} cặp chưa dùng, giao thức viết trước (RQ4)", f"KC_ngoài {d['kcn_c']} → {d['kcn_g']}; token +{d['token']}%"),
     ]
     rows = [[runs_md(c) for c in r] for r in rows]
     for r in rows[1:]:
@@ -1226,7 +1227,7 @@ def bg09(prs, phan, ws, n, D):
                (f"Đánh đổi: token +{d['token']}%", "Token sinh và sửa 5,54 → 9,03 triệu, còn thiếu một phiên của nhánh có cổng")], h=1.38)
     thanh(s, Y0 + 4.6, [P("**Đọc đúng mức:** đây là hiệu của cả quy trình kiểm và sửa, không tách được từng cổng; chưa có số đo trên dự án thật.")],
           tu=14.5, h_max=0.75)
-    chan(s, "Theo giao thức viết trước (BG-09), một model, hai dự án. Pass và token: mô tả. KC_ngoài: chạy đạt và diệt hết mutant agent chưa được "
+    chan(s, "Theo giao thức viết trước, một model, hai dự án. Pass và token: mô tả. KC_ngoài: chạy đạt và diệt hết mutant agent chưa được "
             "thấy khi sửa.")
     return s, []
 
@@ -1315,7 +1316,7 @@ def dong_gop(prs, phan, ws, n, D):
          ("Chấm đặc tả UT bằng KC; bộ kiểm chứng", "A+ chưa khác A vượt mức dao động; qua cổng: KC_ngoài 15 → 24/38")]
     cot_the(s, o, X0, Y0 + 0.32, w1, 1.21, 0.12, 14, ["xam"] * 4, True)
     o = [("Hậu thực chứng: đo được nhưng có sai số", "Đối chứng cặp, đổi một biến, lặp lại để đo dao động"),
-         ("Bác bỏ được", f"BG-09 viết trước điều kiện: p < 0,05 và hiệu > 0 · {so_tl('Logic of Scientific Discovery')}"),
+         ("Bác bỏ được", f"Lượt xác nhận viết trước điều kiện: p < 0,05 và hiệu > 0 · {so_tl('Logic of Scientific Discovery')}"),
          ("Đăng ký trước, khoá phân tích", "Tách xác nhận khỏi thăm dò; viết “chưa phát hiện được” thay cho “không có tác dụng”"),
          ("Design Science cho bộ kiểm chứng", "Dựng, trình diễn rồi đo trên mẫu chưa dùng, kể cả chi phí · "
           f"{so_tl('Design Science in Information Systems Research')}, {so_tl('Design Science Research Methodolog')}")]
@@ -1439,7 +1440,11 @@ def case_devbench(prs, phan, ws, n, D, ten="Case study DevBench: hỏng chủ y�
 
 
 def bg10(prs, phan, ws, n, D, ten="Đánh giá của người phát triển công cụ ở bộ phận"):
-    s, b, day = mo_md(prs, phan, ws, n, D, ten)
+    s, b, _ = mo_md(prs, phan, ws, n, D, ten)
+    ng = next(sh for sh in s.shapes if sh.name == "Nguồn")  # toàn đường dẫn tệp: chuyển xuống ghi chú, lấy chỗ cho chữ
+    D.setdefault("nguon_ghi_chu", {})["bg10"] = ng.text_frame.text
+    ng._element.getparent().remove(ng._element)
+    day = Y1
     paras = [dict(runs=b[0][1])]
     hc = cao(paras, 13, X1 - X0)
     hop(s, X0, Y0 - 0.02, X1 - X0, hc, paras, 13, ten="Cách làm")
@@ -1591,6 +1596,8 @@ def khung(D):
             el.remove(c)
         etree.SubElement(el, A + "srgbClr").set("val", hexv)
     tp._blob = etree.tostring(g, xml_declaration=True, encoding="UTF-8", standalone=True)
+    # Mẫu lần 1 nối ngược bg2 -> dk2, tx2 -> lt2: nền xám thành đen, chữ đen thành gần trắng. MAU_THEME cần cách nối thông thường.
+    prs.slide_master._element.find(qn("p:clrMap")).attrib.update(CLR_MAP)
     for r in prs.part.package.iter_rels():
         if r.reltype == RT.EXTENDED_PROPERTIES:  # app.xml cũ liệt kê tiêu đề slide lần 1
             r.target_part._blob = (b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.'
@@ -1673,6 +1680,9 @@ def kiem(prs, D):
     spec = importlib.util.spec_from_file_location("tim_ten", ROOT / "work/WS5-luu/bg14/tim_ten.py")
     tt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tt)
+    nm = prs.slide_master._element.find(qn("p:clrMap"))
+    if any(nm.get(k) != v for k, v in CLR_MAP.items()):
+        loi.append("bảng nối màu của slide master bị ngược: chữ và nền sẽ sai màu")
     ds = list(prs.slides)
     for i, s in enumerate(ds, 1):  # quy tắc 9 và ghi chú
         notes = s.notes_slide.notes_text_frame.text if s.has_notes_slide else ""
@@ -1693,7 +1703,8 @@ def kiem(prs, D):
     chep = [(i, ws, n) for i, (_, ws, ham, n, *_) in enumerate(THU_TU, 1) if ham in GIU_NGUYEN]
     chep += [(len(THU_TU) + tl + k, ws, n) for k, (_, ws, n, _) in enumerate(PHU_LUC, 1)]
     for i, ws, n in chep:  # slide chép nguyên: đủ chữ của người làm (trừ tiêu đề, chú thích hình)
-        s, co = ds[i - 1], tu_cua(chu_slide(ds[i - 1], False))
+        s = ds[i - 1]
+        co = tu_cua(chu_slide(s, False) + "\n" + "\n".join(re.findall(rf"(?m)^{re.escape(NHAN_NGUON)} (.*)$", s.notes_slide.notes_text_frame.text)))
         if ws in D["md"]:
             t = re.sub(r"!\[.*?\]\([^)]*\)", "", md_goc(ws, n).split("\n", 1)[1])
             goc = tu_cua(re.sub(r"\]\([^)]*\)", "]", t))
@@ -1722,6 +1733,7 @@ CHUAN_BI = """CHUẨN BỊ TRƯỚC KHI TRÌNH BÀY (không đọc):
 - Thống nhất cách gọi: "công ty", "bộ phận" và "công cụ BA tạo sinh"; không nêu tên đơn vị hay tên công cụ."""
 NHAC_BB = ("KIỂM TRƯỚC KHI TRÌNH BÀY (không đọc): slide này viết như đã có bản ký, mọi mục ở mức cao nhất. Đối chiếu từng ô với bản ký "
            "thật; ô nào khác thì sửa bien_ban.json rồi ghép lại.")
+NHAN_NGUON = "[Dòng nguồn của slide]"
 CO_BB = {"doi_chieu", "bien_ban"}  # slide có nội dung của biên bản
 
 
@@ -1765,6 +1777,8 @@ def main():
                 ghi_chu = NHAC_BB + "\n\n" + ghi_chu
             for q, a, *ai in them + hoi.get(ham, []):
                 ghi_chu += f"\n\nNẾU BỊ HỎI: {q} → {f'({goi(ai[0])} trả lời) ' if ai and ai[0] != ws else ''}{a}"
+            if ham in D.get("nguon_ghi_chu", {}):
+                ghi_chu += f"\n\n{NHAN_NGUON} {D['nguon_ghi_chu'][ham]}"
             s.notes_slide.notes_text_frame.text = ghi_chu
             chu = len(re.findall(r"\w+", chu_slide(s)))
             print(f"{i + 1:2d} lần 1: {lan1:3s} {goi(ws):9s} {ham:20s} {chu:3d} từ · ~{giay:3.0f} giây · cỡ chữ {co or '-'}")
