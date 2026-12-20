@@ -1314,6 +1314,9 @@ def ket_qua_rq1(prs, phan, ws, n, D):
 def ket_qua_rq2(prs, phan, ws, n, D):
     d, h = D["so"], D["tk"]["hien"]
     ne = ne_loi()
+    nen, nen2 = (x["bo_sot"] for x in ne["E1_B_code_dung"])  # cùng mutant, test sinh khi agent thấy code đúng
+    if nen != nen2:
+        raise SystemExit("ne-loi: hai lượt E1 nhánh B khác nhau, câu chữ trên slide RQ2 không còn đúng")
     s = slide_moi(prs, "1_Section Header", "Kết quả RQ2: Pass tăng rõ, KC có dấu hiệu tăng", phan, ws)
     p = d["pt_e1"]
     khoa = ("1_a", "1_b", "2_a", "2_b")
@@ -1323,13 +1326,14 @@ def ket_qua_rq2(prs, phan, ws, n, D):
             X0 - 0.1, Y0 + 0.2, 5.45, 4.0, [LINE, RED], "Biểu đồ E1", den=105, chu=12)
     ba_the(s, [(f"Pass {h['Pass1']['hieu']} và {h['Pass2']['hieu']} điểm", f"KTC 95% {h['Pass1']['ktc']} và {h['Pass2']['ktc']}; cả hai lượt p < 0,001"),
                (f"KC {h['KC1']['hieu']} và {h['KC2']['hieu']} điểm", f"KTC 95% {h['KC1']['ktc']} và {h['KC2']['ktc']}; p = {d['kc1_p']} và {d['kc2_p']}: lượt 2 gần ngưỡng 0,05, bằng chứng chưa đủ mạnh. Gộp‡: {d['kc_gop']} {d['kc_gop_ktc']}"),
-               ("Khi code có lỗi, agent hay né lỗi để test đạt", f"{ne['E2o']['bo_sot']}/{d['n_y1']} test đạt mà bỏ sót lỗi. Nhắc “kịch bản là chuẩn”: "
-                f"còn {ne['E2p']['bo_sot']}/{d['n_y1']}; bắt lỗi {d['m1_o']} → {d['m1_p']} (p = {d['m1_pval']}); trượt trên code đúng {d['gia_o']} → {d['gia_p']}")],
-           h=[1.02, 1.42, 1.62])
+               ("Khi code có lỗi, agent né lỗi để test đạt", f"Test đạt mà sót lỗi‡: {nen}/{d['n_y1']} khi code đúng, **{ne['E2o']['bo_sot']}/{d['n_y1']}** khi code có lỗi. "
+                f"Nhắc “kịch bản là chuẩn”: còn **{ne['E2p']['bo_sot']}/{d['n_y1']}**; bắt lỗi {d['m1_o']} → {d['m1_p']} (p = {d['m1_pval']}); trượt trên code đúng "
+                f"{d['gia_o']} → {d['gia_p']}")],
+           h=[0.98, 1.36, 1.78], gap=0.1)
     nr = d["norun"]
     thanh(s, Y0 + 4.42, [P(f"**Lợi ích gắn với việc chạy được test (sơ bộ).** Chỉ thấy code: Pass {nr[1]}%, bằng A. Thấy code và chạy được test: {nr[2]}%. "
                            f"Thử trên {d['n_aplus']} instance python-docx, một lượt; chưa đo ô “che code mà chạy được”.")], tu=14, h_max=0.8)
-    chan_kc(s, f"‡ và {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}: tính sau khi xem số. A: che thân hàm. B: thấy code, chạy được test. Thống kê: slide {so_pl('thong_ke')}; 2×2: slide {so_pl('hai_nhan_hai')}.")
+    chan_kc(s, f"‡: tính sau khi xem số. A: che thân hàm. B: thấy code, chạy được test. Thống kê: slide {so_pl('thong_ke')}; 2×2: slide {so_pl('hai_nhan_hai')}.")
     return s, []
 
 

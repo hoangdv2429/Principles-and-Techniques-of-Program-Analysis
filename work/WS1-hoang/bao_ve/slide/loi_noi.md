@@ -166,11 +166,13 @@ Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số tes
 
 Lợi ích này đến từ đâu? Nhóm thử thêm một nhánh: agent thấy code nhưng không chạy được test. Trên 45 instance python-docx, Pass của nhánh đó chỉ bằng A, 84,4 phần trăm, còn khi vừa thấy code vừa chạy được test thì lên 94,4. Nên lợi ích gắn với việc chạy được test và nhận phản hồi, không phải chỉ với việc đọc code. Đây là kết quả sơ bộ: một dự án, một lượt.
 
-Ý thứ hai là khi code có lỗi. Với {n_y1} cặp có một lỗi cài sẵn, 55 test vẫn chạy đạt mà bỏ sót lỗi đó. Trong một số test, chính agent ghi chú là code trả về sai rồi viết test đi đường khác để qua. Khi nhắc "kịch bản là chuẩn, code có thể sai", số test bỏ sót còn 15, số cặp bắt được lỗi tăng từ {m1_o} lên {m1_p}. Cái giá là test trượt trên code đúng tăng từ {gia_o} lên {gia_p}.
+Ý thứ hai là khi code có lỗi, agent né lỗi để test đạt. Cùng {n_y1} lỗi đó, khi agent thấy code đúng thì chỉ 7 test đạt mà sót lỗi. Khi lỗi nằm sẵn trong code, con số là 55. Khi nhắc "kịch bản là chuẩn, code có thể sai", còn 15, số cặp bắt được lỗi tăng từ {m1_o} lên {m1_p}. Cái giá là test trượt trên code đúng tăng từ {gia_o} lên {gia_p}.
 
 HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nhân không? → Bằng chứng nghiêng về phía đó: quy tắc đọc kết quả viết trước khi sinh cho ra nhãn "chạy được test", và Pass của nhánh không chạy được trùng với A ở cả 45 instance. Nhưng nhóm ghi là sơ bộ, vì chỉ một dự án, một lượt, 13 trong 45 instance sinh ở đợt sau, và chưa có ô "che code mà chạy được" cần runner kín. Thiết kế đủ bốn ô ở slide phụ lục.
 
-HỎI: Cả 55 test đó đều là agent cố ý né lỗi à? → Không nói vậy được. 55 là số test đạt mà không bắt được lỗi đã cài; có test sót chỉ vì không chạm tới đoạn code đó. Căn cứ cho chữ "né" là chú thích trong test: ví dụ ở algorand-sdk, agent ghi "The no-argument execute() does not set the type used by body()" rồi tự gán kiểu thay cho code. Prompt yêu cầu test phải chạy đạt trên code đang có, nên agent có động cơ làm vậy. Phần đếm này làm sau khi xem số, chỉ mô tả.
+HỎI: Sao gọi là né lỗi mà không phải test sót bình thường? → Vì có mốc so. Test sinh khi agent thấy code đúng chỉ sót 7 trên {n_y1} lỗi này, ở mỗi lượt; khi lỗi nằm sẵn trong code thì sót 55. Trong 55 ca, 45 ca là lỗi mà test sinh trên code đúng bắt được ở cả hai lượt. Nhóm còn so trong cùng instance, cùng prompt: 147 instance được thử với hai lỗi khác nhau, mỗi lần cài một. Lỗi đang cài bị sót 55 trên 294 lần, lỗi không cài chỉ 10 trên 294. Phép so này làm sau khi xem số, chỉ mô tả.
+
+HỎI: Vậy agent cố ý né à? → "Né lỗi" ở đây là tên của hành vi: test đạt, và sót đúng lỗi đang có trong code. Nhóm không kết luận về ý định, và không nói cả 55 ca đều là né: 5 ca thì test sinh trên code đúng cũng sót ở cả hai lượt. Prompt yêu cầu test phải chạy đạt trên code đang có, nên agent có động cơ đi đường khác.
 
 HỎI: Trước đây nhóm nói không ca nào chép lỗi, sao giờ lại có 55? → Hai chuyện khác nhau. "Chép lỗi" là viết giá trị sai của code thành kỳ vọng, nên test trượt trên code đúng: 0 trên {n_y1} cặp, một người duyệt nhãn. 55 test ở đây chạy đạt trên code đúng, chỉ là không phát hiện lỗi.
 

@@ -93,6 +93,8 @@ Lời nói của slide 5, 6, 7, 8 rút ngắn vì nội dung đã trình bày �
 
 **Câu M2 đã nói lại.** M2 viết KC "tăng có ý nghĩa" theo số gộp hai lượt; phép gộp làm sau khi xem số nên nay không dùng để kết luận. Số không đổi, chỉ đổi cách đọc.
 
+**"Né lỗi" ở slide 16.** Thẻ ba nay có mốc so: cùng 320 lỗi, test đạt mà sót lỗi là 7 khi agent thấy code đúng, 55 khi code có lỗi, 15 khi nhắc "kịch bản là chuẩn". Trong cùng instance và cùng prompt, lỗi đang cài bị sót 55/294, lỗi không cài 10/294. Vì vậy slide gọi hành vi này là "né lỗi", bỏ chữ "hay", và không nói agent cố ý (Hoàng duyệt tối 20/12). Mục "Còn hở" ở trên viết trước khi có mốc so này. Số: `../../ne-loi/ket_qua.json`.
+
 **Người trình bày cần đọc lại:** Hoàng (4, 6, 25), Duy (7, 18; slide quy trình không còn trình bày), Hiền (12), Việt (16), người nói slide 5 và 8.
 
 **Còn hở:** ca ở slide 18 là ca minh hoạ, chọn sau khi xem số; ở ca này nhánh B kém nhánh A, ngược chiều với kết quả chung của RQ2 (ghi chú slide 18 có câu trả lời). README của Thuỳ Anh còn ghi số slide cũ (20, 21, 39), nay là 19, 20, 38.

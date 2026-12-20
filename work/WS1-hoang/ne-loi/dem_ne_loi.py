@@ -10,7 +10,9 @@ Chỉ đọc kết quả chấm đã lưu; không gọi model, không chấm l�
   bat     test đạt trên code đúng và diệt mutant đã cài (= M1 của giao thức)
   bo_sot  test đạt trên code đúng nhưng mutant đã cài còn sống
   truot   test trượt trên code đúng
-Mốc so: test nhánh B của E1 (hai lượt, cùng instance, agent thấy code ĐÚNG) có diệt đúng mutant đó không.
+Mốc so 1: test nhánh B của E1 (hai lượt, cùng instance, agent thấy code ĐÚNG) với đúng mutant đó.
+Mốc so 2: cùng instance, cùng prompt, hai đợt cài hai mutant khác nhau; mỗi test được xét với mutant ĐANG cài trong code agent thấy
+và với mutant của đợt kia, KHÔNG cài lúc đó.
 Dừng nếu số không khớp ../y1-mo-rong/ket_qua.txt.
 """
 import csv
@@ -47,17 +49,23 @@ def doc(thu_muc):
     return dat, mut
 
 
+def xet(dat, mut, mid, o_dau):
+    """Một test với một mutant: trượt trên code đúng, bắt được, hay đạt mà bỏ sót."""
+    o = mut.get(mid)
+    if dat and o not in ("failed", "passed"):
+        raise SystemExit(f"{o_dau}: outcome của mutant {mid} là {o!r}")
+    return "truot" if not dat else "bat" if o == "failed" else "bo_sot"
+
+
 def tinh():
     cai = {dot: json.loads((Y1 / f).read_text(encoding="utf-8")) for dot, f in MUTF.items()}
-    kq = {}
+    kq, kho = {}, {}
     for nh in NHANH:
         for dot in MUTF:
             dat, mut = doc(sorted(Y1.glob(f"runs/Y1MR-{dot}-{nh}-*/*/th")))
             for i, ok in dat.items():
-                o = mut[i].get(cai[dot][i]["id"])
-                if ok and o not in ("failed", "passed"):
-                    raise SystemExit(f"{nh} {dot} {i}: outcome của mutant đã cài là {o!r}")
-                kq[nh, dot, i] = "truot" if not ok else "bat" if o == "failed" else "bo_sot"
+                kho[nh, dot, i] = (ok, mut[i])
+                kq[nh, dot, i] = xet(ok, mut[i], cai[dot][i]["id"], f"{nh} {dot} {i}")
     cap = sorted({(d, i) for _, d, i in kq})
     if any((nh, *c) not in kq for nh in NHANH for c in cap):
         raise SystemExit("có cặp thiếu một nhánh")
@@ -75,10 +83,23 @@ def tinh():
         dat, mut = b[k]
         return bool(dat[c[1]]) and mut[c[1]].get(cai[c[0]][c[1]]["id"]) == "failed"
 
+    code_dung = [dict(Counter(xet(bool(dat[i]), mut[i], cai[d][i]["id"], f"E1 B {d} {i}") for d, i in cap)) for dat, mut in b]
+    hai_dot = [(d, i) for d, i in cap if d != "m2" and ("m2", i) in set(cap)]
+    cung = {}
+    for nh in NHANH:
+        dem = {"dang_cai": Counter(), "khong_cai": Counter()}
+        for d, i in hai_dot:
+            for test, kia in ((d, "m2"), ("m2", d)):
+                ok, mu = kho[nh, test, i]
+                dem["dang_cai"][xet(ok, mu, cai[test][i]["id"], f"{nh} {test} {i}")] += 1
+                dem["khong_cai"][xet(ok, mu, cai[kia][i]["id"], f"{nh} {test} {i}")] += 1
+        cung[nh] = {k: dict(v) for k, v in dem.items()}
     moc = [c for c in cap if b_bat(0, c) and b_bat(1, c)]
     ra = {
         "n_cap": len(cap), "n_instance": len({i for _, i in cap}),
         "E2o": tong["E2o"], "E2p": tong["E2p"],
+        "E1_B_code_dung": code_dung,
+        "cung_instance_hai_dot": {"n_instance": len(hai_dot), "n_luot": 2 * len(hai_dot), **cung},
         "B_code_dung_bat": [sum(b_bat(k, c) for c in cap) for k in (0, 1)],
         "ca_hai_luot_B_bat": {"n": len(moc), **{nh: dict(Counter(kq[(nh, *c)] for c in moc)) for nh in NHANH},
                               "theo_du_an": {p: {"n": sum(c[1].startswith(p) for c in moc), **{nh: dict(Counter(
