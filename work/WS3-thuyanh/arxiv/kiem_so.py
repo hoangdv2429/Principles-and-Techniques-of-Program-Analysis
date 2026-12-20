@@ -27,8 +27,7 @@ can += [("tổng ca", f"{n} UT cases"),
 for k, ten in [("lap_examples", "Restates Examples"), ("khong_kiem_duoc", "Untestable"),
                ("ca_bien", "New boundary case"), ("mau_thuan", "Contradiction"), ("ca_loi", "New error case")]:
     can.append((k, f"| {ten} | {lab[k]} | {pct(lab[k], n)} |"))
-can += [("lệch đối tượng", f"Of the {lab['khong_kiem_duoc']} untestable cases, {d['lech_doi_tuong']} check the wrong object"),
-        ("ca biên", f"Only {lab['ca_bien']} cases, in {['zero','one','two','three','four'][len({r['feature'] for r in codes if r['nhan'] == 'ca_bien'})]} features")]
+can += [("lệch đối tượng", f"Of the {lab['khong_kiem_duoc']} untestable cases, {d['lech_doi_tuong']} check the wrong object")]
 readme = (W / "README.md").read_text(encoding="utf-8")
 if "24 ca từng ca, 391 ca theo nhóm" in readme:
     can += [("duyệt", "reviewed 24 cases one by one and the remaining 391 in groups")]
@@ -71,8 +70,8 @@ can += [("báo", f"it flags {cc_flag} cases"),
         ("bắt", f"catches {cc_kkd}/{cc_kkd_all} untestable cases ({pct(cc_kkd, cc_kkd_all)})"),
         ("độ chính xác", f"precision is {cc_kkd}/{cc_flag} ({pct(cc_kkd, cc_flag)})"),
         ("báo nhầm", f"The {cc_fp} false alarms come from four features"),
-        ("tự đo", f"also catches {tu_kkd}/{cc_kkd_all} but raises {tu_fp} false alarms"),
-        ("chênh 22", f"all {gfp[2]} extra flags of the tool are in one feature (`{gfp[1]}`)")]
+        ("tự đo", f"same {tu_kkd}/{cc_kkd_all} catches as the tool, {tu_fp} instead of {cc_fp} false alarms"
+         if tu_kkd == cc_kkd else "<bản viết lại bắt khác công cụ, sửa câu>")]
 
 bat = dict((f, int(n)) for f, n in re.findall(r"([\w-]+) (\d+)", u.split("bị báo (bắt được) theo feature:")[1].split("\n")[0]))
 paths = {f: n for f, n in bat.items() if f.endswith("_paths")}
