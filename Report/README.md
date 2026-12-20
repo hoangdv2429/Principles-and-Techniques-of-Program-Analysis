@@ -11,5 +11,5 @@
   # rồi dựng bản Word: xem work/WS1-hoang/bao_cao/word/README.md
   ```
 - **Mới ở bản 20/12:** các chương đã dọn mã nội bộ; Phụ lục B đủ phần nguồn dữ liệu của mọi người; danh mục tài liệu theo mẫu của trường; bảng CRediT không còn tràn khỏi trang; sửa các chỗ chưa khớp giữa các chương 2, 8 và phụ lục.
-- **Dựng lại tối 20/12 (sau tag R3):** thêm kết quả đo lại luật cổng 1 trên 109 ca của Thuỳ Anh (mục 6.1.6, 6.1.8); dùng đúng font Times New Roman; trả lại dấu hiệu tập hợp "G_i \ S_i" ở Bảng 4.3, bản trước bị mất khi ghép.
+- **Dựng lại tối 20/12:** thêm kết quả đo lại luật cổng 1 trên 109 ca của Thuỳ Anh (mục 6.1.6, 6.1.8); dùng đúng font Times New Roman; trả lại dấu hiệu tập hợp "G_i \ S_i" ở Bảng 4.3, bản trước bị mất khi ghép.
 - **Phần dùng AI:** Claude Code viết script ghép, dựng PDF và dựng bản Word. Ngày 20/12, Codex đọc soát chéo (chỉ đọc) và Claude Code đối chiếu từng điểm với tệp nguồn trước khi sửa. Nội dung các chương do từng thành viên viết và khai báo ở Phụ lục A. Hoàng xem bản PDF trước khi nộp.
