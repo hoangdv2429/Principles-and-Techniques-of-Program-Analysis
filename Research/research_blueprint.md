@@ -1,13 +1,13 @@
 # Research Blueprint · Đề tài 1TT, nhóm M3
 
 - **Đề tài:** kiểm chứng test do agent sinh từ kịch bản yêu cầu và đặc tả kiểm thử đơn vị (UT).
-- **Người soạn:** Nguyễn Thị Thu Hiền (WS2) · Ngày: 20/12/2026.
+- **Người soạn:** Nguyễn Thị Thu Hiền (WS2), bản đầu 19/12/2026 và chỉnh theo góp ý 20–21/12/2026. Đỗ Việt Hoàng (WS1) sắp lại theo bảy nội dung của giảng viên, 20/12/2026 (máy chính).
 - **Phạm vi:** đề xuất cho giai đoạn sau môn học; chưa thí nghiệm nào ở mục 3 và 5 được chạy.
 
 ## 1. Kết quả nghiên cứu và sản phẩm có thể kế thừa
 
 - **Khâu hỏng:** 72/73 lượt trượt ở khâu nối API/framework (*mô tả*; báo cáo mục 5.1).
-- **Chạy đạt chưa đủ:** chỉ 54–58% test chạy đạt diệt hết mutant mà test nhà phát triển diệt được (*mô tả*; mục 5.3).
+- **Chạy đạt chưa đủ:** ở E1, chỉ 54–58% test chạy đạt diệt hết mutant mà test nhà phát triển diệt được (*mô tả*; mục 5.3).
 - **Bộ kiểm chứng:** trên 38 cặp chưa dùng, test bắt hết lỗi ngoài mẫu tăng 15 → 24 (p = 0,0156, *theo giao thức*), token tăng khoảng 63% (mục 6.2).
 - **Công cụ V1.0:** kiểm cổng 2 và 4 cho Python/Behave, 52 test, ba kịch bản mẫu ([`Code/`](../Code/), [`USAGE.md`](../USAGE.md)).
 - **Dữ liệu:** test đã sinh, kết quả chấm mutation, 415 ca UT gán nhãn, giao thức và script tái lập mọi bảng ([`REPRODUCE.md`](../REPRODUCE.md), [`Experiments/`](../Experiments/)).
@@ -18,10 +18,10 @@
 **Khoa học**
 
 - Một model (`gpt-6.1-sol`), hai dự án mã nguồn mở; chưa có dữ liệu module thật.
-- Lượt xác nhận gộp cả quy trình (cổng 2–4, phản hồi, sửa), gồm sandbox trả lỗi (cũng lộ hành vi code); chưa tách từng cổng, thiếu nhánh “không UT nhưng có cổng” và đối chứng cùng ngân sách token (token gates hơn khoảng 63%).
-- Cảnh báo cổng 4 và UTQ-01 chưa đủ nhãn dữ liệu mới; UTQ-01 mới đo trên nhãn đã thấy; 50 ca ngoài mẫu 17/12 không có ca không kiểm được.
+- Lượt xác nhận gộp cả quy trình (cổng 2–4, phản hồi, sửa), gồm sandbox trả lỗi (cũng lộ hành vi code); chưa tách từng cổng, thiếu nhánh “không UT nhưng có cổng” và đối chứng cùng ngân sách token (nhánh qua cổng tốn token hơn khoảng 63%).
+- Cảnh báo cổng 4 và UTQ-01 chưa đủ nhãn trên dữ liệu mới. UTQ-01 được chọn sau khi xem nhãn; 50 ca ngoài mẫu (17/12) không có ca không kiểm được; đo lại 109 ca sinh lại bắt 108/109, nhưng chỉ trên hai feature đã dùng khi chọn luật (mục 6.1.8).
 - Phỏng vấn một buổi, hai người; phiếu đánh giá chỉ một người trả lời, và người này cũng phát triển công cụ; hiểu biết nội bộ do trưởng nhóm cung cấp, nên không phải xác nhận độc lập.
-- Tổng quan chỉ arXiv/Crossref; mã hoá UT có κ = 0,63 (vừa), codebook chỉnh sau khi xem ca lệch.
+- Tổng quan chỉ arXiv/Crossref; mã hoá UT có κ = 0,63 (vừa), và người mã hoá lại đã góp ý codebook nên phần mẫu vừa không hoàn toàn độc lập.
 
 **Kỹ thuật**
 
