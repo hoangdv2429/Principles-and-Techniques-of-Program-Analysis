@@ -1,5 +1,4 @@
 # Research · Định hướng nghiên cứu tiếp
-# Research · Định hướng nghiên cứu tiếp
 
 - **Người soạn:** Nguyễn Thị Thu Hiền (WS2), 19/12/2026; viết lại theo bảy nội dung của giảng viên, 20/12/2026.
 - **Tệp:** [`research_blueprint.md`](research_blueprint.md): Research Blueprint 2–3 trang, đủ bảy nội dung trong thông báo của giảng viên.
