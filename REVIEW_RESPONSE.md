@@ -60,4 +60,4 @@ AI hỗ trợ đọc hai bản đánh giá của giảng viên, đối chiếu v
 
 ---
 
-**Đề xuất nghiên cứu tiếp:** [`Research/research_blueprint.md`](Research/research_blueprint.md) đủ bảy nội dung trong thông báo của giảng viên. Bốn thành viên đăng ký tiếp tục (Hoàng, Duy, Thuỳ Anh, Hào), ba thành viên không (Hiền, Lưu, Việt).
+**Đề xuất nghiên cứu tiếp:** [`Research/research_blueprint.md`](Research/research_blueprint.md) đủ bảy nội dung trong thông báo của giảng viên; bảng đăng ký ở `Research/README.md`. Bốn thành viên đăng ký tiếp tục (Hoàng, Duy, Thuỳ Anh, Hào), ba thành viên không (Hiền, Lưu, Việt).
