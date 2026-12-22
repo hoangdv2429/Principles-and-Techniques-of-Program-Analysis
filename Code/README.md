@@ -1,6 +1,6 @@
 # Verification gates V1.0 — WS6
 
-Trần Tuấn Việt · 17/12/2026 (cập nhật sau audit). ChatGPT hỗ trợ chép CLI, thiết kế adapter Behave, dự án mẫu, test, tài liệu, sơ đồ và chạy kiểm; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại trên bản sao mã V1.0 (xem [validation](validation.md)); xác nhận cá nhân có ngày của Việt về việc tự đọc mã và chạy lại kiểm thử vẫn chưa được ghi nhận. Công cụ nghiên cứu, không phải bản triển khai đã được doanh nghiệp chứng nhận.
+Trần Tuấn Việt · 17/12/2026 (cập nhật sau audit). ChatGPT hỗ trợ chép CLI, thiết kế adapter Behave, dự án mẫu, test, tài liệu, sơ đồ và chạy kiểm; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại trên bản sao mã V1.0 (xem [validation](validation.md)); ngày 22/12/2026 Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); chưa ghi nhận xác nhận của Việt về việc tự đọc mã. Công cụ nghiên cứu, không phải bản triển khai đã được doanh nghiệp chứng nhận.
 
 Theo kế hoạch [#132](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/132) và [phân công #54 ngày 17/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/54#issuecomment-7800756342). Bản này **chép nguyên byte** `gates.py` và hai cấu hình từ `work/WS6-viet/gates/` v0.3 (#108). Blob Git của CLI gốc: `1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`. Không thay đổi v0.3, replay, kết quả BG-09, dữ liệu hoặc giao thức; không chạy model hay benchmark.
 
