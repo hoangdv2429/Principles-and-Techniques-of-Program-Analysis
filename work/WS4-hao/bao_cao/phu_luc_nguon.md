@@ -9,6 +9,7 @@
 - Đối chiếu hình AS-IS với bảng mã hoá và hình TO-BE: `work/WS4-hao/khao_sat/doi_chieu_as_is.md`, mục 3.
 - Bảng chi tiết từng cổng của quy trình TO-BE (ai chạy, ngưỡng, kết quả đi đâu, ngoại lệ, nguồn từng ô): `work/WS4-hao/khao_sat/to_be.md`.
 - Hình 1.2: `work/WS4-hao/bao_cao/hinh/to_be.tikz`; vẽ lại PDF, PNG bằng `bash work/WS4-hao/bao_cao/hinh/ve.sh`.
+- Luật cổng 1 (UTQ-01) nhắc ở mục 1.5 và 6.4: báo nhầm trên 415 ca và đo 50 ca ngoài mẫu ở mục 6.1.6 (`work/WS3-thuyanh/bao_cao/ch6.md`); đo lại 108/109 ca sinh lại: `work/WS3-thuyanh/utq01/paths_109/ket_qua.md`. Chương 1 và mục 6.4 chỉ chép lại, không tính mới.
 
 ## Đặc tả UT trên tài liệu yêu cầu dạng PRD (mục 6.3)
 
