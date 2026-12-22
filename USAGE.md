@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng bộ kiểm chứng V1.0
 
-Trần Tuấn Việt · 17/12/2026 · ChatGPT hỗ trợ biên soạn và thử chạy; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại (xem [validation](Code/validation.md)); ngày 22/12/2026 Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); chưa ghi nhận xác nhận của Việt về việc tự đọc mã. Kịch bản trực tiếp: [Code/ACCEPTANCE.md](Code/ACCEPTANCE.md). Căn cứ CLI v0.3 và kế hoạch #132. Các mẫu ở đây là fixture tổng hợp cho nghiệm thu kỹ thuật, không thuộc BG-09 và không tạo kết quả nghiên cứu mới.
+Trần Tuấn Việt · 17/12/2026 · ChatGPT hỗ trợ biên soạn và thử chạy; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại (xem [validation](Code/validation.md)); ngày 22/12/2026 Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); Việt xác nhận đã tự đọc lại và nắm được mã CLI, adapter Behave và các giới hạn của công cụ ngày 22/12/2026. Kịch bản trực tiếp: [Code/ACCEPTANCE.md](Code/ACCEPTANCE.md). Căn cứ CLI v0.3 và kế hoạch #132. Các mẫu ở đây là fixture tổng hợp cho nghiệm thu kỹ thuật, không thuộc BG-09 và không tạo kết quả nghiên cứu mới.
 
 ## Chuẩn bị và chạy nhanh
 
