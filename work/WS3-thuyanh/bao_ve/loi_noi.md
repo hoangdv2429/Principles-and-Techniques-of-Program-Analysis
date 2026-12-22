@@ -20,7 +20,7 @@ Khoảng 2 phút 30 giây cho 4 slide. Mỗi slide một đoạn; phần trong d
 
 > Ở câu 1 có 102 ca kiểm sai đối tượng. Câu hỏi tiếp theo: có tự phát hiện được kiểu ca này không? Nhóm viết luật gợi ý UTQ-01: ca UT nào không có từ nội dung nào chung với bước Then của kịch bản thì bị báo.
 > Trên 415 ca đã gán nhãn, luật bắt 102 trên 107 ca không kiểm được; luật báo 153 ca, đúng 102. Vì luật đặt ra sau khi xem nhãn, đây là mức tốt nhất.
-> Trên 50 ca mới của 7 feature khác: không có ca kiểm sai nào để bắt, nên chưa đo được; luật báo 1 ca và đó là báo nhầm. Trên 109 ca công cụ sinh lại cho hai feature kiểm URL: luật bắt 108 ca, không báo nhầm.
+> Trên 50 ca mới của 7 feature khác: không có ca kiểm sai nào để bắt, nên chưa đo được; luật báo 1 ca và đó là báo nhầm. Trên 109 ca công cụ sinh lại cho hai feature kiểm URL: luật bắt 108 ca. Cả 109 ca đều không kiểm được, nên lần đo này không cho biết luật báo nhầm bao nhiêu.
 > Vậy luật dùng được để gợi ý, nhưng chưa biết có tốt trên feature khác không. Luật đang ở mức gợi ý, trên một nhánh của công cụ.
 
 ## Slide 4 · Trả lời và ba việc công cụ cần (~30 giây)
@@ -34,6 +34,6 @@ Khoảng 2 phút 30 giây cho 4 slide. Mỗi slide một đoạn; phần trong d
 - **5 nhãn là gì?** Lặp lại Examples (`lap_examples`), không kiểm được (`khong_kiem_duoc`), ca biên mới (`ca_bien`), ca lỗi mới (`ca_loi`), trái kịch bản (`mau_thuan`). Một ca hợp nhiều nhãn thì chọn theo thứ tự: không kiểm được > trái kịch bản > ca lỗi > ca biên > lặp lại Examples.
 - **Ai chấm 415 ca?** AI đề xuất nhãn, em đặt bộ nhãn và các luật ranh giới rồi duyệt: 24 ca đầu duyệt từng ca, 391 ca còn lại duyệt theo nhóm sau khi đọc lý do chung của nhóm (chưa đúng quy tắc duyệt từng ca, đã ghi vào Giới hạn). Em đọc lại từng ca 24 ca quan trọng và 9 ca lệch. Để kiểm độ tin cậy, Hiền và anh Hoàng chấm lại tay 51 ca mà không xem nhãn của em.
 - **κ = 0,63 là sao?** Đồng thuận vừa phải, đo trước khi bàn các ca lệch. 9 ca lệch, 7 ca cùng một kiểu (kỳ vọng nói lại ví dụ bằng lời vòng vo). Em thêm luật cho kiểu này sau khi đo, nên chỉ báo κ trước thống nhất; Hiền xét lại và đồng ý cả 9 ca.
-- **Luật UTQ-01 báo nhầm nhiều không?** Trên 415 ca, luật báo 153 ca, đúng 102, tức cứ 3 cảnh báo có 1 báo nhầm; đây là mức tốt nhất vì luật đặt ra sau khi xem nhãn. Trên 109 ca sinh lại thì không báo nhầm, nhưng vẫn là hai feature đã dùng để chọn luật. Vì vậy luật chỉ gợi ý, không chặn.
+- **Luật UTQ-01 báo nhầm nhiều không?** Trên 415 ca, luật báo 153 ca, đúng 102, tức cứ 3 cảnh báo có 1 báo nhầm; đây là mức tốt nhất vì luật đặt ra sau khi xem nhãn. Trên 109 ca sinh lại thì không đo được báo nhầm, vì cả 109 ca đều không kiểm được; đó cũng là hai feature đã dùng để chọn luật. Vì vậy luật chỉ gợi ý, không chặn.
 - **Sao không kiểm định thống kê A với A+?** A và A+ chạy khác máy, tài khoản, ngày; 6/45 instance của A+ lượt 2 bị chặn hạn mức rồi sinh lại; cách so với mức dao động cũng chọn sau khi xem số. Nên chỉ mô tả. Với 45 instance, phép so cặp cũng chỉ phát hiện được chênh lệch từ 6 instance cùng chiều, khoảng 13 điểm, trở lên.
 - **Có thể là do ít ca biên quá không?** Có thể. Trong 58 instance A+ (45 mẫu vừa và 13 pilot), chỉ 4 instance được đưa ca biên, và A+ bằng A ở cả 4, nên dữ liệu chưa đủ để kết luận về ca biên.

@@ -106,7 +106,7 @@ n109 = sum(map(int, gb.groups())) + sum(map(int, gk.groups()))
 kkd109 = int(gb[1]) + int(gk[1])
 can += [("109 ca", f"re-measured on the {n109} active cases"),
         ("109 đều kkd", f"All {kkd109} are untestable" if kkd109 == n109 else "<không phải cả 109 ca kkd, sửa câu>"),
-        ("bắt 109", f"the rule catches {gb[1]}/{kkd109} with no false alarm" if gb[2] == "0" else "<có báo nhầm, sửa câu>"),
+        ("bắt 109", f"the rule catches {gb[1]}/{kkd109}, missing one case" if gb[2] == "0" else "<có báo nhầm, sửa câu>"),
         ("sót vì request", "missing one case whose steps mention a \"request\"" if int(gk[1]) == 1 and "`request`" in k9 else "<ca sót đổi, sửa câu>"),
         ("trả lời 109", f"still catches {gb[1]}/{kkd109} on regenerated specifications")]
 
