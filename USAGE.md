@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng bộ kiểm chứng V1.0
 
-Trần Tuấn Việt · 17/12/2026 · ChatGPT hỗ trợ biên soạn và thử chạy; Việt xác nhận trước khi nghiệm thu. Căn cứ CLI v0.3 và kế hoạch #132. Các mẫu ở đây là fixture tổng hợp cho nghiệm thu kỹ thuật, không thuộc BG-09 và không tạo kết quả nghiên cứu mới.
+Trần Tuấn Việt · 17/12/2026 · ChatGPT hỗ trợ biên soạn và thử chạy; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại (xem [validation](Code/validation.md)); xác nhận cá nhân có ngày của Việt về việc tự đọc mã và chạy lại kiểm thử vẫn chưa được ghi nhận. Kịch bản trực tiếp: [Code/ACCEPTANCE.md](Code/ACCEPTANCE.md). Căn cứ CLI v0.3 và kế hoạch #132. Các mẫu ở đây là fixture tổng hợp cho nghiệm thu kỹ thuật, không thuộc BG-09 và không tạo kết quả nghiên cứu mới.
 
 ## Chuẩn bị và chạy nhanh
 
