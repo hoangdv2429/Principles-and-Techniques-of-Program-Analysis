@@ -1,6 +1,6 @@
 # Lời nói bảo vệ · Bối cảnh, TO-BE, case study DevBench, đánh giá của bộ phận (Hào)
 
-Phần slide của Hào (#54; sửa 19/12: câu UTQ-01 ngoài mẫu, biên bản ký 18/12, bỏ mã nội bộ). Bốn slide, khoảng 3 phút (tính khoảng 3,3 tiếng mỗi giây). Số trong lời nói lấy từ `slides.md`; số trong phần hỏi đáp lấy từ chương 6.3 (`../bao_cao/so_lieu.md`). Không cần thuộc từng chữ, chỉ cần giữ ý chính và con số.
+Phần slide của Hào (#54; sửa 19/12: câu UTQ-01 ngoài mẫu, biên bản ký 18/12, bỏ mã nội bộ; sửa 22/12: câu UTQ-01 theo phép đo lại 109 ca). Bốn slide, khoảng 3 phút (tính khoảng 3,3 tiếng mỗi giây). Số trong lời nói lấy từ `slides.md`; số trong phần hỏi đáp lấy từ chương 6.3 (`../bao_cao/so_lieu.md`). Không cần thuộc từng chữ, chỉ cần giữ ý chính và con số.
 
 Thứ tự đề xuất khi ghép, khớp câu chuyển ý của Lưu: Hào slide 1 (bối cảnh) → Lưu slide 1–2 (hiện trạng, AS-IS) → Hào slide 2 (TO-BE) → Lưu slide 3 (dữ liệu nền DevBench) → Hào slide 3 (case study DevBench). Slide 4 (đánh giá của bộ phận) đặt sau phần lượt xác nhận của Việt. Hoàng ghép thì có thể đổi; khi đó sửa câu chuyển ý.
 
@@ -12,7 +12,7 @@ Em là Hào. Đề tài làm cùng một bộ phận phát triển phần mềm 
 
 ### Slide 2 · TO-BE · 45 giây
 
-Từ quy trình hiện tại, nhóm đề xuất chèn bộ kiểm chứng bốn cổng vào giữa đặc tả UT và test do agent sinh, giữ nguyên chuỗi tài liệu và hai vòng review. Cổng 1 kiểm đặc tả, kết quả về vòng review tài liệu; cổng 2 đến 4 kiểm test, kết quả về vòng review UT code. Cổng chạy tự động, trưởng nhóm xem kết quả. Về ngưỡng, người được phỏng vấn muốn chặn khi đặc tả có thể sai, và chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng. Nhóm vẫn để cổng 1 ở mức gợi ý, vì luật báo nhầm 51 trên 153 cảnh báo, và chưa rõ khả năng bắt trên dữ liệu mới. Một số ý trên hình là hiểu biết nội bộ của một thành viên nhóm, chưa được bộ phận xác nhận; trên slide ghi rõ nguồn.
+Từ quy trình hiện tại, nhóm đề xuất chèn bộ kiểm chứng bốn cổng vào giữa đặc tả UT và test do agent sinh, giữ nguyên chuỗi tài liệu và hai vòng review. Cổng 1 kiểm đặc tả, kết quả về vòng review tài liệu; cổng 2 đến 4 kiểm test, kết quả về vòng review UT code. Cổng chạy tự động, trưởng nhóm xem kết quả. Về ngưỡng, người được phỏng vấn muốn chặn khi đặc tả có thể sai, và chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng. Nhóm vẫn để cổng 1 ở mức gợi ý, vì luật báo nhầm 51 trên 153 cảnh báo; đo lại trên đặc tả sinh lại của hai feature cũ thì luật bắt 108 trên 109 ca, nhưng trên feature khác chưa đo. Một số ý trên hình là hiểu biết nội bộ của một thành viên nhóm, chưa được bộ phận xác nhận; trên slide ghi rõ nguồn.
 
 *Chuyển ý:* Bạn Lưu trình bày dữ liệu nền DevBench.
 
@@ -34,7 +34,7 @@ Sau lượt xác nhận, nhóm gửi gói kết quả, cả cải thiện lẫn 
 | --- | --- |
 | Sao gọi là "bộ phận đánh giá" mà không có pilot? | Không có pilot trên dự án thật vì thoả thuận bảo mật. Báo cáo chỉ gọi là "đánh giá công cụ của bộ phận trên benchmark công khai"; ý kiến của người phát triển công cụ về gói kết quả ở mục 6.4. |
 | Hình TO-BE dựa vào đâu? | Biên bản phỏng vấn [B §5, §8] và trả lời bổ sung của một thành viên nhóm làm tại bộ phận [H]. Mỗi ô ghi nguồn; việc chia cổng theo hai vòng review là nhóm đọc, chưa được P1 xác nhận. Vai trò kép của nguồn [H] ghi ở mục 1.6 và chương 7. |
-| P1 muốn chặn, sao nhóm vẫn để gợi ý? | Luật kiểm đặc tả (UTQ-01) báo nhầm khoảng một phần ba trên mẫu gốc, và chưa rõ khả năng bắt trên dữ liệu mới (mục 6.1.6). Nếu bị hỏi thêm: đã đo 50 ca ngoài mẫu, nhưng mẫu không có ca nào không kiểm được nên chưa biết luật bắt được bao nhiêu; luật báo 1 ca và ca đó là báo nhầm. Chặn sai thì mất cả phần đặc tả có ích. Chỉ chuyển sang chặn khi đo trên dữ liệu mới cho thấy luật bắt được ca không kiểm được mà ít báo nhầm. |
+| P1 muốn chặn, sao nhóm vẫn để gợi ý? | Luật kiểm đặc tả (UTQ-01) báo nhầm khoảng một phần ba trên mẫu gốc, và khả năng bắt mới đo được trên hai feature đã dùng khi chọn luật (mục 6.1.6). Nếu bị hỏi thêm: đo lại trên 109 ca đặc tả sinh lại của hai feature đó thì luật bắt 108/109, nhưng cả 109 ca đều không kiểm được nên phép đo này không cho biết báo nhầm; đo 50 ca ngoài mẫu ở feature khác thì mẫu không có ca nào không kiểm được, luật báo 1 ca và ca đó là báo nhầm. Chặn sai thì mất cả phần đặc tả có ích. Chỉ chuyển sang chặn khi đo trên feature khác cho thấy luật bắt được ca không kiểm được mà ít báo nhầm. |
 | Sao DevBench chỉ 2 repo? | Chọn 2 trong 5 repo Java có PRD rõ nhất và chạy test không cần dịch vụ ngoài. Đây là case study, không khái quát. |
 | Ai dịch ca UT thành JUnit? | AI dịch và đề xuất mức ánh xạ, nhãn đúng PRD; Hào duyệt từng ca. Không có người thứ hai gán nhãn, nên không có số đồng thuận. Lưu đo chính thức độc lập bằng script riêng, khớp 52/52. |
 | 38 đạt có nghĩa test tốt? | Chưa. Trong 38 ca có 10 ca chỉ kiểm được một phần kỳ vọng; và chưa chấm mutation, nên chỉ biết test chạy tới code nào (độ phủ), chưa biết bắt lỗi. |

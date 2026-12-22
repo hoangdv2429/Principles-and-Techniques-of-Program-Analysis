@@ -20,7 +20,7 @@ Nguồn: `work/WS4-hao/bao_cao/ch1.md` (1.1, 1.2, 1.6). Không có số.
 
 - **Giữ nguyên** chuỗi tài liệu và luồng review cũ [B §5]. Kết quả cổng 1 (kiểm đặc tả UT) về vòng review tài liệu; cổng 2–4 (kiểm test) về vòng review UT code [B §5; H câu 3]. Cách chia này là nhóm đọc, **chưa được P1 xác nhận**.
 - **Ai chạy:** cổng chạy tự động, TL xem kết quả [H câu 3]. **Ngoại lệ:** người phụ trách task thảo luận với team, kết luận và chịu trách nhiệm [H câu 2].
-- **Ngưỡng:** P1 muốn **chặn** khi đặc tả chưa rõ hoặc có thể sai, chỉ **cảnh báo** khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1]. Nhóm giữ cổng 1 ở mức **gợi ý** (quyết định 15/12): luật UTQ-01 báo nhầm 51/153 trên mẫu gốc và **chưa rõ khả năng bắt trên dữ liệu mới** (mục 6.1.6). Cổng 2–4: cảnh báo.
+- **Ngưỡng:** P1 muốn **chặn** khi đặc tả chưa rõ hoặc có thể sai, chỉ **cảnh báo** khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1]. Nhóm giữ cổng 1 ở mức **gợi ý** (quyết định 15/12): luật UTQ-01 báo nhầm 51/153 trên mẫu gốc; đo lại 109 ca sinh lại của hai feature cũ bắt 108/109, nhưng **trên feature khác chưa đo** (mục 6.1.6). Cổng 2–4: cảnh báo.
 - **Điều kiện đưa vào quy trình:** khách hàng đồng ý dùng quy trình mới [B §5].
 
 Nguồn: `work/WS4-hao/khao_sat/to_be.md`, `ch1.md` (1.5); hình: `bao_cao/hinh/to_be.tikz`. Số 51/153: `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md` (chương 6.1.6).

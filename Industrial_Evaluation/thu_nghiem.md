@@ -18,7 +18,8 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã du
 
 - **Làm gì:** luật gợi ý trong báo cáo chất lượng của công cụ, đánh dấu ca UT không kiểm được điều kịch bản đòi. Mã luật nằm trên một nhánh của repo công cụ, commit `eeb6b36` (15/12/2026), trong một PR gửi bộ phận xem xét.
 - **Kết quả trên 415 ca đã gán nhãn:** luật báo 153 ca, bắt được 102/107 ca không kiểm được; 51/153 cảnh báo là báo nhầm. Luật được chọn sau khi xem nhãn.
-- **Đo ngoài mẫu (17/12/2026):** 50 ca chọn trước bằng seed cố định, nhãn commit trước khi chạy luật. Mẫu không có ca nào không kiểm được, nên chưa biết luật bắt được bao nhiêu trên dữ liệu mới; luật báo 1/50 ca và ca đó là báo nhầm.
+- **Đo ngoài mẫu (17/12/2026):** 50 ca chọn trước bằng seed cố định, nhãn commit trước khi chạy luật. Mẫu không có ca nào không kiểm được, nên chưa biết luật bắt được bao nhiêu trên feature khác; luật báo 1/50 ca và ca đó là báo nhầm.
+- **Đo lại trên 109 ca sinh lại (20/12/2026):** đặc tả UT sinh lại trong lượt xác nhận cho đúng hai feature mà luật đã bắt trên 415 ca; lấy hết 109 ca, nhãn commit trước khi chạy luật. Cả 109 ca đều không kiểm được; luật bắt 108/109. Vì mẫu không có ca nào kiểm được, phép đo này không cho biết tỷ lệ báo nhầm, và không nói gì về feature khác. Nguồn: [`paths_109/ket_qua.md`](../work/WS3-thuyanh/utq01/paths_109/ket_qua.md).
 - **Nguồn:** [`ch6.md`](../work/WS3-thuyanh/bao_cao/ch6.md) mục 6.1.6; [`cong1-cong-cu/README.md`](../work/WS1-hoang/cong1-cong-cu/README.md) (tình trạng PR ở repo công cụ).
 
 ## 4. Người của bộ phận tự chạy lại CLI (16/12/2026; báo cáo mục 6.2, 6.4)

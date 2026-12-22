@@ -41,6 +41,8 @@ SO = [
      "work/WS3-thuyanh/bao_cao/ch6.md", r"102/153 \(66,7%\): 51 ca bị báo"),
     ("UTQ-01 ngoài mẫu: 1/50", "thu_nghiem.md", "luật báo 1/50 ca và ca đó là báo nhầm",
      "work/WS3-thuyanh/bao_cao/ch6.md", r"Luật báo 1/50 ca, và ca đó là báo nhầm"),
+    ("UTQ-01 đo lại: 108/109", "thu_nghiem.md", "luật bắt 108/109",
+     "work/WS3-thuyanh/utq01/paths_109/ket_qua.md", r"Bắt được: 108/109"),
     ("Replay: cohort 38", "thu_nghiem.md", "38 instance của lượt xác nhận",
      "work/WS6-viet/gates_offline/replay_p1/summary.json", r'"cohort": ?38'),
     ("Replay: G2 2, G4 15 khớp", "thu_nghiem.md", "cổng 2 là 2/38 và cổng 4 là 15/38",

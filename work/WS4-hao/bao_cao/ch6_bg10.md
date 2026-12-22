@@ -1,6 +1,6 @@
 # Chương 6 (mục 6.4): đánh giá của người dùng bộ phận trên benchmark công khai
 
-Người viết: Đoàn Chính Hào · Khung 14/12/2026, đánh số mục theo thứ tự ghép và điền mục 6.4.2 ngày 15/12/2026; điền mục 6.4.3 và 6.4.5 từ phiếu của P1 ngày 16/12/2026; 19/12/2026 viết lại mức triển khai theo biên bản ký 18/12, bỏ mã nội bộ và đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) theo #54; 20/12/2026 sửa tên nhóm N2 theo soát chéo (#54) · Loại bằng chứng: **mô tả**. Không có số tự tính (mục "Nguồn số" cuối tệp). · AI (Claude Code) dựng khung từ `work/WS1-hoang/bg10/quyet_dinh.md` mục 4 và `../pilot/README.md`, soạn 6.4.3 và 6.4.5 từ phiếu theo các điểm Hoàng nêu ở #54 (16/12), soạn bản sửa 19/12; Hào duyệt.
+Người viết: Đoàn Chính Hào · Khung 14/12/2026, đánh số mục theo thứ tự ghép và điền mục 6.4.2 ngày 15/12/2026; điền mục 6.4.3 và 6.4.5 từ phiếu của P1 ngày 16/12/2026; 19/12/2026 viết lại mức triển khai theo biên bản ký 18/12, bỏ mã nội bộ và đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) theo #54; 20/12/2026 sửa tên nhóm N2 theo soát chéo (#54); 22/12/2026 cập nhật câu UTQ-01 theo phép đo lại 109 ca · Loại bằng chứng: **mô tả**. Không có số tự tính (mục "Nguồn số" cuối tệp). · AI (Claude Code) dựng khung từ `work/WS1-hoang/bg10/quyet_dinh.md` mục 4 và `../pilot/README.md`, soạn 6.4.3 và 6.4.5 từ phiếu theo các điểm Hoàng nêu ở #54 (16/12), soạn bản sửa 19/12; Hào duyệt.
 
 ## 6.4.1 Mục đích và cách làm
 
@@ -36,7 +36,7 @@ P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem g�
 **Câu hỏi mở** (chép nguyên văn):
 
 - **M1. Giữ, bỏ cổng nào?** "Giữ cả 4 cổng vì mỗi cổng có một tác dụng riêng." Đây là ý kiến của P1. Lượt xác nhận và gói chỉ đo cổng 2 và cổng 4, nên câu này không phải bằng chứng cho cổng 1 và cổng 3.
-- **M2. Khi nào chặn, khi nào cảnh báo?** "Khi nào nó gây thay đổi đến spec, source of truth thì cần human in the loop cho các critical decision." Câu này khớp trả lời ngày 14/12 [B §8 câu 1]: khi đụng tới đặc tả hay nguồn chuẩn thì chặn và cần người duyệt. P1 không nêu ngưỡng cho từng cổng. Nhóm vẫn giữ cổng 1 ở mức gợi ý, vì luật kiểm đặc tả báo nhầm khoảng một phần ba số cảnh báo trên mẫu gốc, và lần đo trên 50 ca ngoài mẫu chưa cho biết luật bắt được bao nhiêu ca không kiểm được trên dữ liệu mới (mục 6.1.6, mục 1.5).
+- **M2. Khi nào chặn, khi nào cảnh báo?** "Khi nào nó gây thay đổi đến spec, source of truth thì cần human in the loop cho các critical decision." Câu này khớp trả lời ngày 14/12 [B §8 câu 1]: khi đụng tới đặc tả hay nguồn chuẩn thì chặn và cần người duyệt. P1 không nêu ngưỡng cho từng cổng. Nhóm vẫn giữ cổng 1 ở mức gợi ý, vì luật kiểm đặc tả báo nhầm khoảng một phần ba số cảnh báo trên mẫu gốc, và khả năng bắt của luật trên feature khác chưa đo được: đo lại trên 109 ca sinh lại của hai feature đã dùng khi chọn luật thì bắt 108/109, còn 50 ca ngoài mẫu không có ca nào không kiểm được (mục 6.1.6, mục 1.5).
 - **M3. Còn thiếu gì để dùng thật?** "Cần có dự án sẵn sàng sử dụng quy trình AI để đưa toàn bộ vào thực tiễn."
 
 **Đặt ý kiến cạnh số đo.**
@@ -71,4 +71,4 @@ Không có số tự tính. Số và câu chép từ các nguồn dưới; đư�
 | L1–L4, lý do, M1–M3, đồng ý ẩn danh | `work/WS1-hoang/bg10/phieu_p1.md` |
 | P1 chạy lại CLI ngoại tuyến, khớp số tham chiếu | mục 6.2 của Việt; `work/WS6-viet/gates_offline/replay_p1/summary.json` |
 | Biên bản ký 18/12, mức áp dụng và phạm vi | `Confirmation/README.md`; mục 8.5 (`work/WS1-hoang/bao_cao/ch8.md`) |
-| Một phần ba báo nhầm (51/153), 50 ca ngoài mẫu | mục 6.1.6 (`work/WS3-thuyanh/bao_cao/ch6.md`) |
+| Một phần ba báo nhầm (51/153), 50 ca ngoài mẫu, 108/109 ca sinh lại | mục 6.1.6 (`work/WS3-thuyanh/bao_cao/ch6.md`) |
