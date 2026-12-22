@@ -1,6 +1,6 @@
 # Kiểm kỹ thuật và re-audit V1.0 — 17/12/2026
 
-ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Cập nhật 22/12/2026: xác nhận cá nhân có ngày của Việt về việc tự đọc mã và chạy lại kiểm thử vẫn chưa được ghi nhận; xem mục kiểm kỹ thuật bổ sung bên dưới. Không phải test trên máy Việt hoặc máy doanh nghiệp.
+ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Cập nhật 22/12/2026: Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); chưa ghi nhận xác nhận của Việt về việc tự đọc mã. Xem mục xác nhận cá nhân bên dưới. Không phải test trên máy Việt hoặc máy doanh nghiệp.
 
 - `python -B -m unittest -v test_gates test_behave_adapter`: **51/51 PASS** (15 test gốc v0.3, 36 test adapter, gồm 20 regression mới). Log `test_run.txt`.
 - `python -B run_demo.py --out <new-dir>`: **3/3 PASS**; tất cả dùng Behave thật, không mock verdict. Cùng kết quả trước audit.
@@ -52,4 +52,22 @@ ChatGPT chạy trong môi trường thử riêng Linux, Python 3.12.16, venv m�
 - Chạy nguyên khối lệnh đầu vào mới trong [ACCEPTANCE.md](ACCEPTANCE.md) tại ngưỡng 5: G2 pass, G4 no_warning, `strict-boundary: killed`, exit 0.
 - Chưa chạy lại bảng số bằng `make_tables.sh` trong lượt này (cần toàn bộ checkout; bước 5 của kịch bản dùng lệnh của Duy). Không chạy model/benchmark, không sửa code/thực nghiệm. Biên bản máy sạch của Thuỳ Anh ngày 20/12 ở [work/WS3-thuyanh/may_sach/README.md](../work/WS3-thuyanh/may_sach/README.md), không thay cho xác nhận cá nhân của Việt.
 
-**Xác nhận cá nhân:** chờ Việt tự đọc mã, chạy bộ test và ba kịch bản, gửi ngày/HEAD/phiên bản Python và stdout thực tế; ghi rõ phần chưa làm hoặc chưa đạt. Không sử dụng log ChatGPT hoặc log của người khác làm bằng chứng Việt tự chạy.
+## Xác nhận cá nhân của Việt — 22/12/2026
+
+Việt trực tiếp gửi log chạy ngày 22/12/2026 từ HEAD `02a8e887` (nhánh PR #177), Python 3.12.16. Đây là lượt kiểm trên máy Việt, tách khỏi lượt kiểm của ChatGPT và Thuỳ Anh ở trên. Theo stdout Việt cung cấp:
+
+- `python -B -m unittest -v test_gates test_behave_adapter`: **Ran 52 tests in 16.337s — OK**; 52 ca đều `ok`, không skip.
+- `python -B Code/run_demo.py --out <thư mục mới>`: **3/3 PASS**.
+
+```text
+G2=pass G4=warning outcomes={'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: normal
+G2=pass G4=no_warning outcomes={'discount-small': 'killed', 'threshold-strict': 'killed'}
+PASS: boundary
+G2=pass G4=inconclusive outcomes={'runtime-error': 'unknown', 'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: unknown
+```
+
+Chưa có log cá nhân cho ví dụ phí hai mức bổ sung hoặc `make_tables.sh` trong lượt này; hai mục đó là phần nghiệm thu/kiểm chứng riêng, không lấy kết quả ChatGPT thay log Việt.
+
+**Tự đọc mã:** chưa ghi nhận xác nhận cá nhân của Việt; không suy ra việc đọc/hiểu mã chỉ từ log chạy kiểm thử.
