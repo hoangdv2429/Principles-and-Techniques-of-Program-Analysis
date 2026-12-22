@@ -1,6 +1,6 @@
 # Verification gates V1.0 — WS6
 
-Trần Tuấn Việt · 17/12/2026 (cập nhật sau audit). ChatGPT hỗ trợ chép CLI, thiết kế adapter Behave, dự án mẫu, test, tài liệu, sơ đồ và chạy kiểm; Việt cần đọc, kiểm và xác nhận trước khi nghiệm thu. Công cụ nghiên cứu, không phải bản triển khai đã được doanh nghiệp chứng nhận.
+Trần Tuấn Việt · 17/12/2026 (cập nhật sau audit). ChatGPT hỗ trợ chép CLI, thiết kế adapter Behave, dự án mẫu, test, tài liệu, sơ đồ và chạy kiểm; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại trên bản sao mã V1.0 (xem [validation](validation.md)); ngày 22/12/2026 Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); Việt xác nhận đã tự đọc lại và nắm được mã CLI, adapter Behave và các giới hạn của công cụ ngày 22/12/2026. Công cụ nghiên cứu, không phải bản triển khai đã được doanh nghiệp chứng nhận.
 
 Theo kế hoạch [#132](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/132) và [phân công #54 ngày 17/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/54#issuecomment-7800756342). Bản này **chép nguyên byte** `gates.py` và hai cấu hình từ `work/WS6-viet/gates/` v0.3 (#108). Blob Git của CLI gốc: `1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`. Không thay đổi v0.3, replay, kết quả BG-09, dữ liệu hoặc giao thức; không chạy model hay benchmark.
 
@@ -32,7 +32,7 @@ python -B -m unittest -v test_gates test_behave_adapter
 python -B run_demo.py --out /tmp/ws6-v1-demo
 ```
 
-Trên Windows kích hoạt venv hoặc gọi trực tiếp `.venv\Scripts\python.exe`; chọn đường dẫn đầu ra mới, ngoài đầu vào. Xem [USAGE](../USAGE.md) để chạy từng kịch bản, manifest, kết quả mong đợi và giới hạn. Cách cài/Dockerfile chính thức do Lưu chuẩn bị riêng.
+Trên Windows kích hoạt venv hoặc gọi trực tiếp `.venv\Scripts\python.exe`; chọn đường dẫn đầu ra mới, ngoài đầu vào. Xem [USAGE](../USAGE.md) để chạy từng kịch bản, manifest, kết quả mong đợi và giới hạn; [kịch bản nghiệm thu trực tiếp](ACCEPTANCE.md) cho buổi bảo vệ 26/12. Cách cài/Dockerfile chính thức do Lưu chuẩn bị riêng.
 
 ## Kiến trúc
 
