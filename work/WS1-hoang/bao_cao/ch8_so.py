@@ -7,6 +7,7 @@ Tính trực tiếp từ dữ liệu gốc trong repo (chỉ đọc):
   - BG-09: chạy lại work/WS6-viet/xac_nhan/analyze_final.py (của Việt, chỉ in JSON); token từ model_cost_observed.csv
   - Hai lần sinh (#102): work/WS1-hoang/bg09-best2/ket_qua.json, kiểm bằng tinh.py --check
   - BG-10 (#113): work/WS1-hoang/bg10/phieu_p1.md; CLI v0.3 (#111): work/WS6-viet/gates_offline/replay_result/summary.json
+  - UTQ-01 đo lại trên 109 ca (#166): work/WS3-thuyanh/utq01/paths_109/ket_qua.md (chay_luat.py của Thuỳ Anh sinh)
   - CLI do P1 chạy lại (tin 3, d9d6dcc): work/WS6-viet/gates_offline/replay_p1/summary.json
 Chạy lại script của chính Hoàng (y1-mo-rong/tinh.py, tinh_m2.py; y-kien-1-2/tinh_y_kien_2.py) trong bản sao
 tạm, rồi đọc file kết quả các script đó sinh ra; không ghi vào thư mục gốc.
@@ -207,6 +208,8 @@ def bg09():
         return dict(n=rp["cohort"], g2=rp["replay"]["G2"], g4=rp["replay"]["G4"], python=rp["python"],
                     khop=rp["replay"] == rp["reference"] and not (rp["g2_mismatch"] or rp["g4_mismatch"]
                                                                   or rp["g4_inconclusive"]))
+    kq = (ROOT / "work/WS3-thuyanh/utq01/paths_109/ket_qua.md").read_text(encoding="utf-8")
+    o["utq109"] = re.search(r"^- Bắt được: (\d+)/(\d+) ca", kq, re.M).groups()  # dòng đầu: gộp hai feature
     o["cli"] = replay("replay_result")  # Việt chạy (#111)
     o["cli_p1"] = replay("replay_p1")   # P1 chạy theo tin 3 (d9d6dcc, nhật ký work/WS1-hoang/bg10/thu_p1.md)
     return o
@@ -329,6 +332,8 @@ def render():
           "## RQ4 · BG-10 (phiếu P1, `work/WS1-hoang/bg10/phieu_p1.md`)", "",
           "- Likert: " + ", ".join(f"{k} = {v}" for k, v in sorted(g["likert"].items())),
           f"- Đồng ý dùng ẩn danh: {'có' if g['dong_y'] else 'KHÔNG'}", "",
+          "## 8.4 · Luật UTQ-01 đo lại trên đặc tả sinh lại của hai feature `*_paths` (`paths_109/ket_qua.md`)", "",
+          f"- Bắt được: {g['utq109'][0]}/{g['utq109'][1]} ca không kiểm được, trên {g['utq109'][1]} ca", "",
           "## Gói tối thiểu bộ kiểm chứng (CLI v0.3, chạy lại ngoại tuyến, `replay_result/summary.json`)", "",
           f"- Cảnh báo tĩnh cổng 2: {g['cli']['g2']}/{g['cli']['n']}; cảnh báo cổng 4: {g['cli']['g4']}/{g['cli']['n']}; "
           f"khớp số tham chiếu BG-09, không ID lệch: {'có' if g['cli']['khop'] else 'KHÔNG'}", "",

@@ -1,6 +1,6 @@
 # Chương 8. Kết luận
 
-> **Ghi chú khi ghép (xoá khi ghép):** bản 16/12/2026, có đủ BG-09 và BG-10. Mọi số trong chương này do `ch8_so.py` sinh (bảng ở `ch8_so.md`). Script đọc thêm `work/WS1-hoang/bg09-best2/` và `work/WS1-hoang/bg10/phieu_p1.md` (đã có trên `main`).
+> **Ghi chú khi ghép (xoá khi ghép):** bản 16/12/2026, có đủ BG-09 và BG-10; 22/12/2026 cập nhật câu UTQ-01 ở mục 8.4 theo phép đo lại 109 ca (#166). Mọi số trong chương này do `ch8_so.py` sinh (bảng ở `ch8_so.md`). Script đọc thêm `work/WS1-hoang/bg09-best2/` và `work/WS1-hoang/bg10/phieu_p1.md` (đã có trên `main`).
 
 Đề tài hỏi một câu thực tế: agent LLM chuyển yêu cầu và đặc tả UT thành test chạy được thì test đó có bắt được lỗi không, và công ty cần gì để tin nó. Mỗi câu trả lời dưới đây ghi loại bằng chứng: *theo giao thức* (phép phân tích ghi trước khi có số), *mô tả*, hay *sau khi xem số*.
 
@@ -72,7 +72,7 @@ Chi tiết threats to validity ở chương 7.
 - **Nhãn nghiệp vụ cho cảnh báo cổng 4.** Người hiểu kịch bản gán nhãn cảnh báo đúng hay sai theo hợp đồng, để đo tỷ lệ cảnh báo sai mà benchmark không đo được.
 - **Lưu test theo phiên bản cho cổng 3.** Giữ ảnh chụp (snapshot) test qua từng phiên bản để phát hiện assertion bị chỉnh theo code giữa hai phiên bản, rồi đưa cho người review.
 - **Giảm chi phí token.** Dùng lại fixture và bộ test đã lưu, để agent chỉ sửa hoặc thêm phần cần thay vì sinh lại toàn bộ. Lấy số token của lượt xác nhận làm mốc so sánh, và kiểm rằng khả năng bắt lỗi không giảm.
-- **Đo khả năng bắt của luật UTQ-01 trên dữ liệu mới.** Lần đo đầu trên 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được, nên chưa trả lời được câu này (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
+- **Đo khả năng bắt của luật UTQ-01 trên feature khác.** Đo lại trên 109 ca đặc tả sinh lại của đúng hai feature đã dùng khi chọn luật (20/12), luật bắt 108/109 ca. Trên feature khác thì chưa đo được: 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
 - **Thử trên module thật của bộ phận** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
 
 ## 8.5. Đóng góp đã chuyển cho bộ phận và biên bản ghi nhận

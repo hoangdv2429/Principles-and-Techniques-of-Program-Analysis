@@ -1,6 +1,6 @@
 # Hỏi–đáp: các câu hỏi của đánh giá lần 2 và hai câu nhóm tự thêm
 
-Người làm: Đỗ Việt Hoàng · 15/12/2026, cập nhật 16/12/2026 theo `main` `d9d6dcc`. AI máy chính (Claude Code) soạn nháp từ repo; Hoàng duyệt. Mỗi câu gồm trả lời, căn cứ và giới hạn. Mọi số trích từ script đã có trên `main`; chỗ còn chờ số ghi trong ngoặc vuông.
+Người làm: Đỗ Việt Hoàng · 15/12/2026, cập nhật 16/12/2026 theo `main` `d9d6dcc`; 22/12/2026 thêm phép đo lại 109 ca ở câu 6. AI máy chính (Claude Code) soạn nháp từ repo; Hoàng duyệt. Mỗi câu gồm trả lời, căn cứ và giới hạn. Mọi số trích từ script đã có trên `main`; chỗ còn chờ số ghi trong ngoặc vuông.
 
 ---
 
@@ -55,9 +55,14 @@ Vậy trên mẫu này, chỉ sinh thêm một lần không bù được phần 
 ## Câu 6. UTQ-01 báo nhầm 51/153. Người review còn đọc cảnh báo không? Đã đo trên dữ liệu chưa dùng chưa?
 
 **Trả lời.** Độ chính xác khoảng 2/3 (102/153), bắt 102/107 ca không kiểm được. Luật được chọn **sau khi xem nhãn**, nên đây là trần, không phải số xác nhận. Cả 102 ca bắt được đều nằm ở hai feature `*_paths` của algorand-sdk, cùng một kiểu lệch đối tượng; năm ca còn lại luật bỏ sót. Vì thế UTQ-01 chỉ ở mức **gợi ý**: không chặn, không gửi ngược cho người viết UT.
-Đã đo trên 50 ca chưa dùng (17/12): chọn mẫu trước, gán nhãn, rồi mới chạy luật. Mẫu không có ca nào không kiểm được, nên vẫn **chưa biết** luật bắt được bao nhiêu trên dữ liệu mới. Luật báo 1/50 ca, và ca đó là báo nhầm. Phép đo dùng bản viết lại của luật, không phải mã của công cụ.
+Đã đo hai lần trên dữ liệu chưa dùng, lần nào cũng commit nhãn trước rồi mới chạy luật:
 
-**Căn cứ.** `work/WS3-thuyanh/utq01/utq01_doi_chieu.md`; `work/WS3-thuyanh/utq01/ngoai_mau/ket_qua.md` (#138); `work/WS1-hoang/cong1-cong-cu/README.md`; spec 45 mục 6 (PR #84 trên repo công cụ, đang chờ review).
+- **50 ca của 7 feature khác (17/12):** mẫu không có ca nào không kiểm được, nên **chưa biết** luật bắt được bao nhiêu trên feature khác. Luật báo 1/50 ca, và ca đó là báo nhầm.
+- **109 ca đặc tả sinh lại của đúng hai feature `*_paths` (20/12):** luật bắt 108/109. Cả 109 ca đều không kiểm được, nên phép đo này không cho biết tỷ lệ báo nhầm, và không nói gì về feature khác.
+
+Cả hai phép đo dùng bản viết lại của luật, không phải mã của công cụ.
+
+**Căn cứ.** `work/WS3-thuyanh/utq01/utq01_doi_chieu.md`; `work/WS3-thuyanh/utq01/ngoai_mau/ket_qua.md` (#138); `work/WS3-thuyanh/utq01/paths_109/ket_qua.md` (#166); `work/WS1-hoang/cong1-cong-cu/README.md`; spec 45 mục 6 (PR #84 trên repo công cụ, đang chờ review).
 
 ## Câu 7. Ai trong nhóm chạy lại BG-09 được mà không cần máy chính của Hoàng?
 

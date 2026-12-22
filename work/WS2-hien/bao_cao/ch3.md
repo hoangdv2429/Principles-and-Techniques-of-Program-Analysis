@@ -1,6 +1,6 @@
 # Chương 3. Câu hỏi nghiên cứu, triết lý và đóng góp
 
-Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 15/12/2026; 18/12/2026 · Trạng thái: đã duyệt phần 3.2 ngày 18/12/2026; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
+Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 15/12/2026; 18/12/2026 · 22/12/2026: Hoàng thêm đoạn "Liên hệ với học phần IT5440" ở đầu mục 3.2 (AI soạn nháp, theo phần chuyển việc 20/12) · Trạng thái: đã duyệt phần 3.2 ngày 18/12/2026; 3.1 và 3.3 do Duy viết, để trống có ghi chú.
 
 ## 3.1. Bốn câu hỏi nghiên cứu
 
@@ -9,6 +9,15 @@ Người viết phần 3.2: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cậ
 ## 3.2. Triết lý và phương pháp luận
 
 Phần đánh giá (RQ1–RQ3) tuân theo lập trường hậu thực chứng: kết quả đo được nhưng luôn có sai số. Phần thiết kế (RQ4) tuân theo Design Science Research. Ở cả hai phần, mỗi kết luận đều phải chỉ rõ điều kiện nào sẽ bác bỏ nó.
+
+**Liên hệ với học phần IT5440.** Các phép đo của đề tài dựa trên bốn khái niệm ở Chương 9 (kiểm thử) của học phần:
+
+- **Oracle** (mục 9.8 của học phần) quyết định một kết quả là đúng hay sai. Với test sinh từ yêu cầu, giá trị mong đợi phải lấy từ yêu cầu, không lấy từ mã nguồn. RQ1 dựa vào đó để tách lỗi ở khâu oracle khỏi lỗi ở khâu nối; RQ2 xét agent có chép lỗi của mã nguồn vào giá trị mong đợi hay không.
+- **Độ bao phủ** (mục 9.3–9.4) đo phần mã được chạy qua, chưa phải phần mã được kiểm. Vì vậy RQ3 không coi độ phủ là bằng chứng test tốt, mà đo xem độ phủ so với test tham chiếu dự báo khả năng bắt lỗi tới đâu.
+- **Kiểm thử đột biến** (mục 9.5) cấy lỗi nhỏ vào mã nguồn rồi xem test có phát hiện được không. Đây là nền của KillComplete, dùng ở RQ2, RQ3 và RQ4, và của cổng 4 trong bộ kiểm chứng.
+- **Độ đầy đủ** (mục 9.10) hỏi một bộ test tốt tới đâu và đo bằng thước nào. RQ3 đặt Pass và độ phủ cạnh KillComplete trên cùng các test đã đạt để trả lời.
+
+Điểm chung của bốn khái niệm là test chạy đạt và phủ nhiều mã vẫn chưa đủ; phải đo khả năng bắt lỗi. Phần còn lại của mục 3.2 trình bày cách đề tài rút kết luận từ các phép đo này.
 
 ### 3.2.1. Hậu thực chứng: đo được, nhưng có sai số
 
