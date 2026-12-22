@@ -4,7 +4,7 @@ Dành cho phiên Claude Code chạy trong WSL của anh Hoàng Đỗ. Đọc h�
 
 ## 1. Bối cảnh (ngắn)
 
-- Môn IT5440 "Nguyên lý và kỹ thuật phân tích chương trình" (HUST). Đề tài 1TT, chương 09 (kiểm thử), hướng "đánh giá triển khai thực tế", công ty Z = FPT Software/JES. Nhóm 7 người, mục tiêu điểm A.
+- Môn IT5440 "Nguyên lý và kỹ thuật phân tích chương trình" (HUST). Đề tài 1TT, chương 09 (kiểm thử), hướng "đánh giá triển khai thực tế", công ty Z. Nhóm 7 người, mục tiêu điểm A.
 - Điểm A cần báo cáo ở mức có thể nộp arXiv và xác nhận của công ty Z.
 - Mốc: M1 18–19/11 (xong ≥2/4 nội dung), M2 25–26/11 (≥3/4), hoàn thành và bảo vệ trong tháng 12/2026. Ngày nộp chính xác chưa có, phải hỏi giảng viên.
 - Hôm nay là 17/11/2026. Phần máy móc là đường găng của M1.

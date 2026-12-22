@@ -10,7 +10,7 @@ Em là Duy. Nhóm đặt bốn câu hỏi trên cùng một thang: một test do
 
 ### Slide 2 · Thiết kế · 60 giây
 
-Mỗi thí nghiệm chỉ đổi một biến so với đối chứng: thấy code hay không, có chỉ dẫn hay không, có đặc tả UT hay không, có qua cổng hay không. Đơn vị là instance, ghép cặp giữa hai nhánh, và cụm là file feature vì các scenario cùng file không độc lập. Mỗi kết quả mang một trong ba nhãn: theo giao thức, nghĩa là phép thử viết và commit trước khi sinh; mô tả, nghĩa là chỉ đếm; và sau khi xem số, chỉ là gợi ý. Model không tất định, nên nhóm chạy lặp: hai lượt cùng nhánh đã khác nhau ở 12 đến 19 instance theo KC. Vì vậy không đọc chênh lệch ở từng instance từ một lượt.
+Mỗi thí nghiệm đổi một điều kiện so với đối chứng: ở E1 là thấy code và chạy được test hay không; rồi có chỉ dẫn hay không, có đặc tả UT hay không, có qua cổng hay không. Đơn vị là instance, ghép cặp giữa hai nhánh, và cụm là file feature vì các scenario cùng file không độc lập. Mỗi kết quả mang một trong ba nhãn: theo giao thức, nghĩa là phép thử viết và commit trước khi sinh; mô tả, nghĩa là chỉ đếm; và sau khi xem số, chỉ là gợi ý. Model không tất định, nên nhóm chạy lặp: hai lượt cùng nhánh đã khác nhau ở 12 đến 19 instance theo KC. Vì vậy không đọc chênh lệch ở từng instance từ một lượt.
 
 *Chuyển ý:* Vậy một test đã đạt thì tin được tới đâu?
 

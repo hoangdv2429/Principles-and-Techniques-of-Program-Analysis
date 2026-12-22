@@ -5,13 +5,13 @@ Thang kết quả của một test do agent sinh: đặc tả → sinh → biên
 | RQ | Hỏi gì trên thang | Đóng góp | Loại bằng chứng của số chính |
 |---|---|---|---|
 | RQ1 | test hỏng ở khâu nào | **C2** nhãn benchmark che khâu thất bại thật: 73/73 lượt trượt mang nhãn `assertion_failure`, 72/73 thật ra hỏng ở khâu gọi API/framework | *mô tả* |
-| RQ2 | thấy code, chỉ dẫn "kịch bản là chuẩn" đổi gì | **C1** thấy code giúp chủ yếu qua chạy được test: Pass 158→173 và 159→171 /180 (p < 0,001); KC từng lượt chưa đạt p < 0,05 · **C3** bắt lỗi cài 245→280 /320 (+10,9 điểm), đi kèm trượt trên code đúng 20→25 /320 | *theo giao thức* |
+| RQ2 | thấy code, chỉ dẫn "kịch bản là chuẩn" đổi gì | **C1** thấy code và chạy được test làm Pass tăng; chưa tách được hai yếu tố: Pass 158→173 và 159→171 /180 (p < 0,001); KC từng lượt chưa đạt p < 0,05 · **C3** bắt lỗi cài 245→280 /320 (+10,9 điểm), đi kèm trượt trên code đúng 20→25 /320 | *theo giao thức* |
 | RQ3 | Pass có đủ để tin test bắt lỗi | Pass ≠ KC (slide 3) | *mô tả* |
 | RQ4 | đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng | **C4** A+ so với A: chưa phát hiện khác biệt vượt mức dao động · quy trình G2/G4 kèm sửa: KC_ngoài 15→24 /38 (phần của Việt) | A+: *sau khi xem số*; BG-09: *theo giao thức* |
 
 Nguồn: `work/WS7-duy/bao_cao/ch3_1_3_3.md`; số do `dong_gop_so.py --check` và `bg09/kiem_chung.py` sinh.
 
-# Slide 2 – Thiết kế: mỗi thí nghiệm đổi một biến, mỗi số có nhãn bằng chứng
+# Slide 2 – Thiết kế: mỗi thí nghiệm đổi một điều kiện, mỗi số có nhãn bằng chứng
 
 | Thí nghiệm | So sánh | Mẫu | Phép chính |
 |---|---|---|---|

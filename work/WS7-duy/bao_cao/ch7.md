@@ -6,7 +6,7 @@ Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp, 
 
 ## 7.1. Các kết quả nói gì khi đặt cạnh nhau
 
-**Test hỏng chủ yếu ở khâu nối, không ở oracle (RQ1).** Nhãn của benchmark ghi cả 73/73 lượt trượt là `assertion_failure`. Đọc từng ca thì 72/73 hỏng ở khâu gọi API hoặc framework; chỉ 1 ca sai giá trị kỳ vọng (phạm vi E1 hai lượt và A+, *mô tả*). Ở 72 ca đó, bước trượt là bước gọi API, nên phép kiểm của bước đó chưa được chạy. Dữ liệu vì vậy không cho biết oracle mạnh hay yếu; nó chỉ cho thấy lỗi nối che mất phần kiểm.
+**Test hỏng chủ yếu ở khâu nối, không ở oracle (RQ1).** Nhãn của benchmark ghi cả 73/73 lượt trượt là `assertion_failure`. Đọc từng ca thì 72/73 hỏng ở khâu gọi API hoặc framework; chỉ 1 ca sai giá trị kỳ vọng (phạm vi E1 hai lượt và A+, *mô tả*). Ở phần lớn các ca đó, bước trượt là bước gọi API nên phép kiểm chưa được chạy (mục 5.1.4 ghi 8 ca đã tới bước kiểm nhưng vẫn hỏng do lỗi nối hoặc gọi trước). Dữ liệu vì vậy không cho biết oracle mạnh hay yếu; nó chỉ cho thấy lỗi nối che mất phần kiểm.
 
 **Thấy code và chạy được test làm test đạt nhiều hơn (RQ2, C1).** Cho agent thấy code và chạy được test làm Pass tăng rõ ở cả hai lượt E1 (158 → 173 và 159 → 171 trên 180, McNemar p < 0,001), còn KC tăng ít hơn: từng lượt chưa đạt p < 0,05 (p = 0,096 và 0,064). Khi gộp hai lượt, KC tăng 4,7 điểm, KTC 95% [+0,6; +9,0]; đây là phân tích phụ, không định trước. Nhánh thấy code nhưng không được chạy test gợi ý việc chạy test giải thích một phần mức tăng, chưa tách được hai yếu tố: cùng thấy code nhưng không chạy được test thì Pass bằng mức che code (1 lượt, chỉ python-docx, sơ bộ).
 
@@ -20,7 +20,7 @@ Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp, 
 
 ## 7.2. Bài học: nhóm tự sửa kết luận RQ1 của lần báo cáo 1
 
-Ở báo cáo tiến độ lần 1, nhóm đọc nhãn `outcome` của benchmark và kết luận test của agent "khó ở oracle", vì mọi lượt trượt đều mang nhãn `assertion_failure`. Ở lần 2, đọc từng ca thì thấy gần như mọi lượt trượt hỏng ở chỗ nối test vào framework hoặc API. Riêng python-docx, 98/105 lượt trượt là một kiểu lỗi nối `context.table` của behave. Kết luận RQ1 được đính chính công khai thành "hỏng ở khâu nối", với con số chính thức 72/73 lượt trượt.
+Ở báo cáo tiến độ lần 1, nhóm đọc nhãn `outcome` của benchmark và kết luận test của agent "khó ở oracle", vì mọi lượt trượt đều mang nhãn `assertion_failure`. Ở lần 2, đọc từng ca thì thấy gần như mọi lượt trượt hỏng ở chỗ nối test vào framework hoặc API. Trên tập quan sát rộng hơn (gồm bốn nhóm thí nghiệm, ngoài 73 ca chính thức), riêng python-docx có 98/105 lượt trượt là một kiểu lỗi nối `context.table` của behave. Kết luận RQ1 được đính chính công khai thành "hỏng ở khâu nối", với con số chính thức 72/73 lượt trượt.
 
 Bài học có ba ý:
 
