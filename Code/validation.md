@@ -1,6 +1,6 @@
 # Kiểm kỹ thuật và re-audit V1.0 — 17/12/2026
 
-ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Cập nhật 22/12/2026: Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); chưa ghi nhận xác nhận của Việt về việc tự đọc mã. Xem mục xác nhận cá nhân bên dưới. Không phải test trên máy Việt hoặc máy doanh nghiệp.
+ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Cập nhật 22/12/2026: Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); Việt xác nhận đã tự đọc lại và nắm được mã CLI, adapter Behave và các giới hạn của công cụ ngày 22/12/2026. Xem mục xác nhận cá nhân bên dưới. Lượt kiểm ban đầu của ChatGPT không phải test trên máy Việt hoặc máy doanh nghiệp.
 
 - `python -B -m unittest -v test_gates test_behave_adapter`: **51/51 PASS** (15 test gốc v0.3, 36 test adapter, gồm 20 regression mới). Log `test_run.txt`.
 - `python -B run_demo.py --out <new-dir>`: **3/3 PASS**; tất cả dùng Behave thật, không mock verdict. Cùng kết quả trước audit.
@@ -70,4 +70,4 @@ PASS: unknown
 
 Chưa có log cá nhân cho ví dụ phí hai mức bổ sung hoặc `make_tables.sh` trong lượt này; hai mục đó là phần nghiệm thu/kiểm chứng riêng, không lấy kết quả ChatGPT thay log Việt.
 
-**Tự đọc mã:** chưa ghi nhận xác nhận cá nhân của Việt; không suy ra việc đọc/hiểu mã chỉ từ log chạy kiểm thử.
+**Tự đọc mã:** Việt xác nhận ngày 22/12/2026 đã tự đọc lại và nắm được mã CLI, adapter Behave và các giới hạn của công cụ. ChatGPT hỗ trợ biên tập xác nhận dựa trên log và phản hồi Việt cung cấp.
