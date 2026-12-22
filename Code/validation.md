@@ -1,6 +1,6 @@
 # Kiểm kỹ thuật và re-audit V1.0 — 17/12/2026
 
-ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Việt/nhóm cần xác nhận trước khi nghiệm thu. Không phải test trên máy Việt hoặc máy doanh nghiệp.
+ChatGPT thực thi trên môi trường thử riêng Linux Python 3.12.16, venv với Behave 1.3.3 và dependency khóa trong requirements.txt. Cập nhật 22/12/2026: xác nhận cá nhân có ngày của Việt về việc tự đọc mã và chạy lại kiểm thử vẫn chưa được ghi nhận; xem mục kiểm kỹ thuật bổ sung bên dưới. Không phải test trên máy Việt hoặc máy doanh nghiệp.
 
 - `python -B -m unittest -v test_gates test_behave_adapter`: **51/51 PASS** (15 test gốc v0.3, 36 test adapter, gồm 20 regression mới). Log `test_run.txt`.
 - `python -B run_demo.py --out <new-dir>`: **3/3 PASS**; tất cả dùng Behave thật, không mock verdict. Cùng kết quả trước audit.
@@ -42,3 +42,14 @@ ChatGPT trên môi trường thử riêng Linux Python 3.12.16, cài đúng toà
 - Từ gốc repo mô phỏng, `python -B Code/run_demo.py --out <thư-mục-mới>`: 3/3 PASS.
 - Nhập lại receipt normal từ thư mục gốc: G2 pass, G4 warning, sample/outcomes và các trường summary khác khớp với bản chạy thực; chỉ `adapter` và `evidence` khác theo đúng nguồn bằng chứng (external receipt). Không chạy Behave khi nhập receipt.
 - Đây là kiểm kỹ thuật sau di chuyển, không thay nghiệm thu máy sạch của Thuỳ Anh. Không sửa dữ liệu, không chạy model hay chấm lại benchmark. Log bổ sung trong `test_run.txt`.
+
+## Kiểm kỹ thuật bổ sung để chuẩn bị nghiệm thu (22/12/2026)
+
+ChatGPT chạy trong môi trường thử riêng Linux, Python 3.12.16, venv mới với đúng dependency từ `Code/requirements.txt`. Bản sao 20 tệp mã/cấu hình/fixture khớp nội dung từ commit `568eea54`; không phải checkout đầy đủ của repo hay máy cá nhân Việt.
+
+- `python -B -m unittest -v test_gates test_behave_adapter` (trong `Code/`): **Ran 52 tests in 25.256s, OK**, exit 0; không skip.
+- `python -B Code/run_demo.py --out <thư mục mới>`: **3/3 PASS**, exit 0; G2 đều pass, G4 lần lượt warning/no_warning/inconclusive, outcomes khớp kỳ vọng của script.
+- Chạy nguyên khối lệnh đầu vào mới trong [ACCEPTANCE.md](ACCEPTANCE.md) tại ngưỡng 5: G2 pass, G4 no_warning, `strict-boundary: killed`, exit 0.
+- Chưa chạy lại bảng số bằng `make_tables.sh` trong lượt này (cần toàn bộ checkout; bước 5 của kịch bản dùng lệnh của Duy). Không chạy model/benchmark, không sửa code/thực nghiệm. Biên bản máy sạch của Thuỳ Anh ngày 20/12 ở [work/WS3-thuyanh/may_sach/README.md](../work/WS3-thuyanh/may_sach/README.md), không thay cho xác nhận cá nhân của Việt.
+
+**Xác nhận cá nhân:** chờ Việt tự đọc mã, chạy bộ test và ba kịch bản, gửi ngày/HEAD/phiên bản Python và stdout thực tế; ghi rõ phần chưa làm hoặc chưa đạt. Không sử dụng log ChatGPT hoặc log của người khác làm bằng chứng Việt tự chạy.
