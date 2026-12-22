@@ -1,10 +1,10 @@
 # Đóng góp thành viên (CRediT) và minh chứng commit
 
-Người gom: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 · Phạm vi: đủ **7/7 thành viên** nhóm M3, đề tài 1TT, môn IT5440.
+Người gom: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 (cập nhật 22/12/2026) · Phạm vi: đủ **7/7 thành viên** nhóm M3, đề tài 1TT, môn IT5440.
 
 Mỗi thành viên tự ghi nhận vai trò và bằng chứng trong tệp riêng của mình; toàn bộ công việc được đẩy bằng tài khoản cá nhân trên nhánh riêng (`ws<n>-<tên>`) và gộp vào `main` bằng merge commit để bảo toàn tác giả từng commit. Chi tiết sử dụng công cụ AI xem tại [`AI_USAGE.md`](AI_USAGE.md).
 
-> **Lưu ý về mã commit trên repo nộp:** các mã commit rút gọn dưới đây lấy từ lịch sử kho mã nhóm (tại mốc `2d7c0e1`). Trên kho mã nộp riêng tư đã lọc tệp nội bộ, mã commit mới tương ứng xem trong bảng đối chiếu mã commit cũ – mới, hoặc kiểm trực tiếp bằng `git shortlog -sne` và `git log -- <đường dẫn>`.
+> **Lưu ý về mã commit:** các mã commit rút gọn dưới đây lấy trực tiếp từ lịch sử kho mã này (đây cũng là kho mã dùng cho lần nộp 3 và bản cuối). Có thể kiểm trực tiếp đóng góp theo từng tác giả bằng `git shortlog -sne` và `git log -- <đường dẫn>`.
 
 ## 1. Ma trận đóng góp theo chuẩn CRediT
 
@@ -48,6 +48,7 @@ Mọi việc chuyển giao hoặc làm thay đều được ghi công khai trong
 - **Bản đối chiếu WS3 (02–03/12):** Hoàng dựng bản tạm `work/WS1-hoang/thay-thuyanh/` để kịp mốc 02/12; Thuỳ Anh hoàn thành bản chính thức tại `work/WS3-thuyanh/` (03/12), bản của Hoàng chỉ giữ để đối chiếu.
 - **Chuyển Hình AS-IS (11/12):** chuyển từ Hào sang Lưu (`work/WS5-luu/hien_trang/as_is.md`) do gần hạn; Hào đối chiếu lại với TO-BE và bảng mã hoá.
 - **Điều phối từ 08/12:** Lê Hoàng Duy nhận vai trò điều phối thay Hoàng; máy chính vẫn chạy phần chấm mutation, đóng gói lô và kiểm nhánh hỗ trợ.
+- **Chuyển phần việc còn lại trước hạn nộp lần 3 (20/12):** phần còn lại của Ngô Văn Tấn Lưu (`Report/`, `work/WS5-luu/bao_cao/latex/` dựng lại PDF và bản Word báo cáo) và của Nguyễn Thị Thu Hiền (`Research/`, cập nhật `REVIEW_RESPONSE.md`) được chuyển cho Đỗ Việt Hoàng và máy chính thực hiện để kịp mốc nộp, theo `BAN_GIAO.md` §9.2 và [`DECISIONS.md`](DECISIONS.md) (dòng ngày 20/12); các commit gốc của Lưu và Hiền vẫn được giữ nguyên.
 
 ## Phần dùng AI
 
