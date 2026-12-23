@@ -48,7 +48,7 @@ Mức "đã hoặc đang áp dụng" tính từ ngày 15/12/2026, khi kết qu�
 | Người dùng bộ phận đánh giá 16/12/2026 | `work/WS1-hoang/bg10/phieu_p1.md`; mục 6.4 (`work/WS4-hao/bao_cao/ch6_bg10.md`) |
 | Người của bộ phận tự chạy lại phần kiểm ngoại tuyến | `work/WS1-hoang/bg10/thu_p1.md`; `work/WS6-viet/gates_offline/replay_p1/summary.json` |
 | Lượt xác nhận: 15 lên 24 trên 38 ca, khoảng 63% token nhiều hơn | `work/WS6-viet/xac_nhan/ket_qua.md`; `work/WS1-hoang/bao_cao/ch8_so.md` |
-| Cổng 1 có mã trong công cụ, ở mức gợi ý | `work/WS1-hoang/cong1-cong-cu/README.md`; commit `eeb6b36` nằm ở repo công cụ (riêng tư của bộ phận) |
+| Cổng 1 có mã trong công cụ, ở mức gợi ý | `work/WS1-hoang/cong1-cong-cu/README.md`; commit `eeb6b36` nằm ở repo công cụ của bộ phận |
 
 ## Giới hạn
 

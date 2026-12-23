@@ -74,12 +74,12 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 
 ## 5. Trạng thái, giới hạn và hướng phát triển
 
-**Trạng thái (20/12/2026)**
+**Trạng thái (24/12/2026)**
 
 | Phần | Tình trạng |
 |---|---|
 | Thí nghiệm cho RQ1–RQ4 | Xong; mọi bảng số chạy lại được không cần AI |
-| Báo cáo tiểu luận, bài báo 12 trang, slide bảo vệ | Có bản đầy đủ; còn sửa theo góp ý của giảng viên. Chưa nộp bài báo ở đâu |
+| Báo cáo tiểu luận, bài báo 12 trang, slide bảo vệ | Có bản đầy đủ, đã sửa theo góp ý lần 3 của giảng viên. Chưa nộp bài báo ở đâu |
 | Công cụ V1.0 | Chạy được với Python và Behave: 58 test, 3 kịch bản mẫu. Chưa chạy thật với Java/Cucumber |
 | Ứng dụng tại bộ phận | Biên bản ký 18/12/2026. Cổng 1 có mã trên nhánh của công cụ BA, ở mức gợi ý; tới 18/12 chưa được gộp. Cổng 2–4 mới là đặc tả và đề xuất |
 
@@ -88,7 +88,7 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 - Một model và hai dự án mã nguồn mở. Mutant là lỗi cài tự động, chưa phải lỗi thật.
 - Chưa có số đo trên dự án thật của bộ phận, vì dữ liệu thuộc thoả thuận bảo mật. Phiếu đánh giá chỉ có một người chấm, cũng là người phát triển công cụ, nên chỉ là ý kiến ban đầu.
 - Kết quả 15 → 24/38 là của cả gói cổng 2, cổng 4, phản hồi và sửa, tốn thêm khoảng 63% token; chưa tách được phần của từng cổng.
-- 11 lượt trượt của lượt A+ thứ hai chưa phân loại, nên không nằm trong số 72/73 của RQ1.
+- 11 lượt trượt của lượt A+ thứ hai được phân loại sau (23/12), cả 11 cũng hỏng ở khâu gọi API; chúng nằm ngoài phạm vi đã chốt nên không tính vào 72/73 của RQ1.
 - V1.0 không phải môi trường cách ly: chỉ chạy với mã và test đáng tin.
 
 **Hướng phát triển:** lặp lại với model và dự án khác; tách phần đóng góp của từng cổng với cùng ngân sách token; dùng lại bộ test đã lưu để giảm token; thử trên một module thật của bộ phận khi có thoả thuận dữ liệu. Chi tiết: báo cáo mục 8.4 và [`Research/research_blueprint.md`](Research/research_blueprint.md).
