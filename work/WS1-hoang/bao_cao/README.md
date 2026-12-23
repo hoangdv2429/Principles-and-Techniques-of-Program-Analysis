@@ -1,6 +1,6 @@
 # Chương 8 · Kết luận (BG-11)
 
-- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4; tối 16/12 thêm mục 8.5, đóng góp đã chuyển cho bộ phận và biên bản ghi nhận); 18/12/2026 (mục 8.5 theo biên bản đã ký).
+- **Người làm:** Đỗ Việt Hoàng. **Ngày:** 13/12/2026 (nháp RQ1–RQ3); 16/12/2026 (thêm BG-09, BG-10, mục 8.2–8.4; tối 16/12 thêm mục 8.5, đóng góp đã chuyển cho bộ phận và biên bản ghi nhận); 18/12/2026 (mục 8.5 theo biên bản đã ký); 22/12/2026 (câu UTQ-01 ở mục 8.4, `ch8_so.py` đọc thêm phép đo 109 ca; Claude Code soạn).
 - **Tệp:** `ch8.md` (chương), `ch8_so.py` (sinh mọi số), `ch8_so.md` (bảng số do script ghi, không sửa tay).
 - **Trạng thái:** đủ bốn RQ, chờ Hoàng duyệt câu chữ. Script đọc `work/WS1-hoang/bg09-best2/` (#102) và `work/WS1-hoang/bg10/phieu_p1.md` (#113), cả hai đã gộp 16/12; thiếu thì script dừng và báo.
 

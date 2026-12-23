@@ -8,7 +8,7 @@ Danh mục nền gồm 29 tài liệu nhóm đã trích trong hai lần báo cá
 - **Tóm tắt từng bài và nguồn kiểm chứng:** [`work/WS2-hien/related_work.md`](../work/WS2-hien/related_work.md), [`work/WS2-hien/bg06_bai_moi.md`](../work/WS2-hien/bg06_bai_moi.md).
 - **Thông báo, hướng dẫn của giảng viên:** [`thong-bao/`](thong-bao/)
 
-Các PDF chỉ để nhóm và giảng viên đọc. Repo ở chế độ riêng tư, không công khai. Bản arXiv có thể khác bản đăng tạp chí; khi trích dẫn thì dùng thông tin của bản đăng (xem `references.bib`).
+Các PDF để nhóm và giảng viên đọc khi chấm bài; bản quyền thuộc tác giả và nhà xuất bản, cần dùng lại thì lấy từ nguồn gốc. Bản arXiv có thể khác bản đăng tạp chí; khi trích dẫn thì dùng thông tin của bản đăng (xem `references.bib`).
 
 ## Danh mục
 

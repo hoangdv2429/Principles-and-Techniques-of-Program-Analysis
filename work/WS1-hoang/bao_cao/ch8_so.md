@@ -76,6 +76,10 @@ Sinh bởi `ch8_so.py`. Không sửa tay.
 - Likert: L1 = 5, L2 = 5, L3 = 4, L4 = 5
 - Đồng ý dùng ẩn danh: có
 
+## 8.4 · Luật UTQ-01 đo lại trên đặc tả sinh lại của hai feature `*_paths` (`paths_109/ket_qua.md`)
+
+- Bắt được: 108/109 ca không kiểm được, trên 109 ca
+
 ## Gói tối thiểu bộ kiểm chứng (CLI v0.3, chạy lại ngoại tuyến, `replay_result/summary.json`)
 
 - Cảnh báo tĩnh cổng 2: 2/38; cảnh báo cổng 4: 15/38; khớp số tham chiếu BG-09, không ID lệch: có
