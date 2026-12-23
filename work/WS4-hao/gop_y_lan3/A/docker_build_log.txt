@@ -1,0 +1,45 @@
+BIÊN BẢN BUILD Dockerfile (rút gọn từ đầu ra thật) - 23/12/2026
+Máy: container đám mây của phiên Claude Code (Hào), Linux x86_64, Docker 29.9.3; KHÔNG phải máy của Lưu hay Hoàng.
+Mã: commit b2df69d; Dockerfile sha256 2dc7d518814c8f29bcf2cfac144794c1ab56abfbe4834d32039eee3bdaec7d01 (không sửa).
+Kho image trống trước khi build. Docker daemon do phiên này tự khởi động rồi tắt sau khi thử.
+
+--- Lần 1, 2026-12-23T00:03:45Z: THẤT BẠI
+$ docker build --network host --progress plain --no-cache -t gates-v1 -f Dockerfile Code
+[4/6] RUN pip install -r requirements.txt
+  SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] ... self-signed certificate in certificate chain'))
+  ERROR: No matching distribution found for behave==1.3.3
+mã thoát 1
+Nguyên nhân: mạng của máy này đi qua proxy có chứng chỉ riêng; image python:3.12-slim không biết chứng chỉ đó. Không phải lỗi của Dockerfile.
+
+--- Lần 2, 2026-12-23T00:04:09Z: ĐẠT, có khác INSTALL.md
+Tạo image nền tạm = python:3.12-slim + chứng chỉ của proxy + biến PIP_CERT, rồi thay image nền lúc build; Dockerfile giữ nguyên byte.
+$ docker build --network host --progress plain --no-cache --build-context docker.io/library/python:3.12-slim=docker-image://local/py312-ca -t gates-v1 -f Dockerfile Code
+[3/6] RUN pip install -r requirements.txt
+  Successfully installed behave-1.3.3 colorama-0.4.6 cucumber-expressions-20.2.0 cucumber-tag-expressions-11.2.0 parse-1.22.4 parse_type-0.6.6 six-1.17.0
+[4/6] COPY . .
+[5/6] RUN useradd --create-home runner && mkdir -p /work && chown runner /work
+naming to docker.io/library/gates-v1:latest done
+mã thoát 0
+
+--- Chạy image, 2026-12-23T00:04:18Z (hai lệnh đầu đúng INSTALL.md)
+$ docker run --rm --network none gates-v1
+G2=pass G4=warning outcomes={'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: normal
+G2=pass G4=no_warning outcomes={'discount-small': 'killed', 'threshold-strict': 'killed'}
+PASS: boundary
+G2=pass G4=inconclusive outcomes={'runtime-error': 'unknown', 'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: unknown
+mã thoát 0
+
+$ docker run --rm --network none gates-v1 python -B -m unittest test_gates test_behave_adapter
+Ran 52 tests in 68.466s
+OK (skipped=1)
+mã thoát 0
+
+$ docker run --rm --network none gates-v1 python -V
+Python 3.12.16
+
+Đầu vào riêng (mẫu boundary + environment.py rỗng), gắn thư mục như mục "Chạy trên đầu vào của mình" của INSTALL.md:
+G2=unknown G4=blocked_by_baseline outcomes={}
+"reason": "ValueError: environment hooks are not supported"
+mã thoát 0

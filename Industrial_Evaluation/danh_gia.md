@@ -1,11 +1,12 @@
 # Đánh giá của bộ phận
 
-Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ phiếu của P1, biên bản phỏng vấn và bản ẩn danh của biên bản ghi nhận; chép nguyên, không tính số mới. Báo cáo: mục 6.4 và 8.5.
+Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ phiếu của P1, biên bản phỏng vấn và bản ẩn danh của biên bản ghi nhận; chép nguyên, không tính số mới. Báo cáo: mục 6.4 và 8.5. · 23/12/2026 sửa theo góp ý lần 3 của thầy: gọi điểm phiếu là ý kiến ban đầu (AI soạn).
 
-## 1. Phiếu của người phát triển công cụ (P1, 16/12/2026)
+## 1. Phiếu của người phát triển công cụ (P1, 16/12/2026): ý kiến ban đầu
 
 - **Gói gửi P1:** số tổng hợp của lượt xác nhận, chép nguyên từ báo cáo kết quả, nêu cả cải thiện lẫn chi phí (token cao hơn khoảng 63%); 2 ca minh hoạ (N1, N3) chọn theo quy tắc commit trước khi có kết quả (commit `8bfcb8e`). Việt kiểm kỹ thuật gói trước khi gửi. Gói: [`pilot/goi/`](../work/WS4-hao/pilot/goi/); quy tắc: [`pilot/README.md`](../work/WS4-hao/pilot/README.md).
 - **Phiếu:** Likert 5 mức cho 4 ý, 3 câu hỏi mở, ô đồng ý dùng ẩn danh ([`phieu_danh_gia.md`](../work/WS4-hao/pilot/phieu_danh_gia.md)). Hoàng nhận phiếu qua tin nhắn và chép nguyên ([`phieu_p1.md`](../work/WS1-hoang/bg10/phieu_p1.md)); Lưu tổng hợp ([`tong_hop.md`](../work/WS4-hao/pilot/tong_hop.md)).
+- **Cách đọc:** phiếu do một người chấm, cũng là người phát triển công cụ, nên các điểm dưới đây là **ý kiến ban đầu**, không phải số đo hiệu quả.
 
 | # | Ý kiến | Điểm (1–5) |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Thử nghiệm
 
-Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã duyệt của nhóm; mọi số chép từ nguồn, không tính số mới. Vì thoả thuận bảo mật, **mọi thử nghiệm dưới đây chạy trên benchmark công khai**, không chạy trên dự án hay module thật của bộ phận.
+Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã duyệt của nhóm; mọi số chép từ nguồn, không tính số mới. 23/12/2026 sửa theo góp ý lần 3 của thầy: ghi mức tăng của lượt xác nhận là của cả gói (AI soạn). Vì thoả thuận bảo mật, **mọi thử nghiệm dưới đây chạy trên benchmark công khai**, không chạy trên dự án hay module thật của bộ phận.
 
 ## 1. Case study DevBench: đặc tả UT từ PRD văn xuôi (Hào; báo cáo mục 6.3)
 
@@ -11,7 +11,7 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã du
 ## 2. Lượt xác nhận cổng 2 và cổng 4 (Việt; báo cáo mục 6.2)
 
 - **Làm gì:** so hai nhánh trên 38 cặp của Req2Test-Bench: sinh một lần (control) và sinh kèm cổng 2, cổng 4, có sửa theo phản hồi (gates). Giao thức và phép kiểm định viết trước khi chạy.
-- **Kết quả:** KC_ngoài tăng từ 15/38 lên 24/38; tổng token sinh và sửa quan sát của nhánh có cổng cao hơn khoảng 63%.
+- **Kết quả:** KC_ngoài tăng từ 15/38 lên 24/38. Mức tăng này là của cả gói cổng 2, cổng 4 và bước sửa, không tách được từng phần, và tốn thêm token: tổng token sinh và sửa quan sát của nhánh có cổng cao hơn khoảng 63%.
 - **Nguồn và cách chạy lại:** [`ket_qua.md`](../work/WS6-viet/xac_nhan/ket_qua.md); phụ lục nguồn của Việt: [`phu_luc_nguon.md`](../work/WS6-viet/bao_cao/phu_luc_nguon.md).
 
 ## 3. Luật gợi ý cổng 1, UTQ-01 (Hoàng viết luật; Thuỳ Anh gán nhãn và đo; báo cáo mục 6.1.6)
