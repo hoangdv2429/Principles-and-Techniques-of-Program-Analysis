@@ -17,3 +17,7 @@ Kiểm 17/12 sau biên tập: đối chiếu tất cả dòng bảng và dãy gi
 ## Sơ đồ trong mục 6.2 · Trần Tuấn Việt · 19/12/2026
 
 Codex hỗ trợ mô tả công cụ bàn giao, xuất PDF từ `Code/architecture.svg` và thử ghép mục 6.2 bằng Pandoc và XeLaTeX. Từ gốc kho mã, chạy `python3 work/WS6-viet/arxiv/architecture.py` để dựng lại hai hình (xem README của phần tiếng Anh). Khi biên dịch tại `work/WS5-luu/bao_cao/latex/`, LaTeX đọc trực tiếp `work/WS6-viet/bao_cao/figures/architecture-vi.pdf`. Khi đóng gói riêng thư mục LaTeX, chép bản PDF này vào `gen/` sau khi dựng nguồn. Khối hình ưu tiên bản trong `gen/` nếu có. Không cần thêm mục vào `HINH_SVG`.
+
+## Sửa theo góp ý lần 3 của thầy · 23/12/2026
+
+Hào làm thay theo phân công góp ý lần 3 (AI Claude Code soạn), sửa hai chỗ ở `ch6_bg09.md`, không đổi số. (1) Ngay sau p và KTC của Bảng 6.6: mức tăng KC_ngoài là của cả gói G2, G4 và bước sửa, tốn thêm khoảng 63% token (số ở phần chi phí); p = 0,015625 là giá trị nhỏ nhất phép hoán dấu chính xác hai phía cho được khi chỉ có 7 cụm chênh khác 0. Kiểm bằng `python3 -I -B work/WS4-hao/gop_y_lan3/R2/p_min.py` (tự tính từ pool, mẫu và biên nhận chấm: 13 cụm, 7 cụm khác 0, cùng chiều, p = 2/128), khớp `analyze_final.py`. (2) Câu cuối phần trả lời RQ4: phần của bộ phận gọi là ý kiến ban đầu của một người phát triển công cụ. Việt cần đọc lại.
