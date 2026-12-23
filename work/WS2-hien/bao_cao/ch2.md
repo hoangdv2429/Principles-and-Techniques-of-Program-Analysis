@@ -1,6 +1,6 @@
 # Chương 2. Công trình liên quan và khoảng trống
 
-Người viết: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 15/12/2026; 18/12/2026; 23/12/2026 Hào sửa ô "Bối cảnh công nghiệp" của đề tài thành ý kiến ban đầu theo góp ý lần 3 của thầy (AI soạn); 23/12/2026 thêm TestSuiteBench, RESTestBench, MutGen và thu hẹp câu "Req2Test-Bench là công trình duy nhất" theo góp ý lần 3 của thầy (AI soạn); 23/12/2026 thêm năm bài từ lượt tìm bổ sung trên OpenAlex và thu hẹp khoảng trống RQ4 (AI soạn, chờ Hoàng duyệt) · Trạng thái: **đã duyệt** 18/12/2026 (hạn nháp 15/12). Bản đầy đủ của các mục nằm ở bản thảo mở rộng (phụ lục nguồn dữ liệu); chương này rút gọn cho báo cáo, giữ nguyên cách trích.
+Người viết: Nguyễn Thị Thu Hiền · Ngày: 11/12/2026; cập nhật 15/12/2026; 18/12/2026; 23/12/2026 Hào sửa ô "Bối cảnh công nghiệp" của đề tài thành ý kiến ban đầu theo góp ý lần 3 của thầy (AI soạn); 23/12/2026 thêm TestSuiteBench, RESTestBench, MutGen và thu hẹp câu "Req2Test-Bench là công trình duy nhất" theo góp ý lần 3 của thầy (AI soạn); 23/12/2026 thêm năm bài từ lượt tìm bổ sung trên OpenAlex và thu hẹp khoảng trống RQ4 (AI soạn, Hoàng duyệt 23/12) · Trạng thái: **đã duyệt** 18/12/2026 (hạn nháp 15/12). Bản đầy đủ của các mục nằm ở bản thảo mở rộng (phụ lục nguồn dữ liệu); chương này rút gọn cho báo cáo, giữ nguyên cách trích.
 
 Chương này trình bày bốn mảng nghiên cứu mà đề tài dựa vào. Mỗi mảng kết thúc bằng một khoảng trống nghiên cứu mà một câu hỏi nghiên cứu (RQ) của đề tài hướng tới.
 

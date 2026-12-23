@@ -1,9 +1,9 @@
 # Tìm tài liệu bổ sung trên OpenAlex (sau góp ý lần 3)
 
-- **Người làm:** Đỗ Việt Hoàng (máy chính) · **Ngày:** 23/12/2026 · **Trạng thái:** AI sàng xong, **chờ Hoàng duyệt** 5 bài đề nghị trích. Chưa sửa `Reference/references.bib`, báo cáo hay bài báo.
+- **Người làm:** Đỗ Việt Hoàng (máy chính) · **Ngày:** 23/12/2026 · **Trạng thái:** AI sàng, **Hoàng duyệt 5 bài ngày 23/12/2026**. Báo cáo và slide trích cả 5; bài báo trích ReqTestAgent và Liang vì giới hạn 12 trang.
 - **Đầu vào:** `ke_hoach.md` (commit trước khi chạy), OpenAlex, `Reference/references.bib`.
 - **Chạy lại:** `python3 -I -B tim.py <tạm.json>` rồi `python3 -B loc.py <tạm.json> <tạm2.json>`. OpenAlex cập nhật hằng ngày nên số có thể khác; số ngày 23/12 lưu ở `so_dem.json`, `loc_dem.json`.
-- **Phần dùng AI:** Claude Code viết kế hoạch, script, đọc tên bài và tóm tắt, đề xuất quyết định. Cột `hoang_duyet` trong `quyet_dinh.csv` để Hoàng điền.
+- **Phần dùng AI:** Claude Code viết kế hoạch, script, đọc tên bài và tóm tắt, đề xuất quyết định. Cột `hoang_duyet` trong `quyet_dinh.csv` ghi quyết định của Hoàng; ô trống là chưa quyết.
 
 ## Số đếm
 
@@ -18,7 +18,7 @@
 
 Cả ba bài giảng viên nêu (TestSuiteBench, RESTestBench, MutGen) đều được các truy vấn này tìm lại. 7 trong 82 bài không có tóm tắt trên OpenAlex nên chưa kết luận được; danh sách ở `quyet_dinh.csv`.
 
-## Năm bài đề nghị trích
+## Năm bài được trích
 
 Đã đối chiếu tên, tác giả, năm với Crossref hoặc arXiv ngày 23/12. Ngày công bố đầu tiên: ReqTestAgent 19/10/2026; IntentionTest 01/10/2026; Mathews và Nagappan: preprint 18/12/2024, bản tạp chí số tháng 1/2026; Liang và cộng sự 20/08/2026; BrinAI 27/11/2026.
 
@@ -32,13 +32,13 @@ Cả ba bài giảng viên nêu (TestSuiteBench, RESTestBench, MutGen) đều đ
 
 Năm bài còn lại trong 10 bài: Self-Repair Trap (ASE 2026), Konstantinou và cộng sự 2026 (arXiv 2607.05139), Repair or Regenerate (Research Square), Sakura (PACMSE), và Req2Test (SAC 2026). Req2Test **trùng tên gần hết với Req2Test-Bench** nhưng là công cụ khác của nhóm khác, nên biết trước khi bảo vệ.
 
-## Điều phải sửa trong bài của nhóm nếu duyệt
+## Điều đã sửa trong bài của nhóm
 
 1. **Câu khoảng trống RQ4 quá rộng.** Chương 2 mục 2.5 viết "chưa có nghiên cứu nào đo chi phí của một chuỗi cổng kiểm chứng"; bài tiếng Anh viết "none … measures verification-gate cost". ReqTestAgent có báo thời gian gọi model và token cho bước chạy thử cộng phản hồi mutant. Cần thu hẹp cả hai chỗ.
 2. **Không được nói mutant ngoài mẫu là điểm mới.** ReqTestAgent cũng để riêng mutant ngoài mẫu.
 3. **Phần còn khác, theo toàn văn bài đó:** họ dùng 25 bài Python mức hàm (100 biến thể yêu cầu); nhóm dùng kịch bản BDD trên hai kho mã thật, mutant là loại mà test của lập trình viên diệt được, kiểm định theo giao thức viết trước ngay trên phần ngoài mẫu, có đặc tả UT ở giữa và có ý kiến người phát triển công cụ. Ở bài đó, cả quy trình chỉ hơn cách "chạy thử rồi sửa" 0,023 điểm (KTC 95% [−0,004; 0,056]), nên phần lớn lợi ích đến từ bước chạy trên mã đúng.
 
-## Câu đề xuất
+## Câu đã đề xuất (bản cuối xem chương 2)
 
 *Chương 2, mục 2.2:* Mathews và Nagappan đưa mã có lỗi do người viết vào các công cụ sinh unit test và cho thấy test sinh ra có thể không phát hiện lỗi, thậm chí xác nhận lỗi đó là đúng.
 
