@@ -9,7 +9,7 @@
 - **Khâu hỏng:** 72/73 lượt trượt ở khâu nối API/framework (*mô tả*; báo cáo mục 5.1).
 - **Chạy đạt chưa đủ:** ở E1, chỉ 54–58% test chạy đạt diệt hết mutant mà test nhà phát triển diệt được (*mô tả*; mục 5.3).
 - **Bộ kiểm chứng:** trên 38 cặp chưa dùng, test bắt hết lỗi ngoài mẫu tăng 15 → 24 (p = 0,0156, *theo giao thức*), token tăng khoảng 63% (mục 6.2).
-- **Công cụ V1.0:** kiểm cổng 2 và 4 cho Python/Behave, 52 test, ba kịch bản mẫu ([`Code/`](../Code/), [`USAGE.md`](../USAGE.md)).
+- **Công cụ V1.0:** kiểm cổng 2 và 4 cho Python/Behave, 58 test, ba kịch bản mẫu ([`Code/`](../Code/), [`USAGE.md`](../USAGE.md)).
 - **Dữ liệu:** test đã sinh, kết quả chấm mutation, 415 ca UT gán nhãn, giao thức và script tái lập mọi bảng ([`REPRODUCE.md`](../REPRODUCE.md), [`Experiments/`](../Experiments/)).
 - **Quan hệ với bộ phận:** quy trình AS-IS, TO-BE, phiếu đánh giá, biên bản ký 18/12/2026 ([`Industrial_Evaluation/`](../Industrial_Evaluation/), [`Confirmation/`](../Confirmation/)).
 

@@ -80,7 +80,7 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 |---|---|
 | Thí nghiệm cho RQ1–RQ4 | Xong; mọi bảng số chạy lại được không cần AI |
 | Báo cáo tiểu luận, bài báo 12 trang, slide bảo vệ | Có bản đầy đủ; còn sửa theo góp ý của giảng viên. Chưa nộp bài báo ở đâu |
-| Công cụ V1.0 | Chạy được với Python và Behave: 52 test, 3 kịch bản mẫu. Chưa chạy thật với Java/Cucumber |
+| Công cụ V1.0 | Chạy được với Python và Behave: 58 test, 3 kịch bản mẫu. Chưa chạy thật với Java/Cucumber |
 | Ứng dụng tại bộ phận | Biên bản ký 18/12/2026. Cổng 1 có mã trên nhánh của công cụ BA, ở mức gợi ý; tới 18/12 chưa được gộp. Cổng 2–4 mới là đặc tả và đề xuất |
 
 **Giới hạn chính**
@@ -106,7 +106,7 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`AI_USAGE.md`](AI_USAGE.md) | Khai báo sử dụng mô hình thực nghiệm và trợ lý AI của cả nhóm |
 | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | Bảng giải trình đối chiếu các nhận xét đánh giá của giảng viên |
 | [`DECISIONS.md`](DECISIONS.md) | Nhật ký các quyết định phương pháp và điều phối theo ngày |
-| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 52 test) và hướng dẫn sử dụng |
+| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 58 test) và hướng dẫn sử dụng |
 | [`INSTALL.md`](INSTALL.md) & [`Dockerfile`](Dockerfile) | Hướng dẫn cài đặt và Dockerfile chạy công cụ kiểm chứng V1.0 trong môi trường sạch |
 | [`Industrial_Evaluation/`](Industrial_Evaluation/) | Hồ sơ triển khai tại bộ phận (khảo sát, AS-IS/TO-BE, thử nghiệm, đánh giá, nhật ký, bảng tự xếp 4 mức và `kiem_so.py`) |
 | [`Confirmation/`](Confirmation/) | Bản ẩn danh biên bản ghi nhận của bộ phận đã ký ngày 18/12/2026 (bản gốc nộp riêng cho giảng viên) |
