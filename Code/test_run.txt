@@ -126,3 +126,74 @@ G2=pass G4=inconclusive outcomes={'runtime-error': 'unknown', 'discount-small': 
 PASS: unknown
 G2=pass G4=warning outcomes={'discount-small': 'killed', 'threshold-strict': 'survived'}
 Core summary fields identical after receipt import; adapter/evidence intentionally differ.
+
+## Regression #182 (23/12/2026, ChatGPT; Python 3.12.16 / Behave 1.3.3)
+test_bad_config_fails_before_execution (test_gates.GatesTest.test_bad_config_fails_before_execution) ... ok
+test_baseline_failure (test_gates.GatesTest.test_baseline_failure) ... ok
+test_baseline_infrastructure_is_unknown (test_gates.GatesTest.test_baseline_infrastructure_is_unknown) ... ok
+test_cli_report_and_no_overwrite (test_gates.GatesTest.test_cli_report_and_no_overwrite) ... ok
+test_default_offline (test_gates.GatesTest.test_default_offline) ... ok
+test_framework_and_threshold (test_gates.GatesTest.test_framework_and_threshold) ... ok
+test_mutant_warning (test_gates.GatesTest.test_mutant_warning) ... ok
+test_no_warning (test_gates.GatesTest.test_no_warning) ... ok
+test_real_subprocess_protocol_synthetic (test_gates.GatesTest.test_real_subprocess_protocol_synthetic) ... ok
+test_receipt_cli_round_trip (test_gates.GatesTest.test_receipt_cli_round_trip) ... ok
+test_receipt_missing_is_unknown (test_gates.GatesTest.test_receipt_missing_is_unknown) ... ok
+test_receipt_rejects_changed_test (test_gates.GatesTest.test_receipt_rejects_changed_test) ... ok
+test_receipt_rejects_nonpassing_baseline_with_outcomes (test_gates.GatesTest.test_receipt_rejects_nonpassing_baseline_with_outcomes) ... ok
+test_sample (test_gates.GatesTest.test_sample) ... ok
+test_unknown (test_gates.GatesTest.test_unknown) ... ok
+test_assertion_skips_only_later_steps (test_behave_adapter.AdapterIntegration.test_assertion_skips_only_later_steps) ... ok
+test_background (test_behave_adapter.AdapterIntegration.test_background) ... ok
+test_baseline_assertion_failure_blocks_mutation (test_behave_adapter.AdapterIntegration.test_baseline_assertion_failure_blocks_mutation) ... ok
+test_bound_receipt_replay_and_changed_feature_rejected (test_behave_adapter.AdapterIntegration.test_bound_receipt_replay_and_changed_feature_rejected) ... ok
+test_boundary_all_killed (test_behave_adapter.AdapterIntegration.test_boundary_all_killed) ... ok
+test_compile_error_is_unknown (test_behave_adapter.AdapterIntegration.test_compile_error_is_unknown) ... ok
+test_data_table (test_behave_adapter.AdapterIntegration.test_data_table) ... ok
+test_dry_run_cannot_prepare_execution (test_behave_adapter.AdapterIntegration.test_dry_run_cannot_prepare_execution) ... ok
+test_dry_run_changes_other_copy_before_execution (test_behave_adapter.AdapterIntegration.test_dry_run_changes_other_copy_before_execution) ... ok
+test_duplicate_patch_rejected (test_behave_adapter.AdapterIntegration.test_duplicate_patch_rejected) ... ok
+test_duplicate_result_rejected (test_behave_adapter.AdapterIntegration.test_duplicate_result_rejected) ... ok
+test_empty_directory_preserved (test_behave_adapter.AdapterIntegration.test_empty_directory_preserved) ... ok
+test_execution_changes_feature_is_unknown (test_behave_adapter.AdapterIntegration.test_execution_changes_feature_is_unknown) ... ok
+test_existing_output_not_overwritten (test_behave_adapter.AdapterIntegration.test_existing_output_not_overwritten) ... ok
+test_git_autocrlf_preserves_demo_hash (test_behave_adapter.AdapterIntegration.test_git_autocrlf_preserves_demo_hash) ... ok
+test_hooks_are_unknown (test_behave_adapter.AdapterIntegration.test_hooks_are_unknown) ... ok
+test_import_resets_mutant_is_unknown (test_behave_adapter.AdapterIntegration.test_import_resets_mutant_is_unknown) ... ok
+test_manual_crlf_hash_drift_is_unknown (test_behave_adapter.AdapterIntegration.test_manual_crlf_hash_drift_is_unknown) ... ok
+test_multiline_assertion_and_docstring (test_behave_adapter.AdapterIntegration.test_multiline_assertion_and_docstring) ... ok
+test_new_local_project (test_behave_adapter.AdapterIntegration.test_new_local_project) ... ok
+test_no_scenarios_is_unknown (test_behave_adapter.AdapterIntegration.test_no_scenarios_is_unknown) ... ok
+test_normal_survivor_warning (test_behave_adapter.AdapterIntegration.test_normal_survivor_warning) ... ok
+test_offline_plan_never_executes (test_behave_adapter.AdapterIntegration.test_offline_plan_never_executes) ... ok
+test_original_modified_during_review_has_no_summary (test_behave_adapter.AdapterIntegration.test_original_modified_during_review_has_no_summary) ... ok
+test_outline_before_scenario (test_behave_adapter.AdapterIntegration.test_outline_before_scenario) ... ok
+test_outline_before_scenario_with_undefined_step (test_behave_adapter.AdapterIntegration.test_outline_before_scenario_with_undefined_step) ... ok
+test_placeholder_paths_and_dash_id (test_behave_adapter.AdapterIntegration.test_placeholder_paths_and_dash_id) ... ok
+test_readonly_source_copy_mutation (test_behave_adapter.AdapterIntegration.test_readonly_source_copy_mutation) ... ok
+test_reject_ambiguous_patch (test_behave_adapter.AdapterIntegration.test_reject_ambiguous_patch) ... ok
+test_reject_path_escape (test_behave_adapter.AdapterIntegration.test_reject_path_escape) ... ok
+test_requires_trusted_opt_in (test_behave_adapter.AdapterIntegration.test_requires_trusted_opt_in) ... ok
+test_review_reports_baseline_unknown_reason (test_behave_adapter.AdapterIntegration.test_review_reports_baseline_unknown_reason) ... ok
+test_review_reports_mutant_unknown_reason (test_behave_adapter.AdapterIntegration.test_review_reports_mutant_unknown_reason) ... ok
+test_rule_tags_and_hidden_feature (test_behave_adapter.AdapterIntegration.test_rule_tags_and_hidden_feature) ... ok
+test_runtime_error_is_unknown (test_behave_adapter.AdapterIntegration.test_runtime_error_is_unknown) ... ok
+test_scenario_before_outline (test_behave_adapter.AdapterIntegration.test_scenario_before_outline) ... ok
+test_source_assertion_is_not_test_assertion (test_behave_adapter.AdapterIntegration.test_source_assertion_is_not_test_assertion) ... ok
+test_symlinked_temp_directory (test_behave_adapter.AdapterIntegration.test_symlinked_temp_directory) ... ok
+test_timeout_is_unknown (test_behave_adapter.AdapterIntegration.test_timeout_is_unknown) ... ok
+test_timeout_kills_child (test_behave_adapter.AdapterIntegration.test_timeout_kills_child) ... ok
+test_undefined_step_is_unknown (test_behave_adapter.AdapterIntegration.test_undefined_step_is_unknown) ... ok
+test_unknown_mutant_hash (test_behave_adapter.AdapterIntegration.test_unknown_mutant_hash) ... ok
+test_unknown_receipt_does_not_invent_reason (test_behave_adapter.AdapterIntegration.test_unknown_receipt_does_not_invent_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 40.788s
+
+OK
+G2=pass G4=warning outcomes={'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: normal
+G2=pass G4=no_warning outcomes={'discount-small': 'killed', 'threshold-strict': 'killed'}
+PASS: boundary
+G2=pass G4=inconclusive outcomes={'runtime-error': 'unknown', 'discount-small': 'killed', 'threshold-strict': 'survived'}
+PASS: unknown

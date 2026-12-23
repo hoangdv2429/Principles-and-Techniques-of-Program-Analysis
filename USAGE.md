@@ -2,6 +2,8 @@
 
 Trần Tuấn Việt · 17/12/2026 · ChatGPT hỗ trợ biên soạn và thử chạy; Ngày 22/12/2026, ChatGPT đã chạy kiểm kỹ thuật lại (xem [validation](Code/validation.md)); ngày 22/12/2026 Việt đã chạy lại 52/52 test và 3/3 demo (HEAD `02a8e887`, Python 3.12.16, đều đạt); Việt xác nhận đã tự đọc lại và nắm được mã CLI, adapter Behave và các giới hạn của công cụ ngày 22/12/2026. Kịch bản trực tiếp: [Code/ACCEPTANCE.md](Code/ACCEPTANCE.md). Căn cứ CLI v0.3 và kế hoạch #132. Các mẫu ở đây là fixture tổng hợp cho nghiệm thu kỹ thuật, không thuộc BG-09 và không tạo kết quả nghiên cứu mới.
 
+Cập nhật 23/12 (#182, ChatGPT hỗ trợ): bộ kiểm thử hiện có **58 ca**; kết quả kiểm kỹ thuật mới ở [Code/validation.md](Code/validation.md). Lượt 52/52 ở trên là xác nhận cá nhân của bản trước.
+
 ## Chuẩn bị và chạy nhanh
 
 Dùng Python 3.10+, Behave 1.3.3 (khóa dependency tại `Code/requirements.txt`); xem hướng dẫn cài của Lưu. Từ thư mục chứa `Code/`:
@@ -34,7 +36,7 @@ Exit 0 của `run_review.py` chỉ cho biết báo cáo được tạo; **đọc
 ## Đầu vào mới
 
 - `project/src/`: mã Python gốc, import được từ `src/`. Không đặt test hoặc mã nguồn không được phép trong đó.
-- `tests/`: cây Gherkin `.feature` và `steps/*.py` dùng decorator Behave. Adapter copy thư mục này thành `features/`, chạy hết scenario (không lọc tag), dry-run để xác nhận bước được bind trên bản sao riêng; execution trên bản sao khác từ snapshot. Scenario Outline, Background, Rule, data table, docstring đã kiểm thực tế. Không hỗ trợ `environment.py`, custom hooks/runner; phần tử khác không được xác nhận sẽ trả unknown.
+- `tests/`: cây Gherkin `.feature` và `steps/*.py` dùng decorator Behave. Adapter copy thư mục này thành `features/`, chạy hết scenario (không lọc tag), dry-run để xác nhận bước được bind trên bản sao riêng; execution trên bản sao khác từ snapshot. Scenario Outline (cả trước và sau Scenario thường), Background, Rule, data table, docstring đã kiểm thực tế. Discovery dựa vào trạng thái từng scenario, tất cả bước đã bind, exit code và tập feature đầy đủ; không dùng trạng thái gộp feature của dry-run. Không hỗ trợ `environment.py`, custom hooks/runner; phần tử khác không được xác nhận sẽ trả unknown. Nếu có `environment.py`, adapter dừng trước khi gọi Behave (G2 unknown, G4 blocked_by_baseline); không tự bỏ hook vì có thể làm sai điều kiện thực thi. Dry-run không chạy hook như execution, và việc hook/test ghi vào cây source/test cũng vi phạm kiểm integrity hiện tại.
 - `mutants.json`: danh sách mutant địa phương do người dùng chọn trước (không phải effective pool của benchmark), mỗi mutant là đường dẫn Python tương đối **trong src**, SHA-256 của bytes gốc, đoạn before/after khớp duy nhất. Giữ danh sách đủ nhỏ; không tự nhận mọi mutant hợp lệ hoặc không tương đương.
 
 Ví dụ chính xác trong `Code/demo/project/mutants.json`. Xem hash của file mới:
@@ -53,7 +55,7 @@ Chỉ bật `--trusted` khi người vận hành xác nhận input được phé
 
 ## Đọc kết quả và xử lý thất bại
 
-- `review.md`: đánh giá G2 static, baseline, G4 và trạng thái G1/G3 (manual).
+- `review.md`: đánh giá G2 static, baseline, G4 và trạng thái G1/G3 (manual). Khi chạy `--trusted`, lý do baseline hoặc từng mutant `unknown` lấy từ `verdict.json` và được hiển thị dưới mục Adapter evidence; log JSON giữ nguyên chi tiết. Khi nhập receipt, không có lý do cục bộ và báo cáo ghi rõ nguồn này không cung cấp lý do.
 - `summary.json`: verdict, mẫu dự kiến/thực tế, outcomes, hash snapshot src/test tree/manifest (bao gồm thư mục rỗng và bit thực thi của file), test fingerprint của v0.3, số survivor/unknown đã quan sát. Nếu đầu vào gốc/snapshot đổi hoặc receipt sai binding, không tạo summary hợp lệ, có `error.json` nếu đã tạo thư mục output.
 - `logs/baseline/`, `logs/mutant-<hash>/`: discovery JSON, signature, execution JSON, stdout/stderr, hash integrity trước/sau, `verdict.json` (ID mutant và lý do). Worker ghi origin của AssertionError. 
 - `plan.json` và `receipt.json`: binding V1.0 của từng lượt, có thể nhập lại offline.

@@ -79,6 +79,77 @@ class AdapterIntegration(unittest.TestCase):
         self.check("boundary", "mutants.json", "pass", "no_warning",
                    {"threshold-strict": "killed", "discount-small": "killed"})
 
+    @staticmethod
+    def mixed_scenarios(tests, outline_first=True, undefined=False):
+        outline = ("  Scenario Outline: boundary\n"
+                   "    Given a subtotal of <subtotal>\n"
+                   "    Then the total should be <total>\n"
+                   "    Examples:\n"
+                   "      | subtotal | total |\n"
+                   "      | 99       | 99    |\n"
+                   "      | 100      | 90    |\n")
+        ordinary = ("  Scenario: ordinary\n"
+                    "    Given a subtotal of 120\n"
+                    "    Then the total should be 110\n")
+        if undefined:
+            ordinary += "    Then a step without a definition\n"
+        body = outline + ordinary if outline_first else ordinary + outline
+        (tests / "discount.feature").write_text("Feature: Mixed scenarios\n" + body, encoding="utf-8")
+
+    def test_outline_before_scenario(self):
+        out = self.check("boundary", "mutants.json", "pass", "no_warning",
+                         {"threshold-strict": "killed", "discount-small": "killed"},
+                         self.mixed_scenarios)
+        signature = json.loads((out / "logs/baseline/discovery-signature.json").read_text())
+        self.assertEqual(len(signature), 3)
+
+    def test_scenario_before_outline(self):
+        self.check("boundary", "mutants.json", "pass", "no_warning",
+                   {"threshold-strict": "killed", "discount-small": "killed"},
+                   lambda t: self.mixed_scenarios(t, outline_first=False))
+
+    def test_outline_before_scenario_with_undefined_step(self):
+        out = self.check("boundary", "mutants.json", "unknown", "blocked_by_baseline", {},
+                         lambda t: self.mixed_scenarios(t, undefined=True))
+        reason = json.loads((out / "logs/baseline/verdict.json").read_text())["reason"]
+        self.assertEqual(reason, "discovery failed")
+        self.assertIn("Baseline unknown reason: discovery failed",
+                      (out / "review.md").read_text())
+
+    def test_review_reports_baseline_unknown_reason(self):
+        def edit(t):
+            (t / "environment.py").touch()
+        out = self.check("normal", "mutants.json", "unknown", "blocked_by_baseline", {}, edit)
+        reason = json.loads((out / "logs/baseline/verdict.json").read_text())["reason"]
+        self.assertEqual(reason, "ValueError: environment hooks are not supported")
+        self.assertIn(f"Baseline unknown reason: {reason}", (out / "review.md").read_text())
+
+    def test_review_reports_mutant_unknown_reason(self):
+        out = self.check("unknown", "mutants-unknown.json", "pass", "inconclusive",
+                         {"threshold-strict": "survived", "discount-small": "killed",
+                          "runtime-error": "unknown"})
+        review = (out / "review.md").read_text()
+        verdict = json.loads((out / "logs" / ("mutant-" + hashlib.sha256(
+            b"runtime-error").hexdigest()) / "verdict.json").read_text())
+        self.assertIn(f"Mutant runtime-error unknown reason: {verdict['reason']}", review)
+        self.assertNotIn("Baseline unknown reason:", review)
+        self.assertNotIn("Mutant discount-small unknown reason:", review)
+
+    def test_unknown_receipt_does_not_invent_reason(self):
+        out = self.check("unknown", "mutants-unknown.json", "pass", "inconclusive",
+                         {"threshold-strict": "survived", "discount-small": "killed",
+                          "runtime-error": "unknown"})
+        replay = self.root / "replay"
+        command = [sys.executable, "-B", str(ROOT / "run_review.py"),
+                   "--project", str(self.project), "--tests", str(self.root / "tests"),
+                   "--manifest", str(self.project / "mutants-unknown.json"),
+                   "--receipt", str(out / "receipt.json"), "--out", str(replay)]
+        run = subprocess.run(command, capture_output=True, text=True, timeout=120)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertFalse((replay / "logs").exists())
+        self.assertIn("Mutant runtime-error unknown reason: not supplied by external receipt",
+                      (replay / "review.md").read_text())
+
     def test_runtime_error_is_unknown(self):
         self.check("unknown", "mutants-unknown.json", "pass", "inconclusive",
                    {"threshold-strict": "survived", "discount-small": "killed", "runtime-error": "unknown"})
