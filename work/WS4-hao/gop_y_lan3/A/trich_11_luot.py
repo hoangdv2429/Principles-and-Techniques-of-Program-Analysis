@@ -2,11 +2,12 @@
 
 Chạy từ bất kỳ đâu, chỉ cần Python 3 (thư viện chuẩn), chỉ đọc dữ liệu có sẵn:
 
-  python3 -I -B work/WS4-hao/gop_y_lan3/A/trich_11_luot.py         in danh sách, dấu hiệu máy, số "nếu duyệt"; kiểm csv
+  python3 -I -B work/WS4-hao/gop_y_lan3/A/trich_11_luot.py         in danh sách, dấu hiệu máy, số "nếu đưa vào RQ1"; kiểm csv
   python3 -I -B work/WS4-hao/gop_y_lan3/A/trich_11_luot.py --ghi   ghi lại 4 cột trích (giữ nguyên các cột do người/AI điền)
 
 Bốn cột trích từ dữ liệu: instance_id, project, buoc_hong, loi_chinh. Các cột nhan_de_xuat, can_cu, do_chac,
-cung_kieu_RQ1, duyet_boi do người/AI điền trong csv; script không gán nhãn và không điền duyet_boi.
+cung_kieu_RQ1, nhan_chot, duyet_boi do người/AI điền trong csv; script không gán nhãn và không điền duyet_boi.
+nhan_de_xuat là đề xuất của AI, giữ nguyên để đối chiếu; nhan_chot là nhãn người duyệt chốt, số "nếu đưa vào RQ1" tính theo cột này.
 Bước hỏng = bước `failed` đầu tiên trong exec.jsonl (cùng cách lấy với work/WS2-hien/fail_causes.md mục 3).
 """
 import csv
@@ -21,7 +22,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 OUT = HERE / "phan_loai_11_luot.csv"
 FC = ROOT / "work/WS2-hien/fail_causes.csv"
-COLS = ["instance_id", "project", "buoc_hong", "loi_chinh", "nhan_de_xuat", "can_cu", "do_chac", "cung_kieu_RQ1", "duyet_boi"]
+COLS = ["instance_id", "project", "buoc_hong", "loi_chinh", "nhan_de_xuat", "can_cu", "do_chac", "cung_kieu_RQ1",
+        "nhan_chot", "duyet_boi"]
 TRICH = COLS[:4]
 NHAN = {"goi_sai_api", "sai_gia_tri_ky_vong", "hieu_sai_yeu_cau", "khac"}   # work/WS2-hien/fail_causes.md mục 2
 GAN = re.compile(r"\bcontext\.table\s*=(?!=)")                              # như work/WS1-hoang/quan_sat/context_table.py
@@ -125,20 +127,21 @@ def main():
     for r in rows:
         c = cu.get(r["instance_id"], {})
         loi += [f"{r['instance_id']}: cột {k} khác dữ liệu" for k in TRICH if c.get(k) != r[k]]
-        if c.get("nhan_de_xuat") not in NHAN:
+        if c.get("nhan_de_xuat") not in NHAN or c.get("nhan_chot") not in NHAN:
             loi.append(f"{r['instance_id']}: nhãn ngoài bộ mã")
     if loi:
         raise SystemExit("LỖI csv:\n  " + "\n  ".join(loi))
     print("csv khớp dữ liệu (11 dòng, 4 cột trích, nhãn thuộc bộ mã). "
-          f"Đã có người duyệt: {sum(bool(c['duyet_boi'].strip()) for c in cu.values())}/{len(cu)}.")
+          f"Đã có người duyệt: {sum(bool(c['duyet_boi'].strip()) for c in cu.values())}/{len(cu)}; "
+          f"nhãn chốt khác đề xuất: {[i.split('/')[-1] for i, c in cu.items() if c['nhan_chot'] != c['nhan_de_xuat']]}.")
 
-    # Số "nếu duyệt": chỉ để người có quyền quyết định cân nhắc, không thay số trong báo cáo.
-    moi = Counter(c["nhan_de_xuat"] for c in cu.values())
+    # Số "nếu đưa vào RQ1": chỉ để người có quyền quyết định cân nhắc, không thay số trong báo cáo.
+    moi = Counter(c["nhan_chot"] for c in cu.values())
     cu73, ap = Counter(r["nhan"] for r in fc), Counter(r["nhan"] for r in fc if r["nhanh"] == "A+")
     k0, n0, ka, na = cu73["goi_sai_api"], len(fc), ap["goi_sai_api"], sum(ap.values())
     k, n = moi["goi_sai_api"], len(cu)
     print(f"\nHiện nay:       RQ1 {tl(k0, n0)}; riêng A+ {ka}/{na}")
-    print(f"Nếu duyệt cả:   RQ1 {tl(k0 + k, n0 + n)}; riêng A+ {ka + k}/{na + n}; nhãn 11 lượt {dict(moi)}")
+    print(f"Nếu đưa vào:    RQ1 {tl(k0 + k, n0 + n)}; riêng A+ {ka + k}/{na + n}; nhãn 11 lượt {dict(moi)}")
     if k < n:
         print(f"Nếu mọi lượt còn lại cũng thành goi_sai_api: RQ1 {tl(k0 + n, n0 + n)}; riêng A+ {ka + n}/{na + n}")
     ctx0 = sum("context.table" in r["giai_thich"] for r in fc)

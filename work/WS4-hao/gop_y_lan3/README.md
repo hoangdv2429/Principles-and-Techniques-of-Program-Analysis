@@ -46,7 +46,7 @@ Trạng thái: **Đã sửa nguồn** là câu chữ đã sửa trong nguồn, b
 
 | Góp ý | Đã làm | Còn lại |
 |---|---|---|
-| 11 lượt trượt của A+ lượt 2 | Đề xuất nhãn ([`A/phan_loai_11_luot.csv`](A/)): 6 ca python-docx cùng lỗi nối `context.table` như RQ1, 4 ca algorand-sdk gọi sai API, 1 ca sai giá trị kỳ vọng. Chưa đổi số nào trong báo cáo | **Chờ Thuỳ Anh** duyệt cột `duyet_boi`. Có đưa vào RQ1 hay không: Hiền, Duy và Hoàng quyết |
+| 11 lượt trượt của A+ lượt 2 | Đã phân loại, Thuỳ Anh duyệt 11/11 ngày 23/12 ([`A/phan_loai_11_luot.csv`](A/)): cả 11 lượt là `goi_sai_api`, gồm 6 ca python-docx cùng lỗi nối `context.table` như RQ1 và 5 ca algorand-sdk. Chưa đổi số nào trong báo cáo | Có đưa vào RQ1 hay không: Hiền, Duy và Hoàng quyết |
 | V1.0 với `environment.py` | Tìm ra nguyên nhân trong mã và viết sẵn cách trả lời ([`A/v1_environment_py.md`](A/)) | **Chờ Việt** đọc |
 | Dockerfile trên máy sạch | Dựng thử được trong container, có thêm chứng chỉ proxy nên chưa tính là máy sạch ([`A/docker_build_log.txt`](A/)) | **Chờ Lưu hoặc Hoàng** dựng trên máy sạch và lưu log |
 | Tập trình diễn với đầu vào mới | Chưa làm | Cả nhóm |

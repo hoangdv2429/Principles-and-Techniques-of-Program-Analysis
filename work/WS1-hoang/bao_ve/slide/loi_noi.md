@@ -172,7 +172,7 @@ Về độ tin cậy: nhãn do AI đề xuất, em duyệt, Thuỳ Anh xem lại
 
 HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm được bằng log: lỗi ở bước trượt đầu tiên có trong bằng chứng của cả 73 dòng. Phần chưa kiểm là để một người ngoài nhóm gán lại mà không thấy nhãn; nhóm ghi ở kế hoạch tiếp theo.
 
-HỎI: 11 lượt chưa phân loại có làm đổi kết luận không? → Nhóm chưa phân loại nên không nói chắc. 6 trong 11 lượt thuộc python-docx và có cùng dấu hiệu lỗi với context.table trong log. Với 5 lượt của algorand-sdk, AI mới đề xuất nhãn sau khi đọc log (4 lượt gọi sai API, 1 lượt sai giá trị kỳ vọng), chưa có người duyệt. Vì vậy mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã phân loại.
+HỎI: 11 lượt chưa phân loại có làm đổi kết luận không? → Không đổi. Lúc chốt 73 lượt thì nhóm chưa phân loại 11 lượt này. Ngày 23/12 AI đề xuất nhãn, Thuỳ Anh duyệt: cả 11 lượt đều là gọi sai API, trong đó 6 lượt python-docx cùng lỗi context.table. Nhóm chưa gộp vào RQ1, nên mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã chốt.
 
 HỎI: 59 ở cột đầu và 59 lượt trượt của E1 có phải một không? → Không, trùng số thôi. 59 ở cột đầu là lượt lỗi context.table, gồm cả E1 và A+. 59 ở chân slide là tổng lượt trượt của E1, mọi nguyên nhân.
 
