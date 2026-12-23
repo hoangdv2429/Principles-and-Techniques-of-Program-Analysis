@@ -1,6 +1,6 @@
 # Chương 6 (RQ4) · Phần A+ và đặc tả UT
 
-Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026, cập nhật 20/12 (thêm đo lại 109 ca, #166) · Trạng thái: đã rà soát. *AI soạn nháp; Thuỳ Anh đọc và duyệt.*
+Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026, cập nhật 20/12 (thêm đo lại 109 ca, #166), 23/12 (máy chính sửa một câu về 11 lượt trượt của lượt 2, Hoàng duyệt) · Trạng thái: đã rà soát. *AI soạn nháp; Thuỳ Anh đọc và duyệt.*
 
 Phần này trả lời nửa đầu của RQ4: đặc tả UT của công cụ BA tạo sinh, **trước** bộ kiểm chứng, có làm test bắt lỗi tốt hơn không. Phần sau trình bày bộ kiểm chứng (mục 6.2), DevBench (mục 6.3) và đánh giá tại bộ phận (mục 6.4).
 
@@ -13,7 +13,7 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 1. Đặc tả UT **thêm được gì** so với kịch bản Gherkin gốc mà agent vốn đã có?
 2. Khi đưa đặc tả UT cho agent (nhánh A+), test sinh ra có **bắt lỗi tốt hơn** nhánh A không?
 
-**Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), phần này xét hai đầu: **đặc tả** (đặc tả UT thêm được gì so với kịch bản) và **bắt được lỗi** (KC của A+ so với A). Các khâu ở giữa của A+ (14 lượt trượt đã phân loại, đều ở khâu nối; 11 lượt trượt của lượt 2 chưa phân loại) đã trình bày ở mục 5.1.3.
+**Trên thang kết quả** (đặc tả → sinh → biên dịch → nối → thực thi → oracle → Pass → KC), phần này xét hai đầu: **đặc tả** (đặc tả UT thêm được gì so với kịch bản) và **bắt được lỗi** (KC của A+ so với A). Các khâu ở giữa của A+ (14 lượt trượt trong phạm vi chính thức, đều ở khâu nối; 11 lượt trượt của lượt 2 phân loại sau, cũng đều ở khâu nối) đã trình bày ở mục 5.1.3.
 
 ## 6.1.2. Phương pháp
 
