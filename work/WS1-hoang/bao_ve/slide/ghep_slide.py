@@ -1293,7 +1293,7 @@ def khoang_trong(prs, phan, ws, n, D):
     y = Y0 + 1.1
     w1, w2 = 4.1, 4.4
     dau_muc(s, X0, y, w1, "Đã có"); dau_muc(s, X1 - w2, y, w2, "Khoảng trống → câu hỏi của nhóm")
-    o = [("RQ1", "Test sinh từ yêu cầu, chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận", "Chưa phân tầng khâu hỏng trên thang sinh → … → oracle"),
+    o = [("RQ1", "Test sinh từ yêu cầu, chấm bằng cú pháp, độ giống, cảm nhận; gần đây có mutant", "Chưa phân tầng khâu hỏng trên thang sinh → … → oracle"),
          ("RQ2", "Đo việc thấy code trên từng hàm", "Chưa đo với tác tử trên toàn kho mã, chạy được mã, kể cả khi code có lỗi"),
          ("RQ3", "Độ phủ và mutant với test người viết, hoặc LLM sinh từ mã nguồn", "Chưa có với test do tác tử sinh từ kịch bản yêu cầu"),
          ("RQ4", "Đặc tả do LLM sinh, chấm bằng độ giống, cảm nhận, coverage và Pass", "Chưa chấm đặc tả UT bằng khả năng diệt mutant; chưa đo lợi ích kèm chi phí của cổng trên test BDD")]
@@ -1303,8 +1303,8 @@ def khoang_trong(prs, phan, ws, n, D):
         the(s, X0, yy, w1, h, [P(a)], 13.5, anchor=MSO_ANCHOR.MIDDLE, ten=f"Đã có {rq}")
         m = khoi(s, X0 + w1 + 0.06, yy + h / 2 - 0.14, 0.38, 0.28, LINE, MSO_SHAPE.RIGHT_ARROW, ten=f"Mũi tên {rq}")
         the(s, X1 - w2, yy, w2, h, [P([(rq + "  ", {"b": True, "c": RED}), (b_, {})])], 13.5, "hong", MSO_ANCHOR.MIDDLE, ten=f"Khoảng trống {rq}")
-    chan(s, "Trong phạm vi các công trình đã khảo sát; chỉ chạy được arXiv và Crossref. 12 công trình: 7 bài bắt buộc, 3 bài chọn theo khoảng trống, "
-            "2 bài từ sàng lọc.")
+    chan(s, "12 công trình: 7 bài bắt buộc, 3 bài chọn theo khoảng trống, 2 bài từ sàng lọc trên arXiv và Crossref. Ngoài 12 bài: 3 bài theo góp ý "
+            "của giảng viên, 5 bài từ lượt tìm bổ sung trên OpenAlex (23/12).")
     return s, []
 
 
@@ -2019,9 +2019,9 @@ def phu_luc(prs, D):
     """Slide tra cứu sau lời cảm ơn. -> [(tên section, slide, (thư mục, slide gốc) hoặc None)]."""
     ra = []
     tl = json.loads((HERE / "tai_lieu.json").read_text(encoding="utf-8"))
-    nhom, moi = [], TL_MOI
-    for i in range(0, len(tl), moi):
-        nhom.append(tl[i:i + moi])
+    k = -(-len(tl) // TL_MOI)  # chia đều cho k trang để trang cuối không trống
+    moc = [round(len(tl) * i / k) for i in range(k + 1)]
+    nhom = [tl[a:b] for a, b in zip(moc, moc[1:])]
     for i, g in enumerate(nhom, 1):
         s = slide_moi(prs, "1_Section Header", f"Tài liệu tham khảo ({i}/{len(nhom)})")
         bang(s, [[[(a or " ", {"b": True})], [(b_, {})], [(v, {"c": RED})]] for a, b_, v in g], X0, 0.85, X1 - X0, 5.95, [0.55, 7.0, 1.45],

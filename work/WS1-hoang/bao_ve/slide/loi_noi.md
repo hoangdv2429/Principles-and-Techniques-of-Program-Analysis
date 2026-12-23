@@ -150,9 +150,11 @@ HỎI: Nhóm có làm lại thí nghiệm của ba bài gốc không? → Không
 
 Soạn từ: lời nói slide 1 của Hiền, chương 2.
 
-Nhóm tìm thêm tài liệu bằng sáu chuỗi truy vấn trên arXiv: 1.046 kết quả thô, bỏ trùng còn 527 bản ghi. Sàng theo tiêu chí viết trước rồi kiểm bản đăng, nhóm giữ lại 2 bài; cộng 7 bài bắt buộc và 3 bài chọn theo khoảng trống là 12 bài. Nhóm chỉ chạy được arXiv và Crossref.
+Nhóm tìm thêm tài liệu bằng sáu chuỗi truy vấn trên arXiv: 1.046 kết quả thô, bỏ trùng còn 527 bản ghi. Sàng theo tiêu chí viết trước rồi kiểm bản đăng, nhóm giữ lại 2 bài; cộng 7 bài bắt buộc và 3 bài chọn theo khoảng trống là 12 bài. Sau góp ý lần 3, nhóm tìm bổ sung trên OpenAlex và thêm 5 bài.
 
-Bốn mảng nghiên cứu dẫn tới bốn khoảng trống, tương ứng bốn câu hỏi. Riêng RQ1: test sinh từ yêu cầu chủ yếu được chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận; chưa ai phân tầng khâu hỏng.
+Bốn mảng nghiên cứu dẫn tới bốn khoảng trống, tương ứng bốn câu hỏi. Riêng RQ1: test sinh từ yêu cầu chủ yếu được chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận, gần đây có thêm mutant; nhóm chưa thấy ai phân tầng khâu hỏng.
+
+HỎI: Công trình nào gần bộ kiểm chứng của nhóm nhất? → ReqTestAgent: chạy test trên bản chuẩn, sửa, rồi phản hồi theo mutant còn sống, có báo chi phí. Bài đó làm ở mức hàm và không có đặc tả UT; nhóm làm trên kịch bản BDD ở mức kho mã. Nhóm không nhận mutant ngoài mẫu là điểm mới.
 
 ### cai_tien
 
