@@ -1,6 +1,6 @@
 # Quy trình hiện tại (AS-IS) và quy trình đề xuất (TO-BE)
 
-Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ AS-IS của Lưu và TO-BE của Hào; không tính số mới. Báo cáo: mục 1.4 (Hình 1.1) và 1.5 (Hình 1.2).
+Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ AS-IS của Lưu và TO-BE của Hào; không tính số mới. 23/12/2026 sửa theo góp ý lần 3 của thầy: nêu cả hai chiều của UTQ-01 trên mẫu gốc (AI soạn). Báo cáo: mục 1.4 (Hình 1.1) và 1.5 (Hình 1.2).
 
 ## 1. AS-IS
 
@@ -25,6 +25,6 @@ Giữ nguyên chuỗi tài liệu và hai vòng review; chèn bộ kiểm chứn
 | 4 | Test đạt có bắt được lỗi (mutant sống) | cảnh báo | vòng review UT code | đặc tả và đề xuất vị trí; có kết quả thực nghiệm |
 
 - **Ai chạy:** cổng chạy tự động, TL xem kết quả [H câu 3]. Khi cổng báo sai hoặc người dùng không đồng ý, người phụ trách task thảo luận với team, kết luận và chịu trách nhiệm [H câu 2].
-- **Ngưỡng:** P1 muốn chặn khi đặc tả có dấu hiệu chưa rõ hoặc có thể sai, và chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1]. Nhóm giữ cổng 1 ở mức gợi ý (quyết định 15/12), vì luật UTQ-01 báo nhầm 51/153 cảnh báo trên mẫu gốc, và khả năng bắt trên feature khác chưa đo được: lần đo 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được, luật báo 1/50 ca và ca đó là báo nhầm; đo lại 109 ca đặc tả sinh lại của hai feature đã dùng khi chọn luật (20/12) thì luật bắt 108/109 (báo cáo mục 6.1.6).
+- **Ngưỡng:** P1 muốn chặn khi đặc tả có dấu hiệu chưa rõ hoặc có thể sai, và chỉ cảnh báo khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1]. Nhóm giữ cổng 1 ở mức gợi ý (quyết định 15/12), vì trên mẫu gốc (dùng để chọn luật) luật UTQ-01 bắt 102/107 ca không kiểm được nhưng 51/153 cảnh báo là báo nhầm, và khả năng bắt trên feature khác chưa đo được: lần đo 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được, luật báo 1/50 ca và ca đó là báo nhầm; đo lại 109 ca đặc tả sinh lại của hai feature đã dùng khi chọn luật (20/12) thì luật bắt 108/109 (báo cáo mục 6.1.6).
 - **Điều kiện đưa vào quy trình:** khách hàng đồng ý dùng quy trình mới [B §5].
 - **Chưa xác nhận:** việc chia kết quả cổng 1 về vòng review tài liệu và cổng 2–4 về vòng review UT code là nhóm đọc [B §5] cùng [H câu 3], chưa được P1 xác nhận riêng.

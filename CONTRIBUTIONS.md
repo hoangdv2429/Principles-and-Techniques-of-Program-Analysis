@@ -1,6 +1,6 @@
 # Đóng góp thành viên (CRediT) và minh chứng commit
 
-Người gom: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 (cập nhật 22/12/2026) · Phạm vi: đủ **7/7 thành viên** nhóm M3, đề tài 1TT, môn IT5440.
+Người gom: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 (cập nhật 22/12/2026; 23/12/2026 ghi ai hoàn tất phần chuyển người ngày 20/12, theo góp ý lần 3 của thầy) · Phạm vi: đủ **7/7 thành viên** nhóm M3, đề tài 1TT, môn IT5440.
 
 Mỗi thành viên tự ghi nhận vai trò và bằng chứng trong tệp riêng của mình; toàn bộ công việc được đẩy bằng tài khoản cá nhân trên nhánh riêng (`ws<n>-<tên>`) và gộp vào `main` bằng merge commit để bảo toàn tác giả từng commit. Chi tiết sử dụng công cụ AI xem tại [`AI_USAGE.md`](AI_USAGE.md).
 
@@ -28,6 +28,8 @@ Ký hiệu: **x** = thành viên tự ghi nhận vai trò; **không** = thành v
 
 **Quy tắc phân vai minh bạch:** người chỉ duyệt nhãn do AI đề xuất không đứng tên ở *Formal analysis* cho phần nhãn đó (Hào ghi "không" ở nhãn `dac_ta_dung_prd` và mã hoá biên bản; Thuỳ Anh ghi nhãn 415 ca UT ở *Data curation*; Hiền nhận *Formal analysis* cho phép tính tỷ lệ theo khâu 72/73 và KTC bằng script; Lưu giữ *Formal analysis* cho tổng hợp phiếu BG-10 sau khi phiếu P1 đã về ngày 16/12).
 
+**Phần chuyển người ngày 20/12:** bảng trên giữ vai trò như từng thành viên tự ghi; ai hoàn tất phần việc của Lưu và Hiền sau ngày 20/12 ghi theo commit ở mục 3.
+
 ## 2. Minh chứng sản phẩm và commit tiêu biểu theo từng thành viên
 
 | Thành viên | Phần sở hữu chính | Tệp tự khai báo | Commit tiêu biểu (kho mã nhóm) & sản phẩm |
@@ -48,8 +50,12 @@ Mọi việc chuyển giao hoặc làm thay đều được ghi công khai trong
 - **Bản đối chiếu WS3 (02–03/12):** Hoàng dựng bản tạm `work/WS1-hoang/thay-thuyanh/` để kịp mốc 02/12; Thuỳ Anh hoàn thành bản chính thức tại `work/WS3-thuyanh/` (03/12), bản của Hoàng chỉ giữ để đối chiếu.
 - **Chuyển Hình AS-IS (11/12):** chuyển từ Hào sang Lưu (`work/WS5-luu/hien_trang/as_is.md`) do gần hạn; Hào đối chiếu lại với TO-BE và bảng mã hoá.
 - **Điều phối từ 08/12:** Lê Hoàng Duy nhận vai trò điều phối thay Hoàng; máy chính vẫn chạy phần chấm mutation, đóng gói lô và kiểm nhánh hỗ trợ.
-- **Chuyển phần việc còn lại trước hạn nộp lần 3 (20/12):** phần còn lại của Ngô Văn Tấn Lưu (`Report/`, `work/WS5-luu/bao_cao/latex/` dựng lại PDF và bản Word báo cáo) và của Nguyễn Thị Thu Hiền (`Research/`, cập nhật `REVIEW_RESPONSE.md`) được chuyển cho Đỗ Việt Hoàng và máy chính thực hiện để kịp mốc nộp, theo `BAN_GIAO.md` §9.2 và [`DECISIONS.md`](DECISIONS.md) (dòng ngày 20/12); các commit gốc của Lưu và Hiền vẫn được giữ nguyên.
+- **Chuyển phần việc còn lại trước hạn nộp lần 3 (20/12):** phần còn lại của Ngô Văn Tấn Lưu (`Report/`, `work/WS5-luu/bao_cao/latex/` dựng lại PDF và bản Word báo cáo) và của Nguyễn Thị Thu Hiền (`Research/`, cập nhật `REVIEW_RESPONSE.md`) được chuyển cho Đỗ Việt Hoàng và máy chính thực hiện để kịp mốc nộp, theo `BAN_GIAO.md` §9.2 và [`DECISIONS.md`](DECISIONS.md) (dòng ngày 20/12); các commit gốc của Lưu và Hiền vẫn được giữ nguyên. Ai hoàn tất từng phần, theo `git log --since=2026-12-20 -- <đường dẫn>` (đối chiếu ngày 23/12/2026):
+  - `Report/` và `work/WS5-luu/bao_cao/latex/` (dựng lại PDF, thêm bản Word): **Đỗ Việt Hoàng** hoàn tất trên máy chính, AI (Claude Code) chạy: `f762127`, `360fa99`, `d488628`, `edb055e`, `6e23b7e`, `0bdf914`, `49142eb`, `8226acc` (20/12), trên khung và các bản dựng tới 19/12 của Lưu.
+  - `Research/`: **Hoàng** (máy chính) sắp lại theo bảy nội dung của giảng viên (`f762127`, 20/12) và trả lại ghi công (`29e0cc2`, 21/12); **Hiền** tự chỉnh và rút gọn theo góp ý (`452bc8c`, 20/12; `3816bbc`, 21/12).
+  - `REVIEW_RESPONSE.md`: **Hoàng** (máy chính) cập nhật trạng thái (`f762127`, `360fa99`, 20/12); **Hiền** sửa một dòng (`452bc8c`, 20/12). Bản cập nhật cho lần nộp cuối nằm trong PR #179 của Hoàng, chưa gộp tới 23/12.
+  - Các chỗ cần sửa trong `work/WS2-hien/`: **Hoàng** (máy chính) sửa chương 2, phụ lục nguồn WS2, `arxiv/rq1.md`, mục 5.1.3, slide và lời nói, `README.md` (`f762127`, `54ce67a`, `64e512f`, `86f0fa8`, `29e0cc2`); **Lưu** cũng sửa `arxiv/rq1.md` (`964a829`, 20/12); **Hiền** sửa `README.md` (`452bc8c`). PR #179 của Hoàng thêm đoạn đầu mục 3.2 (chưa gộp tới 23/12).
 
 ## Phần dùng AI
 
-Trợ lý AI hỗ trợ tổng hợp ma trận từ 7 tệp CRediT cá nhân và trích danh sách commit thực tế bằng `git log`; Lê Hoàng Duy kiểm tra từng mã commit và chịu trách nhiệm bản cuối.
+Trợ lý AI hỗ trợ tổng hợp ma trận từ 7 tệp CRediT cá nhân và trích danh sách commit thực tế bằng `git log`; Lê Hoàng Duy kiểm tra từng mã commit và chịu trách nhiệm bản cuối. Ngày 23/12/2026, AI (Claude Code, trên máy Hào, theo góp ý lần 3 của thầy) soạn phần "ai hoàn tất" của mục chuyển người 20/12 từ `git log`; Duy cần kiểm lại.

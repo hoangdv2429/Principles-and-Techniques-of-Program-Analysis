@@ -6,7 +6,7 @@ Our primary benchmark is **Req2Test-Bench** (v1.1.0, `c0d7138`): each instance i
 
 All test generation uses **Codex CLI 0.161.0** with `gpt-6.1-sol` (`high` reasoning, ChatGPT Plus); the **generative BA tool** (A+, confirmatory run, DevBench) uses the same model (`medium`) through BRD, SRS, basic design, and detailed design with UT specs without human answers. Scripts pause near 5-hour/weekly quotas and retry interrupted instances (one quota reset in E1; 6/45 retries in A+ run 2, all `algorand-sdk`). Both E1 runs used the primary host; the two A+ runs used a second host/account; all mutation scoring ran on the primary host.
 
-*Table 1. Experiments, single-variable interventions, samples, primary tests, and evidence types.*
+*Table 1. Experiments, single-condition interventions, samples, primary tests, and evidence types.*
 
 | Experiment | Comparison | Sample | Primary Test & 95% CI | Evidence Type |
 |---|---|---|---|---|
@@ -24,4 +24,4 @@ Repeating E1 on all 180 instances (*descriptive*) showed Pass@1 agreement on 173
 
 ### Two-Tier Measurement and Reproducibility
 
-Evaluation spans (i) the **benchmark tier** (public repos, offline scripts across RQ1–RQ4) and (ii) the **department tier** (structured Likert and open-ended feedback from the BA tool's primary developer on confirmatory-run artifacts; no proprietary pilot due to NDA). Every experimental statistic is regenerated offline from committed logs and scoring receipts in our replication package without calling an LLM.
+Evaluation spans (i) the **benchmark tier** (public repos, offline scripts across RQ1–RQ4) and (ii) the **department tier** (preliminary Likert and open-ended opinion from the BA tool's primary developer on confirmatory-run artifacts; no proprietary pilot due to NDA). Every experimental statistic is regenerated offline from committed logs and scoring receipts in our replication package without calling an LLM.

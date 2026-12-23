@@ -12,9 +12,9 @@ Dành cho phiên Claude Code chạy trong WSL của anh Hoàng Đỗ. Đọc h�
 ## 2. Hai benchmark đã chọn
 
 - **Req2Test-Bench** (arXiv 2610.36584, code-philia/Req2Test-Bench, v1.1.0, commit c0d7138): xương sống định lượng. Sinh test từ yêu cầu dạng Gherkin. Chỉ số chính: KillComplete@1 (test chạy đạt VÀ diệt hết mutant mà test của lập trình viên diệt được), kèm Pass@1, mutation recall, API F1, coverage Jaccard. Bản gốc: Pass@1 tốt nhất 82.8% nhưng KillComplete@1 chỉ 33.8%.
-- **DevBench/DevEval** (arXiv 2403.08604, open-compass/DevEval, commit bb593c1f): chỉ dùng làm case study nhỏ cho master-ba, 5 repo Java (idcenter, java_heap, image-similarity, redis-cache, Actor_relationship_game). Build bằng Gradle, đo bằng JaCoCo (và PIT nếu chạy được).
+- **DevBench/DevEval** (arXiv 2403.08604, open-compass/DevEval, commit bb593c1f): chỉ dùng làm case study nhỏ cho công cụ BA tạo sinh, 5 repo Java (idcenter, java_heap, image-similarity, redis-cache, Actor_relationship_game). Build bằng Gradle, đo bằng JaCoCo (và PIT nếu chạy được).
 - JavaBench đã loại. DesBench chưa có.
-- Repo đã clone ở `~/work`: Req2Test-Bench, DevEval. master-ba (Python 3.11/uv, pipeline RF→BRD→SRS→BD+IT/ST→DD+UT) cần clone thêm khi cần.
+- Repo đã clone ở `~/work`: Req2Test-Bench, DevEval. Công cụ BA tạo sinh (Python 3.11/uv, pipeline RF→BRD→SRS→BD+IT/ST→DD+UT) cần lấy thêm khi cần.
 
 ## 3. Việc đầu tiên: kiểm môi trường (chưa chạy thí nghiệm, chưa tốn API)
 
@@ -41,7 +41,7 @@ Chỉ dùng python-docx và algorand-sdk. Bỏ Kapua (nặng, máy không đủ)
 Biến thao tác duy nhất: nguồn của "oracle" (cách hiểu yêu cầu).
 
 - Nhánh A: view target-hidden của benchmark (chuẩn).
-- Nhánh A+: như A cộng đặc tả unit test do master-ba sinh (thử trước trên 3 feature).
+- Nhánh A+: như A cộng đặc tả unit test do công cụ BA tạo sinh sinh ra (thử trước trên 3 feature).
 - Nhánh B: view không giấu code, dựng từ `base.tar.zst`.
 - Nhánh C: test của lập trình viên, chỉ để tham chiếu, KHÔNG dùng như nhóm đối chứng nhân quả.
 - E1: A so với B. E1+: A so với A+. E2: B-buggy (~30 instance). (E3, change request: đã bỏ 07/12/2026.)
@@ -59,13 +59,13 @@ Biến thao tác duy nhất: nguồn của "oracle" (cách hiểu yêu cầu).
 
 - WSL2: systemd, cgroup v2, RAM, ổ đĩa (mục 3).
 - Dựng được view không giấu (nhánh B) bằng runtime pack hay không.
-- master-ba có nhận file feature làm đầu vào (nhánh A+) hay không.
+- Công cụ BA tạo sinh có nhận file feature làm đầu vào (nhánh A+) hay không.
 - Cổng model/API key và ngân sách.
-- JES có chấp nhận Gherkin thay cho yêu cầu kiểu RF không; giảng viên có chấp nhận một preprint mới (10/2026) làm benchmark chính không.
+- Bộ phận có chấp nhận Gherkin thay cho yêu cầu kiểu RF không; giảng viên có chấp nhận một preprint mới (10/2026) làm benchmark chính không.
 
 ## 7. Quy ước và lưu ý bắt buộc
 
-- master-ba KHÔNG sinh code (Phase 10 chỉ là backlog spec).
+- Công cụ BA tạo sinh KHÔNG sinh code (Phase 10 chỉ là backlog spec).
 - NameRTS không dựa trên call graph; đừng mô tả như vậy.
 - Giữ tách bạch: đúng đắn RF→BD/DD khác với sự phù hợp DD→code.
 - Ký hiệu: P1/P2/P3 là các mức coverage; M0–M4 là mốc thời gian. Đừng dùng lẫn.

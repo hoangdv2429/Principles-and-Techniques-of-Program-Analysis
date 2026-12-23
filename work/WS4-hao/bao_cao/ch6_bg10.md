@@ -1,12 +1,12 @@
-# Chương 6 (mục 6.4): đánh giá của người dùng bộ phận trên benchmark công khai
+# Chương 6 (mục 6.4): ý kiến ban đầu của người phát triển công cụ ở bộ phận trên benchmark công khai
 
-Người viết: Đoàn Chính Hào · Khung 14/12/2026, đánh số mục theo thứ tự ghép và điền mục 6.4.2 ngày 15/12/2026; điền mục 6.4.3 và 6.4.5 từ phiếu của P1 ngày 16/12/2026; 19/12/2026 viết lại mức triển khai theo biên bản ký 18/12, bỏ mã nội bộ và đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) theo #54; 20/12/2026 sửa tên nhóm N2 theo soát chéo (#54); 22/12/2026 cập nhật câu UTQ-01 theo phép đo lại 109 ca · Loại bằng chứng: **mô tả**. Không có số tự tính (mục "Nguồn số" cuối tệp). · AI (Claude Code) dựng khung từ `work/WS1-hoang/bg10/quyet_dinh.md` mục 4 và `../pilot/README.md`, soạn 6.4.3 và 6.4.5 từ phiếu theo các điểm Hoàng nêu ở #54 (16/12), soạn bản sửa 19/12; Hào duyệt.
+Người viết: Đoàn Chính Hào · Khung 14/12/2026, đánh số mục theo thứ tự ghép và điền mục 6.4.2 ngày 15/12/2026; điền mục 6.4.3 và 6.4.5 từ phiếu của P1 ngày 16/12/2026; 19/12/2026 viết lại mức triển khai theo biên bản ký 18/12, bỏ mã nội bộ và đưa đường dẫn ra phụ lục nguồn (`phu_luc_nguon.md`) theo #54; 20/12/2026 sửa tên nhóm N2 theo soát chéo (#54); 22/12/2026 cập nhật câu UTQ-01 theo phép đo lại 109 ca; 23/12/2026 nêu rõ giới hạn của phép đo 109 ca theo góp ý lần 3 của thầy; 23/12/2026 cũng theo góp ý lần 3 (mục 4): gọi kết quả phiếu là ý kiến ban đầu (một người chấm, cũng là người phát triển công cụ), nêu cả hai chiều của UTQ-01 trên mẫu gốc (AI Claude Code soạn) · Loại bằng chứng: **mô tả**. Không có số tự tính (mục "Nguồn số" cuối tệp). · AI (Claude Code) dựng khung từ `work/WS1-hoang/bg10/quyet_dinh.md` mục 4 và `../pilot/README.md`, soạn 6.4.3 và 6.4.5 từ phiếu theo các điểm Hoàng nêu ở #54 (16/12), soạn bản sửa 19/12; Hào duyệt.
 
 ## 6.4.1 Mục đích và cách làm
 
 Lượt xác nhận (mục 6.2) đo bộ kiểm chứng trên benchmark công khai. Phần này hỏi thêm một câu mà benchmark không trả lời được: người làm việc trong bộ phận đọc kết quả thì thấy bộ kiểm chứng có dùng được không. Đây **không** phải thử nghiệm trên module thật của bộ phận, vì tài liệu và mã của bộ phận thuộc thoả thuận bảo mật (mục 1.6).
 
-- **Người đánh giá:** một người phát triển công cụ BA tạo sinh ở bộ phận (P1). Chỉ một người, nên đây là ý kiến cá nhân, không khái quát cho cả bộ phận.
+- **Người đánh giá:** một người phát triển công cụ BA tạo sinh ở bộ phận (P1). Chỉ một người chấm phiếu, cũng là người phát triển công cụ, nên báo cáo gọi kết quả phiếu là **ý kiến ban đầu**, không khái quát cho cả bộ phận.
 - **Gói gửi P1:** trang giải thích cổng 2, cổng 4 và KC_ngoài; số tổng hợp của lượt xác nhận, chép nguyên từ báo cáo kết quả, nêu cả cải thiện lẫn giới hạn và chi phí; các ca minh hoạ.
 - **Chọn ca theo quy tắc ghi trước khi có kết quả:** quy tắc được commit lên repo trước báo cáo kết quả của lượt xác nhận. Quy tắc xếp 38 cặp vào 4 nhóm, mỗi nhóm lấy ca có giá trị băm SHA256 của mã instance nhỏ nhất. Kết quả: N1 (cổng giúp) 9 ca, N2 (sinh một lần đạt, qua cổng không đạt) 0 ca, N3 (cổng báo theo benchmark nhưng sửa chưa được) 2 ca, N4 (cảnh báo giả theo hợp đồng kịch bản) không xác định được vì chưa có nhãn hợp đồng được duyệt. Gói có 2 ca: N1 và N3.
 - **Phiếu:** Likert 5 mức cho 4 ý (L1–L4), 3 câu hỏi mở (M1–M3), đồng ý sử dụng ở dạng ẩn danh.
@@ -18,11 +18,11 @@ Gói cho P1 thấy kết quả lượt xác nhận (mục 6.2) đúng như câu 
 
 ## 6.4.3 Kết quả
 
-Đánh giá của người dùng bộ phận trên benchmark công khai: một người phát triển công cụ ở bộ phận xem 2 ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến của một người, không khái quát cho cả bộ phận.
+Ý kiến ban đầu trên benchmark công khai: một người phát triển công cụ ở bộ phận xem 2 ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến ban đầu của một người, cũng là người phát triển công cụ, không khái quát cho cả bộ phận.
 
 P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem gói 2 ca (N1, N3). Gói P1 nhận giống hệt bản lưu trong repo (đã so ngày 16/12). Hoàng nhận phiếu qua tin nhắn và chép nguyên vào hồ sơ phiếu; P1 đánh "ok" vào ô được chọn, bảng dưới ghi thành điểm. P1 đồng ý cho nhóm dùng câu trả lời ở dạng ẩn danh. Cùng ngày, P1 tự chạy lại CLI của bộ kiểm chứng ở chế độ ngoại tuyến trên dữ liệu của lượt xác nhận và ra đúng số tham chiếu (mục 6.2, *kiểm tích hợp ngoại tuyến, mô tả*); P1 không gửi nhận xét về báo cáo của CLI.
 
-*Bảng 6.10. Ý kiến của P1 về bộ kiểm chứng (1 = rất không đồng ý, 5 = rất đồng ý; lý do chép nguyên văn)*
+*Bảng 6.10. Ý kiến ban đầu của P1 về bộ kiểm chứng (1 = rất không đồng ý, 5 = rất đồng ý; lý do chép nguyên văn)*
 
 | # | Ý kiến | Điểm | Lý do P1 ghi |
 |---|---|---|---|
@@ -31,12 +31,12 @@ P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem g�
 | L3 | Chi phí thêm (thời gian chờ, token) của các cổng là chấp nhận được | 4 | "Tôi thấy chấp nhận được. Đây mới là thực nghiêm có thể tối ưu trong quá trình về sau." |
 | L4 | Có thể đưa bộ kiểm chứng vào quy trình của bộ phận | 5 | "Tôi thấy hữu ích" |
 
-**Cải thiện quan sát được.** Cả 4 ý đều ở mức đồng ý trở lên: L1, L2, L4 là 5 (rất đồng ý), L3 là 4 (đồng ý). P1 tin test qua các cổng hơn test sinh một lần, thấy báo cáo của cổng giúp người review truy lỗi nhanh hơn, và cho rằng có thể đưa bộ kiểm chứng vào quy trình của bộ phận.
+**Ý kiến ban đầu.** Cả 4 ý đều ở mức đồng ý trở lên: L1, L2, L4 là 5 (rất đồng ý), L3 là 4 (đồng ý). P1 tin test qua các cổng hơn test sinh một lần, thấy báo cáo của cổng giúp người review truy lỗi nhanh hơn, và cho rằng có thể đưa bộ kiểm chứng vào quy trình của bộ phận.
 
 **Câu hỏi mở** (chép nguyên văn):
 
 - **M1. Giữ, bỏ cổng nào?** "Giữ cả 4 cổng vì mỗi cổng có một tác dụng riêng." Đây là ý kiến của P1. Lượt xác nhận và gói chỉ đo cổng 2 và cổng 4, nên câu này không phải bằng chứng cho cổng 1 và cổng 3.
-- **M2. Khi nào chặn, khi nào cảnh báo?** "Khi nào nó gây thay đổi đến spec, source of truth thì cần human in the loop cho các critical decision." Câu này khớp trả lời ngày 14/12 [B §8 câu 1]: khi đụng tới đặc tả hay nguồn chuẩn thì chặn và cần người duyệt. P1 không nêu ngưỡng cho từng cổng. Nhóm vẫn giữ cổng 1 ở mức gợi ý, vì luật kiểm đặc tả báo nhầm khoảng một phần ba số cảnh báo trên mẫu gốc, và khả năng bắt của luật trên feature khác chưa đo được: đo lại trên 109 ca sinh lại của hai feature đã dùng khi chọn luật thì bắt 108/109, còn 50 ca ngoài mẫu không có ca nào không kiểm được (mục 6.1.6, mục 1.5).
+- **M2. Khi nào chặn, khi nào cảnh báo?** "Khi nào nó gây thay đổi đến spec, source of truth thì cần human in the loop cho các critical decision." Câu này khớp trả lời ngày 14/12 [B §8 câu 1]: khi đụng tới đặc tả hay nguồn chuẩn thì chặn và cần người duyệt. P1 không nêu ngưỡng cho từng cổng. Nhóm vẫn giữ cổng 1 ở mức gợi ý, vì trên mẫu gốc (dùng để chọn luật) luật kiểm đặc tả bắt 102/107 ca không kiểm được nhưng 51/153 cảnh báo là báo nhầm, khoảng một phần ba, và khả năng bắt của luật trên feature khác chưa đo được: phép đo lại trên 109 ca sinh lại bắt 108/109, nhưng các ca này thuộc đúng hai feature đã dùng khi chọn luật; còn 50 ca ngoài mẫu không có ca nào không kiểm được để đo (mục 6.1.6, mục 1.5).
 - **M3. Còn thiếu gì để dùng thật?** "Cần có dự án sẵn sàng sử dụng quy trình AI để đưa toàn bộ vào thực tiễn."
 
 **Đặt ý kiến cạnh số đo.**
@@ -58,7 +58,7 @@ Các giới hạn ghi trước khi gửi gói, cộng các giới hạn của ch
 
 ## 6.4.5 Trả lời cho RQ4
 
-Phần cuối của RQ4 hỏi người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao. Sau khi xem kết quả lượt xác nhận và 2 ca minh hoạ trên benchmark công khai, P1 đồng ý hoặc rất đồng ý với cả 4 ý về bộ kiểm chứng (5, 5, 4, 5), muốn giữ cả 4 cổng, và thấy có thể đưa vào quy trình khi bộ phận có dự án sẵn sàng dùng quy trình AI. Đây là ý kiến của một người có lợi ích gắn với công cụ, trên benchmark công khai, *mô tả*. Biên bản ký ngày 18/12/2026 ghi bộ phận tự đánh giá ở mức "đã hoặc đang áp dụng vào quy trình", nhưng chỉ cổng 1 đã có mã trong công cụ, ở mức gợi ý (mục 6.4.4). Đây chưa phải xác nhận hiệu quả triển khai tại bộ phận.
+Phần cuối của RQ4 hỏi người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao. Sau khi xem kết quả lượt xác nhận và 2 ca minh hoạ trên benchmark công khai, P1 đồng ý hoặc rất đồng ý với cả 4 ý về bộ kiểm chứng (5, 5, 4, 5), muốn giữ cả 4 cổng, và thấy có thể đưa vào quy trình khi bộ phận có dự án sẵn sàng dùng quy trình AI. Đây là ý kiến ban đầu của một người chấm, cũng là người phát triển công cụ nên có lợi ích gắn với công cụ, trên benchmark công khai, *mô tả*. Biên bản ký ngày 18/12/2026 ghi bộ phận tự đánh giá ở mức "đã hoặc đang áp dụng vào quy trình", nhưng chỉ cổng 1 đã có mã trong công cụ, ở mức gợi ý (mục 6.4.4). Đây chưa phải xác nhận hiệu quả triển khai tại bộ phận.
 
 ## Nguồn số
 
@@ -71,4 +71,4 @@ Không có số tự tính. Số và câu chép từ các nguồn dưới; đư�
 | L1–L4, lý do, M1–M3, đồng ý ẩn danh | `work/WS1-hoang/bg10/phieu_p1.md` |
 | P1 chạy lại CLI ngoại tuyến, khớp số tham chiếu | mục 6.2 của Việt; `work/WS6-viet/gates_offline/replay_p1/summary.json` |
 | Biên bản ký 18/12, mức áp dụng và phạm vi | `Confirmation/README.md`; mục 8.5 (`work/WS1-hoang/bao_cao/ch8.md`) |
-| Một phần ba báo nhầm (51/153), 50 ca ngoài mẫu, 108/109 ca sinh lại | mục 6.1.6 (`work/WS3-thuyanh/bao_cao/ch6.md`) |
+| Bắt 102/107 và một phần ba báo nhầm (51/153) trên mẫu gốc, 50 ca ngoài mẫu, 108/109 ca sinh lại | mục 6.1.6 (`work/WS3-thuyanh/bao_cao/ch6.md`) |

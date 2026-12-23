@@ -2,7 +2,7 @@
 
 Danh mục nền gồm 29 tài liệu nhóm đã trích trong hai lần báo cáo tiến độ (19/11 và 25/11/2026), do Đỗ Việt Hoàng lập ngày 28/11/2026; các bảng bên dưới được giữ nguyên (số thứ tự [n] theo slide báo cáo tiến độ). Cập nhật cho bản nộp cuối: Nguyễn Thị Thu Hiền, 18/12/2026.
 
-- **BibTeX dùng trong báo cáo:** [`references.bib`](references.bib) — 39 khoá, đồng bộ với `work/WS2-hien/refs.bib` (18/12/2026): 22 khoá của hai báo cáo tiến độ, 12 bài bổ sung BG-06, 3 tài liệu phương pháp BG-03 (Popper, Hevner, Peffers), Braun & Clarke (BG-07) và preprint Ma & Eisty (15/12/2026).
+- **BibTeX dùng trong báo cáo:** [`references.bib`](references.bib) — 42 khoá, đồng bộ với `work/WS2-hien/refs.bib` (23/12/2026): 22 khoá của hai báo cáo tiến độ, 12 bài bổ sung BG-06, 3 tài liệu phương pháp BG-03 (Popper, Hevner, Peffers), Braun & Clarke (BG-07) preprint Ma & Eisty (15/12/2026) và ba bài thêm theo góp ý lần 3 của thầy (TestSuiteBench, RESTestBench, MutGen, 23/12/2026).
 - **Tổng quan tài liệu:** [`tong_quan.md`](tong_quan.md) — bốn mảng nghiên cứu, khoảng trống RQ1–RQ4, vị trí đề tài và danh mục 12 bài bổ sung BG-06.
 - **File PDF:** [`pdf/`](pdf/), tên file là `<số>_<khoá BibTeX>.pdf` (26 file của danh mục nền 29 tài liệu).
 - **Tóm tắt từng bài và nguồn kiểm chứng:** [`work/WS2-hien/related_work.md`](../work/WS2-hien/related_work.md), [`work/WS2-hien/bg06_bai_moi.md`](../work/WS2-hien/bg06_bai_moi.md).
@@ -104,6 +104,9 @@ Các tài liệu dưới đây không nằm trong danh mục nền 29 tài liệ
 | `peffers2007design` | Peffers và cộng sự, A Design Science Research Methodology for Information Systems Research | Mục 3.2.4 |
 | `braun2006thematic` | Braun và Clarke, Using Thematic Analysis in Psychology | BG-07 (Hào); chưa trích trong báo cáo |
 | `ma2026requirements` | Ma và Eisty, From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs (arXiv 2607.10277, preprint) | Mục 2.3 (bổ sung 15/12/2026, ngoài 12 bài BG-06) |
+| `egashira2026testsuitebench` | Egashira và cộng sự, TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications (arXiv 2610.13065, preprint) | Mục 2.3, 2.6 (bổ sung 23/12/2026 theo góp ý lần 3 của thầy) |
+| `kogler2026restestbench` | Kogler và cộng sự, RESTestBench: A Benchmark for Evaluating the Effectiveness of LLM-Generated REST API Test Cases from NL Requirements (arXiv 2604.25862, được nhận ở EASE 2026) | Mục 2.3, 2.6 (bổ sung 23/12/2026) |
+| `wang2026mutgen` | Wang và cộng sự, Mutation-Guided Unit Test Generation with a Large Language Model (IEEE TSE, 10.1109/TSE.2026.3682975; arXiv 2506.02954) | Mục 2.2, 2.6 (bổ sung 23/12/2026) |
 
 ## Cách lấy file
 

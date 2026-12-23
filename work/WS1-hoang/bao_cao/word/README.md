@@ -26,6 +26,8 @@ python work/WS1-hoang/bao_cao/word/dung_word.py --check
 
 `--check` báo lỗi khi: thiếu chữ so với chương, số bảng hay số hình khác bản PDF, thiếu tài liệu tham khảo, còn mã LaTeX, hoặc có tên công ty hay công cụ.
 
+**Sửa 23/12/2026 theo góp ý lần 3 của thầy:** bìa có MSSV, lời cam đoan có ngày và bảng chữ ký, đều đọc từ `info.tex` nên trùng bản PDF.
+
 ## Giới hạn
 
 - Đã xem bằng LibreOffice, chưa mở bằng Microsoft Word.

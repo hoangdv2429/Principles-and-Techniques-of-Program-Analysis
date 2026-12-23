@@ -20,7 +20,7 @@ Nguồn: `work/WS4-hao/bao_cao/ch1.md` (1.1, 1.2, 1.6). Không có số.
 
 - **Giữ nguyên** chuỗi tài liệu và luồng review cũ [B §5]. Kết quả cổng 1 (kiểm đặc tả UT) về vòng review tài liệu; cổng 2–4 (kiểm test) về vòng review UT code [B §5; H câu 3]. Cách chia này là nhóm đọc, **chưa được P1 xác nhận**.
 - **Ai chạy:** cổng chạy tự động, TL xem kết quả [H câu 3]. **Ngoại lệ:** người phụ trách task thảo luận với team, kết luận và chịu trách nhiệm [H câu 2].
-- **Ngưỡng:** P1 muốn **chặn** khi đặc tả chưa rõ hoặc có thể sai, chỉ **cảnh báo** khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1]. Nhóm giữ cổng 1 ở mức **gợi ý** (quyết định 15/12): luật UTQ-01 báo nhầm 51/153 trên mẫu gốc; đo lại 109 ca sinh lại của hai feature cũ bắt 108/109, nhưng **trên feature khác chưa đo** (mục 6.1.6). Cổng 2–4: cảnh báo.
+- **Ngưỡng:** P1 muốn **chặn** khi đặc tả chưa rõ hoặc có thể sai, chỉ **cảnh báo** khi nguồn chuẩn không bị ảnh hưởng [B §8 câu 1]. Nhóm giữ cổng 1 ở mức **gợi ý** (quyết định 15/12): luật UTQ-01 bắt 102/107 ca trên mẫu gốc nhưng 51/153 cảnh báo là báo nhầm; đo lại 109 ca sinh lại của hai feature cũ bắt 108/109, nhưng **trên feature khác, khả năng bắt chưa đo được** (mục 6.1.6). Cổng 2–4: cảnh báo.
 - **Điều kiện đưa vào quy trình:** khách hàng đồng ý dùng quy trình mới [B §5].
 
 Nguồn: `work/WS4-hao/khao_sat/to_be.md`, `ch1.md` (1.5); hình: `bao_cao/hinh/to_be.tikz`. Số 51/153: `work/WS1-hoang/cong1-cong-cu/cong1_ket_qua.md` (chương 6.1.6).
@@ -44,7 +44,7 @@ Nguồn: `work/WS4-hao/bao_cao/ch6_devbench.md` (mục 6.3); số do `bao_cao/so
 
 # Slide 4 – Đánh giá của bộ phận: người phát triển công cụ đánh giá bộ kiểm chứng
 
-P1 xem gói kết quả lượt xác nhận và 2 ca chọn theo quy tắc ghi trước khi có kết quả, trả lời phiếu ngày 16/12. *Mô tả; ý kiến của một người.*
+P1 xem gói kết quả lượt xác nhận và 2 ca chọn theo quy tắc ghi trước khi có kết quả, trả lời phiếu ngày 16/12. *Mô tả; ý kiến ban đầu của một người, cũng là người phát triển công cụ.*
 
 | # | Ý kiến về bộ kiểm chứng | Điểm (1–5) |
 |---|---|---|
@@ -56,7 +56,7 @@ P1 xem gói kết quả lượt xác nhận và 2 ca chọn theo quy tắc ghi t
 - **Giữ cả 4 cổng** (M1) là ý kiến; lượt xác nhận chỉ đo cổng 2 và 4.
 - **Chi phí:** P1 kỳ vọng cổng giảm token; số đo: token **cao hơn khoảng 63%**. L4 kèm điều kiện: cần dự án sẵn sàng dùng quy trình AI (M3).
 - **P1 tự chạy lại CLI** ngoại tuyến: khớp 2/38 (G2), 15/38 (G4) với số tham chiếu; *kiểm tích hợp*, không phải bằng chứng hiệu quả.
-- **Biên bản ký 18/12:** "đã hoặc đang áp dụng" từ 15/12; chỉ **cổng 1** có mã (gợi ý), cổng 2–4 mới là đề xuất; PR công cụ **chưa gộp**.
+- **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, PR **chưa gộp**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức “đã hoặc đang áp dụng”, tính từ 15/12.
 - Giới hạn: một người (người phát triển công cụ), 2 ca, benchmark công khai; chưa đo hiệu quả trên dự án thật.
 
 Nguồn: `work/WS4-hao/bao_cao/ch6_bg10.md` (mục 6.4); 2/38, 15/38: `work/WS6-viet/gates_offline/replay_p1/`, mục 6.2; phiếu chép nguyên ở `work/WS1-hoang/bg10/phieu_p1.md`; 63%: `work/WS6-viet/xac_nhan/ket_qua.md` (mục 4, 5); biên bản ký: `Confirmation/README.md`, mục 8.5.

@@ -14,10 +14,16 @@
 \vspace{1.2cm}
 {\fontsize{18pt}{24pt}\selectfont\bfseries\MakeUppercase{\tenDeTai}\par}
 \vspace{1.4cm}
+% Danh sách thành viên và MSSV lấy từ \thanhVienNhom trong info.tex
+\renewcommand{\thanhVien}[3]{#1.~#2 & #3\tabularnewline}
 \begin{tabular}{@{}ll@{}}
 Giảng viên hướng dẫn: & {\giangVien}\tabularnewline
 Nhóm thực hiện: & {\tenNhom}\tabularnewline
-& {\thanhVienNhom}\tabularnewline
+& \renewcommand{\arraystretch}{0.85}%
+  \begin{tabular}[t]{@{}l@{\hspace{1.5em}}l@{}}
+  \textit{Họ và tên} & \textit{MSSV}\tabularnewline
+  \thanhVienNhom
+  \end{tabular}\tabularnewline
 \end{tabular}
 \vfill
 {\large\diaDiemNam\par}

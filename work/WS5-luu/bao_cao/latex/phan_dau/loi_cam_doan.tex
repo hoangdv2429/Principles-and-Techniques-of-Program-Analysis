@@ -2,10 +2,24 @@
 
 Nhóm M3 xin cam đoan nội dung tiểu luận này là kết quả làm việc của các thành viên trong nhóm. Các số liệu trong báo cáo đều chạy lại được từ dữ liệu và mã nguồn trong kho mã của nhóm. Mọi tài liệu tham khảo đều được trích dẫn đầy đủ. Phần việc có dùng công cụ AI được ghi rõ trong Phụ lục A.
 
-\vspace{1.2cm}
+% Ngày ký (\ngayCamDoan) và danh sách thành viên (\thanhVienNhom) ở info.tex; cột chữ ký để trống cho từng người ký.
+% Bản Word lấy đoạn cam đoan ở khối thứ hai của tệp này (dung_word.py), nên giữ đoạn đó liền một khối.
+\vspace{0.8cm}
 \hfill
-\begin{minipage}{0.45\textwidth}
+\begin{minipage}{0.5\textwidth}
 \centering
-Hà Nội, ngày \dots\ tháng 12 năm 2026\par
-\textbf{Đại diện nhóm}
+Hà Nội, \ngayCamDoan\par
+\textbf{Các thành viên nhóm M3}
 \end{minipage}
+
+\vspace{0.5cm}
+\begin{center}
+\setstretch{1.0}
+\renewcommand{\arraystretch}{2.6}
+\renewcommand{\thanhVien}[3]{#1 & #2 & #3 & \tabularnewline\hline}
+\begin{tabular}{|c|p{5.4cm}|c|p{4.4cm}|}
+\hline
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \centering\arraybackslash\textbf{Chữ ký}\tabularnewline\hline
+\thanhVienNhom
+\end{tabular}
+\end{center}

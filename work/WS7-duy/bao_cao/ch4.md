@@ -1,6 +1,6 @@
 # Chương 4. Thiết kế thực nghiệm chung
 
-Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp, Duy đã duyệt 14/12** (AI soạn từ tài liệu trong repo). Đánh số mục và bảng là tạm.
+Người viết: Lê Hoàng Duy · Ngày: 14/12/2026 · Trạng thái: **nháp, Duy đã duyệt 14/12** (AI soạn từ tài liệu trong repo); 23/12/2026 sửa mục 4.7 theo góp ý lần 3 của thầy: gọi phần bộ phận là ý kiến ban đầu (AI soạn, chờ Duy đọc lại). Đánh số mục và bảng là tạm.
 
 > **Ghi chú khi ghép (xoá khi ghép):** số trong chương này lấy từ script của Duy (`dong_gop_so.py`, `stability.py`, `aplus_vs_noise.py`, `bg09/kiem_chung.py`) hoặc là thông số thiết kế (cỡ mẫu, seed, commit). Số của người khác không chép lại, chỉ trỏ sang file hoặc chương chứa số (quy tắc 10). Mục 4.5 viết theo đúng từng script (sửa 15/12 theo rà soát 14/12, #54).
 
@@ -98,7 +98,7 @@ Hệ quả: không đọc chênh lệch giữa hai nhánh ở từng instance t�
 
 ## 4.7. Ma trận đo hai tầng
 
-Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có đánh giá của người phát triển công cụ trên kết quả benchmark công khai (đánh giá của bộ phận). Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA.
+Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có ý kiến ban đầu của một người phát triển công cụ, cũng là người chấm phiếu duy nhất, trên kết quả benchmark công khai. Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA.
 
 *Bảng 4.5. Ma trận đo hai tầng.*
 
@@ -112,7 +112,7 @@ Hệ quả: không đọc chênh lệch giữa hai nhánh ở từng instance t�
 | Mức dao động | benchmark | RQ2, RQ4 | hai lượt E1, hai lượt A+ trên 45 instance | đếm, kappa, McNemar; mô tả |
 | KC_ngoài, cảnh báo cổng | benchmark, dữ liệu chưa dùng | RQ3, RQ4 | lượt xác nhận (38 cặp chưa dùng) | hoán dấu theo cụm, bootstrap cụm |
 | Chi phí | benchmark | RQ4 | nhật ký vận hành các lượt chạy và lượt xác nhận | mô tả |
-| Đánh giá áp dụng | bộ phận | RQ4 | đánh giá của bộ phận (phiếu P1) | mô tả; 1 người đánh giá, không khái quát |
+| Đánh giá áp dụng | bộ phận | RQ4 | ý kiến ban đầu (phiếu P1) | mô tả; 1 người chấm, cũng là người phát triển công cụ; không khái quát |
 
 ## 4.8. Tái lập
 

@@ -2,7 +2,7 @@
 
 Người viết: Đinh Thuỳ Anh · Ngày: 12/12/2026, cập nhật 20/12 (thêm đo lại 109 ca, #166) · Trạng thái: đã rà soát. *AI soạn nháp; Thuỳ Anh đọc và duyệt.*
 
-Phần này trả lời nửa đầu của RQ4: đặc tả UT của công cụ BA tạo sinh, **trước** bộ kiểm chứng, có làm test bắt lỗi tốt hơn không. Phần sau, về bộ kiểm chứng, do Việt viết; phần DevBench và đánh giá tại bộ phận do Hào viết.
+Phần này trả lời nửa đầu của RQ4: đặc tả UT của công cụ BA tạo sinh, **trước** bộ kiểm chứng, có làm test bắt lỗi tốt hơn không. Phần sau trình bày bộ kiểm chứng (mục 6.2), DevBench (mục 6.3) và đánh giá tại bộ phận (mục 6.4).
 
 Mọi số trong phần này đều chạy lại được bằng script; nguồn số liệu và cách tái lập: xem phần RQ4 (đặc tả UT) trong phụ lục dữ liệu và mã nguồn.
 
@@ -33,7 +33,7 @@ Công cụ BA tạo sinh đang được bộ phận phát triển có một bư�
 
 Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `mau_thuan` > `ca_loi` > `ca_bien` > `lap_examples`: ca không kiểm được thì phần "thêm" cũng vô ích, ca trái yêu cầu thì có hại. AI đề xuất nhãn cho cả 415 ca. Thuỳ Anh đặt bộ nhãn và các luật ranh giới, rồi duyệt: 24 ca đầu (feature `tbl-cell-access`) duyệt từng ca (22/11); 391 ca còn lại duyệt theo nhóm, sau khi đọc lý do chung và độ chắc chắn AI ghi cho từng nhóm (362 ca ngày 24/11, 29 ca ranh giới ngày 25/11). Sau đó Thuỳ Anh đọc lại từng ca 24 ca quan trọng (07/12, đồng ý 24/24) và xét lại 9 ca lệch cùng Hiền.
 
-**Độ tin cậy của nhãn.** Chọn trước một mẫu 51 ca (seed 20261118, phân tầng theo feature): 10 ca pilot do Hiền mã hoá lại, 41 ca mẫu vừa do anh Hoàng mã hoá lại; làm tay, không dùng AI, không xem nhãn của Thuỳ Anh. Đo Cohen's kappa, KTC 95% bằng bootstrap theo ca.
+**Độ tin cậy của nhãn.** Chọn trước một mẫu 51 ca (seed 20261118, phân tầng theo feature): 10 ca pilot do Hiền mã hoá lại, 41 ca mẫu vừa do Hoàng mã hoá lại; làm tay, không dùng AI, không xem nhãn của Thuỳ Anh. Đo Cohen's kappa, KTC 95% bằng bootstrap theo ca.
 
 **So A với A+.** A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin là các ca UT của scenario đó. Trên 45 instance mẫu vừa (python-docx 24, algorand-sdk 21), A và A+ mỗi nhánh có 2 lượt; A lấy từ hai lượt của thí nghiệm E1, A+ là hai lượt chạy riêng cho nhánh này. Lấy mức dao động giữa hai lượt cùng nhánh làm thước đo: khác biệt A+ so với A không vượt mức này thì coi là chưa phát hiện được tác dụng. Cách so này được chọn sau khi đã có số (ghi trong nhật ký thí nghiệm của nhóm); chỉ phần chọn 45 instance là định trước. A và A+ chạy khác máy, khác tài khoản và khác ngày; ở A+ lượt 2 có **6/45 instance bị chặn hạn mức rồi sinh lại** (cả 6 thuộc algorand-sdk).
 
@@ -64,7 +64,7 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 | Phần | Người mã hoá lại | Số ca | Trùng | Cohen's kappa | KTC 95% |
 |---|---|---:|---:|---:|---|
 | Pilot | Hiền | 10 | 9 | 0,80 | [0,40; 1,00] |
-| Mẫu vừa | anh Hoàng | 41 | 33 | 0,58 | [0,33; 0,80] |
+| Mẫu vừa | Hoàng | 41 | 33 | 0,58 | [0,33; 0,80] |
 | **Gộp** | | **51** | **42** | **0,63** | **[0,42; 0,83]** |
 
 Đồng thuận ở mức **vừa phải** (κ = 0,63, đo trước khi bàn các ca lệch). Có 9 ca lệch, trong đó 7 ca cùng một kiểu: Thuỳ Anh gán `lap_examples`, người mã hoá lại gán `khong_kiem_duoc`. Đó là những ca có kỳ vọng nói lại kết quả của Examples bằng lời vòng vo (ví dụ "nhánh tắt trả về trạng thái tắt"). Sau khi đo, Thuỳ Anh bổ sung một luật cho codebook: kỳ vọng nói lại kết quả Examples vẫn kiểm được, vì giá trị cụ thể lấy từ dòng Examples tương ứng. Hiền xét lại cả luật lẫn 9 ca và đồng ý giữ nhãn ở 9/9 ca (08/12); sau thống nhất không còn ca lệch. Kappa sau thống nhất không dùng làm số đo độ tin cậy, vì hai bên đã bàn với nhau.
@@ -80,7 +80,7 @@ Khi một ca hợp nhiều nhãn, chọn theo thứ tự `khong_kiem_duoc` > `ma
 
 Trung bình hai lượt, A và A+ đều diệt đủ mutant ở 21/45 instance (46,7%); Pass trung bình là 81,1% (A) và 78,9% (A+). Khác biệt giữa A+ và A ở từng cặp lượt (từ −3 đến +3 instance) nằm trong mức dao động giữa hai lượt cùng nhánh: chạy lại A làm 2 instance đổi kết quả KillComplete, chạy lại A+ làm 10 instance đổi kết quả. Vậy trên 45 instance này **chưa phát hiện khác biệt giữa A+ và A vượt mức dao động giữa các lượt**; điều này không có nghĩa là đặc tả UT không giúp gì hay làm kém đi. Mẫu 45 instance cũng nhỏ: phép so cặp (McNemar chính xác) chỉ đạt p < 0,05 khi có ít nhất 6 instance lệch cùng một chiều và không instance nào lệch chiều ngược lại, tức khoảng 13 điểm phần trăm, nên khác biệt nhỏ hơn mức đó khó phát hiện. Lô pilot 13 instance chỉ dùng để thử luồng chạy, không dùng cho kết luận này.
 
-Nối nhãn ca UT với kết quả từng instance (anh Hoàng tính lại bằng script riêng, số khớp):
+Nối nhãn ca UT với kết quả từng instance (tính lại độc lập bằng script thứ hai, số khớp):
 
 *Bảng 6.5. KillComplete theo nhóm instance, nối nhãn ca UT với kết quả (quan sát sau khi xem số)*
 

@@ -1,6 +1,6 @@
 # Nhật ký triển khai tại bộ phận
 
-Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng trong repo. Chỉ ghi việc liên quan tới bộ phận; các thí nghiệm khác trên benchmark xem `EXPERIMENTS.md`.
+Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng trong repo. Chỉ ghi việc liên quan tới bộ phận; các thí nghiệm khác trên benchmark xem `EXPERIMENTS.md`. 23/12/2026 sửa theo góp ý lần 3 của thầy: dòng phiếu ghi là ý kiến ban đầu (AI soạn).
 
 | Ngày (2026) | Việc | Ai | Minh chứng |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng
 | 14/12 | Hỏi bổ sung 7 câu: P1 trả lời câu 1, 5, 7; câu 2, 3, 4, 6 ghi nguồn [H] | Hoàng | [B §8], [`tra_loi_bo_sung_H_14-12.md`](../work/WS1-hoang/phong_van/tra_loi_bo_sung_H_14-12.md) |
 | 14/12 | Việt kiểm kỹ thuật và duyệt gói đánh giá | Việt | [`pilot/goi/README.md`](../work/WS4-hao/pilot/goi/README.md) |
 | 15/12 | Luật gợi ý cổng 1 (UTQ-01) ghi vào nhánh của repo công cụ (commit `eeb6b36`); giữ cổng 1 ở mức gợi ý, không chặn | Hoàng | [`cong1-cong-cu/README.md`](../work/WS1-hoang/cong1-cong-cu/README.md); `Confirmation/README.md` |
-| 16/12 | Gửi gói cho P1; nhận phiếu: L1–L4 = 5, 5, 4, 5, đồng ý dùng ẩn danh | Hoàng gửi và nhận | [`phieu_p1.md`](../work/WS1-hoang/bg10/phieu_p1.md), [`thu_p1.md`](../work/WS1-hoang/bg10/thu_p1.md) |
+| 16/12 | Gửi gói cho P1; nhận phiếu (ý kiến ban đầu của một người chấm, cũng là người phát triển công cụ): L1–L4 = 5, 5, 4, 5, đồng ý dùng ẩn danh | Hoàng gửi và nhận | [`phieu_p1.md`](../work/WS1-hoang/bg10/phieu_p1.md), [`thu_p1.md`](../work/WS1-hoang/bg10/thu_p1.md) |
 | 16/12 | P1 tự chạy lại CLI ngoại tuyến; cổng 2 là 2/38, cổng 4 là 15/38, khớp số tham chiếu | P1; Hoàng commit kết quả | [`replay_p1/summary.json`](../work/WS6-viet/gates_offline/replay_p1/summary.json) |
 | 17/12 | Đo luật cổng 1 trên 50 ca ngoài mẫu: không có ca không kiểm được; báo 1/50, là báo nhầm | Thuỳ Anh | báo cáo mục 6.1.6, [`ch6.md`](../work/WS3-thuyanh/bao_cao/ch6.md) |
 | 17/12 | PR chứa luật cổng 1 ở repo công cụ chuyển sang chờ review | Hoàng | [`cong1-cong-cu/README.md`](../work/WS1-hoang/cong1-cong-cu/README.md) |

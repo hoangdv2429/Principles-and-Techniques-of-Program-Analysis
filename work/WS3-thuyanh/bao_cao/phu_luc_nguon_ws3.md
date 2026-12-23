@@ -1,6 +1,6 @@
 # Dữ liệu và mã nguồn của phần RQ4 (đặc tả UT) và mục 5.1.5
 
-Đường dẫn tính từ gốc repo. Phụ lục này là phần WS3 đề nghị ghép vào phụ lục dữ liệu và mã nguồn chung; không đổi tên tệp hay thư mục. Không script nào gọi model hay chấm lại benchmark; chỉ cần Python 3 với thư viện chuẩn.
+Đường dẫn tính từ gốc repo. Không script nào gọi model hay chấm lại benchmark; chỉ cần Python 3 với thư viện chuẩn.
 
 ## Mã hoá 415 ca UT và độ tin cậy của nhãn (mục 6.1.2 đến 6.1.4)
 
@@ -8,7 +8,7 @@
 - Nhãn và lý do từng ca, cột `duyet_boi`: `work/WS3-thuyanh/ut_codes.csv`.
 - Đặc tả UT gốc: thư mục `json/test_ut/` của từng feature trong `results/Aplus/` (pilot) và `results/Aplus2/` (mẫu vừa).
 - Số của Bảng 6.1, 6.2: `python3 work/WS3-thuyanh/bao_cao/so_lieu_chuong.py` (ra `so_lieu_chuong.md`); danh sách ca theo nhãn: `python3 work/WS3-thuyanh/tach_theo_nhan.py` (ra `ut_theo_nhan.md`).
-- Mẫu 51 ca mã hoá lại (seed 20261118): `work/WS3-thuyanh/sample.py`; đồng thuận (Bảng 6.3): `python3 work/WS3-thuyanh/agreement.py` (ra `agreement.md`), đọc `work/WS2-hien/ut_recode.csv` (Hiền) và `work/WS1-hoang/recode_Aplus2/ut_recode_Aplus2.csv` (anh Hoàng).
+- Mẫu 51 ca mã hoá lại (seed 20261118): `work/WS3-thuyanh/sample.py`; đồng thuận (Bảng 6.3): `python3 work/WS3-thuyanh/agreement.py` (ra `agreement.md`), đọc hai bản mã hoá lại `work/WS2-hien/ut_recode.csv` và `work/WS1-hoang/recode_Aplus2/ut_recode_Aplus2.csv`.
 
 ## A+ so với A (mục 6.1.5)
 

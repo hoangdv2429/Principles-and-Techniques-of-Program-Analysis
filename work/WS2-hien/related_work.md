@@ -8,7 +8,7 @@ Thay đổi ngày 07/12/2026 theo BG-01 (`BAN_GIAO.md`): bỏ hẳn RQ4 cũ (lan
 
 Quy ước:
 
-- Trích dẫn dùng khoá trong `refs.bib` (39 mục, đã đối chiếu Crossref và arXiv API; cập nhật 15/12/2026).
+- Trích dẫn dùng khoá trong `refs.bib` (42 mục, đã đối chiếu Crossref và arXiv API; cập nhật 23/12/2026).
 - "Nguồn tóm tắt" ở phụ lục A ghi AI dựa vào đâu để viết câu đóng góp: `abstract arXiv`, `paper` (toàn văn Hiền gửi), hoặc `chỉ tên bài` (chưa có tóm tắt, phải đọc rồi viết lại).
 - Trích bản đăng tạp chí; bản arXiv chỉ để đọc miễn phí và có thể khác bản đăng.
 - Theo `AGENTS.md` quy tắc 9: gọi đối tác là "công ty", gọi công cụ là "công cụ BA tạo sinh".

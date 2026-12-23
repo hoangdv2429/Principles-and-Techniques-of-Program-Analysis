@@ -1,6 +1,6 @@
 # Hướng dẫn tái lập kết quả (REPRODUCE)
 
-Người viết: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 · Phạm vi: tái lập theo **3 mức** cho đề tài 1TT, nhóm M3, môn IT5440.
+Người viết: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026; 23/12/2026 sửa số phép kiểm của `kiem_so.py` (27 số) theo góp ý lần 3 của thầy · Phạm vi: tái lập theo **3 mức** cho đề tài 1TT, nhóm M3, môn IT5440.
 
 Mọi tệp dữ liệu thô, biên nhận chấm (`receipt`) và script phân tích được giữ nguyên vị trí trong `results/`, `tools/` và `work/` để bảo toàn tính tái lập.
 
@@ -44,7 +44,7 @@ python3 -B work/WS6-viet/xac_nhan/check_pre_g4.py
 # Kiểm bản viết lại độc lập luật gợi ý UTQ-01 (cổng 1, không cần mã công cụ BA)
 python3 -B work/WS3-thuyanh/utq01/do_utq01.py
 
-# Kiểm toàn bộ 26 con số và minh chứng trong hồ sơ triển khai tại bộ phận (Industrial_Evaluation/)
+# Kiểm toàn bộ 27 con số và minh chứng trong hồ sơ triển khai tại bộ phận (Industrial_Evaluation/)
 python3 -I -B Industrial_Evaluation/kiem_so.py
 ```
 

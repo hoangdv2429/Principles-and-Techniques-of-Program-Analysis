@@ -2,7 +2,7 @@
 
 Người làm: Nguyễn Thị Thu Hiền (WS2) · Ngày: 18/12/2026.
 
-Tệp này tóm tắt bức tranh tài liệu của đề tài: bốn mảng nghiên cứu, khoảng trống tương ứng với RQ1–RQ4, vị trí của đề tài so với năm công trình gần nhất và cách tìm, chọn tài liệu. Bản đầy đủ hơn ở `work/WS2-hien/related_work.md`; bản trong báo cáo ở chương 2; BibTeX dùng cho báo cáo ở [`references.bib`](references.bib) (39 khoá, cập nhật 18/12/2026).
+Tệp này tóm tắt bức tranh tài liệu của đề tài: bốn mảng nghiên cứu, khoảng trống tương ứng với RQ1–RQ4, vị trí của đề tài so với năm công trình gần nhất và cách tìm, chọn tài liệu. Bản đầy đủ hơn ở `work/WS2-hien/related_work.md`; bản trong báo cáo ở chương 2; BibTeX dùng cho báo cáo ở [`references.bib`](references.bib) (42 khoá, cập nhật 23/12/2026).
 
 ## 1. Phạm vi và cách tìm, chọn tài liệu
 
@@ -26,7 +26,7 @@ Navarro và Ibarra \cite{navarro2026automatic} ánh xạ 61 nghiên cứu (2004�
 
 Với BDD, Binamungu và Maro \cite{binamungu2023bdd} chỉ ra thiếu thước đo chất lượng cho đặc tả BDD trong 166 nghiên cứu và ít góc nhìn công nghiệp; Hassani và cộng sự \cite{hassani2026law} cho 10 người đánh giá 60 kịch bản Gherkin do LLM sinh, vẫn có thiếu sót, chi tiết bịa và ý định lẫn lộn; Ferreira và cộng sự \cite{ferreira2025acceptance} nối chuỗi user story → Gherkin → Cypress, với 60% test đúng kịch bản ban đầu và 92% sau khi bổ sung ngữ cảnh hoặc sửa nhỏ. Milchevski và cộng sự \cite{milchevski2025multistep} sinh đặc tả kiểm thử mức hệ thống trong ngành ô tô. Req2Test-Bench \cite{qi2026req2test} là benchmark duy nhất trong mảng này chấm test sinh từ yêu cầu bằng khả năng phát hiện lỗi: 5.086 instance từ artefact BDD của 8 dự án mã nguồn mở, cấu hình tốt nhất đạt 82,8% pass nhưng chỉ 33,8% kill-complete; DevEval \cite{li2024deveval} mở rộng đánh giá sang toàn vòng đời phát triển. Ma và Eisty \cite{ma2026requirements} sinh oracle Java từ yêu cầu nghiệp vụ viết tay cho 10 lỗi thật của Defects4J Lang mà không cho mô hình xem mã nguồn hay cặp vào–ra mẫu; oracle sinh ra khớp yêu cầu tốt hơn khớp hành vi hệ thống đang kiểm, độ chính xác dao động mạnh theo lỗi và mô hình, còn quan hệ với độ kỹ thuật hay độ mơ hồ của yêu cầu chưa rõ (nghiên cứu thí điểm, preprint).
 
-**Khoảng trống → RQ1.** Ngoài Req2Test-Bench, test và đặc tả sinh từ yêu cầu chủ yếu được đánh giá bằng cú pháp, độ giống tài liệu có sẵn hoặc cảm nhận người dùng; khi test hỏng, nguyên nhân mới được phân loại thô \cite{ferreira2025acceptance}. Chưa có nghiên cứu phân tầng khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle đối với test sinh từ yêu cầu.
+**Khoảng trống → RQ1.** Đã có ba benchmark chấm test sinh từ đặc tả bằng mutant: Req2Test-Bench, TestSuiteBench \cite{egashira2026testsuitebench} và RESTestBench \cite{kogler2026restestbench} (hai bài sau thêm ngày 23/12/2026 theo góp ý lần 3 của thầy). Ngoài các benchmark này, test và đặc tả sinh từ yêu cầu chủ yếu được đánh giá bằng cú pháp, độ giống tài liệu có sẵn hoặc cảm nhận người dùng; khi test hỏng, nguyên nhân mới được phân loại thô \cite{ferreira2025acceptance}. Trong số đã khảo sát, chưa có nghiên cứu phân tầng khâu hỏng trên thang sinh → biên dịch → nối → thực thi → oracle đối với test sinh từ yêu cầu.
 
 ### 2.3. Đo chất lượng của test (RQ3)
 

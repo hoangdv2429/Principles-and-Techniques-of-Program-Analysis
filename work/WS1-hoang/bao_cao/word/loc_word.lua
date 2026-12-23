@@ -6,6 +6,7 @@ f:close()
 
 function RawInline(el)
   if el.format == "html" then return {} end
+  if el.format == "openxml" then return nil end -- dấu tab ở danh sách thành viên trên bìa (dung_word.py)
   local ks = el.text:match("^\\cite[tp]?{([^}]*)}$")
   if not ks then error("LaTeX nội dòng chưa hỗ trợ: " .. el.text) end
   local ds = {}

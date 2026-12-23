@@ -13,7 +13,7 @@ Bản tiếng Anh cho các phần Hiền phụ trách trong báo cáo. Ngày 16/
 ## Nguồn và kiểm lại
 
 - Nguồn dữ liệu, script và đường dẫn đã tách khỏi phần thân: `work/WS2-hien/bao_cao/phu_luc_nguon_ws2.md`.
-- Ch2: `work/WS2-hien/bao_cao/ch2.md`, `bg06_tim_kiem.md`, `related_work.md`, `refs.bib` (39 khoá).
+- Ch2: `work/WS2-hien/bao_cao/ch2.md`, `bg06_tim_kiem.md`, `related_work.md`, `refs.bib` (42 khoá).
 - Ch3.2: `work/WS2-hien/bao_cao/ch3.md`, `triet_ly.md`; kết quả lượt xác nhận từ `work/WS6-viet/xac_nhan/ket_qua.md` (38 cặp, 15/38 → 24/38, +23,68 điểm, p = 0,015625, KTC [+11,11; +36,84]; token +63%, thiếu một phiên gates).
 - Ch5.1: `work/WS2-hien/bao_cao/ch5_1.md`, `ch5_1_so_lieu.py`; `fail_causes.csv`; 72/73, KTC [92,6; 99,97].
 - Đánh giá của bộ phận: gói gửi ngày 16/12; phiếu đã về ngày 16/12 (trước hạn 10:00 18/12), kết quả ở phần RQ4 (Hào). Bản tiếng Anh ghi trạng thái này trong `philosophy_methodology.md`.
