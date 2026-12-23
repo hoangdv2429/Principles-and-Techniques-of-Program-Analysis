@@ -20,13 +20,13 @@ Cả ba bài giảng viên nêu (TestSuiteBench, RESTestBench, MutGen) đều đ
 
 ## Năm bài đề nghị trích
 
-Đã đối chiếu tên, tác giả, năm với Crossref hoặc arXiv ngày 23/12.
+Đã đối chiếu tên, tác giả, năm với Crossref hoặc arXiv ngày 23/12. Ngày công bố đầu tiên: ReqTestAgent 19/10/2026; IntentionTest 01/10/2026; Mathews và Nagappan: preprint 18/12/2024, bản tạp chí số tháng 1/2026; Liang và cộng sự 20/08/2026; BrinAI 27/11/2026.
 
 | Bài | Nơi đăng | Vì sao |
 |---|---|---|
 | **ReqTestAgent** (Shi, Song) | Frontiers in Artificial Intelligence 9, 1960601, 19/10/2026 | **Gần cổng 2 và cổng 4 nhất.** Chạy test trên bản chuẩn, rồi phản hồi theo mutant còn sống, chấm thêm trên mutant ngoài mẫu, có báo thời gian và token. |
 | **IntentionTest** (Qi và cộng sự) | PACMSE 3 (ISSTA), 2069–2091, 2026 | Sinh test từ mô tả ý định kiểm; chấm bằng mutation trên 3.680 test của 12 dự án. |
-| **When AI-Generated Unit Tests Validate Bugs** (Mathews, Nagappan) | IEEE Software 43(1), 98–104, 2026 | RQ2. Đây là bản đăng của preprint 2412.14137 mà lần sàng 10/12 loại vì "không có bản đăng". |
+| **When AI-Generated Unit Tests Validate Bugs** (Mathews, Nagappan) | IEEE Software 43(1), 98–104, 2026 | RQ2. Đây là bản đăng của preprint 2412.14137 (cùng tác giả và nội dung, đổi tên bài) mà lần sàng 10/12 loại vì "không có bản đăng". |
 | **Auditing and Decomposing Feedback-Driven Evolution** (Liang và cộng sự) | arXiv 2608.19626, preprint | RQ4, **bằng chứng ngược chiều**: cùng ngân sách ứng viên thì sinh lại độc lập hơn cách tiến hoá theo mutation 6,01–18,83 điểm. |
 | **BrinAI** (Júnior, Costa, Montandon) | arXiv 2611.38338, preprint | Cùng bài toán viết step definition từ kịch bản BDD. *Không đạt C2 theo chữ* vì không chấm bằng mutant; đề nghị trích ngoài tiêu chí. |
 
