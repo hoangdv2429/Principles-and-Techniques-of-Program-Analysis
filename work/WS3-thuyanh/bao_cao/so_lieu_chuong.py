@@ -11,6 +11,7 @@ Nguồn:
   results/Aplus/runs/Aplus-pilot-*/*/th/instances.jsonl      A+ pilot
   results/Aplus2r2/quota_events.tsv                          lượt bị chặn hạn mức (BG-18)
   work/WS2-hien/fail_causes.csv                              khâu hỏng của lượt trượt (Hiền phân loại, Thuỳ Anh rà soát)
+  work/WS4-hao/gop_y_lan3/A/phan_loai_11_luot.csv            11 lượt A+ lượt 2 trượt, phân loại sau khi chốt số (23/12)
   work/WS3-thuyanh/ut_codes.csv                              415 nhãn ca UT
 
 Chạy ở gốc repo:
@@ -148,9 +149,22 @@ def main():
            f"Từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát và đồng ý 73/73). "
            f"Đã kiểm số dòng A+ khớp số lượt trượt trong `instances.jsonl`.", "",
            f"- Số lượt A+ trượt đã phân loại: {len(ap_)} (pilot {by_exp.get('Aplus', 0)}, mẫu vừa lượt 1: {by_exp.get('Aplus2', 0)}). "
-           f"{n - cnt(P2, 'passed')} lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại.",
+           f"{n - cnt(P2, 'passed')} lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại khi chốt số.",
            "- Theo nhãn: " + ", ".join(f"`{k}` {v}" for k, v in labs.most_common()) + ".",
            f"- Trong đó {ctx}/{len(ap_)} lượt đã phân loại hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).", ""]
+    # 3b. 11 lượt A+ lượt 2 trượt, phân loại sau khi chốt số (23/12; AI đề xuất, Thuỳ Anh duyệt)
+    f11 = root / "work/WS4-hao/gop_y_lan3/A/phan_loai_11_luot.csv"
+    r11 = list(csv.DictReader(open(f11, encoding="utf-8-sig")))
+    fail2 = sorted(i for i in ids if not P2[i].get("passed"))
+    if sorted(r["instance_id"] for r in r11) != fail2:
+        raise SystemExit(f"DỪNG: {f11.name} không khớp {len(fail2)} lượt trượt của Aplus2r2")
+    lab11 = Counter(r["nhan_chot"] for r in r11)
+    duyet11 = Counter(r["duyet_boi"] for r in r11)
+    md += ["### 3b. 11 lượt trượt của A+ lượt 2, phân loại sau khi chốt số", "",
+           f"Từ `work/WS4-hao/gop_y_lan3/A/phan_loai_11_luot.csv` (23/12: AI đề xuất, người duyệt ghi ở cột `duyet_boi`). "
+           f"Đã kiểm {len(r11)} dòng khớp đúng {len(fail2)} instance trượt của `Aplus2r2`. Chưa gộp vào số 14 ở trên.", "",
+           "- Theo nhãn chốt: " + ", ".join(f"`{k}` {v}" for k, v in lab11.most_common()) + ".",
+           "- Người duyệt: " + ", ".join(f"{k} {v}" for k, v in duyet11.most_common()) + ".", ""]
 
     # 4. Nhãn 415 ca UT
     codes = list(csv.DictReader(open(HERE.parent / "ut_codes.csv", encoding="utf-8")))

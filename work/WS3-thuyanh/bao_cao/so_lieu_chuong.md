@@ -47,9 +47,16 @@ Hai dòng cuối mỗi chỉ số là **mức dao động giữa hai lượt cù
 
 Từ `work/WS2-hien/fail_causes.csv` (Hiền phân loại, Thuỳ Anh rà soát và đồng ý 73/73). Đã kiểm số dòng A+ khớp số lượt trượt trong `instances.jsonl`.
 
-- Số lượt A+ trượt đã phân loại: 14 (pilot 6, mẫu vừa lượt 1: 8). 11 lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại.
+- Số lượt A+ trượt đã phân loại: 14 (pilot 6, mẫu vừa lượt 1: 8). 11 lượt trượt của mẫu vừa lượt 2 (`Aplus2r2`) chưa phân loại khi chốt số.
 - Theo nhãn: `goi_sai_api` 14.
 - Trong đó 9/14 lượt đã phân loại hỏng vì dùng `context.table` (biến behave tự đặt lại giữa các bước).
+
+### 3b. 11 lượt trượt của A+ lượt 2, phân loại sau khi chốt số
+
+Từ `work/WS4-hao/gop_y_lan3/A/phan_loai_11_luot.csv` (23/12: AI đề xuất, người duyệt ghi ở cột `duyet_boi`). Đã kiểm 11 dòng khớp đúng 11 instance trượt của `Aplus2r2`. Chưa gộp vào số 14 ở trên.
+
+- Theo nhãn chốt: `goi_sai_api` 11.
+- Người duyệt: Thuỳ Anh 11.
 
 ## 4. Nhãn 415 ca UT (`ut_codes.csv`)
 
