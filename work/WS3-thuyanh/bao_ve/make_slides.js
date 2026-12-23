@@ -142,7 +142,7 @@ async function icon(Comp, color) {
       [H("Đo trên"), H("Kết quả"), H("Ý nghĩa")],
       [`${N} ca đã gán nhãn`, `bắt ${u4.bat}/${u4.kkd} ca không kiểm được; báo ${u4.bao} ca, đúng ${u4.bat}`, "luật đặt ra sau khi xem nhãn, nên là mức tốt nhất"],
       [`${u5.n} ca mới, 7 feature khác`, `báo ${u5.bao} ca, và là báo nhầm`, "không có ca kiểm sai để bắt, nên chưa đo được"],
-      [`${u9.kkd} ca sinh lại, 2 feature kiểm URL`, `bắt ${u9.bat}/${u9.kkd}, ${u9.bao_nham} báo nhầm`, "vẫn bắt được khi công cụ sinh lại đặc tả"],
+      [`${u9.kkd} ca sinh lại, 2 feature kiểm URL`, `bắt ${u9.bat}/${u9.kkd}; chưa đo được báo nhầm vì cả ${u9.kkd} ca không kiểm được`, "vẫn bắt được khi công cụ sinh lại đặc tả"],
     ];
     s.addTable(rows, { x: 0.5, y: 1.9, w: 9.0, colW: [2.6, 3.4, 3.0], rowH: [0.4, 0.55, 0.55, 0.55],
       fontSize: 12, color: HEX.dk1, fontFace: THEME.bodyFontFace, valign: "middle", margin: [0.04, 0.1, 0.04, 0.1],
