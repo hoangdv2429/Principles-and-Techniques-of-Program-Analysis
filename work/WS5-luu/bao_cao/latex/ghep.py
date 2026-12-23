@@ -99,7 +99,7 @@ CHUONG = [
         Phan("work/WS4-hao/bao_cao/ch6_devbench.md", dich=1,
              tieu_de="Đặc tả UT trên tài liệu yêu cầu dạng PRD (DevBench)"),
         Phan("work/WS4-hao/bao_cao/ch6_bg10.md", dich=1,
-             tieu_de="Đánh giá của người phát triển công cụ tại bộ phận"),
+             tieu_de="Ý kiến ban đầu của người phát triển công cụ tại bộ phận"),
     ]),
     ("Thảo luận và các mối đe doạ tới tính hợp lệ", [
         Phan("work/WS7-duy/bao_cao/ch7.md"),
@@ -114,7 +114,7 @@ CHUONG = [
 # Chỉ ghép tệp đã có trên main; khi có từ hai tệp, mỗi tệp thành một mục có đầu đề riêng.
 # Thứ tự theo chương xuất hiện đầu tiên.
 NGUON = [
-    ("Bối cảnh (chương 1), DevBench (mục 6.3) và đánh giá của bộ phận (mục 6.4)", "work/WS4-hao/bao_cao/phu_luc_nguon.md"),
+    ("Bối cảnh (chương 1), DevBench (mục 6.3) và ý kiến ban đầu của bộ phận (mục 6.4)", "work/WS4-hao/bao_cao/phu_luc_nguon.md"),
     ("Tổng quan (chương 2), mục 3.2 và mục 5.1", "work/WS2-hien/bao_cao/phu_luc_nguon_ws2.md"),
     ("Thiết kế nghiên cứu (mục 3.1, 3.3, chương 4), RQ3 (mục 5.3) và thảo luận (chương 7)", "work/WS7-duy/bao_cao/phu_luc_nguon_ws7.md"),
     ("RQ2 (mục 5.2) và lượt xác nhận (mục 6.2)", "work/WS6-viet/bao_cao/phu_luc_nguon.md"),

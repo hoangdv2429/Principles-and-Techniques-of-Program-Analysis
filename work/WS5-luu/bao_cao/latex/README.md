@@ -14,6 +14,8 @@ Người làm: Ngô Văn Tấn Lưu · 14/12/2026 · Giao ở `BAN_GIAO.md` BG-1
 | `loc.lua` | Bộ lọc pandoc: cho xuống dòng trong tên file dài, bỏ link tới file trong repo, chia độ rộng cột cho bảng từ 8 cột (nếu không thì bảng CRediT tràn khỏi trang) |
 | `gen/` | Do `ghep.py` sinh, không sửa tay: `chN.md` (markdown đã ghép), `chN.tex`, `canh_bao.md` (danh sách chỗ lệch để báo người viết), bản sao `refs.bib` của Hiền, hình AS-IS và hình TO-BE (chép từ `work/WS4-hao/bao_cao/hinh/to_be.tikz` của Hào) |
 
+**Sửa 23/12/2026 theo góp ý lần 3 của thầy:** `info.tex` có thêm MSSV từng thành viên (`\thanhVien{số}{họ tên}{MSSV}`, lấy từ slide) và ngày ký lời cam đoan (`\ngayCamDoan`); bìa, bảng chữ ký và bản Word cùng đọc từ đây. Nộp ngày khác 23/12 thì sửa đúng một dòng này. Danh mục từ viết tắt có 30 mục, chọn bằng `work/WS4-hao/gop_y_lan3/F/dem_viet_tat.py`; chạy lại script này sau khi ghép chương mới. Claude Code soạn theo yêu cầu của Hào.
+
 ## Quy cách đã cài (hướng dẫn tiểu luận, mục III.1)
 
 | Quy cách | Ở đâu |
