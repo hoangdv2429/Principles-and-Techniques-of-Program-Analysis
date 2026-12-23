@@ -1347,7 +1347,7 @@ def ket_qua_rq1(prs, phan, ws, n, D):
     dau_muc(s, X0, Y0 - 0.04, 5.2, "Nguyên nhân của n = 73 lượt trượt đã phân loại")
     ba_the(s, [("98,6% ở khâu nối", "72/73 lượt; KTC 95% [92,6; 99,97], chưa tính cụm. Phần lớn là một lỗi lặp lại: context.table"),
                ("Nhãn benchmark che khâu hỏng", "Cả 73 lượt mang nhãn assertion_failure; đọc từng ca mới thấy lỗi nối"),
-               ("A+ vẫn hỏng ở khâu nối", "14/14 lượt đã phân loại. 11 lượt trượt của A+ lượt 2 chưa phân loại, không nằm trong 73")], h=1.38)
+               ("A+ vẫn hỏng ở khâu nối", "14/14 lượt trong 73. 11 lượt trượt của A+ lượt 2 phân loại sau (23/12), cũng ở khâu nối, không tính vào 73")], h=1.38)
     thanh(s, Y0 + 4.6, [P("**Ý nghĩa:** đặc tả UT hiện tại không nói cách gọi framework (0/415 ca); agent cần thông tin này.")], tu=14, h_max=0.7)
     chan(s, "Mô tả. n gồm 59 lượt trượt của E1 (hai lượt) và 14 của A+; hai dự án, một model. Nhãn do AI đề xuất, Hiền duyệt; Thuỳ Anh xem lại và đồng ý "
             f"73/73 nhưng có thấy nhãn trước đó, nên chưa phải mã hoá mù độc lập (slide {so_pl('nguoi_gan_nhan')}).")
