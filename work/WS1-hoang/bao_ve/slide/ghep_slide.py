@@ -1296,7 +1296,7 @@ def khoang_trong(prs, phan, ws, n, D):
     o = [("RQ1", "Test sinh từ yêu cầu, chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận", "Chưa phân tầng khâu hỏng trên thang sinh → … → oracle"),
          ("RQ2", "Đo việc thấy code trên từng hàm", "Chưa đo với tác tử trên toàn kho mã, chạy được mã, kể cả khi code có lỗi"),
          ("RQ3", "Độ phủ và mutant với test người viết, hoặc LLM sinh từ mã nguồn", "Chưa có với test do tác tử sinh từ kịch bản yêu cầu"),
-         ("RQ4", "Đặc tả do LLM sinh, chấm bằng độ giống, cảm nhận, coverage và Pass", "Chưa chấm bằng khả năng diệt mutant; chưa đo chi phí của chuỗi cổng")]
+         ("RQ4", "Đặc tả do LLM sinh, chấm bằng độ giống, cảm nhận, coverage và Pass", "Chưa chấm đặc tả UT bằng khả năng diệt mutant; chưa đo lợi ích kèm chi phí của cổng trên test BDD")]
     h, gap = 0.84, 0.12
     for i, (rq, a, b_) in enumerate(o):
         yy = y + 0.36 + i * (h + gap)
