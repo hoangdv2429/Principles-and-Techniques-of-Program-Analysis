@@ -1,0 +1,33 @@
+{
+  "ngay": "2026-12-23",
+  "truy_van": {
+    "Q1": {
+      "tong": 157,
+      "da_lay": 157,
+      "chuoi": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"coding agent\" OR \"coding agents\") AND (\"test generation\" OR \"test case generation\" OR \"unit test\" OR \"unit tests\" OR \"test suite\" OR \"test suites\" OR \"acceptance test\" OR \"acceptance tests\" OR \"test oracle\" OR \"test oracles\") AND (\"natural language requirements\" OR \"software requirements\" OR \"user stories\" OR \"user story\" OR Gherkin OR BDD OR \"behavior-driven\" OR \"acceptance criteria\" OR \"requirements specification\" OR \"from specifications\")"
+    },
+    "Q2": {
+      "tong": 246,
+      "da_lay": 246,
+      "chuoi": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"coding agent\" OR \"coding agents\") AND (\"test generation\" OR \"test case generation\" OR \"unit test\" OR \"unit tests\" OR \"test suite\" OR \"test suites\" OR \"acceptance test\" OR \"acceptance tests\" OR \"test oracle\" OR \"test oracles\") AND (\"mutation testing\" OR \"mutation score\" OR \"mutation analysis\" OR mutants)"
+    },
+    "Q3": {
+      "tong": 105,
+      "da_lay": 105,
+      "chuoi": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"coding agent\" OR \"coding agents\") AND (\"test generation\" OR \"test case generation\" OR \"unit test\" OR \"unit tests\" OR \"test suite\" OR \"test suites\" OR \"acceptance test\" OR \"acceptance tests\" OR \"test oracle\" OR \"test oracles\") AND (\"buggy code\" OR \"incorrect code\" OR \"faulty code\" OR \"code under test\" OR \"actual behavior\" OR \"expected behavior\" OR \"intended behavior\")"
+    },
+    "Q4": {
+      "tong": 146,
+      "da_lay": 146,
+      "chuoi": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"coding agent\" OR \"coding agents\") AND (\"test generation\" OR \"test case generation\" OR \"unit test\" OR \"unit tests\" OR \"test suite\" OR \"test suites\" OR \"acceptance test\" OR \"acceptance tests\" OR \"test oracle\" OR \"test oracles\") AND (\"execution feedback\" OR \"mutation feedback\" OR \"feedback loop\" OR \"iterative repair\" OR \"quality gate\" OR \"quality gates\" OR \"test validation\")"
+    },
+    "Q5": {
+      "tong": 143,
+      "da_lay": 143,
+      "chuoi": "(\"large language model\" OR \"large language models\" OR LLM OR LLMs OR \"coding agent\" OR \"coding agents\") AND (\"test specification\" OR \"test specifications\" OR \"test scenarios\" OR \"test plan\" OR \"test design\" OR \"manual test cases\") AND (\"test generation\" OR \"test case generation\" OR \"test automation\" OR \"test scripts\")"
+    }
+  },
+  "tong_tho": 797,
+  "sau_bo_trung": 687,
+  "thieu_tom_tat": 56
+}
