@@ -30,27 +30,27 @@
 
 ### RQ4. Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng
 
-**Đặc tả UT một mình chưa cho thấy test bắt lỗi tốt hơn mức dao động giữa hai lượt chạy. Thêm bộ kiểm chứng (cổng 2 và cổng 4, mỗi cổng cho agent sửa một lần) thì test bắt lỗi tốt hơn rõ trên lượt xác nhận có giao thức ghi trước, đổi lại tốn thêm token. Người phát triển công cụ ở bộ phận đánh giá tích cực, với điều kiện có dự án sẵn sàng.**
+**Đặc tả UT một mình chưa cho thấy test bắt lỗi tốt hơn mức dao động giữa hai lượt chạy. Thêm bộ kiểm chứng (cổng 2 và cổng 4, mỗi cổng cho agent sửa một lần) thì test bắt lỗi tốt hơn rõ trên lượt xác nhận có giao thức ghi trước, đổi lại tốn thêm token. Ý kiến ban đầu của một người phát triển công cụ ở bộ phận là tích cực, với điều kiện có dự án sẵn sàng.**
 
 - **A so với A+** trên 45 instance mẫu vừa (*mô tả*): Pass 37/45 so với 37/45 (lượt 1) và 36/45 so với 34/45 (lượt 2); KC 20/45 so với 23/45 và 22/45 so với 19/45. Coverage trung bình (độ giống với phần code mà test tham chiếu chạy qua, lượt trượt tính 0): 0,71 so với 0,73 và 0,72 so với 0,64. Cả KC lẫn coverage đổi chiều giữa hai lượt, nên **chưa thấy đặc tả UT làm Pass, coverage hay KC tăng rõ rệt**. Phân tích của Duy (*sau khi xem số*) không phát hiện được A+ khác A nhiều hơn mức hai lượt cùng nhánh khác nhau. A+ chạy khác máy, tài khoản và ngày so với A, và một số instance bị chặn hạn mức rồi sinh lại, nên không viết "đặc tả UT không giúp gì".
 - **Bộ kiểm chứng trên dữ liệu cũ:** cổng 1, cổng 2 và bản sửa `context.table` chỉ là **trần lợi ích sau khi xem số**, vì luật được viết sau khi thấy lỗi (chương 6). Không dùng làm bằng chứng hiệu quả.
-- **Lượt xác nhận** (38 cặp chưa dùng, hai nhánh đều có đặc tả UT, *theo giao thức*). KC_ngoài tăng từ 15/38 lên 24/38 (+23,7 điểm): 9 cặp tốt hơn, 0 cặp kém đi, 29 không đổi; p = 0,0156 (hoán dấu theo cụm feature, chính xác), KTC 95% [+11,1; +36,8]. Pass tăng từ 33/38 lên 38/38. Số của Việt; Duy tính lại độc lập, số chính khớp (mục 6.2).
+- **Lượt xác nhận** (38 cặp chưa dùng, hai nhánh đều có đặc tả UT, *theo giao thức*). KC_ngoài tăng từ 15/38 lên 24/38 (+23,7 điểm); mức tăng này là của cả gói cổng 2, cổng 4 và bước sửa, tốn thêm khoảng 63% token (dòng "Cái giá" dưới đây). Có 9 cặp tốt hơn, 0 cặp kém đi, 29 không đổi; p = 0,0156 (hoán dấu theo cụm feature, chính xác), KTC 95% [+11,1; +36,8]. Chỉ 7/13 cụm có chênh khác 0, và 0,0156 là giá trị nhỏ nhất phép hoán dấu cho được với số cụm đó. Pass tăng từ 33/38 lên 38/38. Số của Việt; Duy tính lại độc lập, số chính khớp (mục 6.2).
 - **Cái giá** (*mô tả*): token sinh và sửa quan sát được của nhánh có cổng cao hơn khoảng 63% (một phiên thiếu số token), cộng thời gian chạy cổng trên máy chấm.
 - **Trên mẫu này, sinh thêm một lần không bù được phần tăng** (*sau khi xem số*, mô tả). Lấy lượt sinh đầu của nhánh có cổng làm lần sinh thứ hai. Chọn bản đạt thì KC_ngoài vẫn là 15/38; kể cả chọn bản tốt nhất khi đã biết hết mutant cũng chỉ 15/38. Cả 9 cặp cải thiện đều là instance mà cả hai lần sinh đều không đạt KC_ngoài. Hai lần sinh tốn 11,4 triệu token, nhiều hơn bộ kiểm chứng (9,0 triệu). Phép so này mới xét hai lần sinh.
   - Cách hiểu của nhóm: sinh lại nhiều lần mà không biết sai ở đâu thì khó làm test tốt hơn; agent cần một phản hồi cụ thể, ở đây là kết quả của các cổng. Đây là cách giải thích hợp với số liệu, chưa được kiểm riêng.
 - **Hiệu đo được là của cả quy trình.** Cổng 2 trả lỗi khi chạy test trên code đúng, cổng 4 trả diff của mutant sống; cả hai đều cho agent thêm thông tin về code. Vì vậy không tách được phần của từng cổng. Kết quả này cùng chiều với RQ2: ở cả hai thí nghiệm, nhánh mà agent nhận được phản hồi khi chạy test cho kết quả cao hơn.
-- **Đánh giá của người dùng bộ phận** (*mô tả*). Một người phát triển công cụ ở bộ phận xem số tổng hợp và 2 ca tiêu biểu, chọn theo quy tắc ghi trước khi có kết quả, rồi trả lời phiếu Likert 5 mức. Tin test qua cổng hơn test sinh một lần: 5. Báo cáo cổng hữu ích cho người review: 5. Chi phí thêm chấp nhận được: 4. Có thể đưa vào quy trình của bộ phận: 5. Ở câu hỏi mở, người đánh giá muốn giữ cả bốn cổng; muốn chặn và có người duyệt khi thay đổi đụng tới đặc tả hay nguồn chuẩn; và cho rằng để dùng thật cần một dự án sẵn sàng dùng quy trình AI (mục 6.4).
+- **Ý kiến ban đầu của người phát triển công cụ ở bộ phận** (*mô tả*). Một người phát triển công cụ ở bộ phận, cũng là người chấm phiếu duy nhất, xem số tổng hợp và 2 ca tiêu biểu, chọn theo quy tắc ghi trước khi có kết quả, rồi trả lời phiếu Likert 5 mức. Tin test qua cổng hơn test sinh một lần: 5. Báo cáo cổng hữu ích cho người review: 5. Chi phí thêm chấp nhận được: 4. Có thể đưa vào quy trình của bộ phận: 5. Ở câu hỏi mở, người đánh giá muốn giữ cả bốn cổng; muốn chặn và có người duyệt khi thay đổi đụng tới đặc tả hay nguồn chuẩn; và cho rằng để dùng thật cần một dự án sẵn sàng dùng quy trình AI (mục 6.4).
   - Lượt xác nhận chỉ đo cổng 2 và cổng 4, nên ý "giữ cả bốn cổng" chưa có số đo cho cổng 1 và cổng 3.
   - Người đánh giá kỳ vọng báo cáo cổng giúp truy lỗi nhanh hơn và gián tiếp giảm token. Số đo ở lượt xác nhận cho thấy token tăng, nên đây là kỳ vọng chưa được đo.
   - Cơ sở của kỳ vọng này là cách dùng về sau: giữ lại fixture và lưu ảnh chụp (snapshot) bộ test sau mỗi lần sinh. Lần sinh sau so với bản trước để tìm nhanh chỉ số tăng hay giảm do đâu; agent giữ phần test tốt và chỉ sửa hoặc thêm phần cần, không sinh lại toàn bộ, nhờ đó có thể bớt token. Lượt xác nhận chưa thử cách dùng này (mục 8.4).
-  - Đây là ý kiến của một người, cũng là người phát triển công cụ, trên benchmark công khai; không phải triển khai tại doanh nghiệp.
+  - Đây là ý kiến ban đầu của một người, cũng là người phát triển công cụ, trên benchmark công khai; không phải triển khai tại doanh nghiệp.
 
 ## Điều công ty có thể dùng ngay
 
 - **Cho agent thấy code và chạy được test.** Pass tăng rõ khi có cả hai (RQ2). Trong phép thử sơ bộ trên một dự án, thấy code mà không chạy được test thì Pass không hơn che code.
 - **Không dừng ở Pass.** Khoảng một nửa test đạt vẫn để mutant sống (RQ3). Cần thêm một bước kiểm khả năng bắt lỗi.
 - **Đọc lại khâu thất bại, không tin nhãn tự động.** Nhãn `assertion_failure` che lỗi nối (RQ1).
-- **Thử bộ kiểm chứng ở chế độ cảnh báo trước.** Gói tối thiểu (CLI v0.3) gom kết quả cổng 2 và cổng 4 thành một báo cáo Markdown cho người review. Chạy lại ngoại tuyến trên dữ liệu của lượt xác nhận ra đúng số cảnh báo (kiểm tích hợp, *mô tả*); chưa chạy với adapter thật của bộ phận. Theo ý kiến người đánh giá, chỉ chặn khi thay đổi đụng tới đặc tả hay nguồn chuẩn, còn lại cảnh báo. Cổng 1 (luật UTQ-01) chỉ gợi ý cho người review, vì còn báo nhầm và chưa rõ khả năng bắt trên dữ liệu mới (mục 6.1.6).
+- **Thử bộ kiểm chứng ở chế độ cảnh báo trước.** Gói tối thiểu (CLI v0.3) gom kết quả cổng 2 và cổng 4 thành một báo cáo Markdown cho người review. Chạy lại ngoại tuyến trên dữ liệu của lượt xác nhận ra đúng số cảnh báo (kiểm tích hợp, *mô tả*); chưa chạy với adapter thật của bộ phận. Theo ý kiến người đánh giá, chỉ chặn khi thay đổi đụng tới đặc tả hay nguồn chuẩn, còn lại cảnh báo. Cổng 1 (luật UTQ-01) chỉ gợi ý cho người review: trên mẫu dùng để chọn luật, luật bắt gần hết ca không kiểm được nhưng khoảng một phần ba cảnh báo là báo nhầm; trên 50 ca ngoài mẫu chưa có ca nào để đo khả năng bắt; phép đo lại trên đặc tả sinh lại chỉ thuộc hai feature đã dùng khi chọn luật (mục 6.1.6, mục 8.4).
 
 ## Giới hạn chính
 
@@ -58,7 +58,7 @@
 - KC tăng ở RQ2 chưa đạt ngưỡng ở từng lượt; số gộp là phân tích phụ.
 - Nhãn nguyên nhân và nhãn chép lỗi do AI đề xuất, người duyệt; nhãn chép lỗi chỉ một người duyệt.
 - Lượt xác nhận đo hiệu của cả quy trình cổng, sửa và phản hồi, không tách được từng cổng. Giao thức không có đối chứng cùng ngân sách; phép so với hai lần sinh là sau khi xem số. Cảnh báo cổng 4 chưa có nhãn nghiệp vụ, nên chưa biết tỷ lệ cảnh báo sai theo hợp đồng kịch bản.
-- Đánh giá tại bộ phận chỉ có một người, cũng là người phát triển công cụ, nên chỉ là ý kiến chuyên gia tham khảo.
+- Phiếu đánh giá tại bộ phận do một người chấm, cũng là người phát triển công cụ, nên chỉ là ý kiến ban đầu.
 - Chi phí token của bộ kiểm chứng chưa được tối ưu. Khi trao đổi thêm với Hoàng ngày 17/12/2026, người thứ hai của bộ phận trong buổi phỏng vấn (P2) cho rằng chi phí token chưa phải điều đáng lo nhất lúc này, nên tập trung vào chất lượng của quy trình và của sản phẩm trước (biên bản phỏng vấn, mục 9). Hoàng đồng ý với thứ tự này; các cách giảm chi phí để lại mục 8.4.
 
 Chi tiết threats to validity ở chương 7.
@@ -70,7 +70,7 @@ Chi tiết threats to validity ở chương 7.
 - **Nhãn nghiệp vụ cho cảnh báo cổng 4.** Người hiểu kịch bản gán nhãn cảnh báo đúng hay sai theo hợp đồng, để đo tỷ lệ cảnh báo sai mà benchmark không đo được.
 - **Lưu test theo phiên bản cho cổng 3.** Giữ ảnh chụp (snapshot) test qua từng phiên bản để phát hiện assertion bị chỉnh theo code giữa hai phiên bản, rồi đưa cho người review.
 - **Giảm chi phí token.** Dùng lại fixture và bộ test đã lưu, để agent chỉ sửa hoặc thêm phần cần thay vì sinh lại toàn bộ. Lấy số token của lượt xác nhận làm mốc so sánh, và kiểm rằng khả năng bắt lỗi không giảm.
-- **Đo khả năng bắt của luật UTQ-01 trên dữ liệu mới.** Lần đo đầu trên 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được, nên chưa trả lời được câu này (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
+- **Đo khả năng bắt của luật UTQ-01 trên feature khác.** Đo lại trên 109 ca đặc tả sinh lại của đúng hai feature đã dùng khi chọn luật (20/12), luật bắt 108/109 ca. Trên feature khác thì chưa đo được: 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
 - **Thử trên module thật của bộ phận** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
 
 ## Đóng góp đã chuyển cho bộ phận và biên bản ghi nhận
@@ -79,7 +79,7 @@ Chi tiết threats to validity ở chương 7.
 
 - **Luật gợi ý UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ.** UTQ-01 đã có mã trên nhánh của công cụ; cổng 2–4 mới có bản đặc tả và vị trí đề xuất. Nhóm gửi cả hai trong một PR để bộ phận xem xét; chủ repo công cụ quyết định có gộp hay không. UTQ-01 chỉ gợi ý, không chặn (mục 6.1.6).
 - **Công cụ dòng lệnh của bộ kiểm chứng (CLI v0.3).** Công cụ gom kết quả cổng 2 và cổng 4 thành báo cáo Markdown. Một người phát triển công cụ của bộ phận đã tự chạy lại bản ngoại tuyến trên dữ liệu của lượt xác nhận và ra đúng số cảnh báo: 2/38 ở cổng 2, 15/38 ở cổng 4.
-- **Đánh giá của người dùng bộ phận:** L1–L4 = 5, 5, 4, 5 (mục 6.4).
+- **Ý kiến ban đầu của người phát triển công cụ ở bộ phận:** L1–L4 = 5, 5, 4, 5, do một người chấm (mục 6.4).
 
 **Biên bản ghi nhận.** Ngày 18/12/2026, trưởng bộ phận ký biên bản xác nhận bốn điều. Một, công cụ là sản phẩm đang được bộ phận phát triển và bộ phận đồng ý cho nhóm thử nghiệm cho mục đích nghiên cứu. Hai, nhóm chỉ dùng repo mã nguồn mở công khai, không dùng tài liệu hay mã của bộ phận và khách hàng. Ba, bộ phận đã xem các kết quả chính của nhóm, trong đó có kết quả lượt xác nhận cổng 2 và cổng 4 (mục 6.2). Bốn, bộ phận đồng ý góp ý và đánh giá kết quả lượt xác nhận bộ kiểm chứng.
 

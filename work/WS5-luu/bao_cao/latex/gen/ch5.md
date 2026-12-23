@@ -43,7 +43,7 @@ Ba nhóm lỗi nối chiếm phần lớn số lượt trượt:
 
 **Loại bằng chứng:** Pass@1 và khoảng tin cậy của E1 là *theo giao thức* (E1 được thiết kế trước); phân bố theo khâu hỏng là *mô tả* (đọc từng trường hợp; Hiền phân loại, Thuỳ Anh rà soát độc lập 73/73).
 
-### A+ (Thuỳ Anh viết)
+### Nhánh A+
 
 
 Nhánh A+ giữ nguyên đề bài của nhánh A (giấu code) và thêm đúng một thông tin: đặc tả UT do công cụ BA tạo sinh viết từ kịch bản. Có hai lô: pilot 13 instance (3 feature, 1 lượt) và mẫu vừa 45 instance (15 feature; python-docx 24, algorand-sdk 21). Nhánh A và B lấy đúng các instance này từ E1 và lượt 2 của E1.
@@ -60,7 +60,7 @@ Table: Kết quả Pass@1 và KillComplete@1 của A+ và các nhánh đối ch�
 
 Pass của A+ bằng A trên cả hai lô (mẫu vừa: 1 instance A+ đạt mà A lượt 1 trượt, 1 instance ngược lại) và vẫn thấp hơn B khoảng 11 điểm. So sánh KillComplete giữa A và A+ để ở chương 6.
 
-A+ có **14 lượt trượt đã phân loại** (pilot 6, mẫu vừa lượt 1: 8; 11 lượt trượt của mẫu vừa lượt 2 chưa phân loại), cả 14 đều hỏng ở **khâu nối/gọi API**, không ca nào ở khâu oracle. Đó là đúng ba nhóm lỗi đã gặp ở E1:
+A+ có **14 lượt trượt đã phân loại khi chốt số** (pilot 6, mẫu vừa lượt 1: 8), cả 14 đều hỏng ở **khâu nối/gọi API**, không ca nào ở khâu oracle. 11 lượt trượt của mẫu vừa lượt 2 được phân loại sau (23/12; AI đề xuất, Thuỳ Anh duyệt): cả 11 cũng là gọi sai API; nhóm chưa gộp vào số trên. Đó là đúng ba nhóm lỗi đã gặp ở E1 (với 14 lượt trên):
 
 - **Dùng `context.table` của behave (9 ca, python-docx).** Ví dụ ở một ca python-docx: test gán bảng vào `context.table`, behave đặt lại biến này về `None` ở bước sau, nên phép so `table == context.table` trượt dù bảng đã được thêm đúng.
 - **Gọi `getRequestUrl()` trước `execute()` (4 ca, algorand-sdk).** SDK ghép path hai lần.
@@ -86,9 +86,9 @@ Table: Phân bố khâu hỏng khi gộp E1 hai lượt và A+.
 
 **Loại bằng chứng:** *mô tả* — tổng hợp từ E1 hai lượt và A+ (A+ được chạy trên máy, tài khoản và ngày khác; xem 5.1.3).
 
-DevBench là một nghiên cứu tình huống riêng ở chương 6 (do Hào thực hiện) và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java_heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java_heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle — cùng hướng với 72/73 nhưng chỉ mang tính **mô tả** và không được gộp; số liệu và cách đếm được trình bày tại mục 6.3.3.
+DevBench là một nghiên cứu tình huống riêng ở chương 6 và không được gộp vào con số 72/73. Trên 52 ca UT của hai dự án (idcenter 20 ca, java_heap 32 ca), cả 52 ca đều biên dịch được; 12 ca dừng ở khâu nối vì đặc tả UT tham chiếu đến thành phần mã nguồn không tồn tại (đều thuộc java_heap); 40 ca thực thi, trong đó 38 ca đạt oracle và 2 ca trượt ở oracle do mâu thuẫn trong PRD (idcenter). Như vậy, trong 14 ca không đạt, 12 ca dừng ở khâu nối và 2 ca ở khâu oracle — cùng hướng với 72/73 nhưng chỉ mang tính **mô tả** và không được gộp; số liệu và cách đếm được trình bày tại mục 6.3.3.
 
-**Diễn giải kết quả.** Điểm nghẽn đầu tiên là khâu nối test vào framework/API: 72/73 trường hợp trượt dừng ở khâu này. Ở 72 trường hợp đó, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework; một số trường hợp vẫn tiến tới bước kiểm tra (6 ca `context.table` trượt ở assertion và 2 ca so sánh chuỗi URL thô), nên không thể khẳng định rằng phép kiểm tra chưa được thực hiện trong mọi trường hợp. Dữ liệu **không cho phép kết luận oracle mạnh hay yếu**: phần lớn lỗi nối che khuất phần kiểm tra, trong khi các trường hợp tiến tới bước kiểm tra đều trượt vì kỳ vọng gắn với cách gọi API/framework sai. Nhãn benchmark ghi 100% là `assertion_failure`; nếu chỉ dựa vào nhãn sẽ kết luận sai rằng lỗi nằm ở oracle, còn việc đọc từng trường hợp cho thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh và sandbox).
+**Diễn giải kết quả.** Điểm nghẽn đầu tiên là khâu nối test vào framework/API: 72/73 trường hợp trượt dừng ở khâu này. Ở 72 trường hợp đó, nguyên nhân trực tiếp được phân loại là lỗi gọi API/framework. Xét bước trượt đầu tiên, 54/72 trường hợp dừng trước khi phép so của bước đó được chạy (23 trường hợp trượt ngay ở bước Given/When; 31 trường hợp tới bước Then nhưng lỗi khi đọc `context.table` bằng `None`, trong đó 6 trường hợp đã qua một bước Then trước đó); 18/72 trường hợp vẫn tới phép kiểm và trượt ở assertion (6 ca `context.table`, 6 ca gọi `getRequestUrl()` trước `execute()`, 4 ca gọi setter boolean với giá trị `false` và 2 ca so sánh chuỗi URL thô), nên không thể khẳng định rằng phép kiểm tra chưa được thực hiện trong mọi trường hợp. Dữ liệu **không cho phép kết luận oracle mạnh hay yếu**: phần lớn lỗi nối che khuất phần kiểm tra, trong khi các trường hợp tiến tới bước kiểm tra đều trượt vì kỳ vọng gắn với cách gọi API/framework sai. Nhãn benchmark ghi 100% là `assertion_failure`; nếu chỉ dựa vào nhãn sẽ kết luận sai rằng lỗi nằm ở oracle, còn việc đọc từng trường hợp cho thấy 72/73 là lỗi nối. Đây cũng là cơ sở cho C2 và cho thiết kế cổng 2 (luật tĩnh và sandbox).
 
 **Giới hạn.** Nghiên cứu chỉ gồm hai dự án (python-docx, algorand-sdk), một mô hình (gpt-6.1-sol qua Codex) và một đến hai lượt mỗi nhánh; nhãn do AI đề xuất, Hiền duyệt và Thuỳ Anh rà soát độc lập; con số 72/73 chỉ sử dụng A+ mẫu vừa lượt 1, còn lượt lặp thứ hai của A+ nằm ngoài phạm vi. Kết luận chỉ nói về cách viết test trong phạm vi này và không được khái quát cho mọi công cụ sinh test.
 
@@ -182,7 +182,7 @@ Trên thang kết quả, RQ3 là đoạn **đạt (Pass) → bắt được lỗ
 - **P(KC | pass):** số instance đạt KC chia số instance đạt.
 - **AUC:** xác suất một instance KC có độ phủ (`coverage_j`) hoặc API F1 (`api_f1`) cao hơn một instance không KC; hai giá trị bằng nhau tính 0,5; 0,5 là không dự báo được. Không tính AUC của `recall`, vì KC xảy ra đúng khi recall bằng 1, nên AUC luôn bằng 1.
 - **Mutant sống theo vùng:** với test đạt mà chưa KC, xét mutant sống có nằm trên dòng test chạy qua hay không.
-- **Loại bằng chứng:** cả mục là *mô tả*. Không có phép kiểm định định trước cho RQ3. Phần mutant sống theo vùng và cổng 4 trên dữ liệu cũ là *sau khi xem số*.
+- **Loại bằng chứng:** phần E1 và A+ là *mô tả* (không có phép kiểm định định trước cho RQ3); phần mutant sống theo vùng và cổng 4 trên dữ liệu cũ là *sau khi xem số*; riêng kết quả lượt xác nhận ở mục 5.3.5 là *theo giao thức*.
 
 ### Pass chưa đủ: khoảng một nửa test đạt chưa bắt hết lỗi
 
@@ -198,8 +198,8 @@ Table: P(KC | pass) và AUC, gộp hai project.
 | A+ lượt 2 | 34 | 19/34 (55,9%) | 0,83 | 0,75 |
 
 - Ở E1, chỉ 54–58% test đã đạt diệt hết mutant mà test của lập trình viên diệt được. Mức này gần như không đổi giữa hai nhánh và hai lượt. Thấy code làm nhiều test đạt hơn (RQ2), nhưng không làm test đã đạt mạnh hơn.
-- Theo project, algorand-sdk thấp hơn python-docx ở lượt 1 (A 47,2% so với 58,1%); ở lượt 2 hai project gần nhau hơn (A 54,7% so với 57,5%). Bảng đầy đủ theo từng project nằm ở phụ lục nguồn dữ liệu.
-- A+ nằm trong cùng khoảng (55,9–62,2%) trên mẫu nhỏ 45 instance, nên không đọc được chênh lệch so với E1.
+- Theo project, algorand-sdk thấp hơn python-docx ở lượt 1 (A 47,2% so với 58,1%); ở lượt 2 hai project gần nhau hơn (A 54,7% so với 57,5%). Đường dẫn tới bảng đầy đủ theo từng project nằm ở phụ lục nguồn dữ liệu.
+- Khoảng của A+ là 55,9–62,2% trên mẫu nhỏ 45 instance, nên không đọc được chênh lệch so với E1.
 - Số liệu lượt 1 được tính độc lập và đối chiếu khớp với kết quả lưu trữ của E1.
 
 ### Độ phủ dự báo KC khá tốt, nhưng cần test tham chiếu
@@ -230,8 +230,8 @@ Cổng 4 chạy một mẫu 10 mutant cho mỗi test đã đạt và cảnh báo
 Ở lượt xác nhận (*theo giao thức*), trên 38 cặp chưa dùng:
 
 - P(KC_ngoài | pass): control 15/33, gates 24/38.
-- Gates nâng KC_ngoài 15/38 → 24/38 (+9/38, p = 0,0156, KTC 95% [+11,1; +36,8] điểm). Không cặp nào kém đi.
-- Đây là hiệu của cả quy trình cổng 2, cổng 4 và sửa có giới hạn, không tách riêng cổng 4 (chương 6, mục 6.2).
+- Gates nâng KC_ngoài 15/38 → 24/38 (+9/38, p = 0,0156, KTC 95% [+11,1; +36,8] điểm). Không cặp nào kém đi. Chỉ bảy cụm feature có chênh khác 0, và 0,0156 là giá trị nhỏ nhất phép hoán dấu cho được với số cụm đó.
+- Đây là hiệu của cả gói cổng 2, cổng 4 và sửa có giới hạn, tốn thêm khoảng 63% token; không tách riêng cổng 4 (chương 6, mục 6.2).
 
 ### Trả lời RQ3
 

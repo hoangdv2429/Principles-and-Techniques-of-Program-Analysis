@@ -3,6 +3,12 @@
 % Metadata đối chiếu tự động với Crossref (DOI) và arXiv API.
 % Trích bản đăng tạp chí; trường eprint chỉ để tra bản đọc miễn phí.
 % Chỉ giữ lại các mục Hiền đã tự mở xem (xem related_work.md).
+% 23/12/2026 (sửa theo góp ý lần 3 của thầy): IEEEtran không in trường eprint, nên mục nào chỉ có
+% bản arXiv thì ghi thêm mã arXiv vào note (note viết tiếng Anh, vì latex.py bỏ note tiếng Việt).
+% Tên tác giả: thống nhất GIỮ DẤU đúng như bản được trích (Crossref cho bản đăng, arXiv cho preprint),
+% viết bằng mã LaTeX ASCII như {\"u}, {\'e}; không tự thêm hay bỏ dấu (Radduenz, Wuersching giữ như bản gốc).
+% Lý do: tên là dữ liệu thư mục phải khớp nơi công bố; pdflatex (T1) của bài báo và XeLaTeX của báo cáo
+% đều in đúng các dấu Latin này. Tên tiếng Việt của nhóm tác giả bài báo ghi không dấu là việc của latex.py (T5).
 
 % ---------------------------------------------------------------- Nhóm 0: ba bài gốc
 
@@ -12,7 +18,8 @@
   year          = {2026},
   eprint        = {2610.05001},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2610.05001}
 }
 
 @article{ba2026metamorphic,
@@ -35,7 +42,8 @@
   year          = {2026},
   eprint        = {2605.25356},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2605.25356, accepted at ISSTA 2026}
 }
 
 % ---------------------------------------------------------------- Nhóm 1
@@ -46,7 +54,8 @@
   year          = {2026},
   eprint        = {2610.36584},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2610.36584}
 }
 
 @misc{li2024deveval,
@@ -55,7 +64,8 @@
   year          = {2024},
   eprint        = {2403.08604},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2403.08604}
 }
 
 % ---------------------------------------------------------------- Nhóm 2
@@ -313,6 +323,7 @@
 % ---------------------------------------------------------------- BG-06: 10 bai bo sung
 % Metadata doi chieu Crossref, arXiv API va Semantic Scholar ngay 10/12/2026.
 
+% 23/12/2026: note cũ "Preprint, chưa có bản đăng" đổi thành mã arXiv (latex.py bỏ note tiếng Việt nên bài báo chỉ in tên và năm).
 @misc{konstantinou2024oracles,
   author        = {Konstantinou, Michael and Degiovanni, Renzo and Papadakis, Mike},
   title         = {Can we find bugs using {LLM}-generated oracles?},
@@ -320,7 +331,7 @@
   eprint        = {2410.21136},
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
-  note          = {Preprint, chưa có bản đăng}
+  note          = {arXiv:2410.21136}
 }
 
 @inproceedings{harman2025mutation,
@@ -454,5 +465,98 @@
   year          = {2026},
   eprint        = {2607.10277},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2607.10277}
+}
+
+% 23/12/2026: thêm 3 bài theo góp ý lần 3 của thầy (mục 2, dòng 4). Metadata theo arXiv API ngày 23/12/2026;
+% bản MutGen đã nhận đăng ở IEEE TSE (tập, số, trang theo Crossref ngày 23/12/2026). Không tính vào 12 bài của BG-06.
+
+@misc{egashira2026testsuitebench,
+  author        = {Egashira, Kazuki and M{\"u}ndler-Sasahara, Niels and M{\"u}ller, Mark Niklas and Vechev, Martin},
+  title         = {{TestSuiteBench}: Coding Agents Struggle to Generate Strong Test Suites from Specifications},
+  year          = {2026},
+  eprint        = {2610.13065},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2610.13065}
+}
+
+@misc{kogler2026restestbench,
+  author        = {Kogler, Leon and Hangler, Stefan and Ehrhart, Maximilian and Dornauer, Benedikt and Wuersching, Roland and Schrammel, Peter},
+  title         = {{RESTestBench}: A Benchmark for Evaluating the Effectiveness of {LLM}-Generated {REST} {API} Test Cases from {NL} Requirements},
+  year          = {2026},
+  eprint        = {2604.25862},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2604.25862, accepted at EASE 2026}
+}
+
+@article{wang2026mutgen,
+  author        = {Wang, Guancheng and Xu, Qinghua and Briand, Lionel and Liu, Kui},
+  title         = {Mutation-Guided Unit Test Generation with a Large Language Model},
+  journal       = {IEEE Transactions on Software Engineering},
+  volume        = {52},
+  number        = {5},
+  pages         = {1657--1671},
+  year          = {2026},
+  doi           = {10.1109/TSE.2026.3682975},
+  eprint        = {2506.02954},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2506.02954}
+}
+
+% 23/12/2026: thêm 5 bài từ lượt tìm bổ sung trên OpenAlex (work/WS1-hoang/tim-bo-sung/). Metadata theo Crossref và
+% arXiv API ngày 23/12/2026. Không tính vào 12 bài của BG-06.
+
+@article{shi2026reqtestagent,
+  author  = {Shi, Yunjiao and Song, Rui},
+  title   = {{ReqTestAgent}: execution-grounded language-model agents for acceptance testing under requirement ambiguity},
+  journal = {Frontiers in Artificial Intelligence},
+  volume  = {9},
+  pages   = {1960601},
+  year    = {2026},
+  doi     = {10.3389/frai.2026.1960601}
+}
+
+@article{qi2026intention,
+  author  = {Qi, Binhang and Lin, Yun and Weng, Xinyi and Huang, Yuhuan and Liu, Chenyan and Sun, Hailong and Jin, Zhi and Dong, Jin Song},
+  title   = {Generating Project-Specific Test Cases with Requirement Validation Intention},
+  journal = {Proceedings of the ACM on Software Engineering},
+  volume  = {3},
+  number  = {ISSTA},
+  pages   = {2069--2091},
+  year    = {2026},
+  doi     = {10.1145/3832181}
+}
+
+@article{mathews2026validate,
+  author  = {Mathews, Noble Saji and Nagappan, Meiyappan},
+  title   = {When {AI}-Generated Unit Tests Validate Bugs: The Risk of Faulty Assertions},
+  journal = {IEEE Software},
+  volume  = {43},
+  number  = {1},
+  pages   = {98--104},
+  year    = {2026},
+  doi     = {10.1109/MS.2025.3597574}
+}
+
+@misc{liang2026auditing,
+  author        = {Liang, Yunhao and Gan, Chengguang and Ying, Ruixuan and Wei, Hanjun and Cui, Zhe and Ni, Shiwen},
+  title         = {Auditing and Decomposing Feedback-Driven Evolution in {LLM} Test Generation under the Oracle Problem},
+  year          = {2026},
+  eprint        = {2608.19626},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2608.19626}
+}
+
+@misc{alcantara2026brinai,
+  author        = {{de Alcântara Júnior}, Luciano Belo and Costa, Diego Elias and Montandon, João Eduardo},
+  title         = {An Agent-Based Approach for Automating Behavior-Driven Development},
+  year          = {2026},
+  eprint        = {2611.38338},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2611.38338}
 }
