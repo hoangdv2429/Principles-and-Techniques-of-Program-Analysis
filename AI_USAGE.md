@@ -1,6 +1,6 @@
 # Khai báo sử dụng công cụ AI (AI Usage Disclosure)
 
-Người tổng hợp: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 · Phạm vi: toàn bộ nhóm M3 (7/7 thành viên) và máy chính.
+Người tổng hợp: Lê Hoàng Duy (WS7) · Ngày: 17/12/2026 (23/12/2026 thêm mục ai đọc lại commit do AI chạy trên máy chính, theo góp ý lần 3 của thầy; AI soạn trên máy Hào, chờ Hoàng điền chỗ trống và Duy đọc lại) · Phạm vi: toàn bộ nhóm M3 (7/7 thành viên) và máy chính.
 
 Tệp này khai báo minh bạch vai trò của các mô hình và trợ lý AI trong đề tài 1TT, môn IT5440, đồng bộ với Phụ lục A của báo cáo ([`work/WS7-duy/bao_cao/phu_luc_credit_ai.md`](work/WS7-duy/bao_cao/phu_luc_credit_ai.md)) và [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md).
 
@@ -16,9 +16,10 @@ Tệp này khai báo minh bạch vai trò của các mô hình và trợ lý AI 
 
 ## 2. Nguyên tắc kiểm soát tính trung thực
 
-- **Không bịa số — tái lập offline 100% cho số liệu thực nghiệm:** mọi số liệu thực nghiệm và thống kê trong báo cáo, bài báo và slide đều do script Python 3 trong kho mã tính lại trực tiếp từ dữ liệu thô và biên nhận chấm mà không gọi LLM (`bash work/WS7-duy/bg14/make_tables.sh` đạt 26/26, 0 tệp đổi; `ch8_so.py --check` rc=0). Riêng các con số ước lượng hiện trạng do đối tác nêu trong phỏng vấn và 4 điểm Likert (`5, 5, 4, 5`) của người phát triển công cụ được chép nguyên văn từ [`bien_ban_phong_van.md`](work/WS1-hoang/phong_van/bien_ban_phong_van.md) và [`phieu_p1.md`](work/WS1-hoang/bg10/phieu_p1.md).
+- **Không bịa số — tái lập offline 100% cho số liệu thực nghiệm:** mọi số liệu thực nghiệm và thống kê trong báo cáo, bài báo và slide đều do script Python 3 trong kho mã tính lại trực tiếp từ dữ liệu thô và biên nhận chấm mà không gọi LLM (`bash work/WS7-duy/bg14/make_tables.sh` đạt 26/26, 0 tệp đổi; `ch8_so.py --check` rc=0). Riêng các con số ước lượng hiện trạng do đối tác nêu trong phỏng vấn và 4 điểm Likert (`5, 5, 4, 5`, ý kiến ban đầu của một người chấm) của người phát triển công cụ được chép nguyên văn từ [`bien_ban_phong_van.md`](work/WS1-hoang/phong_van/bien_ban_phong_van.md) và [`phieu_p1.md`](work/WS1-hoang/bg10/phieu_p1.md).
 - **Con người duyệt mọi nhãn định tính:** mọi nhãn do AI đề xuất đều có thành viên đứng tên duyệt trước khi chốt (73/73 ca trượt RQ1: Hiền duyệt, Thuỳ Anh rà soát độc lập đồng ý 73/73; 415 ca UT: Thuỳ Anh quyết định bộ mã và duyệt chốt — trong đó 24 ca duyệt từng ca, 391 ca duyệt theo nhóm, 24 ca quan trọng và 9 ca lệch đọc lại từng ca; 45 nhãn M2 `y1-mo-rong`: Hoàng duyệt từng ca; 27 đơn vị biên bản phỏng vấn & 52 ca DevBench: Hào duyệt từng mục; 21 diff candidate BG-09: Việt duyệt từng ca).
 - **Đo đồng thuận hoàn toàn thủ công, không dùng AI:** 51 ca mã hoá lại để đo hệ số đồng thuận liên người đánh giá ($\kappa = 0,63$) được Hiền (10 ca pilot) và Hoàng (41 ca mẫu vừa) gán nhãn hoàn toàn bằng tay, không dùng AI và không xem nhãn của Thuỳ Anh.
+- **Ai đọc lại commit do AI chạy trên máy chính:** các commit này đứng tên tài khoản GitHub của Hoàng và có dòng đồng tác giả là AI (Claude Code). Theo `AGENTS.md` (mục "Máy chính") và [`credit_hoang.md`](work/WS1-hoang/credit_hoang.md), việc máy chính làm vẫn do Hoàng đứng tên và duyệt, AI chạy kiểm và soạn kết quả, Hoàng quyết gộp. Bằng chứng có trong kho: Hoàng nhận xét từng dòng trên PR do máy chính soạn (ví dụ PR #139, 17/12); thành viên có phần bị sửa hộ đọc lại phần của mình (ví dụ Thuỳ Anh ghi đã đọc lại slide 19, 20 trên PR #170, 20/12); mô tả PR #173 ghi "Chờ Hoàng xem rồi mới gộp". Các PR máy chính mở từ 20/12 (#159, #163, #173, #175) được gộp bằng chính tài khoản đó, không có lượt review thứ hai trên GitHub, và kho không ghi ai đã đọc từng commit của các PR này: **[Hoàng xác nhận: ai đọc lại các commit máy chính tạo từ 20/12, đọc toàn bộ hay theo mẫu]**.
 - **Trách nhiệm học thuật:** mỗi sản phẩm đều có `README.md` ghi rõ phần việc AI hỗ trợ; thành viên đứng tên phần việc tự kiểm mã, chạy lại script, duyệt câu chữ và chịu trách nhiệm cuối cùng.
 
 ## 3. Tóm tắt phạm vi sử dụng AI theo từng thành viên
