@@ -1,22 +1,23 @@
 % Trang Tóm tắt của báo cáo, gọn trong một trang (Hoàng; AI máy chính soạn nháp 17/12/2026, chờ Hoàng duyệt).
 % Cách ghép (Lưu): xem mục "Trang Tóm tắt" trong work/WS1-hoang/bao_cao/README.md.
 % Số: kiểm bằng python3 -I -B work/WS1-hoang/bao_cao/tom_tat_kiem.py
+% 23/12/2026: sửa theo góp ý lần 3 của thầy (mục 4): mức tăng là của cả gói hai cổng và bước sửa, p là mức nhỏ nhất có thể, phiếu là ý kiến ban đầu; thu hẹp câu "Khoảng trống" vì đã có công trình chấm bằng mutant (AI Claude Code soạn trên máy Hào, chờ Hoàng duyệt).
 \tieudekhongso{Tóm tắt}
 \begingroup\setstretch{1.0}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 
 \textbf{Vấn đề.} Agent LLM đã viết được test từ yêu cầu, và test chạy đạt thường được coi là dùng được. Nhưng chạy đạt chưa có nghĩa là bắt được lỗi: trên 180 kịch bản, 158 test chạy đạt, chỉ 86 test bắt được mọi lỗi cài mà test của lập trình viên bắt được.
 
-\textbf{Khoảng trống.} Phần lớn công trình đã khảo sát chấm test sinh từ yêu cầu bằng cú pháp, độ giống tài liệu hoặc cảm nhận của người dùng. Chưa công trình nào trong số đó đo đặc tả kiểm thử đơn vị (UT) bằng khả năng bắt lỗi của test, kèm chi phí của việc kiểm test.
+\textbf{Khoảng trống.} Đã có công trình chấm test sinh từ đặc tả bằng mutant. Trong số đã khảo sát, chưa công trình nào chấm riêng đặc tả kiểm thử đơn vị (UT) bằng khả năng bắt lỗi của test, kèm chi phí kiểm test.
 
-\textbf{Ý chính.} \emph{Test do agent viết thường chạy đạt mà vẫn sót lỗi. Cho test chạy trên code đúng và trên một ít lỗi cài, rồi để agent sửa, đã tăng số test bắt được mọi lỗi còn lại từ 15 lên 24 trên 38 kịch bản, với khoảng 63\% token nhiều hơn.}
+\textbf{Ý chính.} \emph{Test do agent viết thường chạy đạt mà vẫn sót lỗi. Cho test chạy trên code đúng (cổng~2) và trên một ít lỗi cài (cổng~4), rồi để agent sửa, đã tăng số test bắt được mọi lỗi còn lại từ 15 lên 24 trên 38 kịch bản. Mức tăng này là của cả gói hai cổng và bước sửa, tốn thêm khoảng 63\% token.}
 
 \begin{center}
-\resizebox{0.86\linewidth}{!}{\input{gen/hinh1_vi.tikz}}
+\resizebox{0.80\linewidth}{!}{\input{gen/hinh1_vi.tikz}}
 
 {\small (a)~Agent chỉ thấy kịch bản. (b)~Lượt xác nhận, cả hai bên có đặc tả UT; cột cuối không tính 10 lỗi đã dùng ở cổng~4.}
 \end{center}
 
-\textbf{Kết quả.} (1)~72/73 lượt trượt hỏng vì gọi sai API hoặc framework. (2)~Thấy code giúp test chạy đạt nhiều hơn ở cả hai lượt (158 lên 173 và 159 lên 171 trên 180); khả năng bắt lỗi tăng ít hơn và từng lượt chưa có ý nghĩa thống kê. (3)~Chỉ 54,4\% và 57,3\% test đạt bắt được mọi lỗi cần bắt. (4)~Riêng đặc tả UT chưa cho thấy khác biệt vượt mức dao động giữa các lượt; thêm cổng 2 và cổng 4 thì có (p~=~0,0156, giao thức viết trước khi chạy).
+\textbf{Kết quả.} (1)~72/73 lượt trượt hỏng vì gọi sai API hoặc framework. (2)~Thấy code giúp test chạy đạt nhiều hơn ở cả hai lượt (158 lên 173 và 159 lên 171 trên 180); khả năng bắt lỗi tăng ít hơn và từng lượt chưa có ý nghĩa thống kê. (3)~Chỉ 54,4\% và 57,3\% test đạt bắt được mọi lỗi cần bắt. (4)~Riêng đặc tả UT chưa cho thấy khác biệt vượt mức dao động giữa các lượt; thêm cổng 2, cổng 4 và bước sửa thì có (p~=~0,0156, mức nhỏ nhất có thể khi chỉ bảy cụm có chênh; giao thức viết trước).
 
-\textbf{Phạm vi.} Một model, hai dự án mã nguồn mở, lỗi cài tự động. Mức tăng là của cả quy trình kiểm và sửa, không tách được từng cổng. Một người phát triển công cụ của bộ phận đánh giá tích cực; chưa có số đo trên dự án thật của bộ phận.\par
+\textbf{Phạm vi.} Một model, hai dự án mã nguồn mở, lỗi cài tự động. Không tách được tác dụng của từng cổng. Phiếu đánh giá mới là ý kiến ban đầu của một người, cũng là người phát triển công cụ; chưa có số đo trên dự án thật của bộ phận.\par
 \endgroup

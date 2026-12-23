@@ -141,19 +141,23 @@ def doan(style, chu):
 
 def phan_dau():
     dau = TEX / "phan_dau"
-    tv = [re.sub(r"^\d+\.\s*", "", x.strip()) for x in
-          re.sub(r"%\s*", "", lay_ngoac(lenh("thanhVienNhom"), lenh("thanhVienNhom").index("]") + 1)).split(r"\\")]
+    # \thanhVien{số}{họ và tên}{MSSV} trong info.tex: dùng cho bìa và bảng ký tên của Lời cam đoan (góp ý lần 3, 23/12)
+    tv = re.findall(r"\\thanhVien\{(\d+)\}\{([^}]*)\}\{([^}]*)\}", lenh("thanhVienNhom"))
+    tab = "`<w:r><w:tab/></w:r>`{=openxml}"
     bia = [doan("Bia 1", lenh("tenTruong")), doan("Bia 1", lenh("tenKhoa")),
            doan("Bia anh", f"![]({TEX / 'figures/logo.png'}){{width=2.7cm}}"),
            doan("Bia 2", "TIỂU LUẬN MÔN HỌC"), doan("Bia 1", lenh("tenMonHoc").upper()),
            doan("Bia ten", lenh("tenDeTai").upper().replace(": ", ":\\\n")),
            doan("Bia trai", f"**Giảng viên hướng dẫn:** {lenh('giangVien')}"),
-           doan("Bia trai", f"**Nhóm thực hiện:** {lenh('tenNhom')}")]
-    bia += [doan("Bia thanh vien", f"{i}\\. {t}") for i, t in enumerate(tv, 1)]
+           doan("Bia trai", f"**Nhóm thực hiện:** {lenh('tenNhom')}"),
+           doan("Bia thanh vien", f"*Họ và tên*{tab}*MSSV*")]
+    bia += [doan("Bia thanh vien", f"{so}\\. {ten}{tab}{mssv}") for so, ten, mssv in tv]
     bia += [doan("Bia cuoi", lenh("diaDiemNam")), "@@PHAN@@\n"]
     cd = (dau / "loi_cam_doan.tex").read_text(encoding="utf-8").split("\n\n")[1]
     cam_doan = [doan("De muc khong so", "Lời cam đoan"), pandoc(cd, "latex", "markdown"),
-                doan("Ky ten", "Hà Nội, ngày … tháng 12 năm 2026"), doan("Ky ten", "**Đại diện nhóm**")]
+                doan("Ky ten", f"Hà Nội, {lenh('ngayCamDoan')}"), doan("Ky ten", "**Các thành viên nhóm M3**"),
+                "| STT | Họ và tên | MSSV | Chữ ký |\n|---|---|---|---|\n"
+                + "".join(f"| {so} | {ten} | {mssv} | |\n" for so, ten, mssv in tv)]
     tt = (dau / "tom_tat.tex").read_text(encoding="utf-8")
     tt = tt[tt.index(r"\setlength{\parskip}{4pt}") + 25:tt.index(r"\endgroup")]
     a, b = tt.split(r"\begin{center}")
@@ -243,8 +247,8 @@ def kieu_mau(duong):
     dat("Bia 2", 17, True, truoc=36, dong=1.2, can=CAN.CENTER)
     dat("Bia ten", 18, True, truoc=32, sau=34, dong=1.3, can=CAN.CENTER)
     dat("Bia trai", truoc=4, dong=1.2, can=CAN.LEFT, trai=2)
-    dat("Bia thanh vien", truoc=2, dong=1.2, can=CAN.LEFT, trai=5.7)
-    dat("Bia cuoi", 14, truoc=70, dong=1.2, can=CAN.CENTER)
+    dat("Bia thanh vien", truoc=2, dong=1.2, can=CAN.LEFT, trai=5.7).paragraph_format.tab_stops.add_tab_stop(Cm(11.2))
+    dat("Bia cuoi", 14, truoc=52, dong=1.2, can=CAN.CENTER)  # 70 -> 52: bìa thêm một dòng tiêu đề cột MSSV (23/12)
     for i, (trai, dam) in enumerate(((0, True), (0.6, False), (1.4, False)), 1):
         s = dat(f"toc {i}", dam=dam, truoc=4 if i == 1 else 1, dong=1.15, can=CAN.LEFT, trai=trai)
         s.paragraph_format.tab_stops.add_tab_stop(Cm(16), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
@@ -455,6 +459,21 @@ def bang_bieu(doc):
                             rpr.insert(0, OxmlElement("w:b"))
 
 
+def bang_ky_ten(doc):
+    """Bảng ký tên của Lời cam đoan: cột chữ ký rộng, hàng cao khoảng 1,2 cm để ký."""
+    t = next(t for t in doc.tables if [c.text for c in t.rows[0].cells] == ["STT", "Họ và tên", "MSSV", "Chữ ký"])
+    rong = [1000, 3400, 1900, RONG - 6300]
+    for g, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), rong):
+        g.set(qn("w:w"), str(w))
+    for i, r in enumerate(t.rows):
+        for c, w in zip(r._tr.tc_lst, rong):
+            tcpr = c.get_or_add_tcPr()
+            tcpr.find(qn("w:tcW")).set(qn("w:w"), str(w))
+            con(tcpr, "w:vAlign", val="center")
+        if i:
+            con(r._tr.get_or_add_trPr(), "w:trHeight", val=680, hRule="atLeast")
+
+
 def phu_luc_canh_trai(doc):
     """Phụ lục B nhiều đường dẫn dài: căn trái để chữ không bị giãn."""
     h1 = [i for i, p in enumerate(doc.paragraphs) if p.style.name == "Heading 1"]
@@ -513,6 +532,7 @@ def tao(ra, trang):
     chen_danh_muc(doc, "@@BANG@@", 'TOC \\h \\z \\c "Bảng"', [("table of figures", t, b) for t, b in bang], trang)
     chen_danh_muc(doc, "@@HINH@@", 'TOC \\h \\z \\c "Hình"', [("table of figures", t, b) for t, b in hinh], trang)
     bang_bieu(doc)
+    bang_ky_ten(doc)
     phu_luc_canh_trai(doc)
     phan_trang(doc)
     cp = doc.core_properties

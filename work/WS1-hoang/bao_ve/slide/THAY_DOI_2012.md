@@ -142,6 +142,27 @@ Hoàng duyệt hai chỗ:
 
 - **Slide 7:** chân slide ghi "Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README". Câu chữ RQ chính thức là bản trong báo cáo, mục 3.1 (chốt 07/12), README và bài báo theo bản đó.
 
+## Sửa theo góp ý lần 3 của thầy (23/12/2026)
+
+Hào làm thay nhóm theo góp ý lần 3, dựa trên gói nộp 22/12 (mục 2 dòng 3, mục 3 dòng "Slide 4", mục 4, mục 5). Chỉ sửa câu chữ và cách xếp trong slide; không có số thí nghiệm mới, không gọi model, không chấm lại. Vẫn 53 slide, **số thứ tự không đổi**.
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 4 | Tách dòng "Bộ kiểm chứng" thành hai: công cụ V1.0 (dòng lệnh, kiểm test cho dự án Python/Behave, không tự sửa test) và số đo 15 → 24/38 của hệ thống script thí nghiệm có bước agent sửa test | `USAGE.md`, `Code/README.md`, `work/WS6-viet/bao_cao/ch6_bg09.md` |
+| 11 | Thanh nhấn phân biệt ba thứ: công cụ V1.0, hệ thống script cho số đo RQ4, cổng 1 trong công cụ BA | như trên |
+| 4, 6, 14, 21, 24, 26, 47 | Cạnh con số 15 → 24 ghi "của cả gói cổng 2, cổng 4 và bước sửa; tốn thêm khoảng 63% token" (14 và 47: tên gói ở cột bên trái) | `data.json` |
+| 21, 41 | Chú thích p = 0,0156 là giá trị nhỏ nhất phép hoán dấu có thể cho khi chỉ có 7 cụm khác 0 (2/2⁷) | `work/WS6-viet/xac_nhan/ket_qua.md` (p = 2/128) |
+| 23, 25, 27 | Nêu thực trạng trước ("cổng 1 đang thử ở dạng gợi ý", chỉ cổng 1 có mã, PR chưa gộp), rồi mới dẫn biên bản "đã hoặc đang áp dụng" | `Confirmation/README.md` |
+| 2, 23, 25, 27, 28, 46 | Phiếu 5, 5, 4, 5 gọi là "ý kiến ban đầu" của một người, cũng là người phát triển công cụ | `work/WS4-hao/bao_cao/ch6_bg10.md` |
+| 27, 35, 38 | Luật UTQ-01 nêu cả hai chiều: bắt 102/107 trên mẫu gốc, 51/153 cảnh báo là báo nhầm, feature khác chưa đo. Slide 38 bỏ "0 báo nhầm" ở phép đo 109 ca vì cả 109 ca đều không kiểm được | `work/WS3-thuyanh/bao_ve/data.json` |
+| 24 | Thành trang tóm tắt bốn RQ: bốn dòng, mỗi RQ một số chính và một giới hạn. Bỏ khỏi bảng số 245 → 280 và 55 → 15 (vẫn ở slide 16), kết quả A+ (vẫn ở slide 20); lời nói nhắc cả hai | `data.json`, `work/WS7-duy/bao_cao/ch5_3.md` |
+
+Slide 23, 35, 38 chép nguyên bài của Hào và Thuỳ Anh, nên câu sửa nằm ở `THAY_CAU` trong `ghep_slide.py`, chờ chủ file sửa bài gốc.
+
+**Slide tài liệu tham khảo:** chia 11 mục mỗi trang (trước là 12), vì có thêm ba bài thì bảng tràn; vẫn 4 trang. Dựng xong báo cáo phải chạy `tai_lieu.py` trước khi ghép slide.
+
+**Người trình bày cần đọc lại lời nói:** Hoàng (4, 6, 24, 27, 28), Hào (11, 23), Thuỳ Anh (20), Việt (21), Hiền (26). Tổng thời lượng khoảng 21 phút.
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.

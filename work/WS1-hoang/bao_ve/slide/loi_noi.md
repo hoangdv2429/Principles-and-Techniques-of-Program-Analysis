@@ -1,6 +1,6 @@
 # Lời nói bảo vệ cho các slide dựng theo khung lần 1
 
-BG-19 (#54). File này chỉ chứa lời nói của Hoàng và của những slide mà khung lần 1 có nhưng phần của từng bạn chưa có, hoặc phải gộp hai slide. Slide nào không có ở đây thì `ghep_slide.py` chép nguyên lời nói trong `loi_noi.md` của người trình bày. Dòng `Soạn từ:` ghi nguồn; người trình bày đọc lại và sửa theo cách nói của mình. Phần trong `{…}` lấy từ `data.json` và `bien_ban.json`.
+BG-19 (#54). File này chỉ chứa lời nói của Hoàng và của những slide mà khung lần 1 có nhưng phần của từng bạn chưa có, hoặc phải gộp hai slide. Slide nào không có ở đây thì `ghep_slide.py` chép nguyên lời nói trong `loi_noi.md` của người trình bày. Dòng `Soạn từ:` ghi nguồn; người trình bày đọc lại và sửa theo cách nói của mình. Phần trong `{…}` lấy từ `data.json` và `bien_ban.json`. Sửa 23/12/2026 theo góp ý lần 3 của thầy (`THAY_DOI_2012.md`, mục cuối).
 
 ### trang_bia
 
@@ -20,7 +20,9 @@ Có một câu nhóm phải nói lại cho đúng mức. Ở M2, nhóm viết KC
 
 Ba chỗ có thêm bằng chứng: 72 trên 73 lượt trượt đã phân loại hỏng ở khâu nối; lợi ích của nhánh thấy code gắn với việc chạy được test, còn sơ bộ; và với 320 cặp code có lỗi, nhắc "kịch bản là chuẩn" làm số test sót lỗi giảm từ 55 xuống 15.
 
-Bộ kiểm chứng bốn cổng ở M2 mới là đề xuất, nay đã có công cụ và đã đo. RQ4 đã cập nhật theo góp ý của thầy: bỏ câu hỏi về lan truyền thay đổi, thay bằng câu hỏi triển khai ở bộ phận.
+Bộ kiểm chứng bốn cổng ở M2 mới là đề xuất. Nay có hai thứ, xin tách riêng: công cụ V1.0 chạy bằng dòng lệnh, kiểm test cho dự án Python dùng Behave, không tự sửa test; và số đo từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp, đến từ hệ thống script thí nghiệm có bước agent sửa test, tốn thêm khoảng {token} phần trăm token.
+
+RQ4 đã cập nhật theo góp ý của thầy: bỏ câu hỏi về lan truyền thay đổi, thay bằng câu hỏi triển khai ở bộ phận.
 
 HỎI: Vì sao đổi câu kết luận về KC so với M2? → Số không đổi, vẫn là hai lượt đó. Nhóm đổi cách đọc: kế hoạch viết trước kiểm từng lượt, còn phép gộp làm sau khi xem số, nên không dùng phép gộp để nói "có ý nghĩa".
 
@@ -42,7 +44,7 @@ Soạn từ: trang Tóm tắt của báo cáo và Hình 1 (`work/WS1-hoang/hinh1
 
 Trước khi vào chi tiết, em nói ngay ý chính của đề tài trong một câu: test do agent viết thường chạy đạt mà vẫn sót mutant, tức lỗi cài tự động; và nếu cho test qua hai cổng kiểm rồi để agent sửa, thì số test diệt hết các mutant còn lại tăng từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp.
 
-Hàng trên là vấn đề: trong {n_e1} kịch bản, {pass1_a} test chạy đạt nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa, đo chung. Cái giá là thêm khoảng {token} phần trăm token. Hai hàng là hai lượt chạy khác nhau, nên xin so trong từng hàng.
+Hàng trên là vấn đề: trong {n_e1} kịch bản, {pass1_a} test chạy đạt nhưng chỉ {kc1_a} test đạt KC, tức diệt đủ mutant mà test của lập trình viên diệt được. Hàng dưới là khi thêm hai cổng và bước sửa: mức tăng là của cả gói, và tốn thêm khoảng {token} phần trăm token. Hai hàng là hai lượt chạy khác nhau, nên xin so trong từng hàng.
 
 HỎI: Bộ kiểm chứng có bốn cổng, sao ở đây chỉ có hai? → Lượt xác nhận chỉ đo cổng 2 và cổng 4, nên nhóm không nói cổng 1 và cổng 3 làm tăng con số này. Cổng 1 đang ở mức gợi ý cho người review. Chỉ dẫn "kịch bản là chuẩn" của cổng 3 được đo riêng trên code có lỗi cài, ở phần kết quả RQ2.
 
@@ -100,6 +102,20 @@ KC là thước đo đại diện. Mutant là lỗi cài tự động, và KC b�
 
 HỎI: Sao không dùng mutation score thường? → KC chặt hơn: sót một mutant tham chiếu là không đạt. Nhược điểm là mất thông tin mức độ, nên bản báo cáo có ghi thêm recall trung bình.
 
+### to_be
+
+Soạn từ: lời nói slide 2 của Hào; thêm hai câu về công cụ V1.0, nêu đủ hai chiều của luật UTQ-01 (góp ý lần 3, 23/12).
+
+Từ quy trình hiện tại, nhóm đề xuất chèn bộ kiểm chứng bốn cổng vào giữa đặc tả UT và test do agent sinh, giữ nguyên chuỗi tài liệu và hai vòng review. Cổng 1 kiểm đặc tả, kết quả về vòng review tài liệu; cổng 2 đến 4 kiểm test, kết quả về vòng review UT code. Cổng chạy tự động, trưởng nhóm xem kết quả.
+
+Cần phân biệt ba thứ. Trong công cụ BA của bộ phận, chỉ cổng 1 có mã và đang thử ở dạng gợi ý, vì trên mẫu gốc luật bắt 102 trên 107 ca không kiểm được, nhưng 51 trên 153 cảnh báo là báo nhầm; trên feature khác thì khả năng bắt chưa đo được. Công cụ V1.0 của nhóm chạy cổng 2 và cổng 4 cho dự án Python dùng Behave, chỉ báo chứ không sửa test. Còn số đo ở RQ4 là của hệ thống script thí nghiệm, có bước agent sửa test.
+
+Một số ý trên hình là hiểu biết nội bộ của một thành viên nhóm, chưa được bộ phận xác nhận.
+
+HỎI: Công cụ V1.0 chạy được trên dự án nào? → (Việt trả lời) Dự án Python dùng Behave: có mã trong `src`, có feature và steps, người dùng tự đưa danh sách mutant. Bản này chưa hỗ trợ `environment.py`, hook hay runner riêng, và chưa chạy Java. Gặp phần không xác nhận được thì công cụ trả "chưa kết luận được", không coi là đạt. Python-docx giữ nguyên có `environment.py`, nên cổng 2 chưa kết luận được và cổng 4 không chạy; nhóm chạy lại và ra đúng như thầy thấy. Bỏ tệp đó và lấy một feature thì cổng 2 đạt (chi tiết: `work/WS4-hao/gop_y_lan3/A/v1_environment_py.md`).
+
+HỎI: Sao không dùng V1.0 để ra con số {kcn_c} lên {kcn_g}? → V1.0 đóng gói phần kiểm của cổng 2 và cổng 4 sau khi đã đo, để người khác kiểm một bộ test mới. Lượt đo cần thêm bước gọi agent sửa test và bộ chấm của benchmark; hai phần đó nằm ở script thí nghiệm, không có trong V1.0.
+
 ### khai_niem
 
 Soạn từ: ghi chú slide 10 của lần 1.
@@ -156,7 +172,7 @@ Về độ tin cậy: nhãn do AI đề xuất, em duyệt, Thuỳ Anh xem lại
 
 HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm được bằng log: lỗi ở bước trượt đầu tiên có trong bằng chứng của cả 73 dòng. Phần chưa kiểm là để một người ngoài nhóm gán lại mà không thấy nhãn; nhóm ghi ở kế hoạch tiếp theo.
 
-HỎI: 11 lượt chưa phân loại có làm đổi kết luận không? → Nhóm chưa phân loại nên không nói chắc. 6 trong 11 lượt thuộc python-docx và có cùng dấu hiệu lỗi với context.table trong log; 5 lượt của algorand-sdk chưa đọc. Vì vậy mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã phân loại.
+HỎI: 11 lượt chưa phân loại có làm đổi kết luận không? → Nhóm chưa phân loại nên không nói chắc. 6 trong 11 lượt thuộc python-docx và có cùng dấu hiệu lỗi với context.table trong log. Với 5 lượt của algorand-sdk, AI mới đề xuất nhãn sau khi đọc log (4 lượt gọi sai API, 1 lượt sai giá trị kỳ vọng), chưa có người duyệt. Vì vậy mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã phân loại.
 
 HỎI: 59 ở cột đầu và 59 lượt trượt của E1 có phải một không? → Không, trùng số thôi. 59 ở cột đầu là lượt lỗi context.table, gồm cả E1 và A+. 59 ở chân slide là tổng lượt trượt của E1, mọi nguyên nhân.
 
@@ -220,7 +236,7 @@ Câu thứ hai: đưa đặc tả UT cho agent thì test có bắt lỗi tốt h
 
 Trung bình hai lượt, KC của cả hai đều là 46,7%; Pass là 81,1% và 78,9%. Em không nói hai nhánh bằng nhau. A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2, trong khi chỉ chạy lại cùng một nhánh đã đổi 2 instance với A và 10 instance với A+. Chênh lệch nằm trong mức dao động đó, nên em nói: chưa phát hiện khác biệt. Với 45 instance, phép so cũng chỉ thấy được chênh lệch từ khoảng 13 điểm trở lên.
 
-Trả lời ý a của RQ4: đặc tả UT chủ yếu lặp lại kịch bản, và chưa phát hiện nó giúp test bắt lỗi tốt hơn. Với bộ phận, công cụ cần có template cho ca biên và ca lỗi mới, kiểm đúng đối tượng của kịch bản, và cho test qua bộ kiểm chứng. Để lọc ca UT kiểm sai đối tượng, nhóm đã viết luật gợi ý UTQ-01, số đo ở phụ lục.
+Trả lời ý a của RQ4: đặc tả UT chủ yếu lặp lại kịch bản, và chưa phát hiện nó giúp test bắt lỗi tốt hơn. Với bộ phận, công cụ cần có template cho ca biên và ca lỗi mới, kiểm đúng đối tượng của kịch bản, và cho test qua bộ kiểm chứng. Để lọc ca UT kiểm sai đối tượng, nhóm đã viết luật gợi ý UTQ-01: trên mẫu gốc bắt 102 trên 107 ca, nhưng 51 trên 153 cảnh báo là báo nhầm, và trên feature khác thì khả năng bắt chưa đo được.
 
 HỎI: Mẫu 45 instance chọn thế nào, có đại diện không? → Chọn phân tầng theo kết quả nhánh A lượt 1, không đại diện cho 180 instance của E1. Vì vậy phép so này là mô tả, không kiểm định, và cách so với mức dao động được chọn sau khi xem số.
 
@@ -228,51 +244,67 @@ HỎI: Mẫu 45 instance chọn thế nào, có đại diện không? → Chọn
 
 Soạn từ: lời nói slide 2 của Việt, rút gọn; thêm kết quả chung và đối chứng cùng ngân sách (góp ý soát slide 20/12).
 
-Đây là lượt xác nhận, giao thức viết trước khi sinh test. Hai nhánh dùng cùng đặc tả UT; một nhánh sinh một lần, nhánh kia qua cổng 2, cổng 4 và được sửa, mỗi cổng tối đa một phiên. Trên {n_bg09} cặp, số test đạt KC_ngoài tăng từ {kcn_c} lên {kcn_g}, tức 23,68 điểm, p bằng 0,0156 theo phép hoán dấu theo cụm. Chín cặp hơn, không cặp nào kém, 29 cặp như cũ. Duy đã tính lại độc lập số chính.
+Đây là lượt xác nhận, giao thức viết trước khi sinh test. Hai nhánh dùng cùng đặc tả UT; một nhánh sinh một lần, nhánh kia qua cổng 2, cổng 4 và được sửa, mỗi cổng tối đa một phiên. Trên {n_bg09} cặp, số test đạt KC_ngoài tăng từ {kcn_c} lên {kcn_g}, tức 23,68 điểm. Mức tăng này là của cả gói cổng 2, cổng 4 và bước sửa, và tốn thêm khoảng {token} phần trăm token. Chín cặp hơn, không cặp nào kém, 29 cặp như cũ. Phép hoán dấu theo cụm cho p bằng 0,0156; chỉ có bảy cụm thay đổi nên đây cũng là giá trị nhỏ nhất phép này có thể cho. Duy đã tính lại độc lập số chính.
 
 Có phải chỉ vì được thử thêm không? Nhóm đã kiểm: sinh hai lần độc lập, không phản hồi, rồi chọn bản tốt nhất, thì vẫn {kcn_c} trên {n_bg09}, mà tốn 11,43 triệu token, nhiều hơn cả nhánh có cổng. Phần tăng đến ở những cặp được trả kết quả kiểm rồi sửa. Phép so này làm sau khi xem số và mới thử hai lần sinh.
 
-Con số 24 là kết quả chung của cổng, phản hồi và bước sửa; nhóm chưa biết riêng từng cổng đóng góp bao nhiêu. Và qua cổng chưa phải bảo đảm: còn 14 test chưa đạt KC_ngoài, trong đó cổng 4 không cảnh báo 12. Một trong chín test tốt hơn bị đánh giá là lệch kịch bản.
+Nhóm chưa biết riêng từng cổng đóng góp bao nhiêu. Và qua cổng chưa phải bảo đảm: còn 14 test chưa đạt KC_ngoài, trong đó cổng 4 không cảnh báo 12. Một trong chín test tốt hơn bị đánh giá là lệch kịch bản.
 
-Cái giá: token sinh và sửa tăng khoảng {token} phần trăm. Một phiên của nhánh có cổng bị lỗi và không có log token, nên số này chưa gồm phiên đó. Số này chưa gồm token công cụ BA dùng chung cho hai nhánh và thời gian máy chạy cổng.
+Về con số {token} phần trăm: một phiên của nhánh có cổng bị lỗi và không có log token, nên số này chưa gồm phiên đó. Nó cũng chưa gồm token công cụ BA dùng chung cho hai nhánh và thời gian máy chạy cổng.
+
+HỎI: p = 0,0156 là giá trị nhỏ nhất có thể, vậy bằng chứng mạnh hay yếu? → Trong 13 cụm chỉ có 7 cụm thay đổi, và cả 7 cùng tăng. Hai phía thì phép hoán dấu cho p nhỏ nhất là 2 chia 2 mũ 7, tức 0,0156. Nên p này nói rằng mọi cụm có thay đổi đều tăng; nó không nói mức tăng lớn cỡ nào. Độ lớn xem ở khoảng tin cậy, từ 11,11 đến 36,84 điểm.
 
 HỎI: Cổng nào có tác dụng? → Chưa tách được. Có 6 cặp chỉ sửa sau cổng 2, 4 cặp tốt hơn, và 15 cặp chỉ sửa sau cổng 4, 5 cặp tốt hơn. Nhưng đường sửa do kết quả kiểm quyết định, không phải chia ngẫu nhiên, nên chỉ là mô tả.
 
 HỎI: Test nào bị lệch kịch bản? → Một test của algorand-sdk: khi sửa sau cổng 2, agent bỏ phần thực thi truy vấn, chỉ kiểm URL được dựng, nên phạm vi kiểm hẹp hơn kịch bản. Việt so 21 test đã sửa, 7 test có đổi hoặc bớt assertion: 3 phù hợp, 1 lệch, 3 chưa đủ bằng chứng. Vì vậy test đã sửa vẫn cần người xem lại.
 
+### bg10
+
+Soạn từ: lời nói slide 4 của Hào; đưa thực trạng cổng 1 lên trước biên bản, gọi phiếu là ý kiến ban đầu (góp ý lần 3, 23/12).
+
+Sau lượt xác nhận, nhóm gửi gói kết quả, cả cải thiện lẫn chi phí, cho một người ở bộ phận xem. Đây là ý kiến ban đầu của một người, và người này cũng phát triển công cụ. Bốn điểm là 5, 5, 4, 5: tin test qua cổng hơn, báo cáo cổng hữu ích, chi phí chấp nhận được, và có thể đưa vào quy trình. Ý kiến là giữ cả bốn cổng, nhưng lượt xác nhận chỉ đo cổng 2 và 4. Người này kỳ vọng cổng giúp giảm token, trong khi số đo cho thấy token tăng khoảng {token} phần trăm, nên nhóm ghi đây là kỳ vọng.
+
+Về mức áp dụng: cổng 1 đang thử ở dạng gợi ý, chỉ cổng này có mã trong công cụ và PR chưa gộp; cổng 2 đến 4 mới là đặc tả và đề xuất. Trong phạm vi đó, biên bản ký ngày {ngay_ky} chọn mức đã hoặc đang áp dụng. Nhóm chưa có số đo hiệu quả trên dự án thật.
+
 ### bon_tra_loi
 
-Em tóm lại bốn câu trả lời. RQ1: 72 trên 73 lượt trượt đã phân loại hỏng ở khâu nối với API và framework. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng ở cả hai lượt, KC có dấu hiệu tăng; kết quả sơ bộ cho thấy lợi ích gắn với việc chạy được test. Khi code có lỗi, nhắc "kịch bản là chuẩn" giúp bắt thêm lỗi, và số test đạt mà bỏ sót lỗi giảm từ 55 xuống 15. RQ3: chỉ hơn một nửa test đã đạt là đạt KC, chủ yếu vì test không chạy tới chỗ có mutant. RQ4: riêng đặc tả UT thì chưa phát hiện khác biệt; cùng đặc tả UT đó, thêm cổng và sửa thì tăng từ {kcn_c} lên {kcn_g} trên {n_bg09}, theo giao thức viết trước, và tốn thêm token.
+Em tóm lại bốn câu trả lời, mỗi câu một số chính và một giới hạn.
 
-Điều rút ra: chạy đạt chưa đủ để tin test. Chỉ cho đọc code, hay chỉ sinh lại, chưa giúp thêm; chạy, nhận phản hồi rồi sửa mới giúp. Và test qua cổng vẫn cần người xem. Cả bốn câu đều trong phạm vi một model, hai dự án mã nguồn mở, đo bằng mutant chứ chưa phải lỗi thật.
+RQ1: 72 trên 73 lượt trượt đã phân loại là do gọi sai API hoặc framework. Giới hạn: nhãn do AI đề xuất, người trong nhóm duyệt, chưa có người ngoài nhóm mã hoá mù. RQ2: khi agent thấy code và chạy được test, số test chạy đạt tăng từ {pass1_a} lên {pass1_b} trên {n_e1}, lượt 2 cũng tăng. Giới hạn: KC mới có dấu hiệu tăng. RQ3: 54 đến 58 phần trăm test đã đạt là đạt KC. Giới hạn: KC đo trên mutant, chưa đối chiếu với lỗi thật. RQ4: từ {kcn_c} lên {kcn_g} trên {n_bg09}, của cả gói cổng 2, cổng 4 và bước sửa, tốn thêm khoảng {token} phần trăm token. Giới hạn: chưa biết riêng từng cổng đóng góp bao nhiêu.
+
+Còn hai kết quả không có trong bảng: khi code có lỗi, nhắc "kịch bản là chuẩn" giúp bắt thêm lỗi; và riêng đặc tả UT thì chưa phát hiện khác biệt.
+
+Điều rút ra: chạy đạt chưa đủ để tin test; chạy, nhận phản hồi rồi sửa mới giúp, và test qua cổng vẫn cần người xem.
 
 HỎI: Chỉ hai dự án thì có nói được gì chung không? → Hai dự án này là mã nguồn mở thật, không phải bài tập dựng sẵn, và khác ngôn ngữ, khác framework. Nhưng hai dự án và một model thì chưa đủ để suy rộng. Chạy lại với model khác và dự án khác đã nằm trong kế hoạch tiếp theo.
 
 ### doi_chieu
 
-Đối chiếu với năm nội dung của hướng dẫn tiểu luận. Ở M2 nhóm đã xong bốn nội dung đầu; đến nay cả năm đã xong. Nội dung cuối, báo cáo thực nghiệm tại công ty, có phiếu đánh giá của người phát triển công cụ và biên bản ghi nhận do trưởng bộ phận ký ngày {ngay_ky}.
+Đối chiếu với năm nội dung của hướng dẫn tiểu luận. Ở M2 nhóm đã xong bốn nội dung đầu; đến nay cả năm đã xong. Nội dung cuối, báo cáo thực nghiệm tại công ty, có cổng 1 đang thử ở dạng gợi ý, ý kiến ban đầu của một người phát triển công cụ, và biên bản ghi nhận do trưởng bộ phận ký ngày {ngay_ky}.
 
 ### dong_gop
 
 Soạn từ: bảng 3.2 của Duy, lời nói slide 2 của Hiền rút gọn.
 
-Bốn đóng góp dự kiến ở lần 1 nay đã có số liệu. Một, đo tác dụng của việc thấy code và chạy được test trên toàn kho mã; kết quả sơ bộ nghiêng về phía chạy được test. Hai, nhãn của benchmark che khâu hỏng thật. Ba, chỉ dẫn lấy kịch bản làm chuẩn giúp bắt thêm lỗi cài và giảm số test đạt mà bỏ sót lỗi, đổi lại có thêm test trượt trên code đúng. Bốn, cách đánh giá đặc tả UT bằng khả năng bắt lỗi, kèm bộ kiểm chứng bốn cổng.
+Bốn đóng góp dự kiến ở lần 1 nay đã có số liệu. Một, đo tác dụng của việc thấy code và chạy được test trên toàn kho mã; kết quả sơ bộ nghiêng về phía chạy được test. Hai, nhãn của benchmark che khâu hỏng thật. Ba, chỉ dẫn lấy kịch bản làm chuẩn giúp bắt thêm lỗi cài và giảm số test đạt mà bỏ sót lỗi, đổi lại có thêm test trượt trên code đúng. Bốn, cách đánh giá đặc tả UT bằng khả năng bắt lỗi, kèm bộ kiểm chứng; số đo của phần này là của cả gói cổng 2, cổng 4 và bước sửa.
 
 Về triết lý, nhóm theo hậu thực chứng: mọi phép đo có sai số, nên đối chứng cặp và lặp lại; phép so nào đổi cả gói yếu tố thì nói rõ là cả gói. Giả thuyết phải bác bỏ được: BG-09 ghi trước điều kiện p nhỏ hơn 0,05 và hiệu dương. Đăng ký trước để tách xác nhận khỏi thăm dò. Riêng bộ kiểm chứng theo Design Science: dựng, trình diễn rồi đo.
 
 ### bien_ban
 
-Phần đóng góp cho bộ phận. Nhóm đã chuyển ba thứ: luật gợi ý cho đặc tả UT cùng đề xuất đặt cổng 2 đến 4, công cụ dòng lệnh của bộ kiểm chứng, và kết quả đánh giá. Người phát triển công cụ đã tự chạy lại công cụ dòng lệnh và ra đúng số của nhóm.
+Phần đóng góp cho bộ phận. Em nói thực trạng trước: cổng 1 đang thử ở dạng gợi ý. Chỉ cổng này có mã trong công cụ BA, và PR chưa được gộp. Cổng 2 đến 4 mới là đặc tả và đề xuất vị trí.
 
-Ngày {ngay_ky}, trưởng bộ phận ký biên bản ghi nhận: xác nhận phạm vi thử nghiệm, {cau_muc_4}. Về khả năng áp dụng, bộ phận chọn mức "{kha_nang_thuong}". Biên bản xác nhận quá trình làm và phạm vi; nhóm chưa có số đo hiệu quả trên dự án thật, đó là bước tiếp theo.
+Nhóm đã chuyển ba thứ: luật gợi ý UTQ-01, trên mẫu gốc bắt 102 trên 107 ca nhưng 51 trên 153 cảnh báo là báo nhầm; công cụ dòng lệnh, người phát triển công cụ đã tự chạy lại và ra đúng số của nhóm; và kết quả đo, mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ.
 
-HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: công cụ BA tạo sinh đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12); người phát triển công cụ đã tự chạy lại công cụ dòng lệnh của bộ kiểm chứng; luật gợi ý và đề xuất đặt cổng đã gửi PR, chủ repo công cụ quyết định gộp. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026; chỉ cổng 1 có mã trong công cụ, ở mức gợi ý. Chưa có số đo trên dự án thật.
+Trong phạm vi đó, ngày {ngay_ky} trưởng bộ phận ký biên bản ghi nhận: xác nhận phạm vi thử nghiệm, {cau_muc_4}, và chọn mức "{kha_nang_thuong}" cho khả năng áp dụng. Biên bản không phải số đo hiệu quả trên dự án thật; đó là bước tiếp theo.
+
+HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: chỉ cổng 1 có mã trong công cụ, đang thử ở dạng gợi ý; PR đã gửi, chủ repo công cụ quyết định gộp. Cổng 2 đến 4 chưa có mã trong công cụ. Người phát triển công cụ có tự chạy lại công cụ dòng lệnh của bộ kiểm chứng, nhưng trên kết quả benchmark đã lưu. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026. Bản thân công cụ BA đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12). Chưa có số đo trên dự án thật.
 
 ### ke_hoach
 
 Em ghép từng giới hạn với việc cần làm để gỡ nó; các việc bên phải đều chưa làm.
 
-Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token, và xem sau bao nhiêu vòng lặp thì test ngừng tốt lên. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên nhiều dự án khác. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận, người chấm phiếu cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu.
+Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token, và xem sau bao nhiêu vòng lặp thì test ngừng tốt lên. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên nhiều dự án khác. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu.
 
 HỎI: Nếu chỉ làm được một việc thì chọn việc nào? → Năm nhánh cùng trần token, vì nó trả lời thẳng câu bộ phận cần: nên bỏ tiền vào cổng nào, hay chỉ cần sinh thêm vài lần.
 
