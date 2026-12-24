@@ -4,7 +4,9 @@ BG-19 (#54). File này chỉ chứa lời nói của Hoàng và của những sl
 
 ### trang_bia
 
-Em chào thầy và các bạn. Nhóm M3 xin bảo vệ tiểu luận đề tài 1TT: sinh test từ yêu cầu bằng LLM agent, đặc tả UT và code giúp gì.
+Em chào thầy và các bạn. Nhóm M3 xin bảo vệ tiểu luận đề tài 1TT: đánh giá khả năng phát hiện lỗi của kiểm thử do tác tử LLM sinh từ đặc tả yêu cầu.
+
+HỎI: Sao tên trên slide khác tên báo cáo? → Cùng một đề tài. Slide dùng tên đề tài như hai lần báo cáo trước; báo cáo dùng tên riêng, "Sinh test từ yêu cầu bằng LLM agent: đặc tả UT và code giúp gì?". Biên bản của bộ phận ghi cả hai tên.
 
 ### noi_dung
 
@@ -12,13 +14,13 @@ Bài trình bày giữ khung năm phần như các lần báo cáo trước, và
 
 ### tu_m2
 
-Soạn từ: slide 10 đến 14, 24 và 27 của bài M2.
+Soạn từ: slide 7, 10 đến 14, 19, 21, 24 và 27 của bài M2.
 
 Em là Hoàng. Trước khi đi tiếp, em tóm tắt những gì đã đổi từ báo cáo tiến độ 2.
 
 Có một câu nhóm phải nói lại cho đúng mức. Ở M2, nhóm viết KC tăng có ý nghĩa, dựa trên số gộp hai lượt. Phép gộp đó làm sau khi xem số; tách từng lượt thì p là 0,096 và 0,064. Lượt 2 gần ngưỡng 0,05 nhưng bằng chứng chưa đủ mạnh, nên nay nhóm chỉ nói là có dấu hiệu tăng.
 
-Ba chỗ có thêm bằng chứng: 72 trên 73 lượt trượt đã phân loại hỏng ở khâu nối; lợi ích của nhánh thấy code gắn với việc chạy được test, còn sơ bộ; và với 320 cặp code có lỗi, nhắc "kịch bản là chuẩn" làm số test sót lỗi giảm từ 55 xuống 15.
+Ba chỗ có thêm bằng chứng: 72 trên 73 lượt trượt đã phân loại hỏng ở khâu nối; lợi ích của nhánh thấy code gắn với việc chạy được test, nay đủ 45 ca nhưng vẫn là sơ bộ; và cách nhắc "kịch bản là chuẩn", ở M2 mới thử 30 ca và chưa thấy khác biệt, nay thử trên 320 cặp code có lỗi thì số test sót lỗi giảm từ 55 xuống 15.
 
 Bộ kiểm chứng bốn cổng ở M2 mới là đề xuất. Nay có hai thứ, xin tách riêng: công cụ V1.0 chạy bằng dòng lệnh, kiểm test cho dự án Python dùng Behave, không tự sửa test; và số đo từ {kcn_c} lên {kcn_g} trên {n_bg09} cặp, đến từ hệ thống script thí nghiệm có bước agent sửa test, tốn thêm khoảng {token} phần trăm token.
 
@@ -26,7 +28,11 @@ RQ4 đã cập nhật theo góp ý của thầy: bỏ câu hỏi về lan truy�
 
 HỎI: Vì sao đổi câu kết luận về KC so với M2? → Số không đổi, vẫn là hai lượt đó. Nhóm đổi cách đọc: kế hoạch viết trước kiểm từng lượt, còn phép gộp làm sau khi xem số, nên không dùng phép gộp để nói "có ý nghĩa".
 
-HỎI: 4 trên 30 ở M2 và 55 trên 320 bây giờ có so được với nhau không? → Không so thẳng. Cùng cách hỏi nhưng khác mẫu: 30 ca là thí nghiệm nhỏ ban đầu, 320 cặp là lượt mở rộng có giao thức riêng. Cả hai cùng cho thấy có test đạt mà bỏ sót lỗi.
+HỎI: Slide 7 của M2 ghi "chỉ kết luận trên số gộp", sao nay lại bỏ? → Câu đó nhóm viết khi đã có số của cả hai lượt, không phải kế hoạch viết trước. Kế hoạch ngày 18/11 chỉ ghi phép McNemar theo cặp, không ghi việc gộp hai lượt. Nhóm nhận là ở M2 đã nói quá mức, nay lấy phép kiểm từng lượt làm chính và ghi phép gộp là phân tích phụ.
+
+HỎI: 4 trên 30 ở M2 và 55 trên 320 bây giờ có so được với nhau không? → Không so thẳng. 30 instance của M2 có nằm trong 173 instance của lượt mở rộng, nhưng lỗi cài được rút lại, test được sinh lại ở cả hai nhánh và có giao thức riêng; số của M2 không dùng lại. Mẫu ở M2 chỉ lấy lỗi mà test sinh trên code đúng đã bắt được, lượt mở rộng bỏ điều kiện này. Cả hai cùng cho thấy có test đạt mà bỏ sót lỗi.
+
+HỎI: Ở M2 cách nhắc này tăng 26 lên 28 trên 30, p = 0,625, sao nay lại có ý nghĩa? → 30 ca quá ít, và cách hỏi cũ đã bắt sẵn 26 nên gần như không còn chỗ để tăng. Vì vậy nhóm viết giao thức mới, mở rộng mẫu và sinh lại cả hai nhánh: bắt lỗi 245 lên 280 trên 320 cặp, p = 0,0007.
 
 ### hien_trang_quy_trinh
 
@@ -168,13 +174,13 @@ Soạn từ: lời nói slide 3 của Hiền; sửa câu về rà soát nhãn (g
 
 RQ1 hỏi test hỏng ở khâu nào. Gộp 59 lượt trượt của E1 và 14 lượt của A+, có 73 lượt. Trong đó 72 lượt hỏng ở khâu nối hoặc gọi API, chỉ một lượt ở giá trị kỳ vọng. Riêng lỗi dùng context.table của behave đã chiếm 59 lượt, nên đây là một kiểu lỗi lặp lại nhiều lần, không phải 72 kiểu lỗi khác nhau.
 
-Nhãn của benchmark ghi cả 73 lượt là lỗi assertion; phải đọc từng ca mới thấy lỗi nối. Nhánh A+ có thêm đặc tả UT mà cả 14 lượt trượt đã phân loại vẫn dừng ở nối. Còn 11 lượt trượt của A+ lượt 2 nhóm chưa phân loại, nên không nằm trong 73.
+Nhãn của benchmark ghi cả 73 lượt là lỗi assertion; phải đọc từng ca mới thấy lỗi nối. Nhánh A+ có thêm đặc tả UT mà cả 14 lượt trượt đã phân loại vẫn dừng ở nối. Còn 11 lượt trượt của A+ lượt 2 được phân loại sau, ngày 23/12, cũng ở khâu nối; nhóm không tính vào 73.
 
 Về độ tin cậy: nhãn do AI đề xuất, em duyệt, Thuỳ Anh xem lại và đồng ý cả 73, nhưng có thấy nhãn của em, nên chưa phải mã hoá mù độc lập.
 
 HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm được bằng log: lỗi ở bước trượt đầu tiên có trong bằng chứng của cả 73 dòng. Phần chưa kiểm là để một người ngoài nhóm gán lại mà không thấy nhãn; nhóm ghi ở kế hoạch tiếp theo.
 
-HỎI: 11 lượt chưa phân loại có làm đổi kết luận không? → Không đổi. Lúc chốt 73 lượt thì nhóm chưa phân loại 11 lượt này. Ngày 23/12 AI đề xuất nhãn, Thuỳ Anh duyệt: cả 11 lượt đều là gọi sai API, trong đó 6 lượt python-docx cùng lỗi context.table. Nhóm chưa gộp vào RQ1, nên mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã chốt.
+HỎI: 11 lượt phân loại sau có làm đổi kết luận không? → Không đổi. Lúc chốt 73 lượt thì nhóm chưa phân loại 11 lượt này. Ngày 23/12 AI đề xuất nhãn, Thuỳ Anh duyệt: cả 11 lượt đều là gọi sai API, trong đó 6 lượt python-docx cùng lỗi context.table. Có một ca ở ranh giới, atomic_transaction_composer:175: test so nguyên văn thông báo lỗi với nhãn trong kịch bản. Phụ lục M2 ghi ca này là sai kỳ vọng, AI cũng đề xuất như vậy; Thuỳ Anh xếp vào gọi sai API theo quy tắc ranh giới. Nếu tính ngược lại thì là 10 trên 11, kết luận vẫn vậy. Nhóm chưa gộp vào RQ1, nên mọi tỷ lệ ở slide này chỉ nói về 73 lượt đã chốt.
 
 HỎI: 59 ở cột đầu và 59 lượt trượt của E1 có phải một không? → Không, trùng số thôi. 59 ở cột đầu là lượt lỗi context.table, gồm cả E1 và A+. 59 ở chân slide là tổng lượt trượt của E1, mọi nguyên nhân.
 
