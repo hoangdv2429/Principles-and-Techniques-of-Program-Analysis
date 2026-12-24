@@ -138,11 +138,13 @@ THAY_CAU = {
          "Trên 109 ca sinh lại thì không đo được báo nhầm, vì cả 109 ca đều không kiểm được; đó cũng là hai feature đã dùng để chọn luật.")],
     f"{B4}/slides.md": [
         ("luật UTQ-01 báo nhầm 51/153 trên mẫu gốc; đo lại", "luật UTQ-01 bắt 102/107 ca trên mẫu gốc nhưng 51/153 cảnh báo là báo nhầm; đo lại"),
+        ("2 ca chọn theo quy tắc ghi trước khi có kết quả, trả lời", "2 ca chọn bằng hàm băm (quy tắc chốt 12/12, trước báo cáo tổng hợp, khi đã có kết quả thô của 20/38 cặp), trả lời"),
         ("*Mô tả; ý kiến của một người.*", "*Mô tả; ý kiến ban đầu của một người, cũng là người phát triển công cụ.*"),
         ('- **Biên bản ký 18/12:** "đã hoặc đang áp dụng" từ 15/12; chỉ **cổng 1** có mã (gợi ý), cổng 2–4 mới là đề xuất; PR công cụ **chưa gộp**.',
          "- **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, **đã gộp 24/12**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức "
          "“đã hoặc đang áp dụng”, tính từ 15/12.")],
     f"{B4}/loi_noi.md": [
+        ("ca chọn bằng quy tắc commit trước khi có kết quả;", "ca chọn bằng hàm băm theo quy tắc chốt ngày 12/12, trước báo cáo tổng hợp. Lúc đó kho đã có kết quả thô của 20 trên 38 cặp, gồm cả hai ca này, nên nhóm không nói là chốt khi chưa có kết quả;"),
         ("vì luật báo nhầm 51 trên 153 cảnh báo;", "vì trên mẫu gốc luật bắt 102 trên 107 ca không kiểm được, nhưng 51 trên 153 cảnh báo là báo nhầm;")],
 }
 CHUA_KHOP = set()  # cặp mà file nguồn không có câu cũ lẫn câu mới
@@ -1163,7 +1165,7 @@ def phuong_phap_do(prs, phan, ws, n, D):
         P(f"**Tỷ lệ KC = số instance đạt KC / n.** Test trượt tính là 0. E1: n = {g['n']} mỗi nhánh, không loại instance nào; mỗi instance có "
           f"{g['nho_nhat']}–{g['lon_nhat']} mutant tham chiếu, trung vị {g['trung_vi']:g}.")], 13, "hong", MSO_ANCHOR.MIDDLE, ten="KC", sau=0.25)
     o = [("Pass", "Test sinh ra chạy đạt trên code đúng"),
-         ("KC_ngoài", "KC sau khi bỏ 10 mutant đã cho agent thấy ở cổng 4"),
+         ("KC_ngoài", "KC sau khi bỏ 10 mutant đã dùng để kiểm ở cổng 4"),
          ("Bắt lỗi cài · báo động giả", "Test diệt đúng lỗi đã cài · test trượt trên code đúng")]
     for i, (a, b_) in enumerate(o):
         the(s, X0, Y0 + 2.07 + i * 0.83, w, 0.73, [P(a, b=True, k=1.1), P(b_, rgb=CHI)], 13, "xam", MSO_ANCHOR.MIDDLE, ten=a, sau=0.02)
@@ -1336,7 +1338,7 @@ def cai_tien(prs, phan, ws, n, D):
         hop(s, X0 + 0.82, y, 4.45, h, [P(a, b=True, k=1.14), P(b_, rgb=CHI)], 14, anchor=MSO_ANCHOR.MIDDLE, ten=f"Cải tiến {i + 1}", sau=0.08)
         m = khoi(s, 5.9, y + h / 2 - 0.15, 0.3, 0.3, LINE, MSO_SHAPE.RIGHT_ARROW, ten=f"Mũi tên {i + 1}")
         the(s, 6.25, y, X1 - 6.25, h, [P(kq, b=True, rgb=RED, k=1.3), P(phu)], 13, "hong", MSO_ANCHOR.MIDDLE, ten=f"Kết quả {i + 1}", sau=0.05)
-    chan_kc(s, f"KC_ngoài bỏ 10 mutant đã cho agent thấy. Bảng chi tiết: slide {so_pl('cai_tien_bang')}.")
+    chan_kc(s, f"KC_ngoài bỏ 10 mutant đã dùng để kiểm ở cổng 4. Bảng chi tiết: slide {so_pl('cai_tien_bang')}.")
     return s, []
 
 
@@ -1492,7 +1494,7 @@ def bg09(prs, phan, ws, n, D):
     thanh(s, Y0 + 4.45, [P("**Hai nhánh cùng đặc tả UT;** chưa biết riêng từng cổng đóng góp bao nhiêu. Còn 14/38 test chưa đạt KC_ngoài, 12 trong đó cổng 4 "
                           "không cảnh báo. 1 trong 9 test tốt hơn bị đánh giá là lệch kịch bản.")], tu=14, h_max=0.8)
     chan_kc(s, f"‡: {P_NHO_NHAT} Tách từng cổng: slide {so_pl('tach_cong')}; chi phí: slide {so_pl('chi_phi')}.",
-            "**KC_ngoài:** chạy đạt và diệt hết mutant tham chiếu, trừ 10 mutant đã cho agent thấy.")
+            "**KC_ngoài:** chạy đạt và diệt hết mutant tham chiếu, trừ 10 mutant đã dùng để kiểm ở cổng 4.")
     return s, []
 
 
@@ -1593,7 +1595,7 @@ def dong_gop(prs, phan, ws, n, D):
          ("Design Science cho bộ kiểm chứng", "Dựng, trình diễn rồi đo trên mẫu chưa dùng, kể cả chi phí · "
           f"{so_tl('Design Science in Information Systems Research')}, {so_tl('Design Science Research Methodolog')}")]
     cot_the(s, o, X1 - w2, Y0 + 0.32, w2, 1.17, 0.11, 14, ["do", "hong", "hong", "hong"])
-    chan_kc(s, "KC_ngoài bỏ 10 mutant đã cho agent thấy. Một model, hai dự án.", y=6.4, h=0.44)
+    chan_kc(s, "KC_ngoài bỏ 10 mutant đã dùng để kiểm ở cổng 4. Một model, hai dự án.", y=6.4, h=0.44)
     return s, []
 
 
@@ -1890,7 +1892,7 @@ def kc_do_gi(prs, D, ten):
     s = slide_moi(prs, "1_Section Header", ten, "Phụ lục")
     o = [(9.0, GREY, "Mọi mutant benchmark tạo ra cho phần code của instance"),
          (7.6, LINE, "Mutant tham chiếu: test của lập trình viên diệt được, trừ danh sách loại của bộ chấm → **KC**"),
-         (6.0, RED, "Bỏ tiếp 10 mutant đã cho agent thấy ở cổng 4 → **KC_ngoài**")]
+         (6.0, RED, "Bỏ tiếp 10 mutant đã dùng để kiểm ở cổng 4 → **KC_ngoài**")]
     for i, (w, m, chu) in enumerate(o):
         sh = khoi(s, 5 - w / 2, Y0 + i * 0.5, w, 0.44, m, ten=f"Tầng {i + 1}")
         sh.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -2012,7 +2014,7 @@ def cai_tien_bang(prs, D, ten):
     y, size = bang(s, rows, X0, Y0, X1 - X0, 4.75, [2.5, 2.8, 2.0, 1.95], tu=14, dem=0.14)
     thanh(s, y + 0.22, [P("Về điều kiện: hai nhánh của mỗi phép so dùng cùng instance, cùng mutant, cùng cách chấm.", b=True, rgb=RED),
                         P("Riêng A+ chạy khác máy, khác ngày với A, nên chỉ đọc như mô tả.")], tu=14.5, h_max=0.95)
-    chan_kc(s, "KC_ngoài bỏ 10 mutant đã cho agent thấy.")
+    chan_kc(s, "KC_ngoài bỏ 10 mutant đã dùng để kiểm ở cổng 4.")
     return s
 
 

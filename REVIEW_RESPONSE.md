@@ -70,7 +70,7 @@ Người lập: Nguyễn Thị Thu Hiền (WS2), 17/12/2026, Hiền duyệt bả
 | Nhận xét | Nội dung đã xử lý | Trạng thái |
 |---|---|---|
 | "Một biến" ở chương 3, 4. | Đổi thành "một điều kiện, có thể gồm nhiều yếu tố", ở cả bài báo. | Xong. |
-| Mục 7.1: 72 ca hỏng ở khâu nào. | 54 ca hỏng trước khi tới bước kiểm, **18 ca** đã tới bước kiểm. Góp ý ghi 8 ca theo câu cũ của báo cáo; câu đó sót 10 ca algorand-sdk. Đếm lại bằng script `work/WS4-hao/gop_y_lan3/R1/dem_72_ca.py`. | Xong. |
+| Mục 7.1: 72 ca hỏng ở khâu nào. | Xét bước trượt đầu tiên của 72 ca: 23 ca trượt ở Given/When; 31 ca đã tới Then nhưng lỗi trước phép so; **18 ca** đã chạy phép so và trượt. Như vậy 54 ca chưa chạy phép so của bước đó. Góp ý ghi 8 ca theo câu cũ của báo cáo; câu đó sót 10 ca algorand-sdk. Đếm lại bằng script `work/WS4-hao/gop_y_lan3/R1/dem_72_ca.py`. | Xong. |
 | 98/105 không rõ phạm vi. | Ghi rõ đây là tập rộng hơn, gồm bốn nhóm thí nghiệm, ngoài 73 ca chính thức. | Xong. |
 | 63% token phải đi cạnh 15 lên 24. | Đặt cạnh nhau ở tóm tắt, slide, bài báo và các chương; ghi là của cả gói cổng 2, cổng 4 và bước sửa. | Xong. |
 | p = 0,0156. | Ghi là mức nhỏ nhất có thể khi chỉ bảy cụm có chênh lệch. | Xong. |
@@ -85,7 +85,9 @@ Người lập: Nguyễn Thị Thu Hiền (WS2), 17/12/2026, Hiền duyệt bả
 |---|---|---|---|
 | 11 lượt trượt của A+ lượt 2. | Đã phân loại và duyệt 11/11, cả 11 hỏng ở khâu gọi API. Số chính thức 72/73 giữ nguyên phạm vi. | `work/WS4-hao/gop_y_lan3/A/phan_loai_11_luot.csv` | Xong. |
 | V1.0 với dự án có `environment.py`. | Tìm ra nguyên nhân: V1.0 chặn hook tuỳ biến vì không kiểm được, nên trả `unknown` thay vì đoán. Khi thử, nhóm thấy thêm hai lỗi và đã sửa: Scenario Outline đứng trước Scenario thường bị báo `unknown`; `review.md` không nêu lý do `unknown`. | `work/WS4-hao/gop_y_lan3/A/v1_environment_py.md`; #182, #183 | Đã sửa hai lỗi. Hook tuỳ biến vẫn chưa hỗ trợ, ghi là giới hạn. |
-| Dockerfile chưa dựng từ bản clone mới. | Dựng với `--no-cache --pull`, đúng lệnh trong `INSTALL.md`: 3/3 kịch bản, 58 test, một đầu vào mới. | `work/WS1-hoang/bien-ban-docker/` | Xong. |
+| Dockerfile chưa dựng từ bản clone mới. | Dựng với `--no-cache --pull`, đúng lệnh trong `INSTALL.md`: 3/3 kịch bản, bộ 58 test (57 đạt, 1 bỏ qua vì image không có Git), một đầu vào mới. | `work/WS1-hoang/bien-ban-docker/` | Xong. |
+| `BAN_GIAO.md` và thư mục bảo vệ vẫn trong gói. | Nhóm nộp bằng chính kho làm việc để giữ nguyên lịch sử commit của từng thành viên, nên `BAN_GIAO.md` và `work/WS1-hoang/bao_ve/` vẫn còn trong kho và trong tag; kho để riêng tư. Gói zip gửi kèm không có hai mục này. | `DECISIONS.md` 17/12, 23/12 | Đã giải thích; giữ trong kho riêng tư. |
+| Thời điểm chốt quy tắc chọn ca cho phiếu đánh giá (nhóm tự soát 24/12). | Các bản trước ghi quy tắc chốt "trước khi có kết quả". Sửa lại: chốt ngày 12/12, trước báo cáo tổng hợp ngày 14/12, nhưng kết quả thô của 20 trong 38 cặp, gồm cả hai ca được chọn, đã có trong kho từ 11/12. Quy tắc chọn bằng hàm băm. Giao thức và số chính 15 lên 24/38 không đổi. | `work/WS4-hao/pilot/README.md`; commit `af07bac8`, `8bfcb8e` | Đã đính chính ở báo cáo, bài báo, slide và hồ sơ. |
 | Một trang tóm tắt bốn câu hỏi nghiên cứu. | Slide 24: mỗi câu hỏi một số chính và một giới hạn. | `Presentation/Bao_ve/` | Xong. |
 
 ## Phần dùng AI

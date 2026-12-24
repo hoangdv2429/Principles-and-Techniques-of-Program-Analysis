@@ -23,7 +23,7 @@
 
 ## Ý kiến ban đầu của người phát triển công cụ ở bộ phận (mục 6.4)
 
-- Quy tắc chọn ca, ghi và commit trước khi có kết quả của lượt xác nhận (commit `8bfcb8e`): `work/WS4-hao/pilot/README.md`. Áp quy tắc: `python3 -B work/WS4-hao/pilot/chon_ca.py chon --vao work/WS4-hao/pilot/goi/cap.tsv --ra work/WS4-hao/pilot/goi` (ra `chon_ca.md`, `chon_ca.json`).
+- Quy tắc chọn ca, chốt ngày 12/12 (commit `8bfcb8e`), trước báo cáo kết quả tổng hợp ngày 14/12; kết quả thô của 20 cặp python-docx đã có trong kho từ 11/12 (commit `af07bac8`): `work/WS4-hao/pilot/README.md`. Áp quy tắc: `python3 -B work/WS4-hao/pilot/chon_ca.py chon --vao work/WS4-hao/pilot/goi/cap.tsv --ra work/WS4-hao/pilot/goi` (ra `chon_ca.md`, `chon_ca.json`).
 - Gói gửi người đánh giá: `work/WS4-hao/pilot/goi/` (`01_giai_thich.md`, `02_so_lieu.md`, `ca_N1.md`, `ca_N3.md`), dựng bằng `python3 -B work/WS4-hao/pilot/dung_goi.py`. Số tổng hợp trong gói chép nguyên từ `work/WS6-viet/xac_nhan/ket_qua.md`, mục 4 và 5.
 - Phiếu đánh giá: `work/WS4-hao/pilot/phieu_danh_gia.md`. Câu trả lời của P1 (16/12/2026), chép nguyên: `work/WS1-hoang/bg10/phieu_p1.md`. Tổng hợp phiếu: `work/WS4-hao/pilot/tong_hop.md`.
 - Người đánh giá tự chạy lại CLI của bộ kiểm chứng ở chế độ ngoại tuyến: `work/WS6-viet/gates_offline/replay_p1/summary.json` (xem thêm phụ lục của phần lượt xác nhận).

@@ -94,7 +94,7 @@ Soạn từ: ghi chú slide 8 của lần 1, giao thức BG-09.
 
 Quy trình chạy là một pipeline năm tầng như đã báo cáo ở lần 1. REQ lấy kịch bản và chữ ký hàm. VIEW dựng nguồn thông tin theo nhánh: che thân hàm, mở code và cho chạy test, hoặc thêm đặc tả UT. GEN để agent sinh test, mỗi instance đúng một lần. EVAL chạy trên mã đúng để tính Pass, rồi trên mutant để tính KillComplete. STAT so theo cặp và kiểm định.
 
-Phần mới so với lần 1 là dải dưới cùng: ở nhánh có cổng, test sinh ra qua cổng 2 rồi cổng 4, mỗi cổng cho sửa tối đa một phiên. Cổng 4 chỉ cho agent thấy 10 mutant, và kết quả chính chỉ tính trên các mutant còn lại.
+Phần mới so với lần 1 là dải dưới cùng: ở nhánh có cổng, test sinh ra qua cổng 2 rồi cổng 4, mỗi cổng cho sửa tối đa một phiên. Cổng 4 kiểm test trên 10 mutant và chỉ báo cho agent những mutant còn sống; kết quả chính bỏ cả 10, chỉ tính trên các mutant còn lại.
 
 HỎI: Vì sao mỗi instance chỉ sinh một lần? → Đúng giao thức @1 của benchmark, không sinh nhiều lần rồi chọn bản tốt nhất. Độ dao động được đo riêng bằng lượt lặp.
 

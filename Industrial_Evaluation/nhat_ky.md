@@ -10,7 +10,7 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng
 | 07/12 | Chốt: công cụ là sản phẩm đang phát triển của bộ phận; tài liệu và mã của bộ phận thuộc thoả thuận bảo mật, nên chỉ chạy trên repo mã nguồn mở; không làm thí nghiệm trên dự án của công ty | Hoàng | `DECISIONS.md`, 2026-12-07 |
 | 09/12 | Phỏng vấn một buổi chung với P1 và P2 | Hoàng | [`bien_ban_phong_van.md`](../work/WS1-hoang/phong_van/bien_ban_phong_van.md) |
 | 11–12/12 | Mã hoá 27 đơn vị của biên bản thành 6 chủ đề; điền bảng TO-BE từ biên bản | Hào (AI đề xuất, Hào duyệt) | [`ma_hoa_chu_de.md`](../work/WS4-hao/khao_sat/ma_hoa_chu_de.md), [`to_be.md`](../work/WS4-hao/khao_sat/to_be.md) |
-| 12/12 | Commit quy tắc chọn ca cho gói đánh giá, trước khi có kết quả lượt xác nhận (commit `8bfcb8e`) | Hào | [`pilot/README.md`](../work/WS4-hao/pilot/README.md) |
+| 12/12 | Commit quy tắc chọn ca cho gói đánh giá (commit `8bfcb8e`), trước báo cáo kết quả tổng hợp; kết quả thô của 20 trong 38 cặp đã có trong kho từ 11/12 | Hào | [`pilot/README.md`](../work/WS4-hao/pilot/README.md) |
 | 13/12 | Hình AS-IS và bảng hiện trạng | Lưu | [`as_is.md`](../work/WS5-luu/hien_trang/as_is.md), [`bang_hien_trang.md`](../work/WS5-luu/hien_trang/bang_hien_trang.md) |
 | 14/12 | Hỏi bổ sung 7 câu: P1 trả lời câu 1, 5, 7; câu 2, 3, 4, 6 ghi nguồn [H] | Hoàng | [B §8], [`tra_loi_bo_sung_H_14-12.md`](../work/WS1-hoang/phong_van/tra_loi_bo_sung_H_14-12.md) |
 | 14/12 | Việt kiểm kỹ thuật và duyệt gói đánh giá | Việt | [`pilot/goi/README.md`](../work/WS4-hao/pilot/goi/README.md) |

@@ -170,7 +170,7 @@ Hoàng (Claude Code trên máy chính) thử ngày 23/12/2026 trên cùng máy, 
 
 | Cách | Môi trường | Kết quả |
 |---|---|---|
-| Docker | `docker build --no-cache --pull`, đúng lệnh cách 2, không chỉnh gì | Dựng xong; `run_demo.py` 3/3 PASS; 58 test OK, 1 test bỏ qua; một đầu vào mới (Scenario Outline đứng trước Scenario thường) chạy đúng. Log: [`bien-ban-docker/`](work/WS1-hoang/bien-ban-docker/) |
+| Docker | `docker build --no-cache --pull`, đúng lệnh cách 2, không chỉnh gì | Dựng xong; `run_demo.py` 3/3 PASS; chạy 58 test: 57 đạt, 1 bỏ qua vì image không có Git; một đầu vào mới (Scenario Outline đứng trước Scenario thường) chạy đúng. Log: [`bien-ban-docker/`](work/WS1-hoang/bien-ban-docker/) |
 | venv | Python 3.10 | 58 test OK; `run_demo.py` 3/3 PASS |
 
 Chưa thử: Windows.

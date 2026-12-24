@@ -26,7 +26,9 @@
 
 Gói không có tên công ty, tên công cụ hay đường dẫn repo của công cụ (quy tắc 9).
 
-## Quy tắc chọn ca (Hào duyệt 12/12/2026, commit **trước khi** có kết quả BG-09)
+## Quy tắc chọn ca (Hào duyệt 12/12/2026, commit trước báo cáo kết quả tổng hợp của BG-09)
+
+> **Đính chính 24/12/2026.** Bản trước ghi "commit trước khi có kết quả BG-09", câu này không đúng. Khi quy tắc được viết (11–12/12) và duyệt (12/12, `8bfcb8e`), kho đã có kết quả thô theo lô của 20 cặp python-docx (`af07bac8`, 11/12 20:55), gồm cả hai ca N1 và N3 được chọn sau đó. Bảng KC_ngoài và báo cáo tổng hợp `ket_qua.md` có ngày 14/12. Quy tắc chọn bằng hàm băm, không chọn tay. Các tệp trong `goi/` (và `dung_goi.py` dựng ra chúng), thư gửi P1 `work/WS1-hoang/bg10/thu_p1.md` và `quyet_dinh.md` giữ nguyên bản lúc đó, nên vẫn còn câu cũ.
 
 Chọn ca sau khi đã thấy kết quả dễ thành chọn ca đẹp. Vì vậy quy tắc được ghi trước, và mỗi nhóm có cả ca lợi lẫn ca hại (checklist BAN_GIAO mục 6: luôn báo cặp lợi và hại).
 
