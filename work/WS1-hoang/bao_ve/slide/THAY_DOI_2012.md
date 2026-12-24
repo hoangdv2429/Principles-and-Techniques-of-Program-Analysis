@@ -163,6 +163,19 @@ Slide 23, 35, 38 chép nguyên bài của Hào và Thuỳ Anh, nên câu sửa n
 
 **Người trình bày cần đọc lại lời nói:** Hoàng (4, 6, 24, 27, 28), Hào (11, 23), Thuỳ Anh (20), Việt (21), Hiền (26). Tổng thời lượng khoảng 21 phút.
 
+## Đối chiếu lại với bài M2 (tối 24/12/2026)
+
+Hoàng hỏi phần "Từ M2 đến nay" đã khớp với bài M2 chưa. Đối chiếu với toàn bộ `Presentation/Report_2/bao-cao-tien-do-2-1TT-25-11.pptx` thì slide 19 của bài M2 là ảnh, nên hai ô ở cột "Ở M2" trước đây ghi thiếu. Không có số thí nghiệm mới.
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 1 | Tên đề tài về như hai lần báo cáo trước (Hoàng chọn). Báo cáo giữ tên riêng; biên bản ghi cả hai tên | bài M1, M2 slide 1 |
+| 4, thấy code hay chạy test | M2: thử riêng mới có 32/45 ca, chưa kết luận (trước ghi "mới quan sát từ log"). Nay: đủ 45 ca, vẫn sơ bộ | bài M2 slide 19; `../../y-kien-1-2/bao_cao_dem.md` |
+| 4, code có lỗi | M2 đã thử nhắc "kịch bản là chuẩn" trên 30 ca, bắt lỗi 26 → 28 (p = 0,625) | bài M2 slide 19; `../../y-kien-1-2/ket_qua.md` |
+| 4, RQ1, RQ4 | Ghi rõ 73 gồm 59 lượt của E1 và 14 của A+; câu hỏi về đặc tả UT ở M2 tên là E1+ | bài M2 slide 5, 10 |
+| 4, lời nói | Sửa câu "khác mẫu": 30 instance của M2 đều nằm trong 173 instance mở rộng, lỗi cài rút lại. Thêm câu trả lời về phép gộp và về p = 0,625 | `../../y1-mo-rong/giao_thuc.md`, `sample.tsv`; `PLAN.md` bản 18/11 |
+| 15, lời nói | 11 lượt của A+ lượt 2 đã phân loại ngày 23/12 (trước còn ghi "chưa phân loại"); nêu ca ranh giới `atomic_transaction_composer:175` | `work/WS4-hao/gop_y_lan3/A/README.md` |
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.

@@ -45,7 +45,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 OUT = HERE / "slide_bao_ve.pptx"
 MAU_LAN1 = ROOT / "Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx"
-INFO = ROOT / "work/WS5-luu/bao_cao/latex/info.tex"  # tên đề tài, giảng viên (dùng chung với báo cáo)
+INFO = ROOT / "work/WS5-luu/bao_cao/latex/info.tex"  # giảng viên (dùng chung với báo cáo)
+# Tên đề tài như slide lần 1, lần 2 và biên bản (Hoàng chọn 24/12); báo cáo giữ tên riêng ở info.tex.
+TEN_DE_TAI = "Đánh giá khả năng phát hiện lỗi của kiểm thử do tác tử LLM sinh từ đặc tả yêu cầu"
 NGAY = "26/12/2026"
 
 NGUOI = {
@@ -774,8 +776,7 @@ def trang_bia(prs, phan, ws, n, D):
     pic = s.shapes.add_picture(io.BytesIO(D["logo"]), Emu(413012), Emu(317038), Emu(2576374), Emu(936215))
     pic.name = "Logo"
     pic._element.nvPicPr.cNvPr.set("descr", "Logo Đại học Bách khoa Hà Nội")
-    a, b_ = tex("tenDeTai").split(": ", 1)
-    hop(s, 0.55, 2.0, 7.4, 1.5, [P(a + ":", b=True), P(b_, b=True)], 30, RED, ten="Tên đề tài", sau=0)
+    hop(s, 0.55, 2.0, 7.4, 1.5, [P(TEN_DE_TAI, b=True)], 30, RED, ten="Tên đề tài", sau=0)
     ds = D["thanh_vien"]
     if sorted(t for _, t in ds) != sorted(NGUOI.values()):
         raise SystemExit(f"danh sách thành viên ở slide lần 1 lệch: {ds}")
@@ -941,27 +942,27 @@ def ne_loi():
 
 
 def tu_m2(prs, phan, ws, n, D):
-    """Nối tiếp báo cáo tiến độ 2: kết luận nào đổi, phần nào mới. Cột M2 theo slide 10–14, 20, 24, 27 của bài M2."""
+    """Nối tiếp báo cáo tiến độ 2: kết luận nào đổi, phần nào mới. Cột M2 theo slide 10–14, 19 (slide này là ảnh), 21, 24, 27 của bài M2."""
     d, ne = D["so"], ne_loi()
     nr = d["norun"]
     s = slide_moi(prs, "1_Section Header", "Từ M2 đến nay: kết luận nào đổi, phần nào mới", phan, ws)
     rows = [("", "Ở M2 (25/11)", "Nay"),
             ("RQ1: khâu hỏng", "58/59 lượt trượt của E1 do cách dùng framework, API; phân loại sơ bộ",
-             f"**{d['rq1']}** lượt đã phân loại hỏng ở khâu nối, tính cả A+ (slide {so_slide('ket_qua_rq1')})"),
+             f"**{d['rq1']}** lượt trượt hỏng ở khâu nối; 73 gồm 59 của E1, 14 của A+ (slide {so_slide('ket_qua_rq1')})"),
             ("RQ2: KC khi thấy code, chạy được test", "“Tăng có ý nghĩa”, theo số gộp hai lượt",
              f"**“Có dấu hiệu tăng”**: từng lượt p = {d['kc1_p']} và {d['kc2_p']}; lượt 2 gần ngưỡng 0,05 (slide {so_slide('ket_qua_rq2')})"),
-            ("RQ2: thấy code hay chạy test?", "Mới quan sát từ log, chưa tách được",
-             f"Đã thử riêng: chỉ thấy code, Pass {nr[1]}%, bằng A; chạy được test, **{nr[2]}%**"),
-            ("RQ2: code có lỗi", "30 ca: không ca nào chép lỗi; 4 test sót lỗi, 3 test có dấu hiệu bị chỉnh",
-             f"{d['n_y1']} cặp, thêm “kịch bản là chuẩn”: test sót lỗi **{ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}**, bắt lỗi {d['m1_o']} → {d['m1_p']}"),
-            ("RQ4", "Câu hỏi về lan truyền thay đổi yêu cầu, hoãn",
+            ("RQ2: thấy code hay chạy test?", "Thử riêng mới có 32/45 ca, chưa kết luận",
+             f"Đủ 45 ca, vẫn sơ bộ: chỉ thấy code, Pass {nr[1]}%, bằng A; chạy được test, **{nr[2]}%**"),
+            ("RQ2: code có lỗi", "30 ca, 0 chép lỗi. Nhắc “kịch bản là chuẩn”: bắt lỗi 26 → 28",
+             f"{d['n_y1']} cặp, cùng cách nhắc: test sót lỗi **{ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']}**, bắt lỗi {d['m1_o']} → {d['m1_p']}"),
+            ("RQ4", "Lan truyền thay đổi yêu cầu, hoãn; đặc tả UT hỏi riêng (E1+)",
              f"**Đã cập nhật theo góp ý của thầy:** đặc tả UT và bộ kiểm chứng giúp gì cho bộ phận (slide {so_slide('bon_rq')})"),
             ("Bộ kiểm chứng: công cụ", "Đề xuất 4 cổng", "**V1.0**, chạy bằng dòng lệnh: kiểm test (cổng 2, cổng 4) cho dự án Python/Behave, không tự sửa test"),
             ("Bộ kiểm chứng: số đo", "Chưa đo", f"Hệ thống script thí nghiệm, có bước agent sửa test: KC_ngoài **{d['kcn_c']} → {d['kcn_g']}/{d['n_bg09']}**, "
              f"{ca_goi(d)} (slide {so_slide('bg09')})"),
             ("DevBench (Java)", "Đang dựng JUnit", f"Đã sinh và chạy: 38/52 ca đạt (slide {so_slide('case_devbench')})")]
     y, size = bang(s, [[runs_md(c) for c in r] for r in rows], X0, Y0 - 0.02, X1 - X0, 4.75, [1.9, 2.9, 4.2], tu=13.5, den=12, dem=0.05)
-    thanh(s, y + 0.12, [P("**Không thay đổi từ M2:** khoảng một nửa test đạt có KC (RQ3); chưa phát hiện đặc tả UT làm tăng KC (RQ4).")], tu=14, h_max=0.6)
+    thanh(s, y + 0.12, [P("**Không thay đổi từ M2:** khoảng một nửa test đạt có KC (RQ3); chưa phát hiện đặc tả UT làm tăng KC (RQ4, ở M2 là E1+).")], tu=14, h_max=0.6)
     chan_kc(s, f"p: McNemar từng lượt; phép gộp và {ne['E2o']['bo_sot']} → {ne['E2p']['bo_sot']} tính sau khi xem số.")
     return s, [size]
 
@@ -2107,7 +2108,7 @@ def khung(D):
                                    b'openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office '
                                    b'PowerPoint</Application></Properties>')
     cp = prs.core_properties
-    cp.title, cp.author, cp.last_modified_by = tex("tenDeTai"), "Nhóm M3", "Nhóm M3"
+    cp.title, cp.author, cp.last_modified_by = TEN_DE_TAI, "Nhóm M3", "Nhóm M3"
     cp.subject, cp.keywords, cp.comments, cp.revision = "Slide bảo vệ, đề tài 1TT", "", "", 1
     cp.created = cp.modified = datetime.datetime(2026, 12, 17)
     return prs
