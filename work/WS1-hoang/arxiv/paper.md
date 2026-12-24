@@ -176,7 +176,7 @@ Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at b
 
 DevBench (PRD-style requirements) is a separate RQ4 case study (Hào), not merged into 72/73: all 52 UT cases compile; 12 stop at binding (non-existent components, all java_heap); 40 execute, 38 satisfy the oracle, and 2 fail at oracle due to PRD contradictions (idcenter). Thus 12/14 non-passing cases stop at binding and 2/14 at oracle—same direction, descriptive and separate.
 
-**Interpretation.** The first bottleneck is binding (72/73), directly classified as API/framework call errors; some tests still reach checks (6 `context.table` fail at an assertion, 2 compare raw URL strings), so checking was not absent everywhere. The data **do not allow a conclusion about oracle strength**: binding errors hide most checking, and tests reaching checks fail because expectations depend on the wrong API call. Benchmark labels call all failures `assertion_failure`; trusting labels alone would blame the oracle, whereas reading cases shows 72/73 binding errors. This underpins C2 and Gate 2 (static rules plus sandbox).
+**Interpretation.** The first bottleneck is binding (72/73), directly classified as API/framework call errors; at the first failing step, 23 stop in Given/When, 31 crash in Then before comparing, and 18 compare and fail (6 `context.table`, 10 SDK calls, 2 raw URL strings). The data **do not allow a conclusion about oracle strength**: binding errors hide most checking, and tests reaching checks fail because expectations depend on the wrong API call. Benchmark labels call all failures `assertion_failure`; trusting them alone would blame the oracle. This underpins C2 and Gate 2 (static rules plus sandbox).
 
 **Limitations.** Two projects (python-docx, algorand-sdk), one model (gpt-6.1-sol via Codex), one to two runs per arm; labels AI-proposed, approved by Hiền, independently reviewed by Thuỳ Anh; the 72/73 count uses only the A+ pilot and run 1 of the 45-instance sample, with the repeated 45-instance run outside scope. The conclusion is scoped to test writing and does not generalize to all test generators.
 
@@ -211,7 +211,7 @@ In E1, only **54–58%** of passing tests kill all reference mutants across both
 
 #### Why Mutants Survive and Gate 4 Validation
 
-In passing, non-KC E1 tests (*post-hoc*), most surviving mutants are never reached: **3,394/3,636 (93.3%)** unreached vs. 242 (6.7%) executed-but-unchecked in `python-docx` (minimal synthetic docs instead of fixtures), and **887 (68.0%)** unreached vs. 422 (32.0%) unchecked in `algorand-sdk` (mostly return-value and conditional mutations). Weak fault detection thus stems mainly from missing input diversity and paths rather than solely weak assertions.
+In passing, non-KC E1 tests (*post-hoc*), most surviving mutants are never reached: **3,394/3,636 (93.3%)** unreached vs. 242 (6.7%) executed-but-unchecked in `python-docx` (minimal synthetic docs instead of fixtures), and **887 (67.8%)** unreached vs. 422 (32.2%) unchecked in `algorand-sdk` (mostly return-value and conditional mutations). Weak fault detection thus stems mainly from missing input diversity and paths rather than solely weak assertions.
 
 On historical passing runs (*post-hoc*), $k=10$ sampled mutants per test flag ~50% of non-KC tests at ~8% mutation cost. In the *protocol-specified* confirmatory run (38 held-out pairs), $P(\text{KC}_{\text{outside}}\mid\text{pass})$ rose from 15/33 (`control`) to 24/38 (`gates`), lifting `KC_outside` from 15/38 to 24/38 (+9/38, $p=0.0156$, 95% CI [+11.1, +36.8] pp) with zero regressions under the bundled Gate 2 + Gate 4 workflow.
 
@@ -292,7 +292,7 @@ On Req2Test-Bench, 72/73 failing runs broke at API or framework calls; here 12/1
 
 ### 6.2 Department Assessment
 
-For the last part of RQ4, P1 reviewed the confirmatory-run results: the aggregate numbers, including the improvement and the roughly 63% higher generation-and-repair token cost, and two cases chosen by a rule committed before results existed. On 16 December 2026, P1 answered a five-point Likert form and three open questions, anonymously, and replayed the gate CLI offline on these data, reproducing the reference warning counts. *Descriptive: preliminary opinion of one respondent.*
+For the last part of RQ4, P1 reviewed the confirmatory-run results: the aggregate numbers, including the improvement and the roughly 63% higher generation-and-repair token cost, and two cases chosen by a hash rule, fixed before the aggregate analysis but after raw results for 20 of the 38 pairs, including both cases, were committed. On 16 December 2026, P1 answered a five-point Likert form and three open questions, anonymously, and replayed the gate CLI offline on these data, reproducing the reference warning counts. *Descriptive: preliminary opinion of one respondent.*
 
 | Item | Statement about the verification gates | Score |
 |---|---|---|
@@ -301,7 +301,7 @@ For the last part of RQ4, P1 reviewed the confirmatory-run results: the aggregat
 | L3 | The added cost (waiting time, tokens) is acceptable | 4 |
 | L4 | The gates could be adopted in the department's process | 5 |
 
-P1 recommended keeping all four gates (M1), an opinion, since the run measured only G2 and G4. P1 would require human review for decisions that change the specification or source of truth (M2), as in the interview [B §8]. P1 expected the gates to cut tokens indirectly through faster fault tracing (L2); the measured cost was higher, so we report this as an expectation. Adoption (L4) was conditioned on a project ready to use an AI-based process (M3).
+P1 recommended keeping all four gates (M1), an opinion, since the run measured only G2 and G4. P1 would require human review for decisions that change the specification or source of truth (M2), as in the interview [B §8]. P1 expected the gates to cut tokens indirectly through faster fault tracing (L2); the measured cost was higher. Adoption (L4) was conditioned on a project ready to use an AI-based process (M3).
 
 **Limitations.** P1 develops the BA tool and may favor it, so the form asked about the gates, not the tool. One respondent, two cases and public data give preliminary expert opinion, not independent validation.
 

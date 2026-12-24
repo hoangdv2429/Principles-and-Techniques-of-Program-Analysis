@@ -309,7 +309,7 @@ Lượt xác nhận (mục 6.2) đo bộ kiểm chứng trên benchmark công kh
 
 - **Người đánh giá:** một người phát triển công cụ BA tạo sinh ở bộ phận (P1). Chỉ một người chấm phiếu, cũng là người phát triển công cụ, nên báo cáo gọi kết quả phiếu là **ý kiến ban đầu**, không khái quát cho cả bộ phận.
 - **Gói gửi P1:** trang giải thích cổng 2, cổng 4 và KC_ngoài; số tổng hợp của lượt xác nhận, chép nguyên từ báo cáo kết quả, nêu cả cải thiện lẫn giới hạn và chi phí; các ca minh hoạ.
-- **Chọn ca theo quy tắc ghi trước khi có kết quả:** quy tắc được commit lên repo trước báo cáo kết quả của lượt xác nhận. Quy tắc xếp 38 cặp vào 4 nhóm, mỗi nhóm lấy ca có giá trị băm SHA256 của mã instance nhỏ nhất. Kết quả: N1 (cổng giúp) 9 ca, N2 (sinh một lần đạt, qua cổng không đạt) 0 ca, N3 (cổng báo theo benchmark nhưng sửa chưa được) 2 ca, N4 (cảnh báo giả theo hợp đồng kịch bản) không xác định được vì chưa có nhãn hợp đồng được duyệt. Gói có 2 ca: N1 và N3.
+- **Chọn ca theo quy tắc chốt trước báo cáo kết quả tổng hợp:** quy tắc được duyệt và commit ngày 12/12, báo cáo kết quả của lượt xác nhận có ngày 14/12. Lúc chốt quy tắc, kho đã có kết quả thô theo lô của 20 trong 38 cặp (toàn bộ python-docx, từ tối 11/12), gồm cả hai ca được chọn sau đó, nên không thể nói quy tắc được viết khi chưa có kết quả nào. Quy tắc chọn bằng hàm băm, không chọn tay. Quy tắc xếp 38 cặp vào 4 nhóm, mỗi nhóm lấy ca có giá trị băm SHA256 của mã instance nhỏ nhất. Kết quả: N1 (cổng giúp) 9 ca, N2 (sinh một lần đạt, qua cổng không đạt) 0 ca, N3 (cổng báo theo benchmark nhưng sửa chưa được) 2 ca, N4 (cảnh báo giả theo hợp đồng kịch bản) không xác định được vì chưa có nhãn hợp đồng được duyệt. Gói có 2 ca: N1 và N3.
 - **Phiếu:** Likert 5 mức cho 4 ý (L1–L4), 3 câu hỏi mở (M1–M3), đồng ý sử dụng ở dạng ẩn danh.
 - **Kiểm kỹ thuật:** Việt kiểm và duyệt gói trước khi gửi.
 
@@ -319,7 +319,7 @@ Gói cho P1 thấy kết quả lượt xác nhận (mục 6.2) đúng như câu 
 
 ### Kết quả
 
-Ý kiến ban đầu trên benchmark công khai: một người phát triển công cụ ở bộ phận xem 2 ca tiêu biểu chọn theo quy tắc ghi trước khi có kết quả, và trả lời phiếu Likert 5 mức. Đây là ý kiến ban đầu của một người, cũng là người phát triển công cụ, không khái quát cho cả bộ phận.
+Ý kiến ban đầu trên benchmark công khai: một người phát triển công cụ ở bộ phận xem 2 ca tiêu biểu chọn bằng hàm băm theo quy tắc chốt trước báo cáo kết quả tổng hợp, và trả lời phiếu Likert 5 mức. Đây là ý kiến ban đầu của một người, cũng là người phát triển công cụ, không khái quát cho cả bộ phận.
 
 P1 trả lời ngày 16/12/2026, trước hạn 10:00 18/12/2026, sau khi xem gói 2 ca (N1, N3). Gói P1 nhận giống hệt bản lưu trong repo (đã so ngày 16/12). Hoàng nhận phiếu qua tin nhắn và chép nguyên vào hồ sơ phiếu; P1 đánh "ok" vào ô được chọn, bảng dưới ghi thành điểm. P1 đồng ý cho nhóm dùng câu trả lời ở dạng ẩn danh. Cùng ngày, P1 tự chạy lại CLI của bộ kiểm chứng ở chế độ ngoại tuyến trên dữ liệu của lượt xác nhận và ra đúng số tham chiếu (mục 6.2, *kiểm tích hợp ngoại tuyến, mô tả*); P1 không gửi nhận xét về báo cáo của CLI.
 

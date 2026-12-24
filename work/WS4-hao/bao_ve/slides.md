@@ -44,7 +44,7 @@ Nguồn: `work/WS4-hao/bao_cao/ch6_devbench.md` (mục 6.3); số do `bao_cao/so
 
 # Slide 4 – Đánh giá của bộ phận: người phát triển công cụ đánh giá bộ kiểm chứng
 
-P1 xem gói kết quả lượt xác nhận và 2 ca chọn theo quy tắc ghi trước khi có kết quả, trả lời phiếu ngày 16/12. *Mô tả; ý kiến ban đầu của một người, cũng là người phát triển công cụ.*
+P1 xem gói kết quả lượt xác nhận và 2 ca chọn bằng hàm băm (quy tắc chốt 12/12, trước báo cáo tổng hợp, khi đã có kết quả thô của 20/38 cặp), trả lời phiếu ngày 16/12. *Mô tả; ý kiến ban đầu của một người, cũng là người phát triển công cụ.*
 
 | # | Ý kiến về bộ kiểm chứng | Điểm (1–5) |
 |---|---|---|
