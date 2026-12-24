@@ -14,7 +14,7 @@
 | [`as_is_to_be.md`](as_is_to_be.md) | Quy trình hiện tại (AS-IS) và quy trình đề xuất với bộ kiểm chứng 4 cổng (TO-BE) |
 | [`thu_nghiem.md`](thu_nghiem.md) | Thử nghiệm trên benchmark công khai: DevBench, lượt xác nhận cổng 2 và 4, luật cổng 1, lần chạy lại của P1 |
 | [`danh_gia.md`](danh_gia.md) | Ý kiến ban đầu của bộ phận: phiếu của P1, ý của P2, biên bản ghi nhận ký 18/12 |
-| [`pham_vi_bien_ban.md`](pham_vi_bien_ban.md) | Nửa trang giải thích phạm vi mức áp dụng trong biên bản 18/12, gửi thầy kèm bản gốc (bản nháp, chờ Hoàng điền ba chỗ trống) |
+| [`pham_vi_bien_ban.md`](pham_vi_bien_ban.md) | Nửa trang giải thích phạm vi mức áp dụng trong biên bản 18/12, gửi thầy kèm bản gốc (Hoàng điền xong ngày 24/12) |
 | [`nhat_ky.md`](nhat_ky.md) | Nhật ký triển khai theo ngày, mỗi dòng kèm minh chứng |
 | [`kiem_so.py`](kiem_so.py) | Kiểm mọi số trong hồ sơ với tệp nguồn |
 
