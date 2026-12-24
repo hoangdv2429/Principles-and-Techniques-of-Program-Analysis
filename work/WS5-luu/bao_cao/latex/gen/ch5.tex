@@ -132,7 +132,7 @@ A+ có \textbf{14 lượt trượt đã phân loại khi chốt số} (pilot 6, 
 
 \subsection{Trả lời RQ1}\label{trux1ea3-lux1eddi-rq1}
 
-Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), \textbf{72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6\% (khoảng tin cậy 95\% chính xác {[}92,6; 99,97{]})}. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73. Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 --- biên dịch 0 --- nối 72 --- thực thi 0 --- oracle 1.
+Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), \textbf{72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6\% (khoảng tin cậy 95\% chính xác {[}92,6; 99,97{]})}. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73. Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 --- biên dịch 0 --- nối 72 --- thực thi 0 --- oracle 1. Khoảng tin cậy trên coi 73 lượt là độc lập. Nhiều lượt thuộc cùng một instance và khoảng này chưa hiệu chỉnh sự phụ thuộc đó, nên chỉ đọc như mô tả.
 
 \begin{longtable}[]{@{}lrrrr@{}}
 \caption{Phân bố khâu hỏng khi gộp E1 hai lượt và A+.}\tabularnewline
@@ -344,14 +344,29 @@ Hạn chế khi áp dụng: \texttt{coverage\_\allowbreak{}j} là độ giống 
 
 Với test đạt mà chưa KC ở E1 (\emph{sau khi xem số}):
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Phân loại mutant sống theo vùng trên các test đạt mà chưa KC ở E1 (sau khi xem số).}\tabularnewline
 \toprule\noalign{}
-Nhóm & Không chạy tới & Chạy tới mà không bị kiểm \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhóm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Không chạy qua dòng chứa mutant
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đã chạy qua dòng chứa mutant nhưng chưa diệt được
+\end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-Nhóm & Không chạy tới & Chạy tới mà không bị kiểm \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Nhóm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Không chạy qua dòng chứa mutant
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đã chạy qua dòng chứa mutant nhưng chưa diệt được
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -365,9 +380,9 @@ algorand-sdk & 887 (68\%) & 422 (32\%) \\
 \item
   Ở python-docx, gần như mọi mutant sống nằm ở code mà test không chạy qua. Một kiểu điển hình: test tự dựng tài liệu tối giản thay vì mở tài liệu mẫu, nên không đi qua các nhánh đọc định dạng.
 \item
-  Ở algorand-sdk, gần một phần ba mutant sống nằm trên dòng test đã chạy qua mà không bị kiểm, chủ yếu là thay giá trị trả về và đảo điều kiện.
+  Ở algorand-sdk, gần một phần ba mutant sống nằm trên dòng test đã chạy qua nhưng chưa bị diệt, chủ yếu là thay giá trị trả về và đảo điều kiện.
 \item
-  Vì vậy, với hai project này, test hỏng ở khâu bắt lỗi chủ yếu do \textbf{thiếu dữ liệu đầu vào và đường đi}, không chủ yếu do \textbf{thiếu assertion}. Kết luận này dựa trên phân tích ca làm sau khi xem số, nên chỉ là gợi ý.
+  Vì vậy, với hai project này, test hỏng ở khâu bắt lỗi chủ yếu do \textbf{thiếu dữ liệu đầu vào và đường đi}, không chủ yếu do \textbf{thiếu assertion}. Phép đo chỉ cho biết dòng chứa mutant có được chạy qua hay không; nó không tách được thiếu assertion với trường hợp thay đổi chưa lan tới kết quả mà test quan sát. Kết luận này dựa trên phân tích ca làm sau khi xem số, nên chỉ là gợi ý.
 \end{itemize}
 
 \subsection{Cổng 4 trên dữ liệu chưa dùng (lượt xác nhận)}\label{cux1ed5ng-4-truxean-dux1eef-liux1ec7u-chux1b0a-duxf9ng-lux1b0ux1ee3t-xuxe1c-nhux1eadn}

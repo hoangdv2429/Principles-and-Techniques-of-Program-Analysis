@@ -124,7 +124,7 @@ def bang(tex):
         so_cot = len(re.findall(r"[lcr]|p\{", re.sub(r"@\{[^}]*\}", "", cot)))
         dong = [re.sub(r"\\[a-zA-Z]+(\{[^}]*\})?|[{}&]", "", x) for x in than.split("\\tabularnewline")]
         rong = max((len(x.strip()) for x in dong), default=0)
-        hep = "minipage" not in than and "p{" not in cot and so_cot <= 4 and rong <= 60
+        hep = "minipage" not in than and "p{" not in cot and (so_cot <= 4 and rong <= 64 or so_cot <= 6 and rong <= 45)
         if hep:
             khoi = (r"\begin{table}[!htbp]\centering\footnotesize" + "\n" + (rf"\caption{{{cap}}}" + "\n" if cap else "")
                     + r"\begin{tabular}{" + cot + "}" + than + r"\end{tabular}" + "\n" + r"\end{table}")

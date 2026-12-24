@@ -160,6 +160,8 @@ E1 has 180 paired instances for arm A (implementation hidden) and arm B (visible
 
 A+ keeps the implementation-hidden A task and adds UT specifications generated from the scenario by a generative BA tool. Batches: pilot 13 instances (3 features, one run) and sample 45 instances (15 features; python-docx 24, algorand-sdk 21); arms A and B use the same instances from both E1 runs.
 
+*Table 2. A+ compared with A and B on the pilot and the 45-instance sample.*
+
 | Batch | Branch | Pass@1 | KillComplete@1 |
 |---|---|---:|---:|
 | Sample (45) | A run 1 / run 2 | 37/45 = 82.2% / 36/45 = 80.0% | 20/45 = 44.4% / 22/45 = 48.9% |
@@ -172,7 +174,7 @@ A+ has 14 classified failing runs (pilot 6, sample run 1: 8; the 11 of sample ru
 
 #### Answer to RQ1
 
-Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at binding or API calls = 98.6% (exact 95% CI [92.6; 99.97])**. Scope: E1 two runs (59 cases) and A+ pilot + sample run 1 (14 cases); classifier Hiền; independent reviewer Thuỳ Anh agreed on 73/73. Five-stage ladder over 73 failures: generation 0 — compilation 0 — binding 72 — execution 0 — oracle 1. **Evidence type:** descriptive — aggregate of E1 two runs and A+ (different machine, account, and date).
+Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at binding or API calls = 98.6% (exact 95% CI [92.6; 99.97], unadjusted for repeated runs of an instance)**. Scope: E1 two runs (59 cases) and A+ pilot + sample run 1 (14 cases); classifier Hiền; independent reviewer Thuỳ Anh agreed on 73/73. Five-stage ladder over 73 failures: generation 0 — compilation 0 — binding 72 — execution 0 — oracle 1. **Evidence type:** descriptive — aggregate of E1 two runs and A+ (different machine, account, and date).
 
 DevBench (PRD-style requirements) is a separate RQ4 case study (Hào), not merged into 72/73: all 52 UT cases compile; 12 stop at binding (non-existent components, all java_heap); 40 execute, 38 satisfy the oracle, and 2 fail at oracle due to PRD contradictions (idcenter). Thus 12/14 non-passing cases stop at binding and 2/14 at oracle—same direction, descriptive and separate.
 
@@ -196,7 +198,7 @@ Conditioned on `passed = true`, RQ3 asks how often passing tests miss reference 
 
 We compute $P(\text{KC}\mid\text{pass})$ and ROC-AUC of Jaccard line coverage (`coverage_j`) and `api_f1` against reference tests across E1 (2 runs, 180 instances) and A+ (2 runs, 45 instances), omitting `recall` (trivially AUC = 1 since KC iff `recall = 1`).
 
-*Table 2. Conditional KillComplete rate among passing tests and predictive AUC.*
+*Table 3. Conditional KillComplete rate among passing tests and predictive AUC.*
 
 | Dataset / Arm | Passing ($n$) | $P(\text{KC}\mid\text{pass})$ | AUC (`coverage_j`) | AUC (`api_f1`) |
 |---|---:|---:|---:|---:|
@@ -207,17 +209,19 @@ We compute $P(\text{KC}\mid\text{pass})$ and ROC-AUC of Jaccard line coverage (`
 | A+ run 1 | 37 | 23/37 (62.2%) | 0.81 | 0.79 |
 | A+ run 2 | 34 | 19/34 (55.9%) | 0.83 | 0.75 |
 
-In E1, only **54–58%** of passing tests kill all reference mutants across both arms: seeing code yields more passing tests (RQ2) without strengthening already-passing ones. `coverage_j` predicts KC well (AUC 0.87–0.91 in E1; 0.81–0.83 in A+), ahead of `api_f1` (0.75–0.87), but requires a reference suite unavailable in practice—motivating sampled mutation (Gate 4).
+In E1, only **54–58%** of passing tests kill all reference mutants across both arms: seeing code yields more passing tests (RQ2) with little net change in KC among instances passing in both arms. `coverage_j` predicts KC well (AUC 0.87–0.91 in E1; 0.81–0.83 in A+), ahead of `api_f1` (0.75–0.87), but requires a reference suite unavailable in practice—motivating sampled mutation (Gate 4).
 
 #### Why Mutants Survive and Gate 4 Validation
 
-In passing, non-KC E1 tests (*post-hoc*), most surviving mutants are never reached: **3,394/3,636 (93.3%)** unreached vs. 242 (6.7%) executed-but-unchecked in `python-docx` (minimal synthetic docs instead of fixtures), and **887 (67.8%)** unreached vs. 422 (32.2%) unchecked in `algorand-sdk` (mostly return-value and conditional mutations). Weak fault detection thus stems mainly from missing input diversity and paths rather than solely weak assertions.
+In passing, non-KC E1 tests (*post-hoc*), most surviving mutants are never reached: **3,394/3,636 (93.3%)** unreached vs. 242 (6.7%) on executed lines but not killed in `python-docx` (minimal synthetic docs instead of fixtures), and **887 (67.8%)** unreached vs. 422 (32.2%) executed but not killed in `algorand-sdk` (mostly return-value and conditional mutations). Weak fault detection thus stems mainly from missing input diversity and paths rather than solely weak assertions; line coverage cannot tell a weak assertion from a change that never reaches the checked result.
 
 On historical passing runs (*post-hoc*), $k=10$ sampled mutants per test flag ~50% of non-KC tests at ~8% mutation cost. In the *protocol-specified* confirmatory run (38 held-out pairs), $P(\text{KC}_{\text{outside}}\mid\text{pass})$ rose from 15/33 (`control`) to 24/38 (`gates`), lifting `KC_outside` from 15/38 to 24/38 (+9/38, $p=0.0156$, 95% CI [+11.1, +36.8] pp) with zero regressions under the bundled Gate 2 + Gate 4 workflow.
 
 ### 5.4 RQ4 (Part 1): Do UT specifications improve fault detection?
 
 **What the UT specification adds.** The generative BA tool wrote 415 UT cases for 18 features (86 in the pilot, 329 in the medium sample). We compared each case with its Gherkin scenario using five codes in priority order: *untestable* > *contradiction* > *new error case* > *new boundary case* > *restates Examples*. An LLM proposed a code and rationale per case; one author reviewed 24 cases one by one and the remaining 391 in groups, after reading each group's shared rationale (a threat, since our rule asks for case-by-case review).
+
+*Table 4. UT cases by code (415 cases).*
 
 | Code | Cases | Share |
 |---|---:|---:|
@@ -233,14 +237,16 @@ Of the 107 untestable cases, 102 check the wrong object: in the two `algorand-sd
 
 **A+ compared with A.** Arm A+ adds the scenario's UT cases to the task of arm A. On the 45 medium-sample instances, two runs per arm:
 
-| Metric (45 instances) | A run 1 | A run 2 | A+ run 1 | A+ run 2 |
+*Table 5. Arms A and A+ on 45 instances.*
+
+| Metric | A run 1 | A run 2 | A+ run 1 | A+ run 2 |
 |---|---:|---:|---:|---:|
 | Pass@1 | 82.2% | 80.0% | 82.2% | 75.6% |
 | KC@1 | 44.4% | 48.9% | 51.1% | 42.2% |
 
-Averaged over runs, A and A+ both reach KC on 21/45 instances (46.7%). Differences between runs of the two arms (−3 to +3 instances) lie within run-to-run variability: rerunning A changes the KC outcome of 2 instances, and rerunning A+ changes 10. We detect no difference beyond this variability, which does not show that the specification has no effect. The comparison is descriptive and *post hoc*: the arms ran on different hosts, accounts and dates, and 6/45 instances of A+ run 2 were regenerated after a quota block.
+Averaged over runs, A and A+ both reach KC on 21/45 instances (46.7%). Per pair of runs, A and A+ differ in KC on 5.5 instances on average, and two runs of the same arm on 6 (A: 2, A+: 10). We detect no difference beyond this variability, which does not show that the specification has no effect. The comparison is descriptive and *post hoc*: the arms ran on different hosts, accounts and dates, and 6/45 instances of A+ run 2 were regenerated after a quota block.
 
-**Gate 1 (G1) as rule UTQ-01.** From these codes the group wrote an advisory rule, UTQ-01; the owner merged it into the tool's main branch on 24 December 2026. It flags an active UT case whose expectation and steps share no content word with any `Then` step. On the 415 cases it flags 153 cases and catches 102/107 untestable cases (95.3%); precision is 102/153 (66.7%). The 51 false alarms come from four features whose cases paraphrase the `Then` step. All 102 catches come from the two `*_paths` features; the rule misses the other five untestable cases.
+**Gate 1 (G1) as rule UTQ-01.** From these codes the group wrote an advisory rule, UTQ-01; the owner merged it into the tool's main branch on 24 December 2026. It flags an active UT case whose expectation and steps share no content word with any `Then` step. On the 415 cases the version of 15 December, before the merge, flags 153 cases and catches 102/107 untestable cases (95.3%); precision is 102/153 (66.7%). The 51 false alarms come from four features whose cases paraphrase the `Then` step. All 102 catches come from the two `*_paths` features; the rule misses the other five untestable cases.
 
 These figures are an upper bound on benefit: the rule was chosen after seeing the codes and measured on the same cases; the codes come from one reviewer with κ = 0.63; and removing all untestable cases at most turns A+ back into A: on the 7 instances whose UT cases are all untestable, KC is 71% for A and 43% for A+, a group itself defined after seeing the results.
 
@@ -280,6 +286,8 @@ Within public-benchmark scope (not production deployment), three steps follow: (
 
 Req2Test-Bench inputs are structured Gherkin scenarios; real requirements are usually prose. We ran the generative BA tool on the PRDs of two DevBench Java repositories (`idcenter`, `java_heap`), chosen among five for PRD clarity and for tests that need no external services, and translated its 52 UT cases into JUnit with AI assistance. *Descriptive.*
 
+*Table 6. DevBench UT cases reaching each stage.*
+
 | Repo | Generated | Compiled | **Bound** | Executed | **Passed** |
 |---|---|---|---|---|---|
 | idcenter | 20 | 20 | 20 | 20 | 18 |
@@ -293,6 +301,8 @@ On Req2Test-Bench, 72/73 failing runs broke at API or framework calls; here 12/1
 ### 6.2 Department Assessment
 
 For the last part of RQ4, P1 reviewed the confirmatory-run results: the aggregate numbers, including the improvement and the roughly 63% higher generation-and-repair token cost, and two cases chosen by a hash rule, fixed before the aggregate analysis but after raw results for 20 of the 38 pairs, including both cases, were committed. On 16 December 2026, P1 answered a five-point Likert form and three open questions, anonymously, and replayed the gate CLI offline on these data, reproducing the reference warning counts. *Descriptive: preliminary opinion of one respondent.*
+
+*Table 7. Likert answers of P1 (5 = strongly agree).*
 
 | Item | Statement about the verification gates | Score |
 |---|---|---|

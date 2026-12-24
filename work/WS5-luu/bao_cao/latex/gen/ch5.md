@@ -76,7 +76,7 @@ A+ có **14 lượt trượt đã phân loại khi chốt số** (pilot 6, mẫu
 
 ### Trả lời RQ1
 
-Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6% (khoảng tin cậy 95% chính xác [92,6; 99,97])**. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73. Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1.
+Khi gộp E1 hai lượt và A+ (pilot và mẫu vừa), **72/73 lượt trượt hỏng ở khâu nối hoặc gọi API, chiếm 98,6% (khoảng tin cậy 95% chính xác [92,6; 99,97])**. Phạm vi gồm E1 hai lượt (59 trường hợp) và A+ pilot + mẫu vừa (14 trường hợp); người phân loại là Hiền, người rà soát độc lập là Thuỳ Anh, đồng ý 73/73. Trên thang 5 khâu (đơn vị: trường hợp trượt), phân bố là: sinh 0 — biên dịch 0 — nối 72 — thực thi 0 — oracle 1. Khoảng tin cậy trên coi 73 lượt là độc lập. Nhiều lượt thuộc cùng một instance và khoảng này chưa hiệu chỉnh sự phụ thuộc đó, nên chỉ đọc như mô tả.
 
 Table: Phân bố khâu hỏng khi gộp E1 hai lượt và A+.
 
@@ -214,14 +214,14 @@ Với test đạt mà chưa KC ở E1 (*sau khi xem số*):
 
 Table: Phân loại mutant sống theo vùng trên các test đạt mà chưa KC ở E1 (sau khi xem số).
 
-| Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
+| Nhóm | Không chạy qua dòng chứa mutant | Đã chạy qua dòng chứa mutant nhưng chưa diệt được |
 |---|---|---|
 | python-docx | 3394/3636 (93,3%) | 242 (6,7%) |
 | algorand-sdk | 887 (68%) | 422 (32%) |
 
 - Ở python-docx, gần như mọi mutant sống nằm ở code mà test không chạy qua. Một kiểu điển hình: test tự dựng tài liệu tối giản thay vì mở tài liệu mẫu, nên không đi qua các nhánh đọc định dạng.
-- Ở algorand-sdk, gần một phần ba mutant sống nằm trên dòng test đã chạy qua mà không bị kiểm, chủ yếu là thay giá trị trả về và đảo điều kiện.
-- Vì vậy, với hai project này, test hỏng ở khâu bắt lỗi chủ yếu do **thiếu dữ liệu đầu vào và đường đi**, không chủ yếu do **thiếu assertion**. Kết luận này dựa trên phân tích ca làm sau khi xem số, nên chỉ là gợi ý.
+- Ở algorand-sdk, gần một phần ba mutant sống nằm trên dòng test đã chạy qua nhưng chưa bị diệt, chủ yếu là thay giá trị trả về và đảo điều kiện.
+- Vì vậy, với hai project này, test hỏng ở khâu bắt lỗi chủ yếu do **thiếu dữ liệu đầu vào và đường đi**, không chủ yếu do **thiếu assertion**. Phép đo chỉ cho biết dòng chứa mutant có được chạy qua hay không; nó không tách được thiếu assertion với trường hợp thay đổi chưa lan tới kết quả mà test quan sát. Kết luận này dựa trên phân tích ca làm sau khi xem số, nên chỉ là gợi ý.
 
 ### Cổng 4 trên dữ liệu chưa dùng (lượt xác nhận)
 

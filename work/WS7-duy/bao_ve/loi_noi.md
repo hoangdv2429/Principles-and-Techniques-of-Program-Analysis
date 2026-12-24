@@ -24,5 +24,5 @@ Trong các test đã đạt ở E1, chỉ khoảng 54 đến 58 phần trăm di�
 |---|---|
 | Sao không nói KC tăng có ý nghĩa ở E1? | Phép chính là McNemar từng lượt; KC từng lượt có p = 0,096 và 0,064. Phép gộp hai lượt là phân tích phụ, chọn sau khi xem số. |
 | "Sau khi xem số" thì còn giá trị gì? | Là gợi ý và trần lợi ích, không phải hiệu quả. Phép xác nhận trên dữ liệu chưa dùng là BG-09, viết giao thức trước. |
-| Sao A+ không giúp? | Nhóm không nói không giúp. Với 45 instance, chỉ phát hiện được khác biệt từ khoảng 13 điểm; A+ còn khác A về máy và ngày chạy. |
+| Sao A+ không giúp? | Nhóm không nói không giúp. Với 45 instance, thuận lợi nhất cũng cần chênh khoảng 13 điểm mới đạt p < 0,05; A+ còn khác A về máy và ngày chạy. |
 | KC có phải là bắt lỗi thật? | Không hẳn: KC đo bắt mutant mà test của lập trình viên bắt được. Mutant là lỗi sinh tự động. |

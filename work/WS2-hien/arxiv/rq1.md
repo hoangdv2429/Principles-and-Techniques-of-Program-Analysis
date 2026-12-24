@@ -12,6 +12,8 @@ E1 has 180 paired instances for arm A (implementation hidden) and arm B (visible
 
 A+ keeps the implementation-hidden A task and adds UT specifications generated from the scenario by a generative BA tool. Batches: pilot 13 instances (3 features, one run) and sample 45 instances (15 features; python-docx 24, algorand-sdk 21); arms A and B use the same instances from both E1 runs.
 
+*Table 2. A+ compared with A and B on the pilot and the 45-instance sample.*
+
 | Batch | Branch | Pass@1 | KillComplete@1 |
 |---|---|---:|---:|
 | Sample (45) | A run 1 / run 2 | 37/45 = 82.2% / 36/45 = 80.0% | 20/45 = 44.4% / 22/45 = 48.9% |
@@ -24,7 +26,7 @@ A+ has 14 classified failing runs (pilot 6, sample run 1: 8; the 11 of sample ru
 
 ### Answer to RQ1
 
-Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at binding or API calls = 98.6% (exact 95% CI [92.6; 99.97])**. Scope: E1 two runs (59 cases) and A+ pilot + sample run 1 (14 cases); classifier Hiền; independent reviewer Thuỳ Anh agreed on 73/73. Five-stage ladder over 73 failures: generation 0 — compilation 0 — binding 72 — execution 0 — oracle 1. **Evidence type:** descriptive — aggregate of E1 two runs and A+ (different machine, account, and date).
+Combining both E1 runs and A+ (pilot and sample): **72/73 failing runs fail at binding or API calls = 98.6% (exact 95% CI [92.6; 99.97], unadjusted for repeated runs of an instance)**. Scope: E1 two runs (59 cases) and A+ pilot + sample run 1 (14 cases); classifier Hiền; independent reviewer Thuỳ Anh agreed on 73/73. Five-stage ladder over 73 failures: generation 0 — compilation 0 — binding 72 — execution 0 — oracle 1. **Evidence type:** descriptive — aggregate of E1 two runs and A+ (different machine, account, and date).
 
 DevBench (PRD-style requirements) is a separate RQ4 case study (Hào), not merged into 72/73: all 52 UT cases compile; 12 stop at binding (non-existent components, all java_heap); 40 execute, 38 satisfy the oracle, and 2 fail at oracle due to PRD contradictions (idcenter). Thus 12/14 non-passing cases stop at binding and 2/14 at oracle—same direction, descriptive and separate.
 

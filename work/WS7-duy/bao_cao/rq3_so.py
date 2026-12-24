@@ -92,7 +92,7 @@ def main():
             print(f"\nBG-09 {arm}: P(KC_ngoài | pass) = {s['kc_out']}/{s['pass']}")
     rows, n_pass, n_nokc, k10 = hoang_scripts()
     print("\n5.3.4, mutant sống của test đạt chưa KC ở E1 (chạy lại `e1_dat_chua_kc.py` mục 3):\n")
-    print("| Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |\n|---|---|---|")
+    print("| Nhóm | Không chạy qua dòng chứa mutant | Đã chạy qua dòng chứa mutant nhưng chưa diệt được |\n|---|---|---|")
     print("\n".join(r.replace(".", ",") for r in rows))
     print(f"\n5.3.5, cổng 4 trên dữ liệu cũ (chạy lại `cong4.py`, dòng Tổng): {n_pass} lượt đạt, {n_nokc} không KC; "
           f"k = 10: cảnh báo / chi phí = {k10}")

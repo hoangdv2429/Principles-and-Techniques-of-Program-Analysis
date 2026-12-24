@@ -15,7 +15,19 @@ Hoàng chọn `Presentation/Report_1/bao-cao-tien-do-1TT-19-11.pptx` làm chuẩ
 - **Mẫu:** lấy nguyên layout, nền, logo, font Times New Roman, màu đỏ, hồng, xám; nhãn phần ở góc phải, tên người trình bày ở chân slide; ghi chú có thời lượng gợi ý, lời nói, người nói tiếp, "NẾU BỊ HỎI".
 - **Luồng:** giữ khung năm phần của lần 1, thay bằng kết quả cuối. Từ tối 20/12 bài nối tiếp từ báo cáo tiến độ 2 (M2): slide 4 ghi kết luận nào đổi, lý thuyết đã trình bày gộp còn một slide, quy trình thực nghiệm chuyển xuống phụ lục (Hoàng duyệt).
 
-| Slide lần 1 | Slide bảo vệ | Người nói | Nội dung lấy từ |
+Người nói (Hoàng, 24/12): mỗi phần một hoặc hai người, đổi một lần. Khai ở `LUOT_NOI` trong `ghep_slide.py`.
+
+| Phần | Slide | Người nói |
+|---|---|---|
+| Mở đầu, 1 Bài toán | 1–4, 5–6 | Hoàng, Lưu |
+| 2 Câu hỏi và cách giải quyết | 7–9, 10–11 | Thuỳ Anh, Hào |
+| 3 Cơ sở lý thuyết | 12–13 | Hiền |
+| 4 Kết quả | 14–18, 19–23 | Duy, Việt |
+| 5 Kết luận và kế hoạch | 24–26 (25 ẩn), 27–29 | Hiền, Hoàng |
+
+Bảng dưới: cột thứ ba là người soạn nội dung slide; câu hỏi về slide đó do người soạn trả lời.
+
+| Slide lần 1 | Slide bảo vệ | Người soạn | Nội dung lấy từ |
 |---|---|---|---|
 | 1, 2 Bìa, Nội dung trình bày | 1, 2 | Hoàng | |
 | 3 Bài toán tại bộ phận | 3 | Hào | slide 1 của Hào, rút gọn |
@@ -79,7 +91,7 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 - Cả sáu script có `--check`. `ghep_slide.py --check` kiểm: số từ hai chữ số trở lên trên slide chính và slide 41 đến 51 phải có trong nguồn đã ghi, slide chép nguyên đủ từng từ, số trong biểu đồ khớp, không có tên riêng (quy tắc 9), và bài của các bạn chưa đổi sau lần ghép. Nó không kiểm được ý của câu chữ đã rút gọn.
 - Bạn nào sửa slide hay lời nói thì sửa ở thư mục của mình. Nếu slide đó đã rút gọn thì sửa cả hàm tương ứng trong `ghep_slide.py`, rồi ghép lại; không sửa tay file pptx.
 - `THAY_CAU` trong `ghep_slide.py` ghi các câu phải sửa theo góp ý lần 3 mà file của chủ slide chưa sửa: script đổi câu khi đọc, không đụng file của họ. Chủ file sửa xong thì cặp câu đó hết tác dụng; nếu họ sửa bằng câu khác, script in `LƯU Ý` để đọc lại.
-- Đổi thứ tự hay người nói: sửa `THU_TU` trong `ghep_slide.py`. Ẩn hay hiện một slide: sửa `AN`. PDF bỏ qua slide ẩn nên có 52 trang; số in trên slide vẫn là số của file pptx.
+- Đổi thứ tự: sửa `THU_TU`; đổi người nói: sửa `LUOT_NOI` trong `ghep_slide.py`. Ẩn hay hiện một slide: sửa `AN`. PDF bỏ qua slide ẩn nên có 52 trang; số in trên slide vẫn là số của file pptx.
 
 ## Còn chờ
 

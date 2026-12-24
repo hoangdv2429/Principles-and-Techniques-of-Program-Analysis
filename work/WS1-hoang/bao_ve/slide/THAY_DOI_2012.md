@@ -183,6 +183,17 @@ Hoàng hỏi phần "Từ M2 đến nay" đã khớp với bài M2 chưa. Đối
 | 23 | Quy tắc chọn hai ca gửi P1 chốt 12/12, trước báo cáo tổng hợp nhưng sau khi đã có kết quả thô của 20/38 cặp; bỏ câu "ghi trước khi có kết quả" ở slide và lời nói | commit `af07bac8`, `8bfcb8e`; `work/WS4-hao/pilot/README.md` |
 | 10, 14, 21, 26, 44, 48, 53; lời nói 49 | "10 mutant đã cho agent thấy" thành "10 mutant đã dùng để kiểm ở cổng 4": agent chỉ được báo những mutant còn sống, ở 15/38 instance có cảnh báo | `work/WS6-viet/xac_nhan/giao_thuc.md`, `ket_qua.md` |
 
+## Góp ý trước khi nộp (24/12/2026, lần 2)
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| Tất cả | Người nói: mỗi phần một hoặc hai người, đổi một lần; số lần chuyển người giảm từ 19 xuống 8. Tên ở chân slide, slide 2 và dòng [Tiếp theo] theo người nói mới; câu hỏi của slide do người soạn trả lời, ghi chú có đánh dấu | Hoàng, 24/12; README mục người nói |
+| 4 | Từ 9 hàng còn 6 hàng, chữ từ 12,5 lên 16 pt. Phép thử "thấy code hay chạy test" chuyển sang lời nói, DevBench xem slide 22 | góp ý về mật độ chữ |
+| 16 | Rút chữ ba thẻ; khoảng tin cậy của từng lượt chuyển sang phụ lục 42 và phần hỏi đáp | như trên |
+| 21 | Rút chữ; bỏ dấu `**` in thừa; số cặp từng dự án xem phụ lục | như trên |
+| 20 | So cùng một đại lượng: 5,5 instance (khác nhánh) với 6 instance (cùng nhánh). Câu về McNemar ghi "thuận lợi nhất cũng cần 6 instance lệch cùng chiều", vì 8 – 1 vẫn cho p = 0,039 | `work/WS7-duy/aplus_vs_noise.md`, Bảng 3 |
+| 17, 18 | "Chạy tới mà không kiểm" thành "đã chạy qua nhưng chưa diệt được": script chỉ xem dòng chứa mutant có được chạy qua hay không | `work/WS1-hoang/phan-tich-ca/` |
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.
