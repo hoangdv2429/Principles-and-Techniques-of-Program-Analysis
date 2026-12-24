@@ -232,7 +232,12 @@ def scenarios(doc, dry=False, expected_features=None):
         if not elements:
             raise ValueError("feature has no scenarios")
         if dry:
-            if feature["status"] not in ("untested", "passed") or any(e["status"] != "untested" for e in elements):
+            # Behave 1.3.3 can report a failed feature in a successful dry-run
+            # when an outline precedes an ordinary scenario. The feature status
+            # is an aggregate, not evidence that steps were discovered. Keep the
+            # scenario checks; run_case also requires rc == 0, the full feature
+            # set, and a signature with every step bound and untested.
+            if any(e["status"] != "untested" for e in elements):
                 raise ValueError("incomplete discovery")
         else:
             statuses = [e["status"] for e in elements]

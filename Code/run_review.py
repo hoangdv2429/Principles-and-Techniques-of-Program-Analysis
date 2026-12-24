@@ -1,6 +1,7 @@
 """V1.0: freeze inputs, exercise trusted Behave or use a fully bound offline receipt."""
 import argparse
 import hashlib
+import html
 import json
 from pathlib import Path
 import shutil
@@ -38,6 +39,33 @@ def to_core_receipt(plan, receipt):
     return {"schema": "gates-review-receipt/1", "identity": plan["identity"],
             "sample": plan["sample"], "baseline": receipt.get("baseline"),
             "outcomes": receipt.get("outcomes")}
+
+
+def markdown_text(value):
+    """Render log text as one literal Markdown line (not markup)."""
+    text = html.escape(" ".join(str(value).split()), quote=False)
+    for char in ("\\", "`", "*", "_", "[", "]", "|", "~"):
+        text = text.replace(char, "\\" + char)
+    return text
+
+
+def unknown_reasons(result, logs=None):
+    """Explain unknown verdicts without implying imported receipts have logs."""
+    rows = []
+    if result["baseline"] == "unknown":
+        rows.append(("Baseline", None))
+    rows.extend((f"Mutant {markdown_text(m)}", m)
+                for m, status in result["outcomes"].items() if status == "unknown")
+    lines = []
+    for label, mutant in rows:
+        if logs is None:
+            reason = "not supplied by external receipt (no local verdict log)"
+        else:
+            directory = "baseline" if mutant is None else "mutant-" + hashlib.sha256(mutant.encode()).hexdigest()
+            verdict = adapter.load_json(logs / directory / "verdict.json")
+            reason = verdict["reason"]
+        lines.append(f"- {label} unknown reason: {markdown_text(reason)}")
+    return "".join(line + "\n" for line in lines)
 
 
 def main():
@@ -120,6 +148,7 @@ def main():
                 + "\n".join(f"- {key}: `{value}`" for key, value in inputs.items())
                 + f"\n- Observed survivors: {result['observed_survivors']}; unknowns: {result['observed_unknowns']}."
                 + "\n- Assertion policy: test-tree leaf AssertionError only; no sandbox.\n"
+                + unknown_reasons(result, logs if a.trusted else None)
                 + ("- See logs/ for discovery, execution, integrity and per-run verdicts.\n" if a.trusted else
                    "- External evidence is not independently authenticated.\n"), encoding="utf-8")
             # Summary is the completion marker; write only after all checks and other reports.
