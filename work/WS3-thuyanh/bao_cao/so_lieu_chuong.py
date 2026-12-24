@@ -121,8 +121,8 @@ def main():
     # Ngưỡng phát hiện: số instance lệch cùng một chiều (chiều kia 0) ít nhất để McNemar chính xác đạt p < 0,05
     k_min = next(k for k in range(1, n + 1) if mcnemar(k, 0) < 0.05)
     so = lambda x, d: f"{x:.{d}f}".replace(".", ",")
-    md += [f"**Ngưỡng phát hiện với {n} instance.** McNemar chính xác chỉ đạt p < 0,05 khi có ít nhất {k_min} instance lệch "
-           f"cùng một chiều và 0 instance lệch chiều ngược lại (p = {so(mcnemar(k_min, 0), 4)}; {k_min - 1}/0 cho p = {so(mcnemar(k_min - 1, 0), 4)}). "
+    md += [f"**Ngưỡng phát hiện với {n} instance.** McNemar chính xác trong trường hợp thuận lợi nhất cần tối thiểu {k_min} instance lệch "
+           f"cùng một chiều, 0 instance lệch chiều ngược lại, để đạt p < 0,05 (p = {so(mcnemar(k_min, 0), 4)}; {k_min - 1}/0 cho p = {so(mcnemar(k_min - 1, 0), 4)}). "
            f"{k_min}/{n} là {so(100 * k_min / n, 1)} điểm phần trăm.", ""]
 
     # 2. Pilot

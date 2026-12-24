@@ -2,6 +2,8 @@
 
 **What the UT specification adds.** The generative BA tool wrote 415 UT cases for 18 features (86 in the pilot, 329 in the medium sample). We compared each case with its Gherkin scenario using five codes in priority order: *untestable* > *contradiction* > *new error case* > *new boundary case* > *restates Examples*. An LLM proposed a code and rationale per case; one author reviewed 24 cases one by one and the remaining 391 in groups, after reading each group's shared rationale (a threat, since our rule asks for case-by-case review).
 
+*Table 4. UT cases by code (415 cases).*
+
 | Code | Cases | Share |
 |---|---:|---:|
 | Restates Examples | 296 | 71.3% |
@@ -16,14 +18,16 @@ Of the 107 untestable cases, 102 check the wrong object: in the two `algorand-sd
 
 **A+ compared with A.** Arm A+ adds the scenario's UT cases to the task of arm A. On the 45 medium-sample instances, two runs per arm:
 
-| Metric (45 instances) | A run 1 | A run 2 | A+ run 1 | A+ run 2 |
+*Table 5. Arms A and A+ on 45 instances.*
+
+| Metric | A run 1 | A run 2 | A+ run 1 | A+ run 2 |
 |---|---:|---:|---:|---:|
 | Pass@1 | 82.2% | 80.0% | 82.2% | 75.6% |
 | KC@1 | 44.4% | 48.9% | 51.1% | 42.2% |
 
-Averaged over runs, A and A+ both reach KC on 21/45 instances (46.7%). Differences between runs of the two arms (−3 to +3 instances) lie within run-to-run variability: rerunning A changes the KC outcome of 2 instances, and rerunning A+ changes 10. We detect no difference beyond this variability, which does not show that the specification has no effect. The comparison is descriptive and *post hoc*: the arms ran on different hosts, accounts and dates, and 6/45 instances of A+ run 2 were regenerated after a quota block.
+Averaged over runs, A and A+ both reach KC on 21/45 instances (46.7%). Per pair of runs, A and A+ differ in KC on 5.5 instances on average, and two runs of the same arm on 6 (A: 2, A+: 10). We detect no difference beyond this variability, which does not show that the specification has no effect. The comparison is descriptive and *post hoc*: the arms ran on different hosts, accounts and dates, and 6/45 instances of A+ run 2 were regenerated after a quota block.
 
-**Gate 1 (G1) as rule UTQ-01.** From these codes the group wrote an advisory rule, UTQ-01; the owner merged it into the tool's main branch on 24 December 2026. It flags an active UT case whose expectation and steps share no content word with any `Then` step. On the 415 cases it flags 153 cases and catches 102/107 untestable cases (95.3%); precision is 102/153 (66.7%). The 51 false alarms come from four features whose cases paraphrase the `Then` step. All 102 catches come from the two `*_paths` features; the rule misses the other five untestable cases.
+**Gate 1 (G1) as rule UTQ-01.** From these codes the group wrote an advisory rule, UTQ-01; the owner merged it into the tool's main branch on 24 December 2026. It flags an active UT case whose expectation and steps share no content word with any `Then` step. On the 415 cases the version of 15 December, before the merge, flags 153 cases and catches 102/107 untestable cases (95.3%); precision is 102/153 (66.7%). The 51 false alarms come from four features whose cases paraphrase the `Then` step. All 102 catches come from the two `*_paths` features; the rule misses the other five untestable cases.
 
 These figures are an upper bound on benefit: the rule was chosen after seeing the codes and measured on the same cases; the codes come from one reviewer with κ = 0.63; and removing all untestable cases at most turns A+ back into A: on the 7 instances whose UT cases are all untestable, KC is 71% for A and 43% for A+, a group itself defined after seeing the results.
 

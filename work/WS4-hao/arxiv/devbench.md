@@ -2,6 +2,8 @@
 
 Req2Test-Bench inputs are structured Gherkin scenarios; real requirements are usually prose. We ran the generative BA tool on the PRDs of two DevBench Java repositories (`idcenter`, `java_heap`), chosen among five for PRD clarity and for tests that need no external services, and translated its 52 UT cases into JUnit with AI assistance. *Descriptive.*
 
+*Table 6. DevBench UT cases reaching each stage.*
+
 | Repo | Generated | Compiled | **Bound** | Executed | **Passed** |
 |---|---|---|---|---|---|
 | idcenter | 20 | 20 | 20 | 20 | 18 |

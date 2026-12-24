@@ -4,7 +4,7 @@ BG-19 (#54). File này chỉ chứa lời nói của Hoàng và của những sl
 
 ### trang_bia
 
-Em chào thầy và các bạn. Nhóm M3 xin bảo vệ tiểu luận đề tài 1TT: đánh giá khả năng phát hiện lỗi của kiểm thử do tác tử LLM sinh từ đặc tả yêu cầu.
+Em chào thầy và các bạn. Em là Hoàng. Nhóm M3 xin bảo vệ tiểu luận đề tài 1TT: đánh giá khả năng phát hiện lỗi của kiểm thử do tác tử LLM sinh từ đặc tả yêu cầu.
 
 HỎI: Sao tên trên slide khác tên báo cáo? → Cùng một đề tài. Slide dùng tên đề tài như hai lần báo cáo trước; báo cáo dùng tên riêng, "Sinh test từ yêu cầu bằng LLM agent: đặc tả UT và code giúp gì?". Biên bản của bộ phận ghi cả hai tên.
 
@@ -16,7 +16,7 @@ Bài trình bày giữ khung năm phần như các lần báo cáo trước, và
 
 Soạn từ: slide 7, 10 đến 14, 19, 21, 24 và 27 của bài M2.
 
-Em là Hoàng. Trước khi đi tiếp, em tóm tắt những gì đã đổi từ báo cáo tiến độ 2.
+Trước khi đi tiếp, em tóm tắt những gì đã đổi từ báo cáo tiến độ 2.
 
 Có một câu nhóm phải nói lại cho đúng mức. Ở M2, nhóm viết KC tăng có ý nghĩa, dựa trên số gộp hai lượt. Phép gộp đó làm sau khi xem số; tách từng lượt thì p là 0,096 và 0,064. Lượt 2 gần ngưỡng 0,05 nhưng bằng chứng chưa đủ mạnh, nên nay nhóm chỉ nói là có dấu hiệu tăng.
 
@@ -176,7 +176,7 @@ RQ1 hỏi test hỏng ở khâu nào. Gộp 59 lượt trượt của E1 và 14 
 
 Nhãn của benchmark ghi cả 73 lượt là lỗi assertion; phải đọc từng ca mới thấy lỗi nối. Nhánh A+ có thêm đặc tả UT mà cả 14 lượt trượt đã phân loại vẫn dừng ở nối. Còn 11 lượt trượt của A+ lượt 2 được phân loại sau, ngày 23/12, cũng ở khâu nối; nhóm không tính vào 73.
 
-Về độ tin cậy: nhãn do AI đề xuất, em duyệt, Thuỳ Anh xem lại và đồng ý cả 73, nhưng có thấy nhãn của em, nên chưa phải mã hoá mù độc lập.
+Về độ tin cậy: nhãn do AI đề xuất, Hiền duyệt, Thuỳ Anh xem lại và đồng ý cả 73, nhưng có thấy nhãn của Hiền, nên chưa phải mã hoá mù độc lập.
 
 HỎI: Vậy kết luận 72/73 có chắc không? → Phần lớn kiểm được bằng log: lỗi ở bước trượt đầu tiên có trong bằng chứng của cả 73 dòng. Phần chưa kiểm là để một người ngoài nhóm gán lại mà không thấy nhãn; nhóm ghi ở kế hoạch tiếp theo.
 
@@ -193,6 +193,8 @@ Em là Việt. Ở RQ2, khi agent thấy code và chạy được test, số tes
 Lợi ích này đến từ đâu? Nhóm thử thêm một nhánh: agent thấy code nhưng không chạy được test. Trên 45 instance python-docx, Pass của nhánh đó chỉ bằng A, 84,4 phần trăm, còn khi vừa thấy code vừa chạy được test thì lên 94,4. Nên lợi ích gắn với việc chạy được test và nhận phản hồi, không phải chỉ với việc đọc code. Đây là kết quả sơ bộ: một dự án, một lượt.
 
 Ý thứ hai là khi code có lỗi, agent né lỗi để test đạt. Cùng {n_y1} lỗi đó, khi agent thấy code đúng thì chỉ 7 test đạt mà sót lỗi. Khi lỗi nằm sẵn trong code, con số là 55. Khi nhắc "kịch bản là chuẩn, code có thể sai", còn 15, số cặp bắt được lỗi tăng từ {m1_o} lên {m1_p}. Cái giá là test trượt trên code đúng tăng từ {gia_o} lên {gia_p}.
+
+HỎI: Khoảng tin cậy của các mức tăng là bao nhiêu? → Pass: từ 3,5 đến 13,9 điểm ở lượt 1 và từ 2,7 đến 11,4 ở lượt 2. KC: từ −1,1 đến 10,9 ở lượt 1 và từ 1,0 đến 9,6 ở lượt 2. Bảng đủ ở slide phụ lục về phép kiểm.
 
 HỎI: Vậy nhóm có kết luận được "chạy test" mới là nguyên nhân không? → Bằng chứng nghiêng về phía đó: quy tắc đọc kết quả viết trước khi sinh cho ra nhãn "chạy được test", và Pass của nhánh không chạy được trùng với A ở cả 45 instance. Nhưng nhóm ghi là sơ bộ, vì chỉ một dự án, một lượt, 13 trong 45 instance sinh ở đợt sau, và chưa có ô "che code mà chạy được" cần runner kín. Thiết kế đủ bốn ô ở slide phụ lục.
 
@@ -212,7 +214,7 @@ Soạn từ: lời nói slide 3 của Duy; đổi bảng thành biểu đồ, th
 
 RQ3 hỏi test đã đạt thì tin được tới đâu. Mỗi cột là 180 instance của một nhánh trong một lượt. Phần đỏ là test đạt KC, phần xám là test chạy đạt nhưng còn để sót mutant, phần tối là test trượt. Chỉ tính trong các test đã đạt thì khoảng 54 đến 58 phần trăm đạt KC.
 
-Mutant còn sống phần lớn vì test không chạy tới đoạn code đó: 93 phần trăm ở python-docx, 68 phần trăm ở algorand-sdk. Phần còn lại là test có chạy tới mà không kiểm kết quả; ở algorand-sdk phần này gần một phần ba. Test nào chạy qua đúng những dòng mà test của lập trình viên chạy qua thì dễ đạt KC hơn. Nhưng muốn biết điều đó phải có sẵn test tham chiếu, khi dùng thật thì không có. Vì vậy nhóm đề xuất cổng 4: chấm mutation trên một mẫu nhỏ.
+Mutant còn sống phần lớn vì test không chạy tới đoạn code đó: 93 phần trăm ở python-docx, 68 phần trăm ở algorand-sdk. Phần còn lại là test đã chạy qua dòng đó nhưng chưa diệt được mutant; ở algorand-sdk phần này gần một phần ba. Phép đo này chỉ xem dòng có được chạy qua hay không, nên chưa nói được là thiếu câu kiểm hay thay đổi chưa lan tới kết quả. Test nào chạy qua đúng những dòng mà test của lập trình viên chạy qua thì dễ đạt KC hơn. Nhưng muốn biết điều đó phải có sẵn test tham chiếu, khi dùng thật thì không có. Vì vậy nhóm đề xuất cổng 4: chấm mutation trên một mẫu nhỏ.
 
 Cần nhớ KC đo trên mutant. Nhóm chưa đối chiếu với lỗi thật.
 
@@ -242,9 +244,11 @@ Soạn từ: lời nói slide 2 và 4 của Thuỳ Anh, rút gọn; thêm một 
 
 Câu thứ hai: đưa đặc tả UT cho agent thì test có bắt lỗi tốt hơn không? Nhánh A chỉ có kịch bản, nhánh A+ có thêm các ca UT. Mỗi nhánh chạy hai lượt trên 45 instance.
 
-Trung bình hai lượt, KC của cả hai đều là 46,7%; Pass là 81,1% và 78,9%. Em không nói hai nhánh bằng nhau. A+ hơn A 3 instance ở lượt 1, kém A 3 instance ở lượt 2, trong khi chỉ chạy lại cùng một nhánh đã đổi 2 instance với A và 10 instance với A+. Chênh lệch nằm trong mức dao động đó, nên em nói: chưa phát hiện khác biệt. Với 45 instance, phép so cũng chỉ thấy được chênh lệch từ khoảng 13 điểm trở lên.
+Trung bình hai lượt, KC của cả hai đều là 46,7%; Pass là 81,1% và 78,9%. Em không nói hai nhánh bằng nhau. Lấy cùng một thước đo là số instance khác kết quả KC: trung bình mỗi cặp lượt, A và A+ khác nhau ở 5,5 instance, còn hai lượt cùng nhánh khác nhau ở 6 instance. Vậy khác biệt giữa hai nhánh chưa vượt mức dao động, nên em nói: chưa phát hiện khác biệt. Mẫu này cũng nhỏ: thuận lợi nhất cũng cần 6 instance lệch cùng chiều, khoảng 13 điểm, thì p mới dưới 0,05.
 
 Trả lời ý a của RQ4: đặc tả UT chủ yếu lặp lại kịch bản, và chưa phát hiện nó giúp test bắt lỗi tốt hơn. Với bộ phận, công cụ cần có template cho ca biên và ca lỗi mới, kiểm đúng đối tượng của kịch bản, và cho test qua bộ kiểm chứng. Để lọc ca UT kiểm sai đối tượng, nhóm đã viết luật gợi ý UTQ-01: trên mẫu gốc bắt 102 trên 107 ca, nhưng 51 trên 153 cảnh báo là báo nhầm, và trên feature khác thì khả năng bắt chưa đo được.
+
+HỎI: Con số 5,5 và 6 tính thế nào? → Mỗi nhánh có hai lượt. Bốn cặp lượt khác nhánh khác nhau ở 5, 3, 7 và 7 instance, trung bình 5,5. Hai cặp cùng nhánh khác nhau ở 2 instance với A và 10 instance với A+, trung bình 6. Nếu chỉ nhìn chênh lệch ròng thì A+ hơn 3 ở lượt 1 và kém 3 ở lượt 2.
 
 HỎI: Mẫu 45 instance chọn thế nào, có đại diện không? → Chọn phân tầng theo kết quả nhánh A lượt 1, không đại diện cho 180 instance của E1. Vì vậy phép so này là mô tả, không kiểm định, và cách so với mức dao động được chọn sau khi xem số.
 

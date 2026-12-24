@@ -25,7 +25,7 @@ BG-09 gates: P(KC_ngoài | pass) = 24/38
 
 5.3.4, mutant sống của test đạt chưa KC ở E1 (chạy lại `e1_dat_chua_kc.py` mục 3):
 
-| Nhóm | Không chạy tới | Chạy tới mà không bị kiểm |
+| Nhóm | Không chạy qua dòng chứa mutant | Đã chạy qua dòng chứa mutant nhưng chưa diệt được |
 |---|---|---|
 | tự dựng tài liệu | 3351 (94%) | 214 (6%) |
 | mở tài liệu mẫu | 43 (61%) | 28 (39%) |
