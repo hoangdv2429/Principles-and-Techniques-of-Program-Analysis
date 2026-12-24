@@ -71,3 +71,15 @@ PASS: unknown
 Chưa có log cá nhân cho ví dụ phí hai mức bổ sung hoặc `make_tables.sh` trong lượt này; hai mục đó là phần nghiệm thu/kiểm chứng riêng, không lấy kết quả ChatGPT thay log Việt.
 
 **Tự đọc mã:** Việt xác nhận ngày 22/12/2026 đã tự đọc lại và nắm được mã CLI, adapter Behave và các giới hạn của công cụ. ChatGPT hỗ trợ biên tập xác nhận dựa trên log và phản hồi Việt cung cấp.
+
+## Regression #182 — 23/12/2026
+
+ChatGPT tái hiện, sửa mã và kiểm kỹ thuật trên bản sao 29 tệp từ `main@f5ae0d3b6fa546c8f958021565ee42e2f1425c41` (đối chiếu Git blob SHA-1 đủ 29/29), Linux Python 3.12.16; venv riêng cài đúng toàn bộ `Code/requirements.txt`, Behave 1.3.3. Không chạy trên máy Việt hoặc bộ dữ liệu doanh nghiệp; xác nhận cá nhân ngày 22/12 phía trên chỉ áp dụng cho bản cũ.
+
+- Trước sửa: fixture boundary thêm Scenario thường sau Scenario Outline, G2 unknown / G4 blocked_by_baseline, verdict `ValueError: incomplete discovery`; feature status là `failed` trong discovery JSON, cả bốn scenario đã mở rộng đều `untested`.
+- Sửa: bỏ kiểm trạng thái tổng hợp feature **chỉ khi dry-run**; giữ kiểm exit code, tập feature đầy đủ, scenario/step untested, binding và signature, integrity, so khớp discovery/execution và kiểm trạng thái feature khi actual execution. Không thay chính sách assertion, core gates, hash/receipt schema hay lựa chọn mutant.
+- Sau sửa: Outline trước Scenario thường và thứ tự ngược lại đều G2 pass / G4 no_warning, hai mutant bị killed; Outline trước kèm bước chưa định nghĩa vẫn G2 unknown / G4 blocked_by_baseline, lý do `discovery failed`.
+- Báo cáo: lý do baseline/mutant unknown hiển thị từ verdict log trong `review.md`; receipt nhập lại không có local log, không tự suy diễn lý do. `environment.py` vẫn bị từ chối trước thực thi vì bỏ qua hook có thể thay đổi ngữ nghĩa test; dry-run không chạy hook và hook/test ghi vào cây test có thể vi phạm integrity. Chưa hỗ trợ hook, tính exception là kill hoặc adapter Java. Không chạy lại python-docx đầy đủ.
+- Từ `Code/`: `python -B -m unittest -v test_gates test_behave_adapter`: **58/58 PASS**, 40.788 s, exit 0, không skip; thêm 6 regression (cả hai thứ tự, undefined step, lý do baseline, lý do mutant, receipt thiếu lý do). Xem stdout trong `test_run.txt`.
+- Từ gốc bản sao: `python -B Code/run_demo.py --out <thư mục mới>`: **3/3 PASS**, exit 0; normal warning, boundary no_warning, unknown inconclusive; tất cả G2 pass.
+- Git blob của `Code/gates.py` không đổi (`1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`). Không sửa dữ liệu, v0.3 lịch sử, tài liệu ngoài phạm vi Code/USAGE.md, không chạy model hoặc benchmark. Cần Việt đọc patch và tự chạy lại để xác nhận bản mới.

@@ -4,7 +4,9 @@ Trần Tuấn Việt · 17/12/2026 (cập nhật sau audit). ChatGPT hỗ trợ 
 
 Theo kế hoạch [#132](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/pull/132) và [phân công #54 ngày 17/12](https://github.com/hoangdv2429/Principles-and-Techniques-of-Program-Analysis/issues/54#issuecomment-7800756342). Bản này **chép nguyên byte** `gates.py` và hai cấu hình từ `work/WS6-viet/gates/` v0.3 (#108). Blob Git của CLI gốc: `1a9446cbea001299d5bf37f96eec2fdb3b71dd1a`. Không thay đổi v0.3, replay, kết quả BG-09, dữ liệu hoặc giao thức; không chạy model hay benchmark.
 
-Cập nhật 18/12/2026 (Việt, Codex hỗ trợ sửa và chạy thử theo #146). V1.0 dùng đường dẫn thực cho các thư mục tạm, kể cả khi `TMPDIR` đi qua liên kết tượng trưng. Bản `test_gates.py` trong `Code/` chỉ đổi đường dẫn gốc của fixture. Bộ kiểm thử hiện có 52 ca, gồm ca hồi quy `test_symlinked_temp_directory` (bỏ qua nếu máy không tạo được liên kết). Các log ngày 17/12 ghi lại 51 ca trước bản sửa.
+Cập nhật 18/12/2026 (Việt, Codex hỗ trợ sửa và chạy thử theo #146). V1.0 dùng đường dẫn thực cho các thư mục tạm, kể cả khi `TMPDIR` đi qua liên kết tượng trưng. Bản `test_gates.py` trong `Code/` chỉ đổi đường dẫn gốc của fixture. Bộ kiểm thử ở bản 18/12 có 52 ca, gồm ca hồi quy `test_symlinked_temp_directory` (bỏ qua nếu máy không tạo được liên kết). Các log ngày 17/12 ghi lại 51 ca trước bản sửa.
+
+Cập nhật 23/12 (#182, ChatGPT hỗ trợ): bộ kiểm thử hiện có **58 ca**. Sửa discovery của Behave 1.3.3 cho hai thứ tự Scenario Outline/Scenario thường, vẫn từ chối bước không bind được; `review.md` hiện hiển thị lý do baseline hoặc mutant `unknown` từ verdict log khi chạy trực tiếp. Chế độ receipt không có log cục bộ nên chỉ thông báo thiếu lý do. Xem [validation](validation.md); 52/52 ở đoạn trên là lượt kiểm cá nhân trước khi sửa #182, không phải xác nhận cá nhân cho bản mới.
 
 ## Chức năng
 
