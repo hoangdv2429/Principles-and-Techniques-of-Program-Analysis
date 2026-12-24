@@ -94,7 +94,7 @@ Hệ quả: không đọc chênh lệch giữa hai nhánh ở từng instance t�
 
 ## Ma trận đo hai tầng
 
-Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có ý kiến ban đầu của một người phát triển công cụ, cũng là người chấm phiếu duy nhất, trên kết quả benchmark công khai. Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA.
+Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có ý kiến ban đầu của một người phát triển công cụ, cũng là người chấm phiếu duy nhất, trên kết quả benchmark công khai. Nhóm không làm pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA.
 
 Table: Ma trận đo hai tầng.
 
