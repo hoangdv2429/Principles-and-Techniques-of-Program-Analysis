@@ -178,6 +178,7 @@ def main_tex(tom_tat, tu_khoa):
 \providecommand{{\tightlist}}{{\setlength{{\itemsep}}{{0pt}}\setlength{{\parskip}}{{0pt}}}}
 \renewcommand{{\arraystretch}}{{1.1}}
 \begin{{document}}
+\bstctlcite{{IEEE:ctl}}
 \title{{{td}}}
 \author{{\IEEEauthorblockN{{{tg}}}
 \IEEEauthorblockA{{{AFFIL}}}}}
@@ -206,7 +207,10 @@ def sach_bib(text):
             bo.append(m.group(1))
             continue
         out.append(line)
-    return "\n".join(out) + "\n", bo
+    # kiểu IEEE: trên sáu tác giả thì ghi người đầu và "et al."
+    ctl = ('@IEEEtranBSTCTL{IEEE:ctl,\n  CTLuse_forced_etal = "yes",\n  CTLmax_names_forced_etal = "6",\n'
+           '  CTLnames_show_etal = "1"\n}\n\n')
+    return ctl + "\n".join(out) + "\n", bo
 
 
 def sinh(dich):

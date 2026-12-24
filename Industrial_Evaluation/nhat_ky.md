@@ -7,7 +7,7 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng
 | 22/11 | Chọn 2 repo DevBench theo độ rõ PRD; chạy công cụ BA tạo sinh trên PRD của 2 repo | Hào chọn, Việt chạy | [`chon_repo.md`](../work/WS4-hao/chon_repo.md), `results/DevBench/RUNINFO.md` |
 | 26/11 | Dịch 52 ca UT thành JUnit, Hào kiểm từng ca; sau đó Lưu đo chính thức (trước 01/12) | Hào, Lưu | [`junit/`](../work/WS4-hao/junit/), [`junit_hao/`](../work/WS5-luu/junit_hao/) |
 | 01/12 | Chốt cách đếm lượt *sau* của java_heap (tổng 34, bỏ qua 12) | Hoàng duyệt | `DECISIONS.md`, 2026-12-01 |
-| 07/12 | Chốt: công cụ là sản phẩm đang phát triển của bộ phận; tài liệu và mã của bộ phận thuộc thoả thuận bảo mật, nên chỉ chạy trên repo mã nguồn mở; không làm thử nghiệm trên module thật | Hoàng | `DECISIONS.md`, 2026-12-07 |
+| 07/12 | Chốt: công cụ là sản phẩm đang phát triển của bộ phận; tài liệu và mã của bộ phận thuộc thoả thuận bảo mật, nên chỉ chạy trên repo mã nguồn mở; không làm thí nghiệm trên dự án của công ty | Hoàng | `DECISIONS.md`, 2026-12-07 |
 | 09/12 | Phỏng vấn một buổi chung với P1 và P2 | Hoàng | [`bien_ban_phong_van.md`](../work/WS1-hoang/phong_van/bien_ban_phong_van.md) |
 | 11–12/12 | Mã hoá 27 đơn vị của biên bản thành 6 chủ đề; điền bảng TO-BE từ biên bản | Hào (AI đề xuất, Hào duyệt) | [`ma_hoa_chu_de.md`](../work/WS4-hao/khao_sat/ma_hoa_chu_de.md), [`to_be.md`](../work/WS4-hao/khao_sat/to_be.md) |
 | 12/12 | Commit quy tắc chọn ca cho gói đánh giá, trước khi có kết quả lượt xác nhận (commit `8bfcb8e`) | Hào | [`pilot/README.md`](../work/WS4-hao/pilot/README.md) |
@@ -23,5 +23,4 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng
 | 18/12 | Trưởng bộ phận ký biên bản ghi nhận: mức cao nhất ở mọi ô; "đã hoặc đang áp dụng vào quy trình" từ 15/12, phạm vi cổng 1 ở mức gợi ý | Hoàng nhận bản ký | [`Confirmation/README.md`](../Confirmation/README.md); báo cáo mục 8.5 |
 | 19/12 | Viết lại mức triển khai ở mục 6.4.4, 1.6 theo bản ký; lập hồ sơ này | Hào | thư mục này |
 | 20/12 | Đo lại luật cổng 1 trên 109 ca đặc tả sinh lại của hai feature đã dùng khi chọn luật: bắt 108/109; feature khác vẫn chưa đo | Thuỳ Anh | báo cáo mục 6.1.6, [`paths_109/ket_qua.md`](../work/WS3-thuyanh/utq01/paths_109/ket_qua.md) |
-
-**Còn mở (tới 19/12/2026):** chủ repo công cụ chưa gộp PR chứa luật cổng 1. Khi PR được gộp thì thêm một dòng vào bảng trên và sửa câu "chưa gộp" ở `README.md` của thư mục này.
+| 24/12 | Chủ repo công cụ gộp phần dùng được của PR chứa luật cổng 1 vào nhánh chính, qua PR #139 của repo công cụ; mã và test của nhóm giữ nguyên | Hoàng xác nhận | [`cong1-cong-cu/README.md`](../work/WS1-hoang/cong1-cong-cu/README.md) |

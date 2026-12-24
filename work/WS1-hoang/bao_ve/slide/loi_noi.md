@@ -150,9 +150,11 @@ HỎI: Nhóm có làm lại thí nghiệm của ba bài gốc không? → Không
 
 Soạn từ: lời nói slide 1 của Hiền, chương 2.
 
-Nhóm tìm thêm tài liệu bằng sáu chuỗi truy vấn trên arXiv: 1.046 kết quả thô, bỏ trùng còn 527 bản ghi. Sàng theo tiêu chí viết trước rồi kiểm bản đăng, nhóm giữ lại 2 bài; cộng 7 bài bắt buộc và 3 bài chọn theo khoảng trống là 12 bài. Nhóm chỉ chạy được arXiv và Crossref.
+Nhóm tìm thêm tài liệu bằng sáu chuỗi truy vấn trên arXiv: 1.046 kết quả thô, bỏ trùng còn 527 bản ghi. Sàng theo tiêu chí viết trước rồi kiểm bản đăng, nhóm giữ lại 2 bài; cộng 7 bài bắt buộc và 3 bài chọn theo khoảng trống là 12 bài. Sau góp ý lần 3, nhóm tìm bổ sung trên OpenAlex và thêm 5 bài.
 
-Bốn mảng nghiên cứu dẫn tới bốn khoảng trống, tương ứng bốn câu hỏi. Riêng RQ1: test sinh từ yêu cầu chủ yếu được chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận; chưa ai phân tầng khâu hỏng.
+Bốn mảng nghiên cứu dẫn tới bốn khoảng trống, tương ứng bốn câu hỏi. Riêng RQ1: test sinh từ yêu cầu chủ yếu được chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận, gần đây có thêm mutant; nhóm chưa thấy ai phân tầng khâu hỏng.
+
+HỎI: Công trình nào gần bộ kiểm chứng của nhóm nhất? → ReqTestAgent: chạy test trên bản chuẩn, sửa, rồi phản hồi theo mutant còn sống, có báo chi phí. Bài đó làm ở mức hàm và không có đặc tả UT; nhóm làm trên kịch bản BDD ở mức kho mã. Nhóm không nhận mutant ngoài mẫu là điểm mới.
 
 ### cai_tien
 
@@ -264,7 +266,7 @@ Soạn từ: lời nói slide 4 của Hào; đưa thực trạng cổng 1 lên t
 
 Sau lượt xác nhận, nhóm gửi gói kết quả, cả cải thiện lẫn chi phí, cho một người ở bộ phận xem. Đây là ý kiến ban đầu của một người, và người này cũng phát triển công cụ. Bốn điểm là 5, 5, 4, 5: tin test qua cổng hơn, báo cáo cổng hữu ích, chi phí chấp nhận được, và có thể đưa vào quy trình. Ý kiến là giữ cả bốn cổng, nhưng lượt xác nhận chỉ đo cổng 2 và 4. Người này kỳ vọng cổng giúp giảm token, trong khi số đo cho thấy token tăng khoảng {token} phần trăm, nên nhóm ghi đây là kỳ vọng.
 
-Về mức áp dụng: cổng 1 đang thử ở dạng gợi ý, chỉ cổng này có mã trong công cụ và PR chưa gộp; cổng 2 đến 4 mới là đặc tả và đề xuất. Trong phạm vi đó, biên bản ký ngày {ngay_ky} chọn mức đã hoặc đang áp dụng. Nhóm chưa có số đo hiệu quả trên dự án thật.
+Về mức áp dụng: cổng 1 đang thử ở dạng gợi ý, chỉ cổng này có mã trong công cụ, chủ repo mới gộp ngày 24/12; cổng 2 đến 4 mới là đặc tả và đề xuất. Trong phạm vi đó, biên bản ký ngày {ngay_ky} chọn mức đã hoặc đang áp dụng. Nhóm chưa có số đo hiệu quả trên dự án của công ty.
 
 ### bon_tra_loi
 
@@ -292,19 +294,19 @@ Về triết lý, nhóm theo hậu thực chứng: mọi phép đo có sai số,
 
 ### bien_ban
 
-Phần đóng góp cho bộ phận. Em nói thực trạng trước: cổng 1 đang thử ở dạng gợi ý. Chỉ cổng này có mã trong công cụ BA, và PR chưa được gộp. Cổng 2 đến 4 mới là đặc tả và đề xuất vị trí.
+Phần đóng góp cho bộ phận. Em nói thực trạng trước: cổng 1 đang thử ở dạng gợi ý. Chỉ cổng này có mã trong công cụ BA, chủ repo gộp ngày 24/12. Cổng 2 đến 4 mới là đặc tả và đề xuất vị trí.
 
 Nhóm đã chuyển ba thứ: luật gợi ý UTQ-01, trên mẫu gốc bắt 102 trên 107 ca nhưng 51 trên 153 cảnh báo là báo nhầm; công cụ dòng lệnh, người phát triển công cụ đã tự chạy lại và ra đúng số của nhóm; và kết quả đo, mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ.
 
-Trong phạm vi đó, ngày {ngay_ky} trưởng bộ phận ký biên bản ghi nhận: xác nhận phạm vi thử nghiệm, {cau_muc_4}, và chọn mức "{kha_nang_thuong}" cho khả năng áp dụng. Biên bản không phải số đo hiệu quả trên dự án thật; đó là bước tiếp theo.
+Trong phạm vi đó, ngày {ngay_ky} trưởng bộ phận ký biên bản ghi nhận: xác nhận phạm vi thử nghiệm, {cau_muc_4}, và chọn mức "{kha_nang_thuong}" cho khả năng áp dụng. Biên bản không phải số đo hiệu quả trên dự án của công ty; đó là bước tiếp theo.
 
-HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: chỉ cổng 1 có mã trong công cụ, đang thử ở dạng gợi ý; PR đã gửi, chủ repo công cụ quyết định gộp. Cổng 2 đến 4 chưa có mã trong công cụ. Người phát triển công cụ có tự chạy lại công cụ dòng lệnh của bộ kiểm chứng, nhưng trên kết quả benchmark đã lưu. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026. Bản thân công cụ BA đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12). Chưa có số đo trên dự án thật.
+HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: chỉ cổng 1 có mã trong công cụ, đang thử ở dạng gợi ý; chủ repo công cụ gộp vào nhánh chính ngày 24/12, sau khi biên bản được ký. Cổng 2 đến 4 chưa có mã trong công cụ. Người phát triển công cụ có tự chạy lại công cụ dòng lệnh của bộ kiểm chứng, nhưng trên kết quả benchmark đã lưu. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026. Bản thân công cụ BA đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12). Chưa có số đo trên dự án của công ty.
 
 ### ke_hoach
 
 Em ghép từng giới hạn với việc cần làm để gỡ nó; các việc bên phải đều chưa làm.
 
-Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token, và xem sau bao nhiêu vòng lặp thì test ngừng tốt lên. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên nhiều dự án khác. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu.
+Một, để biết lợi ích ở RQ2 đến từ thấy code hay từ chạy được test, cần thí nghiệm 2×2 với runner kín. Hai, để biết phần của từng cổng, cần năm nhánh cùng trần token, và xem sau bao nhiêu vòng lặp thì test ngừng tốt lên. Ba, KC dựa trên mutant, nên cần đo trên lỗi có bản sửa thật và trên nhiều dự án khác. Bốn, chạy lại với model khác, và nhờ hai người ngoài nhóm mã hoá mù các nhãn. Năm, ở bộ phận mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ; bước tiếp theo là chạy chế độ cảnh báo trên một module của công ty khi có thoả thuận dữ liệu.
 
 HỎI: Nếu chỉ làm được một việc thì chọn việc nào? → Năm nhánh cùng trần token, vì nó trả lời thẳng câu bộ phận cần: nên bỏ tiền vào cổng nào, hay chỉ cần sinh thêm vài lần.
 

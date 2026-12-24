@@ -41,7 +41,7 @@ Các script dùng đường dẫn cố định `~/work` và `~/r2t-work`, nên p
 git clone git@github.com:hoangdv2429/Principles-and-Techniques-of-Program-Analysis.git ~/work
 cd ~/work
 git clone https://github.com/code-philia/Req2Test-Bench.git && git -C Req2Test-Bench checkout c0d7138
-# Kho công cụ BA tạo sinh là kho riêng của bộ phận: hỏi Hoàng đường dẫn, rồi checkout commit 4d85128
+# Kho công cụ BA tạo sinh là kho của bộ phận: hỏi Hoàng đường dẫn, rồi checkout commit 4d85128
 mkdir -p ~/r2t-work
 ```
 

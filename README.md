@@ -20,7 +20,7 @@ Tiểu luận môn **IT5440 — Nguyên lý và kỹ thuật phân tích chươn
 | **RQ1** | Khi agent chuyển yêu cầu thành test chạy được, test hỏng ở khâu nào trên thang sinh → biên dịch → nối → thực thi → oracle, với tỷ lệ bao nhiêu? | **72/73 lượt trượt** (98,6%, KTC 95% [92,6; 99,97]; *mô tả*) hỏng ở khâu **nối API/framework** dù nhãn benchmark ghi 100% `assertion_failure`; chỉ 1/73 ở oracle. Trên DevBench (52 ca UT, *mô tả*): 12/14 ca không đạt cũng dừng ở khâu nối. |
 | **RQ2** | Thấy code (đúng hoặc có lỗi) và chỉ dẫn "kịch bản là chuẩn" thay đổi Pass, KC, tỷ lệ bắt lỗi cài và tỷ lệ chép lỗi ra sao? | E1 (180 cặp × 2 lượt, *theo giao thức*): thấy code và chạy được test tăng Pass rõ (`158→173`, `159→171`, $p<0,001$); KC từng lượt chưa đạt $p<0,05$ ($p=0,096$ và $0,064$; gộp 2 lượt +4,7 điểm [+0,6; +9,0], *sau khi xem số*). Nhánh thấy code nhưng không được chạy test (45 ca `python-docx`, 1 lượt sơ bộ): không chạy test thì Pass về mức che code (84,4%), gợi ý việc chạy test giải thích một phần mức tăng; chưa tách được hai yếu tố. Trên code có lỗi (thí nghiệm chỉ dẫn "kịch bản là chuẩn", 320 cặp, *theo giao thức*): chỉ dẫn tăng M1 từ `245/320 → 280/320` (+10,9 điểm, $p=0,0007$), đổi lại trượt trên code đúng tăng `20→25/320`, chép lỗi `0/320` (*mô tả*, 1 người duyệt). |
 | **RQ3** | Trong các test đã đạt, Pass và độ phủ dự báo KC tới đâu; mutant sống vì test không chạy tới hay chạy tới mà không kiểm? | Chỉ **54–58%** test đạt ở E1 diệt hết mutant (*mô tả*); AUC của `coverage_j` đạt `0,87–0,91` nhưng cần test tham chiếu. Mutant sống chủ yếu do **test không chạy tới**: `93,3%` (`python-docx`) và `68,0%` (`algorand-sdk`, *sau khi xem số*). |
-| **RQ4** | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Mã hoá 415 ca UT (*mô tả*, $\kappa=0,63$): `71,3%` lặp Examples, `25,8%` không kiểm được. A+ so với A (45 ca × 2 lượt, *sau khi xem số*): chưa phát hiện khác biệt vượt mức dao động (KC TB cùng 46,7%). Qua cổng 2 + cổng 4 kèm sửa (lượt xác nhận trên 38 cặp chưa dùng, *theo giao thức*): `KC_ngoài` tăng `15/38 → 24/38` (+23,7 điểm, $p=0,0156$, mức nhỏ nhất phép hoán dấu cho được với 7 cụm có chênh, KTC [+11,1; +36,8]); mức tăng là của cả gói, đổi lại tăng ~63% token quan sát. Ý kiến ban đầu của bộ phận (1 người chấm, cũng là người phát triển công cụ, *mô tả*): Likert `5, 5, 4, 5`, tự chạy lại CLI ngoại tuyến khớp `2/38` (G2), `15/38` (G4). Trưởng bộ phận ký biên bản ghi nhận ngày 18/12/2026 ở mức "đã hoặc đang áp dụng vào quy trình" (tính từ 15/12/2026) trong phạm vi **cổng 1 ở mức gợi ý** (cổng 2–4 là đặc tả và đề xuất; PR ở kho công cụ chưa gộp tới 18/12 — xem [`Confirmation/README.md`](Confirmation/README.md) và [`Industrial_Evaluation/`](Industrial_Evaluation/)). |
+| **RQ4** | Đặc tả UT của công cụ BA tạo sinh, trước và sau bộ kiểm chứng, có làm test bắt lỗi tốt hơn không, chi phí bao nhiêu, và người phát triển công cụ ở bộ phận đánh giá khả năng áp dụng ra sao? | Mã hoá 415 ca UT (*mô tả*, $\kappa=0,63$): `71,3%` lặp Examples, `25,8%` không kiểm được. A+ so với A (45 ca × 2 lượt, *sau khi xem số*): chưa phát hiện khác biệt vượt mức dao động (KC TB cùng 46,7%). Qua cổng 2 + cổng 4 kèm sửa (lượt xác nhận trên 38 cặp chưa dùng, *theo giao thức*): `KC_ngoài` tăng `15/38 → 24/38` (+23,7 điểm, $p=0,0156$, mức nhỏ nhất phép hoán dấu cho được với 7 cụm có chênh, KTC [+11,1; +36,8]); mức tăng là của cả gói, đổi lại tăng ~63% token quan sát. Ý kiến ban đầu của bộ phận (1 người chấm, cũng là người phát triển công cụ, *mô tả*): Likert `5, 5, 4, 5`, tự chạy lại CLI ngoại tuyến khớp `2/38` (G2), `15/38` (G4). Trưởng bộ phận ký biên bản ghi nhận ngày 18/12/2026 ở mức "đã hoặc đang áp dụng vào quy trình" (tính từ 15/12/2026) trong phạm vi **cổng 1 ở mức gợi ý** (cổng 2–4 là đặc tả và đề xuất; chủ kho công cụ gộp phần của cổng 1 vào nhánh chính ngày 24/12 — xem [`Confirmation/README.md`](Confirmation/README.md) và [`Industrial_Evaluation/`](Industrial_Evaluation/)). |
 
 Bảng đối chiếu đầy đủ từng kết luận, dữ liệu gốc, script và giới hạn xem tại [`Experiments/BANG_DOI_CHIEU_KET_LUAN.md`](Experiments/BANG_DOI_CHIEU_KET_LUAN.md).
 
@@ -74,24 +74,24 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 
 ## 5. Trạng thái, giới hạn và hướng phát triển
 
-**Trạng thái (20/12/2026)**
+**Trạng thái (24/12/2026)**
 
 | Phần | Tình trạng |
 |---|---|
 | Thí nghiệm cho RQ1–RQ4 | Xong; mọi bảng số chạy lại được không cần AI |
-| Báo cáo tiểu luận, bài báo 12 trang, slide bảo vệ | Có bản đầy đủ; còn sửa theo góp ý của giảng viên. Chưa nộp bài báo ở đâu |
-| Công cụ V1.0 | Chạy được với Python và Behave: 52 test, 3 kịch bản mẫu. Chưa chạy thật với Java/Cucumber |
-| Ứng dụng tại bộ phận | Biên bản ký 18/12/2026. Cổng 1 có mã trên nhánh của công cụ BA, ở mức gợi ý; tới 18/12 chưa được gộp. Cổng 2–4 mới là đặc tả và đề xuất |
+| Báo cáo tiểu luận, bài báo 12 trang, slide bảo vệ | Có bản đầy đủ, đã sửa theo góp ý lần 3 của giảng viên. Chưa nộp bài báo ở đâu |
+| Công cụ V1.0 | Chạy được với Python và Behave: 58 test, 3 kịch bản mẫu. Chưa chạy thật với Java/Cucumber |
+| Ứng dụng tại bộ phận | Biên bản ký 18/12/2026. Cổng 1 có mã trong công cụ BA, ở mức gợi ý; chủ kho công cụ gộp vào nhánh chính ngày 24/12. Cổng 2–4 mới là đặc tả và đề xuất |
 
 **Giới hạn chính**
 
 - Một model và hai dự án mã nguồn mở. Mutant là lỗi cài tự động, chưa phải lỗi thật.
-- Chưa có số đo trên dự án thật của bộ phận, vì dữ liệu thuộc thoả thuận bảo mật. Phiếu đánh giá chỉ có một người chấm, cũng là người phát triển công cụ, nên chỉ là ý kiến ban đầu.
+- Chưa có số đo trên dự án của công ty, vì dữ liệu thuộc thoả thuận bảo mật. Phiếu đánh giá chỉ có một người chấm, cũng là người phát triển công cụ, nên chỉ là ý kiến ban đầu.
 - Kết quả 15 → 24/38 là của cả gói cổng 2, cổng 4, phản hồi và sửa, tốn thêm khoảng 63% token; chưa tách được phần của từng cổng.
-- 11 lượt trượt của lượt A+ thứ hai chưa phân loại, nên không nằm trong số 72/73 của RQ1.
+- 11 lượt trượt của lượt A+ thứ hai được phân loại sau (23/12), cả 11 cũng hỏng ở khâu gọi API; chúng nằm ngoài phạm vi đã chốt nên không tính vào 72/73 của RQ1.
 - V1.0 không phải môi trường cách ly: chỉ chạy với mã và test đáng tin.
 
-**Hướng phát triển:** lặp lại với model và dự án khác; tách phần đóng góp của từng cổng với cùng ngân sách token; dùng lại bộ test đã lưu để giảm token; thử trên một module thật của bộ phận khi có thoả thuận dữ liệu. Chi tiết: báo cáo mục 8.4 và [`Research/research_blueprint.md`](Research/research_blueprint.md).
+**Hướng phát triển:** lặp lại với model và dự án khác; tách phần đóng góp của từng cổng với cùng ngân sách token; dùng lại bộ test đã lưu để giảm token; thử trên một module của công ty khi có thoả thuận dữ liệu. Chi tiết: báo cáo mục 8.4 và [`Research/research_blueprint.md`](Research/research_blueprint.md).
 
 ## 6. Cấu trúc kho mã
 
@@ -106,7 +106,7 @@ Các dữ liệu gốc trong `results/`, `tools/` và `work/` được giữ ngu
 | [`AI_USAGE.md`](AI_USAGE.md) | Khai báo sử dụng mô hình thực nghiệm và trợ lý AI của cả nhóm |
 | [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | Bảng giải trình đối chiếu các nhận xét đánh giá của giảng viên |
 | [`DECISIONS.md`](DECISIONS.md) | Nhật ký các quyết định phương pháp và điều phối theo ngày |
-| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 52 test) và hướng dẫn sử dụng |
+| [`Code/`](Code/) & [`USAGE.md`](USAGE.md) | Công cụ kiểm chứng V1.0 (lõi CLI v0.3 + adapter Behave + dự án mẫu + 58 test) và hướng dẫn sử dụng |
 | [`INSTALL.md`](INSTALL.md) & [`Dockerfile`](Dockerfile) | Hướng dẫn cài đặt và Dockerfile chạy công cụ kiểm chứng V1.0 trong môi trường sạch |
 | [`Industrial_Evaluation/`](Industrial_Evaluation/) | Hồ sơ triển khai tại bộ phận (khảo sát, AS-IS/TO-BE, thử nghiệm, đánh giá, nhật ký, bảng tự xếp 4 mức và `kiem_so.py`) |
 | [`Confirmation/`](Confirmation/) | Bản ẩn danh biên bản ghi nhận của bộ phận đã ký ngày 18/12/2026 (bản gốc nộp riêng cho giảng viên) |

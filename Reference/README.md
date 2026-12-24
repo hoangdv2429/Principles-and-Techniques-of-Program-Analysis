@@ -2,7 +2,7 @@
 
 Danh mục nền gồm 29 tài liệu nhóm đã trích trong hai lần báo cáo tiến độ (19/11 và 25/11/2026), do Đỗ Việt Hoàng lập ngày 28/11/2026; các bảng bên dưới được giữ nguyên (số thứ tự [n] theo slide báo cáo tiến độ). Cập nhật cho bản nộp cuối: Nguyễn Thị Thu Hiền, 18/12/2026.
 
-- **BibTeX dùng trong báo cáo:** [`references.bib`](references.bib) — 42 khoá, đồng bộ với `work/WS2-hien/refs.bib` (23/12/2026): 22 khoá của hai báo cáo tiến độ, 12 bài bổ sung BG-06, 3 tài liệu phương pháp BG-03 (Popper, Hevner, Peffers), Braun & Clarke (BG-07) preprint Ma & Eisty (15/12/2026) và ba bài thêm theo góp ý lần 3 của thầy (TestSuiteBench, RESTestBench, MutGen, 23/12/2026).
+- **BibTeX dùng trong báo cáo:** [`references.bib`](references.bib) — 47 khoá, đồng bộ với `work/WS2-hien/refs.bib` (23/12/2026): 22 khoá của hai báo cáo tiến độ, 12 bài bổ sung BG-06, 3 tài liệu phương pháp BG-03 (Popper, Hevner, Peffers), Braun & Clarke (BG-07) preprint Ma & Eisty (15/12/2026) ba bài thêm theo góp ý lần 3 của thầy (TestSuiteBench, RESTestBench, MutGen, 23/12/2026) và năm bài từ lượt tìm bổ sung trên OpenAlex ([`tim-bo-sung/`](../work/WS1-hoang/tim-bo-sung/), 23/12/2026).
 - **Tổng quan tài liệu:** [`tong_quan.md`](tong_quan.md) — bốn mảng nghiên cứu, khoảng trống RQ1–RQ4, vị trí đề tài và danh mục 12 bài bổ sung BG-06.
 - **File PDF:** [`pdf/`](pdf/), tên file là `<số>_<khoá BibTeX>.pdf` (26 file của danh mục nền 29 tài liệu).
 - **Tóm tắt từng bài và nguồn kiểm chứng:** [`work/WS2-hien/related_work.md`](../work/WS2-hien/related_work.md), [`work/WS2-hien/bg06_bai_moi.md`](../work/WS2-hien/bg06_bai_moi.md).
@@ -107,6 +107,11 @@ Các tài liệu dưới đây không nằm trong danh mục nền 29 tài liệ
 | `egashira2026testsuitebench` | Egashira và cộng sự, TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications (arXiv 2610.13065, preprint) | Mục 2.3, 2.6 (bổ sung 23/12/2026 theo góp ý lần 3 của thầy) |
 | `kogler2026restestbench` | Kogler và cộng sự, RESTestBench: A Benchmark for Evaluating the Effectiveness of LLM-Generated REST API Test Cases from NL Requirements (arXiv 2604.25862, được nhận ở EASE 2026) | Mục 2.3, 2.6 (bổ sung 23/12/2026) |
 | `wang2026mutgen` | Wang và cộng sự, Mutation-Guided Unit Test Generation with a Large Language Model (IEEE TSE, 10.1109/TSE.2026.3682975; arXiv 2506.02954) | Mục 2.2, 2.6 (bổ sung 23/12/2026) |
+| `shi2026reqtestagent` | Shi và Song, ReqTestAgent: execution-grounded language-model agents for acceptance testing under requirement ambiguity (Frontiers in Artificial Intelligence, 10.3389/frai.2026.1960601) | Mục 2.5 (tìm bổ sung 23/12/2026) |
+| `qi2026intention` | Qi và cộng sự, Generating Project-Specific Test Cases with Requirement Validation Intention (PACMSE/ISSTA, 10.1145/3832181) | Mục 2.3 (tìm bổ sung 23/12/2026) |
+| `mathews2026validate` | Mathews và Nagappan, When AI-Generated Unit Tests Validate Bugs: The Risk of Faulty Assertions (IEEE Software, 10.1109/MS.2025.3597574) | Mục 2.2 (tìm bổ sung 23/12/2026) |
+| `liang2026auditing` | Liang và cộng sự, Auditing and Decomposing Feedback-Driven Evolution in LLM Test Generation under the Oracle Problem (arXiv 2608.19626, preprint) | Mục 2.5 (tìm bổ sung 23/12/2026) |
+| `alcantara2026brinai` | de Alcântara Júnior và cộng sự, An Agent-Based Approach for Automating Behavior-Driven Development (arXiv 2611.38338, preprint) | Mục 2.3 (tìm bổ sung 23/12/2026) |
 
 ## Cách lấy file
 

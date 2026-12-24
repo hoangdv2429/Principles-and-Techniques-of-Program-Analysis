@@ -138,7 +138,7 @@ THAY_CAU = {
         ("luật UTQ-01 báo nhầm 51/153 trên mẫu gốc; đo lại", "luật UTQ-01 bắt 102/107 ca trên mẫu gốc nhưng 51/153 cảnh báo là báo nhầm; đo lại"),
         ("*Mô tả; ý kiến của một người.*", "*Mô tả; ý kiến ban đầu của một người, cũng là người phát triển công cụ.*"),
         ('- **Biên bản ký 18/12:** "đã hoặc đang áp dụng" từ 15/12; chỉ **cổng 1** có mã (gợi ý), cổng 2–4 mới là đề xuất; PR công cụ **chưa gộp**.',
-         "- **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, PR **chưa gộp**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức "
+         "- **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, **đã gộp 24/12**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức "
          "“đã hoặc đang áp dụng”, tính từ 15/12.")],
     f"{B4}/loi_noi.md": [
         ("vì luật báo nhầm 51 trên 153 cảnh báo;", "vì trên mẫu gốc luật bắt 102 trên 107 ca không kiểm được, nhưng 51 trên 153 cảnh báo là báo nhầm;")],
@@ -1032,10 +1032,10 @@ def y_chinh(prs, phan, ws, n, D):
 
 def bon_rq(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Bốn câu hỏi nghiên cứu", phan, ws)
-    o = [("RQ1", "§9.2 · [1]", "Đặc tả thành test chạy được: đạt điều kiện nghiệm thu tới đâu, hỏng ở khâu nào?"),
-         ("RQ2", "§9.8 · [1]", "**a.** Cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao?\n**b.** Trên code có lỗi, chỉ dẫn “kịch bản là chuẩn” "
+    o = [("RQ1", f"§9.2 · {so_tl('LLM-Based Test Generation: Information Sources')}", "Đặc tả thành test chạy được: đạt điều kiện nghiệm thu tới đâu, hỏng ở khâu nào?"),
+         ("RQ2", f"§9.8 · {so_tl('LLM-Based Test Generation: Information Sources')}", "**a.** Cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao?\n**b.** Trên code có lỗi, chỉ dẫn “kịch bản là chuẩn” "
           "thay đổi tỷ lệ bắt lỗi và tỷ lệ chép hoặc né lỗi ra sao?"),
-         ("RQ3", "§9.3–9.5 · [19]", "Chỉ số Pass có đủ để tin test bắt lỗi? Trong các test đã chạy đạt, coverage dự báo KC tốt đến đâu?"),
+         ("RQ3", f"§9.3–9.5 · {so_tl('Metamorphic Coverage')}", "Chỉ số Pass có đủ để tin test bắt lỗi? Trong các test đã chạy đạt, coverage dự báo KC tốt đến đâu?"),
          ("RQ4", "đã cập nhật theo góp ý của thầy", "**a.** Đặc tả UT có làm test bắt lỗi tốt hơn không?\n**b.** Thêm kiểm và sửa thì sao, tốn bao nhiêu?\n"
           "**c.** Người phát triển công cụ ở bộ phận đánh giá ra sao?")]
     w, h, gap = 4.41, 1.95, 0.18
@@ -1050,14 +1050,14 @@ def bon_rq(prs, phan, ws, n, D):
     the(s, X0, y, X1 - X0, 1.0, [P("Thang kết quả dùng chung cho bốn câu hỏi", b=True, k=0.85),
         P("đặc tả → sinh → biên dịch → nối → thực thi → assertion → đạt (Pass) → diệt đủ mutant (KC)", b=True)], 14.5, "do",
         MSO_ANCHOR.MIDDLE, ten="Thang kết quả", sau=0.15)
-    chan(s, "Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README. [1] Survey sinh test bằng LLM · [19] Metamorphic Coverage. KC (KillComplete): chạy đạt và diệt hết mutant mà test của lập trình "
+    chan(s, f"Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README. {so_tl('LLM-Based Test Generation: Information Sources')} Survey sinh test bằng LLM · {so_tl('Metamorphic Coverage')} Metamorphic Coverage. KC (KillComplete): chạy đạt và diệt hết mutant mà test của lập trình "
             "viên diệt được.")
     return s, []
 
 
 def du_lieu(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Dữ liệu: chọn benchmark và lý do", phan, ws)
-    rows = [("Tiêu chí", "Req2Test-Bench [14] (chính)", "DevBench [15] (case study)"),
+    rows = [("Tiêu chí", f"Req2Test-Bench {so_tl('Benchmarking LLM Agents for Behaviorally')} (chính)", f"DevBench {so_tl('Prompting Large Language Models to Tackle')} (case study)"),
             ("Yêu cầu dạng văn bản", "Kịch bản Gherkin (.feature)", "PRD dạng văn xuôi"),
             ("Có mã và test của lập trình viên", "Có", "Có, 5 repo Java, 41/41 test gốc đạt"),
             ("Đo được khả năng bắt lỗi", "Mutant có sẵn, KillComplete", "Đo độ phủ; chưa chấm mutation"),
@@ -1213,9 +1213,9 @@ def ly_thuyet(prs, phan, ws, n, D):
         the(s, X0 + i * (w + gap), Y0 + 0.24, w, h, q, sz, ten=o[i][0], sau=0.2)
     dau_muc(s, X0, Y0 + 2.1, 9, "Ba bài gốc: kế thừa gì, dùng ở đâu", 14)
     rows = [("Bài", "Luận điểm nhóm kế thừa", "Trong đề tài"),
-            ("[1] Survey sinh test bằng LLM", "Chạy thử trên code giúp test chạy được, nhưng làm oracle kém độc lập",
+            (f"{so_tl('LLM-Based Test Generation: Information Sources')} Survey sinh test bằng LLM", "Chạy thử trên code giúp test chạy được, nhưng làm oracle kém độc lập",
              "Nguồn thông tin là biến thao tác: nhánh A, B, A+ (RQ1, RQ2, RQ4)"),
-            ("[19] Metamorphic Coverage", "Độ phủ dòng không đo được phần code đã thực sự được kiểm chứng", "Đo bằng KC trên cặp (mã gốc, mutant) (RQ3)"),
+            (f"{so_tl('Metamorphic Coverage')} Metamorphic Coverage", "Độ phủ dòng không đo được phần code đã thực sự được kiểm chứng", "Đo bằng KC trên cặp (mã gốc, mutant) (RQ3)"),
             ("NameRTS", "Tên trong test phản ánh ý định của test sát hơn độ phủ", "API F1: so tập hàm mà test gọi (RQ3)")]
     y, size = bang(s, [[runs_md(c) for c in r] for r in rows], X0, Y0 + 2.4, X1 - X0, 2.35, [2.0, 3.7, 3.3], tu=14, dem=0.12)
     thanh(s, y + 0.14, [P("**Luận điểm chung:** chạy đạt và phủ nhiều chưa đủ; phải đo khả năng bắt lỗi, ở đây qua mutant.")], tu=15, h_max=0.65)
@@ -1246,10 +1246,10 @@ def khai_niem(prs, phan, ws, n, D, ten="Khái niệm nền từ Chương 9"):
 
 def ba_bai_goc(prs, phan, ws, n, D, ten="Ba bài báo gốc: luận điểm chính"):
     s = slide_moi(prs, "1_Section Header", ten, phan, ws)
-    o = [("[1]", "LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence", "arXiv 2610.05001 · survey",
+    o = [(so_tl('LLM-Based Test Generation: Information Sources'), "LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence", "arXiv 2610.05001 · survey",
           "Tổng hợp 95 nguồn theo bốn chiều: mục tiêu kiểm thử, thông tin có khi sinh, cơ chế sinh, bằng chứng đánh giá",
           "Chạy thử trên code giúp test chạy được, nhưng làm oracle kém độc lập"),
-         ("[19]", "Metamorphic Coverage", "Proc. ACM on Software Engineering, 2026",
+         (so_tl('Metamorphic Coverage'), "Metamorphic Coverage", "Proc. ACM on Software Engineering, 2026",
           "Đo phần code khác biệt được thực thi giữa một cặp lần chạy; tương quan với số bug mạnh hơn line coverage",
           "Độ phủ dòng không đo được phần code đã thực sự được kiểm chứng"),
          ("NameRTS", "Names Are All You Need: Effective and Safe Regression Test Selection for Python", "arXiv 2605.25356",
@@ -1271,9 +1271,9 @@ def ba_bai_goc(prs, phan, ws, n, D, ten="Ba bài báo gốc: luận điểm chí
 def thiet_ke_tu_bai_goc(prs, phan, ws, n, D, ten="Từ ba bài gốc đến thiết kế của nhóm"):
     s = slide_moi(prs, "1_Section Header", ten, phan, ws)
     rows = [("Bài", "Nhóm kế thừa", "Thể hiện trong đề tài", "Phần nhóm không thực hiện"),
-            ("[1] Survey", "Biến thao tác là nguồn thông tin", "Nhánh A (che thân hàm), B (thấy code, chạy được test), A+ (A cộng đặc tả UT); RQ1, RQ2, RQ4",
+            (f"{so_tl('LLM-Based Test Generation: Information Sources')} Survey", "Biến thao tác là nguồn thông tin", "Nhánh A (che thân hàm), B (thấy code, chạy được test), A+ (A cộng đặc tả UT); RQ1, RQ2, RQ4",
              "Không tái lập phân loại của survey"),
-            ("[19] Metamorphic Coverage", "Coverage chưa đủ; ý tưởng so sánh một cặp lần chạy",
+            (f"{so_tl('Metamorphic Coverage')} Metamorphic Coverage", "Coverage chưa đủ; ý tưởng so sánh một cặp lần chạy",
              "KillComplete; cặp (mã gốc, mutant): mutant sống vì test không chạy tới hay chạy tới mà không kiểm (RQ3)",
              "Không làm kiểm thử biến hình, không tính MC theo định nghĩa"),
             ("NameRTS", "Liên kết test với code qua tên", "API F1 (hàm test gọi) đặt cạnh độ phủ khi dự báo KC (RQ3)",
@@ -1293,18 +1293,18 @@ def khoang_trong(prs, phan, ws, n, D):
     y = Y0 + 1.1
     w1, w2 = 4.1, 4.4
     dau_muc(s, X0, y, w1, "Đã có"); dau_muc(s, X1 - w2, y, w2, "Khoảng trống → câu hỏi của nhóm")
-    o = [("RQ1", "Test sinh từ yêu cầu, chấm bằng cú pháp, độ giống tài liệu hoặc cảm nhận", "Chưa phân tầng khâu hỏng trên thang sinh → … → oracle"),
+    o = [("RQ1", "Test sinh từ yêu cầu, chấm bằng cú pháp, độ giống, cảm nhận; gần đây có mutant", "Chưa phân tầng khâu hỏng trên thang sinh → … → oracle"),
          ("RQ2", "Đo việc thấy code trên từng hàm", "Chưa đo với tác tử trên toàn kho mã, chạy được mã, kể cả khi code có lỗi"),
          ("RQ3", "Độ phủ và mutant với test người viết, hoặc LLM sinh từ mã nguồn", "Chưa có với test do tác tử sinh từ kịch bản yêu cầu"),
-         ("RQ4", "Đặc tả do LLM sinh, chấm bằng độ giống, cảm nhận, coverage và Pass", "Chưa chấm bằng khả năng diệt mutant; chưa đo chi phí của chuỗi cổng")]
+         ("RQ4", "Đặc tả do LLM sinh, chấm bằng độ giống, cảm nhận, coverage và Pass", "Chưa chấm đặc tả UT bằng khả năng diệt mutant; chưa đo lợi ích kèm chi phí của cổng trên test BDD")]
     h, gap = 0.84, 0.12
     for i, (rq, a, b_) in enumerate(o):
         yy = y + 0.36 + i * (h + gap)
         the(s, X0, yy, w1, h, [P(a)], 13.5, anchor=MSO_ANCHOR.MIDDLE, ten=f"Đã có {rq}")
         m = khoi(s, X0 + w1 + 0.06, yy + h / 2 - 0.14, 0.38, 0.28, LINE, MSO_SHAPE.RIGHT_ARROW, ten=f"Mũi tên {rq}")
         the(s, X1 - w2, yy, w2, h, [P([(rq + "  ", {"b": True, "c": RED}), (b_, {})])], 13.5, "hong", MSO_ANCHOR.MIDDLE, ten=f"Khoảng trống {rq}")
-    chan(s, "Trong phạm vi các công trình đã khảo sát; chỉ chạy được arXiv và Crossref. 12 công trình: 7 bài bắt buộc, 3 bài chọn theo khoảng trống, "
-            "2 bài từ sàng lọc.")
+    chan(s, "12 công trình: 7 bài bắt buộc, 3 bài chọn theo khoảng trống, 2 bài từ sàng lọc trên arXiv và Crossref. Ngoài 12 bài: 3 bài theo góp ý "
+            "của giảng viên, 5 bài từ lượt tìm bổ sung trên OpenAlex (23/12).")
     return s, []
 
 
@@ -1347,7 +1347,7 @@ def ket_qua_rq1(prs, phan, ws, n, D):
     dau_muc(s, X0, Y0 - 0.04, 5.2, "Nguyên nhân của n = 73 lượt trượt đã phân loại")
     ba_the(s, [("98,6% ở khâu nối", "72/73 lượt; KTC 95% [92,6; 99,97], chưa tính cụm. Phần lớn là một lỗi lặp lại: context.table"),
                ("Nhãn benchmark che khâu hỏng", "Cả 73 lượt mang nhãn assertion_failure; đọc từng ca mới thấy lỗi nối"),
-               ("A+ vẫn hỏng ở khâu nối", "14/14 lượt đã phân loại. 11 lượt trượt của A+ lượt 2 chưa phân loại, không nằm trong 73")], h=1.38)
+               ("A+ vẫn hỏng ở khâu nối", "14/14 lượt trong 73. 11 lượt trượt của A+ lượt 2 phân loại sau (23/12), cũng ở khâu nối, không tính vào 73")], h=1.38)
     thanh(s, Y0 + 4.6, [P("**Ý nghĩa:** đặc tả UT hiện tại không nói cách gọi framework (0/415 ca); agent cần thông tin này.")], tu=14, h_max=0.7)
     chan(s, "Mô tả. n gồm 59 lượt trượt của E1 (hai lượt) và 14 của A+; hai dự án, một model. Nhãn do AI đề xuất, Hiền duyệt; Thuỳ Anh xem lại và đồng ý "
             f"73/73 nhưng có thấy nhãn trước đó, nên chưa phải mã hoá mù độc lập (slide {so_pl('nguoi_gan_nhan')}).")
@@ -1597,12 +1597,12 @@ def dong_gop(prs, phan, ws, n, D):
 
 
 def bien_ban(prs, phan, ws, n, D):
-    """Thực trạng (cổng 1 ở dạng gợi ý, PR chưa gộp) đứng trước, biên bản dẫn sau (góp ý lần 3 của thầy, mục 2 dòng 3)."""
+    """Thực trạng (cổng 1 ở dạng gợi ý, chủ repo gộp 24/12) đứng trước, biên bản dẫn sau (góp ý lần 3 của thầy, mục 2 dòng 3)."""
     d, b = D["so"], D["bb"]
     u = json.loads((ROOT / f"work/{W3}/bao_ve/data.json").read_text(encoding="utf-8"))["utq01_415"]
     s = slide_moi(prs, "1_Section Header", "Đóng góp cho bộ phận và biên bản ghi nhận", phan, ws)
     y = thanh(s, Y0 - 0.04, [P("Thực trạng: cổng 1 đang thử ở dạng gợi ý", b=True, k=1.15),
-                             P("Chỉ cổng 1 có mã trong công cụ BA; PR ở repo công cụ chưa gộp. Cổng 2–4 mới là đặc tả và đề xuất.")],
+                             P("Chỉ cổng 1 có mã trong công cụ BA, chủ repo gộp ngày 24/12. Cổng 2–4 mới là đặc tả và đề xuất.")],
               "do", 14.5, h_max=0.95, ten="Thực trạng") + 0.12
     w1, w2 = 4.45, 4.35
     dau_muc(s, X0, y, w1, "Nhóm đã chuyển"); dau_muc(s, X1 - w2, y, w2, f"Trưởng bộ phận xác nhận, ký {b['ngay_ky']}")
@@ -1626,7 +1626,7 @@ def bien_ban(prs, phan, ws, n, D):
     y += 0.33 + 3 * h1 + 2 * g1 + 0.12
     thanh(s, y, [P(f"**Khả năng áp dụng, theo biên bản:** “{b['kha_nang_ap_dung']}”.", rgb=RED, k=1.08), P(f"{b['pham_vi_ap_dung']}.")], "vien", 13.5, h_max=1.0,
           ten="Khả năng áp dụng")
-    chan(s, "Biên bản không phải số đo hiệu quả trên dự án thật. Bản gốc có tên đơn vị và chữ ký, nộp riêng cho giảng viên.", 6.56, 0.28)
+    chan(s, "Biên bản không phải số đo hiệu quả trên dự án của công ty. Bản gốc có tên đơn vị và chữ ký, nộp riêng cho giảng viên.", 6.56, 0.28)
     return s, []
 
 
@@ -1639,7 +1639,7 @@ def ke_hoach(prs, phan, ws, n, D):
          ("RQ4: cổng 2, cổng 4 và sửa chỉ có kết quả chung", "Năm nhánh cùng trần token: không cổng, sinh nhiều lần, từng cổng, cả hai. Bao nhiêu vòng lặp thì test ngừng tốt lên"),
          ("KC dựa trên mutant, chưa phải lỗi thật", f"Đo trên lỗi có bản sửa thật, như kiểu {so_tl('SWT-Bench')}, và trên nhiều dự án khác"),
          ("Một model, hai dự án; nhãn do AI đề xuất, người trong nhóm duyệt", "Chạy lại với model khác; hai người ngoài nhóm mã hoá mù, đo κ trước khi thống nhất"),
-         ("Bộ phận: mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ", "Chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu; đo thời gian review")]
+         ("Bộ phận: mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ", "Chạy chế độ cảnh báo trên một module của công ty khi có thoả thuận dữ liệu; đo thời gian review")]
     h, gap = 0.98, 0.1
     s1_, s2_ = (min(vua([P(x[k])], w - 2 * LE, h - 2 * LE_D, 14.5, 12) for x in o) for k, w in ((0, w1), (1, w2)))
     for i, (a, b_) in enumerate(o):
@@ -1647,7 +1647,7 @@ def ke_hoach(prs, phan, ws, n, D):
         the(s, X0, y, w1, h, [P(a)], s1_, anchor=MSO_ANCHOR.MIDDLE, ten=f"Giới hạn {i + 1}")
         khoi(s, X0 + w1 + 0.06, y + h / 2 - 0.15, 0.33, 0.3, RED, MSO_SHAPE.RIGHT_ARROW, ten=f"Mũi tên {i + 1}")
         the(s, X1 - w2, y, w2, h, [P(b_)], s2_, "hong", MSO_ANCHOR.MIDDLE, ten=f"Việc {i + 1}")
-    chan(s, "KC: test chạy đạt và diệt hết mutant mà test của lập trình viên diệt được. Chưa có số đo hiệu quả trên dự án thật của bộ phận.", 6.56, 0.28)
+    chan(s, "KC: test chạy đạt và diệt hết mutant mà test của lập trình viên diệt được. Chưa có số đo hiệu quả trên dự án của công ty.", 6.56, 0.28)
     return s, [s1_, s2_]
 
 
@@ -1995,7 +1995,7 @@ def cai_tien_bang(prs, D, ten):
     s = slide_moi(prs, "1_Section Header", ten, "Phụ lục")
     rows = [
         ("Cải tiến", "Đã làm", "Thí nghiệm kiểm", "Kết quả"),
-        ("Nhánh B: agent thấy code và chạy được test (bài gốc [14] chỉ có view che code)", f"Dựng view đầy đủ cho {d['n_e1']} instance; thêm nhánh thấy code "
+        (f"Nhánh B: agent thấy code và chạy được test (bài gốc {so_tl('Benchmarking LLM Agents for Behaviorally')} chỉ có view che code)", f"Dựng view đầy đủ cho {d['n_e1']} instance; thêm nhánh thấy code "
          "nhưng không chạy được test", "E1: A so với B, hai lượt (RQ2)", f"Pass {d['pass1_a']} → {d['pass1_b']}, {d['pass2_a']} → {d['pass2_b']}; "
          "KC cũng tăng ở cả hai lượt, chưa chắc chắn"),
         ("Chỉ dẫn “kịch bản là chuẩn, code có thể sai”", "Đổi đúng hai câu trong prompt", f"{d['n_y1']} cặp trên code có lỗi cài (RQ2)",
@@ -2019,9 +2019,9 @@ def phu_luc(prs, D):
     """Slide tra cứu sau lời cảm ơn. -> [(tên section, slide, (thư mục, slide gốc) hoặc None)]."""
     ra = []
     tl = json.loads((HERE / "tai_lieu.json").read_text(encoding="utf-8"))
-    nhom, moi = [], TL_MOI
-    for i in range(0, len(tl), moi):
-        nhom.append(tl[i:i + moi])
+    k = -(-len(tl) // TL_MOI)  # chia đều cho k trang để trang cuối không trống
+    moc = [round(len(tl) * i / k) for i in range(k + 1)]
+    nhom = [tl[a:b] for a, b in zip(moc, moc[1:])]
     for i, g in enumerate(nhom, 1):
         s = slide_moi(prs, "1_Section Header", f"Tài liệu tham khảo ({i}/{len(nhom)})")
         bang(s, [[[(a or " ", {"b": True})], [(b_, {})], [(v, {"c": RED})]] for a, b_, v in g], X0, 0.85, X1 - X0, 5.95, [0.55, 7.0, 1.45],

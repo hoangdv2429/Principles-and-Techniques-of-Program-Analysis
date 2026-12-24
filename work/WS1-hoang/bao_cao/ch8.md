@@ -56,7 +56,7 @@
 
 ## 8.3. Giới hạn chính
 
-- Chỉ hai dự án mã nguồn mở (python-docx, algorand-sdk) của một benchmark và một model; đặc tả và mã thật của bộ phận thuộc NDA nên không chạy trên module thật.
+- Chỉ hai dự án mã nguồn mở (python-docx, algorand-sdk) của một benchmark và một model; đặc tả và mã của công ty thuộc thoả thuận bảo mật (NDA) nên nhóm không làm thí nghiệm trên dự án của công ty.
 - KC tăng ở RQ2 chưa đạt ngưỡng ở từng lượt; số gộp là phân tích phụ.
 - Nhãn nguyên nhân và nhãn chép lỗi do AI đề xuất, người duyệt; nhãn chép lỗi chỉ một người duyệt.
 - Lượt xác nhận đo hiệu của cả quy trình cổng, sửa và phản hồi, không tách được từng cổng. Giao thức không có đối chứng cùng ngân sách; phép so với hai lần sinh là sau khi xem số. Cảnh báo cổng 4 chưa có nhãn nghiệp vụ, nên chưa biết tỷ lệ cảnh báo sai theo hợp đồng kịch bản.
@@ -73,20 +73,20 @@ Chi tiết threats to validity ở chương 7.
 - **Lưu test theo phiên bản cho cổng 3.** Giữ ảnh chụp (snapshot) test qua từng phiên bản để phát hiện assertion bị chỉnh theo code giữa hai phiên bản, rồi đưa cho người review.
 - **Giảm chi phí token.** Dùng lại fixture và bộ test đã lưu, để agent chỉ sửa hoặc thêm phần cần thay vì sinh lại toàn bộ. Lấy số token của lượt xác nhận làm mốc so sánh, và kiểm rằng khả năng bắt lỗi không giảm.
 - **Đo khả năng bắt của luật UTQ-01 trên feature khác.** Đo lại trên 109 ca đặc tả sinh lại của đúng hai feature đã dùng khi chọn luật (20/12), luật bắt 108/109 ca. Trên feature khác thì chưa đo được: 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
-- **Thử trên module thật của bộ phận** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
+- **Thử trên một module của công ty** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
 
 ## 8.5. Đóng góp đã chuyển cho bộ phận và biên bản ghi nhận
 
 Đề tài làm trên công cụ BA tạo sinh đang được bộ phận phát triển. Vì tài liệu và mã của bộ phận thuộc NDA, mọi lượt chạy dùng repo mã nguồn mở. Nhóm đã chuyển cho bộ phận ba thứ:
 
-- **Luật gợi ý UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ.** UTQ-01 đã có mã trên nhánh của công cụ; cổng 2–4 mới có bản đặc tả và vị trí đề xuất. Nhóm gửi cả hai trong một PR để bộ phận xem xét; chủ repo công cụ quyết định có gộp hay không. UTQ-01 chỉ gợi ý, không chặn (mục 6.1.6).
+- **Luật gợi ý UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ.** UTQ-01 đã có mã trong công cụ; cổng 2–4 mới có bản đặc tả và vị trí đề xuất. Nhóm gửi cả hai trong một PR; chủ repo công cụ gộp phần dùng được ngày 24/12/2026 (mục 8.5). UTQ-01 chỉ gợi ý, không chặn (mục 6.1.6).
 - **Công cụ dòng lệnh của bộ kiểm chứng (CLI v0.3).** Công cụ gom kết quả cổng 2 và cổng 4 thành báo cáo Markdown. Một người phát triển công cụ của bộ phận đã tự chạy lại bản ngoại tuyến trên dữ liệu của lượt xác nhận và ra đúng số cảnh báo: 2/38 ở cổng 2, 15/38 ở cổng 4.
 - **Ý kiến ban đầu của người phát triển công cụ ở bộ phận:** L1–L4 = 5, 5, 4, 5, do một người chấm (mục 6.4).
 
 **Biên bản ghi nhận.** Ngày 18/12/2026, trưởng bộ phận ký biên bản xác nhận bốn điều. Một, công cụ là sản phẩm đang được bộ phận phát triển và bộ phận đồng ý cho nhóm thử nghiệm cho mục đích nghiên cứu. Hai, nhóm chỉ dùng repo mã nguồn mở công khai, không dùng tài liệu hay mã của bộ phận và khách hàng. Ba, bộ phận đã xem các kết quả chính của nhóm, trong đó có kết quả lượt xác nhận cổng 2 và cổng 4 (mục 6.2). Bốn, bộ phận đồng ý góp ý và đánh giá kết quả lượt xác nhận bộ kiểm chứng.
 
-Về khả năng áp dụng, bộ phận chọn mức cao nhất trong bốn mức của biên bản, "đã hoặc đang áp dụng vào quy trình", tính từ ngày 15/12/2026, khi kết quả của bộ kiểm chứng được ghi vào repo công cụ. Biên bản ghi rõ phạm vi của mức này: cổng 1 đã có mã trong công cụ, ở mức gợi ý cho người review; cổng 2, 3 và 4 mới có đặc tả và đề xuất vị trí trong quy trình, kèm kết quả thực nghiệm của cổng 2 và cổng 4. Các thay đổi này nằm trong một PR của repo công cụ; tới ngày 18/12/2026, chủ repo chưa gộp PR này.
+Về khả năng áp dụng, bộ phận chọn mức cao nhất trong bốn mức của biên bản, "đã hoặc đang áp dụng vào quy trình", tính từ ngày 15/12/2026, khi kết quả của bộ kiểm chứng được ghi vào repo công cụ. Biên bản ghi rõ phạm vi của mức này: cổng 1 đã có mã trong công cụ, ở mức gợi ý cho người review; cổng 2, 3 và 4 mới có đặc tả và đề xuất vị trí trong quy trình, kèm kết quả thực nghiệm của cổng 2 và cổng 4. Các thay đổi này nằm trong một PR của repo công cụ. Lúc ký biên bản, PR chưa được gộp; ngày 24/12/2026, chủ repo gộp phần dùng được của PR vào nhánh chính.
 
 Bộ phận đồng ý để nhóm công bố số liệu tổng hợp trong báo cáo và bản arXiv, với điều kiện chỉ gọi là "công ty" và "bộ phận", không nêu tên công ty, công cụ, dự án hay khách hàng. Bản gốc có tên đơn vị và chữ ký, nên được nộp riêng cho giảng viên, không đưa vào repo công bố hay bản arXiv.
 
-Biên bản xác nhận quá trình làm, phạm vi, và mức áp dụng do bộ phận tự đánh giá. Nó không phải số đo hiệu quả trên dự án thật của bộ phận: thời gian review và số cảnh báo đúng trên một module thật vẫn là hướng phát triển (mục 8.4).
+Biên bản xác nhận quá trình làm, phạm vi, và mức áp dụng do bộ phận tự đánh giá. Nó không phải số đo hiệu quả trên dự án của công ty: thời gian review và số cảnh báo đúng trên một module của công ty vẫn là hướng phát triển (mục 8.4).

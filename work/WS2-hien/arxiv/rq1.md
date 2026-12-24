@@ -20,7 +20,7 @@ A+ keeps the implementation-hidden A task and adds UT specifications generated f
 | Pilot (13) | A run 1 / run 2 | 7/13 = 53.8% / 8/13 = 61.5% | 3/13 = 23.1% / 5/13 = 38.5% |
 | Pilot (13) | **A+** | **7/13 = 53.8%** | **3/13 = 23.1%** |
 
-A+ has 14 classified failing runs (pilot 6, sample run 1: 8; the 11 failing runs of sample run 2 are not yet classified), all at binding, none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions `context` or `getRequestUrl()`, and 296/415 (71.3%) repeat Examples. On the two `*_paths` features, UT cases check returned content rather than URL paths. Adding UT specifications leaves 14/14 classified failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
+A+ has 14 classified failing runs (pilot 6, sample run 1: 8; the 11 of sample run 2, classified later and not counted in the 73, also fail at binding), all at binding, none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions `context` or `getRequestUrl()`, and 296/415 (71.3%) repeat Examples. On the two `*_paths` features, UT cases check returned content rather than URL paths. Adding UT specifications leaves 14/14 classified failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
 
 ### Answer to RQ1
 

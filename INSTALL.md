@@ -1,6 +1,6 @@
 # Cài đặt bộ kiểm chứng V1.0
 
-Người viết: Ngô Văn Tấn Lưu · 18/12/2026, sửa 19/12 và 20/12/2026 (Đỗ Việt Hoàng bổ sung phần cứng, hai chế độ vận hành, kết quả thử trên Linux) · Cho mã trong `Code/` (Trần Tuấn Việt). Cách dùng, ba kịch bản và cách đọc kết quả: [`USAGE.md`](USAGE.md).
+Người viết: Ngô Văn Tấn Lưu · 18/12/2026, sửa 19/12 và 20/12/2026 (Đỗ Việt Hoàng bổ sung phần cứng, hai chế độ vận hành, kết quả thử trên Linux), 23/12/2026 (thêm biên bản dựng Docker) · Cho mã trong `Code/` (Trần Tuấn Việt). Cách dùng, ba kịch bản và cách đọc kết quả: [`USAGE.md`](USAGE.md).
 
 Có hai cách cài: môi trường ảo Python (venv) hoặc Docker. Cả hai không cần mạng sau khi cài xong, không gọi model.
 
@@ -19,7 +19,7 @@ Có hai cách cài: môi trường ảo Python (venv) hoặc Docker. Cả hai kh
 | Mạng | chỉ khi tải repo và cài thư viện | |
 | Tài khoản AI, khoá API | **không cần** | Xem mục "Hai chế độ vận hành" |
 
-Thời gian đo được trên máy Intel Core i5-11400 (Linux): bộ 52 test khoảng 20 giây, ba kịch bản mẫu khoảng 2 giây.
+Thời gian đo được trên máy Intel Core i5-11400 (Linux): bộ 58 test khoảng 20 giây, ba kịch bản mẫu khoảng 2 giây.
 
 Thư viện Python được khoá phiên bản trong `Code/requirements.txt` (Behave 1.3.3 và các thư viện đi kèm).
 
@@ -58,7 +58,7 @@ python -m pip install -r Code\requirements.txt
 
 ```sh
 cd Code
-python -B -m unittest test_gates test_behave_adapter    # kỳ vọng: Ran 52 tests ... OK (có thể thêm skipped=1 nếu máy không có Git)
+python -B -m unittest test_gates test_behave_adapter    # kỳ vọng: Ran 58 tests ... OK (có thể thêm skipped=1 nếu máy không có Git)
 python -B run_demo.py --out /tmp/v1-demo                 # kỳ vọng: 3 kịch bản đều PASS, mã thoát 0
 cd ..
 ```
@@ -165,6 +165,13 @@ Hoàng (Claude Code trên máy chính) thử ngày 20/12/2026 trên Linux x86-64
 |---|---|---|
 | venv | Python 3.10.18 và 3.12.11 | 52 test OK; `run_demo.py` 3/3 PASS; các lệnh chạy kịch bản thường, `--plan`, `--receipt` và kiểm tĩnh trong `USAGE.md` đều chạy xong, lượt nhập lại biên bản ra cùng kết quả |
 | Chạy lại từ kết quả đã lưu | Python 3.8 cho bảng số | `make_tables.sh`: 26 bước đạt, 0 bước lỗi |
+
+Hoàng (Claude Code trên máy chính) thử ngày 23/12/2026 trên cùng máy, từ bản clone mới có bản sửa #182. Từ bản này bộ test có 58 ca, các dòng trên ghi số của bản trước:
+
+| Cách | Môi trường | Kết quả |
+|---|---|---|
+| Docker | `docker build --no-cache --pull`, đúng lệnh cách 2, không chỉnh gì | Dựng xong; `run_demo.py` 3/3 PASS; 58 test OK, 1 test bỏ qua; một đầu vào mới (Scenario Outline đứng trước Scenario thường) chạy đúng. Log: [`bien-ban-docker/`](work/WS1-hoang/bien-ban-docker/) |
+| venv | Python 3.10 | 58 test OK; `run_demo.py` 3/3 PASS |
 
 Chưa thử: Windows.
 

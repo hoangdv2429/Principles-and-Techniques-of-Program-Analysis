@@ -9,7 +9,7 @@
 - **Khâu hỏng:** 72/73 lượt trượt ở khâu nối API/framework (*mô tả*; báo cáo mục 5.1).
 - **Chạy đạt chưa đủ:** ở E1, chỉ 54–58% test chạy đạt diệt hết mutant mà test nhà phát triển diệt được (*mô tả*; mục 5.3).
 - **Bộ kiểm chứng:** trên 38 cặp chưa dùng, test bắt hết lỗi ngoài mẫu tăng 15 → 24 (p = 0,0156, *theo giao thức*), token tăng khoảng 63% (mục 6.2).
-- **Công cụ V1.0:** kiểm cổng 2 và 4 cho Python/Behave, 52 test, ba kịch bản mẫu ([`Code/`](../Code/), [`USAGE.md`](../USAGE.md)).
+- **Công cụ V1.0:** kiểm cổng 2 và 4 cho Python/Behave, 58 test, ba kịch bản mẫu ([`Code/`](../Code/), [`USAGE.md`](../USAGE.md)).
 - **Dữ liệu:** test đã sinh, kết quả chấm mutation, 415 ca UT gán nhãn, giao thức và script tái lập mọi bảng ([`REPRODUCE.md`](../REPRODUCE.md), [`Experiments/`](../Experiments/)).
 - **Quan hệ với bộ phận:** quy trình AS-IS, TO-BE, phiếu đánh giá, biên bản ký 18/12/2026 ([`Industrial_Evaluation/`](../Industrial_Evaluation/), [`Confirmation/`](../Confirmation/)).
 
@@ -17,7 +17,7 @@
 
 **Khoa học**
 
-- Một model (`gpt-6.1-sol`), hai dự án mã nguồn mở; chưa có dữ liệu module thật.
+- Một model (`gpt-6.1-sol`), hai dự án mã nguồn mở; chưa có dữ liệu từ dự án của công ty.
 - Lượt xác nhận gộp cả quy trình (cổng 2–4, phản hồi, sửa), gồm sandbox trả lỗi (cũng lộ hành vi code); chưa tách từng cổng, thiếu nhánh “không UT nhưng có cổng” và đối chứng cùng ngân sách token (nhánh qua cổng tốn token hơn khoảng 63%).
 - Cảnh báo cổng 4 và UTQ-01 chưa đủ nhãn trên dữ liệu mới. UTQ-01 được chọn sau khi xem nhãn; 50 ca ngoài mẫu (17/12) không có ca không kiểm được; đo lại 109 ca sinh lại bắt 108/109, nhưng chỉ trên hai feature đã dùng khi chọn luật (mục 6.1.8).
 - Phỏng vấn một buổi, hai người; phiếu đánh giá chỉ một người trả lời, và người này cũng phát triển công cụ; hiểu biết nội bộ do trưởng nhóm cung cấp, nên không phải xác nhận độc lập.
@@ -26,7 +26,7 @@
 **Kỹ thuật**
 
 - V1.0 chạy thật với Python/Behave; Java/Cucumber mới kiểm tĩnh; người dùng tự cung cấp mutant.
-- Cổng 1, cổng 3 vẫn cần người đọc; mã cổng 1 trong công cụ bộ phận mới ở mức gợi ý, chưa gộp nhánh chính.
+- Cổng 1, cổng 3 vẫn cần người đọc; mã cổng 1 đã vào nhánh chính của công cụ ở bộ phận (24/12) nhưng mới ở mức gợi ý.
 - Chưa có một lệnh cho cả chuỗi cổng, cấu hình ngưỡng, xử lý ngoại lệ, người ngoài nhóm chạy thử hay mốc hiện trạng định lượng tại bộ phận.
 
 ## 3. Câu hỏi nghiên cứu và đóng góp mới dự kiến
@@ -37,7 +37,7 @@
 | **NQ2.** Kết quả chính có giữ khi đổi model, thêm dự án? | Bằng chứng độ tổng quát | Cao |
 | **NQ3.** Cảnh báo cổng 4 đúng bao nhiêu theo hợp đồng nghiệp vụ? | Bộ cảnh báo có nhãn | Vừa |
 | **NQ4.** UTQ-01 bắt được bao nhiêu ca UT không kiểm được trên feature mới? | Căn cứ giữ cổng 1 gợi ý hay chuyển chặn | Vừa |
-| **NQ5.** Trên module thật, bộ kiểm chứng có giảm thời gian review? | Nghiên cứu trường hợp doanh nghiệp | Cao, chờ thoả thuận dữ liệu |
+| **NQ5.** Trên module của công ty, bộ kiểm chứng có giảm thời gian review? | Nghiên cứu trường hợp doanh nghiệp | Cao, chờ thoả thuận dữ liệu |
 
 ## 4. Phương án hoàn thiện công cụ và mở rộng triển khai tại doanh nghiệp
 

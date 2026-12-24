@@ -19,7 +19,7 @@ Giữ nguyên chuỗi tài liệu và hai vòng review; chèn bộ kiểm chứn
 
 | Cổng | Kiểm gì | Mức | Kết quả đi đâu | Tình trạng tại bộ phận (theo biên bản ký 18/12) |
 |---|---|---|---|---|
-| 1 | Đặc tả UT: ca nào không kiểm được điều kịch bản đòi (luật UTQ-01) | **gợi ý** cho người review | vòng review tài liệu | **có mã trong công cụ**, ở mức gợi ý; PR ở repo công cụ chưa gộp tới 18/12 |
+| 1 | Đặc tả UT: ca nào không kiểm được điều kịch bản đòi (luật UTQ-01) | **gợi ý** cho người review | vòng review tài liệu | **có mã trong công cụ**, ở mức gợi ý; chủ repo công cụ gộp vào nhánh chính ngày 24/12 |
 | 2 | Test có nối đúng framework và API | cảnh báo | vòng review UT code | đặc tả và đề xuất vị trí; có kết quả thực nghiệm |
 | 3 | Assertion có bị chỉnh theo code | cảnh báo | vòng review UT code | đặc tả và đề xuất vị trí |
 | 4 | Test đạt có bắt được lỗi (mutant sống) | cảnh báo | vòng review UT code | đặc tả và đề xuất vị trí; có kết quả thực nghiệm |

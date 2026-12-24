@@ -68,7 +68,7 @@ Trạng thái: ở nhánh `ws1-hoang-slide-soat-rq`, chờ Hoàng xem, chưa g�
 - Nhánh "thấy code, không chạy được test" mới có 45 instance của một dự án, một lượt; ô "che code mà chạy được" chưa đo.
 - 55 là số test đạt mà sót lỗi, không phải số ca agent cố ý né. Chữ "né lỗi" dựa trên chú thích của agent trong một số test; 19 nhãn trong `../../ne-loi/binh_luan.csv` do AI đề xuất, **Hoàng chưa duyệt**, nên slide không ghi số 19 hay tỷ lệ của nhóm này.
 - Phép so "sinh hai lần" làm sau khi xem số và chỉ thử hai lần sinh.
-- 11 lượt trượt của A+ lượt 2 chưa phân loại.
+- 11 lượt trượt của A+ lượt 2 chưa phân loại (đã phân loại ngày 23/12, slide 15 ghi lại).
 - Bài báo và báo cáo chưa có số 55 → 15.
 
 ## Nối tiếp từ M2 (tối 20/12/2026)

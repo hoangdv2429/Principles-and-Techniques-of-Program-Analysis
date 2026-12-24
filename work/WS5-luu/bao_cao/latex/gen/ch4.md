@@ -12,7 +12,7 @@ Nhóm dùng hai project: **python-docx** (Python, behave) và **algorand-sdk** (
 
 ## Nhánh và thí nghiệm
 
-Mỗi thí nghiệm chỉ đổi một biến so với nhánh đối chứng. Biến được thao tác là thứ agent được thấy hoặc được dặn.
+Mỗi thí nghiệm đổi một **điều kiện** so với nhánh đối chứng. Một điều kiện có thể gồm nhiều yếu tố: ở E1 là thấy code và chạy được test; ở lượt xác nhận là hai cổng, phản hồi và bước sửa.
 
 Table: Các nhánh so sánh trong các thí nghiệm.
 
@@ -35,7 +35,7 @@ Table: Các thí nghiệm, cỡ mẫu và loại bằng chứng.
 | Thí nghiệm chỉ dẫn "kịch bản là chuẩn" | E2p so với E2o | 320 cặp instance–mutant, ba đợt | theo giao thức khoá trước khi chạy | *theo giao thức* |
 | Lượt xác nhận | gates so với control | 38 cặp (python-docx 20, algorand-sdk 18), 13 file feature; 40 chọn trước, 2 bị loại đối xứng | hàm băm SHA-256 cố định, chỉ instance chưa dùng | *theo giao thức* (giao thức khoá trước khi chạy) |
 
-E1 là thí nghiệm nền: phần lớn câu trả lời RQ1–RQ3 dựa trên nó. Các thí nghiệm sau đều thêm một biến vào E1. Lượt lặp (lượt 2 của E1 và lượt 2 của A+ trên 45 instance) dùng để đo mức dao động (mục 4.6), không phải để tăng cỡ mẫu.
+E1 là thí nghiệm nền: phần lớn câu trả lời RQ1–RQ3 dựa trên nó. Các thí nghiệm sau đều thêm một điều kiện vào E1. Lượt lặp (lượt 2 của E1 và lượt 2 của A+ trên 45 instance) dùng để đo mức dao động (mục 4.6), không phải để tăng cỡ mẫu.
 
 ## Agent và cấu hình
 
@@ -94,7 +94,7 @@ Hệ quả: không đọc chênh lệch giữa hai nhánh ở từng instance t�
 
 ## Ma trận đo hai tầng
 
-Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có đánh giá của người phát triển công cụ trên kết quả benchmark công khai (đánh giá của bộ phận). Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA.
+Đo ở hai tầng. **Tầng benchmark** dùng dữ liệu công khai, chạy lại được. **Tầng bộ phận** chỉ có ý kiến ban đầu của một người phát triển công cụ, cũng là người chấm phiếu duy nhất, trên kết quả benchmark công khai. Nhóm không làm thí nghiệm trên dự án của công ty, vì tài liệu và mã thuộc thoả thuận bảo mật (NDA).
 
 Table: Ma trận đo hai tầng.
 
@@ -108,7 +108,7 @@ Table: Ma trận đo hai tầng.
 | Mức dao động | benchmark | RQ2, RQ4 | hai lượt E1, hai lượt A+ trên 45 instance | đếm, kappa, McNemar; mô tả |
 | KC_ngoài, cảnh báo cổng | benchmark, dữ liệu chưa dùng | RQ3, RQ4 | lượt xác nhận (38 cặp chưa dùng) | hoán dấu theo cụm, bootstrap cụm |
 | Chi phí | benchmark | RQ4 | nhật ký vận hành các lượt chạy và lượt xác nhận | mô tả |
-| Đánh giá áp dụng | bộ phận | RQ4 | đánh giá của bộ phận (phiếu P1) | mô tả; 1 người đánh giá, không khái quát |
+| Đánh giá áp dụng | bộ phận | RQ4 | ý kiến ban đầu (phiếu P1) | mô tả; 1 người chấm, cũng là người phát triển công cụ; không khái quát |
 
 ## Tái lập
 

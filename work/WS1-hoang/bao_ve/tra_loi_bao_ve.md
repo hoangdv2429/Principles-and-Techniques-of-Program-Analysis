@@ -62,7 +62,7 @@ Vậy trên mẫu này, chỉ sinh thêm một lần không bù được phần 
 
 Cả hai phép đo dùng bản viết lại của luật, không phải mã của công cụ.
 
-**Căn cứ.** `work/WS3-thuyanh/utq01/utq01_doi_chieu.md`; `work/WS3-thuyanh/utq01/ngoai_mau/ket_qua.md` (#138); `work/WS3-thuyanh/utq01/paths_109/ket_qua.md` (#166); `work/WS1-hoang/cong1-cong-cu/README.md`; spec 45 mục 6 (PR #84 trên repo công cụ, đang chờ review).
+**Căn cứ.** `work/WS3-thuyanh/utq01/utq01_doi_chieu.md`; `work/WS3-thuyanh/utq01/ngoai_mau/ket_qua.md` (#138); `work/WS3-thuyanh/utq01/paths_109/ket_qua.md` (#166); `work/WS1-hoang/cong1-cong-cu/README.md`; spec 45 mục 6 (PR #84 trên repo công cụ, chủ repo gộp phần dùng được ngày 24/12).
 
 ## Câu 7. Ai trong nhóm chạy lại BG-09 được mà không cần máy chính của Hoàng?
 
@@ -99,12 +99,12 @@ Chấm mutation vẫn phụ thuộc một máy; dựng môi trường chấm tr�
 
 ## Câu 10 (nhóm tự thêm). Hướng TT: đóng góp thực tế tại công ty là gì, có xác nhận không?
 
-**Trả lời.** Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA. Những gì nhóm đã chuyển cho bộ phận:
-- **Luật UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ**, viết thành spec và mã luật trên nhánh của công cụ, gửi PR để bộ phận xem xét. Chủ repo công cụ quyết định gộp.
+**Trả lời.** Nhóm không làm thí nghiệm trên dự án của công ty, vì tài liệu và mã thuộc NDA. Những gì nhóm đã chuyển cho bộ phận:
+- **Luật UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ**, viết thành spec và mã luật, gửi PR cho repo công cụ. Chủ repo gộp phần dùng được ngày 24/12.
 - **CLI v0.3 của bộ kiểm chứng.** Người phát triển công cụ của bộ phận đã tự chạy lại và ra đúng số cảnh báo của lượt xác nhận.
 - **Đánh giá của người dùng bộ phận (BG-10):** L1–L4 = 5, 5, 4, 5; ý kiến M2 thành nguyên tắc "chặn khi đụng đặc tả hoặc nguồn chuẩn, còn lại cảnh báo" trong mục 8.2.
 - **Biên bản ghi nhận** do trưởng bộ phận ký (18/12/2026): xác nhận công cụ là sản phẩm của bộ phận, phạm vi thử nghiệm, bộ phận đã xem kết quả chính, bộ phận đồng ý góp ý và đánh giá lượt xác nhận, và chọn mức áp dụng cao nhất: "đã hoặc đang áp dụng vào quy trình", tính từ 15/12/2026. Nếu bị hỏi "áp dụng cái gì": cổng 1 đã có mã trong công cụ, ở mức gợi ý; cổng 2–4 mới có đặc tả và đề xuất vị trí, kèm kết quả cổng 2 và 4. Không nói cả bốn cổng đã chạy trong công cụ.
 
 **Căn cứ.** Chương 8 mục 8.5 (#119); `work/WS1-hoang/cong1-cong-cu/README.md`; `work/WS1-hoang/bg10/phieu_p1.md`, `thu_p1.md`; bản gốc biên bản (nộp kèm cho thầy, không ở repo).
 
-**Giới hạn.** Chưa có số đo hiệu quả trên dự án thật của bộ phận (thời gian review, cảnh báo đúng). PR vào repo công cụ chưa được gộp (tới 18/12), dù biên bản tính mức áp dụng từ 15/12. Đánh giá BG-10 chỉ có một người, cũng là người phát triển công cụ. Bước tiếp theo là chạy CLI ở chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu (mục 8.4).
+**Giới hạn.** Chưa có số đo hiệu quả trên dự án của công ty (thời gian review, cảnh báo đúng). Biên bản tính mức áp dụng từ 15/12, còn chủ repo công cụ tới 24/12 mới gộp PR. Đánh giá BG-10 chỉ có một người, cũng là người phát triển công cụ. Bước tiếp theo là chạy CLI ở chế độ cảnh báo trên một module của công ty khi có thoả thuận dữ liệu (mục 8.4).

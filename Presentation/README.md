@@ -6,7 +6,7 @@
 | Báo cáo tiến độ 2 (M2) | 25/11/2026 | [`Report_2/bao-cao-tien-do-2-1TT-25-11.pptx`](Report_2/bao-cao-tien-do-2-1TT-25-11.pptx) |
 | Bảo vệ | 26/12/2026 | [`Bao_ve/slide-bao-ve-1TT-26-12.pptx`](Bao_ve/slide-bao-ve-1TT-26-12.pptx), [PDF](Bao_ve/slide-bao-ve-1TT-26-12.pdf) |
 
-Tài liệu tham khảo [1]–[29] trích trong slide: xem [`Reference/`](../Reference/).
+Tài liệu tham khảo của slide bảo vệ, [1]–[46]: ở năm slide 30–34, tệp gốc xem [`Reference/`](../Reference/).
 
 ## Nguồn từng phần của M2 (25/11/2026)
 
@@ -20,6 +20,6 @@ Mỗi người trình bày phần mình. Slide viết bằng Beamer, dùng chung
 
 ## Slide bảo vệ (26/12/2026)
 
-- **Người làm:** cả nhóm; Hoàng ghép. Tên người trình bày ghi ở chân từng slide. Bản ngày 20/12/2026.
-- **Nội dung:** 53 slide, gồm 28 slide trình bày, 1 slide ẩn (slide 25, PDF không có), 4 slide tài liệu tham khảo, 20 slide phụ lục. Bài nối tiếp từ báo cáo tiến độ 2: slide 4 ghi kết luận nào đổi từ M2. Số trên slide lấy từ dữ liệu đã lưu trong repo bằng script.
+- **Người làm:** cả nhóm; Hoàng ghép. Tên người trình bày ghi ở chân từng slide. Bản ngày 24/12/2026.
+- **Nội dung:** 54 slide, gồm 28 slide trình bày, 1 slide ẩn (slide 25, PDF không có), 5 slide tài liệu tham khảo, 20 slide phụ lục. Bản này không kèm ghi chú người nói. Bài nối tiếp từ báo cáo tiến độ 2: slide 4 ghi kết luận nào đổi từ M2. Số trên slide lấy từ dữ liệu đã lưu trong repo bằng script.
 - **Phần dùng AI:** Claude Code viết script ghép và kiểm số, dàn trang, soạn nháp câu chữ; Hoàng duyệt.

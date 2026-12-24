@@ -79,7 +79,7 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 
 ### 2.3. Chạy công cụ V1.0 trên dự án mẫu (adapter Behave)
 
-Phiên bản V1.0 (mã nguồn chép mới trong [`Code/`](Code/), bổ sung adapter Behave thật, dự án mẫu nhỏ, 52 bài kiểm thử tự động và 3 kịch bản thường / biên / không kết luận được) đi kèm hướng dẫn cài đặt ([`INSTALL.md`](INSTALL.md)), [`Dockerfile`](Dockerfile) và hướng dẫn sử dụng ([`USAGE.md`](USAGE.md)) ở thư mục gốc. Bản CLI v0.3 tại [`work/WS6-viet/gates/`](work/WS6-viet/gates/) được giữ nguyên không sửa đổi.
+Phiên bản V1.0 (mã nguồn chép mới trong [`Code/`](Code/), bổ sung adapter Behave thật, dự án mẫu nhỏ, 58 bài kiểm thử tự động và 3 kịch bản thường / biên / không kết luận được) đi kèm hướng dẫn cài đặt ([`INSTALL.md`](INSTALL.md)), [`Dockerfile`](Dockerfile) và hướng dẫn sử dụng ([`USAGE.md`](USAGE.md)) ở thư mục gốc. Bản CLI v0.3 tại [`work/WS6-viet/gates/`](work/WS6-viet/gates/) được giữ nguyên không sửa đổi.
 
 ---
 

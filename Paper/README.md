@@ -1,6 +1,6 @@
 # Paper · Bài báo tiếng Anh (bản arXiv-ready, chưa nộp)
 
-- **Người ghép:** Đỗ Việt Hoàng (máy chính dựng). **Ngày:** 20/12/2026.
+- **Người ghép:** Đỗ Việt Hoàng (máy chính dựng). **Ngày:** 20/12/2026, dựng lại 24/12/2026.
 - **Tệp:**
   - `Manuscript.pdf`: bản nháp biên dịch từ `LaTeX/`, hai cột (IEEEtran, pdflatex).
   - `LaTeX/`: tự đủ để biên dịch, tải cả thư mục lên Overleaf và chọn pdfLaTeX được. Gồm:
@@ -39,12 +39,12 @@ python3 -I -B work/WS1-hoang/arxiv/latex.py --check   # sinh lại vào thư m�
 
 Mỗi người sửa phần `.md` của mình rồi mở PR như thường. Máy chính chạy lại `latex.py --pdf` sau khi gộp.
 
-## Trạng thái 20/12/2026
+## Trạng thái 24/12/2026
 
 | Mục | Tình trạng |
 |---|---|
-| Biên dịch | Đạt: 0 lỗi LaTeX, 38 tài liệu tham khảo, trích dẫn nào cũng có trong `refs.bib`, không dòng tràn lề, không tên công ty hay công cụ |
-| Độ dài | **12 trang, đúng giới hạn**, còn dư khoảng sáu dòng. Hoàng duyệt 20/12: chuyển bảng CRediT và khai báo AI sang `Supplementary/`. Conclusion bỏ câu tả lại biên bản, vì mục Department Confirmation đã có |
+| Biên dịch | Đạt: 0 lỗi LaTeX, 42 tài liệu tham khảo, trích dẫn nào cũng có trong `refs.bib`, không dòng tràn lề, không tên công ty hay công cụ |
+| Độ dài | **12 trang, đúng giới hạn**, còn dư khoảng năm dòng. Từ 24/12, danh mục ghi "et al." khi có trên sáu tác giả, theo kiểu IEEE. Hoàng duyệt 20/12: chuyển bảng CRediT và khai báo AI sang `Supplementary/`. Conclusion bỏ câu tả lại biên bản, vì mục Department Confirmation đã có |
 | Các phần | Đủ 11 phần. Kiến trúc công cụ của Việt và quan hệ với bài gốc của Thuỳ Anh đã ghép |
 | Mã nội bộ | Không còn trong PDF |
 | Danh mục tài liệu | `latex.py` bỏ 3 trường `note` viết tiếng Việt trong `refs.bib`. Hiền dịch sang tiếng Anh thì không phải bỏ |

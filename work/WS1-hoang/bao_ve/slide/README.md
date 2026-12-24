@@ -6,7 +6,7 @@
 
 ## Biên bản của bộ phận
 
-Biên bản đã ký ngày 18/12/2026, mọi ô ở mức cao nhất; `bien_ban.json` ghi theo bản ký. Slide 25 và 27 lấy nội dung từ tệp này. Slide 23, 25 và 27 nêu thực trạng trước (cổng 1 đang thử ở dạng gợi ý; chỉ cổng 1 có mã trong công cụ, PR chưa gộp; cổng 2–4 mới có đặc tả và đề xuất) rồi mới dẫn biên bản. Không viết cả bốn cổng đã áp dụng. Đổi nội dung thì sửa `bien_ban.json`, chạy `python ghep_slide.py`, rồi `python ghep_slide.py --chot`.
+Biên bản đã ký ngày 18/12/2026, mọi ô ở mức cao nhất; `bien_ban.json` ghi theo bản ký. Slide 25 và 27 lấy nội dung từ tệp này. Slide 23, 25 và 27 nêu thực trạng trước (cổng 1 đang thử ở dạng gợi ý; chỉ cổng 1 có mã trong công cụ, chủ repo gộp ngày 24/12; cổng 2–4 mới có đặc tả và đề xuất) rồi mới dẫn biên bản. Không viết cả bốn cổng đã áp dụng. Đổi nội dung thì sửa `bien_ban.json`, chạy `python ghep_slide.py`, rồi `python ghep_slide.py --chot`.
 
 ## Chuẩn: slide báo cáo tiến độ lần 1
 
@@ -83,7 +83,7 @@ python ghep_slide.py    # -> slide_bao_ve.pptx, nguon_da_doc.json
 
 ## Còn chờ
 
-- PR ở repo công cụ chưa gộp. Gộp rồi thì sửa câu tương ứng ở slide 23 (`THAY_CAU`, bài của Hào) và 27, và lời nói của hai slide đó.
+- PR ở repo công cụ: chủ repo gộp phần dùng được ngày 24/12; slide 23, 27 và lời nói của hai slide đó đã sửa theo.
 - Các câu trong `THAY_CAU` chờ chủ file sửa: Hào (`slides.md`, `loi_noi.md`), Thuỳ Anh (`slides.pptx`, `loi_noi.md`; PR #180 đã có đúng câu này).
 - Duy: các chỗ cần sửa đã gửi ở #54 ngày 20/12. Sửa xong thì ghép lại.
 - Bài gốc thứ ba, NameRTS, đã có trong danh mục báo cáo; slide 12, 50 và 51 chưa ghi số của bài này. Lưu dựng lại PDF báo cáo thì chạy lại `tai_lieu.py` rồi `ghep_slide.py`.
