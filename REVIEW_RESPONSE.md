@@ -59,7 +59,7 @@ Người lập: Nguyễn Thị Thu Hiền (WS2), 17/12/2026, Hiền duyệt bả
 | Nhận xét | Nội dung đã xử lý | Minh chứng hoặc commit | Trạng thái |
 |---|---|---|---|
 | Quyền xem kho và thông tin của đơn vị. | Kho chuyển sang riêng tư ngày 23/12, chỉ nhóm và giảng viên được mời. Câu chữ về kho ở `PLAN.md`, `EXTERNAL.md` và mục Data Availability của bài báo sửa theo. | `DECISIONS.md` 23/12; `Paper/Manuscript.pdf` | Xong phần của nhóm. Tên đơn vị còn trong lịch sử commit và dữ liệu gốc, nên kho không mở công khai trước khi làm sạch. |
-| PDF, Word và bài báo cũ hơn nguồn. | Dựng lại báo cáo (PDF và Word), slide và bài báo từ nguồn đã gộp, rồi xem lại từng trang. | `Report/`; `Presentation/Bao_ve/`; `Paper/` | Xong (24/12). |
+| PDF, Word và bài báo cũ hơn nguồn. | Dựng lại báo cáo (PDF và Word), slide và bài báo từ nguồn đã gộp, kiểm bằng script và xem lại các trang đã đổi. | `Report/`; `Presentation/Bao_ve/`; `Paper/` | Xong (24/12). |
 | Biên bản 18/12: áp dụng cái gì, ai dùng, từ ngày nào. | Có bản giải thích nửa trang: chỉ cổng 1 đang thử ở dạng gợi ý; cổng 2–4 mới là đặc tả và đề xuất. Bản ký gửi riêng giảng viên vì có tên thật. | `Industrial_Evaluation/pham_vi_bien_ban.md`; `Confirmation/README.md` | Xong bản giải thích. Chưa có số đo trên dự án thật. |
 | Thiếu ba bài gần đề tài. | Trích TestSuiteBench, RESTestBench, MutGen; nói rõ cổng 4 khác MutGen ở đâu; thu hẹp câu về tính mới. | `work/WS2-hien/bao_cao/ch2.md` mục 2.2, 2.3, 2.6 | Xong. |
 | Sáu tài liệu chỉ hiện tên và năm. | Thêm nơi công bố hoặc mã arXiv, đối chiếu tên bài với arXiv. | `Reference/references.bib` | Xong: không còn tài liệu nào thiếu nơi công bố hoặc mã arXiv. |

@@ -5,7 +5,7 @@ Hanoi University of Science and Technology
 
 ## Abstract
 
-Tests written by LLM agents often pass without catching faults. We therefore call a test reliable only if it catches the faults that the developers' own tests catch, not merely if it passes. On 180 scenarios from two Req2Test-Bench projects, 158 agent-written tests passed on correct code, but only 86 caught every seeded fault that the developers' own tests catch. Apart from Req2Test-Bench, the work we surveyed mostly scores requirement-derived tests by syntax, similarity or user perception; none scores unit-test (UT) specifications by the faults the resulting tests detect, together with the cost of checking those tests. We study this for a company department that develops a generative BA tool writing such specifications. Our approach runs each test on correct code and on ten seeded faults, then lets the agent repair it. In a confirmatory run on 38 held-out scenarios, with the protocol committed before generation, this raised the number of tests catching all remaining reference faults from 15 to 24 (exact p = 0.0156; 95% CI [+11.1, +36.8] percentage points), at about 63% more generation tokens. Generating twice and keeping the better test stayed at 15 (post hoc). Three further results show why checks are needed: 72 of 73 failing runs break at API or framework binding; showing the agent the implementation and letting it run tests raises the pass rate in two runs (158→173 and 159→171 of 180) without a significant per-run gain in fault detection; and UT specifications alone showed no difference beyond run-to-run variability. The gain belongs to the whole check-and-repair workflow and was measured with one model on two open-source projects. A tool developer at the department rated it favourably and reproduced the check reports offline.
+Tests written by LLM agents often pass without catching faults. We therefore call a test reliable only if it catches the faults that the developers' own tests catch, not merely if it passes. On 180 scenarios from two Req2Test-Bench projects, 158 agent-written tests passed on correct code, but only 86 caught every seeded fault that the developers' own tests catch. Recent benchmarks score specification-derived tests by killed mutants, but none we surveyed traces where such tests fail stage by stage or scores unit-test (UT) specifications by the faults the resulting tests detect, together with the cost of checking those tests. We study this for a company department that develops a generative BA tool writing such specifications. Our approach runs each test on correct code and on ten seeded faults, then lets the agent repair it. In a confirmatory run on 38 held-out scenarios, with the protocol committed before generation, this bundle as a whole raised the number of tests catching all remaining reference faults from 15 to 24 (exact p = 0.0156; 95% CI [+11.1, +36.8] percentage points), at about 63% more generation tokens. Generating twice and keeping the better test stayed at 15 (post hoc). Three further results show why checks are needed: 72 of 73 failing runs break at API or framework binding; showing the agent the implementation and letting it run tests raises the pass rate in two runs (158→173 and 159→171 of 180) without a significant per-run gain in fault detection; and UT specifications alone showed no difference beyond run-to-run variability. The gain was measured with one model on two open-source projects. The BA tool's primary developer gave a favourable preliminary opinion and reproduced the check reports offline.
 
 **Keywords:** test generation, LLM agents, requirements, unit-test specifications, mutation testing, verification gates
 
@@ -19,9 +19,9 @@ The study was conducted with a software development department at a company that
 
 **AS-IS.** Each document is reviewed by the BA lead, team lead (TL) and customer before the next step; UT code has its own review loop (DD developer, tester, TL, customer) [H]. No dedicated step checks UT specifications against acceptance criteria [B §4].
 
-**TO-BE.** Four verification gates sit between the UT specification and agent-written tests, and both review loops stay: G1 checks the specification, G2 binding to framework and API, G3 assertions adjusted to the code, and G4 whether passing tests detect faults. G1 reports to the document review loop and G2–G4 to the UT-code loop; this split is our reading of [B §5] and [H]. Gates run automatically and the TL reviews results [H]. P1 would *block* when a specification may be wrong and only *warn* when the source of truth is unaffected [B §8]. We keep G1 *advisory*: one in three of its rule's flags were false (51/153), and its catch rate on new data is unmeasured. G2–G4 warn. Adoption requires customer agreement [B §5].
+**TO-BE.** Four verification gates sit between the UT specification and agent-written tests, and both review loops stay: G1 checks the specification, G2 binding to framework and API, G3 assertions adjusted to the code, and G4 whether passing tests detect faults. G1 reports to the document review loop and G2–G4 to the UT-code loop; this split is our reading of [B §5] and [H]. Gates run automatically and the TL reviews results [H]. P1 would *block* when a specification may be wrong and only *warn* when the source of truth is unaffected [B §8]. We keep G1 *advisory*: its rule caught 102/107 untestable cases, but one in three flags were false (51/153), and its catch rate on other features is unmeasured. G2–G4 warn. Adoption requires customer agreement [B §5].
 
-**The main result in one sentence.** Tests written by an LLM agent often pass without catching faults; running them on correct code and on a few seeded faults, then letting the agent repair them, raised the share that catch all the remaining faults from 15/38 to 24/38, at about 63% more generation tokens. Figure 1 shows where tests are lost and where the two gates act.
+**The main result in one sentence.** Tests written by an LLM agent often pass without catching faults; running them on correct code and on a few seeded faults, then letting the agent repair them, together raised the share that catch all the remaining faults from 15/38 to 24/38, at about 63% more generation tokens. Figure 1 shows where tests are lost and where the two gates act.
 
 ![**Figure 1.** From a passing test to a test that detects faults. (a) First run, scenario-only input: 22 of 180 tests fail on correct code, all through wrong API or framework calls, and 72 pass but leave at least one reference fault undetected. (b) Confirmatory run on 38 held-out scenarios, both arms with UT specifications; the last column excludes the ten seeded faults used by Gate 4. A reference fault is a mutant killed by the developers' own test. The two panels come from different runs and should not be compared column by column.](../hinh1/hinh1_en.png)
 
@@ -38,44 +38,37 @@ Every result carries one of three evidence tags: *protocol-specified* (locked be
 
 #### Contributions
 
-| ID | Contribution | Primary Evidence (Evidence Type) |
-|---|---|---|
-| **C1** | Replicated evidence (two E1 runs) that seeing code and running tests, together, raise Pass@1, mainly at API/framework binding; the two factors are not separated (a preliminary no-execution arm, 45 `python-docx` instances, returns Pass@1 to target-hidden levels). | E1 Pass@1: 158→173, 159→171 of 180 ($p<0.001$); per-run KC@1: 86→94 ($p=0.096$), 90→99 ($p=0.064$) (*protocol-specified*); pooled KC +4.7 pp [0.6, 9.0] (*post-hoc*); no-execution arm Pass@1 84.4% vs. A 84.4% (*protocol-specified*, prelim.). |
-| **C2** | Benchmark labels mask the true failure stage (100% `assertion_failure`, yet 72/73 are API/framework binding errors), motivating a static check whose historical gain is a post-hoc ceiling. | 72/73 failures in E1 (2 runs) + A+ are binding/API errors (73/73 reviewer agreement; *descriptive*); `context.table` static repair ceiling (*post-hoc*). |
-| **C3** | On buggy code, a "scenario-is-truth" prompt raises seeded-fault detection without raising observed fault copying, trading off more clean-code failures. | M1: 245→280/320 (+10.9 pp, 95% CI [5.4, 16.6], $p=0.0007$; *protocol-specified*); clean-code failures 20→25/320; fault copying 0/320 in both arms (1 reviewer; *descriptive*). |
-| **C4** | Evaluation of a generative BA tool's UT specifications using KC and run-to-run variability, plus a four-gate verification design, of which Gates 2 and 4 were tested together on held-out pairs. | A+ vs. A (45 instances, 2 runs): no gain beyond run-to-run variability (*post-hoc*); confirmatory run (38 held-out pairs): `KC_outside` 15→24/38 (+9/38, $p=0.0156$; *protocol-specified*). |
-
-Three caveats apply: C1 does not claim per-run KC significance (pooling is post-hoc); C3 pairs M1 with clean-code failures and single-reviewer M2 labels; C4 evaluates bundled Gates 2+4 rather than isolated gates, and C1/C3 used one model (`gpt-6.1-sol`).
+**C1.** Replicated over two E1 runs, seeing code and running tests, together, raise Pass@1 (158→173, 159→171 of 180; $p<0.001$), mainly at API/framework binding; per-run KC@1 rises 86→94 ($p=0.096$) and 90→99 ($p=0.064$) (*protocol-specified*), pooled +4.7 pp [0.6, 9.0] (*post-hoc*). **C2.** Benchmark labels (100% `assertion_failure`) mask the true failure stage: 72/73 failures in E1 (2 runs) and A+ are API/framework binding errors (73/73 reviewer agreement; *descriptive*), motivating a static `context.table` check whose historical gain is a *post-hoc* ceiling. **C3.** On buggy code, a "scenario-is-truth" prompt raises seeded-fault detection (M1 245→280/320, +10.9 pp, 95% CI [5.4, 16.6], $p=0.0007$; *protocol-specified*) without raising observed fault copying (0/320 in both arms; *descriptive*). **C4.** UT specifications from a generative BA tool show no KC gain of A+ over A beyond run-to-run variability (45 instances, 2 runs; *post-hoc*); of our four-gate verification design, Gates 2 and 4, tested together on 38 held-out pairs, raise `KC_outside` from 15/38 to 24/38 (+9/38, $p=0.0156$; *protocol-specified*). Limits: C1 claims no per-run KC significance and does not separate the two factors (a preliminary no-execution arm on 45 `python-docx` instances returns Pass@1 to the target-hidden level, 84.4% vs. 84.4% for A; *protocol-specified*, prelim.); C3 trades off more clean-code failures (20→25/320) and rests on single-reviewer M2 labels; C4 tests Gates 2 and 4 bundled; C1 and C3 used one model.
 
 ## 2 Background and related work
 
 ### 2.1 Information available to test generators (RQ2)
 
-Liang et al. [1] classify 95 sources by goal, model-visible information, generation, and quality evidence: matching a reference implementation does not ensure a requirement-consistent oracle, and code-seeing generators may copy faults into oracles. Most unit-test studies show the implementation: Walczak et al. [2] find docstrings help adequacy more than full implementations, MuTAP [3] prompts with surviving mutants, and A3Test [4] adds assertion knowledge and signature checks—all assuming correct code. Huang et al. [5] compare five prompt styles over 11 models: correct code improves accuracy, coverage, and fault detection over faulty code. Zhao et al. [6] define misguided tests as passing on buggy but failing on fixed versions; across 318 Defects4J methods, buggy code raises them from 16.46 to 137.69.
+Liang et al. [1] classify 95 sources by goal, model-visible information, generation, and quality evidence: passing on a reference does not prove the oracle right, and code-seeing generators may copy faults. Most unit-test studies show the implementation: Walczak et al. [2] find docstrings help adequacy more than full implementations, MuTAP [3] and MutGen [4] feed mutation results into the prompt (MutGen iteratively), and A3Test [5] adds assertion knowledge and signature checks—all assuming correct code. Huang et al. [6] compare five prompt styles over 11 models: correct code improves accuracy, coverage, and fault detection over faulty code. Zhao et al. [7] define misguided tests as passing on buggy but failing on fixed versions; across 318 Defects4J methods, buggy code raises them from 16.46 to 137.69.
 
 **Gap.** Single-function studies; none measures implementation visibility for a repository agent with executable feedback and scenario expectations, including buggy code (RQ2).
 
 ### 2.2 Generating tests and expected outcomes from requirements (RQ1)
 
-Navarro and Ibarra [7] map 61 studies (2004–2024): free-text requirements, precision most reported, mutation score in only 6. CiRA [8] extracts conditions for minimal acceptance tests (71.8% of 578 handwritten tests); Alagarsamy et al. [9] fine-tune GPT-3.5 on requirements without evaluating mutant killing. In BDD, Binamungu and Maro [10] find quality measures lacking in 166 studies; Hassani et al. [11] find omissions, fabrication, and confused intentions in 60 LLM-generated Gherkin scenarios; Ferreira et al. [12] chain user stories → Gherkin → Cypress, 60% correct at first and 92% after small fixes. Milchevski et al. [13] generate system-level test specifications in automotive engineering. Req2Test-Bench [14] alone scores requirement-generated tests by fault detection (5,086 instances, 8 projects, best 82.8% pass, 33.8% kill-complete); DevEval [15] covers the full life cycle. Ma and Eisty [16] generate Java oracles from requirements for 10 Defects4J Lang bugs without source or examples; agreement exceeds system oracles but varies by bug and model (preliminary preprint).
+Navarro and Ibarra [8] map 61 studies (2004–2024): free-text requirements, precision most reported, mutation score in only 6. CiRA [9] extracts conditions for minimal acceptance tests (71.8% of 578 handwritten tests); Alagarsamy et al. [10] fine-tune GPT-3.5 on requirements without evaluating mutant killing. In BDD, Binamungu and Maro [11] find quality measures lacking in 166 studies; Hassani et al. [12] find omissions, fabrication, and confused intentions in 60 LLM-generated Gherkin scenarios; Ferreira et al. [13] chain user stories → Gherkin → Cypress, 60% correct at first and 92% after small fixes. Milchevski et al. [14] generate system-level test specifications in automotive engineering. Req2Test-Bench [15] scores requirement-generated tests by fault detection (5,086 instances, 8 projects, best 82.8% pass, 33.8% kill-complete), as do TestSuiteBench [16] (mutants tied to single requirements of 165 specifications; agents' suites score below 60%) and RESTestBench [17] (requirement-based mutants for REST API tests; refining against faulty code lowers effectiveness). DevEval [18] covers the full life cycle. Ma and Eisty [19] generate Java oracles from requirements for 10 Defects4J Lang bugs without source or examples; agreement exceeds system oracles but varies by bug and model (preliminary preprint).
 
-**Gap.** Apart from Req2Test-Bench, evaluation is syntactic, similarity-based, or perceptual, with coarse failure analysis [12]; none traces requirement-generated tests through generation → compilation → binding → execution → oracle (RQ1).
+**Gap.** Mutants already score specification-derived tests [15, 16, 17]; other evaluations are syntactic, similarity-based, or perceptual, with coarse failure analysis [13]. None we surveyed traces where such tests fail along generation → compilation → binding → execution → oracle (RQ1).
 
 ### 2.3 Measuring test quality (RQ3)
 
-Coverage does not show whether outcomes are checked. Schwartz et al. [17] run developer suites (≥80% statement coverage) on 163,919 mutants of 10 Java programs: killing varies by fault type, and hard-to-kill faults require strong oracles. Zhu et al. [18] find observability, especially direct method calls, predicts mutation score better than code metrics; Ba et al. [19] propose Metamorphic Coverage, more sensitive than line coverage and cheaper than mutation testing. Zhao et al. [20] replicate studies on >100,000 LLM tests on Defects4J: coverage and mutation score correlate with real-bug detection across models on correct code, weakly within a model, and not at all with faulty code. Papadakis et al. [21] survey >400 studies and give guidelines for controlled mutation experiments. REST-at [22] recovers requirement–test links with an LLM (F1 93–98% on an industrial corpus, 57–79% elsewhere); NameRTS [23] selects Python regression tests by linking identifiers to source elements, an idea we adapt as API F1 alongside Jaccard line coverage.
+Coverage does not show whether outcomes are checked. Schwartz et al. [20] run developer suites (≥80% statement coverage) on 163,919 mutants of 10 Java programs: killing varies by fault type, and hard-to-kill faults require strong oracles. Zhu et al. [21] find observability, especially direct method calls, predicts mutation score better than code metrics; Ba et al. [22] propose Metamorphic Coverage, more sensitive than line coverage and cheaper than mutation testing. Zhao et al. [23] replicate studies on >100,000 LLM tests on Defects4J: coverage and mutation score correlate with real-bug detection across models on correct code, weakly within a model, and not at all with faulty code. Papadakis et al. [24] survey >400 studies and give guidelines for controlled mutation experiments. NameRTS [25] selects Python regression tests by linking identifiers to source elements, an idea we adapt as API F1 alongside Jaccard line coverage.
 
 **Gap.** Unstudied for agent tests from requirement scenarios without implementation, including whether Pass and coverage predict KillComplete among passing tests (RQ3).
 
 ### 2.4 UT specifications and industrial deployment (RQ4)
 
-Milchevski et al. [13] compare specifications with historical documents and interview 10 engineers (30–40% subjective time savings); Ferreira et al. [12] match test cases to Gherkin manually; CiRA [8] counts tests kept in the handwritten suite. Industrial reports show LLMs improving real suites: TestGen-LLM [24] filters tests by measurable improvement; ACH [25] targets bug classes with mutants; TestPilot [26] and ChatUniTest [27] generate and repair unit tests; IntUT [28] adds test intentions. On oracles, Barr et al. [29] frame expected-versus-observed behaviour; Wang et al. [30] generate acceptance oracles from requirements in an industrial case study; Konstantinou et al. [31] find LLM oracles on 24 Java repositories mostly follow actual code and miss bugs; TOGA [32] uses method context; Bodicoat et al. [33] add the full class. All evaluate individual oracles; we evaluate whole-test KillComplete and fault copying. Runeson and Höst [34] provide the case-study framework.
+Milchevski et al. [14] compare specifications with historical documents and interview 10 engineers; Ferreira et al. [13] match test cases to Gherkin manually; CiRA [9] counts tests kept in the handwritten suite. In industry, TestGen-LLM [26] filters tests by measurable improvement; ACH [27] targets bug classes with mutants; TestPilot [28] and ChatUniTest [29] generate and repair unit tests; IntUT [30] adds test intentions. On oracles, Barr et al. [31] frame expected-versus-observed behaviour; Wang et al. [32] generate acceptance oracles from requirements in an industrial case study; Konstantinou et al. [33] find LLM oracles on 24 Java repositories mostly follow actual code and miss bugs; TOGA [34] uses method context; Bodicoat et al. [35] add the full class. All evaluate individual oracles; we evaluate whole-test KillComplete and fault copying. Closest to our gates, ReqTestAgent [36] repairs requirement-derived tests on a reference solution, feeds back surviving mutants, and scores held-out ones; on 25 function-level tasks the full loop gains only 0.023 over run-and-repair at 4.59 times the model time. On contest problems with equal budgets, regeneration beats mutation-guided evolution [37]. Runeson and Höst [38] provide the case-study framework.
 
-**Gap.** Existing work uses similarity, LLM scores, perception, or coverage and Pass; none scores UT specifications as tests by mutants killed by original tests, measures verification-gate cost, or asks the department's tool developer about applicability (RQ4).
+**Gap.** Existing work mostly uses similarity, LLM scores, perception, or coverage and Pass; none scores UT specifications as tests by mutants killed by original tests, or measures both gain and cost of verification gates on repository-level BDD tests with the tool developer's view on applicability (RQ4).
 
 ### 2.5 Positioning and literature search limits
 
-Closest are Req2Test-Bench [14], Konstantinou et al. [31], TestGen-LLM [24], ACH [25], and SWT-Bench [35]; we keep scenarios as ground truth, separate failure stages, measure fault copying and gate cost, and include the department's tool developer assessment, within two projects and one evaluator—not an enterprise deployment. The review added 12 papers (7 required, 3 gap-selected, 2 screened from six arXiv queries on 10 December 2026 yielding 1,046 records → 527 unique → 222 title-screened → 149 abstract-screened → 20 candidates → 10 published → 2 selected). Criteria were fixed beforehand; only arXiv and Crossref were accessible (no Scopus, IEEE Xplore, or ACM). One additional preprint [16] is cited outside the 12.
+Closest are the three mutant-scored benchmarks above, Konstantinou et al. [33], TestGen-LLM [26], ACH [27], and SWT-Bench [39]. We add stage-by-stage failure tracing, scoring of UT specifications by the faults their tests catch, gate cost, and fault copying with scenarios as ground truth, on two projects—not an enterprise deployment. Unlike MutGen, Gate 4 checks tests written from scenarios without the implementation against ten fixed mutants from an existing pool (the benchmark's developer-killed mutants; a supplied list in our runner) and warns if any survives; the confirmatory run allowed one repair from the surviving mutants' diffs and scored only unsampled mutants. The review added 12 papers (7 required, 3 gap-selected, 2 screened from six arXiv queries on 10 December 2026: 1,046 records, 527 unique, 20 candidates, 10 published). Criteria were fixed beforehand; only arXiv and Crossref were accessible (no Scopus, IEEE Xplore, or ACM). Cited outside the 12: Ma and Eisty [19], three works added after review [16, 17, 4], and two from a supplementary OpenAlex search on 23 December 2026 [36, 37] (797 records, 82 abstracts read).
 
 ## 3 Proposed Method and System Architecture
 
@@ -105,7 +98,7 @@ Our primary benchmark is **Req2Test-Bench** (v1.1.0, `c0d7138`): each instance i
 
 All test generation uses **Codex CLI 0.161.0** with `gpt-6.1-sol` (`high` reasoning, ChatGPT Plus); the **generative BA tool** (A+, confirmatory run, DevBench) uses the same model (`medium`) through BRD, SRS, basic design, and detailed design with UT specs without human answers. Scripts pause near 5-hour/weekly quotas and retry interrupted instances (one quota reset in E1; 6/45 retries in A+ run 2, all `algorand-sdk`). Both E1 runs used the primary host; the two A+ runs used a second host/account; all mutation scoring ran on the primary host.
 
-*Table 1. Experiments, single-variable interventions, samples, primary tests, and evidence types.*
+*Table 1. Experiments, single-condition interventions, samples, primary tests, and evidence types.*
 
 | Experiment | Comparison | Sample | Primary Test & 95% CI | Evidence Type |
 |---|---|---|---|---|
@@ -123,7 +116,7 @@ Repeating E1 on all 180 instances (*descriptive*) showed Pass@1 agreement on 173
 
 ### 4.3 Two-Tier Measurement and Reproducibility
 
-Evaluation spans (i) the **benchmark tier** (public repos, offline scripts across RQ1–RQ4) and (ii) the **department tier** (structured Likert and open-ended feedback from the BA tool's primary developer on confirmatory-run artifacts; no proprietary pilot due to NDA). Every experimental statistic is regenerated offline from committed logs and scoring receipts in our replication package without calling an LLM.
+Evaluation spans (i) the **benchmark tier** (public repos, offline scripts across RQ1–RQ4) and (ii) the **department tier** (preliminary Likert and open-ended opinion from the BA tool's primary developer on confirmatory-run artifacts; no proprietary pilot due to NDA). Every experimental statistic is regenerated offline from committed logs and scoring receipts in our replication package without calling an LLM.
 
 ### 4.4 Methodological stance
 
@@ -131,13 +124,13 @@ Evaluation (RQ1–RQ3) follows post-positivism (outcomes measurable, measurement
 
 #### Post-positivism and falsifiability
 
-Each run samples a model, and benchmark labels are one view. Four practices apply: paired controls (E1 180 pairs, exact McNemar; E2 versus its control arm; prompt experiment E2p versus E2o); one-variable changes (the prompt experiment changes two prompt sentences; E1 changes code visibility, though A and B are not fully separated from feedback); repeated runs (E1 run 2, A+ run 2); and reporting "no difference detected" rather than "no effect". For E1 KillComplete, run 1 gains 4.4 points (95% CI [−1.1; +10.9], p = 0.096), run 2 gains 5.0 (95% CI [+1.0; +9.6], p = 0.064), and the pooled post-hoc gain is 4.7 (95% CI [+0.6; +9.0]). Error is non-random: 100% of failures are labelled `assertion_failure`, yet 72/73 fail at binding or API calls; conclusions must be tied to measurement and coders.
+Each run samples a model, and benchmark labels are one view. Four practices apply: paired controls (E1 180 pairs, exact McNemar; E2 versus its control arm; prompt experiment E2p versus E2o); one-condition changes (the prompt experiment changes two prompt sentences; E1 changes code visibility, though A and B are not fully separated from feedback); repeated runs (E1 run 2, A+ run 2); and reporting "no difference detected" rather than "no effect". For E1 KillComplete, run 1 gains 4.4 points (95% CI [−1.1; +10.9], p = 0.096), run 2 gains 5.0 (95% CI [+1.0; +9.6], p = 0.064), and the pooled post-hoc gain is 4.7 (95% CI [+0.6; +9.0]). Error is non-random: 100% of failures are labelled `assertion_failure`, yet 72/73 fail at binding or API calls; conclusions must be tied to measurement and coders.
 
-Following Popper [36], a hypothesis states what observation would refute it. The confirmatory protocol requires p < 0.05 and a positive effect for "evidence of improvement"; the A+ versus noise-floor comparison was defined after inspecting data, so "not detected" is descriptive. Preregistration before generation (the prompt experiment; a commit merged before the first model session) differs from locking the analysis protocol before opening results: E2 was generated on 21–22 November, its protocol was committed on 22 November, and results were opened after labels were final.
+Following Popper [40], a hypothesis states what observation would refute it. The confirmatory protocol requires p < 0.05 and a positive effect for "evidence of improvement"; the A+ versus noise-floor comparison was defined after inspecting data, so "not detected" is descriptive. Preregistration before generation (the prompt experiment; a commit merged before the first model session) differs from locking the analysis protocol before opening results: E2 was generated on 21–22 November, its protocol was committed on 22 November, and results were opened after labels were final.
 
 #### Verification gates as a Design Science artifact
 
-Following Hevner et al. [37] and Peffers et al. [38], an artifact is evaluated on a real problem: 72/73 failures stop at binding/API calls, so the goal is fewer binding errors, higher KillComplete, and measured cost. Four gates are UT-specification filtering (1), static rules and sandbox execution (2), oracle constraints in the prompt (3), and sampled mutation checking with k = 10 (4). Old-data demonstrations estimate an upper bound; Gate 1 on 7 post-hoc selected instances is optimistic. In the confirmatory run, 40 instances lose 2 symmetrically when a shared UT feature hits the 20-call cap, leaving 38 pairs. Outside-sample KillComplete (KC_outside) rises from 15/38 to 24/38 (+23.68 percentage points; 9 improved, 29 unchanged, none worse; two-sided feature-cluster sign-flip p = 0.015625; 95% project-stratified cluster-bootstrap CI [+11.11; +36.84]); Pass rises from 33/38 to 38/38 and outside-sample recall on passing tests from 82.35% (n = 33) to 97.05% (n = 38). Generation/repair tokens are about 63% higher in the gates arm (9,026,788 vs. 5,539,572; one gates session lacks token counts), plus gate runtime; Gate 2 and Gate 4 effects are not separable. This is one-model, two-project benchmark evidence, not enterprise deployment. The department assessment (tool developer; questionnaire and case selection approved before results) was sent and returned on 16 December, before the 10:00 18 December deadline (RQ4). The preregistered rejection condition—gates do not improve KC_outside—is not met.
+Following Hevner et al. [41] and Peffers et al. [42], an artifact is evaluated on a real problem: 72/73 failures stop at binding/API calls, so the goal is fewer binding errors, higher KillComplete, and measured cost. Four gates are UT-specification filtering (1), static rules and sandbox execution (2), oracle constraints in the prompt (3), and sampled mutation checking with k = 10 (4). Old-data demonstrations estimate an upper bound; Gate 1 on 7 post-hoc selected instances is optimistic. In the confirmatory run, 40 instances lose 2 symmetrically when a shared UT feature hits the 20-call cap, leaving 38 pairs. Outside-sample KillComplete (KC_outside) rises from 15/38 to 24/38 (+23.68 percentage points; 9 improved, 29 unchanged, none worse; two-sided feature-cluster sign-flip p = 0.015625; 95% project-stratified cluster-bootstrap CI [+11.11; +36.84]); Pass rises from 33/38 to 38/38 and outside-sample recall on passing tests from 82.35% (n = 33) to 97.05% (n = 38). Generation/repair tokens are about 63% higher in the gates arm (9,026,788 vs. 5,539,572; one gates session lacks token counts), plus gate runtime; Gate 2 and Gate 4 effects are not separable. This is one-model, two-project benchmark evidence, not enterprise deployment. The department assessment (a preliminary opinion of the tool developer; questionnaire and case selection approved before results) was sent and returned on 16 December, before the 10:00 18 December deadline (RQ4). The preregistered rejection condition—gates do not improve KC_outside—is not met.
 
 #### Triangulation
 
@@ -145,7 +138,7 @@ Triangulation explains quantitative results by case reading (73 failing runs) an
 
 ### 4.5 Relation to the Original Req2Test-Bench Study
 
-**Inherited.** We reuse Req2Test-Bench [14] at release v1.1.0: its Gherkin instances, Target-hidden view (our arm A), scoring harness, and headline metrics Pass@1 and KillComplete@1 (KC@1), with developer-killed mutants as the fault set.
+**Inherited.** We reuse Req2Test-Bench [15] at release v1.1.0: its Gherkin instances, Target-hidden view (our arm A), scoring harness, and headline metrics Pass@1 and KillComplete@1 (KC@1), with developer-killed mutants as the fault set.
 
 **Changed.** (i) Agent: Codex CLI 0.161.0 with gpt-6.1-sol (high reasoning), not Codex CLI 0.157.1 with GPT-6 Sol. (ii) Scope: two of the eight projects (python-docx, Algorand SDK), with a seeded sample of 180 of their 348 Target-hidden instances. (iii) Added conditions: arm B (code visible), A+ (A plus UT specifications from a generative BA tool), and the verification gates. (iv) Main comparisons are run twice to measure run-to-run variability.
 
@@ -175,7 +168,7 @@ A+ keeps the implementation-hidden A task and adds UT specifications generated f
 | Pilot (13) | A run 1 / run 2 | 7/13 = 53.8% / 8/13 = 61.5% | 3/13 = 23.1% / 5/13 = 38.5% |
 | Pilot (13) | **A+** | **7/13 = 53.8%** | **3/13 = 23.1%** |
 
-A+ has 14 classified failing runs (pilot 6, sample run 1: 8; the 11 failing runs of sample run 2 are not yet classified), all at binding, none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions `context` or `getRequestUrl()`, and 296/415 (71.3%) repeat Examples. On the two `*_paths` features, UT cases check returned content rather than URL paths. Adding UT specifications leaves 14/14 classified failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
+A+ has 14 classified failing runs (pilot 6, sample run 1: 8; the 11 of sample run 2, classified later and not counted in the 73, also fail at binding), all at binding, none at oracle: 9 `context.table` (python-docx), 4 `getRequestUrl()` before `execute()` (algorand-sdk), 1 boolean setter false (algorand-sdk). UT specifications describe behaviour to check, not framework calls: none of 415 cases mentions `context` or `getRequestUrl()`, and 296/415 (71.3%) repeat Examples. On the two `*_paths` features, UT cases check returned content rather than URL paths. Adding UT specifications leaves 14/14 classified failures at binding; seeing code or running tests (branch B, Gate 2) helps, not more detailed behaviour text.
 
 #### Answer to RQ1
 
@@ -251,7 +244,7 @@ Averaged over runs, A and A+ both reach KC on 21/45 instances (46.7%). Differenc
 
 These figures are an upper bound on benefit: the rule was chosen after seeing the codes and measured on the same cases; the codes come from one reviewer with κ = 0.63; and removing all untestable cases at most turns A+ back into A: on the 7 instances whose UT cases are all untestable, KC is 71% for A and 43% for A+, a group itself defined after seeing the results.
 
-**Held-out checks (descriptive).** In both checks an LLM proposed codes, one author reviewed them, and the codes were committed before running our reimplementation of the rule (same 102/107 catches as the tool, 29 instead of 51 false alarms). We drew 50 UT cases, seeded in advance, from seven features outside the 415: 46 cases restating Examples, 4 new boundary cases and no untestable case, so the catch rate cannot be estimated. The rule flagged 1/50 cases, and that flag was a false alarm. We then re-measured on the 109 active cases regenerated for the two `*_paths` features, reviewed case by case. All 109 are untestable; the rule catches 108/109 with no false alarm, missing one case whose steps mention a "request". These are the features the rule was chosen on, so this says nothing about others.
+**Held-out checks (descriptive).** In both checks an LLM proposed codes, one author reviewed them, and the codes were committed before running our reimplementation of the rule (same 102/107 catches as the tool, 29 instead of 51 false alarms). We drew 50 UT cases, seeded in advance, from seven features outside the 415: 46 cases restating Examples, 4 new boundary cases and no untestable case, so the catch rate cannot be estimated. The rule flagged 1/50 cases, and that flag was a false alarm. We then re-measured on the 109 active cases regenerated for the two `*_paths` features, reviewed case by case. All 109 are untestable, so false alarms cannot be measured here; the rule catches 108/109, missing one case whose steps mention a "request". These are the features the rule was chosen on, so this says nothing about others.
 
 **Answer (RQ4, part 1).** The UT specification mostly restates the scenario (71.3%) and a quarter of it cannot be checked (25.8%). Given to the agent, it shows no difference from A beyond run-to-run variability (KC 46.7% for both). A lexical rule catches most untestable cases on the features it was chosen on, with one false alarm in three, and still catches 108/109 on regenerated specifications; elsewhere it is unmeasured. To help, the tool's UT cases need new boundary and error cases and checks on the object the scenario targets; the next section evaluates verification gates after generation.
 
@@ -299,7 +292,7 @@ On Req2Test-Bench, 72/73 failing runs broke at API or framework calls; here 12/1
 
 ### 6.2 Department Assessment
 
-For the last part of RQ4, P1 reviewed a package of confirmatory-run results: the aggregate numbers, including both the improvement and the roughly 63% higher generation-and-repair token cost, and two cases chosen by a rule committed before results existed. On 16 December 2026, P1 answered a five-point Likert form and three open questions, anonymously. The same day, P1 replayed the gate CLI offline on the confirmatory-run data and reproduced the reference warning counts. *Descriptive; one respondent.*
+For the last part of RQ4, P1 reviewed the confirmatory-run results: the aggregate numbers, including the improvement and the roughly 63% higher generation-and-repair token cost, and two cases chosen by a rule committed before results existed. On 16 December 2026, P1 answered a five-point Likert form and three open questions, anonymously, and replayed the gate CLI offline on these data, reproducing the reference warning counts. *Descriptive: preliminary opinion of one respondent.*
 
 | Item | Statement about the verification gates | Score |
 |---|---|---|
@@ -324,9 +317,9 @@ The letter confirms the process, the scope, and the department's own assessment 
 
 **Construct validity.** KC depends on reference tests and synthetic mutants rather than production defects. Clean-code failure is an indirect false-alarm proxy; failure-stage and M2 labels were AI-proposed and human-reviewed (one reviewer in the prompt experiment on buggy code). UT inter-rater agreement was moderate before adjudication ($\kappa=0.63$ [0.42, 0.83]; medium batch 0.58 vs. pilot 0.80), with 391/415 cases reviewed in groups.
 
-**Internal validity.** A vs. A+ (and E2 vs. its control arm) used different hosts, accounts, and dates, with 6/45 quota retries in A+ run 2 (the prompt experiment and confirmatory run interleaved arms on one host). A+ noise comparison, reachability, historical ceilings, and UTQ-01 are *post-hoc* (the 7-instance Gate 1 subset is optimistic). In the confirmatory run: (i) `gates` used up to two repairs and ~63% more observed tokens without a prespecified budget-matched control. A *post-hoc* descriptive reanalysis (no test) comparing `gates` to two independent one-shot runs (`control` plus initial `gates`) found even oracle best-of-two selection achieved only `KC_outside` 15/38 (11.4M tokens) vs. 24/38 for `gates` (9.0M), though two draws do not replace a prespecified budget-matched arm; (ii) both Gate 4 (mutant diffs from $S_i$) and Gate 2 (clean-code sandbox errors, analogous to arm B execution) leak target behavior; (iii) the confirmatory run bundles Gates 2 and 4 without isolating either—omitting Gates 1 and 3 reflected quota/schedule limits (post-protocol; Gate 3 was tested on buggy code, Gate 1 via UTQ-01); (iv) 2/40 instances were symmetrically excluded for BA call-cap exhaustion, and held-out splits are by instance ID, not feature or repo.
+**Internal validity.** A vs. A+ (and E2 vs. its control arm) used different hosts, accounts, and dates, with 6/45 quota retries in A+ run 2 (the prompt experiment interleaved arms within each batch, and the confirmatory run on one host). A+ noise comparison, reachability, historical ceilings, and UTQ-01 are *post-hoc* (the 7-instance Gate 1 subset is optimistic). In the confirmatory run: (i) `gates` used up to two repairs and ~63% more observed tokens without a prespecified budget-matched control. A *post-hoc* descriptive reanalysis (no test) comparing `gates` to two independent one-shot runs (`control` plus initial `gates`) found even oracle best-of-two selection achieved only `KC_outside` 15/38 (11.4M tokens) vs. 24/38 for `gates` (9.0M), though two draws do not replace a prespecified budget-matched arm; (ii) both Gate 4 (mutant diffs from $S_i$) and Gate 2 (clean-code sandbox errors, analogous to arm B execution) leak target behavior; (iii) the confirmatory run bundles Gates 2 and 4 without isolating either—omitting Gates 1 and 3 reflected quota/schedule limits (post-protocol; Gate 3 was tested on buggy code, Gate 1 via UTQ-01); (iv) 2/40 instances were symmetrically excluded for BA call-cap exhaustion, and held-out splits are by instance ID, not feature or repo.
 
-**External validity.** All experiments (including C1, C3) used one model (`gpt-6.1-sol`, Codex 0.161.0) on two Req2Test-Bench projects and two small DevBench Java repos; cross-model replication is future work. Company RF/DD documents are under NDA; DevBench PRDs only partly bridge Gherkin to prose. Department-tier inputs (interview and assessment) reflect a single practitioner on public artifacts with direct stakes: P1 is both primary BA-tool developer and sole evaluator, while one team member acted as interviewer, supplementary informant, and UTQ-01 author—making department feedback preliminary expert opinion rather than independent validation.
+**External validity.** All experiments (including C1, C3) used one model (`gpt-6.1-sol`, Codex 0.161.0) on two Req2Test-Bench projects and two small DevBench Java repos; cross-model replication is future work. Company RF/DD documents are under NDA; DevBench PRDs only partly bridge Gherkin to prose. Department-tier inputs involve direct stakes on public artifacts: the interview had two practitioners, while the assessment reflects a single evaluator (P1, also primary BA-tool developer), and one team member acted as interviewer, informant, and UTQ-01 author—making department feedback preliminary expert opinion rather than independent validation.
 
 **Conclusion validity.** Sample sizes limit power (180 in E1, 45 in A+, 38 pairs / 7 nonzero clusters in the confirmatory run, exact two-sided $p\ge 2/128$). Pooled E1 estimates are *post-hoc* and do not establish per-run KC significance. Two runs give coarse variance estimates, and bootstrap upper bounds vary in the third decimal place with cluster order (36.67 vs. 36.84 pp) without changing conclusions.
 
@@ -337,9 +330,9 @@ We asked whether tests that a coding agent writes from requirements and UT speci
 - **Failures concentrate at binding (RQ1).** 72/73 failing runs stop at API or framework binding, so failure analyses should read the failing stage instead of trusting benchmark outcome labels.
 - **Seeing code and running tests, together, raise the pass rate (RQ2).** Fault detection rises less, without per-run significance. The two factors are not separated; in a preliminary one-project ablation, code without execution gave no Pass@1 gain.
 - **Passing is not enough (RQ3).** About half of the passing tests leave a developer-killed mutant alive.
-- **Gates, not specifications alone, moved fault detection (RQ4).** UT specifications by themselves did not move KillComplete beyond run-to-run variability. The G2/G4 repair-and-feedback workflow did, on held-out pairs, at a measurable token cost. We attribute the effect to the whole workflow, not to an individual gate.
+- **Gates, not specifications alone, moved fault detection (RQ4).** UT specifications by themselves did not move KillComplete beyond run-to-run variability. The G2/G4 repair-and-feedback workflow as a whole did, on held-out pairs, at about 63% more generation tokens.
 
-**What the department can use now.** Let agents execute their tests; add a fault-detection check beyond Pass; start the gates in warning mode and block only changes to the specification or the source of truth, as the tool developer suggested; keep the UT-quality rule (UTQ-01) advisory until its catch rate is measured on unseen specifications.
+**What the department can use now.** Let agents run their tests; add a fault-detection check beyond Pass; start gates in warning mode, blocking only changes to the specification or source of truth, as P1 suggested; keep UTQ-01 advisory: it caught most untestable cases where it was chosen, but a third of its flags were false; elsewhere it is unmeasured.
 
 **What was handed over.** The department's documents and code are under NDA, so every run used open-source repositories. We handed the department the UTQ-01 rule with a proposal for Gates 2–4, as a pull request not yet merged on 18 December 2026, and a command-line gate runner (v0.3) that a department developer re-ran offline. Only Gate 1 has code in the tool, as an advisory rule (see Department Confirmation). None of this measures effectiveness on the department's own projects.
 
@@ -347,7 +340,7 @@ We asked whether tests that a coding agent writes from requirements and UT speci
 
 ## Data Availability
 
-All material behind the reported numbers is kept in one repository: the generated tests, execution logs and mutation-scoring receipts of every run, the manual annotation tables (failure causes, UT-case coding, blind labels), the analysis scripts, the source of the verification-gate tool, and the report. Data and scripts keep their original paths, and the data-and-code appendix of the accompanying report lists the files behind each result, including the RQ2 analyses and the confirmatory run. At the time of writing the repository is private and shared with the course lecturer. It will be made public, with an archived snapshot, once the lecturer has approved the content and the release plan; no DOI is assigned yet.
+One repository holds all material behind the reported numbers: generated tests, execution logs and mutation-scoring receipts of every run, manual annotation tables (failure causes, UT-case coding, blind labels), analysis scripts, the verification-gate tool's source, and the report. The report's data-and-code appendix lists the files behind each result. This working repository will be restricted to the team and course lecturer; a cleaned, archived copy will be published only after the lecturer approves it (no DOI yet).
 
 **Reproduction without an LLM.** A single script, `make_tables.sh`, re-runs 26 analysis steps on the committed logs and receipts and regenerates the numbers behind the tables in this paper. It needs only Python 3 (tested with 3.8 and 3.12) and its standard library, and calls no model. A second script replays the offline gate check on the 38 held-out instances of the confirmatory run; it needs Python 3.10 or newer and also calls no model.
 
@@ -369,72 +362,80 @@ CRediT roles and the full AI usage disclosure are in the supplementary file `cre
 
 [3] Moradi Dakhel et al. (2024). Effective test generation using pre-trained Large Language Models and mutation testing. Information and Software Technology.
 
-[4] Alagarsamy et al. (2024). A3Test: Assertion-Augmented Automated Test case generation. Information and Software Technology.
+[4] Wang et al. (2026). Mutation-Guided Unit Test Generation with a Large Language Model. IEEE Transactions on Software Engineering.
 
-[5] Huang et al. (2026). Measuring the Influence of Incorrect Code on Test Generation. Proceedings of the IEEE/ACM 48th International Conference on Software Engineering (ICSE '26).
+[5] Alagarsamy et al. (2024). A3Test: Assertion-Augmented Automated Test case generation. Information and Software Technology.
 
-[6] Zhao et al. (2026). Evaluating and Mitigating the Misguidance Effect of Buggy Code in LLM-Generated Unit Tests. Proceedings of the ACM on Software Engineering.
+[6] Huang et al. (2026). Measuring the Influence of Incorrect Code on Test Generation. Proceedings of the IEEE/ACM 48th International Conference on Software Engineering (ICSE '26).
 
-[7] Navarro and Ibarra (2026). Automatic test case generation using natural language processing: A systematic mapping study. Information and Software Technology.
+[7] Zhao et al. (2026). Evaluating and Mitigating the Misguidance Effect of Buggy Code in LLM-Generated Unit Tests. Proceedings of the ACM on Software Engineering.
 
-[8] Fischbach et al. (2023). Automatic creation of acceptance tests by extracting conditionals from requirements: NLP approach and case study. Journal of Systems and Software.
+[8] Navarro and Ibarra (2026). Automatic test case generation using natural language processing: A systematic mapping study. Information and Software Technology.
 
-[9] Alagarsamy et al. (2025). Enhancing large language models for text-to-testcase generation. Journal of Systems and Software.
+[9] Fischbach et al. (2023). Automatic creation of acceptance tests by extracting conditionals from requirements: NLP approach and case study. Journal of Systems and Software.
 
-[10] Binamungu and Maro (2023). Behaviour driven development: A systematic mapping study. Journal of Systems and Software.
+[10] Alagarsamy et al. (2025). Enhancing large language models for text-to-testcase generation. Journal of Systems and Software.
 
-[11] Hassani et al. (2026). From law to Gherkin: A human-centred quasi-experiment on the quality of LLM-generated behavioral specifications from food-safety regulations. Information and Software Technology.
+[11] Binamungu and Maro (2023). Behaviour driven development: A systematic mapping study. Journal of Systems and Software.
 
-[12] Ferreira et al. (2025). Acceptance Test Generation with Large Language Models: An Industrial Case Study. 2025 IEEE/ACM International Conference on Automation of Software Test (AST).
+[12] Hassani et al. (2026). From law to Gherkin: A human-centred quasi-experiment on the quality of LLM-generated behavioral specifications from food-safety regulations. Information and Software Technology.
 
-[13] Milchevski et al. (2025). Multi-Step Generation of Test Specifications using Large Language Models for System-Level Requirements. Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 6: Industry Track).
+[13] Ferreira et al. (2025). Acceptance Test Generation with Large Language Models: An Industrial Case Study. 2025 IEEE/ACM International Conference on Automation of Software Test (AST).
 
-[14] Qi et al. (2026). Benchmarking LLM Agents for Behaviorally Adequate Test Generation from Software Requirements. arXiv:2610.36584.
+[14] Milchevski et al. (2025). Multi-Step Generation of Test Specifications using Large Language Models for System-Level Requirements. Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 6: Industry Track).
 
-[15] Li et al. (2024). Prompting Large Language Models to Tackle the Full Software Development Lifecycle: A Case Study. arXiv:2403.08604.
+[15] Qi et al. (2026). Benchmarking LLM Agents for Behaviorally Adequate Test Generation from Software Requirements. arXiv:2610.36584.
 
-[16] Ma and Eisty (2026). From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs. arXiv:2607.10277.
+[16] Egashira et al. (2026). TestSuiteBench: Coding Agents Struggle to Generate Strong Test Suites from Specifications. arXiv:2610.13065.
 
-[17] Schwartz et al. (2018). Investigating faults missed by test suites achieving high code coverage. Journal of Systems and Software.
+[17] Kogler et al. (2026). RESTestBench: A Benchmark for Evaluating the Effectiveness of LLM-Generated REST API Test Cases from NL Requirements. arXiv:2604.25862.
 
-[18] Zhu et al. (2021). How to kill them all: An exploratory study on the impact of code observability on mutation testing. Journal of Systems and Software.
+[18] Li et al. (2024). Prompting Large Language Models to Tackle the Full Software Development Lifecycle: A Case Study. arXiv:2403.08604.
 
-[19] Ba et al. (2026). Metamorphic Coverage. Proceedings of the ACM on Software Engineering.
+[19] Ma and Eisty (2026). From Business Requirements to Test Assertions: Evaluating LLM-Generated Oracles on Real Bugs. arXiv:2607.10277.
 
-[20] Zhao et al. (2026). Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study). Proceedings of the ACM on Software Engineering.
+[20] Schwartz et al. (2018). Investigating faults missed by test suites achieving high code coverage. Journal of Systems and Software.
 
-[21] Papadakis et al. (2019). Mutation Testing Advances: An Analysis and Survey. Advances in Computers.
+[21] Zhu et al. (2021). How to kill them all: An exploratory study on the impact of code observability on mutation testing. Journal of Systems and Software.
 
-[22] Leon-Quinstedt et al. (2026). REST-at: An LLM-Based Tool for Automating Traceability between Requirements and Test Cases. Proceedings of the 7th ACM/IEEE International Conference on Automation of Software Test (AST).
+[22] Ba et al. (2026). Metamorphic Coverage. Proceedings of the ACM on Software Engineering.
 
-[23] Wang et al. (2026). Names Are All You Need: Effective and Safe Regression Test Selection for Python. arXiv:2605.25356.
+[23] Zhao et al. (2026). Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study). Proceedings of the ACM on Software Engineering.
 
-[24] Alshahwan et al. (2024). Automated Unit Test Improvement using Large Language Models at Meta. Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024).
+[24] Papadakis et al. (2019). Mutation Testing Advances: An Analysis and Survey. Advances in Computers.
 
-[25] Harman et al. (2025). Mutation-Guided LLM-based Test Generation at Meta. Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering (FSE 2025).
+[25] Wang et al. (2026). Names Are All You Need: Effective and Safe Regression Test Selection for Python. arXiv:2605.25356.
 
-[26] Sch\"afer et al. (2024). An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation. IEEE Transactions on Software Engineering.
+[26] Alshahwan et al. (2024). Automated Unit Test Improvement using Large Language Models at Meta. Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024).
 
-[27] Chen et al. (2024). ChatUniTest: A Framework for LLM-Based Test Generation. Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024).
+[27] Harman et al. (2025). Mutation-Guided LLM-based Test Generation at Meta. Proceedings of the 33rd ACM International Conference on the Foundations of Software Engineering (FSE 2025).
 
-[28] Nan et al. (2025). Test Intention Guided LLM-Based Unit Test Generation. Proceedings of the 47th International Conference on Software Engineering (ICSE 2025).
+[28] Sch\"afer et al. (2024). An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation. IEEE Transactions on Software Engineering.
 
-[29] Barr et al. (2015). The Oracle Problem in Software Testing: A Survey. IEEE Transactions on Software Engineering.
+[29] Chen et al. (2024). ChatUniTest: A Framework for LLM-Based Test Generation. Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE 2024).
 
-[30] Wang et al. (2026). Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software. Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026).
+[30] Nan et al. (2025). Test Intention Guided LLM-Based Unit Test Generation. Proceedings of the 47th International Conference on Software Engineering (ICSE 2025).
 
-[31] Konstantinou et al. (2024). Can we find bugs using LLM-generated oracles?. arXiv:2410.21136.
+[31] Barr et al. (2015). The Oracle Problem in Software Testing: A Survey. IEEE Transactions on Software Engineering.
 
-[32] Dinella et al. (2022). TOGA: A Neural Method for Test Oracle Generation. Proceedings of the 44th International Conference on Software Engineering (ICSE 2022).
+[32] Wang et al. (2026). Requirements-Augmented Generation for Trustworthy Acceptance Testing of LLM-Based Software. Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE 2026).
 
-[33] Bodicoat et al. (2025). Understanding LLM-Driven Test Oracle Generation. 2025 2nd IEEE/ACM International Conference on AI-powered Software (AIware).
+[33] Konstantinou et al. (2024). Can we find bugs using LLM-generated oracles?. arXiv:2410.21136.
 
-[34] Runeson and H\"ost (2009). Guidelines for Conducting and Reporting Case Study Research in Software Engineering. Empirical Software Engineering.
+[34] Dinella et al. (2022). TOGA: A Neural Method for Test Oracle Generation. Proceedings of the 44th International Conference on Software Engineering (ICSE 2022).
 
-[35] M\"undler et al. (2024). SWT-Bench: Testing and Validating Real-World Bug-Fixes with Code Agents. Advances in Neural Information Processing Systems 37 (NeurIPS 2024).
+[35] Bodicoat et al. (2025). Understanding LLM-Driven Test Oracle Generation. 2025 2nd IEEE/ACM International Conference on AI-powered Software (AIware).
 
-[36] Popper (2002). The Logic of Scientific Discovery. Routledge.
+[36] Shi and Song (2026). ReqTestAgent: execution-grounded language-model agents for acceptance testing under requirement ambiguity. Frontiers in Artificial Intelligence.
 
-[37] Hevner et al. (2004). Design Science in Information Systems Research. MIS Quarterly.
+[37] Liang et al. (2026). Auditing and Decomposing Feedback-Driven Evolution in LLM Test Generation under the Oracle Problem. arXiv:2608.19626.
 
-[38] Peffers et al. (2007). A Design Science Research Methodology for Information Systems Research. Journal of Management Information Systems.
+[38] Runeson and H\"ost (2009). Guidelines for Conducting and Reporting Case Study Research in Software Engineering. Empirical Software Engineering.
+
+[39] M\"undler et al. (2024). SWT-Bench: Testing and Validating Real-World Bug-Fixes with Code Agents. Advances in Neural Information Processing Systems 37 (NeurIPS 2024).
+
+[40] Popper (2002). The Logic of Scientific Discovery. Routledge.
+
+[41] Hevner et al. (2004). Design Science in Information Systems Research. MIS Quarterly.
+
+[42] Peffers et al. (2007). A Design Science Research Methodology for Information Systems Research. Journal of Management Information Systems.

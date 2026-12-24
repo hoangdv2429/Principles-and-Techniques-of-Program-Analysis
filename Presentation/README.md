@@ -20,6 +20,6 @@ Mỗi người trình bày phần mình. Slide viết bằng Beamer, dùng chung
 
 ## Slide bảo vệ (26/12/2026)
 
-- **Người làm:** cả nhóm; Hoàng ghép. Tên người trình bày ghi ở chân từng slide. Bản ngày 20/12/2026.
-- **Nội dung:** 53 slide, gồm 28 slide trình bày, 1 slide ẩn (slide 25, PDF không có), 4 slide tài liệu tham khảo, 20 slide phụ lục. Bài nối tiếp từ báo cáo tiến độ 2: slide 4 ghi kết luận nào đổi từ M2. Số trên slide lấy từ dữ liệu đã lưu trong repo bằng script.
+- **Người làm:** cả nhóm; Hoàng ghép. Tên người trình bày ghi ở chân từng slide. Bản ngày 24/12/2026.
+- **Nội dung:** 54 slide, gồm 28 slide trình bày, 1 slide ẩn (slide 25, PDF không có), 5 slide tài liệu tham khảo, 20 slide phụ lục. Bài nối tiếp từ báo cáo tiến độ 2: slide 4 ghi kết luận nào đổi từ M2. Số trên slide lấy từ dữ liệu đã lưu trong repo bằng script.
 - **Phần dùng AI:** Claude Code viết script ghép và kiểm số, dàn trang, soạn nháp câu chữ; Hoàng duyệt.
