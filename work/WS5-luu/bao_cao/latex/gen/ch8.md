@@ -54,7 +54,7 @@
 
 ## Giới hạn chính
 
-- Chỉ hai dự án mã nguồn mở (python-docx, algorand-sdk) của một benchmark và một model; đặc tả và mã thật của bộ phận thuộc NDA nên không chạy trên module thật.
+- Chỉ hai dự án mã nguồn mở (python-docx, algorand-sdk) của một benchmark và một model; đặc tả và mã của công ty thuộc thoả thuận bảo mật (NDA) nên nhóm không làm thí nghiệm trên dự án của công ty.
 - KC tăng ở RQ2 chưa đạt ngưỡng ở từng lượt; số gộp là phân tích phụ.
 - Nhãn nguyên nhân và nhãn chép lỗi do AI đề xuất, người duyệt; nhãn chép lỗi chỉ một người duyệt.
 - Lượt xác nhận đo hiệu của cả quy trình cổng, sửa và phản hồi, không tách được từng cổng. Giao thức không có đối chứng cùng ngân sách; phép so với hai lần sinh là sau khi xem số. Cảnh báo cổng 4 chưa có nhãn nghiệp vụ, nên chưa biết tỷ lệ cảnh báo sai theo hợp đồng kịch bản.
@@ -71,7 +71,7 @@ Chi tiết threats to validity ở chương 7.
 - **Lưu test theo phiên bản cho cổng 3.** Giữ ảnh chụp (snapshot) test qua từng phiên bản để phát hiện assertion bị chỉnh theo code giữa hai phiên bản, rồi đưa cho người review.
 - **Giảm chi phí token.** Dùng lại fixture và bộ test đã lưu, để agent chỉ sửa hoặc thêm phần cần thay vì sinh lại toàn bộ. Lấy số token của lượt xác nhận làm mốc so sánh, và kiểm rằng khả năng bắt lỗi không giảm.
 - **Đo khả năng bắt của luật UTQ-01 trên feature khác.** Đo lại trên 109 ca đặc tả sinh lại của đúng hai feature đã dùng khi chọn luật (20/12), luật bắt 108/109 ca. Trên feature khác thì chưa đo được: 50 ca ngoài mẫu (17/12) không có ca nào không kiểm được (mục 6.1.6). Lần sau cần mẫu có những feature mà ca UT kiểm lệch đối tượng, với nhãn gán trước khi chạy luật.
-- **Thử trên module thật của bộ phận** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
+- **Thử trên một module của công ty** khi có thoả thuận về dữ liệu: chạy CLI với adapter của bộ phận trong môi trường cô lập, ở chế độ cảnh báo, rồi đo thời gian review và số cảnh báo đúng. Lượt xác nhận hiện tại chỉ dùng benchmark công khai.
 
 ## Đóng góp đã chuyển cho bộ phận và biên bản ghi nhận
 
@@ -87,4 +87,4 @@ Về khả năng áp dụng, bộ phận chọn mức cao nhất trong bốn m�
 
 Bộ phận đồng ý để nhóm công bố số liệu tổng hợp trong báo cáo và bản arXiv, với điều kiện chỉ gọi là "công ty" và "bộ phận", không nêu tên công ty, công cụ, dự án hay khách hàng. Bản gốc có tên đơn vị và chữ ký, nên được nộp riêng cho giảng viên, không đưa vào repo công bố hay bản arXiv.
 
-Biên bản xác nhận quá trình làm, phạm vi, và mức áp dụng do bộ phận tự đánh giá. Nó không phải số đo hiệu quả trên dự án thật của bộ phận: thời gian review và số cảnh báo đúng trên một module thật vẫn là hướng phát triển (mục 8.4).
+Biên bản xác nhận quá trình làm, phạm vi, và mức áp dụng do bộ phận tự đánh giá. Nó không phải số đo hiệu quả trên dự án của công ty: thời gian review và số cảnh báo đúng trên một module của công ty vẫn là hướng phát triển (mục 8.4).
