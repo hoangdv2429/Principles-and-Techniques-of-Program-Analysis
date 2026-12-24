@@ -1032,10 +1032,10 @@ def y_chinh(prs, phan, ws, n, D):
 
 def bon_rq(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Bốn câu hỏi nghiên cứu", phan, ws)
-    o = [("RQ1", "§9.2 · [1]", "Đặc tả thành test chạy được: đạt điều kiện nghiệm thu tới đâu, hỏng ở khâu nào?"),
-         ("RQ2", "§9.8 · [1]", "**a.** Cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao?\n**b.** Trên code có lỗi, chỉ dẫn “kịch bản là chuẩn” "
+    o = [("RQ1", f"§9.2 · {so_tl('LLM-Based Test Generation: Information Sources')}", "Đặc tả thành test chạy được: đạt điều kiện nghiệm thu tới đâu, hỏng ở khâu nào?"),
+         ("RQ2", f"§9.8 · {so_tl('LLM-Based Test Generation: Information Sources')}", "**a.** Cho agent thấy code thì khả năng phát hiện lỗi và tỷ lệ oracle sai thay đổi ra sao?\n**b.** Trên code có lỗi, chỉ dẫn “kịch bản là chuẩn” "
           "thay đổi tỷ lệ bắt lỗi và tỷ lệ chép hoặc né lỗi ra sao?"),
-         ("RQ3", "§9.3–9.5 · [19]", "Chỉ số Pass có đủ để tin test bắt lỗi? Trong các test đã chạy đạt, coverage dự báo KC tốt đến đâu?"),
+         ("RQ3", f"§9.3–9.5 · {so_tl('Metamorphic Coverage')}", "Chỉ số Pass có đủ để tin test bắt lỗi? Trong các test đã chạy đạt, coverage dự báo KC tốt đến đâu?"),
          ("RQ4", "đã cập nhật theo góp ý của thầy", "**a.** Đặc tả UT có làm test bắt lỗi tốt hơn không?\n**b.** Thêm kiểm và sửa thì sao, tốn bao nhiêu?\n"
           "**c.** Người phát triển công cụ ở bộ phận đánh giá ra sao?")]
     w, h, gap = 4.41, 1.95, 0.18
@@ -1050,14 +1050,14 @@ def bon_rq(prs, phan, ws, n, D):
     the(s, X0, y, X1 - X0, 1.0, [P("Thang kết quả dùng chung cho bốn câu hỏi", b=True, k=0.85),
         P("đặc tả → sinh → biên dịch → nối → thực thi → assertion → đạt (Pass) → diệt đủ mutant (KC)", b=True)], 14.5, "do",
         MSO_ANCHOR.MIDDLE, ten="Thang kết quả", sau=0.15)
-    chan(s, "Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README. [1] Survey sinh test bằng LLM · [19] Metamorphic Coverage. KC (KillComplete): chạy đạt và diệt hết mutant mà test của lập trình "
+    chan(s, f"Câu hỏi ghi bản rút gọn, nguyên văn ở báo cáo và README. {so_tl('LLM-Based Test Generation: Information Sources')} Survey sinh test bằng LLM · {so_tl('Metamorphic Coverage')} Metamorphic Coverage. KC (KillComplete): chạy đạt và diệt hết mutant mà test của lập trình "
             "viên diệt được.")
     return s, []
 
 
 def du_lieu(prs, phan, ws, n, D):
     s = slide_moi(prs, "1_Section Header", "Dữ liệu: chọn benchmark và lý do", phan, ws)
-    rows = [("Tiêu chí", "Req2Test-Bench [14] (chính)", "DevBench [15] (case study)"),
+    rows = [("Tiêu chí", f"Req2Test-Bench {so_tl('Benchmarking LLM Agents for Behaviorally')} (chính)", f"DevBench {so_tl('Prompting Large Language Models to Tackle')} (case study)"),
             ("Yêu cầu dạng văn bản", "Kịch bản Gherkin (.feature)", "PRD dạng văn xuôi"),
             ("Có mã và test của lập trình viên", "Có", "Có, 5 repo Java, 41/41 test gốc đạt"),
             ("Đo được khả năng bắt lỗi", "Mutant có sẵn, KillComplete", "Đo độ phủ; chưa chấm mutation"),
@@ -1213,9 +1213,9 @@ def ly_thuyet(prs, phan, ws, n, D):
         the(s, X0 + i * (w + gap), Y0 + 0.24, w, h, q, sz, ten=o[i][0], sau=0.2)
     dau_muc(s, X0, Y0 + 2.1, 9, "Ba bài gốc: kế thừa gì, dùng ở đâu", 14)
     rows = [("Bài", "Luận điểm nhóm kế thừa", "Trong đề tài"),
-            ("[1] Survey sinh test bằng LLM", "Chạy thử trên code giúp test chạy được, nhưng làm oracle kém độc lập",
+            (f"{so_tl('LLM-Based Test Generation: Information Sources')} Survey sinh test bằng LLM", "Chạy thử trên code giúp test chạy được, nhưng làm oracle kém độc lập",
              "Nguồn thông tin là biến thao tác: nhánh A, B, A+ (RQ1, RQ2, RQ4)"),
-            ("[19] Metamorphic Coverage", "Độ phủ dòng không đo được phần code đã thực sự được kiểm chứng", "Đo bằng KC trên cặp (mã gốc, mutant) (RQ3)"),
+            (f"{so_tl('Metamorphic Coverage')} Metamorphic Coverage", "Độ phủ dòng không đo được phần code đã thực sự được kiểm chứng", "Đo bằng KC trên cặp (mã gốc, mutant) (RQ3)"),
             ("NameRTS", "Tên trong test phản ánh ý định của test sát hơn độ phủ", "API F1: so tập hàm mà test gọi (RQ3)")]
     y, size = bang(s, [[runs_md(c) for c in r] for r in rows], X0, Y0 + 2.4, X1 - X0, 2.35, [2.0, 3.7, 3.3], tu=14, dem=0.12)
     thanh(s, y + 0.14, [P("**Luận điểm chung:** chạy đạt và phủ nhiều chưa đủ; phải đo khả năng bắt lỗi, ở đây qua mutant.")], tu=15, h_max=0.65)
@@ -1246,10 +1246,10 @@ def khai_niem(prs, phan, ws, n, D, ten="Khái niệm nền từ Chương 9"):
 
 def ba_bai_goc(prs, phan, ws, n, D, ten="Ba bài báo gốc: luận điểm chính"):
     s = slide_moi(prs, "1_Section Header", ten, phan, ws)
-    o = [("[1]", "LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence", "arXiv 2610.05001 · survey",
+    o = [(so_tl('LLM-Based Test Generation: Information Sources'), "LLM-Based Test Generation: Information Sources, Generation Strategies, and Quality Evidence", "arXiv 2610.05001 · survey",
           "Tổng hợp 95 nguồn theo bốn chiều: mục tiêu kiểm thử, thông tin có khi sinh, cơ chế sinh, bằng chứng đánh giá",
           "Chạy thử trên code giúp test chạy được, nhưng làm oracle kém độc lập"),
-         ("[19]", "Metamorphic Coverage", "Proc. ACM on Software Engineering, 2026",
+         (so_tl('Metamorphic Coverage'), "Metamorphic Coverage", "Proc. ACM on Software Engineering, 2026",
           "Đo phần code khác biệt được thực thi giữa một cặp lần chạy; tương quan với số bug mạnh hơn line coverage",
           "Độ phủ dòng không đo được phần code đã thực sự được kiểm chứng"),
          ("NameRTS", "Names Are All You Need: Effective and Safe Regression Test Selection for Python", "arXiv 2605.25356",
@@ -1271,9 +1271,9 @@ def ba_bai_goc(prs, phan, ws, n, D, ten="Ba bài báo gốc: luận điểm chí
 def thiet_ke_tu_bai_goc(prs, phan, ws, n, D, ten="Từ ba bài gốc đến thiết kế của nhóm"):
     s = slide_moi(prs, "1_Section Header", ten, phan, ws)
     rows = [("Bài", "Nhóm kế thừa", "Thể hiện trong đề tài", "Phần nhóm không thực hiện"),
-            ("[1] Survey", "Biến thao tác là nguồn thông tin", "Nhánh A (che thân hàm), B (thấy code, chạy được test), A+ (A cộng đặc tả UT); RQ1, RQ2, RQ4",
+            (f"{so_tl('LLM-Based Test Generation: Information Sources')} Survey", "Biến thao tác là nguồn thông tin", "Nhánh A (che thân hàm), B (thấy code, chạy được test), A+ (A cộng đặc tả UT); RQ1, RQ2, RQ4",
              "Không tái lập phân loại của survey"),
-            ("[19] Metamorphic Coverage", "Coverage chưa đủ; ý tưởng so sánh một cặp lần chạy",
+            (f"{so_tl('Metamorphic Coverage')} Metamorphic Coverage", "Coverage chưa đủ; ý tưởng so sánh một cặp lần chạy",
              "KillComplete; cặp (mã gốc, mutant): mutant sống vì test không chạy tới hay chạy tới mà không kiểm (RQ3)",
              "Không làm kiểm thử biến hình, không tính MC theo định nghĩa"),
             ("NameRTS", "Liên kết test với code qua tên", "API F1 (hàm test gọi) đặt cạnh độ phủ khi dự báo KC (RQ3)",
@@ -1995,7 +1995,7 @@ def cai_tien_bang(prs, D, ten):
     s = slide_moi(prs, "1_Section Header", ten, "Phụ lục")
     rows = [
         ("Cải tiến", "Đã làm", "Thí nghiệm kiểm", "Kết quả"),
-        ("Nhánh B: agent thấy code và chạy được test (bài gốc [14] chỉ có view che code)", f"Dựng view đầy đủ cho {d['n_e1']} instance; thêm nhánh thấy code "
+        (f"Nhánh B: agent thấy code và chạy được test (bài gốc {so_tl('Benchmarking LLM Agents for Behaviorally')} chỉ có view che code)", f"Dựng view đầy đủ cho {d['n_e1']} instance; thêm nhánh thấy code "
          "nhưng không chạy được test", "E1: A so với B, hai lượt (RQ2)", f"Pass {d['pass1_a']} → {d['pass1_b']}, {d['pass2_a']} → {d['pass2_b']}; "
          "KC cũng tăng ở cả hai lượt, chưa chắc chắn"),
         ("Chỉ dẫn “kịch bản là chuẩn, code có thể sai”", "Đổi đúng hai câu trong prompt", f"{d['n_y1']} cặp trên code có lỗi cài (RQ2)",
