@@ -23,5 +23,4 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng
 | 18/12 | Trưởng bộ phận ký biên bản ghi nhận: mức cao nhất ở mọi ô; "đã hoặc đang áp dụng vào quy trình" từ 15/12, phạm vi cổng 1 ở mức gợi ý | Hoàng nhận bản ký | [`Confirmation/README.md`](../Confirmation/README.md); báo cáo mục 8.5 |
 | 19/12 | Viết lại mức triển khai ở mục 6.4.4, 1.6 theo bản ký; lập hồ sơ này | Hào | thư mục này |
 | 20/12 | Đo lại luật cổng 1 trên 109 ca đặc tả sinh lại của hai feature đã dùng khi chọn luật: bắt 108/109; feature khác vẫn chưa đo | Thuỳ Anh | báo cáo mục 6.1.6, [`paths_109/ket_qua.md`](../work/WS3-thuyanh/utq01/paths_109/ket_qua.md) |
-
-**Còn mở (tới 19/12/2026):** chủ repo công cụ chưa gộp PR chứa luật cổng 1. Khi PR được gộp thì thêm một dòng vào bảng trên và sửa câu "chưa gộp" ở `README.md` của thư mục này.
+| 24/12 | Chủ repo công cụ gộp phần dùng được của PR chứa luật cổng 1 vào nhánh chính, qua một PR của chủ repo; mã và test của nhóm giữ nguyên | Hoàng xác nhận | [`cong1-cong-cu/README.md`](../work/WS1-hoang/cong1-cong-cu/README.md) |

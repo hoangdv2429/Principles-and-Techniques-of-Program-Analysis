@@ -31,6 +31,6 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã du
 
 ## 5. Chưa làm
 
-- Chưa chạy bộ kiểm chứng trên dự án hay module thật của bộ phận, với adapter của bộ phận.
+- Nhóm không chạy bộ kiểm chứng trên dự án hay module thật của bộ phận, với adapter của bộ phận.
 - Chưa đo thời gian review và số cảnh báo đúng trên một module thật (báo cáo mục 8.4).
 - Cổng 3 chưa được đo.

@@ -266,7 +266,7 @@ Soạn từ: lời nói slide 4 của Hào; đưa thực trạng cổng 1 lên t
 
 Sau lượt xác nhận, nhóm gửi gói kết quả, cả cải thiện lẫn chi phí, cho một người ở bộ phận xem. Đây là ý kiến ban đầu của một người, và người này cũng phát triển công cụ. Bốn điểm là 5, 5, 4, 5: tin test qua cổng hơn, báo cáo cổng hữu ích, chi phí chấp nhận được, và có thể đưa vào quy trình. Ý kiến là giữ cả bốn cổng, nhưng lượt xác nhận chỉ đo cổng 2 và 4. Người này kỳ vọng cổng giúp giảm token, trong khi số đo cho thấy token tăng khoảng {token} phần trăm, nên nhóm ghi đây là kỳ vọng.
 
-Về mức áp dụng: cổng 1 đang thử ở dạng gợi ý, chỉ cổng này có mã trong công cụ và PR chưa gộp; cổng 2 đến 4 mới là đặc tả và đề xuất. Trong phạm vi đó, biên bản ký ngày {ngay_ky} chọn mức đã hoặc đang áp dụng. Nhóm chưa có số đo hiệu quả trên dự án thật.
+Về mức áp dụng: cổng 1 đang thử ở dạng gợi ý, chỉ cổng này có mã trong công cụ, chủ repo mới gộp ngày 24/12; cổng 2 đến 4 mới là đặc tả và đề xuất. Trong phạm vi đó, biên bản ký ngày {ngay_ky} chọn mức đã hoặc đang áp dụng. Nhóm chưa có số đo hiệu quả trên dự án thật.
 
 ### bon_tra_loi
 
@@ -294,13 +294,13 @@ Về triết lý, nhóm theo hậu thực chứng: mọi phép đo có sai số,
 
 ### bien_ban
 
-Phần đóng góp cho bộ phận. Em nói thực trạng trước: cổng 1 đang thử ở dạng gợi ý. Chỉ cổng này có mã trong công cụ BA, và PR chưa được gộp. Cổng 2 đến 4 mới là đặc tả và đề xuất vị trí.
+Phần đóng góp cho bộ phận. Em nói thực trạng trước: cổng 1 đang thử ở dạng gợi ý. Chỉ cổng này có mã trong công cụ BA, chủ repo gộp ngày 24/12. Cổng 2 đến 4 mới là đặc tả và đề xuất vị trí.
 
 Nhóm đã chuyển ba thứ: luật gợi ý UTQ-01, trên mẫu gốc bắt 102 trên 107 ca nhưng 51 trên 153 cảnh báo là báo nhầm; công cụ dòng lệnh, người phát triển công cụ đã tự chạy lại và ra đúng số của nhóm; và kết quả đo, mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ.
 
 Trong phạm vi đó, ngày {ngay_ky} trưởng bộ phận ký biên bản ghi nhận: xác nhận phạm vi thử nghiệm, {cau_muc_4}, và chọn mức "{kha_nang_thuong}" cho khả năng áp dụng. Biên bản không phải số đo hiệu quả trên dự án thật; đó là bước tiếp theo.
 
-HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: chỉ cổng 1 có mã trong công cụ, đang thử ở dạng gợi ý; PR đã gửi, chủ repo công cụ quyết định gộp. Cổng 2 đến 4 chưa có mã trong công cụ. Người phát triển công cụ có tự chạy lại công cụ dòng lệnh của bộ kiểm chứng, nhưng trên kết quả benchmark đã lưu. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026. Bản thân công cụ BA đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12). Chưa có số đo trên dự án thật.
+HỎI: Bộ phận đang áp dụng phần nào, từ khi nào? → Chỉ nói những gì có căn cứ: chỉ cổng 1 có mã trong công cụ, đang thử ở dạng gợi ý; chủ repo công cụ gộp vào nhánh chính ngày 24/12, sau khi biên bản được ký. Cổng 2 đến 4 chưa có mã trong công cụ. Người phát triển công cụ có tự chạy lại công cụ dòng lệnh của bộ kiểm chứng, nhưng trên kết quả benchmark đã lưu. Theo biên bản ký 18/12, bộ phận tính áp dụng từ 15/12/2026. Bản thân công cụ BA đang dùng ở 1 dự án nội bộ (biên bản phỏng vấn 09/12). Chưa có số đo trên dự án thật.
 
 ### ke_hoach
 

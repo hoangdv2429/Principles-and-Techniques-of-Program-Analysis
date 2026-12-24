@@ -26,7 +26,7 @@
 **Kỹ thuật**
 
 - V1.0 chạy thật với Python/Behave; Java/Cucumber mới kiểm tĩnh; người dùng tự cung cấp mutant.
-- Cổng 1, cổng 3 vẫn cần người đọc; mã cổng 1 trong công cụ bộ phận mới ở mức gợi ý, chưa gộp nhánh chính.
+- Cổng 1, cổng 3 vẫn cần người đọc; mã cổng 1 đã vào nhánh chính của công cụ ở bộ phận (24/12) nhưng mới ở mức gợi ý.
 - Chưa có một lệnh cho cả chuỗi cổng, cấu hình ngưỡng, xử lý ngoại lệ, người ngoài nhóm chạy thử hay mốc hiện trạng định lượng tại bộ phận.
 
 ## 3. Câu hỏi nghiên cứu và đóng góp mới dự kiến

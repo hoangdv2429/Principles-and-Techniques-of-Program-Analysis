@@ -138,7 +138,7 @@ THAY_CAU = {
         ("luật UTQ-01 báo nhầm 51/153 trên mẫu gốc; đo lại", "luật UTQ-01 bắt 102/107 ca trên mẫu gốc nhưng 51/153 cảnh báo là báo nhầm; đo lại"),
         ("*Mô tả; ý kiến của một người.*", "*Mô tả; ý kiến ban đầu của một người, cũng là người phát triển công cụ.*"),
         ('- **Biên bản ký 18/12:** "đã hoặc đang áp dụng" từ 15/12; chỉ **cổng 1** có mã (gợi ý), cổng 2–4 mới là đề xuất; PR công cụ **chưa gộp**.',
-         "- **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, PR **chưa gộp**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức "
+         "- **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, **đã gộp 24/12**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức "
          "“đã hoặc đang áp dụng”, tính từ 15/12.")],
     f"{B4}/loi_noi.md": [
         ("vì luật báo nhầm 51 trên 153 cảnh báo;", "vì trên mẫu gốc luật bắt 102 trên 107 ca không kiểm được, nhưng 51 trên 153 cảnh báo là báo nhầm;")],
@@ -1597,12 +1597,12 @@ def dong_gop(prs, phan, ws, n, D):
 
 
 def bien_ban(prs, phan, ws, n, D):
-    """Thực trạng (cổng 1 ở dạng gợi ý, PR chưa gộp) đứng trước, biên bản dẫn sau (góp ý lần 3 của thầy, mục 2 dòng 3)."""
+    """Thực trạng (cổng 1 ở dạng gợi ý, chủ repo gộp 24/12) đứng trước, biên bản dẫn sau (góp ý lần 3 của thầy, mục 2 dòng 3)."""
     d, b = D["so"], D["bb"]
     u = json.loads((ROOT / f"work/{W3}/bao_ve/data.json").read_text(encoding="utf-8"))["utq01_415"]
     s = slide_moi(prs, "1_Section Header", "Đóng góp cho bộ phận và biên bản ghi nhận", phan, ws)
     y = thanh(s, Y0 - 0.04, [P("Thực trạng: cổng 1 đang thử ở dạng gợi ý", b=True, k=1.15),
-                             P("Chỉ cổng 1 có mã trong công cụ BA; PR ở repo công cụ chưa gộp. Cổng 2–4 mới là đặc tả và đề xuất.")],
+                             P("Chỉ cổng 1 có mã trong công cụ BA, chủ repo gộp ngày 24/12. Cổng 2–4 mới là đặc tả và đề xuất.")],
               "do", 14.5, h_max=0.95, ten="Thực trạng") + 0.12
     w1, w2 = 4.45, 4.35
     dau_muc(s, X0, y, w1, "Nhóm đã chuyển"); dau_muc(s, X1 - w2, y, w2, f"Trưởng bộ phận xác nhận, ký {b['ngay_ky']}")
