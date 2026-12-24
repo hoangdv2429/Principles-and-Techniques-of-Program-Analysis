@@ -21,6 +21,6 @@ In E1, only **54–58%** of passing tests kill all reference mutants across both
 
 ### Why Mutants Survive and Gate 4 Validation
 
-In passing, non-KC E1 tests (*post-hoc*), most surviving mutants are never reached: **3,394/3,636 (93.3%)** unreached vs. 242 (6.7%) executed-but-unchecked in `python-docx` (minimal synthetic docs instead of fixtures), and **887 (68.0%)** unreached vs. 422 (32.0%) unchecked in `algorand-sdk` (mostly return-value and conditional mutations). Weak fault detection thus stems mainly from missing input diversity and paths rather than solely weak assertions.
+In passing, non-KC E1 tests (*post-hoc*), most surviving mutants are never reached: **3,394/3,636 (93.3%)** unreached vs. 242 (6.7%) executed-but-unchecked in `python-docx` (minimal synthetic docs instead of fixtures), and **887 (67.8%)** unreached vs. 422 (32.2%) unchecked in `algorand-sdk` (mostly return-value and conditional mutations). Weak fault detection thus stems mainly from missing input diversity and paths rather than solely weak assertions.
 
 On historical passing runs (*post-hoc*), $k=10$ sampled mutants per test flag ~50% of non-KC tests at ~8% mutation cost. In the *protocol-specified* confirmatory run (38 held-out pairs), $P(\text{KC}_{\text{outside}}\mid\text{pass})$ rose from 15/33 (`control`) to 24/38 (`gates`), lifting `KC_outside` from 15/38 to 24/38 (+9/38, $p=0.0156$, 95% CI [+11.1, +36.8] pp) with zero regressions under the bundled Gate 2 + Gate 4 workflow.

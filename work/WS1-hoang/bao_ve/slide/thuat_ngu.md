@@ -11,7 +11,7 @@ Dòng có dấu `¹` chép từ phụ lục thuật ngữ của slide lần 1, `
 | Diệt mutant (kill)¹ | Test chạy trên mutant và báo lỗi (fail). Không báo lỗi thì mutant “sống sót”. |
 | Pass¹ | Test chạy đạt trên code đúng. |
 | KillComplete (KC)¹ | Chỉ số chính: test chạy đạt VÀ diệt hết các mutant mà test của lập trình viên diệt được (recall = 1). |
-| KC_ngoài | KC sau khi bỏ 10 mutant đã cho agent thấy ở cổng 4. |
+| KC_ngoài | KC sau khi bỏ 10 mutant đã dùng để kiểm ở cổng 4. |
 | Mutant tham chiếu | Mutant mà test của lập trình viên diệt được. Mutant mà test đó bỏ sót thì không tính vào KC. |
 | n | Số instance hoặc số cặp làm mẫu số; test trượt vẫn nằm trong n. |
 | Thang kết quả² | Các khâu từ đặc tả tới test bắt được lỗi: đặc tả, sinh, biên dịch, nối, thực thi, assertion, đạt, bắt lỗi. |

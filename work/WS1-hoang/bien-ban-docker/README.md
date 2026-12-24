@@ -8,7 +8,7 @@
 |---|---|
 | `docker build --no-cache --pull`, đúng lệnh `INSTALL.md`, không chỉnh gì | đạt, khoảng 8 giây (lớp nền `python:3.12-slim` đã có sẵn trên máy) |
 | Ba kịch bản mẫu, không mạng | 3/3 PASS |
-| Bộ test, không mạng | 58 test đạt, bỏ qua 1 (image không có Git) |
+| Bộ test, không mạng | chạy 58 test: 57 đạt, 1 bỏ qua (image không có Git) |
 | Đầu vào mới `hon_hop.feature`: Scenario Outline đứng trước Scenario thường | G2 `pass`, G4 `no_warning`, hai mutant đều bị diệt |
 
 - **Giới hạn:** máy này đã từng dựng image khác, nên đây là bản dựng sạch không dùng cache, không phải một máy chưa từng cài gì. Đầu vào mới dùng lại dự án mẫu `Code/demo/project`.

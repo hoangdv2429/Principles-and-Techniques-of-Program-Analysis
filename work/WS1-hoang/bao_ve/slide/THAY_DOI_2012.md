@@ -176,6 +176,13 @@ Hoàng hỏi phần "Từ M2 đến nay" đã khớp với bài M2 chưa. Đối
 | 4, lời nói | Sửa câu "khác mẫu": 30 instance của M2 đều nằm trong 173 instance mở rộng, lỗi cài rút lại. Thêm câu trả lời về phép gộp và về p = 0,625 | `../../y1-mo-rong/giao_thuc.md`, `sample.tsv`; `PLAN.md` bản 18/11 |
 | 15, lời nói | 11 lượt của A+ lượt 2 đã phân loại ngày 23/12 (trước còn ghi "chưa phân loại"); nêu ca ranh giới `atomic_transaction_composer:175` | `work/WS4-hao/gop_y_lan3/A/README.md` |
 
+## Soát trước khi nộp (tối 24/12/2026)
+
+| Slide | Đã đổi | Căn cứ |
+|---|---|---|
+| 23 | Quy tắc chọn hai ca gửi P1 chốt 12/12, trước báo cáo tổng hợp nhưng sau khi đã có kết quả thô của 20/38 cặp; bỏ câu "ghi trước khi có kết quả" ở slide và lời nói | commit `af07bac8`, `8bfcb8e`; `work/WS4-hao/pilot/README.md` |
+| 10, 14, 21, 26, 44, 48, 53; lời nói 49 | "10 mutant đã cho agent thấy" thành "10 mutant đã dùng để kiểm ở cổng 4": agent chỉ được báo những mutant còn sống, ở 15/38 instance có cảnh báo | `work/WS6-viet/xac_nhan/giao_thuc.md`, `ket_qua.md` |
+
 ## Phần dùng AI
 
 Claude Code kiểm từng góp ý với dữ liệu trong repo, viết script, sửa slide, lời nói và file này. Hoàng duyệt.
