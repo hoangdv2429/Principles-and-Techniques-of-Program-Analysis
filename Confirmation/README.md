@@ -52,7 +52,7 @@ Mức "đã hoặc đang áp dụng" tính từ ngày 15/12/2026, khi kết qu�
 
 ## Giới hạn
 
-- **Mức áp dụng là ý kiến của bộ phận.** Nhóm chưa có số đo hiệu quả trên dự án thật của bộ phận, như thời gian review hay số cảnh báo đúng (chương 8, mục 8.4).
+- **Mức áp dụng là ý kiến của bộ phận.** Nhóm chưa có số đo hiệu quả trên dự án của công ty, như thời gian review hay số cảnh báo đúng (chương 8, mục 8.4).
 - **Tới 18/12/2026, PR chứa commit `eeb6b36` chưa được chủ repo công cụ gộp.** Ngày 24/12/2026, sau khi biên bản được ký, chủ repo gộp phần dùng được của PR vào nhánh chính (Hoàng xác nhận).
 - **Chỉ cổng 1 có mã trong công cụ.** Không viết là cả bốn cổng đã chạy trong công cụ.
 - **Người đánh giá ở bộ phận chỉ có một người** (P1), cũng là người phát triển công cụ.

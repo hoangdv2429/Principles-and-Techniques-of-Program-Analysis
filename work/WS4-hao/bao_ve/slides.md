@@ -57,6 +57,6 @@ P1 xem gói kết quả lượt xác nhận và 2 ca chọn theo quy tắc ghi t
 - **Chi phí:** P1 kỳ vọng cổng giảm token; số đo: token **cao hơn khoảng 63%**. L4 kèm điều kiện: cần dự án sẵn sàng dùng quy trình AI (M3).
 - **P1 tự chạy lại CLI** ngoại tuyến: khớp 2/38 (G2), 15/38 (G4) với số tham chiếu; *kiểm tích hợp*, không phải bằng chứng hiệu quả.
 - **Cổng 1 đang thử ở dạng gợi ý:** chỉ cổng này có mã trong công cụ, **đã gộp 24/12**; cổng 2–4 mới là đề xuất. Biên bản ký 18/12 chọn mức “đã hoặc đang áp dụng”, tính từ 15/12.
-- Giới hạn: một người (người phát triển công cụ), 2 ca, benchmark công khai; chưa đo hiệu quả trên dự án thật.
+- Giới hạn: một người (người phát triển công cụ), 2 ca, benchmark công khai; chưa đo hiệu quả trên dự án của công ty.
 
 Nguồn: `work/WS4-hao/bao_cao/ch6_bg10.md` (mục 6.4); 2/38, 15/38: `work/WS6-viet/gates_offline/replay_p1/`, mục 6.2; phiếu chép nguyên ở `work/WS1-hoang/bg10/phieu_p1.md`; 63%: `work/WS6-viet/xac_nhan/ket_qua.md` (mục 4, 5); biên bản ký: `Confirmation/README.md`, mục 8.5.

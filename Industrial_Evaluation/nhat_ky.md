@@ -7,7 +7,7 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Mỗi dòng kèm minh chứng
 | 22/11 | Chọn 2 repo DevBench theo độ rõ PRD; chạy công cụ BA tạo sinh trên PRD của 2 repo | Hào chọn, Việt chạy | [`chon_repo.md`](../work/WS4-hao/chon_repo.md), `results/DevBench/RUNINFO.md` |
 | 26/11 | Dịch 52 ca UT thành JUnit, Hào kiểm từng ca; sau đó Lưu đo chính thức (trước 01/12) | Hào, Lưu | [`junit/`](../work/WS4-hao/junit/), [`junit_hao/`](../work/WS5-luu/junit_hao/) |
 | 01/12 | Chốt cách đếm lượt *sau* của java_heap (tổng 34, bỏ qua 12) | Hoàng duyệt | `DECISIONS.md`, 2026-12-01 |
-| 07/12 | Chốt: công cụ là sản phẩm đang phát triển của bộ phận; tài liệu và mã của bộ phận thuộc thoả thuận bảo mật, nên chỉ chạy trên repo mã nguồn mở; không làm thử nghiệm trên module thật | Hoàng | `DECISIONS.md`, 2026-12-07 |
+| 07/12 | Chốt: công cụ là sản phẩm đang phát triển của bộ phận; tài liệu và mã của bộ phận thuộc thoả thuận bảo mật, nên chỉ chạy trên repo mã nguồn mở; không làm thí nghiệm trên dự án của công ty | Hoàng | `DECISIONS.md`, 2026-12-07 |
 | 09/12 | Phỏng vấn một buổi chung với P1 và P2 | Hoàng | [`bien_ban_phong_van.md`](../work/WS1-hoang/phong_van/bien_ban_phong_van.md) |
 | 11–12/12 | Mã hoá 27 đơn vị của biên bản thành 6 chủ đề; điền bảng TO-BE từ biên bản | Hào (AI đề xuất, Hào duyệt) | [`ma_hoa_chu_de.md`](../work/WS4-hao/khao_sat/ma_hoa_chu_de.md), [`to_be.md`](../work/WS4-hao/khao_sat/to_be.md) |
 | 12/12 | Commit quy tắc chọn ca cho gói đánh giá, trước khi có kết quả lượt xác nhận (commit `8bfcb8e`) | Hào | [`pilot/README.md`](../work/WS4-hao/pilot/README.md) |

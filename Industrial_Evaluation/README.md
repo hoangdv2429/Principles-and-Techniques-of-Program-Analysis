@@ -25,13 +25,13 @@ Thông báo của học phần chia bốn mức triển khai và yêu cầu kế
 | Mức | Tự xếp | Căn cứ |
 |---|---|---|
 | 1. Dùng dữ liệu, mã nguồn của doanh nghiệp | **Không** | Tài liệu yêu cầu, thiết kế và mã của bộ phận thuộc thoả thuận bảo mật. Biên bản xác nhận nhóm chỉ dùng repo mã nguồn mở công khai. |
-| 2. Thực nghiệm có kịch bản trong môi trường doanh nghiệp | **Chưa đủ căn cứ** | P1 tự chạy lại CLI của bộ kiểm chứng ngày 16/12, trên máy khác máy chính (Python 3.15.3), nhưng trên dữ liệu công khai của lượt xác nhận và chỉ nhập lại kết quả có sẵn. Hồ sơ không ghi môi trường chạy. Nhóm không chạy trên dự án hay module thật của bộ phận. |
+| 2. Thực nghiệm có kịch bản trong môi trường doanh nghiệp | **Chưa đủ căn cứ** | P1 tự chạy lại CLI của bộ kiểm chứng ngày 16/12, trên máy khác máy chính (Python 3.15.3), nhưng trên dữ liệu công khai của lượt xác nhận và chỉ nhập lại kết quả có sẵn. Hồ sơ không ghi môi trường chạy. Nhóm không làm thí nghiệm trên dự án của công ty vì thoả thuận bảo mật. |
 | 3. Người dùng thực tế tham gia | **Có, ở quy mô một người** | P1 cho ý kiến ban đầu về gói kết quả bằng phiếu (16/12) và tự chạy lại CLI (16/12). Phỏng vấn có hai người (09/12); P2 góp thêm một ý ngày 17/12. |
 | 4. Tích hợp vào quy trình đang vận hành | **Bộ phận xác nhận, phạm vi hẹp** | Trưởng bộ phận ký biên bản ngày 18/12/2026, chọn mức "đã hoặc đang áp dụng vào quy trình", tính từ 15/12/2026. Phạm vi trong biên bản: chỉ **cổng 1** có mã trong công cụ, ở mức gợi ý cho người review; cổng 2, 3 và 4 mới có đặc tả và đề xuất vị trí trong quy trình, kèm kết quả thực nghiệm của cổng 2 và cổng 4. Các thay đổi nằm trong một PR của repo công cụ; tới 18/12/2026 chủ repo chưa gộp PR này, ngày 24/12/2026 chủ repo đã gộp phần dùng được vào nhánh chính. |
 
-**Câu kết luận dùng chung** (báo cáo, slide, bài báo): bộ phận tự đánh giá mức "đã hoặc đang áp dụng vào quy trình" từ 15/12/2026, trong phạm vi cổng 1 ở mức gợi ý; cổng 2–4 mới là đặc tả và đề xuất. Không viết "cả bốn cổng đã áp dụng". Mức áp dụng là ý kiến của bộ phận, không phải số đo hiệu quả trên dự án thật: thời gian review và số cảnh báo đúng trên một module thật vẫn chưa đo.
+**Câu kết luận dùng chung** (báo cáo, slide, bài báo): bộ phận tự đánh giá mức "đã hoặc đang áp dụng vào quy trình" từ 15/12/2026, trong phạm vi cổng 1 ở mức gợi ý; cổng 2–4 mới là đặc tả và đề xuất. Không viết "cả bốn cổng đã áp dụng". Mức áp dụng là ý kiến của bộ phận, không phải số đo hiệu quả trên dự án của công ty: thời gian review và số cảnh báo đúng trên một module của công ty vẫn chưa đo.
 
-**Khi nào sửa bảng này:** ngày 24/12/2026 đã sửa câu về PR ở mức 4, cùng mục 1.6, 6.1.6, 6.4.4 và 8.5 của báo cáo, vì chủ repo công cụ đã gộp. Nếu có thử nghiệm trên module thật của bộ phận thì xếp lại mức 2.
+**Khi nào sửa bảng này:** ngày 24/12/2026 đã sửa câu về PR ở mức 4, cùng mục 1.6, 6.1.6, 6.4.4 và 8.5 của báo cáo, vì chủ repo công cụ đã gộp. Nếu có thử nghiệm trên module của công ty thì xếp lại mức 2.
 
 ## Tóm tắt
 
@@ -42,7 +42,7 @@ Thông báo của học phần chia bốn mức triển khai và yêu cầu kế
 - Một người đánh giá (P1), cũng là người phát triển công cụ, nên có lợi ích gắn với công cụ.
 - Phỏng vấn một buổi chung; biên bản là ghi chép của người phỏng vấn, không có câu trích nguyên văn.
 - Hoàng vừa là người phỏng vấn, vừa nhận phiếu, vừa là nguồn [H], vừa viết luật UTQ-01, nên các ý [H] là hiểu biết nội bộ của một người có lợi ích gắn với kết quả.
-- Không có số đo hiệu quả trên dự án thật của bộ phận.
+- Không có số đo hiệu quả trên dự án của công ty.
 
 ## Phần dùng AI
 

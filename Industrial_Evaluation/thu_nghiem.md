@@ -1,6 +1,6 @@
 # Thử nghiệm
 
-Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã duyệt của nhóm; mọi số chép từ nguồn, không tính số mới. 23/12/2026 sửa theo góp ý lần 3 của thầy: ghi mức tăng của lượt xác nhận là của cả gói (AI soạn). Vì thoả thuận bảo mật, **mọi thử nghiệm dưới đây chạy trên benchmark công khai**, không chạy trên dự án hay module thật của bộ phận.
+Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã duyệt của nhóm; mọi số chép từ nguồn, không tính số mới. 23/12/2026 sửa theo góp ý lần 3 của thầy: ghi mức tăng của lượt xác nhận là của cả gói (AI soạn). Vì thoả thuận bảo mật, **mọi thử nghiệm dưới đây chạy trên benchmark công khai**, không chạy trên dự án của công ty.
 
 ## 1. Case study DevBench: đặc tả UT từ PRD văn xuôi (Hào; báo cáo mục 6.3)
 
@@ -31,6 +31,6 @@ Người làm: Đoàn Chính Hào · 19/12/2026 · Tóm từ các phần đã du
 
 ## 5. Chưa làm
 
-- Nhóm không chạy bộ kiểm chứng trên dự án hay module thật của bộ phận, với adapter của bộ phận.
-- Chưa đo thời gian review và số cảnh báo đúng trên một module thật (báo cáo mục 8.4).
+- Nhóm không chạy bộ kiểm chứng trên dự án của công ty, với adapter của bộ phận, vì thoả thuận bảo mật.
+- Chưa đo thời gian review và số cảnh báo đúng trên một module của công ty (báo cáo mục 8.4).
 - Cổng 3 chưa được đo.

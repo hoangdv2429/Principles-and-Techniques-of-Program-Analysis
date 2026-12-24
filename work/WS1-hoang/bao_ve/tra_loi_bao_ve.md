@@ -99,7 +99,7 @@ Chấm mutation vẫn phụ thuộc một máy; dựng môi trường chấm tr�
 
 ## Câu 10 (nhóm tự thêm). Hướng TT: đóng góp thực tế tại công ty là gì, có xác nhận không?
 
-**Trả lời.** Không có pilot trên module thật, vì tài liệu và mã của bộ phận thuộc NDA. Những gì nhóm đã chuyển cho bộ phận:
+**Trả lời.** Nhóm không làm thí nghiệm trên dự án của công ty, vì tài liệu và mã thuộc NDA. Những gì nhóm đã chuyển cho bộ phận:
 - **Luật UTQ-01 (cổng 1) và đề xuất đặt cổng 2–4 vào vòng sinh test của công cụ**, viết thành spec và mã luật, gửi PR cho repo công cụ. Chủ repo gộp phần dùng được ngày 24/12.
 - **CLI v0.3 của bộ kiểm chứng.** Người phát triển công cụ của bộ phận đã tự chạy lại và ra đúng số cảnh báo của lượt xác nhận.
 - **Đánh giá của người dùng bộ phận (BG-10):** L1–L4 = 5, 5, 4, 5; ý kiến M2 thành nguyên tắc "chặn khi đụng đặc tả hoặc nguồn chuẩn, còn lại cảnh báo" trong mục 8.2.
@@ -107,4 +107,4 @@ Chấm mutation vẫn phụ thuộc một máy; dựng môi trường chấm tr�
 
 **Căn cứ.** Chương 8 mục 8.5 (#119); `work/WS1-hoang/cong1-cong-cu/README.md`; `work/WS1-hoang/bg10/phieu_p1.md`, `thu_p1.md`; bản gốc biên bản (nộp kèm cho thầy, không ở repo).
 
-**Giới hạn.** Chưa có số đo hiệu quả trên dự án thật của bộ phận (thời gian review, cảnh báo đúng). Biên bản tính mức áp dụng từ 15/12, còn chủ repo công cụ tới 24/12 mới gộp PR. Đánh giá BG-10 chỉ có một người, cũng là người phát triển công cụ. Bước tiếp theo là chạy CLI ở chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu (mục 8.4).
+**Giới hạn.** Chưa có số đo hiệu quả trên dự án của công ty (thời gian review, cảnh báo đúng). Biên bản tính mức áp dụng từ 15/12, còn chủ repo công cụ tới 24/12 mới gộp PR. Đánh giá BG-10 chỉ có một người, cũng là người phát triển công cụ. Bước tiếp theo là chạy CLI ở chế độ cảnh báo trên một module của công ty khi có thoả thuận dữ liệu (mục 8.4).

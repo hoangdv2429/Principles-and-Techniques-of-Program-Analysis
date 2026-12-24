@@ -37,7 +37,7 @@ Bản ẩn danh và đối chiếu minh chứng: [`Confirmation/README.md`](../C
 - **Phạm vi ghi trong biên bản:** cổng 1 đã có mã trong công cụ, ở mức gợi ý cho người review. Cổng 2, 3 và 4 có đặc tả và đề xuất vị trí trong quy trình, kèm kết quả thực nghiệm của cổng 2 và cổng 4.
 - **Công bố:** đồng ý cho công bố số liệu tổng hợp, chỉ gọi đơn vị là "công ty" và "bộ phận".
 
-**Đọc biên bản thế nào.** Biên bản xác nhận quá trình làm, phạm vi và mức áp dụng do bộ phận tự đánh giá. Nó không phải số đo hiệu quả trên dự án thật. Tới 18/12/2026, PR chứa commit `eeb6b36` chưa được chủ repo công cụ gộp. Không viết "cả bốn cổng đã áp dụng" hay "cả bốn cổng đã chạy trong công cụ".
+**Đọc biên bản thế nào.** Biên bản xác nhận quá trình làm, phạm vi và mức áp dụng do bộ phận tự đánh giá. Nó không phải số đo hiệu quả trên dự án của công ty. Tới 18/12/2026, PR chứa commit `eeb6b36` chưa được chủ repo công cụ gộp. Không viết "cả bốn cổng đã áp dụng" hay "cả bốn cổng đã chạy trong công cụ".
 
 ## 4. Giới hạn
 

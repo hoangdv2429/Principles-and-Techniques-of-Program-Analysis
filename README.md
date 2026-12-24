@@ -86,12 +86,12 @@ python3 -B work/WS6-viet/gates_offline/replay.py --out work/WS6-viet/gates_offli
 **Giới hạn chính**
 
 - Một model và hai dự án mã nguồn mở. Mutant là lỗi cài tự động, chưa phải lỗi thật.
-- Chưa có số đo trên dự án thật của bộ phận, vì dữ liệu thuộc thoả thuận bảo mật. Phiếu đánh giá chỉ có một người chấm, cũng là người phát triển công cụ, nên chỉ là ý kiến ban đầu.
+- Chưa có số đo trên dự án của công ty, vì dữ liệu thuộc thoả thuận bảo mật. Phiếu đánh giá chỉ có một người chấm, cũng là người phát triển công cụ, nên chỉ là ý kiến ban đầu.
 - Kết quả 15 → 24/38 là của cả gói cổng 2, cổng 4, phản hồi và sửa, tốn thêm khoảng 63% token; chưa tách được phần của từng cổng.
 - 11 lượt trượt của lượt A+ thứ hai được phân loại sau (23/12), cả 11 cũng hỏng ở khâu gọi API; chúng nằm ngoài phạm vi đã chốt nên không tính vào 72/73 của RQ1.
 - V1.0 không phải môi trường cách ly: chỉ chạy với mã và test đáng tin.
 
-**Hướng phát triển:** lặp lại với model và dự án khác; tách phần đóng góp của từng cổng với cùng ngân sách token; dùng lại bộ test đã lưu để giảm token; thử trên một module thật của bộ phận khi có thoả thuận dữ liệu. Chi tiết: báo cáo mục 8.4 và [`Research/research_blueprint.md`](Research/research_blueprint.md).
+**Hướng phát triển:** lặp lại với model và dự án khác; tách phần đóng góp của từng cổng với cùng ngân sách token; dùng lại bộ test đã lưu để giảm token; thử trên một module của công ty khi có thoả thuận dữ liệu. Chi tiết: báo cáo mục 8.4 và [`Research/research_blueprint.md`](Research/research_blueprint.md).
 
 ## 6. Cấu trúc kho mã
 

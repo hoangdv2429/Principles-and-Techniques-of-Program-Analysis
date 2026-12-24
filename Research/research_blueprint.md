@@ -17,7 +17,7 @@
 
 **Khoa học**
 
-- Một model (`gpt-6.1-sol`), hai dự án mã nguồn mở; chưa có dữ liệu module thật.
+- Một model (`gpt-6.1-sol`), hai dự án mã nguồn mở; chưa có dữ liệu từ dự án của công ty.
 - Lượt xác nhận gộp cả quy trình (cổng 2–4, phản hồi, sửa), gồm sandbox trả lỗi (cũng lộ hành vi code); chưa tách từng cổng, thiếu nhánh “không UT nhưng có cổng” và đối chứng cùng ngân sách token (nhánh qua cổng tốn token hơn khoảng 63%).
 - Cảnh báo cổng 4 và UTQ-01 chưa đủ nhãn trên dữ liệu mới. UTQ-01 được chọn sau khi xem nhãn; 50 ca ngoài mẫu (17/12) không có ca không kiểm được; đo lại 109 ca sinh lại bắt 108/109, nhưng chỉ trên hai feature đã dùng khi chọn luật (mục 6.1.8).
 - Phỏng vấn một buổi, hai người; phiếu đánh giá chỉ một người trả lời, và người này cũng phát triển công cụ; hiểu biết nội bộ do trưởng nhóm cung cấp, nên không phải xác nhận độc lập.
@@ -37,7 +37,7 @@
 | **NQ2.** Kết quả chính có giữ khi đổi model, thêm dự án? | Bằng chứng độ tổng quát | Cao |
 | **NQ3.** Cảnh báo cổng 4 đúng bao nhiêu theo hợp đồng nghiệp vụ? | Bộ cảnh báo có nhãn | Vừa |
 | **NQ4.** UTQ-01 bắt được bao nhiêu ca UT không kiểm được trên feature mới? | Căn cứ giữ cổng 1 gợi ý hay chuyển chặn | Vừa |
-| **NQ5.** Trên module thật, bộ kiểm chứng có giảm thời gian review? | Nghiên cứu trường hợp doanh nghiệp | Cao, chờ thoả thuận dữ liệu |
+| **NQ5.** Trên module của công ty, bộ kiểm chứng có giảm thời gian review? | Nghiên cứu trường hợp doanh nghiệp | Cao, chờ thoả thuận dữ liệu |
 
 ## 4. Phương án hoàn thiện công cụ và mở rộng triển khai tại doanh nghiệp
 

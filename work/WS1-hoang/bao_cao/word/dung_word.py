@@ -157,7 +157,7 @@ def phan_dau():
     cam_doan = [doan("De muc khong so", "Lời cam đoan"), pandoc(cd, "latex", "markdown"),
                 doan("Ky ten", f"Hà Nội, {lenh('ngayCamDoan')}"), doan("Ky ten", "**Các thành viên nhóm M3**"),
                 "| STT | Họ và tên | MSSV | Chữ ký |\n|---|---|---|---|\n"
-                + "".join(f"| {so} | {ten} | {mssv} | |\n" for so, ten, mssv in tv)]
+                + "".join(f"| {so} | {ten} | {mssv} | *{ten}* |\n" for so, ten, mssv in tv)]
     tt = (dau / "tom_tat.tex").read_text(encoding="utf-8")
     tt = tt[tt.index(r"\setlength{\parskip}{4pt}") + 25:tt.index(r"\endgroup")]
     a, b = tt.split(r"\begin{center}")
@@ -460,7 +460,7 @@ def bang_bieu(doc):
 
 
 def bang_ky_ten(doc):
-    """Bảng ký tên của Lời cam đoan: cột chữ ký rộng, hàng cao khoảng 1,2 cm để ký."""
+    """Bảng ký tên của Lời cam đoan: cột chữ ký rộng, hàng cao khoảng 1,2 cm; ghi sẵn tên từng người (Hoàng yêu cầu 24/12)."""
     t = next(t for t in doc.tables if [c.text for c in t.rows[0].cells] == ["STT", "Họ và tên", "MSSV", "Chữ ký"])
     rong = [1000, 3400, 1900, RONG - 6300]
     for g, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), rong):

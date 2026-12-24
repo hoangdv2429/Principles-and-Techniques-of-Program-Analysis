@@ -1626,7 +1626,7 @@ def bien_ban(prs, phan, ws, n, D):
     y += 0.33 + 3 * h1 + 2 * g1 + 0.12
     thanh(s, y, [P(f"**Khả năng áp dụng, theo biên bản:** “{b['kha_nang_ap_dung']}”.", rgb=RED, k=1.08), P(f"{b['pham_vi_ap_dung']}.")], "vien", 13.5, h_max=1.0,
           ten="Khả năng áp dụng")
-    chan(s, "Biên bản không phải số đo hiệu quả trên dự án thật. Bản gốc có tên đơn vị và chữ ký, nộp riêng cho giảng viên.", 6.56, 0.28)
+    chan(s, "Biên bản không phải số đo hiệu quả trên dự án của công ty. Bản gốc có tên đơn vị và chữ ký, nộp riêng cho giảng viên.", 6.56, 0.28)
     return s, []
 
 
@@ -1639,7 +1639,7 @@ def ke_hoach(prs, phan, ws, n, D):
          ("RQ4: cổng 2, cổng 4 và sửa chỉ có kết quả chung", "Năm nhánh cùng trần token: không cổng, sinh nhiều lần, từng cổng, cả hai. Bao nhiêu vòng lặp thì test ngừng tốt lên"),
          ("KC dựa trên mutant, chưa phải lỗi thật", f"Đo trên lỗi có bản sửa thật, như kiểu {so_tl('SWT-Bench')}, và trên nhiều dự án khác"),
          ("Một model, hai dự án; nhãn do AI đề xuất, người trong nhóm duyệt", "Chạy lại với model khác; hai người ngoài nhóm mã hoá mù, đo κ trước khi thống nhất"),
-         ("Bộ phận: mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ", "Chạy chế độ cảnh báo trên một module thật khi có thoả thuận dữ liệu; đo thời gian review")]
+         ("Bộ phận: mới có ý kiến ban đầu của một người, cũng là người phát triển công cụ", "Chạy chế độ cảnh báo trên một module của công ty khi có thoả thuận dữ liệu; đo thời gian review")]
     h, gap = 0.98, 0.1
     s1_, s2_ = (min(vua([P(x[k])], w - 2 * LE, h - 2 * LE_D, 14.5, 12) for x in o) for k, w in ((0, w1), (1, w2)))
     for i, (a, b_) in enumerate(o):
@@ -1647,7 +1647,7 @@ def ke_hoach(prs, phan, ws, n, D):
         the(s, X0, y, w1, h, [P(a)], s1_, anchor=MSO_ANCHOR.MIDDLE, ten=f"Giới hạn {i + 1}")
         khoi(s, X0 + w1 + 0.06, y + h / 2 - 0.15, 0.33, 0.3, RED, MSO_SHAPE.RIGHT_ARROW, ten=f"Mũi tên {i + 1}")
         the(s, X1 - w2, y, w2, h, [P(b_)], s2_, "hong", MSO_ANCHOR.MIDDLE, ten=f"Việc {i + 1}")
-    chan(s, "KC: test chạy đạt và diệt hết mutant mà test của lập trình viên diệt được. Chưa có số đo hiệu quả trên dự án thật của bộ phận.", 6.56, 0.28)
+    chan(s, "KC: test chạy đạt và diệt hết mutant mà test của lập trình viên diệt được. Chưa có số đo hiệu quả trên dự án của công ty.", 6.56, 0.28)
     return s, [s1_, s2_]
 
 
